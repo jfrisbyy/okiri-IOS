@@ -4,7 +4,7 @@
 //
 //  The pass-2 learning cards of For you (docs/redesign-pass2-spec.md):
 //   • the micro lesson: one concept's one-line rule and worked example, then
-//     its 3–4 authored items one at a time, with glass options and an inline
+//     its 3–4 authored items one at a time, with tappable options and an inline
 //     verdict, ending on a warm sign-off (no score);
 //   • the progress card: a concept mastered, the week's words, a level-up —
 //     celebratory but calm;
@@ -12,6 +12,11 @@
 //     typed recall check; and the Say-it practice card (a concept line said
 //     from the English, unscored). They draw `FeedTypedPrompt` / `FeedSayIt`
 //     and report the text typed or the tap; `FeedModel` grades and records.
+//
+//  Native kit ("Micro lessons" board, design/native-kit/references/formats/lessons-scenarios.jpg):
+//  every card here is a sheet of sand paper on the feed's dark ground, with a progress rule and a
+//  "Kind · topic" head row, serif display type for the word or sentence, boxed or ruled options,
+//  and the kit's mint feedback block.
 //
 //  Cards only draw and report. Which item shows and what a verdict says come
 //  from `FeedMicroLessonFlow` (`FeedCardFlows.swift`); answers are recorded by
@@ -23,21 +28,422 @@ import Foundation
 import SwiftUI
 
 private enum Layout {
-    /// Trailing room text keeps clear of the action rail.
-    static let railClearance: CGFloat = 76
-    static let cardRadius: CGFloat = 24
-    static let optionRadius: CGFloat = 22
-    static let optionHeight: CGFloat = 52
-    static let titleSize: CGFloat = 28
-    static let titleTracking: CGFloat = -0.6
-    static let ruleSize: CGFloat = 17
-    static let exampleSize: CGFloat = 20
-    static let statementSize: CGFloat = 24
-    static let iconSize: CGFloat = 96
-    static let iconGlyph: CGFloat = 40
-    static let ringLine: CGFloat = 8
-    static let featureSize: CGFloat = 34
+    /// The sheet's side margins and the room under its content.
+    static let sideMargin: CGFloat = 24
+    static let sheetBottom: CGFloat = 20
+    /// The head row: progress rule thickness, its gap to the label row, the dot between kind and topic.
+    static let progressRule: CGFloat = 2
+    static let headSpacing: CGFloat = 12
+    static let headDot: CGFloat = 3
+    /// Display sizes for a word or cloze, a sentence, and a longer line (by character count).
+    static let displayLarge: CGFloat = 44
+    static let displayMedium: CGFloat = 32
+    static let displaySmall: CGFloat = 24
+    static let shortDisplayCharacters = 24
+    static let mediumDisplayCharacters = 60
+    /// A heading on the sheet (a summary, a progress moment) and a worked example.
+    static let titleSize: CGFloat = 34
+    static let exampleSize: CGFloat = 22
+    /// Boxed options (a short-option row) and ruled option rows.
+    static let boxMaxCount = 3
+    static let boxMaxCharacters = 8
+    static let boxHeight: CGFloat = 72
+    static let boxRadius: CGFloat = 4
+    static let boxLetterInset: CGFloat = 8
+    static let boxOptionSize: CGFloat = 26
+    static let boxMarkSize: CGFloat = 14
+    static let rowMinHeight: CGFloat = 52
+    static let rowLetterWidth: CGFloat = 22
+    static let radioSize: CGFloat = 18
+    static let fadedOpacity: Double = 0.45
+    static let strokeOpacity: Double = 0.35
+    static let openFillOpacity: Double = 0.4
+    /// A typed answer's paper field.
+    static let fieldMinHeight: CGFloat = 47
+    static let fieldRadius: CGFloat = 10
+    static let fieldInset: CGFloat = 13
+    /// The feedback block.
+    static let feedbackRadius: CGFloat = 12
+    static let feedbackPadding: CGFloat = 18
+    static let feedbackSpacing: CGFloat = 6
+    static let feedbackAnswerSize: CGFloat = 28
+    /// The Say-it mic, a progress emblem's ring and glyph.
+    static let micSize: CGFloat = 64
+    static let micGlyph: CGFloat = 26
+    static let ringSize: CGFloat = 96
+    static let ringLine: CGFloat = 6
+    static let glyphSize: CGFloat = 26
     static let appearScale: CGFloat = 0.85
+
+    /// The serif display size for a word, cloze or sentence of this length.
+    static func displaySize(for text: String) -> CGFloat {
+        if text.count <= shortDisplayCharacters { return displayLarge }
+        if text.count <= mediumDisplayCharacters { return displayMedium }
+        return displaySmall
+    }
+
+    /// The letter beside an option ("A", "B", "C" …).
+    static func letter(_ index: Int) -> String {
+        let letters = ["A", "B", "C", "D", "E", "F"]
+        return letters.indices.contains(index) ? letters[index] : String(index + 1)
+    }
+}
+
+// MARK: - Paper sheet
+
+/// A practice card's page: a sand sheet from the top of the page down to the post's bottom strip,
+/// which stays dark for the page's "more" button. Content starts below the toolbar and scrolls
+/// rather than clips at large text sizes.
+private struct FeedPaperSheet<Content: View>: View {
+    let insets: FeedChromeInsets
+    let onDoubleTap: () -> Void
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            ground
+            ViewThatFits(in: .vertical) {
+                padded
+                    .frame(maxHeight: .infinity, alignment: .top)
+                ScrollView(.vertical) { padded }
+                    .scrollIndicators(.hidden)
+            }
+            .padding(.bottom, insets.bottom)
+            .environment(\.colorScheme, .light)
+        }
+    }
+
+    private var ground: some View {
+        VStack(spacing: 0) {
+            Theme.kitSand
+            Theme.kitForest
+                .frame(height: insets.bottom)
+        }
+        .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
+        .accessibilityHidden(true)
+    }
+
+    private var padded: some View {
+        content()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Layout.sideMargin)
+            .padding(.top, insets.top)
+            .padding(.bottom, Layout.sheetBottom)
+    }
+}
+
+/// The sheet's head: a progress rule, then "Kind · topic" and, for a card with steps, "01 / 02".
+private struct FeedPracticeHead: View {
+    let kind: String
+    var topic: String? = nil
+    /// The step on display (from 1); nil for a card without steps.
+    var step: Int? = nil
+    var stepCount = 0
+    /// How much of the rule is filled (answered steps over all steps; 1 for a card without steps).
+    var fraction: Double = 1
+
+    private var shownTopic: String? {
+        guard let topic else { return nil }
+        let trimmed = topic.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
+    }
+
+    private var clampedFraction: CGFloat { CGFloat(min(max(fraction, 0), 1)) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Layout.headSpacing) {
+            progressRule
+            HStack(alignment: .firstTextBaseline, spacing: Space.sm) {
+                title
+                Spacer(minLength: Space.sm)
+                counter
+            }
+        }
+    }
+
+    private var progressRule: some View {
+        Rectangle()
+            .fill(Theme.kitRule)
+            .frame(height: Layout.progressRule)
+            .overlay(alignment: .leading) {
+                Rectangle()
+                    .fill(Theme.kitAmber)
+                    .scaleEffect(x: clampedFraction, y: 1, anchor: .leading)
+            }
+            .accessibilityHidden(true)
+    }
+
+    private var title: some View {
+        HStack(spacing: Space.sm) {
+            Text(kind)
+                .lineLimit(1)
+                .layoutPriority(1)
+            if let shownTopic {
+                Circle()
+                    .frame(width: Layout.headDot, height: Layout.headDot)
+                    .accessibilityHidden(true)
+                Text(shownTopic)
+                    .lineLimit(2)
+            }
+        }
+        .kitSans(12, weight: .semibold)
+        .foregroundStyle(Theme.kitAmberText)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(shownTopic.map { "\(kind), \($0)" } ?? kind)
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    @ViewBuilder
+    private var counter: some View {
+        if let step, stepCount > 1 {
+            Text(String(format: "%02d / %02d", step, stepCount))
+                .kitSans(11, weight: .semibold)
+                .monospacedDigit()
+                .foregroundStyle(Theme.kitSoft)
+                .accessibilityLabel("Step \(step) of \(stepCount)")
+        }
+    }
+}
+
+/// The instruction over a question ("Type the missing word", "True or false?").
+private struct FeedPracticeInstruction: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .kitSans(15)
+            .foregroundStyle(Theme.kitSoft)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// The word, cloze or sentence asked, in the serif display sized by its length.
+private struct FeedPracticeDisplay: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .kitDisplay(Layout.displaySize(for: text))
+            .foregroundStyle(Theme.kitInk)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// The kit's feedback block: the verdict line, the right answer in display type, the note.
+private struct FeedPracticeFeedback: View {
+    let label: String
+    let isCorrect: Bool
+    var answer: String? = nil
+    var detail: String? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Layout.feedbackSpacing) {
+            Text(label)
+                .kitSans(12, weight: .semibold)
+                .foregroundStyle(isCorrect ? Theme.kitSoft : Theme.kitAmberText)
+                .fixedSize(horizontal: false, vertical: true)
+            if let answer, !answer.isEmpty {
+                Text(answer)
+                    .kitDisplay(Layout.feedbackAnswerSize)
+                    .foregroundStyle(Theme.kitForest)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let detail, !detail.isEmpty {
+                Text(detail)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitInk)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(Layout.feedbackPadding)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.kitMint, in: RoundedRectangle(cornerRadius: Layout.feedbackRadius, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - Options
+
+/// A question's options: a row of boxes when every option is short, else ruled rows.
+private struct FeedPracticeOptions: View {
+    let options: [String]
+    /// The learner's pick, nil while unanswered.
+    let chosen: Int?
+    let correctIndex: Int
+    let onAnswer: (Int) -> Void
+
+    private var usesBoxes: Bool {
+        options.count <= Layout.boxMaxCount && options.allSatisfy { $0.count <= Layout.boxMaxCharacters }
+    }
+
+    var body: some View {
+        if usesBoxes {
+            HStack(spacing: Space.sm) { buttons(boxed: true) }
+        } else {
+            VStack(spacing: 0) { buttons(boxed: false) }
+        }
+    }
+
+    private func buttons(boxed: Bool) -> some View {
+        ForEach(Array(options.enumerated()), id: \.offset) { index, option in
+            FeedPracticeOptionButton(
+                letter: Layout.letter(index),
+                text: option,
+                boxed: boxed,
+                state: FeedQuickCheckOptionState.state(option: index, chosen: chosen, correctIndex: correctIndex),
+                isOpen: chosen == nil,
+                action: { onAnswer(index) }
+            )
+        }
+    }
+}
+
+/// One option on paper; once answered the right one turns green, a wrong pick blush, the rest fade.
+private struct FeedPracticeOptionButton: View {
+    let letter: String
+    let text: String
+    let boxed: Bool
+    let state: FeedQuickCheckOptionState
+    let isOpen: Bool
+    let action: () -> Void
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: Layout.boxRadius, style: .continuous)
+    }
+
+    var body: some View {
+        Button(action: action) { label }
+            .buttonStyle(.plain)
+            .disabled(!isOpen)
+            .accessibilityLabel(text)
+            .accessibilityValue(accessibilityValue)
+    }
+
+    @ViewBuilder
+    private var label: some View {
+        if boxed {
+            box
+        } else {
+            row
+        }
+    }
+
+    private var box: some View {
+        ZStack(alignment: .topLeading) {
+            Text(text)
+                .kitDisplay(Layout.boxOptionSize)
+                .foregroundStyle(textColor)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .padding(.horizontal, Space.sm)
+                .frame(maxWidth: .infinity, minHeight: Layout.boxHeight)
+            Text(letter)
+                .kitSans(9, weight: .semibold)
+                .foregroundStyle(Theme.kitSoft)
+                .padding(Layout.boxLetterInset)
+        }
+        .overlay(alignment: .topTrailing) {
+            boxMark
+        }
+        .background(boxFill, in: shape)
+        .overlay(shape.strokeBorder(boxStroke, lineWidth: 1))
+        .contentShape(shape)
+        .opacity(state == .faded ? Layout.fadedOpacity : 1)
+    }
+
+    @ViewBuilder
+    private var boxMark: some View {
+        if let symbol {
+            Image(systemName: symbol)
+                .font(.system(size: Layout.boxMarkSize, weight: .semibold))
+                .foregroundStyle(textColor)
+                .padding(Layout.boxLetterInset)
+        }
+    }
+
+    private var row: some View {
+        HStack(spacing: Space.sm) {
+            Text(letter)
+                .kitSans(11, weight: .semibold)
+                .foregroundStyle(Theme.kitSoft)
+                .frame(width: Layout.rowLetterWidth, alignment: .leading)
+            Text(text)
+                .kitSans(17)
+                .foregroundStyle(textColor)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: Space.sm)
+            rowMark
+        }
+        .padding(.horizontal, Space.sm)
+        .padding(.vertical, Space.sm)
+        .frame(maxWidth: .infinity, minHeight: Layout.rowMinHeight)
+        .background(rowFill, in: shape)
+        .kitRuleBelow()
+        .contentShape(Rectangle())
+        .opacity(state == .faded ? Layout.fadedOpacity : 1)
+    }
+
+    @ViewBuilder
+    private var rowMark: some View {
+        if let symbol {
+            Image(systemName: symbol)
+                .font(.system(size: Layout.radioSize, weight: .semibold))
+                .foregroundStyle(textColor)
+        } else {
+            Circle()
+                .strokeBorder(Theme.kitSoft, lineWidth: 1)
+                .frame(width: Layout.radioSize, height: Layout.radioSize)
+        }
+    }
+
+    private var textColor: Color {
+        switch state {
+        case .correct: return Theme.kitTeal
+        case .wrong: return Theme.kitAmberText
+        case .open, .faded: return Theme.kitInk
+        }
+    }
+
+    private var boxFill: Color {
+        switch state {
+        case .correct: return Theme.kitSelectedFill
+        case .wrong: return Theme.kitBlush
+        case .open, .faded: return Theme.kitMenuPaper.opacity(Layout.openFillOpacity)
+        }
+    }
+
+    private var rowFill: Color {
+        switch state {
+        case .correct: return Theme.kitSelectedFill
+        case .wrong: return Theme.kitBlush
+        case .open, .faded: return Color.clear
+        }
+    }
+
+    private var boxStroke: Color {
+        switch state {
+        case .correct: return Theme.kitSelectedStroke
+        case .wrong: return Theme.kitAmberText.opacity(Layout.strokeOpacity)
+        case .open, .faded: return Theme.kitInk.opacity(Layout.strokeOpacity)
+        }
+    }
+
+    private var symbol: String? {
+        switch state {
+        case .correct: return "checkmark.circle.fill"
+        case .wrong: return "xmark.circle.fill"
+        case .open, .faded: return nil
+        }
+    }
+
+    private var accessibilityValue: String {
+        switch state {
+        case .correct: return "Correct answer"
+        case .wrong: return "Your answer, not right"
+        case .open, .faded: return ""
+        }
+    }
 }
 
 // MARK: - Micro lesson
@@ -85,15 +491,9 @@ struct FeedMicroLessonCard: View {
     private var lesson: FeedMicroLesson? { (model.item(id: item.id) ?? item).microLesson }
 
     var body: some View {
-        ZStack(alignment: .top) {
-            backdrop
+        FeedPaperSheet(insets: insets, onDoubleTap: onDoubleTap) {
             if let lesson {
-                ViewThatFits(in: .vertical) {
-                    padded(lesson)
-                        .frame(maxHeight: .infinity, alignment: .top)
-                    ScrollView(.vertical) { padded(lesson) }
-                        .scrollIndicators(.hidden)
-                }
+                content(lesson)
             }
         }
         .onChange(of: lesson?.exampleReadingAid) { _, _ in revealedReading = nil }
@@ -115,55 +515,29 @@ struct FeedMicroLessonCard: View {
         }
     }
 
-    private var backdrop: some View {
-        // Wave 5: the family's ground (mini lesson, word pack or review each have their own).
-        FeedCardGround(family: FeedCardFamily.of(item), variant: FeedCardCover.variant(for: item.id))
-            .contentShape(Rectangle())
-            .onTapGesture(count: 2, perform: onDoubleTap)
-            .accessibilityHidden(true)
-    }
-
-    private func padded(_ lesson: FeedMicroLesson) -> some View {
-        content(lesson)
-            .padding(.leading, Space.lg)
-            .padding(.trailing, Layout.railClearance)
-            .padding(.top, insets.top)
-            .padding(.bottom, insets.bottom)
-    }
-
     private func content(_ lesson: FeedMicroLesson) -> some View {
         let phase = currentPhase(lesson)
         return VStack(alignment: .leading, spacing: Space.lg) {
-            header(lesson)
+            head(lesson, phase: phase)
             FeedMicroRuleCard(lesson: lesson, revealedReading: $revealedReading)
-            if lesson.items.count > 1 {
-                StorySegmentsBar(count: lesson.items.count, current: phase.itemIndex ?? lesson.items.count,
-                                 progress: phaseIsAnswered(phase) ? 1 : 0.35)
-            }
             Spacer(minLength: 0)
             stage(phase, lesson: lesson)
             if !voiceOver && !reduceMotion {
                 Toggle("Auto-advance", isOn: autoAdvance)
-                    .font(.footnote)
-                    .foregroundStyle(.white)
-                    .tint(Theme.feedForest)
+                    .toggleStyle(FeedAutoAdvanceToggleStyle())
                     .accessibilityHint("Continue after showing each answer")
             }
         }
         .disabled(!canProgress)
     }
 
-    private func header(_ lesson: FeedMicroLesson) -> some View {
-        VStack(alignment: .leading, spacing: Space.sm) {
-            FeedKickerChip(item: item, trailing: item.level?.rawValue)
-            Text(lesson.conceptName)
-                .scaledFont(Layout.titleSize, weight: .heavy)
-                .tracking(Layout.titleTracking)
-                .foregroundStyle(.white)
-                .lineLimit(2)
-                .minimumScaleFactor(0.75)
-                .accessibilityAddTraits(.isHeader)
-        }
+    private func head(_ lesson: FeedMicroLesson, phase: FeedMicroLessonPhase) -> some View {
+        let count = lesson.items.count
+        let answered = model.microLessonScore(for: item).answered
+        let step: Int? = count > 1 ? (phase.itemIndex.map { $0 + 1 } ?? count) : nil
+        let fraction = count > 0 ? Double(answered) / Double(count) : 1
+        return FeedPracticeHead(kind: FeedCardFamily.kicker(for: item), topic: lesson.conceptName,
+                                step: step, stepCount: count, fraction: fraction)
     }
 
     @ViewBuilder
@@ -191,31 +565,33 @@ struct FeedMicroLessonCard: View {
             FeedMicroSummaryView(summary: FeedMicroLessonFlow.summary(model.microLessonScore(for: item),
                                                                       conceptName: lesson.conceptName))
             Button("Continue", action: advanceFeed)
-                .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
+                .buttonStyle(KitFilledButtonStyle(fullWidth: true))
         }
     }
 
     private func answered(_ index: Int, lesson: FeedMicroLesson) -> some View {
         let question = lesson.items[index]
         let chosen = model.microLessonChoice(for: item, itemIndex: index)
-        return VStack(alignment: .leading, spacing: Space.md) {
+        return VStack(alignment: .leading, spacing: Space.lg) {
             if let prompt = question.typed {
                 FeedTypedRecallView(prompt: prompt, answer: model.microLessonTypedAnswer(for: item, itemIndex: index),
                                     onSubmit: { _ in })
             } else {
                 FeedMicroQuestionView(question: question, chosen: chosen, onAnswer: { _ in })
                 if let chosen {
-                    FeedMicroVerdictView(verdict: FeedMicroLessonFlow.verdict(for: question, chosen: chosen))
+                    FeedMicroVerdictView(verdict: FeedMicroLessonFlow.verdict(for: question, chosen: chosen),
+                                         answer: rightOption(of: question))
                 }
             }
-            HStack {
-                Spacer(minLength: 0)
-                Button(FeedMicroLessonFlow.continueLabel(after: index, itemCount: lesson.items.count)) {
-                    finishAnswer(index, lesson: lesson)
-                }
-                .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
+            Button(FeedMicroLessonFlow.continueLabel(after: index, itemCount: lesson.items.count)) {
+                finishAnswer(index, lesson: lesson)
             }
+            .buttonStyle(KitFilledButtonStyle(fullWidth: true))
         }
+    }
+
+    private func rightOption(of question: FeedMicroItem) -> String? {
+        question.options.indices.contains(question.correctIndex) ? question.options[question.correctIndex] : nil
     }
 
     private func commitAnswer(_ index: Int, record: () -> Void) {
@@ -242,10 +618,23 @@ struct FeedMicroLessonCard: View {
         let answered = Set(lesson.items.indices.filter { model.isMicroLessonItemAnswered(item, itemIndex: $0) })
         return FeedMicroLessonFlow.phase(itemCount: lesson.items.count, answered: answered, advanced: progression.advanced)
     }
+}
 
-    private func phaseIsAnswered(_ phase: FeedMicroLessonPhase) -> Bool {
-        if case .answered = phase { return true }
-        return false
+/// The learner's auto-advance preference as a quiet "Auto on" / "Auto off" mark at the foot of the sheet.
+private struct FeedAutoAdvanceToggleStyle: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        Button {
+            configuration.isOn.toggle()
+        } label: {
+            Label(configuration.isOn ? "Auto on" : "Auto off", systemImage: "equal")
+                .kitSans(11)
+                .foregroundStyle(Theme.kitSoft)
+                .frame(minHeight: Theme.minimumHitTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Auto-advance")
+        .accessibilityValue(configuration.isOn ? "On" : "Off")
     }
 }
 
@@ -257,7 +646,7 @@ private struct FeedReadingReveal: Equatable {
     let targetLanguage: String
 }
 
-/// The concept's rule and its one worked example, in a glass card.
+/// The concept's rule and its one worked example, on the sheet above a hairline.
 private struct FeedMicroRuleCard: View {
     let lesson: FeedMicroLesson
     @Binding var revealedReading: FeedReadingReveal?
@@ -273,43 +662,55 @@ private struct FeedMicroRuleCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.md) {
-            Label {
-                Text(lesson.rule)
-                    .scaledFont(Layout.ruleSize, weight: .semibold)
-                    .foregroundStyle(.white)
-                    .fixedSize(horizontal: false, vertical: true)
-            } icon: {
-                Image(systemName: "lightbulb.fill")
-                    .foregroundStyle(Theme.warningText)
-            }
+            rule
             if let source = lesson.exampleFrench, !source.isEmpty {
-                let presentation = lesson.readingPresentation(in: store)
-                VStack(alignment: .leading, spacing: Space.xs) {
-                    Text(source)
-                        .scaledSerifDisplay(Layout.exampleSize, weight: .semibold)
-                        .foregroundStyle(Theme.primaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if presentation != .unavailable, let reveal = currentReveal {
-                        let isRevealed = revealedReading == reveal
-                        FeedExampleReadingAid(presentation: presentation, revealed: isRevealed) {
-                            revealedReading = isRevealed ? nil : reveal
-                        }
-                    }
-                    if let english = lesson.exampleEnglish, !english.isEmpty {
-                        Text(english)
-                            .scaledFont(14)
-                            .foregroundStyle(.white.opacity(0.7))
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .accessibilityElement(children: presentation == .unavailable ? .combine : .contain)
-                .onChange(of: presentation) { _, _ in revealedReading = nil }
+                example(source)
             }
         }
-        .padding(Space.lg)
+        .padding(.bottom, Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+        .kitRuleBelow()
         .onChange(of: currentReveal) { _, _ in revealedReading = nil }
+    }
+
+    private var rule: some View {
+        Label {
+            Text(lesson.rule)
+                .kitSans(17, weight: .medium)
+                .foregroundStyle(Theme.kitInk)
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "lightbulb")
+                .foregroundStyle(Theme.kitMoss)
+        }
+    }
+
+    private func example(_ source: String) -> some View {
+        let presentation = lesson.readingPresentation(in: store)
+        return VStack(alignment: .leading, spacing: Space.xs) {
+            Text(source)
+                .kitDisplay(Layout.exampleSize)
+                .foregroundStyle(Theme.kitInk)
+                .fixedSize(horizontal: false, vertical: true)
+            if presentation != .unavailable, let reveal = currentReveal {
+                readingAid(presentation, reveal: reveal)
+            }
+            if let english = lesson.exampleEnglish, !english.isEmpty {
+                Text(english)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: presentation == .unavailable ? .combine : .contain)
+        .onChange(of: presentation) { _, _ in revealedReading = nil }
+    }
+
+    private func readingAid(_ presentation: ScriptReadingAidPresentation, reveal: FeedReadingReveal) -> some View {
+        let isRevealed = revealedReading == reveal
+        return FeedExampleReadingAid(presentation: presentation, revealed: isRevealed) {
+            revealedReading = isRevealed ? nil : reveal
+        }
     }
 }
 
@@ -322,15 +723,16 @@ private struct FeedExampleReadingAid: View {
     var body: some View {
         if let reading = presentation.visibleReading(revealed: revealed) {
             Text(reading)
-                .scaledFont(14)
-                .foregroundStyle(.white.opacity(0.8))
+                .kitSans(14)
+                .foregroundStyle(Theme.kitSoft)
                 .fixedSize(horizontal: false, vertical: true)
         }
         if case .faded = presentation {
             Button(revealed ? "Hide reading" : "Show reading", action: onToggle)
                 .buttonStyle(.plain)
-                .scaledFont(14, weight: .semibold)
-                .foregroundStyle(Theme.primaryText)
+                .kitSans(14, weight: .semibold)
+                .foregroundStyle(Theme.kitTeal)
+                .frame(minHeight: Theme.minimumHitTarget)
         }
     }
 }
@@ -343,129 +745,27 @@ private struct FeedMicroQuestionView: View {
     let onAnswer: (Int) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.md) {
-            Text(question.prompt)
-                .scaledFont(16, weight: .semibold)
-                .foregroundStyle(.white.opacity(0.8))
-                .fixedSize(horizontal: false, vertical: true)
-            if !question.statement.isEmpty {
-                Text(question.statement)
-                    .scaledFont(Layout.statementSize, weight: .bold)
-                    .foregroundStyle(.white)
-                    .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: Space.lg) {
+            if question.statement.isEmpty {
+                FeedPracticeDisplay(text: question.prompt)
+            } else {
+                FeedPracticeInstruction(text: question.prompt)
+                FeedPracticeDisplay(text: question.statement)
             }
-            options
-        }
-    }
-
-    @ViewBuilder
-    private var options: some View {
-        if question.kind == .trueFalse {
-            HStack(spacing: Space.md) { optionButtons }
-        } else {
-            VStack(spacing: Space.sm) { optionButtons }
-        }
-    }
-
-    private var optionButtons: some View {
-        ForEach(Array(question.options.enumerated()), id: \.offset) { index, option in
-            FeedMicroOptionButton(
-                text: option,
-                state: FeedQuickCheckOptionState.state(option: index, chosen: chosen, correctIndex: question.correctIndex),
-                isOpen: chosen == nil,
-                action: { onAnswer(index) }
-            )
+            FeedPracticeOptions(options: question.options, chosen: chosen,
+                                correctIndex: question.correctIndex, onAnswer: onAnswer)
         }
     }
 }
 
-/// A glass option; tinted once answered (the right one green, a wrong pick red).
-private struct FeedMicroOptionButton: View {
-    let text: String
-    let state: FeedQuickCheckOptionState
-    let isOpen: Bool
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: Space.sm) {
-                Text(text)
-                    .scaledFont(16, weight: .semibold)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-                if let symbol {
-                    Image(systemName: symbol).font(.system(size: 18, weight: .bold))
-                }
-            }
-            .foregroundStyle(.white)
-            .padding(.horizontal, Space.lg)
-            .padding(.vertical, Space.sm)
-            .frame(maxWidth: .infinity, minHeight: Layout.optionHeight)
-            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.optionRadius, style: .continuous),
-                          tint: tint, interactive: isOpen)
-            .contentShape(RoundedRectangle(cornerRadius: Layout.optionRadius, style: .continuous))
-            .opacity(state == .faded ? 0.5 : 1)
-        }
-        .buttonStyle(.plain)
-        .disabled(!isOpen)
-        .accessibilityLabel(text)
-        .accessibilityValue(accessibilityValue)
-    }
-
-    private var tint: Color? {
-        switch state {
-        case .correct: return Theme.success
-        case .wrong: return Theme.error
-        case .open, .faded: return nil
-        }
-    }
-
-    private var symbol: String? {
-        switch state {
-        case .correct: return "checkmark.circle.fill"
-        case .wrong: return "xmark.circle.fill"
-        case .open, .faded: return nil
-        }
-    }
-
-    private var accessibilityValue: String {
-        switch state {
-        case .correct: return "Correct answer"
-        case .wrong: return "Your answer, not right"
-        case .open, .faded: return ""
-        }
-    }
-}
-
-/// The inline verdict under an answered item.
+/// The inline verdict under an answered item, in the kit's feedback block.
 private struct FeedMicroVerdictView: View {
     let verdict: FeedMicroVerdict
+    /// The right answer, shown large under the verdict line.
+    var answer: String? = nil
 
     var body: some View {
-        HStack(alignment: .top, spacing: Space.md) {
-            Image(systemName: verdict.isCorrect ? "sparkles" : "arrow.uturn.backward.circle.fill")
-                .font(.system(size: 20, weight: .bold))
-                .foregroundStyle(verdict.isCorrect ? Theme.successText : Theme.errorText)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Space.xs) {
-                Text(verdict.title)
-                    .scaledFont(16, weight: .bold)
-                    .foregroundStyle(.white)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let detail = verdict.detail {
-                    Text(detail)
-                        .scaledFont(14)
-                        .foregroundStyle(.white.opacity(0.8))
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(Space.lg)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous),
-                      tint: (verdict.isCorrect ? Theme.success : Theme.error).opacity(0.35))
-        .accessibilityElement(children: .combine)
+        FeedPracticeFeedback(label: verdict.title, isCorrect: verdict.isCorrect, answer: answer, detail: verdict.detail)
     }
 }
 
@@ -484,45 +784,54 @@ struct FeedTypedRecallView: View {
     private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.md) {
-            Text(FeedMicroLessonFlow.typedInstruction(for: prompt))
-                .scaledFont(16, weight: .semibold)
-                .foregroundStyle(.white.opacity(0.8))
-            Text(prompt.kind == .translation ? prompt.statement : prompt.prompt)
-                .scaledFont(Layout.statementSize, weight: .bold)
-                .foregroundStyle(.white)
-                .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: Space.lg) {
+            FeedPracticeInstruction(text: FeedMicroLessonFlow.typedInstruction(for: prompt))
+            FeedPracticeDisplay(text: prompt.kind == .translation ? prompt.statement : prompt.prompt)
             if prompt.kind == .fillBlank, let hint = prompt.hint, !hint.isEmpty {
                 Text(hint)
-                    .scaledFont(14)
-                    .foregroundStyle(.white.opacity(0.7))
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if let answer {
-                Text("You typed “\(answer.text)”")
-                    .scaledFont(15, weight: .semibold)
-                    .foregroundStyle(.white.opacity(0.85))
-                FeedMicroVerdictView(verdict: FeedMicroLessonFlow.verdict(typed: answer, prompt: prompt))
+                graded(answer)
             } else {
-                HStack(spacing: Space.sm) {
-                    TextField("Type in French", text: $text)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .submitLabel(.done)
-                        .focused($focused)
-                        .onSubmit(submit)
-                        .scaledFont(17, weight: .semibold)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, Space.lg)
-                        .frame(minHeight: Layout.optionHeight)
-                        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.optionRadius, style: .continuous),
-                                      interactive: true)
-                        .accessibilityLabel(FeedMicroLessonFlow.typedInstruction(for: prompt))
-                    Button("Check", action: submit)
-                        .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
-                        .disabled(trimmed.isEmpty)
-                }
+                entry
             }
+        }
+    }
+
+    private func graded(_ answer: FeedTypedAnswer) -> some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            Text("You typed “\(answer.text)”")
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitSoft)
+            FeedMicroVerdictView(verdict: FeedMicroLessonFlow.verdict(typed: answer, prompt: prompt),
+                                 answer: prompt.answer.trimmingCharacters(in: .whitespacesAndNewlines))
+        }
+    }
+
+    private var entry: some View {
+        HStack(spacing: Space.sm) {
+            TextField("Type in French", text: $text)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.done)
+                .focused($focused)
+                .onSubmit(submit)
+                .kitSans(18)
+                .foregroundStyle(Theme.kitInk)
+                .padding(.horizontal, Layout.fieldInset)
+                .frame(minHeight: Layout.fieldMinHeight)
+                .background(Theme.kitMenuPaper,
+                            in: RoundedRectangle(cornerRadius: Layout.fieldRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: Layout.fieldRadius, style: .continuous)
+                    .strokeBorder(Theme.kitBorder, lineWidth: 1))
+                .accessibilityLabel(FeedMicroLessonFlow.typedInstruction(for: prompt))
+            Button("Check", action: submit)
+                .buttonStyle(KitFilledButtonStyle())
+                .disabled(trimmed.isEmpty)
+                .opacity(trimmed.isEmpty ? 0.5 : 1)
         }
     }
 
@@ -543,33 +852,18 @@ struct FeedRecallCheckCard: View {
     let onSubmit: (String) -> Void
 
     var body: some View {
-        ZStack(alignment: .top) {
-            FeedCardGround(family: .check, variant: FeedCardCover.variant(for: item.id))
-                .contentShape(Rectangle())
-                .onTapGesture(count: 2, perform: onDoubleTap)
-                .accessibilityHidden(true)
+        FeedPaperSheet(insets: insets, onDoubleTap: onDoubleTap) {
             VStack(alignment: .leading, spacing: Space.lg) {
-                FeedKickerChip(family: .check)
-                Text(item.title)
-                    .scaledFont(Layout.titleSize, weight: .heavy)
-                    .tracking(Layout.titleTracking)
-                    .foregroundStyle(.white)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.75)
-                    .accessibilityAddTraits(.isHeader)
+                FeedPracticeHead(kind: FeedCardFamily.check.kicker, topic: item.title)
                 if let why = item.why {
                     Text(why)
-                        .scaledFont(14)
-                        .foregroundStyle(.white.opacity(0.6))
+                        .kitSans(14)
+                        .foregroundStyle(Theme.kitSoft)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: Space.md)
                 FeedTypedRecallView(prompt: prompt, answer: answer, onSubmit: onSubmit)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .padding(.leading, Space.lg)
-            .padding(.trailing, Layout.railClearance)
-            .padding(.top, insets.top)
-            .padding(.bottom, insets.bottom)
         }
     }
 }
@@ -589,54 +883,61 @@ struct FeedSayItCard: View {
     let onSay: () -> Void
 
     var body: some View {
-        ZStack(alignment: .top) {
-            FeedCardGround(family: .sayIt, variant: FeedCardCover.variant(for: item.id))
-                .contentShape(Rectangle())
-                .onTapGesture(count: 2, perform: onDoubleTap)
-                .accessibilityHidden(true)
+        FeedPaperSheet(insets: insets, onDoubleTap: onDoubleTap) {
             VStack(alignment: .leading, spacing: Space.lg) {
-                FeedKickerChip(family: .sayIt)
-                Text(sayIt.conceptName)
-                    .scaledFont(17, weight: .semibold)
-                    .foregroundStyle(.white.opacity(0.75))
+                FeedPracticeHead(kind: FeedCardFamily.sayIt.kicker, topic: sayIt.conceptName)
                 Spacer(minLength: Space.md)
-                Text(sayIt.english)
-                    .scaledFont(Layout.featureSize, weight: .heavy)
-                    .foregroundStyle(.white)
-                    .fixedSize(horizontal: false, vertical: true)
-                if isRevealed {
-                    Text(sayIt.line)
-                        .scaledSerifDisplay(Layout.exampleSize, weight: .semibold)
-                        .foregroundStyle(Theme.primaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                } else {
-                    Button(FeedSayItFlow.revealLabel) {
-                        Haptics.tap()
-                        onReveal()
-                    }
-                    .buttonStyle(.okiriGlass)
-                }
-                if let result {
-                    Text(FeedSayItFlow.resultLine(result))
-                        .scaledFont(15, weight: .bold)
-                        .foregroundStyle(result.isMatch ? Theme.successText : Theme.warningText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+                FeedPracticeDisplay(text: sayIt.english)
+                line
+                resultLine
                 Spacer(minLength: Space.md)
-                HStack(spacing: Space.lg) {
-                    GlassCircleButton(systemImage: "mic.fill", accessibilityLabel: FeedSayItFlow.instruction,
-                                      size: Layout.iconSize, tint: Theme.primary, action: onSay)
-                    Text(FeedSayItFlow.instruction)
-                        .scaledFont(15, weight: .semibold)
-                        .foregroundStyle(.white.opacity(0.8))
-                        .accessibilityHidden(true)
-                }
+                micRow
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .padding(.leading, Space.lg)
-            .padding(.trailing, Layout.railClearance)
-            .padding(.top, insets.top)
-            .padding(.bottom, insets.bottom)
+        }
+    }
+
+    @ViewBuilder
+    private var line: some View {
+        if isRevealed {
+            Text(sayIt.line)
+                .kitDisplay(Layout.exampleSize)
+                .foregroundStyle(Theme.kitTeal)
+                .fixedSize(horizontal: false, vertical: true)
+        } else {
+            Button(FeedSayItFlow.revealLabel) {
+                Haptics.tap()
+                onReveal()
+            }
+            .buttonStyle(KitOutlineButtonStyle())
+        }
+    }
+
+    @ViewBuilder
+    private var resultLine: some View {
+        if let result {
+            Text(FeedSayItFlow.resultLine(result))
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(result.isMatch ? Theme.kitTeal : Theme.kitAmberText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var micRow: some View {
+        HStack(spacing: Space.lg) {
+            Button(action: onSay) {
+                Image(systemName: "mic.fill")
+                    .font(.system(size: Layout.micGlyph, weight: .semibold))
+                    .foregroundStyle(Color.white)
+                    .frame(width: Layout.micSize, height: Layout.micSize)
+                    .background(Theme.kitTeal, in: Circle())
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(FeedSayItFlow.instruction)
+            Text(FeedSayItFlow.instruction)
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitSoft)
+                .accessibilityHidden(true)
         }
     }
 }
@@ -647,22 +948,24 @@ private struct FeedMicroSummaryView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            Label(summary.title, systemImage: summary.systemImage)
-                .scaledFont(22, weight: .heavy)
-                .foregroundStyle(.white)
+            Image(systemName: summary.systemImage)
+                .font(.system(size: Layout.glyphSize, weight: .semibold))
+                .foregroundStyle(Theme.kitMoss)
+                .accessibilityHidden(true)
+            Text(summary.title)
+                .kitDisplay(Layout.titleSize)
+                .foregroundStyle(Theme.kitInk)
+                .fixedSize(horizontal: false, vertical: true)
             Text(summary.detail)
-                .scaledFont(15)
-                .foregroundStyle(.white.opacity(0.8))
+                .kitSans(17)
+                .foregroundStyle(Theme.kitInk)
                 .fixedSize(horizontal: false, vertical: true)
             Text("Swipe up to keep going.")
-                .scaledFont(13, weight: .semibold)
-                .foregroundStyle(.white.opacity(0.6))
+                .kitSans(13, weight: .semibold)
+                .foregroundStyle(Theme.kitSoft)
                 .padding(.top, Space.xs)
         }
-        .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous),
-                      tint: Theme.secondary.opacity(0.35))
         .accessibilityElement(children: .combine)
     }
 }
@@ -681,14 +984,9 @@ struct FeedProgressCard: View {
     @State private var appeared = false
 
     var body: some View {
-        ZStack {
-            backdrop
+        FeedPaperSheet(insets: insets, onDoubleTap: onDoubleTap) {
             if let progress = item.progress {
                 content(progress)
-                    .padding(.leading, Space.lg)
-                    .padding(.trailing, Layout.railClearance)
-                    .padding(.top, insets.top)
-                    .padding(.bottom, insets.bottom)
             }
         }
         .onAppear {
@@ -698,63 +996,41 @@ struct FeedProgressCard: View {
         }
     }
 
-    private var tint: Color {
-        guard let moment = item.progress?.moment else { return Theme.indigo }
-        switch moment {
-        case .levelUp: return Theme.primary
-        case .conceptMastered: return Theme.secondary
-        case .conceptSlipping: return Theme.warning
-        case .week: return Theme.indigo
-        }
-    }
-
-    private var backdrop: some View {
-        ZStack {
-            FeedCardGround(family: .progress, variant: FeedCardCover.variant(for: item.id), showsSymbol: false)
-            RadialGradient(colors: [tint.opacity(0.55), .clear], center: .center, startRadius: 0, endRadius: 420)
-        }
-        .contentShape(Rectangle())
-        .onTapGesture(count: 2, perform: onDoubleTap)
-        .accessibilityHidden(true)
-    }
-
     private func content(_ progress: FeedProgress) -> some View {
         VStack(alignment: .leading, spacing: Space.lg) {
-            Spacer(minLength: 0)
+            FeedPracticeHead(kind: FeedCardFamily.progress.kicker, topic: progress.headline)
+            Spacer(minLength: Space.md)
             emblem(progress)
                 .scaleEffect(appeared ? 1 : Layout.appearScale)
                 .opacity(appeared ? 1 : 0)
             VStack(alignment: .leading, spacing: Space.sm) {
-                GlassPill(tint: tint) {
-                    Image(systemName: progress.systemImage)
-                    Text(progress.headline)
-                }
-                .accessibilityElement(children: .combine)
                 Text(progress.featureLine)
-                    .scaledFont(Layout.featureSize, weight: .heavy)
-                    .tracking(Layout.titleTracking)
-                    .foregroundStyle(.white)
+                    .kitDisplay(Layout.titleSize)
+                    .foregroundStyle(Theme.kitInk)
                     .lineLimit(3)
                     .minimumScaleFactor(0.7)
                     .accessibilityAddTraits(.isHeader)
                 Text(progress.detail)
-                    .scaledFont(17, weight: .medium)
-                    .foregroundStyle(.white.opacity(0.8))
+                    .kitSans(17)
+                    .foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if progress.offersPath, let onOpenPath {
-                Button {
-                    Haptics.tap()
-                    onOpenPath()
-                } label: {
-                    Label("See your path", systemImage: "map.fill")
-                }
-                .buttonStyle(.okiriGlass)
-                .accessibilityHint("Opens Learn")
+                pathButton(onOpenPath)
             }
-            Spacer(minLength: 0)
+            Spacer(minLength: Space.md)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func pathButton(_ onOpenPath: @escaping () -> Void) -> some View {
+        Button {
+            Haptics.tap()
+            onOpenPath()
+        } label: {
+            Label("See your path", systemImage: "map")
+        }
+        .buttonStyle(KitOutlineButtonStyle())
+        .accessibilityHint("Opens Learn")
     }
 
     private func reachedLevel(_ progress: FeedProgress) -> CEFRLevel? {
@@ -765,22 +1041,97 @@ struct FeedProgressCard: View {
     @ViewBuilder
     private func emblem(_ progress: FeedProgress) -> some View {
         if let level = reachedLevel(progress) {
-            ProgressRing(fraction: 1, lineWidth: Layout.ringLine, color: tint) {
+            FeedPaperRing(fraction: 1) {
                 Text(level.rawValue)
-                    .scaledFont(26, weight: .heavy)
-                    .foregroundStyle(.white)
+                    .kitDisplay(26)
+                    .foregroundStyle(Theme.kitInk)
             }
-            .padding(Layout.ringLine)
-            .frame(width: Layout.iconSize, height: Layout.iconSize)
-            .glassSurface(in: Circle(), tint: tint.opacity(0.3))
+            .frame(width: Layout.ringSize, height: Layout.ringSize)
             .accessibilityHidden(true)
         } else {
             Image(systemName: progress.systemImage)
-                .font(.system(size: Layout.iconGlyph, weight: .bold))
-                .foregroundStyle(.white)
-                .frame(width: Layout.iconSize, height: Layout.iconSize)
-                .glassSurface(in: Circle(), tint: tint.opacity(0.3))
+                .font(.system(size: Layout.glyphSize, weight: .semibold))
+                .foregroundStyle(Theme.kitMoss)
                 .accessibilityHidden(true)
+        }
+    }
+}
+
+/// A ring on paper that fills clockwise from the top: moss on the hairline colour.
+private struct FeedPaperRing<Label: View>: View {
+    let fraction: Double
+    @ViewBuilder var label: () -> Label
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .stroke(Theme.kitRule, lineWidth: Layout.ringLine)
+            Circle()
+                .trim(from: 0, to: CGFloat(min(max(fraction, 0), 1)))
+                .stroke(Theme.kitMoss, style: StrokeStyle(lineWidth: Layout.ringLine, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            label()
+        }
+        .padding(Layout.ringLine / 2)
+    }
+}
+
+// MARK: - Quick check
+
+/// A word the learner saved or met, with three meanings to choose from.
+struct FeedQuickCheckCard: View {
+    let item: FeedItem
+    let chosen: Int?
+    let insets: FeedChromeInsets
+    let onDoubleTap: () -> Void
+    let onAnswer: (Int) -> Void
+
+    var body: some View {
+        FeedPaperSheet(insets: insets, onDoubleTap: onDoubleTap) {
+            if let check = item.quickCheck {
+                content(check)
+            }
+        }
+    }
+
+    private func content(_ check: FeedQuickCheck) -> some View {
+        VStack(alignment: .leading, spacing: Space.lg) {
+            FeedPracticeHead(kind: FeedCardFamily.kicker(for: item))
+            Spacer(minLength: Space.md)
+            prompt(check)
+            Spacer(minLength: Space.md)
+            FeedPracticeOptions(options: check.options, chosen: chosen,
+                                correctIndex: check.correctIndex, onAnswer: onAnswer)
+            result(check)
+        }
+    }
+
+    private func prompt(_ check: FeedQuickCheck) -> some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            FeedPracticeInstruction(text: "What does this mean?")
+            Text(check.french)
+                .kitDisplay(Layout.displaySize(for: check.french))
+                .foregroundStyle(Theme.kitInk)
+                .lineLimit(2)
+                .minimumScaleFactor(0.6)
+            if let why = item.why {
+                Text(why)
+                    .kitSans(14)
+                    .foregroundStyle(Theme.kitSoft)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func result(_ check: FeedQuickCheck) -> some View {
+        if let chosen, check.options.indices.contains(check.correctIndex) {
+            if check.isCorrect(chosen) {
+                FeedPracticeFeedback(label: "That's it. Nicely remembered.", isCorrect: true,
+                                     answer: check.options[check.correctIndex])
+            } else {
+                FeedPracticeFeedback(label: "It means", isCorrect: false,
+                                     answer: check.options[check.correctIndex])
+            }
         }
     }
 }

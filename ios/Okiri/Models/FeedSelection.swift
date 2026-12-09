@@ -171,6 +171,9 @@ nonisolated struct FeedSelectionScope: Hashable, Sendable {
     private struct Saved: Codable {
         var selection = FeedSelection()
         var positions: [String: FeedSelectionPosition] = [:]
+        /// Native kit (session F3): "Show again later" requests by item id. Optional so records
+        /// written before it existed still decode.
+        var showAgain: [String: FeedShowAgainRequest]? = nil
     }
 
     private func read(_ defaults: UserDefaults) -> Saved {
@@ -181,5 +184,72 @@ nonisolated struct FeedSelectionScope: Hashable, Sendable {
 
     private func write(_ value: Saved, defaults: UserDefaults) {
         if let data = try? JSONEncoder().encode(value) { defaults.set(data, forKey: key) }
+    }
+}
+
+// MARK: - Show again later (native kit, session F3)
+
+/// One post the learner asked to see again later. It is a request, not a save and not a follow:
+/// it names the exact material (item, asset and clip window) so only that showing can answer it.
+nonisolated struct FeedShowAgainRequest: Codable, Equatable, Sendable {
+    let itemID: String
+    let assetID: String?
+    let window: ClipWindow?
+    let title: String
+    let requestedAt: Date
+
+    init(item: FeedItem, now: Date = Date()) {
+        itemID = item.id
+        assetID = item.video?.videoId
+        window = item.playWindow
+        title = item.title
+        requestedAt = now
+    }
+}
+
+/// The requests live with the learner's other feed preferences: per account (or guest) and per
+/// target, never shared with a classroom, and cleared with them (`invalidateOwner`).
+extension FeedSelectionScope {
+    /// Pending requests, oldest first.
+    func showAgainRequests(defaults: UserDefaults = .standard) -> [FeedShowAgainRequest] {
+        (read(defaults).showAgain ?? [:]).values.sorted { $0.requestedAt < $1.requestedAt }
+    }
+
+    func isShowAgainRequested(_ itemID: String, defaults: UserDefaults = .standard) -> Bool {
+        read(defaults).showAgain?[itemID] != nil
+    }
+
+    /// Adds the request, or removes it when the post is already requested. Returns true when the
+    /// post is requested afterwards. The newest `Tuning.feedShowAgainMaxPending` requests are kept.
+    @discardableResult
+    func toggleShowAgain(_ request: FeedShowAgainRequest, defaults: UserDefaults = .standard) -> Bool {
+        var value = read(defaults)
+        var pending = value.showAgain ?? [:]
+        let requested: Bool
+        if pending.removeValue(forKey: request.itemID) == nil {
+            pending[request.itemID] = request
+            let overflow = pending.count - max(1, Tuning.feedShowAgainMaxPending)
+            if overflow > 0 {
+                for stale in pending.values.sorted(by: { $0.requestedAt < $1.requestedAt }).prefix(overflow) {
+                    pending.removeValue(forKey: stale.itemID)
+                }
+            }
+            requested = true
+        } else {
+            requested = false
+        }
+        value.showAgain = pending.isEmpty ? nil : pending
+        write(value, defaults: defaults)
+        return requested
+    }
+
+    /// A qualified showing of the requested material answers the request once.
+    @discardableResult
+    func acknowledgeShowAgain(itemID: String, defaults: UserDefaults = .standard) -> Bool {
+        var value = read(defaults)
+        guard value.showAgain?.removeValue(forKey: itemID) != nil else { return false }
+        if value.showAgain?.isEmpty == true { value.showAgain = nil }
+        write(value, defaults: defaults)
+        return true
     }
 }

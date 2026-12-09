@@ -9,6 +9,10 @@
 //  highlights, songs, or articles at the learner's level). Every string is English UI copy
 //  or the server's own names and titles. Works signed out.
 //
+//  Drawn as the native kit's "Creator catalogue" (design/native-kit/references/navigation/
+//  profiles.jpg): a cover band, the identity row with a Follow pill, Clips / Originals tabs,
+//  and a two-column catalogue on paper.
+//
 
 import Foundation
 import SwiftUI
@@ -71,47 +75,273 @@ private struct SourceArticleRequest: Identifiable {
     let article: NewsArticle
 }
 
-private struct SourceArticleCover: View {
-    let item: FeedItem
-    @State private var displayedPhotoURL: String?
+private enum PageLayout {
+    /// The cover band at the top of the page, from the screen's top edge.
+    static let coverHeight: CGFloat = 178
+    /// The cover's scrim: black at 31% fading to clear by 45% of its height.
+    static let coverScrimOpacity: Double = 0.31
+    static let coverScrimEnd: CGFloat = 0.45
+    static let backGlyph: CGFloat = 17
+    static let backBacking: CGFloat = 34
+    static let backLeading: CGFloat = 6
+    static let identityMinHeight: CGFloat = 74
+    static let identitySpacing: CGFloat = 9
+    static let avatar: CGFloat = 46
+    static let followHeight: CGFloat = 32
+    static let followPadding: CGFloat = 10
+    static let followGlyph: CGFloat = 10
+    static let bioMaxWidth: CGFloat = 325
+    static let bioBottom: CGFloat = 8
+    static let tabSpacing: CGFloat = 21
+    /// The kit draws the tab row 37 pt tall; it keeps the 44 pt hit target here.
+    static let tabHeight: CGFloat = 44
+    static let tabBottom: CGFloat = 10
+    static let tabUnderline: CGFloat = 2
+    static let gridColumnSpacing: CGFloat = 10
+    static let gridRowSpacing: CGFloat = 15
+    static let cellSpacing: CGFloat = 3
+    static let thumbHeight: CGFloat = 134
+    static let thumbRadius: CGFloat = 5
+    static let badgeBottom: CGFloat = 6
+    static let badgeTrailing: CGFloat = 5
+    static let badgeRadius: CGFloat = 3
+    static let badgeOpacity: Double = 0.67
+    static let momentWidth: CGFloat = 165
+    static let articleRowMin: CGFloat = 65
+    static let articleThumb: CGFloat = 46
+    static let articleThumbRadius: CGFloat = 6
+    static let primaryHeight: CGFloat = 48
+    static let primaryRadius: CGFloat = 11
+    static let sectionGap: CGFloat = 22
+    static let saveBacking: CGFloat = 32
+    static let emptyPadding: CGFloat = 15
+}
 
-    var body: some View {
-        let cover = FeedCardCover.of(item)
-        VStack(alignment: .leading, spacing: 4) {
-            Color.clear
-                .aspectRatio(2.2, contentMode: .fit)
-                .overlay { FeedArticleCover(cover: cover, displayedPhotoURL: $displayedPhotoURL) }
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .accessibilityHidden(true)
-            if case .image(let url) = cover, displayedPhotoURL == url,
-               let credit = item.newsCredit?.imageCreditLine ?? item.article?.imageCredit {
-                Text(credit).scaledFont(11).foregroundStyle(Theme.feedInk.opacity(0.72))
-            }
+/// The page's primary action ("Keep watching from here"): a full-width teal button.
+private struct SourcePrimaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .kitSans(15, weight: .semibold)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(Theme.kitMenuPaper)
+            .padding(.horizontal, Space.lg)
+            .frame(maxWidth: .infinity, minHeight: PageLayout.primaryHeight)
+            .background(Theme.kitTeal, in: RoundedRectangle(cornerRadius: PageLayout.primaryRadius, style: .continuous))
+            .opacity(configuration.isPressed ? 0.78 : 1)
+    }
+}
+
+/// "Try again" and "Refresh list": a capsule outlined in ink.
+private struct SourceOutlineButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .kitSans(13, weight: .semibold)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(Theme.kitInk)
+            .padding(.horizontal, Space.lg)
+            .frame(minHeight: Theme.minimumHitTarget)
+            .overlay(Capsule().strokeBorder(Theme.kitInk, lineWidth: KitMetrics.rule))
+            .contentShape(Capsule())
+            .opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}
+
+/// "Show more": a quiet teal text button.
+private struct SourceTextButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .kitSans(14, weight: .semibold)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(Theme.kitTeal)
+            .padding(.horizontal, Space.sm)
+            .frame(minHeight: Theme.minimumHitTarget)
+            .contentShape(Rectangle())
+            .opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}
+
+/// Follow as a pill: filled ink while not following, outlined once following.
+private struct SourceFollowButtonStyle: ButtonStyle {
+    let following: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(following ? Theme.kitInk : Theme.kitPaper)
+            .padding(.horizontal, PageLayout.followPadding)
+            .frame(minHeight: PageLayout.followHeight)
+            .background { pill }
+            .frame(minHeight: Theme.minimumHitTarget)
+            .contentShape(Rectangle())
+            .opacity(configuration.isPressed ? 0.7 : 1)
+    }
+
+    @ViewBuilder
+    private var pill: some View {
+        if following {
+            Capsule().strokeBorder(Theme.kitInk, lineWidth: KitMetrics.rule)
+        } else {
+            Capsule().fill(Theme.kitInk)
         }
     }
 }
 
-private enum PageLayout {
-    static let avatar: CGFloat = 76
-    static let episodeThumbWidth: CGFloat = 148
-    static let momentWidth: CGFloat = 220
-    static let radius: CGFloat = 16
-    static let gridSpacing: CGFloat = 6
+/// One video in the catalogue grid or the moments strip: the thumbnail with its badges, the
+/// title and a meta line. Every string comes from the page model.
+private struct SourceCellLabel: View {
+    let thumbnailURL: URL?
+    /// False under the DEBUG fixture, which never loads network artwork.
+    let loadsImage: Bool
+    let badge: String?
+    let reverse: String?
+    let title: String
+    let meta: String?
+    let preparing: Bool
+    var unboundedTitle = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: PageLayout.cellSpacing) {
+            thumb
+            Text(title)
+                .kitSans(15, weight: .semibold, tight: true)
+                .foregroundStyle(Theme.kitInk)
+                .lineLimit(unboundedTitle ? nil : 2)
+                .multilineTextAlignment(.leading)
+                .padding(.top, 2)
+            if let meta {
+                Text(meta)
+                    .kitSans(11)
+                    .foregroundStyle(Theme.kitSoft)
+                    .lineLimit(unboundedTitle ? nil : 2)
+                    .multilineTextAlignment(.leading)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+
+    private var thumb: some View {
+        Theme.kitFill
+            .frame(maxWidth: .infinity)
+            .frame(height: PageLayout.thumbHeight)
+            .overlay { artwork }
+            .clipShape(RoundedRectangle(cornerRadius: PageLayout.thumbRadius, style: .continuous))
+            .overlay(alignment: .bottomTrailing) { badgeView }
+            .overlay(alignment: .bottomLeading) { reverseView }
+            .overlay { progress }
+    }
+
+    @ViewBuilder
+    private var artwork: some View {
+        if loadsImage {
+            AsyncImage(url: thumbnailURL) { image in
+                image.resizable().scaledToFill()
+            } placeholder: {
+                Theme.kitFill
+            }
+            .accessibilityHidden(true)
+        }
+    }
+
+    @ViewBuilder
+    private var badgeView: some View {
+        if let badge {
+            Text(badge)
+                .kitSans(10, weight: .semibold)
+                .foregroundStyle(.white)
+                .padding(.vertical, 2)
+                .padding(.horizontal, 4)
+                .background(Color.black.opacity(PageLayout.badgeOpacity),
+                            in: RoundedRectangle(cornerRadius: PageLayout.badgeRadius, style: .continuous))
+                .padding(.bottom, PageLayout.badgeBottom)
+                .padding(.trailing, PageLayout.badgeTrailing)
+        }
+    }
+
+    @ViewBuilder
+    private var reverseView: some View {
+        if let reverse {
+            Text(reverse)
+                .kitSans(10, weight: .heavy)
+                .foregroundStyle(.white)
+                .padding(.horizontal, 5)
+                .padding(.vertical, 2)
+                .background(Capsule().fill(Theme.kitForest))
+                .padding(.bottom, PageLayout.badgeBottom)
+                .padding(.leading, PageLayout.badgeTrailing)
+        }
+    }
+
+    @ViewBuilder
+    private var progress: some View {
+        if preparing { ProgressView().tint(.white) }
+    }
 }
 
-private struct SourcePageButtonStyle: ButtonStyle {
-    var selected = false
+/// One article of a publisher's page: a rule, an optional square photo (with its credit while
+/// it shows), the headline, the detail line and a chevron.
+private struct SourceArticleRow: View {
+    let item: FeedItem
+    let detail: String
+    @State private var displayedPhotoURL: String?
 
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.subheadline.weight(.semibold))
-            .multilineTextAlignment(.center)
-            .foregroundStyle(selected ? Theme.feedPaper : Theme.feedForest)
-            .padding(.horizontal, Space.lg)
+    var body: some View {
+        VStack(spacing: 0) {
+            KitRule()
+            HStack(spacing: Space.md) {
+                photo
+                words
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.kitSoft)
+                    .accessibilityHidden(true)
+            }
             .padding(.vertical, Space.sm)
-            .frame(minHeight: Theme.minimumHitTarget)
-            .background(selected ? Theme.feedForest : Theme.feedPeach, in: Capsule())
-            .opacity(configuration.isPressed ? 0.78 : 1)
+            .frame(minHeight: PageLayout.articleRowMin)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+
+    @ViewBuilder
+    private var photo: some View {
+        let cover = FeedCardCover.of(item)
+        if case .image = cover {
+            Color.clear
+                .frame(width: PageLayout.articleThumb, height: PageLayout.articleThumb)
+                .overlay { FeedArticleCover(cover: cover, displayedPhotoURL: $displayedPhotoURL) }
+                .clipShape(RoundedRectangle(cornerRadius: PageLayout.articleThumbRadius, style: .continuous))
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(item.title)
+                .kitSans(15, weight: .semibold, tight: true)
+                .foregroundStyle(Theme.kitInk)
+                .multilineTextAlignment(.leading)
+                .lineLimit(2)
+            if let native = item.nativeHeadline {
+                Text(native)
+                    .kitSans(12)
+                    .foregroundStyle(Theme.kitSoft)
+                    .lineLimit(2)
+            }
+            Text(detail)
+                .kitSans(12)
+                .foregroundStyle(Theme.kitSoft)
+            if let credit = photoCredit {
+                Text(credit)
+                    .kitSans(11)
+                    .foregroundStyle(Theme.kitSoft)
+            }
+        }
+    }
+
+    private var photoCredit: String? {
+        guard case .image(let url) = FeedCardCover.of(item), displayedPhotoURL == url else { return nil }
+        return item.newsCredit?.imageCreditLine ?? item.article?.imageCredit
     }
 }
 
@@ -219,30 +449,10 @@ struct SourcePageView: View {
 
     var body: some View {
         NavigationStack {
-            ZStack {
-                Theme.feedPaper.ignoresSafeArea()
-                if !hostIsCurrent {
-                    noticeText("This source page isn't available here.")
-                } else if activeContext == context {
-                    content
-                } else {
-                    loadingIndicator("Loading the page")
-                }
-            }
-            .navigationTitle(request.ref.name)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Theme.feedPaper, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.light, for: .navigationBar)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(action: close) {
-                        Image(systemName: "xmark")
-                    }
-                    .accessibilityLabel("Close")
-                    .keyboardShortcut(.cancelAction)
-                }
-            }
+            pageSurface
+                .navigationTitle(request.ref.name)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar(.hidden, for: .navigationBar)
         }
         .task(id: context) { [context] in await load(context) }
         .onChange(of: hostIsCurrent) { _, current in
@@ -283,129 +493,287 @@ struct SourcePageView: View {
         }
     }
 
+    /// The paper page. The light scheme is set here, inside the stack, so the player and reader
+    /// covers presented from `body` keep the scheme they had before.
+    private var pageSurface: some View {
+        ZStack(alignment: .topLeading) {
+            Theme.kitPaper.ignoresSafeArea()
+            stateView
+            closeButton
+        }
+        .foregroundStyle(Theme.kitInk)
+        .environment(\.colorScheme, .light)
+    }
+
+    @ViewBuilder
+    private var stateView: some View {
+        if !hostIsCurrent {
+            statusPage { unavailableView("This source page isn't available here.", retry: false) }
+        } else if activeContext == context {
+            content
+        } else {
+            statusPage { pageLoading }
+        }
+    }
+
+    /// Back to where the page was opened from: a white chevron over the cover, inside the safe area.
+    private var closeButton: some View {
+        Button(action: close) {
+            Image(systemName: "chevron.left")
+                .font(.system(size: PageLayout.backGlyph, weight: .semibold))
+                .foregroundStyle(.white)
+                .shadow(color: .black.opacity(0.45), radius: 2, y: 1)
+                .frame(width: PageLayout.backBacking, height: PageLayout.backBacking)
+                // A soft disc keeps the chevron legible once the cover has scrolled away.
+                .background(Circle().fill(Color.black.opacity(0.2)))
+                .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Close")
+        .keyboardShortcut(.cancelAction)
+        .padding(.leading, PageLayout.backLeading)
+    }
+
+    /// The cover band over a loading or unavailable page.
+    private func statusPage<Inner: View>(@ViewBuilder _ inner: () -> Inner) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            cover(nil)
+            inner()
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        }
+        .ignoresSafeArea(edges: .top)
+    }
+
+    private var pageLoading: some View {
+        loadingIndicator("Loading the page")
+            .frame(maxWidth: .infinity)
+            .padding(.top, Space.xxl)
+    }
+
     @ViewBuilder
     private var content: some View {
         switch phase {
         case .loading:
-            loadingIndicator("Loading the page")
+            statusPage { pageLoading }
         case .message(let text, let retry):
-            VStack(spacing: Space.md) {
-                Image(systemName: "rectangle.stack.badge.minus")
-                    .font(.system(size: 34, weight: .semibold))
-                    .foregroundStyle(Theme.feedInk.opacity(0.72))
-                Text(text)
-                    .scaledFont(16, weight: .semibold)
-                    .foregroundStyle(Theme.feedInk.opacity(0.84))
-                    .multilineTextAlignment(.center)
-                if retry {
-                    Button("Try again") {
-                        Task { await load(context) }
-                    }
-                    .buttonStyle(SourcePageButtonStyle())
-                }
-            }
-            .padding(Space.xl)
+            statusPage { unavailableView(text, retry: retry) }
         case .page(let page):
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: Space.section) {
-                    header(page)
-                    if let resume = page.resume { resumeCard(resume, page: page) }
-                    if let text = page.notice { noticeText(text) }
-                    let tabs = CatalogueTab.allCases.filter { tab in page.sections.contains(where: tab.includes) }
-                    if tabs.count > 1 { catalogueTabs(tabs).id("catalogue-tabs") }
-                    let sections = tabs.count > 1 ? page.sections.filter(selectedTab.includes) : page.sections
-                    ForEach(sections) { section in
-                        sectionView(section, page: page)
-                            .id(section.id)
-                    }
-                    moreRow(page)
-                }
-                .scrollTargetLayout()
-                .padding(.horizontal, Space.lg)
-                .padding(.bottom, Space.section)
-            }
-            .scrollPosition(id: $visibleSection)
-            .accessibilityIdentifier("discovery-source-page")
+            pageScroll(page)
         }
     }
 
-    private func catalogueTabs(_ tabs: [CatalogueTab]) -> some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.xs))
-            : AnyLayout(HStackLayout(spacing: Space.sm))
-        return layout {
-            ForEach(tabs, id: \.self) { tab in
-                Button(tab.rawValue) {
-                    guard tab != selectedTab else { return }
-                    tabPositions[selectedTab] = visibleSection
-                    selectedTab = tab
-                    visibleSection = tabPositions[tab] ?? "catalogue-tabs"
+    private func pageScroll(_ page: SourcePageModel) -> some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0) {
+                header(page)
+                if let resume = page.resume {
+                    resumeBlock(resume, page: page)
+                        .padding(.horizontal, KitMetrics.pageMargin)
+                        .padding(.bottom, Space.lg)
                 }
-                .buttonStyle(SourcePageButtonStyle(selected: selectedTab == tab))
-                .accessibilityAddTraits(selectedTab == tab ? .isSelected : [])
+                if let text = page.notice {
+                    noticeText(text)
+                        .padding(.horizontal, KitMetrics.pageMargin)
+                        .padding(.bottom, Space.md)
+                }
+                catalogue(page)
+                moreRow(page)
+                    .padding(.horizontal, KitMetrics.pageMargin)
+            }
+            .scrollTargetLayout()
+            .padding(.bottom, Space.section)
+        }
+        .scrollPosition(id: $visibleSection)
+        .accessibilityIdentifier("discovery-source-page")
+        .ignoresSafeArea(edges: .top)
+    }
+
+    @ViewBuilder
+    private func catalogue(_ page: SourcePageModel) -> some View {
+        let tabs = CatalogueTab.allCases.filter { tab in page.sections.contains(where: tab.includes) }
+        if tabs.count > 1 {
+            catalogueTabs(tabs)
+                .padding(.horizontal, KitMetrics.pageMargin)
+                .padding(.bottom, PageLayout.tabBottom)
+                .id("catalogue-tabs")
+        }
+        let sections = tabs.count > 1 ? page.sections.filter(selectedTab.includes) : page.sections
+        ForEach(sections) { section in
+            sectionView(section, page: page)
+                .padding(.bottom, PageLayout.sectionGap)
+                .id(section.id)
+        }
+    }
+
+    // MARK: Tabs
+
+    private func catalogueTabs(_ tabs: [CatalogueTab]) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: PageLayout.tabSpacing) {
+                ForEach(tabs, id: \.self) { tab in
+                    tabButton(tab)
+                }
             }
         }
+        .background(alignment: .bottom) { KitRule() }
+    }
+
+    private func tabButton(_ tab: CatalogueTab) -> some View {
+        let selected = selectedTab == tab
+        return Button {
+            select(tab)
+        } label: {
+            Text(tab.rawValue)
+                .kitSans(13, weight: selected ? .semibold : .regular)
+                .foregroundStyle(selected ? Theme.kitInk : Theme.kitSoft)
+                .frame(minHeight: PageLayout.tabHeight)
+                .overlay(alignment: .bottom) { tabUnderline(selected) }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    @ViewBuilder
+    private func tabUnderline(_ selected: Bool) -> some View {
+        if selected {
+            Rectangle()
+                .fill(Theme.kitAmber)
+                .frame(height: PageLayout.tabUnderline)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private func select(_ tab: CatalogueTab) {
+        guard tab != selectedTab else { return }
+        tabPositions[selectedTab] = visibleSection
+        selectedTab = tab
+        visibleSection = tabPositions[tab] ?? "catalogue-tabs"
     }
 
     // MARK: Header
 
     private func header(_ page: SourcePageModel) -> some View {
-        let h = page.header
-        let following = isFollowing(page)
-        return VStack(alignment: .leading, spacing: Space.md) {
-            if page.ref.kind == .video, !isFixture,
-               let artwork = page.allEntries.lazy.compactMap(\.thumbnailURL).first {
-                thumbnail(artwork, width: nil, aspect: 2.4)
-            }
-            HStack(alignment: .center, spacing: Space.md) {
-                avatar(h)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(h.name)
-                        .scaledFont(22, weight: .heavy)
-                        .foregroundStyle(Theme.feedInk)
-                        .lineLimit(2)
-                    Text(h.platformLabel)
-                        .scaledFont(14, weight: .semibold)
-                        .foregroundStyle(Theme.feedInk.opacity(0.84))
-                    if let followers = h.followersText {
-                        Text(followers)
-                            .scaledFont(13)
-                            .foregroundStyle(Theme.feedInk.opacity(0.72))
-                    }
-                }
-                Spacer(minLength: 0)
-            }
-            if let covers = h.coversText {
-                Text(covers)
-                    .scaledFont(15)
-                    .foregroundStyle(Theme.feedInk.opacity(0.84))
-            }
-            let actions = typeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.xs))
-                : AnyLayout(HStackLayout(spacing: Space.sm))
-            actions {
-                if let level = h.levelText { chip(level, symbol: "chart.bar.fill") }
-                if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
-                if page.eligibleFollowHandle != nil {
-                    Button {
-                        Haptics.select()
-                        toggleFollow(page)
-                    } label: {
-                        Text(following ? "Following" : "Follow")
-                    }
-                    .buttonStyle(SourcePageButtonStyle(selected: following))
-                    .accessibilityLabel(following ? "Unfollow \(h.name)" : "Follow \(h.name)")
+        VStack(alignment: .leading, spacing: 0) {
+            cover(coverArtwork(page))
+            VStack(alignment: .leading, spacing: 0) {
+                identityRow(page)
+                headerDetails(page.header)
+                if let followProblem {
+                    noticeText(followProblem)
+                        .padding(.bottom, Space.sm)
                 }
             }
-            if let description = h.description {
-                Text(description)
-                    .scaledFont(14)
-                    .foregroundStyle(Theme.feedInk.opacity(0.72))
-                    .lineLimit(3)
-            }
-            if let followProblem { noticeText(followProblem) }
+            .padding(.horizontal, KitMetrics.pageMargin)
+            .padding(.bottom, Space.sm)
         }
-        .padding(.top, Space.md)
+    }
+
+    /// The cover's picture: a channel's first item thumbnail, blown up; none for other sources.
+    private func coverArtwork(_ page: SourcePageModel) -> URL? {
+        guard page.ref.kind == .video, !isFixture else { return nil }
+        return page.allEntries.lazy.compactMap(\.thumbnailURL).first
+    }
+
+    private func cover(_ artwork: URL?) -> some View {
+        Theme.kitForest
+            .frame(maxWidth: .infinity)
+            .frame(height: PageLayout.coverHeight)
+            .overlay { coverImage(artwork) }
+            .overlay { coverScrim }
+            .clipped()
+            .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private func coverImage(_ url: URL?) -> some View {
+        if let url {
+            AsyncImage(url: url) { image in
+                image.resizable().scaledToFill()
+            } placeholder: {
+                Theme.kitForest
+            }
+        }
+    }
+
+    private var coverScrim: some View {
+        LinearGradient(
+            stops: [.init(color: Color.black.opacity(PageLayout.coverScrimOpacity), location: 0),
+                    .init(color: .clear, location: PageLayout.coverScrimEnd)],
+            startPoint: .top, endPoint: .bottom)
+    }
+
+    private func identityRow(_ page: SourcePageModel) -> some View {
+        let h = page.header
+        return HStack(alignment: .center, spacing: PageLayout.identitySpacing) {
+            avatar(h)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(h.name)
+                    .kitSans(24, weight: .semibold, tight: true)
+                    .foregroundStyle(Theme.kitInk)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                    .accessibilityAddTraits(.isHeader)
+                Text(secondaryLine(h))
+                    .kitSans(12)
+                    .foregroundStyle(Theme.kitSoft)
+            }
+            Spacer(minLength: 0)
+            if page.eligibleFollowHandle != nil {
+                followButton(page)
+            }
+        }
+        .frame(minHeight: PageLayout.identityMinHeight)
+    }
+
+    /// Under the name: the platform, and the follower count when the server gave one.
+    private func secondaryLine(_ h: SourcePageHeader) -> String {
+        [h.platformLabel, h.followersText].compactMap { $0 }.joined(separator: " · ")
+    }
+
+    @ViewBuilder
+    private func headerDetails(_ h: SourcePageHeader) -> some View {
+        if let description = h.description {
+            Text(description)
+                .kitSans(13)
+                .foregroundStyle(Theme.kitSoft)
+                .lineLimit(3)
+                .frame(maxWidth: PageLayout.bioMaxWidth, alignment: .leading)
+                .padding(.bottom, PageLayout.bioBottom)
+        }
+        let facts = [h.coversText, h.levelText].compactMap { $0 }
+        if !facts.isEmpty {
+            Text(facts.joined(separator: " · "))
+                .kitSans(12)
+                .foregroundStyle(Theme.kitSoft)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, PageLayout.bioBottom)
+        }
+    }
+
+    private func followButton(_ page: SourcePageModel) -> some View {
+        let following = isFollowing(page)
+        let name = page.header.name
+        return Button {
+            Haptics.select()
+            toggleFollow(page)
+        } label: {
+            followLabel(following)
+        }
+        .buttonStyle(SourceFollowButtonStyle(following: following))
+        .fixedSize()
+        .accessibilityLabel(following ? "Unfollow \(name)" : "Follow \(name)")
+    }
+
+    private func followLabel(_ following: Bool) -> some View {
+        HStack(spacing: 4) {
+            if !following {
+                Image(systemName: "plus")
+                    .font(.system(size: PageLayout.followGlyph, weight: .bold))
+            }
+            Text(following ? "Following" : "Follow")
+                .kitSans(12, weight: .semibold)
+        }
     }
 
     private func isFollowing(_ page: SourcePageModel) -> Bool {
@@ -464,119 +832,167 @@ struct SourcePageView: View {
         }
     }
 
+    /// The first letter of the source's name in italic serif on clay.
     private func monogram(_ h: SourcePageHeader) -> some View {
-        Text(h.monogram)
-            .font(.system(size: PageLayout.avatar * 0.4, weight: .heavy, design: .rounded))
-            .foregroundStyle(.white)
+        Text(String(h.monogram.prefix(1)))
+            .kitDisplay(26, italic: true)
+            .foregroundStyle(Theme.kitCream)
+            .minimumScaleFactor(0.5)
+            .lineLimit(1)
             .frame(width: PageLayout.avatar, height: PageLayout.avatar)
-            .background(Circle().fill(Theme.feedForest))
+            .background(Circle().fill(Theme.kitClay))
             .accessibilityHidden(true)
-    }
-
-    private func chip(_ text: String, symbol: String) -> some View {
-        Label(text, systemImage: symbol)
-            .scaledFont(13, weight: .bold)
-            .foregroundStyle(Theme.feedInk)
-            .padding(.horizontal, Space.md)
-            .padding(.vertical, 6)
-            .background(Theme.feedPeach, in: Capsule())
     }
 
     private func noticeText(_ text: String) -> some View {
         Text(text)
-            .scaledFont(14)
-            .foregroundStyle(Theme.feedInk.opacity(0.72))
+            .kitSans(13)
+            .foregroundStyle(Theme.kitSoft)
             .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func emptyText(_ text: String) -> some View {
+        Text(text)
+            .kitSans(12)
+            .foregroundStyle(Theme.kitSoft)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.vertical, PageLayout.emptyPadding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func unavailableView(_ text: String, retry: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Image(systemName: "rectangle.stack.badge.minus")
+                .font(.system(size: 23, weight: .semibold))
+                .foregroundStyle(Theme.kitSoft)
+                .accessibilityHidden(true)
+            Text("Source unavailable")
+                .kitSans(24, weight: .semibold, tight: true)
+                .foregroundStyle(Theme.kitInk)
+                .accessibilityAddTraits(.isHeader)
+                .padding(.top, Space.md)
+                .padding(.bottom, 5)
+            Text(text)
+                .kitSans(15)
+                .foregroundStyle(Theme.kitSoft)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, Space.lg)
+            if retry {
+                Button("Try again") {
+                    Task { await load(context) }
+                }
+                .buttonStyle(SourceOutlineButtonStyle())
+            }
+        }
+        .padding(.vertical, Space.xxl)
+        .padding(.horizontal, Space.xl)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: Keep watching
 
-    private func resumeCard(_ resume: SourcePageResume, page: SourcePageModel) -> some View {
-        Button {
-            play(page.playTarget(for: resume))
-        } label: {
-            HStack(spacing: Space.md) {
-                thumbnail(resume.thumbnailURL, width: 112, aspect: 16.0 / 9.0)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(resume.heading)
-                        .scaledFont(15, weight: .semibold)
-                        .foregroundStyle(Theme.feedInk)
-                        .lineLimit(2)
-                        .multilineTextAlignment(.leading)
-                    Label(resume.action, systemImage: "play.fill")
-                        .scaledFont(14, weight: .bold)
-                        .foregroundStyle(Theme.feedForest)
-                }
-                Spacer(minLength: 0)
+    private func resumeBlock(_ resume: SourcePageResume, page: SourcePageModel) -> some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text(resume.heading)
+                .kitSans(13)
+                .foregroundStyle(Theme.kitSoft)
+                .lineLimit(2)
+            Button {
+                play(page.playTarget(for: resume))
+            } label: {
+                Label(resume.action, systemImage: "play.fill")
             }
-            .padding(Space.md)
-            .background(Theme.feedForest.opacity(0.08), in: RoundedRectangle(cornerRadius: PageLayout.radius))
-            .contentShape(Rectangle())
+            .buttonStyle(SourcePrimaryButtonStyle())
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
     }
 
     // MARK: Sections
 
-    @ViewBuilder
     private func sectionView(_ section: SourcePageSection, page: SourcePageModel) -> some View {
-        VStack(alignment: .leading, spacing: Space.md) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             Text(section.title)
-                .scaledFont(20, weight: .heavy)
-                .foregroundStyle(Theme.feedInk)
+                .kitSans(15, weight: .semibold, tight: true)
+                .foregroundStyle(Theme.kitInk)
                 .accessibilityAddTraits(.isHeader)
-            switch section.style {
-            case .grid:
-                let columns = typeSize.isAccessibilitySize ? 2 : 3
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: PageLayout.gridSpacing), count: columns),
-                          spacing: PageLayout.gridSpacing) {
-                    ForEach(section.entries) { entry in
-                        shortTile(entry, page: page)
-                    }
+                .padding(.horizontal, KitMetrics.pageMargin)
+            sectionBody(section, page: page)
+        }
+    }
+
+    @ViewBuilder
+    private func sectionBody(_ section: SourcePageSection, page: SourcePageModel) -> some View {
+        switch section.style {
+        case .grid, .episodes:
+            entryGrid(section.entries, style: section.style, page: page)
+                .padding(.horizontal, KitMetrics.pageMargin)
+        case .moments:
+            momentStrip(section.moments, page: page)
+        case .articles:
+            VStack(spacing: 0) {
+                ForEach(section.articles, id: \.id) { item in
+                    articleRow(item)
                 }
-            case .episodes:
-                VStack(spacing: Space.md) {
-                    ForEach(section.entries) { entry in
-                        episodeRow(entry, page: page)
-                    }
-                }
-            case .moments:
-                ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: Space.md) {
-                        ForEach(section.moments) { moment in
-                            momentCard(moment, page: page)
-                        }
-                    }
-                }
-                .accessibilityIdentifier("discovery-source-moments")
-            case .articles:
-                VStack(spacing: Space.md) {
-                    ForEach(section.articles, id: \.id) { item in
-                        articleRow(item)
-                    }
+            }
+            .padding(.horizontal, KitMetrics.pageMargin)
+        }
+    }
+
+    private var gridColumns: [GridItem] {
+        let item = GridItem(.flexible(), spacing: PageLayout.gridColumnSpacing, alignment: .top)
+        return Array(repeating: item, count: typeSize.isAccessibilitySize ? 1 : 2)
+    }
+
+    private func entryGrid(_ entries: [SourcePageEntry], style: SourcePageSection.Style,
+                           page: SourcePageModel) -> some View {
+        LazyVGrid(columns: gridColumns, alignment: .leading, spacing: PageLayout.gridRowSpacing) {
+            ForEach(entries) { entry in
+                if style == .grid {
+                    shortTile(entry, page: page)
+                } else {
+                    episodeTile(entry, page: page)
                 }
             }
         }
+    }
+
+    private func momentStrip(_ moments: [SourcePageMoment], page: SourcePageModel) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            LazyHStack(alignment: .top, spacing: PageLayout.gridColumnSpacing) {
+                ForEach(moments) { moment in
+                    momentCard(moment, page: page)
+                }
+            }
+            .padding(.horizontal, KitMetrics.pageMargin)
+        }
+        .accessibilityIdentifier("discovery-source-moments")
+    }
+
+    private var reverseText: String {
+        SourcePageText.reverseBadge(native: context.query.nativeCode ?? store.currentLanguagePair.native.code,
+                                    target: language.code)
+    }
+
+    /// A full video's cell: its length, and its level, moments and (podcasts) topic underneath.
+    private func entryLabel(_ entry: SourcePageEntry, page: SourcePageModel) -> some View {
+        SourceCellLabel(thumbnailURL: entry.thumbnailURL, loadsImage: !isFixture,
+                        badge: entry.durationSeconds > 0 ? SourcePageText.duration(entry.durationSeconds) : nil,
+                        reverse: entry.reverse ? reverseText : nil, title: entry.title,
+                        meta: entryMeta(entry, page: page), preparing: preparing == entry.videoId,
+                        unboundedTitle: typeSize.isAccessibilitySize)
+    }
+
+    private func entryMeta(_ entry: SourcePageEntry, page: SourcePageModel) -> String? {
+        var parts: [String] = []
+        if let level = SourcePageText.level(of: entry) { parts.append(level) }
+        if let moments = SourcePageText.moments(entry.moments.count) { parts.append(moments) }
+        if page.layout == .podcast, let topic = entry.topic { parts.append(topic.label) }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
     private func shortTile(_ entry: SourcePageEntry, page: SourcePageModel) -> some View {
         let target = page.originalTarget(for: entry)
         return Button { play(target) } label: {
-            ZStack(alignment: .bottomLeading) {
-                thumbnail(entry.thumbnailURL, width: nil, aspect: 9.0 / 16.0)
-                VStack(alignment: .leading, spacing: 2) {
-                    if let level = SourcePageText.level(of: entry) {
-                        Text(level)
-                            .scaledFont(11, weight: .bold)
-                            .foregroundStyle(.white)
-                            .lineLimit(2)
-                    }
-                    if entry.reverse { reverseBadge }
-                }
-                .padding(6)
-                if preparing == entry.videoId { ProgressView().tint(.white).padding(6) }
-            }
+            entryLabel(entry, page: page)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("discovery-source-entry-\(entry.videoId)")
@@ -585,52 +1001,10 @@ struct SourcePageView: View {
         .overlay(alignment: .topTrailing) { saveVideoButton(target, page: page) }
     }
 
-    private func episodeRow(_ entry: SourcePageEntry, page: SourcePageModel) -> some View {
+    private func episodeTile(_ entry: SourcePageEntry, page: SourcePageModel) -> some View {
         let target = page.originalTarget(for: entry)
         return Button { play(target) } label: {
-            let layout = typeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.sm))
-                : AnyLayout(HStackLayout(alignment: .top, spacing: Space.md))
-            layout {
-                ZStack(alignment: .bottomTrailing) {
-                    thumbnail(entry.thumbnailURL, width: PageLayout.episodeThumbWidth, aspect: 16.0 / 9.0)
-                    Text(SourcePageText.duration(entry.durationSeconds))
-                        .scaledFont(11, weight: .bold)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 5)
-                        .padding(.vertical, 2)
-                        .background(Capsule().fill(Color.black.opacity(0.7)))
-                        .padding(4)
-                }
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(entry.title)
-                        .scaledFont(15, weight: .semibold)
-                        .foregroundStyle(Theme.feedInk)
-                        .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
-                        .multilineTextAlignment(.leading)
-                    HStack(spacing: Space.sm) {
-                        if let level = SourcePageText.level(of: entry) {
-                            Text(level)
-                                .scaledFont(12, weight: .bold)
-                                .foregroundStyle(Theme.feedForest)
-                        }
-                        if let moments = SourcePageText.moments(entry.moments.count) {
-                            Text(moments)
-                                .scaledFont(12, weight: .semibold)
-                                .foregroundStyle(Theme.feedInk.opacity(0.84))
-                        }
-                        if entry.reverse { reverseBadge }
-                    }
-                    if let topic = entry.topic, page.layout == .podcast {
-                        Text(topic.label)
-                            .scaledFont(12)
-                            .foregroundStyle(Theme.feedInk.opacity(0.72))
-                    }
-                }
-                Spacer(minLength: offersVideoSave(target, page: page) ? Theme.minimumHitTarget : 0)
-                if preparing == entry.videoId { ProgressView().tint(Theme.feedInk) }
-            }
-            .contentShape(Rectangle())
+            entryLabel(entry, page: page)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
@@ -638,33 +1012,23 @@ struct SourcePageView: View {
         .overlay(alignment: .topTrailing) { saveVideoButton(target, page: page) }
     }
 
+    /// A moment's cell: the window's length, and "Clip · start–end" with its level underneath.
+    private func momentLabel(_ moment: SourcePageMoment) -> some View {
+        let window = moment.moment
+        var parts = ["Clip · \(SourcePageText.at(window.start))–\(SourcePageText.at(window.end))"]
+        if let level = window.level { parts.append("≈ \(level.rawValue)") }
+        return SourceCellLabel(thumbnailURL: moment.entry.thumbnailURL, loadsImage: !isFixture,
+                               badge: SourcePageText.at(max(0, window.end - window.start)), reverse: nil,
+                               title: moment.entry.title, meta: parts.joined(separator: " · "),
+                               preparing: preparing == moment.entry.videoId,
+                               unboundedTitle: typeSize.isAccessibilitySize)
+            .frame(width: PageLayout.momentWidth)
+    }
+
     private func momentCard(_ moment: SourcePageMoment, page: SourcePageModel) -> some View {
         let target = page.playTarget(for: moment)
         return Button { play(target) } label: {
-            VStack(alignment: .leading, spacing: 6) {
-                ZStack(alignment: .bottomLeading) {
-                    thumbnail(moment.entry.thumbnailURL, width: PageLayout.momentWidth, aspect: 16.0 / 9.0)
-                    Label("\(SourcePageText.at(moment.moment.start))–\(SourcePageText.at(moment.moment.end))",
-                          systemImage: "play.fill")
-                        .scaledFont(11, weight: .bold)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 3)
-                        .background(Capsule().fill(Color.black.opacity(0.7)))
-                        .padding(5)
-                }
-                Text(moment.entry.title)
-                    .scaledFont(13, weight: .semibold)
-                    .foregroundStyle(Theme.feedInk)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-                if let level = moment.moment.level {
-                    Text("≈ \(level.rawValue)")
-                        .scaledFont(12, weight: .bold)
-                        .foregroundStyle(Theme.feedForest)
-                }
-            }
-            .frame(width: PageLayout.momentWidth, alignment: .leading)
+            momentLabel(moment)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
@@ -686,9 +1050,9 @@ struct SourcePageView: View {
             } label: {
                 Image(systemName: saved ? "bookmark.fill" : "bookmark")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.feedForest)
-                    .frame(width: 32, height: 32)
-                    .background(Theme.feedPaper, in: Circle())
+                    .foregroundStyle(Theme.kitInk)
+                    .frame(width: PageLayout.saveBacking, height: PageLayout.saveBacking)
+                    .background(Theme.kitMenuPaper, in: Circle())
                     .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
                     .contentShape(Rectangle())
             }
@@ -722,72 +1086,23 @@ struct SourcePageView: View {
         Button {
             openArticle(item)
         } label: {
-            VStack(alignment: .leading, spacing: 6) {
-                SourceArticleCover(item: item)
-                Text(item.title)
-                    .scaledFont(17, weight: .bold)
-                    .foregroundStyle(Theme.feedInk)
-                    .multilineTextAlignment(.leading)
-                    .lineLimit(3)
-                if let native = item.nativeHeadline {
-                    Text(native)
-                        .scaledFont(14)
-                        .foregroundStyle(Theme.feedInk.opacity(0.84))
-                        .lineLimit(2)
-                }
-                HStack(spacing: Space.sm) {
-                    if let level = item.level {
-                        Text(level.rawValue)
-                            .scaledFont(12, weight: .bold)
-                            .foregroundStyle(Theme.feedForest)
-                    }
-                    Text("Read it in \(language.displayName)")
-                        .scaledFont(12, weight: .semibold)
-                        .foregroundStyle(Theme.feedInk.opacity(0.72))
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(Space.md)
-            .background(Theme.feedForest.opacity(0.08), in: RoundedRectangle(cornerRadius: PageLayout.radius))
-            .contentShape(Rectangle())
+            SourceArticleRow(item: item, detail: articleDetail(item))
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("discovery-source-article-\(item.id)")
     }
 
-    private var reverseBadge: some View {
-        Text(SourcePageText.reverseBadge(native: context.query.nativeCode ?? store.currentLanguagePair.native.code,
-                                         target: language.code))
-            .scaledFont(10, weight: .heavy)
-            .foregroundStyle(.white)
-            .padding(.horizontal, 5)
-            .padding(.vertical, 2)
-            .background(Capsule().fill(Theme.feedForest))
-    }
-
-    private func thumbnail(_ url: URL?, width: CGFloat?, aspect: CGFloat) -> some View {
-        Color.clear
-            .aspectRatio(aspect, contentMode: .fit)
-            .frame(width: width)
-            .overlay {
-                if isFixture {
-                    Theme.feedForest.opacity(0.28)
-                } else {
-                    AsyncImage(url: url) { image in
-                        image.resizable().scaledToFill()
-                    } placeholder: {
-                        Theme.feedForest.opacity(0.28)
-                    }
-                }
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .accessibilityHidden(true)
+    /// "B1 · Read it in French" (the level only when the item has one).
+    private func articleDetail(_ item: FeedItem) -> String {
+        let read = "Read it in \(language.displayName)"
+        guard let level = item.level else { return read }
+        return "\(level.rawValue) · \(read)"
     }
 
     private func loadingIndicator(_ label: String) -> some View {
         ProgressView()
-            .tint(Theme.feedInk)
+            .tint(Theme.kitInk)
             .accessibilityLabel(label)
     }
 
@@ -796,40 +1111,45 @@ struct SourcePageView: View {
         switch appendPhase {
         case .loading:
             loadingIndicator("Loading more")
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, minHeight: Theme.minimumHitTarget)
         case .failed(let query):
             moreButton("Try again", message: "Couldn't load more items.", query: query)
         case .refresh:
             VStack(spacing: Space.sm) {
                 noticeText("This listing has changed. Refresh to see the current items.")
                 Button("Refresh list") { Task { await load(context) } }
-                    .buttonStyle(SourcePageButtonStyle())
+                    .buttonStyle(SourceOutlineButtonStyle())
             }
             .frame(maxWidth: .infinity)
         case .idle:
-            let next = page.continuation.nextQuery(from: context.query)
-            switch page.continuation {
-            case .legacyMore, .more:
-                if let next { moreButton("Show more", query: next) }
-            case .unavailable:
-                if let next { moreButton("Try again", message: "Some items are temporarily unavailable.", query: next) }
-            case .end:
-                if page.sections.isEmpty, page.notice == nil {
-                    noticeText("No published items are available at this level.")
-                } else if !page.sections.isEmpty, page.notice == nil {
-                    noticeText("End of list")
-                }
+            idleMoreRow(page)
+        }
+    }
+
+    @ViewBuilder
+    private func idleMoreRow(_ page: SourcePageModel) -> some View {
+        let next = page.continuation.nextQuery(from: context.query)
+        switch page.continuation {
+        case .legacyMore, .more:
+            if let next { moreButton("Show more", query: next) }
+        case .unavailable:
+            if let next { moreButton("Try again", message: "Some items are temporarily unavailable.", query: next) }
+        case .end:
+            if page.sections.isEmpty, page.notice == nil {
+                emptyText("No published items are available at this level.")
+            } else if !page.sections.isEmpty, page.notice == nil {
+                emptyText("End of list")
             }
         }
     }
 
     private func moreButton(_ title: String, message: String? = nil, query: SourcePageQuery) -> some View {
-        VStack(alignment: .center, spacing: Space.sm) {
+        VStack(alignment: .center, spacing: Space.xs) {
             if let message { noticeText(message) }
             Button(title) {
                 Task { await loadMore(query) }
             }
-            .buttonStyle(SourcePageButtonStyle())
+            .buttonStyle(SourceTextButtonStyle())
         }
         .frame(maxWidth: .infinity)
     }

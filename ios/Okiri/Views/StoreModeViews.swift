@@ -21,8 +21,11 @@ import SwiftUI
 private enum StoreLayout {
     static let titleSize: CGFloat = 17
     static let noteSize: CGFloat = 13
-    static let actionButton: CGFloat = 44
     static let panelSpacing: CGFloat = 10
+    /// The kit's band under the player: its top margin, its spacing and its text links.
+    static let bandTop: CGFloat = 14
+    static let bandSpacing: CGFloat = 6
+    static let linkSize: CGFloat = 13
 }
 
 // MARK: - Watch on YouTube
@@ -31,20 +34,54 @@ private enum StoreLayout {
 struct WatchOnYouTubeButton: View {
     let videoId: String
     let isShort: Bool
+    /// The kit's quiet text link under a feed post's player, instead of the glass button.
+    var asLink = false
 
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         if let url = WatchOnYouTube.url(videoId: videoId, isShort: isShort) {
-            Button {
-                Haptics.tap()
-                openURL(url)
-            } label: {
-                Label(Tuning.storeModeWatchOnYouTubeLabel, systemImage: "play.rectangle.fill")
+            if asLink {
+                Button {
+                    Haptics.tap()
+                    openURL(url)
+                } label: {
+                    StoreModeLinkLabel(text: Tuning.storeModeWatchOnYouTubeLabel, systemImage: "play.rectangle.fill")
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Opens this video on YouTube")
+            } else {
+                Button {
+                    Haptics.tap()
+                    openURL(url)
+                } label: {
+                    Label(Tuning.storeModeWatchOnYouTubeLabel, systemImage: "play.rectangle.fill")
+                }
+                .buttonStyle(.okiriGlass)
+                .accessibilityHint("Opens this video on YouTube")
             }
-            .buttonStyle(.okiriGlass)
-            .accessibilityHint("Opens this video on YouTube")
         }
+    }
+}
+
+/// A text link in the band under a store-mode player: a small glyph and a label, 44 pt tall.
+private struct StoreModeLinkLabel: View {
+    let text: String
+    let systemImage: String
+
+    var body: some View {
+        HStack(spacing: 5) {
+            Image(systemName: systemImage)
+                .font(.system(size: 12, weight: .semibold))
+                .accessibilityHidden(true)
+            Text(text)
+                .kitSans(StoreLayout.linkSize, weight: .semibold)
+                .lineLimit(1)
+        }
+        .foregroundStyle(.white)
+        .shadow(color: FeedPostTone.picture.shadow, radius: 4, y: 1)
+        .frame(minHeight: Theme.minimumHitTarget)
+        .contentShape(Rectangle())
     }
 }
 
@@ -65,8 +102,20 @@ struct StoreModeVideoPage: View {
         GeometryReader { geo in
             content(in: geo.size)
         }
-        .background(Color.black)
+        .background { backdrop }
+        .clipped()
         .environment(\.colorScheme, .dark)
+    }
+
+    /// The kit's wide-post ground: a soft extension of the video's own thumbnail, behind the page.
+    /// Nothing here is in front of YouTube's player.
+    private var backdrop: some View {
+        Color.black
+            .overlay(FeedRemoteImage(urlString: item.video?.thumbnailUrl).blur(radius: KitMetrics.wideBlur))
+            .overlay(Theme.kitWideWash)
+            .overlay(Color.black.opacity(0.2))
+            .clipped()
+            .accessibilityHidden(true)
     }
 
     private func content(in size: CGSize) -> some View {
@@ -76,12 +125,17 @@ struct StoreModeVideoPage: View {
                                              bottomInset: Double(insets.safeBottom))
             : Double(size.height) * 0.5
         let player = StoreModeLayout.playerSize(isShort: isShort, width: Double(size.width), maxHeight: maxHeight)
-        return VStack(spacing: Space.md) {
+        return VStack(alignment: .leading, spacing: 0) {
             Color.clear.frame(height: insets.top)
+                .accessibilityHidden(true)
             playerRect
                 .frame(width: CGFloat(player.width), height: CGFloat(player.height))
-            panel
+                .frame(maxWidth: .infinity)
+            band
             Spacer(minLength: 0)
+            // The kit's deck under the player: the creator's byline with Follow, bookmark and Show again.
+            FeedPostDeck(item: item, model: model, actions: actions)
+                .padding(.bottom, insets.safeBottom + KitMetrics.deckBottom)
         }
         .frame(width: size.width, height: size.height, alignment: .top)
     }
@@ -108,30 +162,24 @@ struct StoreModeVideoPage: View {
         }
     }
 
-    // MARK: Panel
+    // MARK: Band
 
-    private var panel: some View {
-        VStack(alignment: .leading, spacing: StoreLayout.panelSpacing) {
-            HStack(spacing: Space.sm) {
-                FeedCreatorRowView(line: FeedCreatorLine.of(item), family: FeedCardFamily.of(item), onTap: openCreator)
-                ForEach(FeedCardChrome.badges(for: item, nativeCode: model.cardContext.nativeCode,
-                                              targetCode: model.cardContext.targetCode), id: \.self) { badge in
-                    FeedBadgeChip(badge: badge, context: model.cardContext)
-                }
-                Spacer(minLength: 0)
-            }
-            Text(item.title)
-                .scaledFont(StoreLayout.titleSize, weight: .semibold)
-                .foregroundStyle(.white)
-                .lineLimit(2)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityLabel("Title: \(item.title)")
+    /// Under the player: what the post is, its title, the caption note or Okiri's own subtitles, and the links.
+    private var band: some View {
+        VStack(alignment: .leading, spacing: StoreLayout.bandSpacing) {
+            FeedPostKicker(parts: badgeLabels)
+            FeedPostCaption(title: item.title, onTap: { actions.showDetails(item) })
             captions
-            actionRow
+            links
         }
-        .padding(Space.md)
-        .glassSurface(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .padding(.horizontal, Space.md)
+        .padding(.leading, KitMetrics.deckLeading)
+        .padding(.trailing, KitMetrics.deckTrailing)
+        .padding(.top, StoreLayout.bandTop)
+    }
+
+    private var badgeLabels: [String] {
+        FeedCardChrome.badges(for: item, nativeCode: model.cardContext.nativeCode,
+                              targetCode: model.cardContext.targetCode).map { $0.label }
     }
 
     @ViewBuilder
@@ -155,41 +203,20 @@ struct StoreModeVideoPage: View {
         }
     }
 
-    private var actionRow: some View {
-        HStack(spacing: Space.sm) {
-            GlassCircleButton(systemImage: model.isLiked(item) ? "heart.fill" : "heart",
-                              accessibilityLabel: model.isLiked(item) ? "Unlike" : "Like",
-                              size: StoreLayout.actionButton,
-                              foreground: model.isLiked(item) ? Theme.primary : .white) { actions.toggleLike(item) }
-            if FeedChromeRules.allowsSave(item.kind) {
-                GlassCircleButton(systemImage: model.isSaved(item) ? "bookmark.fill" : "bookmark",
-                                  accessibilityLabel: model.isSaved(item) ? "Remove from saved" : "Save",
-                                  size: StoreLayout.actionButton,
-                                  foreground: model.isSaved(item) ? Theme.accent : .white) { actions.toggleSave(item) }
-            }
-            GlassCircleButton(systemImage: "ellipsis", accessibilityLabel: "More about this card",
-                              size: StoreLayout.actionButton) { actions.showDetails(item) }
-            Spacer(minLength: 0)
+    private var links: some View {
+        HStack(spacing: Space.lg) {
             if item.kind == .clip, let video = item.video {
                 Button { actions.openFullVideo(item) } label: {
-                    Label("\(video.fullMinutes) min", systemImage: "play.rectangle.on.rectangle")
+                    StoreModeLinkLabel(text: "Full episode · \(video.fullMinutes) min",
+                                       systemImage: "arrow.up.left.and.arrow.down.right")
                 }
-                .buttonStyle(.okiriGlass)
+                .buttonStyle(.plain)
                 .accessibilityLabel("Full episode, \(video.fullMinutes) minutes")
             }
             if presentation.showsWatchOnYouTube, let video = item.video {
-                WatchOnYouTubeButton(videoId: video.videoId, isShort: video.isShort)
+                WatchOnYouTubeButton(videoId: video.videoId, isShort: video.isShort, asLink: true)
             }
-        }
-    }
-
-    /// The creator's name: its source page when routed, else the details sheet (as on every card).
-    private func openCreator() {
-        if let source = SourceRef.of(item), let open = actions.onOpenSource {
-            Haptics.tap()
-            open(source)
-        } else {
-            actions.showDetails(item)
+            Spacer(minLength: 0)
         }
     }
 }
@@ -228,29 +255,50 @@ struct StoreModeWatchView: View {
 
     var body: some View {
         GeometryReader { geo in
-            VStack(alignment: .leading, spacing: Space.lg) {
+            VStack(alignment: .leading, spacing: 0) {
                 topBar
                 player(width: Double(geo.size.width), height: Double(geo.size.height))
+                    .frame(maxWidth: .infinity)
                 panel
                 Spacer(minLength: 0)
             }
         }
-        .background { Theme.background.ignoresSafeArea() }
+        .background {
+            LinearGradient(colors: [Theme.kitForest, Theme.kitPine], startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+        }
         .environment(\.colorScheme, .dark)
     }
 
+    /// The kit's player header: back, the source's mark and name, the title. Nothing here is over the video.
     private var topBar: some View {
-        HStack(spacing: 12) {
-            GlassCircleButton(systemImage: "chevron.left", accessibilityLabel: "Back") {
+        HStack(spacing: Space.sm) {
+            Button {
                 Haptics.tap(); dismiss()
+            } label: {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
+                    .contentShape(Rectangle())
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(video.title).scaledFont(15, weight: .semibold).foregroundStyle(.white).lineLimit(2)
-                Text(video.channel).font(.caption).foregroundStyle(Theme.textSecondary).lineLimit(1)
+            .buttonStyle(.plain)
+            .accessibilityLabel("Back")
+            FeedCreatorMark(monogram: String(video.channel.prefix(1)), size: 34)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(video.channel)
+                    .kitSans(11, weight: .medium)
+                    .foregroundStyle(Color.white.opacity(0.82))
+                    .lineLimit(1)
+                Text(video.title)
+                    .kitSans(17, weight: .medium, tight: true)
+                    .foregroundStyle(.white)
+                    .lineLimit(2)
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
-        .padding(.horizontal, Space.lg).padding(.top, Space.sm)
+        .padding(.horizontal, Space.sm)
+        .padding(.vertical, Space.sm)
     }
 
     private func player(width: Double, height: Double) -> some View {
@@ -285,17 +333,18 @@ struct StoreModeWatchView: View {
         .accessibilityElement(children: .contain)
     }
 
+    /// Under the player: the note that captions are YouTube's, and the way out to YouTube.
     private var panel: some View {
-        VStack(alignment: .leading, spacing: Space.md) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             Label(Tuning.storeModeYouTubeCaptionsNote, systemImage: "captions.bubble")
                 .scaledFont(StoreLayout.noteSize, weight: .medium)
-                .foregroundStyle(.white.opacity(0.75))
-            WatchOnYouTubeButton(videoId: video.videoId, isShort: false)
+                .foregroundStyle(.white.opacity(0.78))
+            WatchOnYouTubeButton(videoId: video.videoId, isShort: false, asLink: true)
+            KitRule(color: Color.white.opacity(0.18))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Space.md)
-        .glassSurface(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .padding(.horizontal, Space.md)
+        .padding(.horizontal, 22)
+        .padding(.top, Space.xl)
     }
 
     private func next() {

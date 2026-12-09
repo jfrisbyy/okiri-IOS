@@ -8,6 +8,8 @@ short-lived grants if that is ever needed (see docs/speech-worker.md).
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import secrets
 import threading
@@ -165,17 +167,33 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
         return {"job_id": jid, "status": "queued"}
 
     @app.post("/v1/captions/jobs/upload", status_code=202, dependencies=[Depends(auth)])
-    async def caption_job_upload(lang: str = Form(..., pattern=LANG_RE), file: UploadFile = File(...),
+    async def caption_job_upload(response: Response, lang: str = Form(..., pattern=LANG_RE),
+                                 file: UploadFile = File(...),
                                  correct: bool = Form(False), store: bool = Form(False),
                                  source_kind: str = Form("feed_clip"),
                                  source_ref: Optional[str] = Form(None),
                                  licence: Optional[str] = Form(None),
-                                 consent_scope: str = Form("service_only")):
+                                 consent_scope: str = Form("service_only"),
+                                 idempotency_key: str | None = Header(default=None, pattern=r"^[a-f0-9]{64}$")):
         req = dict(lang=lang, correct=correct, store=store, source_kind=source_kind,
                    source_ref=source_ref, licence=licence, consent_scope=consent_scope)
         _validate_job(req)
         data = await read_upload(file)
-        jid = get_store().create_job("caption", lang, {**req, "filename": file.filename})
+        st = get_store()
+        job_input = {**req, "filename": file.filename}
+        if idempotency_key is None:
+            jid = st.create_job("caption", lang, job_input)
+        else:
+            jid = idempotency_key
+            fingerprint = {**req, "audio_sha256": hashlib.sha256(data).hexdigest()}
+            request_digest = hashlib.sha256(json.dumps(fingerprint, sort_keys=True).encode()).hexdigest()
+            try:
+                created, status = st.put_caption_upload(jid, lang, job_input, request_digest)
+            except StoreError as e:
+                raise HTTPException(409, str(e)) from None
+            if not created:
+                response.status_code = 200
+                return {"job_id": jid, "status": status}
         pool.submit(run_caption_job, jid, data, req)
         return {"job_id": jid, "status": "queued"}
 
@@ -184,6 +202,7 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
         job = get_store().get_job(job_id)
         if not job:
             raise HTTPException(404, "no such job")
+        job["input"].pop("request_digest", None)
         return job
 
     # -------------------------------------------------------- live (chunked)

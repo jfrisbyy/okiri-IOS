@@ -1,5 +1,7 @@
 import io
 import time
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 
 import numpy as np
 import pytest
@@ -99,6 +101,35 @@ def test_caption_upload_job_and_store(client):
     assert clip["captions"][0]["kind"] == "asr"
     assert clip["captions"][0]["model_licence"] == "CC-BY-NC-4.0"
 
+
+def test_concurrent_caption_upload_reuses_one_job(client):
+    key = "a" * 64
+    original = wav()
+    barrier = Barrier(2)
+
+    def send(audio, *, filename="a.wav", lang="ln"):
+        return client.post("/v1/captions/jobs/upload",
+                           headers={"Idempotency-Key": key},
+                           files={"file": (filename, audio, "audio/wav")},
+                           data={"lang": lang, "store": "true", "licence": "okiri-consent-v1",
+                                 "consent_scope": "training", "source_kind": "learner_speech"})
+
+    def send_together(filename):
+        barrier.wait(timeout=5)
+        return send(original, filename=filename)
+
+    with ThreadPoolExecutor(max_workers=2) as threads:
+        replies = list(threads.map(send_together, ("original.wav", "retry.wav")))
+    assert sorted(r.status_code for r in replies) == [200, 202]
+    assert {r.json()["job_id"] for r in replies} == {key}
+    assert send(wav(sec=1)).status_code == 409
+    assert send(original, lang="fr").status_code == 409
+
+    job = wait_job(client, key)
+    assert job["status"] == "done"
+    assert "request_digest" not in job["input"]
+    retry = send(original)
+    assert retry.status_code == 200 and retry.json() == {"job_id": key, "status": "done"}
 
 def test_store_needs_licence(client):
     r = client.post("/v1/captions/jobs/upload", files={"file": ("a.wav", wav(), "audio/wav")},

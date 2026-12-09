@@ -472,8 +472,14 @@ struct WatchPlayerView: View {
                     transcriptNotice(title: TranscriptCopy.noCaptionsTitle, message: TranscriptCopy.noCaptionsMessage,
                                      icon: "captions.bubble", retry: nil)
                 case .unavailable(let failure):
-                    transcriptNotice(title: TranscriptCopy.title(failure), message: TranscriptCopy.message(failure),
-                                     icon: icon(for: failure), retry: transcriptRetry(for: failure))
+                    if failure == .noKey, store.guestAccess(on: .video).asksToSignIn {
+                        // A guest: the quiet sign-in line, with no button and nothing presented over the video.
+                        transcriptNotice(title: TranscriptCopy.signedOutTitle, message: TranscriptCopy.signedOutMessage,
+                                         icon: "person.crop.circle.badge.plus", retry: nil)
+                    } else {
+                        transcriptNotice(title: TranscriptCopy.title(failure), message: TranscriptCopy.message(failure),
+                                         icon: icon(for: failure), retry: transcriptRetry(for: failure))
+                    }
                 }
             }
             if showFollowPill {
@@ -569,7 +575,7 @@ struct WatchPlayerView: View {
                     .glassSurface(in: Capsule())
                 }
             }
-            if let footnote = TranscriptCopy.coverageFootnote(coverage) {
+            if let footnote = TranscriptCopy.coverageFootnote(coverage, signedOut: store.guestAccess(on: .video).asksToSignIn) {
                 coverageFootnote(footnote, coverage: coverage)
             }
             if let provenance = TranscriptCopy.originFootnote(transcript.origin) {
@@ -1512,7 +1518,8 @@ struct WordCaptureSheet: View {
                     if selection != nil {
                         Text("A reviewed meaning is unavailable.").font(.footnote).foregroundStyle(Theme.textSecondary)
                     } else {
-                        LookupUnavailableView(failure: failure, accent: accent, onRetry: { attempt += 1 })
+                        // Opened from a video: a guest gets the quiet sign-in line (the YouTube rule).
+                        LookupUnavailableView(failure: failure, accent: accent, onRetry: { attempt += 1 }, surface: .video)
                     }
                 }
 

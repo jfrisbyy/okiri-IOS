@@ -130,3 +130,73 @@ nonisolated enum FeatureGate {
         }
     }
 }
+
+// MARK: - Guests and the sign-in call to action (store phase B)
+
+/// What a surface shows for a feature that needs a signed-in session (every AI and translation call goes through a
+/// key proxy that checks the session token, so a guest's request is never sent).
+nonisolated enum GuestAccess: Equatable, Hashable, Sendable {
+    /// Signed in, or the build has no backend at all (the surface keeps its own "unavailable" copy).
+    case open
+    /// A guest on a card or a screen: say what signing in opens, with a "Sign in" button.
+    case signInPrompt
+    /// A guest on a video surface: one quiet line, no button and nothing presented (the YouTube rule above).
+    case signInHint
+
+    var asksToSignIn: Bool { self != .open }
+}
+
+nonisolated extension FeatureGate {
+    /// The guest answer for a feature that needs a session. Independent of the paywall switch: this is not a
+    /// paywall, it is the reason the request cannot be sent.
+    static func guestAccess(isGuest: Bool, surface: GateSurface,
+                            backendAvailable: Bool = ProxyClient.isAvailable) -> GuestAccess {
+        guard isGuest, backendAvailable else { return .open }
+        return surface == .video ? .signInHint : .signInPrompt
+    }
+}
+
+/// The English copy of the sign-in call to action a guest sees in place of a failed AI call. It never says a
+/// feature is missing from the build: the feature is there, it needs a free account.
+nonisolated enum GuestAccessCopy {
+    static let button = "Sign in"
+    static let buttonHint = "Opens sign-in. Your progress on this device comes with you."
+
+    static func title(_ feature: PaidFeature) -> String {
+        switch feature {
+        case .kiri: return "Sign in to talk with Kiri"
+        case .scenes: return "Sign in to build new guides"
+        case .speaking: return "Sign in for speaking feedback"
+        case .tapToLearn: return "Sign in to look up words"
+        case .translation: return "Sign in to translate"
+        case .personalRewrite: return "Sign in to make it yours"
+        case .lessons: return "Sign in for new lessons"
+        case .reviews: return "Sign in to review"
+        case .repeatLevelCheck: return "Sign in to check your level"
+        }
+    }
+
+    /// What signing in opens, for a card or a screen (shown above the button).
+    static func message(_ feature: PaidFeature) -> String {
+        "\(what(feature)) A free account turns this on, and what you've done on this device comes with you."
+    }
+
+    /// One line for a video surface or a notice row: no button follows it.
+    static func hint(_ feature: PaidFeature) -> String {
+        "\(what(feature)) Sign in from your profile to turn this on."
+    }
+
+    private static func what(_ feature: PaidFeature) -> String {
+        switch feature {
+        case .kiri: return "Live conversation and hints come from Okiri's AI tutor, which needs an account."
+        case .scenes: return "New guides are written for you by Okiri's AI tutor, which needs an account."
+        case .speaking: return "Speech recognition and feedback on what you say need an account."
+        case .tapToLearn: return "Word meanings are looked up for your account."
+        case .translation: return "Translations are made for your account."
+        case .personalRewrite: return "Rewrites are made for your account."
+        case .lessons: return "New lessons are written for your account."
+        case .reviews: return "Your review queue is kept with your account."
+        case .repeatLevelCheck: return "Level checks are kept with your account."
+        }
+    }
+}

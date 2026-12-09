@@ -111,7 +111,7 @@ username or password to enter. (If the owner chooses a hidden review login inste
 >
 > **No account needed to start.** On first launch choose "English", then "French". The app opens on the For you feed as a guest.
 >
-> **Sign in (needed for the AI features):** tap the person icon at the top right → "Open profile" → "Create an account or sign in", then "Continue with Apple" with any Apple ID (or Google). There is no email or password login, so there is no demo account. The app also offers an account after about a minute of scrolling ("Create an account to save your progress"; "Not now" dismisses it). Everything is free in this version: there are no in-app purchases.
+> **Sign in (needed for the AI features):** tap the person icon at the top right → "Open profile" → "Create an account or sign in", then "Continue with Apple" with any Apple ID (or Google). There is no email or password login, so there is no demo account. The app also offers an account after about a minute of scrolling ("Create an account to save your progress"; "Not now" dismisses it). Everything is free in this version: there are no in-app purchases. As a guest, Talk, speaking feedback, new guides and word lookups show "Sign in to …" with a "Sign in" button; on video screens this is one line of text with no button, and nothing is ever shown over a video.
 >
 > **Where to find things:**
 > - Feed: swipe up. Tap a word in the subtitles of a video, or in an article, to see its meaning, hear it and save it.
@@ -130,10 +130,11 @@ username or password to enter. (If the owner chooses a hidden review login inste
 
 ### 5.3 Before pressing Submit
 
-- **Phase B must have landed:** today a guest who opens Talk, a scene card, Speak or "Say it" gets "Live AI
-  features aren't available in this build" (`TalkSupport.swift:36,48`), which reads as a broken app (2.1). The fix
-  (a sign-in call to action through `FeatureGate`, scene and Say-it cards not composed for guests) waits for the
-  integrated main. Re-read §5.2 against that build.
+- **Phase B, guest surfaces (done on `claude/p24-store`, 9 Dec):** a guest who opens Talk, Speak, a guide, a word
+  lookup or caption translation now gets a sign-in call to action (`FeatureGate.guestAccess`, `GuestSignInCard`)
+  instead of "… isn't available in this build". Still open until "R6 landed": scene and Say-it cards are still
+  composed for guests (the `FeedModel.swift` edit); they show the sign-in line when used. Re-read §5.2 against the
+  submitted build, and check on a device that the "Sign in" button opens the account sheet from Talk and Speak.
 
 - The AI features the notes mention must work: the OpenRouter balance funded and the keys rotated (plan §3
   blocker 1), ElevenLabs reachable, and no kill switch or budget cap that would turn them off during review.

@@ -509,7 +509,11 @@ struct FeedShadowingSheet: View {
             }
             .accessibilityElement(children: .combine)
         case .notice(let text):
-            FeedShadowingNoticeCard(title: nil, message: text, onOpenSettings: nil)
+            // A guest's recording was never transcribed (no session): say what signing in opens.
+            FeedShadowingNoticeCard(title: nil,
+                                    message: text == TalkServiceFailure.noKey.message && store.guestAccess(on: .card).asksToSignIn
+                                        ? GuestAccessCopy.hint(.speaking) : text,
+                                    onOpenSettings: nil)
         }
     }
 

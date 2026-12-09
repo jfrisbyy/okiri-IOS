@@ -21,9 +21,10 @@ Legend: ✅ done · 🟡 done on `claude/p24-store`, waiting to land/deploy · �
 | A11 | No "Okiri Beta / thank you for testing" copy | 🟡 9 Dec | `PaywallPolicy.planLine`, `EntitlementPlan.displayName` read "Okiri" |
 | A12 | Screenshot pipeline (6.9" iPhone, light + dark) | ✅ 9 Dec | Run 48361722690: 8 screens × 2 at 1320×2868. Fix-ups and review notes in `ios/tools/screenshots/README.md` |
 | A13 | Binary secret scan tool | 🟡 9 Dec | `ios/tools/ipa_secret_scan.py` (self-test passes; flags the leaked `expo/dist` keys) |
-| A14 | Guests get a sign-in call to action, not "not available in this build" (Talk, Speak, Kiri, scenes, glosses, caption translate) | ⛔ Phase B | Waits for "R6 landed" (hot files) |
-| A15 | Guest feed fallback: retry feed v2, then a bundled starter set | ⛔ Phase B | Waits for "R6 landed" |
-| A16 | Screenshots captured from the integrated main | ⛔ Phase B | Run A12 on main after R6 |
+| A14 | Guests get a sign-in call to action, not "not available in this build" (Talk, Speak, Kiri, guides, glosses, caption translate, video search, natural voice) | 🟡 9 Dec | `FeatureGate.guestAccess` + `GuestAccessCopy` (pure, tested in `FeatureGateTests`), `GuestSignInCard` in `AccountPromptSheet.swift`. A button on cards and screens; one quiet line and no sheet on video surfaces (the YouTube rule). Views are not compiled by the Linux harness: needs a macOS build (A16 run) and a device check |
+| A14b | Scene and Say-it cards are not composed for guests | ⛔ waits for "R6 landed" | The one `FeedModel.swift` edit (hot file). Until then a guest who uses such a card gets the sign-in line |
+| A15 | Guest feed fallback: retry feed v2, then a bundled starter set | 🟡 9 Dec | `PoolFeedService.poolFirst` (`guestRetries`, `hasSession`, `guestStarter`), `GuestFeedFallback`; tests in `PoolFeedTests`. A guest never takes the direct path (it needs a session), gets one more ask after a timeout, network error or 5xx, then Okiri's own bundled cards with an honest notice; the pool rests 30 s, not 5 min. The starter set bundles no third-party video data and no dated news (see the status board) |
+| A16 | Screenshots captured from the integrated main | ⛔ after R6 | Run A12 on main after R6. Note: a guest's word sheet opened from a video now shows the sign-in line; capture `03-word-tap` signed in, or from the reader (on-device translation) |
 | A17 | Declared Age Range check (age assurance) | later | Not needed for an 18+ statement; recommended for Texas/Utah rules. Touches AppStore.swift |
 | A18 | Commit `Package.resolved` (pin supabase-swift) | later | Needs an Xcode resolve; `ios/.gitignore` excludes it today |
 

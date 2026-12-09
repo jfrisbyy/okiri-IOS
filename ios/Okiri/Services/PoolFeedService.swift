@@ -124,8 +124,13 @@ nonisolated final class PoolFeedCircuit: @unchecked Sendable {
     }
 
     func failed(at now: Date) {
+        failed(at: now, restFor: retryAfter)
+    }
+
+    /// A failure with its own rest (a guest's shorter one: `Tuning.feedPoolGuestRetryAfterSeconds`).
+    func failed(at now: Date, restFor seconds: Double) {
         lock.lock(); defer { lock.unlock() }
-        openUntil = now.addingTimeInterval(retryAfter)
+        openUntil = now.addingTimeInterval(max(0, seconds))
     }
 
     func succeeded() {
@@ -451,8 +456,11 @@ nonisolated enum PoolFeedService {
     /// The live fetch: the pool, then the direct path or the curated stand-ins.
     static let live: @Sendable (FeedSourceRequest) async -> FeedSourceBatch = poolFirst(
         transport: SupabasePoolFeedTransport(), circuit: .shared,
+        guestRetries: Tuning.feedPoolGuestRetries,
+        hasSession: { await SupabaseManager.accessToken() != nil },
         direct: { await FeedSourceService.fetch($0) },
-        curated: { await FeedSourceService.curatedBatch($0) })
+        curated: { await FeedSourceService.curatedBatch($0) },
+        guestStarter: { GuestFeedFallback.starterBatch($0, failure: $1) })
 
     /// A fetch that asks the pool first when the request carries a pool request
     /// (`FeedSourceRequest.pool`) and falls back otherwise. A fallback batch carries
@@ -462,18 +470,44 @@ nonisolated enum PoolFeedService {
                           tree: FeedTopicTree = .bundled,
                           enabled: Bool = Tuning.feedPoolEnabled,
                           directFallback: Bool = Tuning.feedDirectYouTubeFallback,
+                          guestRetries: Int = 0,
+                          hasSession: @escaping @Sendable () async -> Bool = { true },
                           direct: @escaping @Sendable (FeedSourceRequest) async -> FeedSourceBatch,
                           curated: @escaping @Sendable (FeedSourceRequest) async -> FeedSourceBatch,
+                          guestStarter: (@Sendable (FeedSourceRequest, PoolFetchFailure) async -> FeedSourceBatch)? = nil,
                           clock: @escaping @Sendable () -> Date = { Date() }) -> @Sendable (FeedSourceRequest) async -> FeedSourceBatch {
         { request in
+            // A guest has no session, and the direct path's key proxies need one: asking them would only
+            // answer "no key". A guest gets the pool again, then the bundled starter set (`GuestFeedFallback`).
+            let starter = await hasSession() ? nil : guestStarter
             @Sendable func fallback(_ failure: PoolFetchFailure) async -> FeedSourceBatch {
-                var batch = directFallback ? await direct(directRequest(request)) : await curated(request)
+                var batch: FeedSourceBatch
+                if let starter {
+                    batch = await starter(request, failure)
+                } else {
+                    batch = directFallback ? await direct(directRequest(request)) : await curated(request)
+                }
                 batch.poolFailure = failure
                 return batch
+            }
+            /// Rest the pool after a failure: the usual rest, or the short one for a guest (the pool is all they have).
+            @Sendable func rest() {
+                if starter != nil {
+                    circuit.failed(at: clock(), restFor: Tuning.feedPoolGuestRetryAfterSeconds)
+                } else {
+                    circuit.failed(at: clock())
+                }
             }
             guard enabled, var wire = request.pool else { return await fallback(.disabled) }
             guard circuit.allows(clock()) else { return await fallback(.skipped) }
             var answer = await transport.fetch(wire)
+            if starter != nil {
+                var retriesLeft = max(0, guestRetries)
+                while retriesLeft > 0, case .failed(let failure) = answer, GuestFeedFallback.isTransient(failure) {
+                    retriesLeft -= 1
+                    answer = await transport.fetch(wire)
+                }
+            }
             // FE-15: a starter set not curated yet answers empty; ask once more as an ordinary
             // request instead of resting the pool on a learner's very first page.
             if wire.starter, case .response(let response) = answer,
@@ -484,17 +518,17 @@ nonisolated enum PoolFeedService {
             }
             switch answer {
             case .failed(let failure):
-                circuit.failed(at: clock())
+                rest()
                 return await fallback(failure)
             case .response(let response):
                 guard let page = PoolFeedDecoding.page(response, request: wire, language: request.language, tree: tree) else {
-                    circuit.failed(at: clock())
+                    rest()
                     return await fallback(.invalidResponse)
                 }
                 guard !page.items.isEmpty else {
                     // A first page with nothing: the pool is not stocked for this learner yet.
                     // A later empty page only means it ran dry; the current path tops it up.
-                    if request.page == 0 { circuit.failed(at: clock()) }
+                    if request.page == 0 { rest() }
                     return await fallback(.emptyFirstPage)
                 }
                 circuit.succeeded()
@@ -513,6 +547,42 @@ nonisolated enum PoolFeedService {
         if direct.chartTokens.isEmpty { direct.page = 0 }
         direct.pool = nil
         return direct
+    }
+}
+
+// MARK: - Guest fallback (store phase B)
+
+/// What a learner with no account gets when the pool cannot answer. The direct path is closed to a guest (its
+/// key proxies need a session), so the order is: the pool, the pool once more on a passing failure, then the
+/// bundled starter set.
+///
+/// The starter set is what ships in the app: Okiri's own cards (Today, mini lessons, quick checks and speaking
+/// prompts from `FoundationContent.json`, which the feed model composes with or without content cards) plus the
+/// verified curated videos in `WatchCatalog` (none yet). It deliberately bundles no third-party video metadata
+/// and no dated news: stored YouTube data goes stale and is not ours to ship, and old news reads as broken.
+nonisolated enum GuestFeedFallback {
+    /// Whether asking again at once can plausibly succeed (a slow or dropped request, a server error).
+    static func isTransient(_ failure: PoolFetchFailure) -> Bool {
+        switch failure {
+        case .timedOut, .network: return true
+        case .http(let code): return code >= 500
+        case .notConfigured, .invalidResponse, .emptyFirstPage, .skipped, .disabled: return false
+        }
+    }
+
+    /// The reason the feed gives for the missing live cards: never "no key", which reads as a broken build.
+    static func mediaFailure(for failure: PoolFetchFailure) -> MediaServiceFailure {
+        failure == .network ? .offline : .serviceError
+    }
+
+    /// The bundled content cards for a page (the first page only), with an honest reason for what is missing.
+    static func starterBatch(_ request: FeedSourceRequest, failure: PoolFetchFailure) -> FeedSourceBatch {
+        var batch = FeedSourceBatch()
+        let allowsVideo = request.includes(.short) || request.includes(.clip)
+        if allowsVideo { batch.videoFailure = mediaFailure(for: failure) }
+        let videos = allowsVideo && request.page == 0 ? FeedSourceService.curatedVideoItems(language: request.language) : []
+        batch.items = FeedSourceService.deduplicated(videos.filter { request.includes($0.kind) })
+        return batch
     }
 }
 

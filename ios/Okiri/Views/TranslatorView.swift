@@ -63,7 +63,8 @@ struct TranslatorView: View {
                     case .translated(let text):
                         outputCard(text)
                     case .failed(let failure):
-                        LookupUnavailableView(failure: failure, accent: Theme.secondary, onRetry: { Task { await translate() } })
+                        LookupUnavailableView(failure: failure, accent: Theme.secondary, onRetry: { Task { await translate() } },
+                                              feature: .translation)
                     }
                 }
                 .padding(.horizontal, 18).padding(.top, 8).padding(.bottom, 48)

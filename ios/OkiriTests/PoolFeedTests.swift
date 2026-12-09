@@ -357,6 +357,94 @@ struct PoolFeedTests {
         #expect(batch.chartTokens.isEmpty)
     }
 
+    // MARK: Guest fallback (store phase B)
+
+    /// A guest's source: no session, one retry, the bundled starter set; the direct and curated paths are logged.
+    private func guestSource(_ transport: StubPoolTransport, circuit: PoolFeedCircuit, clock: StubClock, log: FallbackLog,
+                             signedIn: Bool = false) throws -> @Sendable (FeedSourceRequest) async -> FeedSourceBatch {
+        PoolFeedService.poolFirst(
+            transport: transport, circuit: circuit, tree: try tree(), enabled: true, directFallback: true,
+            guestRetries: 1, hasSession: { signedIn },
+            direct: { request in log.hit("direct", page: request.page); return FeedSourceBatch() },
+            curated: { request in log.hit("curated", page: request.page); return FeedSourceBatch() },
+            guestStarter: { request, failure in
+                log.hit("starter", page: request.page)
+                return GuestFeedFallback.starterBatch(request, failure: failure)
+            },
+            clock: { clock.now })
+    }
+
+    @Test func aGuestsFeedAsksThePoolAgainBeforeFallingBack() async throws {
+        let response = try fixture(.french)
+        let transport = StubPoolTransport([.failed(.timedOut), .response(response)])
+        let log = FallbackLog()
+        let fetch = try guestSource(transport, circuit: PoolFeedCircuit(), clock: StubClock(now), log: log)
+        let batch = await fetch(try request(.french, requestId: response.requestId))
+        #expect(transport.requests.count == 2 && batch.pool?.requestId == response.requestId && batch.poolFailure == nil)
+        #expect(log.count("starter") == 0 && log.count("direct") == 0)
+    }
+
+    @Test func aGuestGetsTheStarterSetNeverTheDirectPathAndAShortRest() async throws {
+        let response = try fixture(.french)
+        let transport = StubPoolTransport([.failed(.network), .failed(.network), .response(response)])
+        let log = FallbackLog()
+        let clock = StubClock(now)
+        let fetch = try guestSource(transport, circuit: PoolFeedCircuit(retryAfter: 300), clock: clock, log: log)
+
+        let first = await fetch(try request(.french, requestId: response.requestId))
+        #expect(transport.requests.count == 2, "one retry, then the starter set")
+        #expect(first.poolFailure == .network && first.pool == nil && first.videoFailure == .offline,
+                "the reason is honest: never the no-key copy")
+        #expect(log.count("starter") == 1 && log.count("direct") == 0 && log.count("curated") == 0)
+
+        let resting = await fetch(try request(.french, requestId: response.requestId))
+        #expect(resting.poolFailure == .skipped && transport.requests.count == 2 && log.count("starter") == 2)
+
+        clock.advance(Tuning.feedPoolGuestRetryAfterSeconds + 1)
+        let later = await fetch(try request(.french, requestId: response.requestId))
+        #expect(later.pool != nil && later.poolFailure == nil, "a guest's pool rests for seconds, not minutes")
+    }
+
+    @Test func aSignedInLearnerKeepsTheDirectPathAndNoRetry() async throws {
+        let transport = StubPoolTransport([.failed(.timedOut)])
+        let log = FallbackLog()
+        let fetch = try guestSource(transport, circuit: PoolFeedCircuit(), clock: StubClock(now), log: log, signedIn: true)
+        let batch = await fetch(try request(.french, requestId: "6f1c2a7e-0b4d-4c39-9a51-2e8f7d3b9c10"))
+        #expect(transport.requests.count == 1 && batch.poolFailure == .timedOut)
+        #expect(log.count("direct") == 1 && log.count("starter") == 0)
+    }
+
+    @Test func theGuestFallbackRetriesOnlyPassingFailuresAndNamesAnHonestReason() {
+        #expect(GuestFeedFallback.isTransient(.timedOut) && GuestFeedFallback.isTransient(.network)
+                && GuestFeedFallback.isTransient(.http(503)))
+        for failure in [PoolFetchFailure.http(400), .http(429), .notConfigured, .invalidResponse, .emptyFirstPage, .skipped, .disabled] {
+            #expect(!GuestFeedFallback.isTransient(failure))
+        }
+        #expect(GuestFeedFallback.mediaFailure(for: .network) == .offline)
+        for failure in [PoolFetchFailure.timedOut, .http(500), .invalidResponse, .emptyFirstPage, .skipped] {
+            #expect(GuestFeedFallback.mediaFailure(for: failure) == .serviceError)
+        }
+        var newsOnly = FeedSourceRequest(language: .french, page: 0)
+        newsOnly.kinds = [.news]
+        #expect(GuestFeedFallback.starterBatch(newsOnly, failure: .network).videoFailure == nil)
+        #expect(GuestFeedFallback.starterBatch(FeedSourceRequest(language: .french, page: 0), failure: .timedOut).newsFailure == nil,
+                "no sample news in the starter set")
+    }
+
+    /// The bundled starter set: with no content at all, a guest's first page still shows Okiri's own cards.
+    @Test func aGuestWithNoPoolStillGetsOkirisOwnCards() async throws {
+        let store = EngineFixtures.store()
+        let transport = StubPoolTransport([], fallback: .failed(.network))
+        let sources = FeedSources(
+            fetch: try guestSource(transport, circuit: PoolFeedCircuit(), clock: StubClock(now), log: FallbackLog()),
+            transcript: { _ in .noCaptions })
+        let model = FeedModel(store: store, language: .french, sources: sources, seed: 3)
+        await model.start(now: now)
+        #expect(model.items.first?.kind == .today && model.items.contains { $0.kind == .microLesson || $0.kind == .quickCheck || $0.kind == .speakPrompt },
+                "kinds: \(model.items.map(\.kind.rawValue))")
+        #expect(model.fallbackNotice == VideoFeedCopy.title(.offline), "never the no-key notice")
+    }
+
     @Test func aFailedPoolFallsBackAndRestsBeforeAskingAgain() async throws {
         let response = try fixture(.french)
         let transport = StubPoolTransport([.failed(.http(500)), .response(response)])

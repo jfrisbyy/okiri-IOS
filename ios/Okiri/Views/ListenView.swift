@@ -470,7 +470,8 @@ private struct ListenPlayerView: View {
         } else if let notice = player.voiceSource.notice {
             HStack(spacing: 8) {
                 Image(systemName: "speaker.wave.1").font(.caption).foregroundStyle(Theme.textMuted).accessibilityHidden(true)
-                Text(notice).font(.caption).foregroundStyle(Theme.textSecondary)
+                Text(player.voiceSource == .system(.noKey) && store.guestAccess().asksToSignIn
+                     ? SystemVoiceReason.signedOutNotice : notice).font(.caption).foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
             }

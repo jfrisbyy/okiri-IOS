@@ -94,4 +94,37 @@ struct FeatureGateTests {
             #expect(FeatureGate.moment(for: feature, surface: .screen) != .videoTap)
         }
     }
+
+    // MARK: Guests and the sign-in call to action (store phase B)
+
+    @Test func aGuestGetsASignInPromptAndOnlyAQuietLineOnAVideoSurface() {
+        for surface in GateSurface.allCases {
+            #expect(FeatureGate.guestAccess(isGuest: false, surface: surface, backendAvailable: true) == .open)
+            #expect(FeatureGate.guestAccess(isGuest: true, surface: surface, backendAvailable: false) == .open,
+                    "a build with no backend keeps its own unavailable copy")
+            let guest = FeatureGate.guestAccess(isGuest: true, surface: surface, backendAvailable: true)
+            #expect(guest.asksToSignIn)
+            #expect(guest == (surface == .video ? .signInHint : .signInPrompt), "the YouTube rule: no button on a video surface")
+        }
+    }
+
+    @Test func theSignInCopyNeverSaysTheBuildIsMissingAFeature() {
+        for feature in PaidFeature.allCases {
+            let lines = [GuestAccessCopy.title(feature), GuestAccessCopy.message(feature), GuestAccessCopy.hint(feature)]
+            for line in lines {
+                #expect(!line.isEmpty && !line.lowercased().contains("build") && !line.lowercased().contains("not available"))
+            }
+            #expect(GuestAccessCopy.title(feature).hasPrefix("Sign in"))
+            #expect(GuestAccessCopy.hint(feature).contains("Sign in from your profile"))
+        }
+        let signedOut = [TranscriptCopy.signedOutTitle, TranscriptCopy.signedOutMessage, VideoFeedCopy.signedOutTitle,
+                         VideoFeedCopy.signedOutMessage, SystemVoiceReason.signedOutNotice,
+                         TranscriptCopy.coverageFootnote(.english(.failed(.noKey)), signedOut: true) ?? "",
+                         TranscriptCopy.coverageFootnote(.partlyEnglish(englishLines: 2, stop: .failed(.noKey)), signedOut: true) ?? ""]
+        for line in signedOut {
+            #expect(!line.isEmpty && !line.contains("build") && line.lowercased().contains("sign in"))
+        }
+        #expect(TranscriptCopy.coverageFootnote(.english(.failed(.offline)), signedOut: true)
+                == TranscriptCopy.coverageFootnote(.english(.failed(.offline))), "only the no-session stop changes")
+    }
 }

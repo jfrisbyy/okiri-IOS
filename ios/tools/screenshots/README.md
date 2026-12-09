@@ -100,7 +100,8 @@ All 8 screens captured at 1320 × 2868 in both appearances, with no notes. Revie
 - **01-feed** opens on the Today card ("Today", "Continue lesson"), not a video. Fine as a screenshot; swipe up in
   the test if a feed card is wanted.
 - **03-word-tap** shows "Couldn't reach the translation service": the run is a guest and the LLM path is down.
-  Re-run once the review build's glosses work, or after Phase B gives guests a sign-in prompt instead.
+  Re-run once the review build's glosses work. Phase B (9 Dec) gives a guest the "Sign in to look up words" line
+  there instead, which is honest but not a store screenshot: capture this screen signed in.
 - **05-lesson** showed the Learn screen (Mix it up did not open); the test now taps Home's "Continue lesson".
 - **07-search** shows third-party YouTube thumbnails with real people. Prefer a capture without identifiable
   third-party faces or channel art in store screenshots.

@@ -782,7 +782,8 @@ Notes on concepts, not new concepts, keyed by id.
 21. **Owner (former open item 10):** all Swahili-language claims remain [I]; no reference
     grammar was opened by the author, the reviewers, the resolver or the migration.
 22. **Migration addition:** `confusable-verbs` (B1): check the five pairs against TUKI04 and
-    a learner grammar.
+    a learner grammar; the post-migration check (reviewer C, `reviews/sw.md` C9) agreed
+    from knowledge only [I] and fixed the notes' native-language Pitfalls (C1).
 23. **Owner (migration, review log 20):** the frequency primary is Swahili Wikipedia (CC BY-SA
     4.0) only because ODC-By 1.0 is not in `docs/languages/STANDARD.md` §2.4's allowed licence set;
     if session 7 or the owner adds ODC-By 1.0, restore FineWeb-2 `swh_Latn` as the primary

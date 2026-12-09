@@ -232,7 +232,7 @@ speaker checked this pass either.**
   Pitfalls), all 33 vocabulary Use lines, the 65 phrasing and register Use/Pitfalls fields (the
   Pitfalls are the reviewed "Register boundary" text, relabelled), the two grammar Use lines that
   changed tag form (`mao-identification-ceb`, `formal-connectors-ceb`; both were in the interim
-  file), and the 26 Sources fields that carry a [V] tag. The first 30 grammar Pitfalls were also
+  file), and the 28 Sources fields that carry a [V] tag. The first 30 grammar Pitfalls were also
   read, though they predate the migration. No invented target-language sentence was found; the
   new text uses single forms and labels only.
 - Phonology: the IPA vowel and consonant tables, the hard-contrasts table, the 16 concept notes

@@ -33,21 +33,21 @@ struct WorkspaceNavigationTests {
         #expect(navigation.state == .checking)
         await navigation.open(classB)
         let visitB = try #require(navigation.request)
-        #expect(navigation.state == .available(classB, authority.grant(b)))
+        #expect(navigation.state == .available(authority.route(for: authority.grant(b)), authority.grant(b)))
 
         authority.grants[a] = authority.grant(a, revision: "2")
         await navigation.open(classA)
         let secondA = try #require(navigation.request)
         delayed.resume(returning: true)
         await pending.value
-        #expect(navigation.state == .available(classA, authority.grant(a, revision: "2")))
+        #expect(navigation.state == .available(authority.route(for: authority.grant(a, revision: "2")), authority.grant(a, revision: "2")))
         #expect(!navigation.permitsResult(for: firstA))
         #expect(!navigation.permitsResult(for: visitB))
         #expect(navigation.permitsResult(for: secondA))
         #expect(dismissals == 4)
 
         await navigation.back()
-        #expect(navigation.state == .available(classB, authority.grant(b)))
+        #expect(navigation.state == .available(authority.route(for: authority.grant(b)), authority.grant(b)))
     }
 
     @Test func blockedResourceAndRevokedRouteStayUnavailableAfterRelaunch() async throws {
@@ -64,8 +64,11 @@ struct WorkspaceNavigationTests {
         let denied = try #require(navigation.request)
         #expect(!navigation.permitsResult(for: denied))
 
-        let saved = WorkspaceRoute(origin: a)
-        await navigation.open(saved)
+        await navigation.open(WorkspaceRoute(origin: a, resourceID: "assignment"))
+        guard case .available(let saved, _) = navigation.state else {
+            Issue.record("Expected an admitted classroom route")
+            return
+        }
         let originalRequest = try #require(navigation.request)
         let operationID = UUID()
         let action = try #require(navigation.operationOrigin(for: originalRequest, operationID: operationID))
@@ -74,7 +77,7 @@ struct WorkspaceNavigationTests {
         await navigation.open(WorkspaceRoute(origin: b))
         authority.grants.removeValue(forKey: a)
         await navigation.resume()
-        #expect(navigation.state == .available(WorkspaceRoute(origin: b), authority.grant(b)))
+        #expect(navigation.state == .available(authority.route(for: authority.grant(b)), authority.grant(b)))
 
         let relaunched = makeNavigation(actor, authority)
         let restored = try JSONDecoder().decode(WorkspaceRoute.self, from: JSONEncoder().encode(saved))
@@ -86,7 +89,20 @@ struct WorkspaceNavigationTests {
         let reissued = authority.grant(a, grantID: UUID(), revision: "2")
         authority.grants[a] = reissued
         await relaunched.resume()
-        #expect(relaunched.state == .available(saved, reissued))
+        #expect(relaunched.state == .unavailable)
+        await navigation.back()
+        #expect(navigation.state == .unavailable)
+
+        let alternate = authority.grant(a, role: .coTeacher, grantID: originalGrant, revision: "3")
+        authority.grants[a] = alternate
+        await relaunched.resume()
+        #expect(relaunched.state == .unavailable)
+        await relaunched.open(restored)
+        #expect(relaunched.state == .unavailable)
+
+        authority.grants[a] = reissued
+        await relaunched.open(WorkspaceRoute(origin: a))
+        #expect(relaunched.state == .available(authority.route(for: reissued), reissued))
         #expect(action.grantID != reissued.grantID)
     }
 
@@ -103,12 +119,33 @@ struct WorkspaceNavigationTests {
         let navigation = makeNavigation(actor, authority)
 
         #expect(navigation.availableOrigins(grants: [teen, denied, authority.grant(foreign), teen]) == [classroom])
-        await navigation.restore(WorkspaceRoute(origin: classroom))
-        #expect(navigation.state == .available(WorkspaceRoute(origin: classroom), teen))
+        await navigation.open(WorkspaceRoute(origin: classroom))
+        #expect(navigation.state == .available(authority.route(for: teen), teen))
         await navigation.open(WorkspaceRoute(origin: personal))
         #expect(navigation.state == .unavailable)
         await navigation.back()
-        #expect(navigation.state == .available(WorkspaceRoute(origin: classroom), teen))
+        #expect(navigation.state == .available(authority.route(for: teen), teen))
+    }
+
+    @Test func legacyProtectedRouteDecodesButCannotAcquireClassroomAuthority() async throws {
+        let actor = UUID()
+        let a = WorkspaceOrigin(accountID: actor, workspace: .classroom(UUID()), language: "fr")
+        let authority = NavigationAuthority(now: Date(timeIntervalSince1970: 1_000))
+        authority.grants[a] = authority.grant(a)
+        let navigation = makeNavigation(actor, authority)
+
+        struct Legacy: Encodable {
+            let origin: WorkspaceOrigin
+            let resourceID: String
+        }
+        let data = try JSONEncoder().encode(Legacy(origin: a, resourceID: "assignment"))
+        let legacy = try JSONDecoder().decode(WorkspaceRoute.self, from: data)
+        #expect(legacy.authority == nil)
+        await navigation.restore(legacy)
+        #expect(navigation.state == .unavailable)
+        #expect(navigation.request == nil)
+        await navigation.resume()
+        #expect(navigation.state == .unavailable)
     }
 
     private func makeNavigation(_ actor: UUID, _ authority: NavigationAuthority) -> WorkspaceNavigation {
@@ -138,6 +175,7 @@ private final class NavigationAuthority {
     func grant(
         _ origin: WorkspaceOrigin,
         ageTier: WorkspaceGrant.AgeTier = .adult,
+        role: WorkspaceGrant.Role = .student,
         grantID: UUID? = nil,
         revision: String = "1"
     ) -> WorkspaceGrant {
@@ -151,10 +189,17 @@ private final class NavigationAuthority {
         return WorkspaceGrant(
             origin: origin,
             ageTier: ageTier,
-            role: origin.workspace == .personal ? .learner : .student,
+            role: origin.workspace == .personal ? .learner : role,
             grantID: effectiveGrantID,
             policyRevision: revision,
             expiresAt: now.addingTimeInterval(60)
+        )
+    }
+
+    func route(for grant: WorkspaceGrant) -> WorkspaceRoute {
+        WorkspaceRoute(
+            origin: grant.origin,
+            authority: grant.grantID.map { WorkspaceRoute.Authority(role: grant.role, grantID: $0) }
         )
     }
 

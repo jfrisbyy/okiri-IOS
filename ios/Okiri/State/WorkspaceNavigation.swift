@@ -1,4 +1,4 @@
-// Requires Session 08 WorkspaceContext from 9da8c1013c56924472624c730baf1d53ef3f6421.
+// Requires Session 08 WorkspaceContext from 91f53548db15669bfed965e99225b4f93edc8c50.
 // On the combined candidate set OKIRI_SCHOOL_WORKSPACES in the app and test
 // targets' Swift Active Compilation Conditions. App entry supplies authority
 // and dismissal callbacks. For Linux use -Xswiftc -DOKIRI_SCHOOL_WORKSPACES.
@@ -9,8 +9,16 @@ import Observation
 /// A route remembered by the owning account. A saved route describes a request,
 /// so relaunch still has to resolve a live grant and any protected resource.
 nonisolated struct WorkspaceRoute: Codable, Equatable, Sendable {
+    struct Authority: Codable, Equatable, Sendable {
+        let role: WorkspaceGrant.Role
+        let grantID: UUID
+    }
+
     let origin: WorkspaceOrigin
     var resourceID: String? = nil
+    // Optional for decoding older routes. Only a fresh selection may obtain
+    // classroom authority when the saved route has none.
+    var authority: Authority? = nil
 }
 
 nonisolated enum WorkspaceNavigationState: Equatable, Sendable {
@@ -64,12 +72,19 @@ final class WorkspaceNavigation {
         }
     }
 
-    /// Picker selections, in-app opens and deep links use the same exact-origin check.
+    /// Accept a fresh selection or a deep link. Resource opens inside the
+    /// current class inherit its authority, including its role.
     func open(_ destination: WorkspaceRoute) async {
-        if case .available(let current, _) = state, current != destination {
-            backRoutes.append(current)
+        var next = destination
+        if case .available(let current, _) = state {
+            if current.origin == next.origin, next.resourceID != nil, next.authority == nil {
+                next.authority = current.authority
+            }
+            if current.origin != next.origin || current.resourceID != next.resourceID {
+                backRoutes.append(current)
+            }
         }
-        await load(destination)
+        await load(next, freshSelection: true)
     }
 
     func restore(_ destination: WorkspaceRoute?) async {
@@ -113,14 +128,20 @@ final class WorkspaceNavigation {
         return context.actionOrigin(for: completed, operationID: operationID, now: clock())
     }
 
-    private func load(_ destination: WorkspaceRoute) async {
+    private func load(_ destination: WorkspaceRoute, freshSelection: Bool = false) async {
         guard destination.origin.accountID == accountID else {
             showPicker()
             return
         }
-        clearSurface(.checking)
         route = destination
-        let loading = context.begin(destination.origin)
+        if case .classroom = destination.origin.workspace, destination.authority == nil, !freshSelection {
+            clearSurface(.unavailable)
+            return
+        }
+        clearSurface(.checking)
+        let loading = context.begin(
+            destination.origin, requiring: destination.authority?.role, grantID: destination.authority?.grantID
+        )
         request = loading
         let grant = await resolveGrant(destination.origin)
         guard request == loading else { return }
@@ -128,7 +149,10 @@ final class WorkspaceNavigation {
             state = .unavailable
             return
         }
-        if let resourceID = destination.resourceID {
+        var admitted = destination
+        admitted.authority = grant.grantID.map { WorkspaceRoute.Authority(role: grant.role, grantID: $0) }
+        route = admitted
+        if let resourceID = admitted.resourceID {
             let allowed = await authorizeResource(resourceID, grant)
             guard request == loading else { return }
             guard allowed, context.permitsResult(for: loading, now: clock()) else {
@@ -137,7 +161,7 @@ final class WorkspaceNavigation {
                 return
             }
         }
-        state = .available(destination, grant)
+        state = .available(admitted, grant)
         let delay = grant.expiresAt.timeIntervalSince(clock())
         expiry = Task { [weak self] in
             do {

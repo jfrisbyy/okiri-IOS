@@ -107,9 +107,33 @@ username or password to enter. (If the owner chooses a hidden review login inste
 
 ### 5.2 Notes (paste; under 4,000 characters)
 
-REVIEW_NOTES_PLACEHOLDER
+> **What Okiri is:** a feed of real videos, news and stories in the language you're learning (French in this version), with tap-to-learn, speaking practice and an AI tutor. Okiri is for adults 18 and over; the first screen says so.
+>
+> **No account needed to start.** On first launch choose "English", then "French". The app opens on the For you feed as a guest.
+>
+> **Sign in (needed for the AI features):** tap the person icon at the top right → "Open profile" → "Create an account or sign in", then "Continue with Apple" with any Apple ID (or Google). There is no email or password login, so there is no demo account. The app also offers an account after about a minute of scrolling ("Create an account to save your progress"; "Not now" dismisses it). Everything is free in this version: there are no in-app purchases.
+>
+> **Where to find things:**
+> - Feed: swipe up. Tap a word in the subtitles of a video, or in an article, to see its meaning, hear it and save it.
+> - Learn: the level ring at the top left → "Learn" → "Practice": Speak, Talk, Read, Review, Listen, Watch.
+> - Talk (AI conversation): Learn → Talk → choose a scenario. Before anything is sent to an AI service, the app asks once: "Kiri and speaking use AI services" → "Allow and continue" or "Not now".
+> - Speaking feedback: Learn → Speak, or the "Say it" button on a video line. The microphone is used only while you hold or tap to speak.
+> - Report an AI reply: long-press a tutor message → "Report this reply".
+> - Privacy and legal (AI permission switch, Privacy Policy, Terms, YouTube Terms, Google Privacy Policy, support): Profile → Settings → "Privacy and legal".
+> - Account deletion: Profile → Account → "Delete account" (signed in) or "Delete my data" (guest). It deletes the account and its data on our server.
+>
+> **YouTube:** videos play in YouTube's embedded IFrame player under the YouTube API Services Terms; nothing is downloaded. Links to YouTube and publishers open outside the app.
+>
+> **AI:** the tutor and speaking feedback use third-party AI services (OpenRouter for text, ElevenLabs for voice), only after the permission above, and only for signed-in users. Rules: no sexual or romantic content, self-harm messages get support resources, harmful requests are refused.
+>
+> **Privacy:** no ads, no tracking, no third-party analytics. Contact details are in the contact fields.
 
 ### 5.3 Before pressing Submit
+
+- **Phase B must have landed:** today a guest who opens Talk, a scene card, Speak or "Say it" gets "Live AI
+  features aren't available in this build" (`TalkSupport.swift:36,48`), which reads as a broken app (2.1). The fix
+  (a sign-in call to action through `FeatureGate`, scene and Say-it cards not composed for guests) waits for the
+  integrated main. Re-read §5.2 against that build.
 
 - The AI features the notes mention must work: the OpenRouter balance funded and the keys rotated (plan §3
   blocker 1), ElevenLabs reachable, and no kill switch or budget cap that would turn them off during review.

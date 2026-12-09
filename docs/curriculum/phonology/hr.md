@@ -88,7 +88,7 @@ This is why Okiri never scores tone.
 
 ## Prosody
 
-- **Prosody:** free stress, not on the final syllable of polysyllables in the standard; four pitch
+- **Prosody:** free stress, rarely on the final syllable of polysyllables in the standard; four pitch
   accents (short falling, short rising, long falling, long rising) and post-accent length in the
   described standard; many speakers, including much of Zagreb, have stress without tonal
   contrast. Distribution: falling tone generally only on the first syllable or a one-syllable word,
@@ -185,7 +185,7 @@ clipped infinitives (*ić*, *doć*) and dropped *h* in colloquial speech.
 - **Sources:** Pravopis §3.3 Ije/je/e, pravopis.hr/pravilo/ije-je-e/9/: long syllable written *ije*, short syllable written *je* [V Hrvatski pravopis §3.3, pravopis.hr/pravilo/ije-je-e/9/, read 2026-12-09]; the one-syllable norm and the *re*, *lj*, *nj* alternations are not on that page [I]. Notes text: `notes/hr.md` (author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`).
 
 ### `stress-placement`
-- **Target:** free stress, never on the last syllable of polysyllables in the standard. Reading aid: at A1–A2 new words carry a neutral stress mark (bold or underline) and a macron on long vowels, faded at B1; the four dictionary accent diacritics, which encode pitch accent, appear only from `pitch-accent-recognition` (B1) *(judgement)*. Distribution: falling accents generally only on the first syllable or a one-syllable word; rising accents generally on any syllable except the last; hence stress is rarely final ([V Wikipedia Serbo-Croatian phonology (tabulating Landau et al. 1999), en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 2026-12-09]); loanwords with final stress are learnt per word [I].
+- **Target:** free stress, rarely on the last syllable of polysyllables in the standard. Reading aid: at A1–A2 new words carry a neutral stress mark (bold or underline) and a macron on long vowels, faded at B1; the four dictionary accent diacritics, which encode pitch accent, appear only from `pitch-accent-recognition` (B1) *(judgement)*. Distribution: falling accents generally only on the first syllable or a one-syllable word; rising accents generally on any syllable except the last; hence stress is rarely final ([V Wikipedia Serbo-Croatian phonology (tabulating Landau et al. 1999), en.wikipedia.org/wiki/Serbo-Croatian_phonology, read 2026-12-09]); loanwords with final stress are learnt per word [I].
 - **Common errors:** fr final stress; es and pt-BR penultimate habit.
 - **Minimal pairs:** none used: stress-only pairs are rare; stress is shown per word on the card [I].
 - **Scoring:** stress position on known words (with care, MMS-based later).

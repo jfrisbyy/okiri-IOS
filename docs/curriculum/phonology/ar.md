@@ -488,8 +488,7 @@ sources S1–S8]:
   bibliographic page read 2026-12-09 (metadata only; the article text needs access, so no claim
   rests on it directly). PHOIBLE lists it as the source of its Standard Arabic inventory
   (https://phoible.org/inventories/view/2157, read 2026-12-09; the PHOIBLE list is a pooled
-  superset and was not used to check phoneme claims). The earlier "37–41" in this file was the
-  Wikipedia citation range; Cambridge gives 37–39.
+  superset and was not used to check phoneme claims). Cambridge gives pages 37–39 (this file had 37–41).
 - From knowledge, not checked [I]: Watson (2002) *The Phonology and Morphology of Arabic*;
   Woidich (2006) *Das Kairenisch-Arabische*; Abdel-Massih et al. *A Reference Grammar of Egyptian
   Arabic*; Ryding (2005); Hinds & Badawi (1986).

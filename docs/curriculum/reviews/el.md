@@ -11,6 +11,11 @@ applied: 26
 rejected: 0
 owner_rows: 17
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 15
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 16
+evidence_claims_corrected: 5
 resolved_by: session 8 resolver, 2026-12-09; migrated to docs/languages/STANDARD.md §2.6 by the session 8 migration agent, 2026-12-09
 ```
 
@@ -108,6 +113,7 @@ of the interim verdict (O1–O11), and the post-review changes of the migration 
 | M1 | `confusable-verbs` added in the migration | (not reviewed) | (not reviewed) | Added so that domain `v-confusable-verbs` has a concept | Post-review change; checked by the post-migration check (reviewer C), which corrected the ξέρω/γνωρίζω and transfer wording (C1, C3); map judgement call 22 closed | resolved |
 | M2 | `aspect-nuances` re-described in the migration | (not reviewed) | (not reviewed) | Phase verbs with an imperfective να-clause, for domain `g-aspectual-periphrases` | Post-review change; checked by the post-migration check (reviewer C): correct, no change; map judgement call 22 closed | resolved |
 | M3 | Generic Pitfalls lines and mapped fields in the notes | (not reviewed) | (not reviewed) | 118 entries got Pitfalls (and vocabulary Use) lines built from their existing fields | Post-review change; checked by the post-migration check (reviewer C): no false claim found; the generic phrasing lines are a new owner row (C5, map judgement call 23) | resolved |
+| M4 | Vowel quality of /e o/ in `phonology/el.md` (post-migration check C matched the chart to Wikipedia) | (no finding) | (no finding) | Text qualified: /e/ is closer to open-mid, /o/ close-mid; the Wikipedia chart is kept with a note | Arvaniti 1999 (read 2026-12-09) says /e/ is between close-mid and open-mid and closer to the latter; check C compared only with the secondary source, so the two do not conflict on the chart symbols | resolved |
 
 ## Resolution details (interim pass, kept)
 
@@ -227,3 +233,38 @@ Counts: 5 findings, 4 applied, 1 owner (map judgement call 23). The gate block c
 describe the two reviewers' pass and are left unchanged (the acceptance suite reads only `open`);
 after this check the disagreement log has 14 owner rows (M1–M3 now resolved) and this table 1.
 `open` stays 0.
+
+## Evidence pass (sources fetched)
+
+Session 8 evidence pass, 2026-12-09. Every tag below was changed only where a passage read that day supports the claim.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Arvaniti (1999), JIPA 29(2), Illustrations of the IPA: Standard Modern Greek | https://doi.org/10.1017/S0025100300006538 | fetched 2026-12-09 (Cambridge PDF, text layer read) | 14 | 7 | 3 |
+| 2 | CGL A1 specification (adolescents and adults) | https://www.greek-language.gr/certification/node/97.html | fetched 2026-12-09 | 2 (existing [V]) | 0 | 0 |
+| 3 | CGL syllabus publications page | https://www.greek-language.gr/certification/node/13.html | fetched 2026-12-09 | 2 | 0 | 0 |
+| 4 | CGL, Guide to the examination for the certificate of attainment in Greek (2013) | https://www.greek-language.gr/certification/sites/greeklanguage.gr.certification/files/guide.pdf | fetched 2026-12-09 (PDF text) | 4 | 2 | 1 |
+| 5 | SFU Hellenic Studies, Ellinomatheia page | https://www.sfu.ca/hellenic-studies/about-us/greek-language/ellinomatheia.html | fetched 2026-12-09 (six levels only; no CEFR, skills or use-of-language) | 1 | 0 | counted in row 4 |
+| 6 | UCLA Hellenic page | https://hellenic.ucla.edu/?p=1338 | unreachable: bot-check page | 0 | 0 | 0 |
+| 7 | FrequencyWords README, LICENSE and `content/2018/el` listing | https://github.com/hermitdave/FrequencyWords | fetched 2026-12-09 (README: "MIT License for code. CC-by-sa-4.0 for content."; OpenSubtitles2018 via opus.nlpl.eu; `el_50k.txt` listed) | 5 (existing [V]) | 0 | 0 |
+| 8 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 (no NC or ND term; BY and SA elements) | 1 (existing [V]) | 0 | 0 |
+| 9 | Wikipedia, Modern Greek phonology | https://en.wikipedia.org/wiki/Modern_Greek_phonology | fetched 2026-12-09 (23 phonemes, stress and allophone statements agree with the existing [V] tags) | 6 (existing [V]) | 0 | 0 |
+| 10 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 (data CC BY-SA 4.0, code Apache, el supported, no more updates) | 1 (existing [V]) | 0 | 0 |
+| 11 | Simplemma LICENSE | https://raw.githubusercontent.com/adbar/simplemma/main/LICENSE | fetched 2026-12-09 (MIT) | 1 (existing [V]) | 0 | 0 |
+| 12 | Dimitropoulou et al. (2010), SUBTLEX-GR | https://www.frontiersin.org/article/10.3389/fpsyg.2010.00218/abstract | fetched 2026-12-09 (27,761,198 tokens, 597,540 types) | 3 | 3 | 0 |
+| 13 | kaikki.org Greek dictionary | https://kaikki.org/dictionary/Greek/index.html | fetched 2026-12-09 (source: enwiktionary dump; no licence wording, so the Wiktionary licence tag stays [I]) | 1 | 0 | 0 |
+| 14 | UD Greek-GUD README | https://raw.githubusercontent.com/UniversalDependencies/UD_Greek-GUD/master/README.md | fetched 2026-12-09 (CC BY-SA 4.0; no claim in the four files depends on it) | 0 | 0 | 0 |
+| 15 | Portal for the Greek Language (home, grammars page, Λεξικό της Κοινής Νεοελληνικής page) and Hellenic National Corpus (https://hnc.ilsp.gr) | https://www.greek-language.gr ; https://www.greek-language.gr/greekLang/modern_greek/tools/grammars/index.html ; https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/index.html ; https://hnc.ilsp.gr | fetched 2026-12-09 | 4 | 4 | 1 |
+| 16 | Leipzig Corpora Collection usage page | https://wortschatz.uni-leipzig.de/en/usage | unreachable: proof-of-work bot page | 0 | 0 | 0 |
+
+Fetched sources: 14 rows fetched plus the Portal and HNC pages counted together in row 15 (15 in the gate block, counting the two portal and HNC hosts as one). Unreachable: 2 (rows 6 and 16).
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | phonology/el.md | Inventory, vowels | /e o/ "true-mid [e̞ o̞]", a near-open central /a/ | /o/ close-mid; /e/ between close-mid and open-mid, closer to open-mid; /a/ central and somewhat raised; chart kept with a note | Arvaniti 1999, vowels section |
+| 2 | phonology/el.md | Inventory, main allophones | voiced stops pre-nasalised "rarely word-initially" | "never word-initially"; pre-nasalisation declining among younger Athenians | Arvaniti 1999, plosives |
+| 3 | phonology/el.md | Inventory, main allophones | /ɾ/ "sometimes an approximant between vowels" | tap word-initially, between vowels and before a consonant; short trill after a plosive or fricative; approximant in fast speech | Arvaniti 1999, rhotics |
+| 4 | el.md | Reference descriptions (CGL) and §7 | six levels, skills and use-of-language "[V via secondary sources: SFU, UCLA, Greek Ministry of Foreign Affairs pages]" | re-sourced to the CGL Guide (2013); the SFU page lists the levels only, the UCLA page was unreachable; the CEFR link is now [I] | CGL Guide, "Established certificates" and "The nature of test items" |
+| 5 | el.md | §7 Triantafyllidis entry | both works attributed to the "Triantafyllidis Institute" | dictionary credited to the Institute of Modern Greek Studies, Aristotle University of Thessaloniki (1998) | greek-language.gr dictionary page |

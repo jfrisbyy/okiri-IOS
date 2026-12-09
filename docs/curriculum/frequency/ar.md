@@ -61,6 +61,21 @@ usage page unread) (§ Sources).
   terms of this License; b. Include a copy of this License or its Uniform Resource Identifier
   …") and §4.3 ("Creating and Using a Produced Work does not require the notice in Section 4.2.
   However, if you Publicly Use a Produced Work, You must include a notice …").
+- **Re-read with WebFetch on 2026-12-09 (second read, evidence pass)** [V]: the CC BY 4.0 legal
+  code (§2(a)(1) grant incl. Adapted Material, §3(a)(1)(A)(B) attribution and indication of
+  modification, §4 database rights, no NC or ND term); the MASC card at
+  https://huggingface.co/datasets/pain/MASC (licence cc-by-4.0, "1,000 hours of speech sampled at
+  16 kHz and crawled from over 700 YouTube channels", "multi-regional, multi-genre, and
+  multi-dialect"; the rendered page shows no gating prompt and a leftover template title "Dataset
+  Card for Common Voice Corpus 11.0", but the raw README front matter carries the
+  `extra_gated_prompt` quoted above); the API record (sha 99bfbcb3…, lastModified
+  2023-06-12T19:48:45Z, `gated: false`, `license:cc-by-4.0`); ODC-By 1.0 (§3.1 "explicitly include
+  commercial use", no share-alike or non-derivative term, §4.2, §4.3); the FineWeb-2 API record
+  (`license:odc-by`, lastModified 2025-10-27, `gated: false`); the Common Crawl Terms of Use
+  (https://commoncrawl.org/terms-of-use: names no open licence for the dataset, grants a limited
+  non-transferable licence, says crawled content may carry its owners' separate terms, and
+  carries an indemnification clause that expressly mentions AI use), which supports keeping
+  FineWeb-2 as a companion and the lawyer check (OW2).
 - **FineWeb-2 API record** (https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-2, HTTP 200):
   tag `license:odc-by`, lastModified 2025-10-27.
 

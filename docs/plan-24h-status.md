@@ -19,3 +19,36 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   Fixes: revert 7465b98 (school workspaces off in Release), 0058→0059 refs, `import Foundation` ×4,
   iOS-only fixtures exempted in `sync_feed_fixtures.py`, s06 lost test re-added, s06 Darwin error absent.
   Full checks running.
+
+## Session 6 (lessons), branch `claude/p24-lessons`
+
+- 2026-12-09 ~16:50 · started. Root cause of the empty `lesson_library` (audit R2) confirmed from the 366 stored
+  rejections: the v1 prompt never said which field holds what per question kind, never forbade repeating the
+  answer in `accepted`/`closeEnough`, and gave the writer only an opaque concept id.
+- ~18:00 · prompt v2, deterministic reader repairs, refined intro-example rule, concept briefs from the maps,
+  `unknown_concept` guard. Replay: 17/21 of the stored 8 Dec rejections now pass the rules (was 0); the judge
+  refuses all 19 that do (several were wrong). WIP pushed.
+- ~19:30 · Claude-as-writer/judge evaluation, 25 French golden needs over all six item types (exact production
+  prompts, production code between them): every item passes the rules first try; 22/25 saved within 2 tries
+  (packs, scenario packs, comprehension checks 100%). Details and caveats: `docs/lesson-quality-report.md`.
+- ~19:45 · merged `claude/p24-integrate` (conflict in `lesson_prompts.ts`: kept v2, language name now
+  `packedStarterName ?? targetName`). Backend 816/816 (node shim) and 817/817 (`deno test --no-check`),
+  `deno task check` clean on the merged tree.
+
+### Hand-over notes for session 1
+
+- **Files:** backend `_shared/lesson_prompts.ts`, `lesson_checks.ts`, `lesson_library.ts`, new
+  `concept_briefs.ts` + `concept_briefs.json` (generated: `python3 backend/tools/concept_briefs/build.py`,
+  `--check` to verify), `config.ts` (lessonLibrary.promptVersion 2, two new judge blocking codes only),
+  `lessons/index.ts` (one line: `unknown_concept` → 404), tests (`lesson_replay_test.ts` new;
+  `lesson_library_test.ts`, `security_hotfix_test.ts`, `support/lesson_stub.ts` updated), fixture
+  `tests/fixtures/lessons/rejections_2026-12-08.json`, tools `backend/tools/lesson_eval/`, `backend/tools/concept_briefs/`.
+  iOS: `Services/LessonLibrary.swift` (one line: tf fallback "True or false?") + one test. No hot file touched.
+- **Conflict with `claude/p24-backend` (session 4, R3)** in `lesson_library.ts` and `tests/lesson_library_test.ts`:
+  keep BOTH new `StarterStats` fields, `unknownConcepts: string[]` (mine) and `failedByReason: Record<string, number>`
+  (theirs); initialise `{ ..., failed: 0, unknownConcepts: [], failedByReason: {}, stopped: "done" }`, and the two
+  test expectations get both fields. Their `generateItem` `reason` changes merge cleanly with mine.
+- **When maps change** (sessions 7/8): re-run the concept-briefs builder, or `unknown_concept` will refuse new ids.
+  Packed target languages (`active_target_packs.json`, empty today) must use their course map's concept ids.
+- **Deploy (session 4, after funding):** `lessons`, `lesson_starter`, `pack_pregen`; no migration. Then run a
+  small starter plan and read `lesson_rejections where prompt_version = 2` (report §6).

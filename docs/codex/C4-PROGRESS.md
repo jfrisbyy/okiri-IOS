@@ -1,0 +1,64 @@
+# C4 · Rhymes and tales
+
+## Checklist
+
+[x] 1. Create this tracker.
+[ ] 2. Document the edition and gloss schema.
+[ ] 3. fr — verify 15–30 eligible pieces.
+[ ] 4. es — verify 15–30 eligible pieces.
+[ ] 5. de — verify 15–30 eligible pieces.
+[ ] 6. it — verify 15–30 eligible pieces.
+[ ] 7. pt-BR — verify 15–30 eligible pieces.
+[ ] 8. nl — verify 15–30 eligible pieces.
+[ ] 9. sv — verify 15–30 eligible pieces.
+[ ] 10. pl — verify 15–30 eligible pieces.
+[ ] 11. tr — verify 15–30 eligible pieces.
+[ ] 12. id — verify 15–30 eligible pieces.
+[ ] 13. ca — verify 15–30 eligible pieces.
+[ ] 14. gl — verify 15–30 eligible pieces.
+[ ] 15. ro — verify 15–30 eligible pieces.
+[ ] 16. en — verify 15–30 eligible pieces.
+[ ] 17. nb — verify 15–30 eligible pieces.
+[ ] 18. da — verify 15–30 eligible pieces.
+[ ] 19. fi — verify 15–30 eligible pieces.
+[ ] 20. af — verify 15–30 eligible pieces.
+[ ] 21. hu — verify 15–30 eligible pieces.
+[ ] 22. cs — verify 15–30 eligible pieces.
+[ ] 23. sk — verify 15–30 eligible pieces.
+[ ] 24. hr — verify 15–30 eligible pieces.
+[ ] 25. ru — verify 15–30 eligible pieces.
+[ ] 26. el — verify 15–30 eligible pieces.
+[ ] 27. ja — verify 15–30 eligible pieces.
+[ ] 28. ko — verify 15–30 eligible pieces.
+[ ] 29. zh — verify 15–30 eligible pieces.
+[ ] 30. hi — verify 15–30 eligible pieces.
+[ ] 31. ar — verify 15–30 eligible pieces.
+[ ] 32. ms — verify 15–30 eligible pieces.
+[ ] 33. vi — verify 15–30 eligible pieces.
+[ ] 34. tl — verify 15–30 eligible pieces.
+[ ] 35. ceb — verify 15–30 eligible pieces.
+[ ] 36. sw — verify 15–30 eligible pieces.
+[ ] 37. ln — verify 15–30 eligible pieces.
+[ ] 38. ht — verify 15–30 eligible pieces.
+[ ] 39. jam — verify 15–30 eligible pieces.
+[ ] 40. pcm — verify 15–30 eligible pieces.
+[ ] 41. so — verify 15–30 eligible pieces.
+[ ] 42. tw — verify 15–30 eligible pieces.
+[ ] 43. kea — verify 15–30 eligible pieces.
+[ ] 44. ha — verify 15–30 eligible pieces.
+[ ] 45. am — verify 15–30 eligible pieces.
+[ ] 46. zu — verify 15–30 eligible pieces.
+[ ] 47. Report counts and evidence by language.
+[ ] 48. Audit every checklist item and publish.
+
+## Decisions made
+
+Use the public-domain-only text rule for material committed to the repository. Source research and independent rights checks apply to each original edition and transcription. Existing pitch entries remain historical until they pass the new edition check.
+
+## Next step
+
+Document the schema and open source editions for review.
+
+## Commit log
+
+The branch history records the progress commits.

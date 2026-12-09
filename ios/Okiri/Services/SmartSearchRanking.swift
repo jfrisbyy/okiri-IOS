@@ -23,6 +23,20 @@
 import Foundation
 
 nonisolated enum SmartSearchRanking {
+    /// The service supplies approved tags and relevance order. Exact source names may
+    /// move ahead of other content, and stable typed identities keep equal labels separate.
+    static func catalogue(_ hits: [SmartSearchCatalogueHit], query: String? = nil) -> [SmartSearchCatalogueHit] {
+        var seen = Set<SmartSearchCatalogueTarget>()
+        let unique = hits.filter { seen.insert($0.target).inserted }
+        let folded = query.map(SmartSearchText.fold)
+        let tags = unique.filter { $0.kind == .tag }
+        let other = unique.filter { $0.kind != .tag }
+        guard let folded, !folded.isEmpty else { return tags + other }
+        let exact = other.filter { $0.kind == .source && SmartSearchText.fold($0.title) == folded }
+        let exactTargets = Set(exact.map(\.target))
+        return tags + exact + other.filter { !exactTargets.contains($0.target) }
+    }
+
     /// 0…1: the share of the query's words found in the title (a word matches a title
     /// word it equals or starts), plus a bonus when the whole query appears as a phrase.
     static func textMatch(title: String, query: String) -> Double {

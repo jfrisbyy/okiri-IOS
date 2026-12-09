@@ -224,3 +224,59 @@ nonisolated enum SmartSearchIntentClassifier {
         text.trimmingCharacters(in: CharacterSet(charactersIn: " \"'“”«»‘’"))
     }
 }
+
+/// A discovery selector is independent of lesson, translation and meaning classification.
+nonisolated enum SmartSearchTypedQuery: Codable, Hashable, Sendable {
+    case hashtag(String)
+    case text(String)
+    case lookup(String)
+
+    enum Kind: String, Codable, Sendable { case hashtag, text, lookup }
+
+    var kind: Kind {
+        switch self {
+        case .hashtag: .hashtag
+        case .text: .text
+        case .lookup: .lookup
+        }
+    }
+
+    var value: String {
+        switch self {
+        case let .hashtag(value), let .text(value), let .lookup(value): value
+        }
+    }
+
+    static func discovery(_ raw: String) -> Self {
+        if let tag = normalizedHashtag(raw) { return .hashtag(tag) }
+        return .text(raw)
+    }
+
+    // Keep in step with normalizeCatalogueHashtag. Lowercase in Unicode default locale,
+    // regularize Greek sigma and preserve accents, compatibility forms and distinct scripts.
+    static func normalizedHashtag(_ raw: String) -> String? {
+        let tag = raw.replacingOccurrences(of: #"\A\p{White_Space}+|\p{White_Space}+\z"#,
+                                           with: "", options: .regularExpression).precomposedStringWithCanonicalMapping
+        guard tag.unicodeScalars.count <= 100,
+              tag.range(of: #"\A#\p{L}[\p{L}\p{M}\p{N}_]*\z"#, options: .regularExpression) != nil else { return nil }
+        return tag.lowercased().replacingOccurrences(of: "ς", with: "σ").precomposedStringWithCanonicalMapping
+    }
+
+    private enum CodingKeys: String, CodingKey { case kind, value }
+
+    init(from decoder: Decoder) throws {
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        let value = try fields.decode(String.self, forKey: .value)
+        switch try fields.decode(Kind.self, forKey: .kind) {
+        case .hashtag: self = .hashtag(value)
+        case .text: self = .text(value)
+        case .lookup: self = .lookup(value)
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var fields = encoder.container(keyedBy: CodingKeys.self)
+        try fields.encode(kind, forKey: .kind)
+        try fields.encode(value, forKey: .value)
+    }
+}

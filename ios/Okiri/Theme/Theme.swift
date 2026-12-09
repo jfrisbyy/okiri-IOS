@@ -21,6 +21,11 @@ import UIKit
 // under Swift 6 / strict concurrency. Marking them `nonisolated` (as `Config`
 // already is) makes them readable from any isolation domain; keep the keyword.
 enum Theme {
+    nonisolated static let feedPaper = Color(hex: "FBF6EA")
+    nonisolated static let feedForest = Color(hex: "203F35")
+    nonisolated static let feedPeach = Color(hex: "F2CDB7")
+    nonisolated static let feedInk = Color(hex: "252D26")
+
     // Backgrounds
     nonisolated static let background = Color(hex: "0C0A09")
     nonisolated static let backgroundSecondary = Color(hex: "171311")

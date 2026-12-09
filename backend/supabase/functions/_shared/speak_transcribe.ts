@@ -170,7 +170,7 @@ async function upstream(deps: ProxyDeps, url: string, init: RequestInit, timeout
   }
 }
 
-async function sha256Hex(bytes: ArrayBuffer): Promise<string> {
+async function sha256Hex(bytes: BufferSource): Promise<string> {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   return [...digest].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -280,12 +280,16 @@ async function chunk(req: Request, deps: TranscribeDeps, cfg: typeof CONFIG, use
   out.set("consent_scope", keep ? "training" : "none");
   if (keep) out.set("licence", c.learnerClipLicence);
   out.set("file", new Blob([bytes], { type: file.type || "application/octet-stream" }), file instanceof File && file.name ? file.name : "chunk.m4a");
+  // Workers can receive this request twice before either Edge invocation records
+  // the job. Use the worker database's existing job key to claim it once.
+  const jobKey = await sha256Hex(new TextEncoder().encode(JSON.stringify(["speak-transcribe", userId, sessionId, seq])));
   const res = await upstream(deps, `${worker.baseUrl}/v1/captions/jobs/upload`, {
     method: "POST",
-    headers: { authorization: `Bearer ${worker.token}` },
+    headers: { authorization: `Bearer ${worker.token}`, "idempotency-key": jobKey },
     body: out,
   }, c.timeoutMs);
   if (!res) return fail(504, "speech worker unavailable");
+  if (res.status === 409) return fail(409, "another chunk already has this seq");
   if (!res.ok) return fail(res.status === 400 ? 400 : 502, "speech worker refused the chunk");
   let jobId: unknown;
   try {
@@ -297,7 +301,8 @@ async function chunk(req: Request, deps: TranscribeDeps, cfg: typeof CONFIG, use
   const stored = await deps.store.putChunk(userId, sessionId, { seq, start, end, digest, jobId });
   // A concurrent re-send may have won the insert: the stored row is the answer either way.
   if (stored.digest !== digest) return fail(409, "another chunk already has this seq");
-  return accepted(stored.jobId !== jobId, stored.jobId === jobId ? 202 : 200);
+  const duplicate = res.status === 200 || stored.jobId !== jobId;
+  return accepted(duplicate, duplicate ? 200 : 202);
 }
 
 interface ChunkResult {

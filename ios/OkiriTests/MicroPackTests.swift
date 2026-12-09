@@ -57,10 +57,13 @@ private final class StubPackTransport: MicroPackTransport, @unchecked Sendable {
     let page: @Sendable (CoreTrackRequest) -> CoreTrackResponse?
     let item: LibraryItem
     let maps: [String: CorePackLemmaMap]
+    let beforePackReply: @Sendable () async -> Void
 
-    init(item: LibraryItem, maps: [CorePackLemmaMap], page: @escaping @Sendable (CoreTrackRequest) -> CoreTrackResponse?) {
+    init(item: LibraryItem, maps: [CorePackLemmaMap], beforePackReply: @escaping @Sendable () async -> Void = {},
+         page: @escaping @Sendable (CoreTrackRequest) -> CoreTrackResponse?) {
         self.item = item
         self.maps = Dictionary(uniqueKeysWithValues: maps.map { ($0.packId, $0) })
+        self.beforePackReply = beforePackReply
         self.page = page
     }
 
@@ -74,6 +77,7 @@ private final class StubPackTransport: MicroPackTransport, @unchecked Sendable {
 
     func pack(_ request: CorePackGetRequest) async -> CorePackReply? {
         lock.withLock { _packs.append(request) }
+        await beforePackReply()
         guard let map = maps[request.need.packId],
               let response = try? Self.response(item: item, requestId: request.requestId) else { return nil }
         return CorePackReply(response: response, pack: map)
@@ -307,6 +311,23 @@ struct MicroPackTests {
         let service = MicroPackService(store: store, transport: transport)
         #expect(await service.refill(language: other, now: now).isEmpty)
         #expect(transport.tracks.isEmpty, "another language's words are never read from this one's model")
+    }
+
+    @Test func aPackReplyAfterATargetSwitchLeavesTheIncomingRecordEmpty() async throws {
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let first = store.currentTargetLanguage
+        let other = try #require(TargetLanguageConfig.testRuns.first { $0.code != first.code })
+        let pack = ref(first.code, ordinal: 0, ids: [101, 102, 103, 104])
+        let transport = StubPackTransport(item: try packItem(first.code), maps: [lemmaMap(first.code)], beforePackReply: {
+            await MainActor.run { _ = store.switchTargetLanguage(to: other.code) }
+        }) { request in
+            trackPage(first.code, band: request.band, packs: [pack])
+        }
+        let service = MicroPackService(store: store, transport: transport)
+        #expect(await service.refill(language: first, now: now).isEmpty)
+        #expect(transport.packs.count == 1)
+        #expect(store.activeLanguageCode == other.code && store.gaps.isEmpty)
+        #expect(service.cursor(for: first.code).consumed.isEmpty)
     }
 
     @Test(arguments: TargetLanguageConfig.testRuns)

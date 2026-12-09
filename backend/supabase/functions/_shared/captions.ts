@@ -35,12 +35,210 @@ import type { TranscriptSegment } from "./types.ts";
 import { reverseCaptions } from "./reverse_captions.ts";
 import type { ReverseCaptionsDeps } from "./reverse_captions.ts";
 import { storeModeRefusal } from "./remote_config.ts";
+import { countryCode, playableIn } from "./availability.ts";
+import type { RegionColumns } from "./availability.ts";
 
 /** One stored caption line (`video_captions.segments`), seconds. */
 export interface StoredSegment {
   start: number;
   dur: number;
   text: string;
+}
+
+const packMediaUses = ["embed", "caption_overlay", "excerpt", "annotation", "return"] as const;
+export type PackMediaUse = typeof packMediaUses[number];
+
+export interface PackMediaWindow {
+  startMs: number;
+  endMs: number;
+}
+
+interface MediaParty {
+  id: string;
+  displayName: string;
+}
+
+/** Evidence for one exact item revision. Pool admission and caption cache rows do not supply it. */
+export interface PackMediaEvidence {
+  itemId: string;
+  revision: number;
+  editionId: string;
+  targetLanguage: string;
+  sourceLanguage: string;
+  source: { kind: "video" | "news" | "story" | "official"; id: string; canonicalUrl: string; seriesId: string | null };
+  creator: MediaParty & { role: "creator" };
+  publisher: MediaParty & { role: "publisher" | "outlet" };
+  attribution: string;
+  review: { status: "approved" | "pending" | "withdrawn"; evidence: string };
+  rights: {
+    status: "cleared" | "uncleared" | "withdrawn";
+    licence: string;
+    evidence: string;
+    uses: readonly PackMediaUse[];
+    storefrontBlocks: readonly string[];
+    audiences: readonly string[];
+    /** Null declares no expiry for that audience. An absent grant never authorizes a new use. */
+    audienceGrants?: Readonly<Record<string, number | null>>;
+  };
+  asset: { id: string; provider: string; providerId: string; canonicalUrl: string; sha256?: string; window?: PackMediaWindow };
+  playback: RegionColumns & {
+    status: "verified" | "failed" | "unverified";
+    assetId: string;
+    providerId: string;
+    durationMs: number;
+    evidence: string;
+  };
+}
+
+/** Cue text and bounds are reviewed against the same edition and asset as the item. */
+export interface PackCueEvidence {
+  id: string;
+  itemId: string;
+  itemRevision: number;
+  revision: number;
+  editionId: string;
+  assetId: string;
+  language: string;
+  text: string;
+  startMs: number;
+  endMs: number;
+  evidence: string;
+  annotations?: readonly PackCueAnnotation[];
+}
+
+export interface PackCueAnnotation {
+  /** Half-open UTF-16 selection in the exact cue text. */
+  start: number;
+  end: number;
+  senseId: string;
+  exampleProbeIds: readonly string[];
+}
+
+export interface PackMediaRequest {
+  targetLanguage: string;
+  storefront: string | null;
+  playbackCountry: string | null;
+  audience: string;
+  use: PackMediaUse;
+  nowMs?: number;
+}
+
+type PackMediaRefusal =
+  | "withdrawn" | "unreviewed" | "missing_provenance" | "rights_unverified" | "use_not_permitted" | "audience_not_permitted"
+  | "audience_grant_expired" | "storefront_blocked" | "playback_unverified" | "playback_blocked" | "language_mismatch" | "cue_unverified";
+
+export interface PackMediaLocator {
+  itemId: string;
+  itemRevision: number;
+  editionId: string;
+  assetId: string;
+  providerId: string;
+  assetSha256?: string;
+  window: PackMediaWindow;
+  cueId: string;
+  cueRevision: number;
+  cueRange: PackMediaWindow;
+}
+
+type PackMediaProjection = {
+  ok: true;
+  media: PackMediaEvidence;
+  cue: PackCueEvidence | null;
+  locator?: PackMediaLocator;
+  annotations?: readonly PackCueAnnotation[];
+} | { ok: false; reason: PackMediaRefusal };
+
+function validBounds({ startMs, endMs }: PackMediaWindow, limit: number): boolean {
+  return Number.isSafeInteger(startMs) && Number.isSafeInteger(endMs) && startMs >= 0 && startMs < endMs && endMs <= limit;
+}
+
+function validCueAnnotations(cue: PackCueEvidence): boolean {
+  if (!cue.annotations?.length) return false;
+  const boundaries = new Set([...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(cue.text)].map(({ index }) => index));
+  boundaries.add(cue.text.length);
+  return cue.annotations.every(({ start, end, senseId, exampleProbeIds }) =>
+    start < end && boundaries.has(start) && boundaries.has(end) && senseId.trim() !== "" &&
+    exampleProbeIds.every((id) => id.trim() !== "")
+  );
+}
+
+/**
+ * Project evidence supplied by the current, trusted pack revision for one use.
+ * The audience is the requested rights scope.
+ * Kids approval is decided by the Kids consumer. An embed returns no cue text.
+ */
+export function projectPackMedia(
+  media: PackMediaEvidence,
+  request: PackMediaRequest,
+  cue: PackCueEvidence | null,
+): PackMediaProjection {
+  const { rights, review, asset, playback, source, creator, publisher } = media;
+  if (rights.status === "withdrawn" || review.status === "withdrawn") return { ok: false, reason: "withdrawn" };
+  if (review.status !== "approved" || !review.evidence.trim()) return { ok: false, reason: "unreviewed" };
+  if (media.targetLanguage !== request.targetLanguage) return { ok: false, reason: "language_mismatch" };
+  if (
+    !Number.isSafeInteger(media.revision) || media.revision < 1 ||
+    ![
+      media.itemId, media.editionId, media.targetLanguage, media.sourceLanguage, source.id, source.canonicalUrl,
+      creator.id, creator.displayName, publisher.id, publisher.displayName, media.attribution, asset.id, asset.provider, asset.providerId,
+      asset.canonicalUrl,
+    ].every((value) => value.trim())
+  ) return { ok: false, reason: "missing_provenance" };
+  if (rights.status !== "cleared" || !rights.licence.trim() || !rights.evidence.trim()) return { ok: false, reason: "rights_unverified" };
+  if (!packMediaUses.includes(request.use) || !rights.uses.includes(request.use)) return { ok: false, reason: "use_not_permitted" };
+  if (!rights.audiences.includes(request.audience)) return { ok: false, reason: "audience_not_permitted" };
+  if (rights.audienceGrants || request.use === "return" || request.use === "annotation") {
+    const grants = rights.audienceGrants;
+    if (!grants || !Object.hasOwn(grants, request.audience)) return { ok: false, reason: "audience_not_permitted" };
+    const expiry = grants[request.audience];
+    const now = request.nowMs;
+    if (expiry !== null && (!Number.isSafeInteger(expiry) || now === undefined || !Number.isSafeInteger(now) || now < 0 || expiry <= now)) {
+      return { ok: false, reason: "audience_grant_expired" };
+    }
+  }
+  const storefront = countryCode(request.storefront);
+  if (rights.storefrontBlocks.some((block) => !countryCode(block) || storefront === null || countryCode(block) === storefront)) {
+    return { ok: false, reason: "storefront_blocked" };
+  }
+  if (
+    playback.status !== "verified" || playback.assetId !== asset.id || playback.providerId !== asset.providerId || !playback.evidence.trim() ||
+    !Number.isSafeInteger(playback.durationMs) || playback.durationMs <= 0
+  ) return { ok: false, reason: "playback_unverified" };
+  const window = asset.window ?? { startMs: 0, endMs: playback.durationMs };
+  if (!validBounds(window, playback.durationMs)) return { ok: false, reason: "playback_unverified" };
+  const country = countryCode(request.playbackCountry);
+  if (
+    (country === null && (playback.region_allowed !== null || playback.region_blocked?.length)) || !playableIn(playback, country)
+  ) return { ok: false, reason: "playback_blocked" };
+  if (request.use === "embed") return { ok: true, media, cue: null };
+  if (
+    !cue || cue.itemId !== media.itemId || cue.itemRevision !== media.revision || cue.editionId !== media.editionId || cue.assetId !== asset.id ||
+    !cue.id.trim() || !Number.isSafeInteger(cue.revision) || cue.revision < 1 || !cue.evidence.trim() || !cue.text.trim() ||
+    !validBounds(cue, window.endMs) || cue.startMs < window.startMs
+  ) return { ok: false, reason: "cue_unverified" };
+  if (cue.language !== request.targetLanguage) return { ok: false, reason: "language_mismatch" };
+  const locator = asset.window && {
+    itemId: media.itemId,
+    itemRevision: media.revision,
+    editionId: media.editionId,
+    assetId: asset.id,
+    providerId: asset.providerId,
+    ...(asset.sha256 ? { assetSha256: asset.sha256 } : {}),
+    window,
+    cueId: cue.id,
+    cueRevision: cue.revision,
+    cueRange: { startMs: cue.startMs, endMs: cue.endMs },
+  };
+  if (request.use === "annotation") {
+    return locator && validCueAnnotations(cue)
+      ? { ok: true, media, cue: null, locator, annotations: cue.annotations }
+      : { ok: false, reason: "cue_unverified" };
+  }
+  if (request.use === "return" || (request.use === "excerpt" && (locator || !rights.uses.includes("caption_overlay")))) {
+    return locator ? { ok: true, media, cue: null, locator } : { ok: false, reason: "playback_unverified" };
+  }
+  const { annotations: _annotations, ...displayCue } = cue;
+  return { ok: true, media, cue: displayCue, ...(locator ? { locator } : {}) };
 }
 
 export type CaptionSource = "native" | "none" | "unavailable";

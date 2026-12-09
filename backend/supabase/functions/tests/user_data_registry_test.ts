@@ -38,6 +38,12 @@ const SCHOOL_SCOPE = {
   "school.data_access_log.subject_id": "school audit; retain under the school's DPA and legal holds",
 };
 
+// School-owned records stay scoped to their DPA and legal holds.
+const SCHOOL_RECORDS = new Set([
+  "public.classroom_activity_ledger.student_id",
+  "public.classroom_assignments.target_id",
+]);
+
 const LEARNER_NAME = /^(user_id|install_id|subject|owner|owner_id|account_id|learner_id|created_by|device_id|device_token|email|actor_id|subject_id|child_ref)$|user_id$|install_id$|learner_id$/;
 
 interface Column {
@@ -124,7 +130,10 @@ export function learnerColumns(file: string, sql: string): Column[] {
     const table = `${(m[1] ?? "public.").toLowerCase()}${m[2].toLowerCase()}`;
     cols.push({ file, table, column: m[3].toLowerCase(), type: m[4].toLowerCase(), authFk: /references auth\.users/i.test(m[5]) });
   }
-  return cols.filter((c) => c.authFk || LEARNER_NAME.test(c.column));
+  return cols.filter((c) => {
+    if (c.table === "public.classroom_assignments" && c.column === "subject_id") return c.authFk;
+    return c.authFk || LEARNER_NAME.test(c.column) || SCHOOL_RECORDS.has(`${c.table}.${c.column}`);
+  });
 }
 
 // Account deletion drops these school links through the declared auth foreign keys.
@@ -146,7 +155,7 @@ function covered(c: Column): boolean {
   // Expiry removes the artifacts before account-deleted export tombstones can be purged.
   if (schoolColumn === "school.class_export_jobs.account_id") return c.type === "uuid";
 
-  if (Object.hasOwn(SCHOOL_SCOPE, schoolColumn)) return true;
+  if (Object.hasOwn(SCHOOL_SCOPE, schoolColumn) || SCHOOL_RECORDS.has(schoolColumn)) return true;
   if (schoolColumn === "school.class_export_audit.actor_id") return c.type === "uuid"; // 0052 purge_class_export_audit.
   if (schoolColumn === "public.classroom_assignments.subject_id") return c.type === "text"; // Content item or concept.
   if (EXPLICIT.includes(`${c.table}.${c.column}`)) return true;
@@ -173,8 +182,8 @@ Deno.test("registry: every learner column in every migration has a scoped dispos
   assertEquals(
     uncovered.map((c) => `${c.file}: ${c.table}.${c.column} (${c.type}${c.authFk ? ", references auth.users" : ""})`),
     [],
-    "name the learner column user_id (uuid) so the sweep covers it, or handle it explicitly in delete_user_data and add it to " +
-      "EXPLICIT here and to the explicit list in user_data_coverage()",
+    "Register the learner column under the owning store's deletion or retention path. For a main account column, " +
+      "use the UUID user_id sweep or handle it in delete_user_data and the explicit list in user_data_coverage().",
   );
 });
 

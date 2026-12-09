@@ -129,6 +129,7 @@ nonisolated final class PrivacyStore: @unchecked Sendable {
 nonisolated enum AIConsentPolicy {
     static func needsConsent(function: String, carriesLearnerContent: Bool) -> Bool {
         if function == Tuning.proxySTTFunction { return true }
+        if function == SpeakAnalysisClient.function || function == Tuning.speakAssistFunction { return true }
         return function == Tuning.proxyLLMFunction && carriesLearnerContent
     }
 

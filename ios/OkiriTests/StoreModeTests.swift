@@ -48,6 +48,27 @@ struct StoreModeTests {
         return config.effective(channel: channel)
     }
 
+    @Test func nativePlaybackRequiresCurrentClearanceOutsideStoreMode() throws {
+        let target = MediaReturnTarget(itemID: "clip", assetID: "direct-video", clipWindow: ClipWindow(start: 1, end: 7))
+        let remote = try #require(URL(string: "https://media.example/clip.mp4"))
+        let remoteClearance = NativePlaybackClearance(target: target, revision: "r1", targetLanguage: "fr",
+                                                       assetURL: remote, allowsOfflinePlayback: false)
+        let nonStore = config(storeMode: false)
+        #expect(remoteClearance.playbackURL(config: nonStore, currentTarget: "fr", stillAuthorized: true) == remote)
+        #expect(remoteClearance.playbackURL(config: nonStore, currentTarget: "es", stillAuthorized: true) == nil)
+        #expect(remoteClearance.playbackURL(config: nonStore, currentTarget: "fr", stillAuthorized: false) == nil)
+        #expect(remoteClearance.playbackURL(config: config(storeMode: false, channel: .appStore),
+                                            currentTarget: "fr", stillAuthorized: true) == nil)
+
+        let local = URL(fileURLWithPath: "/fixture/clip.mp4")
+        for canPlayOffline in [false, true] {
+            let clearance = NativePlaybackClearance(target: target, revision: "r1", targetLanguage: "fr",
+                                                     assetURL: local, allowsOfflinePlayback: canPlayOffline)
+            #expect(clearance.playbackURL(config: nonStore, currentTarget: "fr", stillAuthorized: true) ==
+                    (canPlayOffline ? local : nil))
+        }
+    }
+
     private func video(_ id: String, short: Bool = true, official: Bool = false, targetAudio: Bool = true,
                        requiresTarget: Bool = false, reverse: Bool = false) -> FeedItem {
         let videoId = String((id + "___________").prefix(11))

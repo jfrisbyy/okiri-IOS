@@ -351,13 +351,6 @@ nonisolated enum LessonLibraryRequests {
         }
         return nil
     }
-
-    /// A stable cache key for a need (its encoded form).
-    static func key(_ need: LibraryNeed) -> String {
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.sortedKeys]
-        return (try? encoder.encode(need)).flatMap { String(data: $0, encoding: .utf8) } ?? "\(need.type.rawValue)"
-    }
 }
 
 // MARK: - Outcomes

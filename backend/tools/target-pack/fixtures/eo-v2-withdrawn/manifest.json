@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 2,
+  "synthetic": true,
+  "target": {
+    "code": "eo",
+    "variety": "standard",
+    "locale": "eo",
+    "direction": "ltr",
+    "registration": {
+      "displayName": "Esperanto",
+      "regionCode": "GB",
+      "relevanceLanguage": "eo",
+      "chartCategoryIds": [
+        null
+      ],
+      "textSearchConfig": "simple",
+      "tokenizerId": "neutral-whitespace-v1",
+      "bandEdges": [
+        500,
+        1000,
+        2000,
+        3000,
+        5000,
+        8000,
+        12000
+      ],
+      "lexiconVersion": null
+    },
+    "capabilities": {
+      "feed": false,
+      "lessonStarter": false,
+      "placement": true,
+      "speaking": true
+    },
+    "refs": {
+      "probeIds": [
+        "greet-probe"
+      ],
+      "conceptIds": [
+        "greetings"
+      ],
+      "sourceIds": [],
+      "cueIds": [],
+      "senseIds": [],
+      "starterItemIds": [],
+      "speakingRouteIds": [
+        "greet-route"
+      ]
+    }
+  },
+  "assets": [],
+  "sources": [
+    {
+      "id": "tone-source",
+      "origin": {
+        "provider": "fixture",
+        "id": "eo-generated-tone"
+      },
+      "seriesId": "fixture-tones",
+      "rights": {
+        "status": "withdrawn",
+        "licence": "CC0-1.0",
+        "evidence": "synthetic withdrawal marker"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "greet-item",
+      "revision": 2,
+      "sourceId": "tone-source",
+      "assetIds": [],
+      "topicHandles": [
+        "fixture/greetings"
+      ],
+      "conceptIds": [
+        "greetings"
+      ],
+      "readiness": "withdrawn",
+      "review": {
+        "status": "withdrawn",
+        "reviewerId": "fixture-reviewer",
+        "evidence": "synthetic withdrawal marker"
+      }
+    }
+  ],
+  "cues": [],
+  "senses": [],
+  "concepts": [
+    {
+      "id": "greetings",
+      "level": "A1",
+      "category": "vocabulary",
+      "name": "Greetings",
+      "description": "Synthetic greeting concept for a registration replay",
+      "prerequisiteIds": [],
+      "review": {
+        "status": "approved",
+        "reviewerId": "fixture-reviewer",
+        "evidence": "synthetic fixture review marker for importer replay"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "greet-probe",
+      "conceptId": "greetings",
+      "promptId": "greet-prompt",
+      "answer": "Hello",
+      "options": [
+        "Hello",
+        "Good night",
+        "Thanks"
+      ],
+      "review": {
+        "status": "approved",
+        "reviewerId": "fixture-reviewer",
+        "evidence": "synthetic fixture review marker for importer replay"
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "id": "greet-prompt",
+      "conceptId": "greetings",
+      "text": "Saluton",
+      "ask": "Which greeting is shown?",
+      "review": {
+        "status": "approved",
+        "reviewerId": "fixture-reviewer",
+        "evidence": "synthetic fixture review marker for importer replay"
+      }
+    }
+  ],
+  "speakingRoutes": [
+    {
+      "id": "greet-route",
+      "provider": "fixture",
+      "originId": "greeting-demo",
+      "promptId": "greet-prompt"
+    }
+  ]
+}

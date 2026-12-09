@@ -331,6 +331,26 @@ class Store:
                    "values (?,?,?,?,?,?,?)", (jid, kind, "queued", lang, json.dumps(inp), now, now))
         return jid
 
+    def put_caption_upload(self, jid: str, lang: str, inp: dict, request_digest: str) -> tuple[bool, str]:
+        """Claim one caption job across worker processes sharing this database."""
+        now = time.time()
+        cursor = self._exec(
+            "insert into jobs (id, kind, status, lang, input, created_at, updated_at) "
+            "values (?, 'caption', 'queued', ?, ?, ?, ?) on conflict(id) do nothing",
+            (jid, lang, json.dumps({**inp, "request_digest": request_digest}), now, now),
+        )
+        if cursor.rowcount:
+            return True, "queued"
+        existing = self._exec("select kind, status, input from jobs where id = ?", (jid,)).fetchone()
+        if (existing is None or existing["kind"] != "caption"
+                or json.loads(existing["input"]).get("request_digest") != request_digest):
+            raise StoreError("idempotency key already has another caption request")
+        return False, existing["status"]
+
+    def start_job(self, jid: str) -> bool:
+        return self._exec("update jobs set status = 'running', updated_at = ? where id = ? and status = 'queued'",
+                          (time.time(), jid)).rowcount == 1
+
     def update_job(self, jid: str, status: str, result: dict | None = None, error: str | None = None) -> None:
         self._exec("update jobs set status = ?, result = coalesce(?, result), error = ?, updated_at = ? "
                    "where id = ?", (status, json.dumps(result, ensure_ascii=False) if result is not None else None,

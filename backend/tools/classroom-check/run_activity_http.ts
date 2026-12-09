@@ -2,6 +2,7 @@
 // PostgreSQL grant resolver and credit RPC. Started by the disposable PG check.
 import assert from "node:assert/strict";
 import { type ClassroomActivityInput, persistClassroomActivity } from "../../supabase/functions/_shared/classroom_activity.ts";
+import { bindRosterClassroomFocus } from "../../supabase/functions/_shared/classroom_assignment_store.ts";
 import { bindRosterClassroomSteering } from "../../supabase/functions/_shared/classroom_steering_store.ts";
 import type { Db } from "../../supabase/functions/_shared/runtime.ts";
 import { type ClassroomSession, createClassroomService } from "../../supabase/functions/_shared/classroom_service.ts";
@@ -13,6 +14,11 @@ if (!container || !/^okiri-classroom-activity-\d+$/.test(container)) {
 
 const id = (suffix: string) => `10000000-0000-4000-8000-${suffix.padStart(12, "0")}`;
 const studentId = id("1");
+const teacherId = id("320");
+const teacherGrant = id("321");
+const teacherToken = crypto.randomUUID();
+const teacherLowToken = crypto.randomUUID();
+const focusId = id("322");
 const classA = id("a1");
 const classB = id("b1");
 const grantA = id("a7");
@@ -102,8 +108,8 @@ const pts = {
   }),
 };
 
-function steeringPorts() {
-  const caller = {
+function callerDb(actorId: string, mfa: boolean): Pick<Db, "rpc"> {
+  return {
     async rpc(name: string) {
       assert.equal(name, "school_workspace_grants");
       return {
@@ -111,17 +117,21 @@ function steeringPorts() {
           `
           begin;
           set local role authenticated;
-          set local request.jwt.claim.sub = :'student';
-          set local request.jwt.claims = '{"aal":"aal1","is_anonymous":false}';
+          set local request.jwt.claim.sub = :'actor';
+          set local request.jwt.claims = :'claims';
           select coalesce(json_agg(g), '[]'::json) from public.school_workspace_grants() g;
           rollback;
         `,
-          { student: studentId },
+          { actor: actorId, claims: JSON.stringify({ aal: mfa ? "aal2" : "aal1", is_anonymous: false }) },
         )),
         error: null,
       };
     },
   } as unknown as Pick<Db, "rpc">;
+}
+
+function steeringPorts() {
+  const caller = callerDb(studentId, false);
   const service = {
     async rpc(name: string, args: Record<string, string>) {
       assert.equal(name, "classroom_steering_snapshot");
@@ -147,7 +157,7 @@ function steeringPorts() {
         revision: "approved-synthetic-story",
         validUntil: "2099-01-01T00:00:00.000Z",
         focus: [],
-        concepts: [],
+        concepts: [{ id: "fr-agreement", language: "fr", state: "reachable", prerequisites: [] }],
         items: [{ id: story, language: "fr", kind: "story", eligible: true }],
       };
     },
@@ -164,19 +174,61 @@ function steeringPorts() {
   });
 }
 
+function focusPorts(mfa: boolean) {
+  const db = {
+    async rpc(name: string, args: Record<string, unknown>) {
+      const parameters = Object.fromEntries(
+        Object.entries(args).map(([key, value]) => [key, typeof value === "object" && value ? JSON.stringify(value) : value]),
+      ) as Record<string, string | number | boolean | null>;
+      const signature = ":'p_actor_id'::uuid, :'p_staff_grant_id'::uuid, :'p_mfa'::boolean";
+      const query = name === "classroom_assignment_preview"
+        ? `select coalesce(public.classroom_assignment_preview(
+          ${signature}, :'p_class_id'::uuid, :'p_target_kind', nullif(:'p_target_id','')::uuid
+        ), 'null'::jsonb)`
+        : name === "create_classroom_focus"
+        ? `select to_jsonb(public.create_classroom_focus(${signature}, :'p_focus'::jsonb, :'p_preview'::jsonb))`
+        : `select to_jsonb(public.remove_classroom_focus(${signature}, :'p_class_id'::uuid, :'p_focus_id'::uuid))`;
+      return { data: JSON.parse(await sql(`set role service_role;
+${query};`, parameters)), error: null };
+    },
+  } as unknown as Pick<Db, "rpc">;
+  return bindRosterClassroomFocus(callerDb(teacherId, mfa), db, teacherId, {
+    scope: async (recipient, preview) => ({
+      classId: preview.classId,
+      learnerId: recipient.learnerId,
+      language: preview.language,
+      groupIds: [],
+      policyRevision: String(preview.policyRevision),
+      grantRevision: recipient.grantId,
+      steeringRevision: "fixture",
+      newsEnabled: preview.newsEnabled,
+    }),
+    inputs: async () => ({
+      assignments: [],
+      focus: [],
+      concepts: [{ id: "fr-agreement", language: "fr", state: "reachable", prerequisites: [] }],
+      items: [],
+      completedIds: [],
+    }),
+  });
+}
+
 function start() {
   const unused = () => {
     throw new Error("Unexpected classroom action in activity journey");
   };
   const authenticate = async (request: Request): Promise<ClassroomSession | null> => {
-    if (request.headers.get("Authorization") !== `Bearer ${token}`) return null;
+    const bearer = request.headers.get("Authorization");
+    const isTeacher = bearer === `Bearer ${teacherToken}` || bearer === `Bearer ${teacherLowToken}`;
+    if (!isTeacher && bearer !== `Bearer ${token}`) return null;
     return {
-      actorId: studentId,
+      actorId: isTeacher ? teacherId : studentId,
       now: () => new Date(),
       readGrant: unused,
       lifecycle: { readClassroom: unused },
       management: { transaction: unused },
       assignments: { assignmentRecipients: unused, inputs: unused, insertAssignment: unused },
+      focus: isTeacher ? focusPorts(bearer === `Bearer ${teacherToken}`) : undefined,
       steering: steeringPorts(),
       activity: {
         resolveEvidence: async (actor, operation) => {
@@ -242,13 +294,40 @@ try {
     { steering_a: steeringA, class_a: classA, steering_b: steeringB, class_b: classB, item: story },
   );
 
+  await sql(
+    `
+    insert into auth.users (id) values (:'teacher'::uuid);
+    insert into school.class_memberships (id, class_id, actor_id, role, valid_from)
+      values (:'grant'::uuid, :'class'::uuid, :'teacher'::uuid, 'teacher', now() - interval '1 day');
+  `,
+    { teacher: teacherId, grant: teacherGrant, class: classA },
+  );
+  const setFocus = {
+    id: focusId,
+    classId: classA,
+    mode: "set",
+    targetKind: "class",
+    concepts: ["fr-agreement"],
+    strength: 3,
+    startsAt: new Date(Date.now() - 60_000).toISOString(),
+    endsAt: new Date(Date.now() + 60 * 60_000).toISOString(),
+  };
+  assert.equal((await request("saveFocus", setFocus, teacherLowToken)).status, 403);
+  assert.equal((await request("saveFocus", { ...setFocus, classId: classB }, teacherToken)).status, 403);
+  assert.deepEqual((await request("saveFocus", setFocus, teacherToken)).body, { result: { status: "created" } });
+
   const planA = await steer(classA, token);
   const planB = await steer(classB, token);
   assert.equal(planA.status, 200);
   assert.equal(planB.status, 200);
   assert.deepEqual(planA.body.result.assignments.map((entry: { origin: { assignmentId: string } }) => entry.origin.assignmentId), [steeringA]);
   assert.deepEqual(planB.body.result.assignments.map((entry: { origin: { assignmentId: string } }) => entry.origin.assignmentId), [steeringB]);
+  assert.deepEqual(planA.body.result.focus, [{ conceptId: "fr-agreement", strength: 3 }]);
+  assert.deepEqual(planB.body.result.focus, []);
   assert.notEqual(planA.body.result.version, planB.body.result.version);
+  const removeFocus = { id: focusId, classId: classA, mode: "remove" };
+  assert.deepEqual((await request("saveFocus", removeFocus, teacherToken)).body, { result: { status: "removed" } });
+  assert.deepEqual((await steer(classA, token)).body.result.focus, []);
   removeDuringConfirmation = true;
   assert.equal((await steer(classA, token)).status, 404);
   const currentA = await steer(classA, token);

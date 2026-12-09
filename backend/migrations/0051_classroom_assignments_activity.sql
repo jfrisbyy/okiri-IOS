@@ -163,6 +163,37 @@ revoke all on function public.classroom_assignment_preview(uuid, uuid, boolean, 
 grant execute on function public.classroom_assignment_preview(uuid, uuid, boolean, uuid, text, uuid)
   to service_role;
 
+-- Assignment and focus writes both lock class → roster → groups.
+create or replace function public.lock_classroom_target_roster(
+  p_class_id uuid, p_target_kind text, p_target_id uuid, p_staff_grant_id uuid, p_preview jsonb
+) returns void
+language plpgsql
+set search_path = ''
+as $$
+begin
+  -- Lock rows previously inspected by the preview, independent of requested
+  -- order. The final statement also checks for newly active recipients.
+  perform m.id from school.class_memberships m
+    where m.class_id = p_class_id and (
+      m.id = p_staff_grant_id or exists (
+        select 1 from jsonb_array_elements(p_preview -> 'recipients') pr
+        where pr ->> 'grantId' = m.id::text
+      )
+    )
+    order by m.id for share;
+
+  if p_target_kind = 'group' then
+    perform gm.roster_grant_id from public.classroom_assignment_group_members gm
+      where gm.class_id = p_class_id and gm.group_id = p_target_id
+      order by gm.roster_grant_id for share;
+  end if;
+
+end;
+$$;
+
+revoke all on function public.lock_classroom_target_roster(uuid, text, uuid, uuid, jsonb)
+  from public, anon, authenticated, service_role;
+
 -- A trusted adapter submits the exact preview after checking eligible content
 -- for each recipient. The database rechecks roster and class policy at write time.
 create or replace function public.create_classroom_assignment(
@@ -192,22 +223,9 @@ begin
     return false;
   end if;
 
-  -- Lock rows previously inspected by the preview, independent of requested
-  -- order. The final statement also checks for newly active recipients.
-  perform m.id from school.class_memberships m
-    where m.class_id = assignment.class_id and (
-      m.id = p_staff_grant_id or exists (
-        select 1 from jsonb_array_elements(p_preview -> 'recipients') pr
-        where pr ->> 'grantId' = m.id::text
-      )
-    )
-    order by m.id for share;
-
-  if assignment.target_kind = 'group' then
-    perform gm.roster_grant_id from public.classroom_assignment_group_members gm
-      where gm.class_id = assignment.class_id and gm.group_id = assignment.target_id
-      order by gm.roster_grant_id for share;
-  end if;
+  perform public.lock_classroom_target_roster(
+    assignment.class_id, assignment.target_kind, assignment.target_id, p_staff_grant_id, p_preview
+  );
 
   insert into public.classroom_assignments
     select assignment.*
@@ -622,6 +640,95 @@ revoke all on function public.confirm_classroom_progress_read(uuid, uuid, text, 
 grant execute on function public.confirm_classroom_progress_read(uuid, uuid, text, timestamptz, timestamptz, boolean, text)
   to authenticated;
 
+-- Teacher class focus uses the same current target preview as assignments.
+create table if not exists public.classroom_focus_plans (
+  id uuid primary key,
+  class_id uuid not null references public.classrooms (id) on delete restrict,
+  target_kind text not null check (target_kind in ('class', 'group', 'student')),
+  target_id uuid,
+  concept_ids text[] not null,
+  strength smallint not null check (strength between 1 and 3),
+  starts_at timestamptz not null,
+  ends_at timestamptz not null,
+  removed_at timestamptz,
+  check ((target_kind = 'class') = (target_id is null)),
+  check (cardinality(concept_ids) > 0 and array_position(concept_ids, null) is null),
+  check (starts_at < ends_at and ends_at - starts_at <= interval '1008 hours')
+);
+
+create index if not exists classroom_focus_schedule_idx on public.classroom_focus_plans (class_id, starts_at, ends_at);
+alter table public.classroom_focus_plans enable row level security;
+revoke all on public.classroom_focus_plans from public, anon, authenticated, service_role;
+
+create or replace function public.create_classroom_focus(
+  p_actor_id uuid, p_staff_grant_id uuid, p_mfa boolean, p_focus jsonb, p_preview jsonb
+) returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  focus public.classroom_focus_plans;
+  inserted boolean;
+begin
+  focus := jsonb_populate_record(null::public.classroom_focus_plans, p_focus);
+  if focus.removed_at is not null or p_mfa is not true or p_preview is null
+    or jsonb_typeof(p_preview -> 'recipients') is distinct from 'array'
+    or p_preview -> 'recipients' = '[]'::jsonb then
+    return false;
+  end if;
+
+  perform 1 from public.classrooms c
+    where c.id = focus.class_id and c.lifecycle_state = 'active'
+      and focus.starts_at >= greatest(c.term_starts_at, c.lifecycle_effective_at)
+      and focus.ends_at <= c.term_ends_at and focus.ends_at > statement_timestamp()
+    for share;
+  if not found then return false; end if;
+
+  perform public.lock_classroom_target_roster(focus.class_id, focus.target_kind, focus.target_id, p_staff_grant_id, p_preview);
+
+  insert into public.classroom_focus_plans
+    select focus.*
+    where p_preview = public.classroom_assignment_preview(
+      p_actor_id, p_staff_grant_id, p_mfa, focus.class_id, focus.target_kind, focus.target_id
+    )
+    on conflict (id) do nothing returning true into inserted;
+  return coalesce(inserted, false);
+end;
+$$;
+
+create or replace function public.remove_classroom_focus(
+  p_actor_id uuid, p_staff_grant_id uuid, p_mfa boolean, p_class_id uuid, p_focus_id uuid
+) returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if p_mfa is not true then return false; end if;
+
+  perform 1 from public.classrooms where id = p_class_id and lifecycle_state = 'active' for share;
+  if not found then return false; end if;
+
+  perform public.lock_classroom_target_roster(p_class_id, 'class', null, p_staff_grant_id, '{"recipients":[]}'::jsonb);
+
+  update public.classroom_focus_plans f
+  set removed_at = coalesce(f.removed_at, statement_timestamp())
+  where f.class_id = p_class_id and f.id = p_focus_id
+    and exists (
+      select 1 from school.roster_grants(p_actor_id, p_mfa, statement_timestamp()) g
+      where g.class_id = p_class_id and g.grant_id = p_staff_grant_id
+        and g.role in ('teacher', 'co_teacher') and g.access = 'current'
+    );
+  return found;
+end;
+$$;
+
+revoke all on function public.create_classroom_focus(uuid, uuid, boolean, jsonb, jsonb) from public, anon, authenticated;
+revoke all on function public.remove_classroom_focus(uuid, uuid, boolean, uuid, uuid) from public, anon, authenticated;
+grant execute on function public.create_classroom_focus(uuid, uuid, boolean, jsonb, jsonb) to service_role;
+grant execute on function public.remove_classroom_focus(uuid, uuid, boolean, uuid, uuid) to service_role;
+
 -- Recheck the signed-in learner's selected grant in the same snapshot as its
 -- assignment targets and completions. Keep raw references behind the service
 -- role until the caller applies the current learner and content policies.
@@ -648,6 +755,14 @@ as $$
       or (a.target_kind = 'student' and a.target_id = p_actor_id)
       or (a.target_kind = 'group' and a.target_id in (select group_id from group_scope))
     )
+  ), targeted_focus as (
+    select f.* from public.classroom_focus_plans f
+    join learner_grant g on g.class_id = f.class_id
+    where f.removed_at is null and statement_timestamp() < f.ends_at and (
+      f.target_kind = 'class'
+      or (f.target_kind = 'student' and f.target_id = p_actor_id)
+      or (f.target_kind = 'group' and f.target_id in (select group_id from group_scope))
+    )
   ), completed as (
     select distinct l.assignment_id from public.classroom_activity_ledger l
     join targeted a on a.class_id = l.class_id and a.id = l.assignment_id
@@ -656,6 +771,11 @@ as $$
     select
       coalesce((select jsonb_agg(group_id order by group_id) from group_scope), '[]'::jsonb) as groups,
       coalesce((select jsonb_agg(to_jsonb(a) order by a.id) from targeted a), '[]'::jsonb) as assignments,
+      coalesce((select jsonb_agg(jsonb_build_object(
+        'id', f.id, 'classId', f.class_id, 'target_kind', f.target_kind, 'target_id', f.target_id,
+        'source', 'teacher', 'concepts', f.concept_ids, 'strength', f.strength,
+        'startsAt', f.starts_at, 'endsAt', f.ends_at
+      ) order by f.id) from targeted_focus f), '[]'::jsonb) as focus,
       coalesce((select jsonb_agg(assignment_id order by assignment_id) from completed), '[]'::jsonb) as completed_ids
   )
   select jsonb_build_object(
@@ -664,7 +784,7 @@ as $$
       'groupIds', s.groups, 'policyRevision', c.policy_revision::text,
       'grantRevision', g.grant_id, 'accessEndsAt', g.valid_until, 'newsEnabled', c.news_enabled,
       'steeringRevision', encode(sha256(convert_to(jsonb_build_array(
-        c.policy_revision, g.grant_id, g.age_band, g.valid_from, g.valid_until, s.groups, s.assignments, s.completed_ids
+        c.policy_revision, g.grant_id, g.age_band, g.valid_from, g.valid_until, s.groups, s.assignments, s.focus, s.completed_ids
       )::text, 'UTF8')), 'hex')
     ),
     'policy', jsonb_build_object(
@@ -672,6 +792,7 @@ as $$
       'maturityCeiling', c.maturity_ceiling, 'blockedFlags', c.blocked_flags
     ),
     'assignments', s.assignments,
+    'focus', s.focus,
     'completedIds', s.completed_ids
   )
   from snapshot s

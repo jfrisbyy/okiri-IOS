@@ -41,6 +41,9 @@ declare
   assignment_id constant uuid := '10000000-0000-4000-8000-000000000031';
   foreign_learner constant uuid := '10000000-0000-4000-8000-000000000003';
   other_a_grant constant uuid := '10000000-0000-4000-8000-000000000014';
+  focus_id constant uuid := '10000000-0000-4000-8000-000000000015';
+  focus_payload jsonb;
+  focused_snapshot jsonb;
   snapshot jsonb;
   resolved_staff_grant uuid;
   preview jsonb;
@@ -64,6 +67,8 @@ begin
   if has_function_privilege('authenticated', 'public.classroom_assignment_preview(uuid,uuid,boolean,uuid,text,uuid)', 'EXECUTE')
     or has_function_privilege('authenticated', 'public.create_classroom_assignment(uuid,uuid,boolean,jsonb,jsonb)', 'EXECUTE')
     or has_function_privilege('authenticated', 'public.classroom_steering_snapshot(uuid,uuid,uuid)', 'EXECUTE')
+    or has_function_privilege('authenticated', 'public.create_classroom_focus(uuid,uuid,boolean,jsonb,jsonb)', 'EXECUTE')
+    or has_table_privilege('service_role', 'public.classroom_focus_plans', 'INSERT')
     or has_table_privilege('service_role', 'public.classroom_assignments', 'INSERT') then
     raise exception 'Assignment privilege boundary can be bypassed';
   end if;
@@ -114,6 +119,29 @@ begin
   end if;
 
   snapshot := public.classroom_steering_snapshot(learner, class_a, learner_grant);
+  focus_payload := jsonb_build_object(
+    'id', focus_id, 'class_id', class_a, 'target_kind', 'group', 'target_id', group_a,
+    'concept_ids', array['synthetic-fr-present'], 'strength', 3, 'starts_at', now(), 'ends_at', now() + interval '1 day'
+  );
+  if public.create_classroom_focus(teacher, resolved_staff_grant, false, focus_payload, preview)
+    or not public.create_classroom_focus(teacher, resolved_staff_grant, true, focus_payload, preview) then
+    raise exception 'Scoped teacher focus write did not verify current staff MFA';
+  end if;
+
+  focused_snapshot := public.classroom_steering_snapshot(learner, class_a, learner_grant);
+  if focused_snapshot #>> '{focus,0,concepts,0}' is distinct from 'synthetic-fr-present'
+    or focused_snapshot #>> '{focus,0,source}' is distinct from 'teacher'
+    or focused_snapshot #>> '{scope,steeringRevision}' is not distinct from snapshot #>> '{scope,steeringRevision}' then
+    raise exception 'Persisted class focus did not change the group learner plan';
+  end if;
+  if public.remove_classroom_focus(teacher, resolved_staff_grant, true, class_b, focus_id)
+    or not public.remove_classroom_focus(teacher, resolved_staff_grant, true, class_a, focus_id) then
+    raise exception 'Focus removal did not honor the origin class';
+  end if;
+  if public.classroom_steering_snapshot(learner, class_a, learner_grant) -> 'focus' is distinct from '[]'::jsonb then
+    raise exception 'The new steering snapshot kept the removed focus';
+  end if;
+
   if snapshot #>> '{assignments,0,id}' is distinct from assignment_id::text
     or snapshot #>> '{scope,groupIds,0}' is distinct from group_a::text
     or snapshot #>> '{policy,ageBand}' is distinct from '13_17'

@@ -2,6 +2,7 @@ import {
   type ClassroomAssignment,
   type ClassroomLearnerScope,
   type ClassroomSteeringInputs,
+  type ClassroomTarget,
   saveClassAssignment,
 } from "./classroom_assignments.ts";
 import type { Db } from "./runtime.ts";
@@ -40,6 +41,53 @@ export interface ClassroomAssignmentEligibility {
 
 export type ClassroomAssignmentWriter = (assignment: ClassroomAssignment) => ReturnType<typeof saveClassAssignment>;
 
+async function staffGrant(
+  callerDb: Pick<Db, "rpc">,
+  classId: string,
+): Promise<string | null> {
+  const { data, error } = await callerDb.rpc("school_workspace_grants");
+  if (error) throw new Error(`Classroom staff grant lookup failed: ${error.code}`);
+  if (!Array.isArray(data)) return null;
+  const grant = data.find((entry) =>
+    entry?.class_id === classId && (entry.role === "teacher" || entry.role === "co_teacher") &&
+    typeof entry.grant_id === "string"
+  );
+  return grant?.grant_id ?? null;
+}
+
+function staffParams(staff: ClassroomStaffAuthority) {
+  return { p_actor_id: staff.actorId, p_staff_grant_id: staff.rosterGrantId, p_mfa: staff.mfa };
+}
+
+async function previewTarget(
+  db: Pick<Db, "rpc">,
+  staff: ClassroomStaffAuthority,
+  classId: string,
+  target: ClassroomTarget,
+  eligibility: ClassroomAssignmentEligibility,
+): Promise<{ preview: ClassroomAssignmentPreview; scopes: ClassroomLearnerScope[] } | null> {
+  const { data, error } = await db.rpc("classroom_assignment_preview", {
+    ...staffParams(staff),
+    p_class_id: classId,
+    p_target_kind: target.target_kind,
+    p_target_id: target.target_id,
+  });
+  if (error) throw new Error(`Classroom steering preview failed: ${error.code}`);
+  if (!data || data.classId !== classId || !Array.isArray(data.recipients)) return null;
+  const preview: ClassroomAssignmentPreview = data;
+  const scopes = await Promise.all(preview.recipients.map(async (recipient) => {
+    const scope = await eligibility.scope(recipient, preview);
+    if (
+      !scope || scope.classId !== preview.classId || scope.learnerId !== recipient.learnerId ||
+      scope.grantRevision !== recipient.grantId || scope.policyRevision !== String(preview.policyRevision) ||
+      scope.language !== preview.language || scope.newsEnabled !== preview.newsEnabled
+    ) return null;
+    return scope;
+  }));
+  if (!scopes.length || scopes.some((scope) => scope === null)) return null;
+  return { preview, scopes: scopes.filter((scope) => scope !== null) };
+}
+
 /**
  * Bind a verified identity and its JWT-authenticated database client to the writer.
  * S08 returns current staff grants from this client only when it has verified MFA.
@@ -51,15 +99,9 @@ export function bindRosterClassroomAssignments(
   eligibility: ClassroomAssignmentEligibility,
 ): ClassroomAssignmentWriter {
   return async (assignment) => {
-    const { data, error } = await callerDb.rpc("school_workspace_grants");
-    if (error) throw new Error(`Classroom assignment grant lookup failed: ${error.code}`);
-    if (!Array.isArray(data)) return "denied";
-    const grant = data.find((entry) =>
-      entry.class_id === assignment.class_id && (entry.role === "teacher" || entry.role === "co_teacher") &&
-      typeof entry.grant_id === "string"
-    );
-    if (!grant) return "denied";
-    return saveRosterClassAssignment(serviceDb, { actorId, rosterGrantId: grant.grant_id, mfa: true }, assignment, eligibility);
+    const rosterGrantId = await staffGrant(callerDb, assignment.class_id);
+    if (!rosterGrantId) return "denied";
+    return saveRosterClassAssignment(serviceDb, { actorId, rosterGrantId, mfa: true }, assignment, eligibility);
   };
 }
 
@@ -74,41 +116,19 @@ export function saveRosterClassAssignment(
   assignment: ClassroomAssignment,
   eligibility: ClassroomAssignmentEligibility,
 ): ReturnType<typeof saveClassAssignment> {
-  const actorParams = {
-    p_actor_id: staff.actorId,
-    p_staff_grant_id: staff.rosterGrantId,
-    p_mfa: staff.mfa,
-  };
   let preview: ClassroomAssignmentPreview | undefined;
   return saveClassAssignment(staff.actorId, assignment, {
     async assignmentRecipients(_actorId, record) {
-      const { data, error } = await db.rpc("classroom_assignment_preview", {
-        ...actorParams,
-        p_class_id: record.class_id,
-        p_target_kind: record.target_kind,
-        p_target_id: record.target_id,
-      });
-      if (error) throw new Error(`Classroom assignment preview failed: ${error.code}`);
-      if (!data || data.classId !== record.class_id || !Array.isArray(data.recipients)) return null;
-      const current: ClassroomAssignmentPreview = data;
-      const scopes = await Promise.all(current.recipients.map(async (recipient) => {
-        const scope = await eligibility.scope(recipient, current);
-        if (
-          !scope || scope.classId !== current.classId || scope.learnerId !== recipient.learnerId ||
-          scope.grantRevision !== recipient.grantId || scope.policyRevision !== String(current.policyRevision) ||
-          scope.language !== current.language || scope.newsEnabled !== current.newsEnabled
-        ) return null;
-        return scope;
-      }));
-      if (scopes.some((scope) => scope === null)) return null;
-      preview = current;
-      return scopes.filter((scope) => scope !== null);
+      const target = await previewTarget(db, staff, record.class_id, record, eligibility);
+      if (!target) return null;
+      preview = target.preview;
+      return target.scopes;
     },
     inputs: (scope) => eligibility.inputs(scope),
     async insertAssignment(_actorId, record) {
       if (!preview) return false;
       const { data, error } = await db.rpc("create_classroom_assignment", {
-        ...actorParams,
+        ...staffParams(staff),
         p_assignment: record,
         p_preview: preview,
       });
@@ -116,4 +136,69 @@ export function saveRosterClassAssignment(
       return data === true;
     },
   });
+}
+
+export type ClassroomFocusEdit =
+  | { mode: "remove"; id: string; classId: string }
+  | (ClassroomTarget & {
+    mode: "set";
+    id: string;
+    classId: string;
+    concepts: string[];
+    strength: 1 | 2 | 3;
+    startsAt: string;
+    endsAt: string;
+  });
+
+export type ClassroomFocusWriter = (edit: ClassroomFocusEdit) => Promise<"created" | "removed" | "denied" | "invalid_focus" | "ineligible">;
+
+export function bindRosterClassroomFocus(
+  callerDb: Pick<Db, "rpc">,
+  serviceDb: Pick<Db, "rpc">,
+  actorId: string,
+  eligibility: ClassroomAssignmentEligibility,
+): ClassroomFocusWriter {
+  return async (edit) => {
+    const rosterGrantId = await staffGrant(callerDb, edit.classId);
+    if (!rosterGrantId) return "denied";
+    const staff = { actorId, rosterGrantId, mfa: true };
+    if (edit.mode === "remove") {
+      const { data, error } = await serviceDb.rpc("remove_classroom_focus", {
+        ...staffParams(staff),
+        p_class_id: edit.classId,
+        p_focus_id: edit.id,
+      });
+      if (error) throw new Error(`Classroom focus removal failed: ${error.code}`);
+      return data === true ? "removed" : "denied";
+    }
+
+    const start = Date.parse(edit.startsAt);
+    const end = Date.parse(edit.endsAt);
+    const maxFocusDurationMs = 42 * 86_400_000;
+    if (!edit.concepts.length || !(start < end && end - start <= maxFocusDurationMs)) return "invalid_focus";
+    const target = await previewTarget(serviceDb, staff, edit.classId, edit, eligibility);
+    if (!target) return "denied";
+    for (const scope of target.scopes) {
+      const inputs = await eligibility.inputs(scope);
+      if (!edit.concepts.every((id) => inputs.concepts.some((entry) => entry.id === id && entry.language === scope.language))) {
+        return "ineligible";
+      }
+    }
+    const { data, error } = await serviceDb.rpc("create_classroom_focus", {
+      ...staffParams(staff),
+      p_focus: {
+        id: edit.id,
+        class_id: edit.classId,
+        target_kind: edit.target_kind,
+        target_id: edit.target_id,
+        concept_ids: edit.concepts,
+        strength: edit.strength,
+        starts_at: edit.startsAt,
+        ends_at: edit.endsAt,
+      },
+      p_preview: target.preview,
+    });
+    if (error) throw new Error(`Classroom focus creation failed: ${error.code}`);
+    return data === true ? "created" : "denied";
+  };
 }

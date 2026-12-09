@@ -35,13 +35,34 @@ const current = {
   },
   policy: { ageBand: "13_17", grade: "higher_ed", targetLevel: "A2", maturityCeiling: 16, blockedFlags: [] },
   assignments: [assignment],
+  focus: [{
+    id: "persisted-focus",
+    classId: classA,
+    source: "teacher",
+    concepts: ["class-concept"],
+    target_kind: "class",
+    target_id: null,
+    strength: 3,
+    startsAt: time(7),
+    endsAt: time(11),
+  }],
   completedIds: [],
 };
 const profile = {
   revision: "profile-rev",
   validUntil: time(9),
-  focus: [],
-  concepts: [],
+  focus: [{
+    id: "parent-focus",
+    classId: classA,
+    source: "parent" as const,
+    concepts: ["parent-concept"],
+    target_kind: "class" as const,
+    target_id: null,
+    strength: 2 as const,
+    startsAt: time(7),
+    endsAt: time(11),
+  }],
+  concepts: ["class-concept", "parent-concept"].map((id) => ({ id, language: "fr", state: "reachable" as const, prerequisites: [] })),
   items: [{ id: "synthetic-story", kind: "story", eligible: true, language: "fr" }],
 };
 
@@ -89,6 +110,7 @@ Deno.test("steering adapter binds the actual learner grant and bounds the plan b
     })),
   );
   equal(plan?.assignments[0]?.origin.assignmentId, assignment.id);
+  deepStrictEqual(plan?.focus, [{ conceptId: "class-concept", strength: 3 }, { conceptId: "parent-concept", strength: 2 }]);
   equal(plan?.validUntil, profile.validUntil);
   if (!plan) throw new Error("Expected steering plan");
   equal(

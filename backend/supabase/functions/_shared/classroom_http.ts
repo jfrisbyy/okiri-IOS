@@ -5,6 +5,7 @@ export const classroomActions = [
   "createClass",
   "archiveClass",
   "saveAssignment",
+  "saveFocus",
   "compileSteering",
   "recordActivity",
   "readDashboard",

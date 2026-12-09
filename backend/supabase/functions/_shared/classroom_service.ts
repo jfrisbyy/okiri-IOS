@@ -1,4 +1,4 @@
-import type { ClassroomAssignmentWriter } from "./classroom_assignment_store.ts";
+import type { ClassroomAssignmentWriter, ClassroomFocusEdit, ClassroomFocusWriter } from "./classroom_assignment_store.ts";
 import { type ClassroomActivityDependencies, recordClassroomActivity } from "./classroom_activity.ts";
 import {
   type ClassroomAssignment,
@@ -31,6 +31,7 @@ export interface ClassroomSession {
   lifecycle: ClassroomLifecycleReader;
   management: ClassroomManagementStore;
   assignments: ClassroomAssignmentWritePorts | ClassroomAssignmentWriter;
+  focus?: ClassroomFocusWriter;
   steering: ClassroomSteeringPorts;
   activity: ClassroomActivityDependencies;
   progress: ClassProgressDependencies;
@@ -159,6 +160,33 @@ function assignmentInput(input: ClassroomInput): ClassroomAssignment {
   };
 }
 
+function focusInput(input: ClassroomInput): ClassroomFocusEdit {
+  const id = idField(input, "id");
+  const classId = idField(input, "classId");
+  if (input.mode === "remove") return { mode: "remove", id, classId };
+  const { targetKind, concepts, strength } = input;
+  if (
+    input.mode !== "set" || (targetKind !== "class" && targetKind !== "group" && targetKind !== "student") ||
+    (targetKind === "class" && input.targetId != null) ||
+    !Array.isArray(concepts) || !concepts.length ||
+    concepts.some((concept) => typeof concept !== "string" || !concept.length || concept.length > 256 || concept.trim() !== concept) ||
+    (strength !== 1 && strength !== 2 && strength !== 3)
+  ) throw new ClassroomRequestError("invalid_input");
+  const target: ClassroomTarget = targetKind === "class"
+    ? { target_kind: targetKind, target_id: null }
+    : { target_kind: targetKind, target_id: idField(input, "targetId") };
+  return {
+    ...target,
+    id,
+    classId,
+    mode: "set",
+    concepts: [...new Set(concepts as string[])],
+    strength,
+    startsAt: stringField(input, "startsAt"),
+    endsAt: stringField(input, "endsAt"),
+  };
+}
+
 /** The session factory must verify identity and bind each port to that session's authorization context. */
 export function createClassroomService(
   authenticate: (request: Request) => Promise<ClassroomSession | null>,
@@ -188,6 +216,13 @@ export function createClassroomService(
           ? await session.assignments(assignment)
           : await saveClassAssignment(actorId, assignment, session.assignments);
         if (status !== "created") throw new ClassroomRequestError(status === "denied" ? "forbidden" : "invalid_input");
+        return { status };
+      },
+      saveFocus: async (input) => {
+        if (!session.focus) throw new ClassroomRequestError("unavailable");
+        const status = await session.focus(focusInput(input));
+        if (status === "denied") throw new ClassroomRequestError("forbidden");
+        if (status === "invalid_focus" || status === "ineligible") throw new ClassroomRequestError("invalid_input");
         return { status };
       },
       compileSteering: async (input) => {

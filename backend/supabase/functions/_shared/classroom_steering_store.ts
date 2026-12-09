@@ -1,5 +1,6 @@
 import type {
   ClassroomAssignment,
+  ClassroomFocus,
   ClassroomLearnerScope,
   ClassroomSteeringInputs,
   ClassroomSteeringPorts,
@@ -18,6 +19,7 @@ interface ClassroomSteeringSnapshot {
   scope: ClassroomLearnerScope & { accessEndsAt: string };
   policy: ClassroomSteeringPolicy;
   assignments: ClassroomAssignment[];
+  focus: ClassroomFocus[];
   completedIds: string[];
 }
 
@@ -97,7 +99,7 @@ export function bindRosterClassroomSteering(
       if (!resolved) throw new Error("Classroom steering inputs require the resolved scope");
       const { snapshot, profile } = resolved;
       return Promise.resolve({
-        focus: profile.focus,
+        focus: [...snapshot.focus, ...profile.focus.filter((entry) => entry.source === "parent")],
         concepts: profile.concepts,
         items: profile.items,
         assignments: snapshot.assignments,

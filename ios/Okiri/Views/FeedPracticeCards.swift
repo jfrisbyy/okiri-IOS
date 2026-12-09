@@ -52,9 +52,35 @@ struct FeedMicroLessonCard: View {
     let onAnswer: (Int, Int) -> Void
     /// (item index, typed text) for a typed recall item.
     var onAnswerTyped: (Int, String) -> Void = { _, _ in }
+    var canProgress = false
+    var advanceFeed: () -> Void = {}
 
-    /// "Next" taps on this card (the model keeps the answers themselves).
-    @State private var advanced = 0
+    @Environment(AppStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @AppStorage("okiri.feed.microAutoAdvance") private var savedPreferences = Data()
+    @State private var progression = FeedMicroProgression()
+    @State private var revealedReading: FeedReadingReveal?
+
+    private var preferenceOwner: String {
+        store.lastSignedInUserId.map { "account:\($0)" } ?? "guest:\(store.guestRecordId)"
+    }
+
+    private var autoAdvance: Binding<Bool> {
+        Binding {
+            preferences[preferenceOwner] ?? true
+        } set: { enabled in
+            var updated = preferences
+            updated[preferenceOwner] = enabled
+            savedPreferences = (try? JSONEncoder().encode(updated)) ?? Data()
+        }
+    }
+
+    private var preferences: [String: Bool] {
+        (try? JSONDecoder().decode([String: Bool].self, from: savedPreferences)) ?? [:]
+    }
+
+    private var canAutoAdvance: Bool { canProgress && autoAdvance.wrappedValue && !reduceMotion && !voiceOver }
 
     private var lesson: FeedMicroLesson? { (model.item(id: item.id) ?? item).microLesson }
 
@@ -69,6 +95,23 @@ struct FeedMicroLessonCard: View {
                         .scrollIndicators(.hidden)
                 }
             }
+        }
+        .onChange(of: lesson?.exampleReadingAid) { _, _ in revealedReading = nil }
+        .onChange(of: canAutoAdvance) { _, allowed in
+            if !allowed { progression.hold() }
+        }
+        .onChange(of: preferenceOwner) { _, _ in
+            progression = FeedMicroProgression()
+        }
+        .task(id: progression.ticket) {
+            guard let ticket = progression.ticket, let lesson, canAutoAdvance else { return }
+            do {
+                try await Task.sleep(for: .milliseconds(1800))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled else { return }
+            finishAnswer(ticket.index, lesson: lesson, automatic: ticket)
         }
     }
 
@@ -92,14 +135,22 @@ struct FeedMicroLessonCard: View {
         let phase = currentPhase(lesson)
         return VStack(alignment: .leading, spacing: Space.lg) {
             header(lesson)
-            FeedMicroRuleCard(lesson: lesson)
+            FeedMicroRuleCard(lesson: lesson, revealedReading: $revealedReading)
             if lesson.items.count > 1 {
                 StorySegmentsBar(count: lesson.items.count, current: phase.itemIndex ?? lesson.items.count,
                                  progress: phaseIsAnswered(phase) ? 1 : 0.35)
             }
             Spacer(minLength: 0)
             stage(phase, lesson: lesson)
+            if !voiceOver && !reduceMotion {
+                Toggle("Auto-advance", isOn: autoAdvance)
+                    .font(.footnote)
+                    .foregroundStyle(.white)
+                    .tint(Theme.feedForest)
+                    .accessibilityHint("Continue after showing each answer")
+            }
         }
+        .disabled(!canProgress)
     }
 
     private func header(_ lesson: FeedMicroLesson) -> some View {
@@ -122,10 +173,14 @@ struct FeedMicroLessonCard: View {
             if lesson.items.indices.contains(index) {
                 if let prompt = lesson.items[index].typed {
                     FeedTypedRecallView(prompt: prompt, answer: nil,
-                                        onSubmit: { text in onAnswerTyped(index, text) })
+                                        onSubmit: { text in
+                                            commitAnswer(index) { onAnswerTyped(index, text) }
+                                        })
                 } else {
                     FeedMicroQuestionView(question: lesson.items[index], chosen: nil,
-                                          onAnswer: { option in onAnswer(index, option) })
+                                          onAnswer: { option in
+                                              commitAnswer(index) { onAnswer(index, option) }
+                                          })
                 }
             }
         case .answered(let index):
@@ -135,6 +190,8 @@ struct FeedMicroLessonCard: View {
         case .finished:
             FeedMicroSummaryView(summary: FeedMicroLessonFlow.summary(model.microLessonScore(for: item),
                                                                       conceptName: lesson.conceptName))
+            Button("Continue", action: advanceFeed)
+                .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
         }
     }
 
@@ -154,11 +211,28 @@ struct FeedMicroLessonCard: View {
             HStack {
                 Spacer(minLength: 0)
                 Button(FeedMicroLessonFlow.continueLabel(after: index, itemCount: lesson.items.count)) {
-                    Haptics.tap()
-                    advanced = index + 1
+                    finishAnswer(index, lesson: lesson)
                 }
                 .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
             }
+        }
+    }
+
+    private func commitAnswer(_ index: Int, record: () -> Void) {
+        guard canProgress, let lesson, currentPhase(lesson) == .asking(index) else { return }
+        record()
+        if canAutoAdvance {
+            progression.schedule(index: index, phase: currentPhase(lesson))
+        }
+    }
+
+    private func finishAnswer(_ index: Int, lesson: FeedMicroLesson, automatic: FeedMicroProgression.Ticket? = nil) {
+        guard canProgress, automatic == nil || canAutoAdvance else { return }
+        let phase = currentPhase(lesson)
+        guard progression.continueAnswer(index: index, phase: phase, automatic: automatic) else { return }
+        if automatic == nil { Haptics.tap() }
+        if automatic != nil && currentPhase(lesson) == .finished {
+            advanceFeed()
         }
     }
 
@@ -166,7 +240,7 @@ struct FeedMicroLessonCard: View {
 
     private func currentPhase(_ lesson: FeedMicroLesson) -> FeedMicroLessonPhase {
         let answered = Set(lesson.items.indices.filter { model.isMicroLessonItemAnswered(item, itemIndex: $0) })
-        return FeedMicroLessonFlow.phase(itemCount: lesson.items.count, answered: answered, advanced: advanced)
+        return FeedMicroLessonFlow.phase(itemCount: lesson.items.count, answered: answered, advanced: progression.advanced)
     }
 
     private func phaseIsAnswered(_ phase: FeedMicroLessonPhase) -> Bool {
@@ -175,9 +249,25 @@ struct FeedMicroLessonCard: View {
     }
 }
 
+private struct FeedReadingReveal: Equatable {
+    let aid: ScriptReadingAid
+    let accountID: String?
+    let guestID: String?
+    let activation: LearnerActivation
+}
+
 /// The concept's rule and its one worked example, in a glass card.
 private struct FeedMicroRuleCard: View {
     let lesson: FeedMicroLesson
+    @Binding var revealedReading: FeedReadingReveal?
+    @Environment(AppStore.self) private var store
+
+    private var currentReveal: FeedReadingReveal? {
+        guard let aid = lesson.exampleReadingAid else { return nil }
+        let accountID = store.lastSignedInUserId
+        return FeedReadingReveal(aid: aid, accountID: accountID, guestID: accountID == nil ? store.guestRecordId : nil,
+                                 activation: store.learnerActivation)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.md) {
@@ -190,12 +280,19 @@ private struct FeedMicroRuleCard: View {
                 Image(systemName: "lightbulb.fill")
                     .foregroundStyle(Theme.warningText)
             }
-            if let french = lesson.exampleFrench, !french.isEmpty {
+            if let source = lesson.exampleFrench, !source.isEmpty {
+                let presentation = lesson.readingPresentation(in: store)
                 VStack(alignment: .leading, spacing: Space.xs) {
-                    Text(french)
+                    Text(source)
                         .scaledSerifDisplay(Layout.exampleSize, weight: .semibold)
                         .foregroundStyle(Theme.primaryText)
                         .fixedSize(horizontal: false, vertical: true)
+                    if presentation != .unavailable, let reveal = currentReveal {
+                        let isRevealed = revealedReading == reveal
+                        FeedExampleReadingAid(presentation: presentation, revealed: isRevealed) {
+                            revealedReading = isRevealed ? nil : reveal
+                        }
+                    }
                     if let english = lesson.exampleEnglish, !english.isEmpty {
                         Text(english)
                             .scaledFont(14)
@@ -203,12 +300,36 @@ private struct FeedMicroRuleCard: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                .accessibilityElement(children: .combine)
+                .accessibilityElement(children: presentation == .unavailable ? .combine : .contain)
+                .onChange(of: presentation) { _, _ in revealedReading = nil }
             }
         }
         .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
         .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+        .onChange(of: currentReveal) { _, _ in revealedReading = nil }
+    }
+}
+
+/// The reveal belongs to this cue's view. Mastery changes only through graded answers.
+private struct FeedExampleReadingAid: View {
+    let presentation: ScriptReadingAidPresentation
+    let revealed: Bool
+    let onToggle: () -> Void
+
+    var body: some View {
+        if let reading = presentation.visibleReading(revealed: revealed) {
+            Text(reading)
+                .scaledFont(14)
+                .foregroundStyle(.white.opacity(0.8))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        if case .faded = presentation {
+            Button(revealed ? "Hide reading" : "Show reading", action: onToggle)
+                .buttonStyle(.plain)
+                .scaledFont(14, weight: .semibold)
+                .foregroundStyle(Theme.primaryText)
+        }
     }
 }
 

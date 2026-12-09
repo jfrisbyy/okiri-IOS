@@ -19,6 +19,7 @@
 import { CONFIG } from "./config.ts";
 import type { CefrBand } from "./config.ts";
 import { nativeName, targetName } from "./languages.ts";
+import { packedStarterName } from "./target_pack.ts";
 import { BLANK_TOKEN, comprehensionInNative } from "./lesson_contract.ts";
 import type { LessonNeed, LibraryItem } from "./lesson_contract.ts";
 import type { ConceptBrief } from "./concept_briefs.ts";
@@ -66,7 +67,7 @@ interface Langs {
 }
 
 function languagesOf(need: LessonNeed, nativeLanguage: string | null): Langs {
-  const target = targetName(need.language);
+  const target = packedStarterName(need.language) ?? targetName(need.language);
   const native = nativeLanguage === null ? target : nativeName(nativeLanguage);
   let tapLines = native;
   if (need.type === "comprehension_check") tapLines = comprehensionInNative(need.level) ? native : target;
@@ -204,7 +205,7 @@ export function generationPrompt(input: GenerationInput): Prompt {
 
 /** The judge: correct, natural target language and exactly one defensible answer per question. */
 export function lessonJudgePrompt(item: LibraryItem, sourceText: string | null): Prompt {
-  const target = targetName(item.language);
+  const target = packedStarterName(item.language) ?? targetName(item.language);
   const native = item.nativeLanguage === null ? null : nativeName(item.nativeLanguage);
   const brief = item.conceptId ? conceptBrief(item.language, item.conceptId) : null;
   const view = {

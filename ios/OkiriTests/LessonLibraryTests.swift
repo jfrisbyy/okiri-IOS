@@ -297,7 +297,8 @@ struct LessonLibraryTests {
     func theClientAdoptsGapsCachesByNeedAndRejectsAnItemForAnotherNeed(language: TargetLanguageConfig) async throws {
         let reply = try response(.microLesson, as: language.code)
         let transport = StubLibraryTransport { _ in .response(reply) }
-        let s = EngineFixtures.store()
+        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        #expect(s.switchTargetLanguage(to: language.code))
         let client = LessonLibraryClient(store: s, nativeLanguageCode: "en", transport: transport)
         let learner = LessonLibraryRequests.learner(coverageByBand: [0.9], recurringErrors: [], interests: [], seenItemIds: [])
         let need = LessonLibraryRequests.need(.microLesson, language: language, nativeLanguageCode: "en", level: .A2,
@@ -318,18 +319,22 @@ struct LessonLibraryTests {
     func aPreparedComprehensionCheckIsWhatTheFeedsCheckSourceReturns(language: TargetLanguageConfig) async throws {
         let reply = try response(.comprehensionCheck, as: language.code)
         let transport = StubLibraryTransport { _ in .response(reply) }
-        let client = LessonLibraryClient(store: EngineFixtures.store(), nativeLanguageCode: "en", transport: transport)
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        #expect(store.switchTargetLanguage(to: language.code))
+        let client = LessonLibraryClient(store: store, nativeLanguageCode: "en", transport: transport)
         var clip = FeedItem(id: "yt:vid00000001", kind: .clip, topic: .music, level: nil, title: "t",
                             source: FeedSource(creator: "c", platform: .youtube, url: nil))
         clip.video = FeedVideo(videoId: "vid00000001", durationSeconds: 900, clipStart: 30, clipEnd: 90, isShort: false,
                                thumbnailUrl: "", isTargetLanguageAudio: true, requiresTargetTranscript: false)
         let learner = LessonLibraryRequests.learner(coverageByBand: [], recurringErrors: [], interests: [], seenItemIds: [])
-        let source = client.comprehensionCheckSource()
+        let source = client.comprehensionCheckSource(targetLanguage: language.code)
         #expect(source.check(clip, .A2) == nil, "nothing is ready before it is prepared")
         let card = try #require(await client.prepareComprehensionCheck(for: clip, level: .A2, language: language,
                                                                         learner: learner, now: now))
         #expect(source.check(clip, .A2)?.id == card.id)
         #expect(source.check(clip, .B1) == nil, "a check is per level")
+        let other = try #require(TargetLanguageConfig.testRuns.first { $0.code != language.code })
+        #expect(client.comprehensionCheckSource(targetLanguage: other.code).check(clip, .A2) == nil)
         let sent = try #require(transport.gets.first)
         #expect(sent.need.type == .comprehensionCheck && sent.need.source == .clip(videoId: "vid00000001", start: 30, end: 90))
         _ = await client.prepareComprehensionCheck(for: clip, level: .A2, language: language, learner: learner, now: now)
@@ -339,7 +344,7 @@ struct LessonLibraryTests {
     @Test func aFailedFetchIsRememberedAndReturnsNothing() async {
         let transport = StubLibraryTransport { _ in .failed(status: 404) }
         let client = LessonLibraryClient(store: EngineFixtures.store(), nativeLanguageCode: "en", transport: transport)
-        let need = LessonLibraryRequests.need(.wordPack, language: .synthetic(), nativeLanguageCode: "en", level: .A1, targets: ["tgt-a"])
+        let need = LessonLibraryRequests.need(.wordPack, language: .french, nativeLanguageCode: "en", level: .A1, targets: ["tgt-a"])
         let learner = LessonLibraryRequests.learner(coverageByBand: [], recurringErrors: [], interests: [], seenItemIds: [])
         #expect(await client.fetch(need, learner: learner) == nil)
         #expect(client.lastFailure == .failed(status: 404))

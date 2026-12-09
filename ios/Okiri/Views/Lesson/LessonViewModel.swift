@@ -383,7 +383,8 @@ final class LessonViewModel {
     private func record(_ evidence: LessonEvidence, store: AppStore) {
         if let grade = evidence.grade {
             store.recordGradedAnswer(gapId: evidence.gapId, grade: grade, format: evidence.format,
-                                     conceptWeight: evidence.conceptWeight, isCheckIn: evidence.isCheckIn)
+                                     conceptWeight: evidence.conceptWeight, isCheckIn: evidence.isCheckIn,
+                                     firstTry: evidence.firstTry)
         } else {
             store.recordAnswer(gapId: evidence.gapId, correct: evidence.correct, format: evidence.format,
                                firstTry: evidence.firstTry, conceptWeight: evidence.conceptWeight,

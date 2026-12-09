@@ -15,8 +15,8 @@
 //     details sheet as before);
 //   • an Okiri news summary's source is the OUTLET the facts come from (its id is
 //     the outlet's domain, the same ref a learner follows it by), never "Okiri";
-//   • an Okiri story or discover piece is Okiri's own: the Okiri Stories account for a
-//     story, the Okiri account for a discover piece;
+//   • an Okiri story or discover piece with account attribution opens that account.
+//     A story title is display copy and cannot supply a series identifier;
 //   • an official Okiri account's card opens that account (its reserved follow ref).
 //
 //  Pure value type, view-free. Names are the server's (channel, outlet) or English
@@ -50,6 +50,15 @@ nonisolated struct SourceRef: Codable, Hashable, Sendable {
 
     /// "kind:id": unique across kinds (a key for caches and presentation).
     var key: String { "\(kind.rawValue):\(id)" }
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.kind == rhs.kind && lhs.id == rhs.id
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(kind)
+        hasher.combine(id)
+    }
 
     /// English brand names of Okiri's own sources (the official account names, task #35).
     static let okiriName = "Okiri"

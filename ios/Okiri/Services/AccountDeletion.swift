@@ -140,10 +140,12 @@ nonisolated enum AccountDeletionCopy {
         "Your account and sign-in",
         "Your progress, words, skills and level",
         "Your Kiri and scene history, follows and saved items on our servers",
+        "The private speaking journals on this device",
         "Any recordings we kept, and your usage data",
     ]
     static let guestGoes = [
         "Your progress, words and saved items on this device",
+        "The private speaking journals on this device",
         "The usage data this device sent us",
     ]
     static let stays = "What stays: anonymous statistics that can't be linked to you, and Apple's own record of any purchase."
@@ -224,7 +226,7 @@ final class AccountDeletionFlow {
     /// Apple sheet (deletion goes ahead without revocation). `wipeDevice` runs only after the server
     /// confirmed, never before and never on a failure.
     func delete(appleCode: String?, installId: String, transport: AccountDeletionTransport,
-                wipeDevice: () -> Void) async {
+                wipeDevice: () async -> Void) async {
         guard !isWorking else { return }
         step = .working
         let result = isGuest
@@ -232,7 +234,7 @@ final class AccountDeletionFlow {
             : await transport.deleteAccount(scope: .account, appleAuthorizationCode: appleCode)
         switch result {
         case .success(let receipt):
-            wipeDevice()
+            await wipeDevice()
             didWipeDevice = true
             step = .done(receipt)
         case .failure(let failure):

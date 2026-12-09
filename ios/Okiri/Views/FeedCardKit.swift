@@ -250,10 +250,13 @@ struct FeedHeadlineSandwichView: View {
     let sandwich: HeadlineSandwich
     let context: FeedCardContext
     let onRead: () -> Void
+    var paper = false
+    var readLabel: String? = nil
 
     /// True while the learner presses the headline (or asked for it with VoiceOver).
     @State private var holding = false
     @State private var revealedByAction = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var showsNative: Bool { sandwich.hasHoldReveal && (holding || revealedByAction) }
     private var primaryText: String { showsNative ? (sandwich.revealOnHold ?? sandwich.primary) : sandwich.primary }
@@ -264,21 +267,31 @@ struct FeedHeadlineSandwichView: View {
             if let secondary = sandwich.secondary {
                 Text(secondary)
                     .scaledSerifDisplay(KitLayout.secondarySize, weight: .semibold)
-                    .foregroundStyle(Theme.primaryText)
+                    .foregroundStyle(paper ? Theme.feedForest : Theme.primaryText)
                     .lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if sandwich.hasHoldReveal {
                 Label("Press and hold for \(context.nativeName)", systemImage: "hand.tap.fill")
                     .scaledFont(KitLayout.hintSize, weight: .semibold)
-                    .foregroundStyle(.white.opacity(0.7))
+                    .foregroundStyle(paper ? Theme.feedInk.opacity(0.75) : .white.opacity(0.7))
                     .accessibilityHidden(true)
             }
-            Button(action: onRead) {
-                Label(sandwich.readLabel, systemImage: "book.fill")
+            if paper {
+                Button(action: onRead) {
+                    Label(readLabel ?? sandwich.readLabel, systemImage: "arrow.right")
+                        .foregroundStyle(Theme.feedForest)
+                        .minimumHitTarget()
+                }
+                .buttonStyle(.plain)
+                .fontWeight(.semibold)
+            } else {
+                Button(action: onRead) {
+                    Label(sandwich.readLabel, systemImage: "book.fill")
+                }
+                .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
+                .padding(.top, Space.xs)
             }
-            .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
-            .padding(.top, Space.xs)
         }
     }
 
@@ -286,13 +299,13 @@ struct FeedHeadlineSandwichView: View {
         Text(primaryText)
             .scaledFont(CGFloat(FeedCardHeadline.size(for: primaryText)), weight: .heavy)
             .tracking(-0.4)
-            .foregroundStyle(.white)
+            .foregroundStyle(paper ? Theme.feedInk : .white)
             .lineLimit(Tuning.feedCardHeadlineMaxLines)
             .minimumScaleFactor(0.8)
             .fixedSize(horizontal: false, vertical: true)
-            .shadow(color: .black.opacity(0.45), radius: 8, y: 2)
+            .shadow(color: paper ? .clear : .black.opacity(0.45), radius: 8, y: 2)
             .contentTransition(.opacity)
-            .animation(.easeOut(duration: 0.15), value: showsNative)
+            .animation(Theme.motion(.easeOut(duration: 0.15), reduceMotion: reduceMotion), value: showsNative)
             .onLongPressGesture(minimumDuration: Tuning.feedHeadlineRevealPressSeconds, maximumDistance: 24,
                                 perform: {}, onPressingChanged: pressing)
             .accessibilityAddTraits(.isHeader)
@@ -308,5 +321,20 @@ struct FeedHeadlineSandwichView: View {
         guard sandwich.hasHoldReveal else { return }
         if isPressing && !holding { Haptics.select() }
         holding = isPressing
+    }
+}
+
+
+/// Shared paper surface for short reading and speaking invitations.
+struct FeedPaperPanel<Content: View>: View {
+    var inset: CGFloat = Space.lg
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        content
+            .padding(inset)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(Theme.feedInk)
+            .background(Theme.feedPaper, in: RoundedRectangle(cornerRadius: 24))
     }
 }

@@ -27,6 +27,9 @@ SRC = ROOT / "backend/supabase/functions/tests/fixtures"
 DST = ROOT / "ios/OkiriTests/Fixtures"
 MANIFEST = "MANIFEST.json"
 CONTRACT_VERSION = 2
+# iOS-owned test fixtures that sit in the same folder but are not part of the FE-0 wire
+# contract (no "v", no backend twin; typed_search_test.ts reads its one from the iOS path).
+IOS_ONLY = {"discovery_matrix_v1.json", "typed_catalogue_v1.json", "source-text-span-v1.json"}
 
 
 def fixture_files(directory: Path) -> list:
@@ -62,7 +65,7 @@ def check() -> int:
             problems.append(f"{p.name}: missing from {DST.relative_to(ROOT)}")
         elif twin.read_bytes() != p.read_bytes():
             problems.append(f"{p.name}: the iOS copy differs from the backend copy")
-    extra = {p.name for p in fixture_files(DST)} - {p.name for p in fixture_files(SRC)}
+    extra = {p.name for p in fixture_files(DST)} - {p.name for p in fixture_files(SRC)} - IOS_ONLY
     for name in sorted(extra):
         problems.append(f"{name}: only in the iOS copy")
     expected = manifest_text(SRC)
@@ -80,7 +83,7 @@ def check() -> int:
 def sync() -> int:
     DST.mkdir(parents=True, exist_ok=True)
     for p in fixture_files(DST):
-        if not (SRC / p.name).exists():
+        if not (SRC / p.name).exists() and p.name not in IOS_ONLY:
             p.unlink()
     for p in fixture_files(SRC):
         shutil.copyfile(p, DST / p.name)

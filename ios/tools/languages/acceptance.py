@@ -223,8 +223,10 @@ def swift_configs() -> dict[str, dict]:
     names: dict[str, str] = {}
     for path in sorted(SWIFT_MODELS.glob("*.swift")):
         text = read(path) or ""
-        for m in re.finditer(r"static let (\w+)\s*=\s*TargetLanguageConfig\(", text):
+        for m in re.finditer(r"static let (\w+)\s*(?::\s*TargetLanguageConfig)?\s*=\s*(?:TargetLanguageConfig\(|gatedConfig\()", text):
             body = text[m.end(): m.end() + 6000]
+            nxt = re.search(r"\n    static (let|func) ", body)
+            body = body[: nxt.start()] if nxt else body
             code = re.search(r'code:\s*"([^"]+)"', body)
             if not code:
                 continue

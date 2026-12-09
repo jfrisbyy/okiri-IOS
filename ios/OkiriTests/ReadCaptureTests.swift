@@ -264,8 +264,25 @@ struct ReadCaptureTests {
     }
 
     @Test func revisionedScriptSelectionSavesAndGradesWithoutChangingSource() throws {
-        // Engineering fixture only. The synthetic profile must never qualify Korean.
         let fixture = try FeedContractFixtures.decode(RevisionedCaptureFixture.self, "source-text-span-v1.json")
+        try assertRevisionedScriptCapture(fixture, term: "한글", meaning: "Korean alphabet",
+                                          acceptedInput: "한글", rejectedInput: "헌글")
+    }
+
+    @Test func russianSelectionKeepsTheHardSignThroughCaptureAndGrading() throws {
+        let reference = SourceTextReference(targetLanguage: "ru", itemId: "synthetic-item",
+                                            cueId: "cue-1", textRevision: "synthetic-r1", sourceLanguage: "ru")
+        let fixture = RevisionedCaptureFixture(
+            cue: SourceTextCue(reference: reference, text: "e\u{301}😀 подъём"),
+            span: SourceTextSpan(reference: reference, start: 5, end: 11),
+            expectedText: "подъём"
+        )
+        try assertRevisionedScriptCapture(fixture, term: "подъём", meaning: "ascent",
+                                          acceptedInput: "подъе\u{301}м", rejectedInput: "подьём")
+    }
+
+    private func assertRevisionedScriptCapture(_ fixture: RevisionedCaptureFixture, term: String, meaning: String,
+                                               acceptedInput: String, rejectedInput: String) throws {
         let cue = fixture.cue
         let selection = fixture.span
         let target = TargetLanguageConfig.synthetic(cue.reference.targetLanguage)
@@ -275,13 +292,13 @@ struct ReadCaptureTests {
         let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, target], allowsSyntheticLanguages: true)
         store.conceptTagger = { _, _, _ in nil }
 
-        let gloss = WordGloss(term: "한글", translation: "Korean alphabet", explanation: "",
+        let gloss = WordGloss(term: term, translation: meaning, explanation: "",
                              example: "", exampleTranslation: "")
         let draft = try #require(CaptureDraft(selection: selection, in: cue, gloss: gloss, sourceTab: "read"))
         #expect(Array(draft.frenchWord.utf16) == Array(fixture.expectedText.utf16))
         #expect(quietStore().capture(draft, now: now) == .rejected, "a French store cannot save the other target's capture")
         var changed = draft
-        changed.frenchWord = "헌글"
+        changed.frenchWord = rejectedInput
         #expect(store.capture(changed, now: now) == .rejected)
 
         let staleReference = SourceTextReference(targetLanguage: target.code, itemId: "synthetic-item",
@@ -308,10 +325,10 @@ struct ReadCaptureTests {
                                      reasons: [:], headline: "test", probeGapId: nil)
         var accepted = LessonSession(lesson: lesson, isCapstone: false)
         accepted.start(with: [question])
-        #expect(accepted.submitTyped("한글", hasMarkedText: false, target: target)?.correct == true)
+        #expect(accepted.submitTyped(acceptedInput, hasMarkedText: false, target: target)?.correct == true)
         var rejected = LessonSession(lesson: lesson, isCapstone: false)
         rejected.start(with: [question])
-        #expect(rejected.submitTyped("헌글", hasMarkedText: false, target: target)?.correct == false)
+        #expect(rejected.submitTyped(rejectedInput, hasMarkedText: false, target: target)?.correct == false)
     }
 
     @Test func captureDerivesCategoryFromPartOfSpeechAndRegister() {

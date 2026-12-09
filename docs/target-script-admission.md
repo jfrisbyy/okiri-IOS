@@ -97,3 +97,42 @@ the same responses through `RemoteConfigStore.refresh`. The signed-in portable r
 test exercises the add-picker row, target switch, root placement choice, declared-beginner
 action and return to the prior French level. Device display and a reviewed placement bank
 remain separate gates.
+
+## Overnight integration checkpoint
+
+Reviewed producer tips for this replay were S01 `77cf9c17296bea3dafedea6eeb8d80bfc79bbafc`,
+S06 `0ea5ea19ed77db5542b112ed0cb3a28c9e8b22a4`, and S07
+`efc3e16e3ed3c40d6d17c8c12d16e73bd9d490ce`. S00 `c497ae7` selects S12's simulator
+test and supplies no S05 release selection. The S06 active target export still has zero
+entries.
+
+- The shared Korean cue maps UTF-16 `[5,9)` to Swift Character `[3,5)`. The disposable
+  adapter replay used the pinned S07 selection and validation implementation and
+  round-tripped the exact decomposed units. It rejected an edited revision, normalized
+  source bytes, another target or source, and replay into a different access scope. S07's
+  Reader and Watch accept injected contextual sources. The product still needs a
+  cue producer at those entry points. S07 owns that wiring and Library request and undo.
+- The combined capture replay uses an isolated signed-in learner and S07's selection,
+  attested gloss, save, and exact Library reopen. For the integration, keep S07's access
+  and sense checks, stamp the contextual target on the saved card, and retain the original
+  cue. Preserve S05 admission in the language switch and invalidate the S01 activation
+  before changing targets. A legacy progress record without a saved learner language list
+  inherits the legacy French scope.
+- Foundation decoding and micro-lesson construction now carry reviewed worked-example
+  readings. At the pinned S06 revision, the staging validator rejects synthetic probes for
+  `$.concepts[0]["teaching"]` and `$.target.registration["targetProfile"]` with
+  `INVALID_FIELD`. S06 owns validating and exporting these fields or an agreed equivalent.
+  The default feed composition still reads the French teaching file. The disposable
+  feed adapter uses S06's target-qualified loader and yields no teaching if that target
+  has no installed pack. The projected-file diagnostic uses synthetic data.
+- Tracing binds reviewed glyph metadata to an exact local SHA-256 and target. The shipped
+  pack still needs a trace reference plus editorial review, glyph digests, source version,
+  licence and attribution. Run the approved alternate order in the real tracing surface
+  and then remove that asset to check placement and review.
+- For an iPhone simulator built at the S05 tip, run
+  `-only-testing:OkiriTests/AnswerGraderTests/lessonStageChecksUIKitMarkedTextBeforeRecordingAReview`
+  on the `Okiri` scheme. The test mounts the normal lesson practice stage with a synthetic
+  target, requires a UIKit marked range, checks zero reviews from Check and Done while
+  marked, then requires one correct review after commit. Native keyboard choice and actual
+  candidate confirmation still need an iOS keyboard pass. The existing S12 workflow remains
+  Session 00's coordination surface.

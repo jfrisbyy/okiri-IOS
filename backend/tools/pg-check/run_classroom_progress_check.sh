@@ -44,5 +44,5 @@ else
     "$backend/supabase/functions/_shared/classroom_http.ts" "$candidate/$export_shared/"
   cp "$backend/tools/classroom-check/run_export_parity.ts" "$candidate/$export_tools/"
   psql_run -v seed_classroom_export=1 < "$here/classroom_progress_fixture.sql"
-  deno run --check --allow-run=docker "$candidate/$export_tools/run_export_parity.ts" "$container"
+  "${DENO_BIN:-deno}" run --check --allow-run=docker "$candidate/$export_tools/run_export_parity.ts" "$container"
 fi

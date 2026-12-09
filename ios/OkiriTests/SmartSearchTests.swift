@@ -122,6 +122,17 @@ struct SmartSearchIntentTests {
 // MARK: - Ranking and merging
 
 struct SmartSearchRankingTests {
+    @Test func catalogueRanksCanonicalTagsThenExactSourcesAndKeepsDistinctIdentities() {
+        let tag = SmartSearchCatalogueHit(kind: .tag, title: "Topic", target: .topic(id: 1104), follow: nil)
+        let video = SmartSearchCatalogueHit(kind: .video, title: "Le Phare", target: .video(id: "aaaaaaaaaaa"), follow: nil)
+        let publisher = SmartSearchCatalogueHit(kind: .source, title: "Le Phare",
+                                                target: .source(kind: "news", id: "le-phare.example"), follow: nil)
+        let series = SmartSearchCatalogueHit(kind: .source, title: "Le Phare",
+                                             target: .source(kind: "story", id: "stories.okiri.app"), follow: nil)
+        let result = SmartSearchRanking.catalogue([video, publisher, series, publisher, tag], query: "LE PHARE")
+        #expect(result == [tag, publisher, series, video])
+    }
+
     @Test func textMatchFoldsCaseAndAccentsAndRewardsTheWholePhrase() {
         let full = SmartSearchRanking.textMatch(title: "Topic Alpha: the guide", query: "topic alpha")
         let partial = SmartSearchRanking.textMatch(title: "Topic beta", query: "topic alpha")

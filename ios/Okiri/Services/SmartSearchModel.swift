@@ -76,6 +76,7 @@ final class SmartSearchModel {
         let id = UUID()
         let generation: Int
         let context: Context
+        let query: String
         let installId: String
     }
 
@@ -193,7 +194,10 @@ final class SmartSearchModel {
         guard !isClosed, query != nil || !isComposing, let context = currentContext else { return }
         draftTask?.cancel()
         draftTask = nil
-        if let query { text = query }
+        if let query {
+            text = query
+            isComposing = false
+        }
         let clean = cleanedQuery
         guard clean.count >= Tuning.smartSearchMinQueryChars else { return }
         if explicitlySubmitted, request?.context == context, page?.query == clean,
@@ -213,9 +217,8 @@ final class SmartSearchModel {
         draftTask = nil
         guard !isComposing, let context = currentContext, page?.query != cleanedQuery else { return }
         let clean = cleanedQuery
-        if clean.isEmpty {
+        if request != nil || clean.count < Tuning.smartSearchMinQueryChars {
             showHistory()
-            return
         }
         guard clean.count >= Tuning.smartSearchMinQueryChars else { return }
         let generation = generation
@@ -234,7 +237,7 @@ final class SmartSearchModel {
     private func beginSearch(_ clean: String, context: Context, explicitly: Bool, now started: Date) {
         finishSearch(now: started)
         resetSearch()
-        let request = Request(generation: generation, context: context, installId: store.telemetry.installId)
+        let request = Request(generation: generation, context: context, query: clean, installId: store.telemetry.installId)
         self.request = request
         explicitlySubmitted = explicitly
 
@@ -301,7 +304,7 @@ final class SmartSearchModel {
                 switch response.status {
                 case .matched:
                     self.catalogueState = .ready
-                    self.catalogueHits = Self.uniqueHits(response.hits)
+                    self.catalogueHits = SmartSearchRanking.catalogue(response.hits, query: query.value)
                 case .empty: self.catalogueState = .empty
                 case .unsupported: self.catalogueState = .unsupported
                 case .unavailable: self.catalogueState = .unavailable
@@ -312,12 +315,6 @@ final class SmartSearchModel {
             }
             self.revealIfReady()
         })
-    }
-
-    private static func uniqueHits(_ hits: [SmartSearchCatalogueHit]) -> [SmartSearchCatalogueHit] {
-        var targets = Set<SmartSearchCatalogueTarget>()
-        let unique = hits.filter { targets.insert($0.target).inserted }
-        return unique.filter { $0.kind == .tag } + unique.filter { $0.kind != .tag }
     }
 
     private static func matches(_ response: SmartSearchCatalogueResponse, context: Context,
@@ -406,7 +403,7 @@ final class SmartSearchModel {
 
     private func accepts(_ request: Request) -> Bool {
         synchronizeContext()
-        return !isClosed && self.request == request
+        return !isClosed && self.request == request && (isComposing || request.query == cleanedQuery)
     }
 
     // MARK: Filter and taps
@@ -420,12 +417,13 @@ final class SmartSearchModel {
     func canOpen(_ row: SmartSearchResult, generation: Int) -> Bool {
         synchronizeContext()
         return !isClosed && self.generation == generation && phase == .results
-            && page?.ranked.contains(row) == true
+            && !isComposing && request?.query == cleanedQuery && page?.ranked.contains(row) == true
     }
 
     func canOpen(_ source: SmartSearchSource, generation: Int) -> Bool {
         synchronizeContext()
         guard !isClosed, self.generation == generation, phase == .results,
+              !isComposing, request?.query == cleanedQuery,
               case .ai(let answer) = topAnswer else { return false }
         return answer.sources.contains(source)
     }
@@ -454,7 +452,8 @@ final class SmartSearchModel {
                           purpose: SmartSearchCataloguePurpose = .open,
                           in topic: SmartSearchCatalogueTarget? = nil) async -> SmartSearchCatalogueHit? {
         synchronizeContext()
-        guard !isClosed, self.generation == generation, phase == .results, let request else { return nil }
+        guard !isClosed, self.generation == generation, phase == .results, !isComposing,
+              let request, request.query == cleanedQuery else { return nil }
         let offered: [SmartSearchCatalogueHit]
         if let topic {
             guard catalogueTopic?.id == topic else { return nil }
@@ -471,7 +470,7 @@ final class SmartSearchModel {
         let response = await catalogueSources?.catalogueTarget(hit.target, purpose: purpose,
                                                                languageCode: context.language.code,
                                                                scope: context.catalogueScope, installId: request.installId)
-        guard !Task.isCancelled, accepts(request), catalogueAction == action else { return nil }
+        guard !Task.isCancelled, accepts(request), !isComposing, catalogueAction == action else { return nil }
         guard let response, Self.matches(response, context: context, queryKind: nil),
               response.status == .matched, let validated = response.hits.first(where: { $0.target == hit.target }) else {
             catalogueActionUnavailable = true
@@ -483,7 +482,7 @@ final class SmartSearchModel {
             return nil
         }
         if validated.kind == .tag, purpose == .open {
-            catalogueTopic = CatalogueTopic(hit: validated, items: Self.uniqueHits(response.hits.filter { $0.kind != .tag }))
+            catalogueTopic = CatalogueTopic(hit: validated, items: SmartSearchRanking.catalogue(response.hits.filter { $0.kind != .tag }))
         }
         return validated
     }
@@ -501,7 +500,8 @@ final class SmartSearchModel {
     }
 
     func canFollow(_ hit: SmartSearchCatalogueHit, generation: Int) -> Bool {
-        guard self.generation == generation, !isClosed, let request, request.context == currentContext,
+        guard self.generation == generation, !isClosed, !isComposing, let request, request.query == cleanedQuery,
+              request.context == currentContext,
               request.context.resource == .personal, catalogueHits.contains(hit) || catalogueTopic?.hit == hit,
               let handle = hit.follow, hit.isValid(in: .personal) else { return false }
         return FollowList.isValid(kind: handle.kind, ref: handle.ref)

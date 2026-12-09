@@ -38,6 +38,31 @@ export interface ClassroomAssignmentEligibility {
   inputs(scope: ClassroomLearnerScope): Promise<ClassroomSteeringInputs>;
 }
 
+export type ClassroomAssignmentWriter = (assignment: ClassroomAssignment) => ReturnType<typeof saveClassAssignment>;
+
+/**
+ * Bind a verified identity and its JWT-authenticated database client to the writer.
+ * S08 returns current staff grants from this client only when it has verified MFA.
+ */
+export function bindRosterClassroomAssignments(
+  callerDb: Pick<Db, "rpc">,
+  serviceDb: Pick<Db, "rpc">,
+  actorId: string,
+  eligibility: ClassroomAssignmentEligibility,
+): ClassroomAssignmentWriter {
+  return async (assignment) => {
+    const { data, error } = await callerDb.rpc("school_workspace_grants");
+    if (error) throw new Error(`Classroom assignment grant lookup failed: ${error.code}`);
+    if (!Array.isArray(data)) return "denied";
+    const grant = data.find((entry) =>
+      entry.class_id === assignment.class_id && (entry.role === "teacher" || entry.role === "co_teacher") &&
+      typeof entry.grant_id === "string"
+    );
+    if (!grant) return "denied";
+    return saveRosterClassAssignment(serviceDb, { actorId, rosterGrantId: grant.grant_id, mfa: true }, assignment, eligibility);
+  };
+}
+
 /**
  * Service-role adapter. The caller supplies authenticated staff identity and
  * authoritative content eligibility. The RPC compares the exact preview

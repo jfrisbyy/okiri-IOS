@@ -59,3 +59,15 @@ bash backend/tools/pg-check/run_classroom_progress_check.sh
 ```
 
 The activity check covers roster-authorized group assignment writes, concurrent credit, a PostgreSQL restart and replay with the original first grade, stale policy and group denial, and an overlapping grant revocation. Set `CLASSROOM_ACTIVITY_HTTP=1` to exercise the composed HTTP handler using a fixture login and synthetic item evidence with the real S08 grant and S10 ledger RPCs. The HTTP subcheck restarts the handler between submissions. The progress check covers the shared persisted rollups and S08's authenticated staff read/export audit. The date-filtered service and S11's CSV job can use the ordered typed dataset in `_shared/classroom_progress.ts` with a verified session and committed audit.
+
+## Combined school eligibility and assignment check
+
+Run this check from a disposable S10 worktree. Pin S09's evaluator and copy only its boundary module into that worktree.
+
+```sh
+git fetch origin refs/heads/codex/okiri-20261208/s09
+git restore --source=fa490c5944e6ff08c8557364df0c9eb9d2aeb485 -- backend/supabase/functions/_shared/kids_eligibility.ts
+deno test backend/tools/classroom-check/school_assignment_policy_test.ts
+```
+
+The fixture runs S09's decision for the same reviewed synthetic item through the S10 assignment selector and verifies both French class policies, a lower grade ceiling, the teen college tier, a district restriction, and a withdrawn item. The separate loopback and PostgreSQL checks cover the request adapter and signed-in roster grant. Production feed and discovery transport consume their own class-policy bindings.

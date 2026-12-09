@@ -1,3 +1,4 @@
+import type { ClassroomAssignmentWriter } from "./classroom_assignment_store.ts";
 import { type ClassroomActivityDependencies, recordClassroomActivity } from "./classroom_activity.ts";
 import {
   type ClassroomAssignment,
@@ -29,7 +30,7 @@ export interface ClassroomSession {
   readGrant(classId: string): Promise<{ organizationId: string; policyRevision: number } | null>;
   lifecycle: ClassroomLifecycleReader;
   management: ClassroomManagementStore;
-  assignments: ClassroomAssignmentWritePorts;
+  assignments: ClassroomAssignmentWritePorts | ClassroomAssignmentWriter;
   steering: ClassroomSteeringPorts;
   activity: ClassroomActivityDependencies;
   progress: ClassProgressDependencies;
@@ -140,12 +141,15 @@ function assignmentInput(input: ClassroomInput): ClassroomAssignment {
     ? { target_kind: targetKind, target_id: null }
     : { target_kind: targetKind, target_id: idField(input, "targetId") };
 
+  const subjectId = stringField(input, "subjectId");
+  if (subjectId.length > 256 || subjectId.trim() !== subjectId) throw new ClassroomRequestError("invalid_input");
+
   return {
     ...target,
     id: idField(input, "id"),
     class_id: idField(input, "classId"),
     subject_kind: subjectKind,
-    subject_id: stringField(input, "subjectId"),
+    subject_id: subjectId,
     starts_at: stringField(input, "startsAt"),
     due_at: stringField(input, "dueAt"),
     expires_at: stringField(input, "expiresAt"),
@@ -179,7 +183,10 @@ export function createClassroomService(
       createClass: (input) => manage(() => createClassroom(session.management, actorId, newClassroom(input))),
       archiveClass: (input) => manage(() => archiveClassroom(session.management, actorId, idField(input, "classId"))),
       saveAssignment: async (input) => {
-        const status = await saveClassAssignment(actorId, assignmentInput(input), session.assignments);
+        const assignment = assignmentInput(input);
+        const status = typeof session.assignments === "function"
+          ? await session.assignments(assignment)
+          : await saveClassAssignment(actorId, assignment, session.assignments);
         if (status !== "created") throw new ClassroomRequestError(status === "denied" ? "forbidden" : "invalid_input");
         return { status };
       },

@@ -39,9 +39,25 @@ declare
   foreign_grant constant uuid := '10000000-0000-4000-8000-000000000013';
   group_a constant uuid := '10000000-0000-4000-8000-000000000021';
   assignment_id constant uuid := '10000000-0000-4000-8000-000000000031';
+  resolved_staff_grant uuid;
   preview jsonb;
   payload jsonb;
 begin
+  -- Use the same signed-in S08 RPC the request service uses to select a grant.
+  set local role authenticated;
+  perform set_config('request.jwt.claim.sub', teacher::text, true);
+  perform set_config('request.jwt.claims', '{"aal":"aal1","is_anonymous":false}', true);
+  if exists (select from public.school_workspace_grants() where class_id = class_a) then
+    raise exception 'Unverified MFA returned a teacher grant';
+  end if;
+  perform set_config('request.jwt.claims', '{"aal":"aal2","is_anonymous":false}', true);
+  select grant_id into resolved_staff_grant from public.school_workspace_grants()
+    where class_id = class_a and role = 'teacher';
+  if resolved_staff_grant is distinct from teacher_grant then
+    raise exception 'Signed-in teacher did not resolve the current class grant';
+  end if;
+  set local role service_role;
+
   if has_function_privilege('authenticated', 'public.classroom_assignment_preview(uuid,uuid,boolean,uuid,text,uuid)', 'EXECUTE')
     or has_function_privilege('authenticated', 'public.create_classroom_assignment(uuid,uuid,boolean,jsonb,jsonb)', 'EXECUTE')
     or has_table_privilege('service_role', 'public.classroom_assignments', 'INSERT') then
@@ -75,26 +91,26 @@ begin
     'pacing', 'spread', 'allow_late', true
   );
   update public.classrooms set news_enabled = true where id = class_a;
-  if public.create_classroom_assignment(teacher, teacher_grant, true, payload, preview) then
+  if public.create_classroom_assignment(teacher, resolved_staff_grant, true, payload, preview) then
     raise exception 'Policy change did not invalidate assignment preview';
   end if;
 
   preview := public.classroom_assignment_preview(teacher, teacher_grant, true, class_a, 'group', group_a);
   delete from public.classroom_assignment_group_members where class_id = class_a and group_id = group_a;
-  if public.create_classroom_assignment(teacher, teacher_grant, true, payload, preview) then
+  if public.create_classroom_assignment(teacher, resolved_staff_grant, true, payload, preview) then
     raise exception 'Group change did not invalidate assignment preview';
   end if;
 
   insert into public.classroom_assignment_group_members values (class_a, group_a, learner_grant);
   preview := public.classroom_assignment_preview(teacher, teacher_grant, true, class_a, 'group', group_a);
-  if public.create_classroom_assignment(teacher, teacher_grant, false, payload, preview)
-    or not public.create_classroom_assignment(teacher, teacher_grant, true, payload, preview)
-    or public.create_classroom_assignment(teacher, teacher_grant, true, payload, preview) then
+  if public.create_classroom_assignment(teacher, resolved_staff_grant, false, payload, preview)
+    or not public.create_classroom_assignment(teacher, resolved_staff_grant, true, payload, preview)
+    or public.create_classroom_assignment(teacher, resolved_staff_grant, true, payload, preview) then
     raise exception 'Presentation of current authority did not result in exactly one assignment';
   end if;
 
   update school.class_memberships set revoked_at = now() where id = learner_grant;
-  if public.create_classroom_assignment(teacher, teacher_grant, true, payload || jsonb_build_object(
+  if public.create_classroom_assignment(teacher, resolved_staff_grant, true, payload || jsonb_build_object(
     'id', '10000000-0000-4000-8000-000000000032'
   ), preview) then
     raise exception 'Revoked enrollment did not invalidate assignment preview';

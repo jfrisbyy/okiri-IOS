@@ -2,7 +2,10 @@
 import { type ClassroomSession, createClassroomService } from "../../supabase/functions/_shared/classroom_service.ts";
 import { ClassroomRequestError } from "../../supabase/functions/_shared/classroom_http.ts";
 import type { ClassroomLifecycle } from "../../supabase/functions/_shared/classroom_lifecycle.ts";
-import type { ClassroomAssignment, ClassroomLearnerScope } from "../../supabase/functions/_shared/classroom_assignments.ts";
+import { bindRosterClassroomAssignments } from "../../supabase/functions/_shared/classroom_assignment_store.ts";
+import type { ClassroomAssignmentPreview } from "../../supabase/functions/_shared/classroom_assignment_store.ts";
+import type { Db } from "../../supabase/functions/_shared/runtime.ts";
+import type { ClassroomAssignment, ClassroomLearnerScope, ClassroomTarget } from "../../supabase/functions/_shared/classroom_assignments.ts";
 import type { CreditedClassroomActivity } from "../../supabase/functions/_shared/classroom_activity.ts";
 import type { ClassroomManagementTransaction } from "../../supabase/functions/_shared/classroom_management.ts";
 
@@ -115,6 +118,87 @@ const management: ClassroomManagementTransaction = {
   },
 };
 
+function syntheticStaff(actor: Actor, classId: string) {
+  if (
+    (actor.role !== "teacher" && actor.role !== "co_teacher") ||
+    !currentClass(actor, classId)
+  ) return null;
+  return {
+    actorId: actor.id,
+    rosterGrantId: `synthetic-${actor.id}-${classId}`,
+    mfa: actor.mfa,
+  };
+}
+
+function rosterPreview(
+  actor: Actor,
+  classId: string,
+  target: ClassroomTarget,
+): ClassroomAssignmentPreview | null {
+  const classroom = currentClass(actor, classId);
+  if (!classroom || !syntheticStaff(actor, classId)) return null;
+  return {
+    classId,
+    policyRevision: classroom.policy_revision,
+    language: classroom.target_language,
+    newsEnabled: classroom.news_enabled,
+    recipients: actors.flatMap((recipient) => {
+      const scope = learnerScope(recipient, classId);
+      if (
+        !scope ||
+        (target.target_kind === "student" &&
+          scope.learnerId !== target.target_id) ||
+        (target.target_kind === "group" &&
+          !scope.groupIds.includes(target.target_id))
+      ) return [];
+      return [{
+        grantId: scope.grantRevision,
+        learnerId: recipient.id,
+        ageBand: recipient.name === "TEEN" ? "13_17" as const : "18_plus" as const,
+        validFrom: termStart,
+        validUntil: termEnd,
+      }];
+    }),
+  };
+}
+
+function syntheticAssignmentDb(actor: Actor): Pick<Db, "rpc"> {
+  return {
+    rpc: async (name: string, params: Record<string, unknown>) => {
+      if (name === "school_workspace_grants") {
+        const data = [...classrooms.keys()].flatMap((classId) => {
+          const staff = syntheticStaff(actor, classId);
+          return staff ? [{ class_id: classId, role: actor.role, grant_id: staff.rosterGrantId }] : [];
+        });
+        return { data, error: null };
+      }
+      const record = (params.p_assignment ??
+        {
+          class_id: params.p_class_id,
+          target_kind: params.p_target_kind,
+          target_id: params.p_target_id,
+        }) as ClassroomAssignment;
+      const staff = syntheticStaff(actor, record.class_id);
+      const preview = staff && params.p_staff_grant_id === staff.rosterGrantId &&
+          params.p_actor_id === actor.id && params.p_mfa === true
+        ? rosterPreview(actor, record.class_id, record)
+        : null;
+      if (name === "classroom_assignment_preview") {
+        return { data: preview, error: null };
+      }
+      if (
+        name === "create_classroom_assignment" && preview &&
+        !assignments.has(record.id) &&
+        JSON.stringify(preview) === JSON.stringify(params.p_preview)
+      ) {
+        assignments.set(record.id, record);
+        return { data: true, error: null };
+      }
+      return { data: false, error: null };
+    },
+  } as unknown as Pick<Db, "rpc">;
+}
+
 const authenticate = async (request: Request): Promise<ClassroomSession | null> => {
   const token = request.headers.get("Authorization")?.match(/^Bearer (.+)$/)?.[1];
   const actor = token && credentialToActor.get(token);
@@ -129,18 +213,18 @@ const authenticate = async (request: Request): Promise<ClassroomSession | null> 
       return classroom && { organizationId: classroom.organization_id, policyRevision: classroom.policy_revision };
     },
     management: { transaction: (run) => run(management) },
-    assignments: {
-      assignmentRecipients: async (_, assignment) => {
-        const scope = learnerScope(student, assignment.class_id);
-        return actor.role === "teacher" && currentClass(actor, assignment.class_id) && scope ? [scope] : null;
+    assignments: bindRosterClassroomAssignments(
+      syntheticAssignmentDb(actor),
+      syntheticAssignmentDb(actor),
+      actor.id,
+      {
+        scope: async (recipient, preview) => {
+          const learner = actors.find((candidate) => candidate.id === recipient.learnerId);
+          return learner ? learnerScope(learner, preview.classId) : null;
+        },
+        inputs: (scope) => Promise.resolve(inputs(scope)),
       },
-      inputs: async (scope) => inputs(scope),
-      insertAssignment: async (_actorId, assignment) => {
-        if (!currentClass(actor, assignment.class_id) || assignments.has(assignment.id)) return false;
-        assignments.set(assignment.id, assignment);
-        return true;
-      },
-    },
+    ),
     steering: {
       learnerScope: async (_, classId) => learnerScope(actor, classId),
       inputs: async (scope) => inputs(scope),
@@ -315,6 +399,10 @@ const cases = [
     200,
     { result: { id: classC, lifecycle_state: "active" } },
   ),
+  caseFor("learner cannot assign to group A", "STUDENT", "saveAssignment", assignment, 403, { error: "forbidden" }),
+  caseFor("co-teacher without MFA cannot assign to group A", "CO_TEACHER_LOW", "saveAssignment", assignment, 403, {
+    error: "forbidden",
+  }),
   caseFor("teacher assigns to group A", "TEACHER", "saveAssignment", assignment, 200, { result: { status: "created" } }),
   caseFor("A group sees prerequisite", "STUDENT", "compileSteering", cmdA, 200, {
     result: { scope: { classId: classA, newsEnabled: false }, prerequisites: [{ assignmentId, conceptId: "fr-agreement" }] },

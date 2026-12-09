@@ -3,7 +3,7 @@
 - [x] 1. Create the progress record.
 - [x] 2. Specify the primer schema.
 - [x] 3. Implement and test validation.
-- [ ] 4. Japanese.
+- [BLOCKED] 4. Japanese. 217 symbols in both scripts, 386 qualifying uses; 32 have fewer than two distinct verified words. See ja/SOURCE.md and run --strict with the private rank table.
 - [ ] 5. Korean.
 - [x] 6. Russian.
 - [x] 7. Greek. 24 letters, 48 verified examples, four cumulative readings and two resolved reviews.
@@ -20,7 +20,7 @@ The package permits C7-prefixed documents only, so the generic C1 progress filen
 
 ## Next step
 
-Complete the Korean reviews and author the Hindi, Arabic and Ethiopic primers while Japanese is in preparation.
+Integrate the reviewed Hangul, Arabic and Devanagari inventories as Amharic authoring continues.
 
 ## Commit log
 
@@ -33,3 +33,5 @@ b84fe4f added private rank and sequence verification. Russian now has two indepe
 5e1133e published the Russian primer. The Mandarin checkpoint preserves the measured top 150 and the remaining distinct-word holds.
 
 a83cce1 published the measured Mandarin draft and exceptions. Greek now passes strict attestation and taught-before-use validation.
+
+bf1581f published the reviewed Greek primer. Japanese now has exact dictionary spelling/reading/entry replays and all rare-key exclusions remain visible.

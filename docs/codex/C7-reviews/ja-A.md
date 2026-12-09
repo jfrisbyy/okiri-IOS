@@ -1,0 +1,10 @@
+# Japanese accuracy review
+
+Independent language pass on SHA-256 8553b5c9b6b4b6dde12f83e345292b9dc2a6edc9f1241c788ef871616cdf5e89. Examined the complete kana value inventory for both scripts, the 42 reading lines, the unique word/reading/English sense tuples including rare all-kana and context-qualified examples, the competing same-sound spellings, and the separate rendering of the practice form. [I] Modern Tokyo Japanese and Modified Hepburn employed as in the pinned Okiri plan.
+
+1. Material lexical misreading: 中国 “China” is ちゅうごく chūgoku with voiced g. ちゅうこく chūkoku is attested for 中国 as a marked historical sense rather than the ordinary reading of the country. Use the correct dictionary entry/sense pair or choose another attested ordinary chū word. Correct both hiragana and katakana exercise wherever the same lexeme appears; confirm the kana, Hepburn and JMdict ID in a private lookup.
+2. The example 注意 is the noun “attention; caution”. “To pay attention” normally calls for 注意する. The unit readout already labels it “attention”; bring the example into agreement.
+3. “/N/” and “/Q/” are conventional abstract Japanese mora labels, not surface IPA. Distinguish the abstract unit and give a phonetic example: ん before /k/ may be [ŋ] (e.g. 元気); っ before /t/ lengthens the closure, as in 切手 [kitːe]. Do this in each script. Leave the one-beat and context-dependent explanations.
+4. カキ meaning oyster also has other readings/senses (e.g. persimmon). An isolated reading can legitimately assess kaki; the single English meaning on an isolated card needs a context hint or a language-specific note accepting the homophone. ヒョウ ‘leopard’ has the same issue with other meanings and can be lightly contextualised if the app later scores meaning. Do not grade an isolated kana spelling as uniquely constraining meaning.
+
+The two basic 46-letter sets, their modern ヲ/を values, shin/chi/tsu/fu transcription, long-vowel notation, ordinary は/へ versus grammatical particles, historical ぢ/づ spellings and contracted single morae are otherwise consistent. Applicant should retain the explicit example holds and non-native rendering boundary.

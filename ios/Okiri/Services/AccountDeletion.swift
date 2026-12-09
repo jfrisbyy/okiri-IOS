@@ -196,8 +196,13 @@ final class AccountDeletionFlow {
     /// True once the device has been wiped (only ever after the server confirmed).
     private(set) var didWipeDevice = false
 
-    init(isGuest: Bool, usesSignInWithApple: Bool, hasStoreSubscription: Bool?) {
+    /// False in the all-open launch build: there are no products, so no learner can be a subscriber.
+    let storeSellsSubscriptions: Bool
+
+    init(isGuest: Bool, usesSignInWithApple: Bool, hasStoreSubscription: Bool?,
+         storeSellsSubscriptions: Bool = !Tuning.paywallAllOpen) {
         self.isGuest = isGuest
+        self.storeSellsSubscriptions = storeSellsSubscriptions
         self.usesSignInWithApple = usesSignInWithApple
         self.hasStoreSubscription = hasStoreSubscription
     }
@@ -206,8 +211,9 @@ final class AccountDeletionFlow {
     var whatGoes: [String] { isGuest ? AccountDeletionCopy.guestGoes : AccountDeletionCopy.accountGoes }
     var deleteButton: String { isGuest ? AccountDeletionCopy.guestDeleteButton : AccountDeletionCopy.deleteButton }
     var confirmTitle: String { isGuest ? AccountDeletionCopy.guestConfirmTitle : AccountDeletionCopy.confirmTitle }
-    /// A subscriber (or a learner the device cannot rule out) is told billing continues through Apple.
-    var showsSubscriptionNote: Bool { !isGuest && hasStoreSubscription != false }
+    /// A subscriber (or a learner the device cannot rule out) is told billing continues through Apple. Never in a
+    /// build that sells nothing (store review: no subscription copy in an all-open app).
+    var showsSubscriptionNote: Bool { !isGuest && storeSellsSubscriptions && hasStoreSubscription != false }
     /// After confirming, a Sign in with Apple learner sees the Apple sheet once more.
     var needsAppleReauthorization: Bool { !isGuest && usesSignInWithApple }
     var isWorking: Bool { step == .working }

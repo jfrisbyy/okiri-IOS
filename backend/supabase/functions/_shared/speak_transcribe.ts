@@ -20,6 +20,14 @@
 // The limits are a safety cap only, counted per SESSION (the first chunk of a new session id), never per chunk or poll.
 // The store keeps job ids, byte digests and times, never audio or a transcript; a recording is kept by the worker only
 // with the learner's training consent. The function never logs a body, a transcript or a job id.
+//
+// Training consent is enforced HERE, not trusted from the app: `consent=training` in the body is only a request. A chunk
+// is sent to the worker as one to keep only when the caller is a signed-in (non-anonymous) learner, from the verified
+// JWT, AND `user_consents` holds a live (not withdrawn) row of CONFIG.speak.transcribe.trainingConsentKind at or above
+// its min version (granting it needs the 18+ box, ai_consent.ts). Otherwise the chunk is silently sent as `none`: the
+// request still succeeds. It is re-checked for every new chunk, so a withdrawal stops the keeping at once; a failed
+// lookup or an unwired port counts as no consent. The session row keeps the consent the app ASKED for (so a session
+// still keeps its consent, 409 otherwise); it is never read as permission.
 
 import { CONFIG } from "./config.ts";
 import { jsonResponse, type ProxyDeps, rateLimit } from "./proxy.ts";
@@ -62,6 +70,31 @@ export interface TranscribeStore {
 
 export interface TranscribeDeps extends ProxyDeps {
   store: TranscribeStore;
+  /** Whether the user holds a live (not withdrawn) consent row of `kind` at `minVersion` or above. Throws on failure.
+   *  Not wired → no learner's chunk is ever kept. */
+  liveConsent?(userId: string, kind: string, minVersion: number): Promise<boolean>;
+}
+
+/**
+ * The consent a chunk is actually sent with: `training` only for a signed-in learner (the id from the verified JWT,
+ * never the body) holding a live training consent row; else `none`. Never throws.
+ */
+export async function effectiveConsent(deps: Pick<TranscribeDeps, "liveConsent">, userId: string | null, requested: Consent,
+  cfg = CONFIG): Promise<Consent> {
+  if (requested !== "training") return "none";
+  const c = cfg.speak.transcribe;
+  let ok = false;
+  if (userId && deps.liveConsent) {
+    try {
+      ok = await deps.liveConsent(userId, c.trainingConsentKind, c.trainingConsentMinVersion);
+    } catch (e) {
+      console.error(`speak-transcribe: training consent lookup failed, chunk not kept: ${e instanceof Error ? e.message : String(e)}`);
+      return "none";
+    }
+  }
+  // No user id, body or job id in the line: only that a request for training was downgraded.
+  if (!ok) console.info("speak-transcribe: consent=training without a live training consent on file; sent as none");
+  return ok ? "training" : "none";
 }
 
 /** An in-memory store (tests, local runs). */
@@ -272,7 +305,7 @@ async function chunk(req: Request, deps: TranscribeDeps, cfg: typeof CONFIG, use
   const existing = (await deps.store.chunks(userId, sessionId)).find((x) => x.seq === seq);
   if (existing) return existing.digest === digest ? accepted(true, 200) : fail(409, "another chunk already has this seq");
 
-  const keep = consent === "training";
+  const keep = (await effectiveConsent(deps, userId, consent, cfg)) === "training";
   const out = new FormData();
   out.set("lang", language);
   out.set("store", keep ? "true" : "false");

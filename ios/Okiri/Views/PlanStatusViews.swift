@@ -4,7 +4,7 @@
 //
 //  The learner's plan on screen (monetization MZ-7, docs/monetization-spec.md §6.1): `EntitlementRefresh`, the home
 //  view's modifier that asks the `entitlements` function at launch, at sign-in and on foreground; and
-//  `PlanStatusRow`, Profile's plan line ("Okiri Beta" in the beta build). No StoreKit and no paywall this wave
+//  `PlanStatusRow`, Profile's plan line ("Okiri" in the all-open launch build). No StoreKit and no paywall this wave
 //  (MZ-8, wave 5). Thin: the words are PaywallPolicy.planLine.
 //
 

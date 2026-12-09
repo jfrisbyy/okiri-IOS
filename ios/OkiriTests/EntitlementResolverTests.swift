@@ -77,7 +77,7 @@ struct EntitlementResolverTests {
         let state = resolve(nil, allOpen: true)
         #expect(state.plan == .beta && state.tier == .paid && state.origin == .betaBuild && state.opensPaidLayer)
         #expect(state.allowances == .plus, "the beta runs under Plus allowances, never 'unlimited'")
-        #expect(PaywallPolicy.planLine(state, now: now).title == "Okiri Beta")
+        #expect(PaywallPolicy.planLine(state, now: now).title == "Okiri")
         #expect(Tuning.paywallAllOpen, "the beta build is all open (D6)")
         #expect(resolve(row("free", tier: "free"), allOpen: true).plan == .beta)
         #expect(resolve(row("plus"), allOpen: true).plan == .beta, "beta ranks above plus")

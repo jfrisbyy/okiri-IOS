@@ -9,9 +9,8 @@ Our [Privacy Policy]({{SITE_URL}}/privacy) explains how we handle your data.
 
 ## 1. Who can use Okiri {#eligibility}
 
-- **Age:** you must be **13 or older**, or the minimum age for using online services without a parent's consent in
-  your country, if that is higher.
-- **Under 18:** a parent or guardian must agree to these terms with you.
+- **Age:** Okiri is for adults. You must be **18 or older** to use it. If we learn that someone under 18 is using
+  Okiri, we will close their account and delete their data.
 - **Your account:** keep your sign-in secure. You are responsible for what happens in your account.
 
 ## 2. What Okiri is {#service}
@@ -49,37 +48,16 @@ What is available depends on the language you learn.
 - **Don't share sensitive information** with Kiri that you don't need to, such as health details or passwords.
 - **Report a reply** that is wrong or inappropriate: press and hold the message, then choose Report.
 
-## 5. Free use, trials and subscriptions {#subscriptions}
+## 5. Price and paid plans {#subscriptions}
 
-**Free:** you can use Okiri's feed and watch videos without paying.
-
-**Paid plans:** Okiri's subscriptions unlock Okiri's own learning tools, such as more lessons, translations,
-Kiri, scenes, reviews and speaking feedback. The app shows each plan, its price and what it includes before you buy.
+**Okiri is currently free.** There are no paid plans, trials or subscriptions in the app today.
 
 **Allowances:** some features have daily allowances (for example, voice minutes). The app shows what is left. When
 you reach an allowance, the feature pauses until it resets.
 
-**Free trials:** we may offer a free trial or a free period. The app shows its length and terms before you start.
-If you start a free trial through Apple and don't cancel at least 24 hours before it ends, it turns into a paid
-subscription.
-
-**Billing and auto-renewal:**
-
-- You pay through your **Apple Account**. Apple handles the payment.
-- Subscriptions **renew automatically** at the price shown, at the end of each period, until you cancel. Apple
-  charges your Apple Account within 24 hours before the period ends.
-- **To cancel:** on your iPhone, open Settings → your name → Subscriptions → Okiri → Cancel Subscription. Or go to
-  [https://apps.apple.com/account/subscriptions](https://apps.apple.com/account/subscriptions). Cancel at least
-  24 hours before the renewal date to avoid the next charge. You keep access until the end of the period you paid
-  for.
-- **Deleting the app, or your Okiri account, does not cancel your subscription.**
-
-**Refunds:** Apple handles all refunds under its own policies. Request one at
-[https://reportaproblem.apple.com](https://reportaproblem.apple.com), or see Apple's guide at
-[https://support.apple.com/118223](https://support.apple.com/118223). Your rights under local consumer law are not
-affected.
-
-**Price changes:** we will tell you before a price change, as Apple's rules and the law require.
+**If we introduce paid plans,** they will be sold through **Apple In-App Purchase**, and Apple will handle payment,
+renewals, cancellations and refunds. We will update these terms, and the app will show each plan, its price and its
+renewal terms, before you are charged. Watching videos will stay free.
 
 ## 6. Your content and your voice {#your-content}
 
@@ -95,7 +73,7 @@ affected.
 
 Don't:
 
-- misuse Okiri, or try to get around allowances, rate limits, paywalls or security;
+- misuse Okiri, or try to get around allowances, rate limits or security;
 - scrape Okiri, or use it to build a competing data set or AI model;
 - reverse-engineer it, except where the law allows;
 - use it to harass anyone, or to generate content that is illegal, sexual, hateful or harmful;
@@ -159,7 +137,7 @@ If you got Okiri from Apple's App Store:
 - **You** can stop using Okiri and delete your account at any time: Profile → Account → Delete account. See
   [{{SITE_URL}}/delete-account]({{SITE_URL}}/delete-account).
 - **We** may suspend or end your access for serious or repeated breaches of these terms, or if the law requires it.
-- If we shut Okiri down, we will give reasonable notice and explain what happens to active subscriptions.
+- If we shut Okiri down, we will give reasonable notice.
 
 ## 13. Changes {#changes}
 

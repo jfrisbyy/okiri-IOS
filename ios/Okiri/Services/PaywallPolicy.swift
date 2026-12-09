@@ -4,8 +4,8 @@
 //
 //  What the paywall says and when the open-week messages show (monetization MZ-7, docs/monetization-spec.md §4, §5).
 //  Pure: per-moment headlines (English source; the six native languages come with the wave-5 String Catalog, D12),
-//  the open-week day-5 and day-7 messages (each exactly once), the plan line Profile shows (the beta build says
-//  "Okiri Beta"), the remote-config `paywall` section with its clamps, and arm reading. No StoreKit, no prices: the
+//  the open-week day-5 and day-7 messages (each exactly once), the plan line Profile shows (the all-open
+//  launch build says "Okiri"), the remote-config `paywall` section with its clamps, and arm reading. No StoreKit, no prices: the
 //  paywall shows StoreKit's `displayPrice` (MZ-8) and never a hard-coded price.
 //
 
@@ -36,11 +36,11 @@ nonisolated enum PaywallPolicy {
 
     // MARK: The plan line (Profile)
 
-    /// The learner's plan in one line, for Profile. The beta build reads "Okiri Beta".
+    /// The learner's plan in one line, for Profile. The all-open launch build reads "Okiri" (no beta or testing copy: Guideline 2.2).
     static func planLine(_ state: EntitlementState, now: Date, calendar: Calendar = .current) -> (title: String, detail: String) {
         switch state.plan {
         case .beta:
-            return ("Okiri Beta", "Everything is open during the beta. Thank you for testing.")
+            return ("Okiri", "Everything is open.")
         case .owner:
             return ("Okiri Team", "Everything is open.")
         case .free:

@@ -129,6 +129,11 @@ class StoreConfig:
     sqlite_path: str = "data/speech.sqlite3"
     audio_dir: str = "data/audio"
     heldout_fraction: float = 0.1
+    # Caption job rows (and anything left in them) are deleted this long after they
+    # were created. The privacy policy promises at most 24 hours.
+    job_retention_hours: float = 24.0
+    # How often the worker sweeps old job rows, seconds (also swept on job traffic).
+    job_prune_interval_s: float = 600.0
 
 
 @dataclass(frozen=True)
@@ -227,6 +232,8 @@ def _validate(cfg: Config) -> None:
     rng("alignment.low_confidence", cfg.alignment.low_confidence, 0, 1)
     rng("streaming.commit_lag_s", cfg.streaming.commit_lag_s, 0, cfg.streaming.max_buffer_s)
     rng("store.heldout_fraction", cfg.store.heldout_fraction, 0, 0.5)
+    rng("store.job_retention_hours", cfg.store.job_retention_hours, 0.01, 24)
+    rng("store.job_prune_interval_s", cfg.store.job_prune_interval_s, 1, 3600)
     rng("codeswitch.native_margin", cfg.codeswitch.native_margin, -1, 1)
     if cfg.correction.mode not in ("none", "llm"):
         raise ConfigError("correction.mode must be 'none' or 'llm'")

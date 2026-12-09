@@ -8,7 +8,7 @@ licence_checked: 2026-12-09 [V] (legal code read with curl today; the source's g
 commercial_use: yes
 share_alike: yes
 lemmatised: no
-lemmatiser: pymorphy3 2.0.6 (MIT) with pymorphy3-dicts-ru 2.4.417150.4580142 (MIT; dictionary compiled from OpenCorpora data, whose own licence could not be read at source) [V, PyPI metadata read 2026-12-09]
+lemmatiser: pymorphy3 2.0.6 (MIT) with pymorphy3-dicts-ru 2.4.417150.4580142 (package code MIT; dictionary data CC BY-SA 3.0 per its PyPI description; compiled from OpenCorpora data, whose own licence could not be read at source) [V PyPI metadata, pypi.org/pypi/pymorphy3-dicts-ru/json, read 2026-12-09]
 version_pin: hermitdave/FrequencyWords master, content/2018/ru/ru_full.txt, sha256 32dfd94138aea2667ec455dcc8512029e39bd4b8ea70b09410d569b69d511a30, 28,999,417 bytes, 1,423,050 lines, 154,661,944 tokens [V computed 2026-12-09]
 ```
 
@@ -45,9 +45,9 @@ from the named file (date given); [V-doc] another Okiri document; [I] unchecked;
 
 | Name | What it gives | Corpus | Size | Licence | Status | Use |
 |---|---|---|---|---|---|---|
-| **FrequencyWords 2018, `ru_full.txt`** (Hermit Dave) | Word-form frequency list | OPUS OpenSubtitles 2018 (film and TV subtitles) | 1,423,050 forms, 154,661,944 tokens [V computed 9 Dec 2026] | Content CC BY-SA 4.0, code MIT [V] | Read and checksummed today | **Primary** (bootstrap), lemmatised by Okiri |
+| **FrequencyWords 2018, `ru_full.txt`** (Hermit Dave) | Word-form frequency list | OPUS OpenSubtitles 2018 (film and TV subtitles) | 1,423,050 forms, 154,661,944 tokens [V computed 9 Dec 2026] | Content CC BY-SA 4.0, code MIT [V FrequencyWords README, raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md, read 2026-12-09] | Read and checksummed today | **Primary** (bootstrap), lemmatised by Okiri |
 | FrequencyWords 2018, `ru_50k.txt` | Top 50,000 forms of the same list | as above | 144,780,175 tokens, 93.6% of the full list's tokens [V computed 9 Dec 2026] | as above | Downloaded and lemmatised on 9 Dec 2026 (coverage figures below) | Sample for the first figures; replaced by `ru_full.txt` in the build |
-| wordfreq `ru` (Robyn Speer) | Word frequencies from mixed written and spoken sources | Wikipedia, subtitles, news, web, social media (per its README) [I] | n/a | Data CC BY-SA 4.0, code Apache 2.0: README "includes data files that may be redistributed under a Creative Commons Attribution-ShareAlike 4.0 license" [V]; frozen: "the data is unlikely to be updated again" [V] | Read 9 Dec 2026 | **Companion** and written cross-check; server-only, because the author asks that the data not be exported to CSV without attribution [V] |
+| wordfreq `ru` (Robyn Speer) | Word frequencies from mixed written and spoken sources | Wikipedia, subtitles, news, books, Twitter [V wordfreq README, raw.githubusercontent.com/rspeer/wordfreq/master/README.md, read 2026-12-09] | n/a | Data CC BY-SA 4.0, code Apache 2.0: README "includes data files that may be redistributed under a Creative Commons Attribution-ShareAlike 4.0 license" [V]; frozen: "the data is unlikely to be updated again" [V] | Read 9 Dec 2026 | **Companion** and written cross-check; server-only, because the author asks that the data not be exported to CSV without attribution [V] |
 | Okiri pool captions and Scribe verbatim transcripts (brief §2.1) | Spoken counts that keep reduced forms | Okiri's own clip pool | grows with the pool | okiri-own; storage terms open (`backend-clip-pool.md`) [V-doc] | Not built | **Long-term primary** for spoken ranks; FrequencyWords becomes a cross-check then (review log D18) |
 | Leipzig Corpora Collection (Russian news and web) | Word frequencies from news and web | Leipzig corpora | several sizes | Said to be CC BY 4.0 [V-doc: `vocabulary-frequency-plan.md` §1.1, via Wiktionary]; **not verified at source**: download page behind an anti-bot challenge, and the `rus_news_2022_10K` archive has no licence file [V, 9 Dec 2026] | Licence not verified | **Rejected until cleared**; would be the best no-share-alike written source once its terms page is read |
 | Russian National Corpus frequency data; Lyashevskaya & Sharoff (2009) | Lemma frequencies from the RNC | RNC | n/a | Terms not read; licence not found [V-doc: brief §2.1] | Not cleared | **Rejected** for now; ask RNC for terms |
@@ -91,9 +91,13 @@ Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
 ## Build
 
 **Lemmatiser and tokeniser** [V unless tagged]:
-- **pymorphy3** 2.0.6, MIT (PyPI metadata read 9 Dec 2026).
-- **pymorphy3-dicts-ru** 2.4.417150.4580142, MIT (PyPI classifier read 9 Dec 2026); its build
-  README says the Russian dictionary is compiled from opencorpora.org data. The **OpenCorpora
+- **pymorphy3** 2.0.6, MIT, released 2025-10-09 [V PyPI metadata, https://pypi.org/pypi/pymorphy3/json, read 2026-12-09].
+- **pymorphy3-dicts-ru** 2.4.417150.4580142: package code MIT; the PyPI description states the
+  dictionary **data** is licensed CC BY-SA 3.0 (an earlier line of this file said plain MIT)
+  [V PyPI metadata, https://pypi.org/pypi/pymorphy3-dicts-ru/json, read 2026-12-09]. Whether
+  the CC BY-SA 3.0 data licence reaches Okiri's lemma output is an owner question, raised with the
+  OpenCorpora item below. Its build
+  README (https://raw.githubusercontent.com/no-plagiarism/pymorphy3-dicts/master/README.rst, read 2026-12-09, MIT scripts) says the Russian dictionary is compiled from opencorpora.org data. The **OpenCorpora
   data licence could not be read** (the site served a default page on 9 Dec 2026); owner row
   D11, map judgement call 18.
 - **razdel** (MIT) tokeniser [V-doc: brief §E.1].

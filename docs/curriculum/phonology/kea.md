@@ -1,7 +1,7 @@
 ```gate
 language: kea
 variety: Santiago (Badiu) Kriolu, written in ALUPEC; São Vicente recognised from B1 and accepted in production; the other islands recognised at C2
-inventory_source: Lang 2013, APiCS Online language 30 (Cape Verdean Creole of Santiago), segment features F119–F130 read through the CLDF export on 8 Dec 2026 [V-doc docs/curriculum/kea.md]; F107, F110, F123 re-read 9 Dec 2026 [V]; Swolkien 2013, APiCS language 32 (São Vicente) [V-doc docs/curriculum/kea.md]; IPA symbols are the author's rendering of the feature values [I]
+inventory_source: Lang 2013, APiCS Online language 30 (Cape Verdean Creole of Santiago), segment features F119–F130 read through the CLDF export on 8 Dec 2026 [V-doc docs/curriculum/kea.md]; F107, F110, F123 re-read 9 Dec 2026 [V]; Swolkien 2013, APiCS language 32 (São Vicente) [V-doc docs/curriculum/kea.md]; consonant and vowel symbols checked against the AP30 segment chart [V APiCS AP30 chart, apics-online.info/contributions/30, read 2026-12-09]; the phonemic status of tx and dj corrected the same day (see Inventory)
 pronunciation_concepts: 17
 written_by: Claude (AI), session 8 (languages B), 2026-12-09; built at the STANDARD.md migration from the interim notes §3 and the pronunciation blocks of docs/curriculum/notes/kea.md
 ```
@@ -34,7 +34,7 @@ Santiago, the taught variety. Kriolu has **no tone** [V-doc AP30 F120, AP32 F120
 contrastive vowel length [I].
 
 **Oral vowels.** Source: AP30 F121 (four vowel heights), F110 and F123 [V, re-read 9 Dec 2026],
-F107 [V]; symbols [I].
+F107 [V]; symbols [V APiCS AP30 vowel chart, apics-online.info/contributions/30, read 2026-12-09] (the chart writes the mid central vowel [ə], AP32 F123 and [V Wikipedia "Cape Verdean Creole", en.wikipedia.org, read 2026-12-09], which lists eight oral vowels /i e ɛ a ɐ ɔ o u/, write [ɐ]).
 
 | | Front | Central | Back |
 |---|---|---|---|
@@ -58,16 +58,22 @@ F107 [V]; symbols [I].
 (and *m* before *p, b* in some spellings [I]).
 
 **Consonants.** Source: AP30 F119, F125, F127–F130 and AP32 F125, F129 [V-doc map]; AP30 F126 [V]; symbols and
-the rhotic [I].
+the segment list [V APiCS AP30 and AP32 consonant charts, apics-online.info/contributions/30 and /32, read 2026-12-09];
+the realisation of the rhotic [I]. **Corrected 2026-12-09:** the AP30 chart lists the palatal plosives
+[c ɟ] and no affricates (F139, F140 "does not exist"; F145, F146 "exists as a major allophone"; examples
+*txuba* 'rain', *djondjo* 'to tie together' [V APiCS AP30 ex 30-258, 30-259, examples.csv]); the São
+Vicente chart lists [tʃ dʒ] (AP32 F139 major, F140 minor allophone) [V]. The earlier table gave [tʃ dʒ]
+for Santiago.
 
 | | Labial | Alveolar | Post-alveolar | Palatal | Velar |
 |---|---|---|---|---|---|
-| Plosive | p b | t d | | | k g |
-| Affricate | | | tʃ dʒ | | |
+| Plosive | p b | t d | | c ɟ (Santiago; spelled *tx, dj*) | k g |
+| Affricate (São Vicente only) | | | tʃ dʒ | | |
 | Fricative | f v | s z | ʃ ʒ | | |
-| Nasal | m | n | | ɲ | |
+| Nasal | m | n | | ɲ | ŋ |
+| Approximant | | | | j | w |
 | Lateral | | l | | ʎ | |
-| Rhotic | | r (realisation [I]) | | | |
+| Rhotic | | r (a trill in the AP30 chart; realisation [I]) | | | |
 | Prenasalised (Santiago only) | mb | nd | | | ŋg |
 
 - [ʃ] and [ʒ] are major in Santiago, limited in São Vicente [V-doc AP30, AP32 F125]; [ɲ] is major
@@ -82,15 +88,15 @@ the rhotic [I].
 ## Sound and spelling
 
 **Display spelling: ALUPEC** (Decree-Law 67/98, institutionalised by Decree-Law 8/2009, not
-mandatory [V-doc map decision 2; W, secondary]): one letter per sound, no *h, c, ç, qu*. Letter
-values [V-doc map decision 2; W secondary; I in detail]:
+mandatory [V Wikipedia "Cape Verdean Creole", en.wikipedia.org, read 2026-12-09: ALUPEC "approved for official use on an experimental basis in 1998 by Decree-Law No. 67/98", "In 2009, Decree-Law No. 8/2009 officially institutionalized" it, and it "is neither required nor mandatorily used"]): one letter per sound, no *h, c, ç, qu*. Letter
+values: *k, x, j, tx* [V Wikipedia, en.wikipedia.org, read 2026-12-09, which gives "tx" for [tʃ], "x" for [ʃ], "j" for [ʒ], "k" for [k]]; *dj, nh, lh*, the nasal vowel letters and the absence of *h, c, ç, qu* [V-doc map decision 2; I in detail]:
 
 | Letter(s) | Sound | Portuguese-style spelling seen |
 |---|---|---|
 | *k* | [k] | *c, qu* |
 | *s* / *z* | [s] / [z] | *ç, ss, s* between vowels |
 | *x* / *j* | [ʃ] / [ʒ] | *ch, x* / *j, g* |
-| *tx* / *dj* | [tʃ] / [dʒ] | *tch* / *dj* |
+| *tx* / *dj* | [tʃ] / [dʒ] by the letter value in Wikipedia; [c] / [ɟ] in the AP30 analysis of Santiago (see Inventory) | *tch* / *dj* |
 | *nh* / *lh* | [ɲ] / [ʎ] | same |
 | vowel + *n* | nasal vowel | *ã, õ, vowel + m* |
 | accented vowel | stress and vowel quality (careful writing, Lang, FLEURS) | often absent |
@@ -164,8 +170,8 @@ only until phoneme scoring exists. Common errors by native language are [I] unle
 - **Sources:** AP30 F122 [V-doc map]; interim notes §2 and §3 [V-doc `notes/kea.md`].
 
 ### `tx-dj-x-j-sounds`
-- **Target:** *tx* [tʃ] vs *x* [ʃ], *dj* [dʒ] vs *j* [ʒ]; *nh* [ɲ], *lh* [ʎ] [V-doc AP30 F125, F128].
-- **Common errors:** es: no [ʃ] or [ʒ]; pt-BR: *tx, dj* are not phonemes in Portuguese, while Brazilian *t, d* before *i* turn into affricates that Kriolu keeps as [t d]; zh-Hans, hi: [ʒ] and [z].
+- **Target:** *tx* vs *x* [ʃ], *dj* vs *j* [ʒ]; *tx, dj* are palatal plosives [c ɟ] in AP30's Santiago analysis and [tʃ dʒ] in São Vicente (AP30 F139, F140, F145, F146; AP32 F139, F140) [V APiCS, apics-online.info/contributions/30 and /32, read 2026-12-09]; whether the app models [c ɟ] or [tʃ dʒ] for learners is an owner choice; *nh* [ɲ], *lh* [ʎ] [V-doc AP30 F125, F128].
+- **Common errors:** es: no [ʃ] or [ʒ]; pt-BR: *tx, dj* are not phonemes in Portuguese, while Brazilian *t, d* before *i* turn into affricates that Kriolu keeps as [t d] (AP30 lists no affricates for Santiago [V]); zh-Hans, hi: [ʒ] and [z].
 - **Minimal pairs:** affricate vs fricative at the same place [I; no pair verified].
 - **Scoring:** transcript-only now; *tx/dj* vs *x/j* by alignment later.
 - **Sources:** AP30 F125, F128 [V-doc map]; letter values W [V, secondary, via the map]; interim notes §3 [V-doc `notes/kea.md`].
@@ -304,4 +310,5 @@ only until phoneme scoring exists. Common errors by native language are [I] unle
 - `docs/curriculum/kea.md` (map: decisions 1–2, pronunciation inventory notes) [V-doc];
   `docs/curriculum/notes/kea.md` interim §2–§3 (9 Dec 2026) [V-doc]; `docs/languages/kea.md` §4
   (speech routing) [V-doc].
-- Wikipedia, "Cape Verdean Creole" (ALUPEC decrees, letter values) [V, secondary, via the map].
+- Wikipedia, "Cape Verdean Creole" (ALUPEC decrees, letter values, vowel inventory): https://en.wikipedia.org/wiki/Cape_Verdean_Creole [V, secondary, read 2026-12-09].
+- APiCS Online structure dataset 30, segment chart: https://apics-online.info/contributions/30 [V, read 2026-12-09]; structure dataset 32: https://apics-online.info/contributions/32 [V, read 2026-12-09]; examples (ex 30-258, 30-259, 32-216): https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/examples.csv [V, read 2026-12-09].

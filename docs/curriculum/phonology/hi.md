@@ -3,7 +3,7 @@
 ```gate
 language: hi
 variety: Standard Hindi as spoken in Delhi and the north Indian cities (Khari Boli-based standard), Devanagari in the Central Hindi Directorate spelling standard
-inventory_source: Ohala, M. (1999) "Hindi", Handbook of the International Phonetic Association, pp. 100–103, and Masica (1991), as summarised in Wikipedia "Hindustani phonology" read 9 Dec 2026 [V, secondary]; the primary texts not opened [I]
+inventory_source: Ohala, M. (1999) "Hindi", Handbook of the International Phonetic Association, pp. 100–103, and Masica (1991), as summarised in Wikipedia "Hindustani phonology" read 9 Dec 2026 [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hindustani_phonology, read 2026-12-09]; the primary texts not opened [I]
 pronunciation_concepts: 34
 written_by: workflow author:hi 2026-12-09 (old notes §3 and the pronunciation blocks), migrated to STANDARD.md §2.3 on 2026-12-09
 ```
@@ -16,7 +16,7 @@ re-checked against a secondary source read today, and the **Common errors** fiel
 entries were written from the old §3 contrast table and the map's contrast notes [I]. AI only:
 no native speaker or phonetician has checked this file.
 
-**Evidence.** [V, secondary] means read today in Wikipedia's "Hindustani phonology"
+**Evidence.** [V Wikipedia Hindustani phonology, ...] (evidence pass) and the older [V, secondary] mean read in Wikipedia's "Hindustani phonology"
 (https://en.wikipedia.org/wiki/Hindustani_phonology, raw text fetched 9 Dec 2026), which cites
 Ohala 1999 and Masica 1991; the primary works were not opened. [V] CHD means the Central Hindi
 Directorate standard, §3.6.2, read 9 Dec 2026. Untagged claims are [I].
@@ -24,7 +24,7 @@ Directorate standard, §3.6.2, read 9 Dec 2026. Untagged claims are [I].
 ## Inventory
 
 **Vowels** (source: Ohala 1999 p. 102 and Masica 1991 pp. 110–114, via Wikipedia "Hindustani
-phonology" [V, secondary]; letters and length pairing [I]):
+phonology" [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hindustani_phonology, read 2026-12-09]; letters and length pairing [I]):
 
 | Letter | Matra | IPA | Short or long | Note |
 |---|---|---|---|---|
@@ -42,13 +42,13 @@ phonology" [V, secondary]; letters and length pairing [I]):
 
 - Long vowels have contrastive nasal partners in frequent words (`nasal-vowels`); nasal short
   vowels are marginal [I]. Short ə next to h is coloured towards [ɛ] or [ɔ] in standard Delhi
-  speech; Wikipedia notes [ɛ] and [ɔ] as conditional allophones of /ə/ [V, secondary]
+  speech; Wikipedia notes [ɛ] and [ɔ] as conditional allophones of /ə/ [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hindustani_phonology, read 2026-12-09]
   (`h-coloured-vowels`).
 - Word-finally only long close vowels occur, so short final i and u in Sanskrit loans are said
-  long [V, secondary].
+  long [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hindustani_phonology, read 2026-12-09].
 
 **Consonants** (source: the "Hindustani consonant phonemes" table, Wikipedia "Hindustani
-phonology", citing Ohala 1999 and Masica 1991 [V, secondary]; brackets = marginal or loan):
+phonology", citing Ohala 1999 and Masica 1991 [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hindustani_phonology, read 2026-12-09]; brackets = marginal or loan):
 
 | | Labial | Dental | Retroflex | Palatal (affricate) | Velar | Uvular | Glottal |
 |---|---|---|---|---|---|---|---|
@@ -62,23 +62,23 @@ phonology", citing Ohala 1999 and Masica 1991 [V, secondary]; brackets = margina
 | Tap, flap | | ɾ (r) | ɽ, ɽʱ | | | | |
 
 - The **four-way laryngeal contrast** at five places (`aspiration-and-voicing`); dental against
-  retroflex (`dental-and-retroflex`) [V, secondary].
+  retroflex (`dental-and-retroflex`) [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hindustani_phonology, read 2026-12-09].
 - ɖ, ɖʱ and the flaps ɽ, ɽʱ are largely in complementary distribution (stops initially, after
   nasals and geminate; flaps between vowels and finally), but the script and the learner treat
-  them as separate letters (`retroflex-flaps`) [V, secondary].
+  them as separate letters (`retroflex-flaps`) [I].
 - ɳ and ʂ occur mainly in Sanskrit loans and are usually said n and ʃ in casual speech; ɲ and ŋ
-  occur mostly before a homorganic stop [V, secondary] (`script-varga-grid`).
+  occur mostly before a homorganic stop [I] (`script-varga-grid`).
 - **Breathy sonorants** [mʱ nʱ lʱ rʱ], written as a conjunct with ह (म्ह, न्ह, ल्ह), occur in A1
   forms (तुम्हें, उन्हें, तुम्हारा); Wikipedia lists them as native murmured sonorants, noting
-  that Ohala 1999 analyses them as clusters with /ɦ/ [V, secondary]. Okiri reads them as one
+  that Ohala 1999 analyses them as clusters with /ɦ/ [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hindustani_phonology, read 2026-12-09]. Okiri reads them as one
   sound (`script-common-conjuncts`).
 - Loan sounds f, z, ʒ, x, ɣ, q are written with nukta and merged with ph, j, j, kh, g, k by many
   speakers (`loanword-sounds`) [V, secondary for the inventory; I for the merger frequency].
 - **Length:** most native consonants can be geminate, always medially after a short vowel
-  (`geminate-consonants`) [V, secondary].
+  (`geminate-consonants`) [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hindustani_phonology, read 2026-12-09].
 
 **Tone and stress:** Hindi has **no lexical tone**; word stress is weak and predictable from
-syllable weight; prominence is mainly phrasal (`phrase-stress-hi`) [I].
+syllable weight [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hindustani_phonology, read 2026-12-09]; prominence is mainly phrasal (`phrase-stress-hi`) [I].
 
 ## Sound and spelling
 
@@ -123,7 +123,7 @@ the word as said (schwa deletion applied) and fades per akshara (map § Reading 
 - Vowel shortening and dropped syllables in songs and fast speech
   (`vowel-reduction-fast-speech`) [I].
 - Nasal assimilation: anusvara read as the homorganic nasal before a stop [I].
-- Short a next to h coloured to [ɛ] or [ɔ] (`h-coloured-vowels`) [V, secondary for the allophones].
+- Short a next to h coloured to [ɛ] or [ɔ] (`h-coloured-vowels`) [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hindustani_phonology, read 2026-12-09].
 
 Learners are taught to recognise these in clips; production is never required.
 
@@ -423,7 +423,7 @@ identity is judged from the transcript; finer criteria are feedback only.
 
 ## Sources
 
-- Wikipedia, "Hindustani phonology", raw text fetched 9 Dec 2026 [V, secondary], citing Ohala, M.
+- Wikipedia, "Hindustani phonology", raw text fetched 9 Dec 2026 [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hindustani_phonology, read 2026-12-09], citing Ohala, M.
   (1999) "Hindi", *Handbook of the International Phonetic Association* (CUP), pp. 100–103;
   Masica, C. (1991) *The Indo-Aryan Languages* (CUP); Shapiro (2003); Kachru (2006). The primary
   works were not opened [I].

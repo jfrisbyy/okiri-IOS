@@ -12,6 +12,11 @@ rejected: 0
 owner_findings: 1
 owner_rows: 13
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 5
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 11
+evidence_claims_corrected: 0
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/hi.md`
@@ -223,3 +228,23 @@ removed, no concept added, no owner row added; O11 is resolved and map item 21 i
 gate counts above (`findings_a`, `findings_b`, `applied`, `owner_rows`) are kept as they were for
 reviewers A and B, since the suite does not count reviewer C; after this pass 12 owner rows
 remain open to the owner (O1–O10, O12, O13), and `open` stays 0.
+
+## Evidence pass (sources fetched)
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, Hindustani phonology (cites Ohala 1999, Masica 1991) | https://en.wikipedia.org/wiki/Hindustani_phonology | fetched 2026-12-09 (first 100,000 of 109,794 characters read) | 14 | 11 | 0 |
+| 2 | wordfreq README (licence, CSV answer, Hindi row, update note) | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 | 5 | 0 (already [V]; source name added) | 0 |
+| 3 | CC BY-SA 4.0 legal code (2(a)(1), 3(b), 4) | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | 3 | 0 (already [V]) | 0 |
+| 4 | PyPI wordfreq 3.1.1 | https://pypi.org/project/wordfreq/3.1.1/ | fetched 2026-12-09 | 3 | 0 (already [V]; source name added) | 0 |
+| 5 | Ohala, JIPA Hindi illustration (Cambridge Core) | https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/hindi/ | unreachable: HTTP 404 (guessed landing URL; the files cite Ohala 1999, not a JIPA 1994 illustration) | 0 | 0 | 0 |
+| 6 | Central Hindi Directorate standard (PDF) | https://chd.education.gov.in/sites/default/files/devanagarilipiandhindivartanikamankikaran.pdf | unreachable by the fetch tool: 15 MB exceeds its 10 MB limit; the earlier [V] tags from the 9 Dec resolver read stay as they are | 0 | 0 | 0 |
+
+Not cited by any of the five files and therefore not fetched: the Devanagari Unicode chart, the Kendriya Hindi Sansthan level descriptions (the map lists them as unopened [I]), HindEnCorp, IIT Bombay. The licence_checked line of the frequency plan was already `2026-12-09 [V]` and was left unchanged; the wordfreq README, the legal code and the PyPI page were re-read and agree with it (README names v3.0.2 in its citation line; PyPI lists 3.1.1, released 21 Nov 2023, licence Apache-2.0).
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | phonology/hi.md | Inventory, consonants bullet (ɖ/ɽ complementary distribution) | [V, secondary] | [I] (downgraded: the fetched page text does not state it) | Wikipedia Hindustani phonology |
+| 2 | phonology/hi.md | Inventory, consonants bullet (ɳ ʂ mainly loans; ɲ ŋ before homorganic stops) | [V, secondary] | [I] (downgraded: the page only says the retroflex nasal and sibilant are marginal) | Wikipedia Hindustani phonology |
+
+No claim was contradicted by a fetched source. The two rows above are downgrades, not corrections.

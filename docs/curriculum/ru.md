@@ -645,7 +645,7 @@ intonation constructions (`question-intonation`, `intonation-constructions`,
 - with care: vowel reduction (unstressed о said as о is a clear accent marker but rarely blocks
   understanding), the trill;
 - not scored, feedback only: intonation construction choice, rhythm, regional variants (accepted).
-- **Benchmark:** Azure pronunciation assessment lists `ru-RU` [V], so Russian is one of the few
+- **Benchmark:** Azure pronunciation assessment lists `ru-RU` [V Azure AI Speech language support, learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support, "Pronunciation assessment" table, read 2026-12-09], so Russian is one of the few
   launch languages where the owner's MMS-based scorer can be checked against a commercial scorer
   on the same recordings (the scorer itself stays the MMS-based one, owner decision).
 
@@ -785,7 +785,7 @@ In rough order of impact:
 17. **Frequency figures** (review B12, log D7): commit the counting script and rerun it on
     `ru_full.txt` (`frequency/ru.md`, Checks).
 18. **Licences behind the build** (log D11, D12): the OpenCorpora data licence behind
-    `pymorphy3-dicts-ru`, and the Leipzig Corpora Collection terms, were not readable at source.
+    `pymorphy3-dicts-ru` (its PyPI description states CC BY-SA 3.0 for the dictionary data [V PyPI, pypi.org/pypi/pymorphy3-dicts-ru/json, read 2026-12-09]), and the Leipzig Corpora Collection terms (anti-bot page, unreachable again 2026-12-09), were not readable at source.
 19. **кофе gender** (log D13): accept neuter with a note, or mark it as an error in formal tasks.
 20. **Address nouns for strangers** (`addressing-strangers`, log D14): which are taught for
     production and which for recognition; politeness varies by age and region.

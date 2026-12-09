@@ -26,7 +26,7 @@ Evidence tags as in `docs/curriculum/notes/jam.md`: [V] read at a named source o
 
 **Source for both tables:** APiCS Online, Jamaican (language 8), Farquharson 2013, segment
 features (APiCS parameters 131–291) and phonology features 118–130, CLDF export read
-2026-12-09 [V]. The JLU column is the Cassidy/JLU spelling (Wikipedia "Cassidy/JLU orthography",
+2026-12-09 [V] (https://apics-online.info/contributions/8; data https://github.com/cldf-datasets/apics). The JLU column is the Cassidy/JLU spelling (Wikipedia "Cassidy/JLU orthography",
 read 8 Dec 2026 [V 8 Dec, secondary]); the pairing of each JLU letter with an APiCS segment is
 the author's reading [I].
 
@@ -45,8 +45,8 @@ Long counterparts are coded for three vowels (iː, aː, uː), so length is treat
 
 APiCS segments coded "exists (as a major allophone)": ɪ, ɛ, a, o, ʊ, iː, aː, uː, ĩ, ɛ̃, ã, ũ, ɔ̃ [V].
 JLU also writes four gliding vowels, *ie*, *uo*, *ai*, *ou* (the cake-, boat-, bite- and
-mouth-classes) [V 8 Dec, WO]; APiCS has no diphthong features, so their IPA values are not given
-here [I]. Nasal vowels are written *-hn* in JLU only (*ihn*, *dehn*, *wahn*, *kyaahn*).
+mouth-classes) [V 8 Dec, WO]; APiCS has diphthong features (parameters 295–307) but codes none of them for Jamaican, so their IPA values are not given
+here [V APiCS Online Jamaican, parameters.csv and values.csv, github.com/cldf-datasets/apics, read 2026-12-09]. Nasal vowels are written *-hn* in JLU only (*ihn*, *dehn*, *wahn*, *kyaahn*).
 
 **Consonants.**
 

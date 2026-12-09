@@ -855,7 +855,7 @@ completeness pass. The coverage block above is the one the acceptance suite read
 |---|---|---|---|
 | G1 | Identity, description, existence, location | `zero-copula-adjectives`, `copula-a-identity`, `locative-de`, `have-gat-and-ave` | Three "be"s plus the expletive-subject existential (AP8 F64, ex 8-98) [V] |
 | G2 | Nominal marking | `determiners-di-wan`, `plural-dem`, **added: `associative-plural-dem`**, `no-inflection-jam` | No gender, case, noun class or classifier: N/A. Associative plural uses the plural marker (AP8 F24) [V] |
-| G3 | Pronouns | `pronouns-jam`, `possessive-pronoun-before-noun`, `fi-possessive`, `demonstratives-dis-dat`, `reflexive-self`, **added: `indefinite-pronouns-jam`** | No pro-drop in finite clauses [I]; subject forms *ihn*, *dehn* in `connected-speech-jam` |
+| G3 | Pronouns | `pronouns-jam`, `possessive-pronoun-before-noun`, `fi-possessive`, `demonstratives-dis-dat`, `reflexive-self`, **added: `indefinite-pronouns-jam`** | No pro-drop in finite clauses (AP8 F62 "Obligatory pronoun words") [V APiCS Online Jamaican F62, apics-online.info/contributions/8 via github.com/cldf-datasets/apics, read 2026-12-09]; subject forms *ihn*, *dehn* in `connected-speech-jam` |
 | G4 | Agreement and person marking | `no-inflection-jam` | No agreement: taught as an absence |
 | G5 | Present / non-past | `bare-verb-reading-jam`, `progressive-a`, `habitual-yuusta` | |
 | G6 | Past / perfective | `bare-verb-reading-jam`, `anterior-did`, `anterior-en-wehn` (recognition) | |

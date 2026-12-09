@@ -10,6 +10,11 @@ applied: 27
 rejected: 0
 owner: 5
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 10
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 8
+evidence_claims_corrected: 2
 ```
 
 # Russian (ru): reviews and disagreement log
@@ -125,6 +130,7 @@ the interim file left open. Status `owner` rows are also judgement calls in `ru.
 | D17 | Script-concept category across non-Latin maps | — | — | `grammar` here, `pronunciation` in `ko.md`; one convention is an owner decision (map call 11) | Cross-language consistency | owner |
 | D18 | FrequencyWords as primary against brief §2.1 (B10) | — | Log the reversal | Bootstrap primary until pool and transcript counts exist, then a cross-check (map call 23) | Only licence-cleared list today | owner |
 | D19 | `adverbs-from-adjectives` added in the migration | Not seen | Not seen | Added for domain `g-adverbs`; checked by post-migration reviewer C (row C1): level A2 and prerequisite kept, word-order wording corrected (map call 24 marked checked) | Neither reviewer saw it; the requested check is done; the forms stay [I] like every form in the map | resolved |
+| D20 | `pymorphy3-dicts-ru` data licence (evidence pass) | — | — | The PyPI description of the package states the dictionary data is CC BY-SA 3.0, which contradicts the plain "MIT" in `frequency/ru.md`; corrected there. D11 stays owner: the OpenCorpora site itself is still unreadable | The package statement is read at source (PyPI), the upstream licence is not | resolved |
 
 ## Resolution detail (resolver, 9 Dec 2026)
 
@@ -282,3 +288,39 @@ listed above were found accurate or harmless), including `introducing-yourself`,
 goes to the map's "Judgement calls to verify"; call 24 is marked checked. The gate block's
 `findings_a`, `findings_b`, `applied`, `rejected` and `owner` count reviewers A and B and are
 unchanged; `open` stays 0.
+
+## Evidence pass (sources fetched)
+
+Run 2026-12-09 by an evidence-pass reviewer (AI). Each source was fetched with WebFetch; a fetch
+returns a model-made answer to a question, not the raw page, so a claim was upgraded only where
+the returned text states it.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | JIPA Illustration of Russian (Yanushevskaya & Bunčić 2015) | https://doi.org/10.1017/S0025100314000395 | fetched 2026-12-09 (via cambridge.org; summary only, article text not reproduced) | 12 (hard/soft pairs, velarisation, final devoicing, assimilation, vowel reduction degrees, stress, intonation, five Bryzgunova contours) | 4 | 0 |
+| 2 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | 3 (grant, ShareAlike, no NonCommercial) | 0 (already [V]) | 0 |
+| 3 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | 3 (licence lines, OPUS source, format) | 1 (traceable tag) | 0 |
+| 4 | FrequencyWords LICENSE | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/LICENSE | fetched 2026-12-09 | 1 (MIT, Hermit Dave 2016) | 0 | 0 |
+| 5 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 | 3 (licence, Russian sources, snapshot) | 1 | 1 |
+| 6 | pymorphy3 on PyPI | https://pypi.org/pypi/pymorphy3/json | fetched 2026-12-09 | 2 (version, MIT) | 1 | 0 |
+| 7 | pymorphy3-dicts-ru on PyPI | https://pypi.org/pypi/pymorphy3-dicts-ru/json | fetched 2026-12-09 | 2 (version, licence) | 0 | 1 |
+| 8 | pymorphy3-dicts README | https://raw.githubusercontent.com/no-plagiarism/pymorphy3-dicts/master/README.rst | fetched 2026-12-09 | 2 (MIT scripts, OpenCorpora origin) | 0 | 0 |
+| 9 | Russian National Corpus frequency tool page | https://ruscorpora.ru/en/page/tool-freq/ | fetched 2026-12-09 | 1 (no licence stated; terms link only) | 0 | 0 |
+| 10 | Azure AI Speech language support | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support | fetched 2026-12-09 (read in three parts) | 1 (ru-RU in the pronunciation assessment table) | 1 (traceable tag) | 0 |
+| 11 | OpenCorpora downloads | https://opencorpora.org/?page=downloads | unreachable: served a default nginx page | 0 | 0 | 0 |
+| 12 | Leipzig Corpora download | https://wortschatz.uni-leipzig.de/en/download | unreachable: anti-bot (proof-of-work) page | 0 | 0 | 0 |
+
+Not located: the TRKI / ТРКИ lexical minimums (Zlatoust) and the Gramota.ru pages are cited without
+a URL; no obvious URL exists, so they were not fetched and their tags stay as they were.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | `frequency/ru.md` | gate `lemmatiser` and Build | pymorphy3-dicts-ru "MIT" | package code MIT, dictionary data CC BY-SA 3.0 (log row D20) | PyPI, pypi.org/pypi/pymorphy3-dicts-ru/json |
+| 2 | `frequency/ru.md` | Sources, wordfreq row | "Wikipedia, subtitles, news, web, social media" [I] | "Wikipedia, subtitles, news, books, Twitter" [V] | wordfreq README |
+
+No existing [V] tag was downgraded. In `phonology/ru.md` four tags were split so that only the
+clause the JIPA text covers is [V] (hard/soft pairs; final devoicing and regressive assimilation;
+two degrees of vowel reduction; question-word questions fall) and the rest stays [I]; a Sources
+section with the full URL was added.

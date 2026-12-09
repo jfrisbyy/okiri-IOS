@@ -1432,7 +1432,7 @@ the migration.
    the tag on *no* + *true*; *wan aneda* with or without *dem* in the mesolect.
 6. **Obeah and folk belief** (`faith-and-folk-belief-vocab`): current legal status and how to
    present it; whether nine-night belongs here.
-7. **Rhoticity and the *b*-glide:** not verified today (Wikipedia rate-limited); both tagged [I].
+7. **Rhoticity and the *b*-glide:** not verified. The Wikipedia article "Jamaican Patois" was re-read on 2026-12-09 and mentions neither rhoticity nor a *b*-glide; both stay [I].
 8. **Frequency source quality:** the FineWeb-2 list is written and English-mixed; it should
    order only the A1–A2 function words and the top content words until the spoken list exists.
 9. **Whether *did* or *en* is the better everyday default** (map judgement call 1) cannot be

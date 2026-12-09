@@ -51,7 +51,7 @@ Evidence tags as in `docs/curriculum/notes/jam.md`. Counts tagged [V computed] w
 | MMS-1b-all `jam` adapter vocabulary | Character set of JLU-trained ASR | — | — | CC-BY-NC 4.0 [V-doc map] | [V-doc] | **rejected** for ranking (NC); character-set check only |
 | Leipzig Corpora Collection | — | — | no Jamaican corpus in the API list of 104 corpora [V, 9 Dec 2026] | — | [V] | **rejected** (not available) |
 | Universal Dependencies | — | — | no Jamaican treebank (GitHub search, 0 results) [V, 9 Dec 2026] | — | [V] | **rejected** (not available) |
-| FrequencyWords / OpenSubtitles, wordfreq | — | — | no Jamaican list [I] | — | [I] | **rejected** (not available) |
+| FrequencyWords (https://github.com/hermitdave/FrequencyWords) / OpenSubtitles, wordfreq (https://github.com/rspeer/wordfreq) | — | — | wordfreq: `jam` is not among the language codes in its README (github.com/rspeer/wordfreq, ar to vi list) [V wordfreq README, github.com/rspeer/wordfreq, read 2026-12-09]; FrequencyWords: its repository page lists no language codes, so the absence of a `jam` list is unconfirmed [I] | — | [V] for wordfreq, [I] for FrequencyWords | **rejected** (not available) |
 | Bible text (*Di Jamiekan Nyuu Testiment*, bible.is pages) | — | — | 549 FineWeb-2 documents | copyrighted translation | [V-doc map] | **rejected** for ranking (register and rights), as for Lingala |
 
 **Why this choice.** The standard requires a primary in the allowed set. Of the sources found,

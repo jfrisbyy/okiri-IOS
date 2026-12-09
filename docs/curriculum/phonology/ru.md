@@ -167,7 +167,7 @@ start of each target. Minimal pairs are labels or single words, tagged; no sente
 invented.
 
 ### `hard-and-soft-consonants`
-- **Target:** (A1) velarised (hard) versus palatalised (soft) consonants for most pairs (t/tʲ, l/lʲ, n/nʲ…); ж, ш, ц always hard; ч, щ, й always soft [I]. Named target: the dark, velarised hard л versus soft ль; es, fr, pt and hi learners use a clear l for both.
+- **Target:** (A1) velarised (hard) versus palatalised (soft) consonants for most pairs (t/tʲ, l/lʲ, n/nʲ…) [V JIPA Illustration of Russian (Yanushevskaya & Bunčić 2015), doi.org/10.1017/S0025100314000395, read 2026-12-09]; ж, ш, ц always hard; ч, щ, й always soft [I]. Named target: the dark, velarised hard л versus soft ль; es, fr, pt and hi learners use a clear l for both.
 - **Common errors:** en, es, fr, pt produce no palatalisation or add a full y-glide; hi has no palatalisation contrast.
 - **Minimal pairs:** Families by label: hard versus soft final consonant (a word with and without ь); hard versus soft before а/я; hard л versus soft ль. Single words: мат/мать, брат/брать, угол/уголь, лук/люк [I].
 - **Scoring:** transcript-only today (did ASR hear the intended word); phoneme scoring later. Minimal-pair families by label: hard versus soft final consonant (word with and without ь); hard versus soft before а/я; hard л versus soft ль. Pronunciation concepts never count for level-up (owner decision D8); transcript matching catches errors that change the word, not accent quality. Teaching: listening discrimination first (pairs), then imitation; mastery is listening accuracy (pronunciation excluded from level-up, D8).
@@ -181,7 +181,7 @@ invented.
 - **Sources:** ZAL [I]; Yanushevskaya & Bunčić 2015 (JIPA) [V, read 9 Dec 2026] for the phonetic facts it states (see Inventory); notes entry in `notes/ru.md` [V-doc]
 
 ### `vowel-reduction`
-- **Target:** (A1) unstressed о and а merge (akanye), in two degrees: a-like just before the stress, a weak schwa elsewhere; before the stress, after soft consonants, е and я move towards и (ikanye); after ж, ш, ц unstressed е and а move towards ы; in unstressed endings я and а are a weak schwa, not и [I].
+- **Target:** (A1) unstressed о and а merge (akanye), in two degrees: a-like just before the stress, a weak schwa elsewhere [V JIPA Illustration of Russian (Yanushevskaya & Bunčić 2015), doi.org/10.1017/S0025100314000395, read 2026-12-09]; before the stress, after soft consonants, е and я move towards и (ikanye); after ж, ш, ц unstressed е and а move towards ы; in unstressed endings я and а are a weak schwa, not и [I].
 - **Common errors:** es, fr, hi read every о as о (spelling pronunciation); pt positive transfer.
 - **Minimal pairs:** Not a minimal-pair concept: the same root with о stressed and unstressed (вода́/во́ды type) [I]; words that merge under reduction (лиса/леса type, ikanye) [I].
 - **Scoring:** transcript-only; unreduced о is an accent marker, rarely an intelligibility problem. Pronunciation concepts never count for level-up (owner decision D8); transcript matching catches errors that change the word, not accent quality. Teaching: listen-and-spell (which letter?) tasks, linking to stress; mastery: listening-spelling accuracy.
@@ -195,7 +195,7 @@ invented.
 - **Sources:** Avanesov [I]; Yanushevskaya & Bunčić 2015 (JIPA) [V, read 9 Dec 2026] for the phonetic facts it states (see Inventory); notes entry in `notes/ru.md` [V-doc]
 
 ### `devoicing-and-assimilation`
-- **Target:** (A1) final devoicing (b→p, d→t, z→s, v→f, g→k, zh→sh); regressive assimilation in obstruent clusters: voiced obstruents devoice before voiceless ones, and voiceless obstruents voice only before б, г, д, ж, з; в (which itself devoices) and the sonorants м, н, л, р, й never trigger voicing [I].
+- **Target:** (A1) final devoicing (b→p, d→t, z→s, v→f, g→k, zh→sh) and regressive voicing assimilation across obstruent clusters [V JIPA Illustration of Russian (Yanushevskaya & Bunčić 2015), doi.org/10.1017/S0025100314000395, read 2026-12-09]; the exact trigger set (voiceless obstruents voice only before б, г, д, ж, з; в, which itself devoices, and the sonorants м, н, л, р, й never trigger voicing) [I].
 - **Common errors:** en, fr voice final consonants; spelling-based voicing.
 - **Minimal pairs:** Word-final homophones: луг/лук, код/кот, плод/плот [I]; the year form god said with a final [t] [V: Yanushevskaya & Bunčić 2015 (JIPA) [V, read 9 Dec 2026]].
 - **Scoring:** transcript-only; spelling-pronunciation cases flagged. Pronunciation concepts never count for level-up (owner decision D8); transcript matching catches errors that change the word, not accent quality. Teaching: "spelt X, said Y" listening tasks; mastery: dictation accuracy on devoiced words.
@@ -223,7 +223,7 @@ invented.
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; notes entry in `notes/ru.md` [V-doc]
 
 ### `question-intonation`
-- **Target:** (A1) yes/no question (IK-3: sharp rise on the questioned word, then fall) versus statement (IK-1); in a yes/no question without ли, разве or a tag, this rise is the only marker; question-word questions fall (IK-2) [I].
+- **Target:** (A1) yes/no question (IK-3: sharp rise on the questioned word, then fall) versus statement (IK-1); in a yes/no question without ли, разве or a tag, this rise is the only marker [I]; question-word questions fall (IK-2) [V JIPA Illustration of Russian (Yanushevskaya & Bunčić 2015), doi.org/10.1017/S0025100314000395, read 2026-12-09].
 - **Common errors:** en, fr, pt final rise instead of a rise on the focus word; zh hearing pitch as tone.
 - **Minimal pairs:** By label only: the same words said as a statement (IK-1) and as a yes/no question (IK-3 on the focus word); no sentence is written here (no invented text).
 - **Scoring:** not scored automatically; listening discrimination scored. Pronunciation concepts never count for level-up (owner decision D8); transcript matching catches errors that change the word, not accent quality. Teaching: audio-only: question or statement? then imitation; mastery: discrimination accuracy.
@@ -338,3 +338,12 @@ recognition-only concept, a "listen only" badge.
 - **Variety:** recognisers trained on standard speech may do worse on regional accents; regional
   speech is a listening target, never scored as error. Not measured.
 - **Not scored, feedback only:** intonation construction, rhythm, regional variants.
+
+## Sources
+
+- Yanushevskaya, I. & Bunčić, D. (2015). Russian. *Illustrations of the IPA*, Journal of the
+  International Phonetic Association 45(2). https://doi.org/10.1017/S0025100314000395 (resolves to
+  https://www.cambridge.org/core/product/identifier/S0025100314000395/type/journal_article).
+  Re-read in the evidence pass 2026-12-09 through a page summary (the article text is not
+  reproduced by the fetch tool); only claims the summary states were upgraded.
+- Avanesov, Bryzgunova, Zaliznyak (ZAL): reference works, not opened [I].

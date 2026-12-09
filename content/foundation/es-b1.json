@@ -2223,7 +2223,7 @@
           "options": [
             "mostrárselo",
             "mostrarleslas",
-            "mostrárlasse"
+            "mostrármelas"
           ]
         }
       ]
@@ -2952,14 +2952,14 @@
         {
           "id": "neuter-lo.p3",
           "fr": "El camino era largo y el día fue difícil. ___ fue llegar juntos.",
-          "ask": "Choose the phrase for the best part of the experience. «El camino era largo y el día fue difícil. ___ fue llegar juntos.»",
+          "ask": "Choose the expression for “the best thing” about the whole trip. «El camino era largo y el día fue difícil. ___ fue llegar juntos.»",
           "en": "Lo mejor",
           "ex": "El camino era largo y el día fue difícil. Lo mejor fue llegar juntos.",
           "exEn": "It was a long road and a difficult day. The best part was arriving together.",
           "options": [
-            "El mejores",
-            "Las mejor",
-            "La mejores"
+            "La mejor ruta",
+            "Los mejores días",
+            "Las mejores vistas"
           ]
         }
       ]
@@ -3123,11 +3123,11 @@
         },
         {
           "id": "reported-speech-basic.p2",
-          "fr": "Pedro dijo ayer: «Estoy cansado». Hoy cuento que ayer ___ cansado.",
-          "ask": "Choose the form that keeps the tiredness in yesterday's scene. «Pedro dijo ayer: «Estoy cansado». Hoy cuento que ayer ___ cansado.»",
+          "fr": "Pedro dijo ayer: «Estoy cansado». Hoy cuento que Pedro ayer ___ cansado.",
+          "ask": "Choose the form that keeps the tiredness in yesterday's scene. «Pedro dijo ayer: «Estoy cansado». Hoy cuento que Pedro ayer ___ cansado.»",
           "en": "estaba",
-          "ex": "Pedro dijo ayer: «Estoy cansado». Hoy cuento que ayer estaba cansado.",
-          "exEn": "Pedro said yesterday, “I'm tired.” Today I say that he was tired yesterday.",
+          "ex": "Pedro dijo ayer: «Estoy cansado». Hoy cuento que Pedro ayer estaba cansado.",
+          "exEn": "Pedro said yesterday, “I'm tired.” Today I say that Pedro was tired yesterday.",
           "options": [
             "estoy",
             "estamos",
@@ -3136,11 +3136,11 @@
         },
         {
           "id": "reported-speech-basic.p3",
-          "fr": "«¿Quién trae las llaves?», preguntó Ana. Luego nos dijo que quería saber ___ las traía.",
-          "ask": "What question word preserves the information Ana requested? ««¿Quién trae las llaves?», preguntó Ana. Luego nos dijo que quería saber ___ las traía.»",
+          "fr": "Ana no sabía el nombre de la persona que traía las llaves. Nos preguntó ___ las traía.",
+          "ask": "What question word preserves the information Ana requested? «Ana no sabía el nombre de la persona que traía las llaves. Nos preguntó ___ las traía.»",
           "en": "quién",
-          "ex": "«¿Quién trae las llaves?», preguntó Ana. Luego nos dijo que quería saber quién las traía.",
-          "exEn": "“Who is bringing the keys?” Ana asked. Then she told us she wanted to know who was bringing them.",
+          "ex": "Ana no sabía el nombre de la persona que traía las llaves. Nos preguntó quién las traía.",
+          "exEn": "Ana didn’t know the name of the person bringing the keys. She asked us who was bringing them.",
           "options": [
             "si",
             "que",
@@ -3237,11 +3237,11 @@
         },
         {
           "id": "se-impersonal-passive.6",
-          "fr": "En mi casa todos ayudan. Se come juntos los domingos.",
-          "en": "Everyone helps in my house. On Sundays we all eat together.",
+          "fr": "En mi casa todos ayudan. Los domingos se come temprano.",
+          "en": "Everyone helps in my house. On Sundays we eat early.",
           "note": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb.",
-          "ex": "En mi casa todos ayudan. Se come juntos los domingos.",
-          "exEn": "Everyone helps in my house. On Sundays we all eat together.",
+          "ex": "En mi casa todos ayudan. Los domingos se come temprano.",
+          "exEn": "Everyone helps in my house. On Sundays we eat early.",
           "blank": "come",
           "alts": [],
           "testable": true
@@ -3362,7 +3362,7 @@
             "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys."
           }
         ],
-        "commonMistake": "Se te cayó el vaso means the glass fell on you or slipped from your grasp. Te caíste says that you yourself fell."
+        "commonMistake": "Se te cayó el vaso means you accidentally dropped the glass. Te caíste says that you yourself fell."
       },
       "items": [
         {
@@ -3618,10 +3618,10 @@
         },
         {
           "id": "verbal-periphrases.7",
-          "fr": "De niño no tenía auto mi familia. Solíamos viajar en tren.",
+          "fr": "De niño, mi familia no tenía auto. Solíamos viajar en tren.",
           "en": "When I was a child my family didn't have a car. We used to travel by train.",
           "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit.",
-          "ex": "De niño no tenía auto mi familia. Solíamos viajar en tren.",
+          "ex": "De niño, mi familia no tenía auto. Solíamos viajar en tren.",
           "exEn": "When I was a child my family didn't have a car. We used to travel by train.",
           "blank": "viajar",
           "alts": [],
@@ -5545,6 +5545,1858 @@
             "A rug.",
             "A bookshelf.",
             "A curtain."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motion-verbs-deixis",
+      "category": "vocabulary",
+      "level": "B1",
+      "prerequisites": [
+        "everyday-vocab"
+      ],
+      "teaching": {
+        "rule": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently.",
+        "examples": [
+          {
+            "fr": "Te llamo desde mi casa. ¿Quieres venir aquí a comer?",
+            "en": "I'm calling you from my house. Do you want to come here to eat?",
+            "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently."
+          },
+          {
+            "fr": "Tú estás en la biblioteca y yo sigo en casa. Voy a llevarte el libro allí.",
+            "en": "You're at the library and I'm still at home. I'm going to take the book there to you.",
+            "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Estamos en la sala sin sillas. ¿Puedes traer dos de la cocina hasta aquí?",
+            "en": "We're in the living room without any chairs. Can you bring two here from the kitchen?",
+            "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently."
+          }
+        ],
+        "commonMistake": "When someone in another room calls you, ¡Ya voy! means you're heading toward them from where you are. The person in that room can ask ¿Vienes?"
+      },
+      "items": [
+        {
+          "id": "motion-verbs-deixis.1",
+          "fr": "Te llamo desde mi casa. ¿Quieres venir aquí a comer?",
+          "en": "I'm calling you from my house. Do you want to come here to eat?",
+          "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently.",
+          "ex": "Te llamo desde mi casa. ¿Quieres venir aquí a comer?",
+          "exEn": "I'm calling you from my house. Do you want to come here to eat?",
+          "blank": "venir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-deixis.2",
+          "fr": "Tú estás en la biblioteca y yo sigo en casa. Voy a llevarte el libro allí.",
+          "en": "You're at the library and I'm still at home. I'm going to take the book there to you.",
+          "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently.",
+          "ex": "Tú estás en la biblioteca y yo sigo en casa. Voy a llevarte el libro allí.",
+          "exEn": "You're at the library and I'm still at home. I'm going to take the book there to you.",
+          "blank": "llevarte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-deixis.3",
+          "fr": "Estamos en la sala sin sillas. ¿Puedes traer dos de la cocina hasta aquí?",
+          "en": "We're in the living room without any chairs. Can you bring two here from the kitchen?",
+          "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently.",
+          "ex": "Estamos en la sala sin sillas. ¿Puedes traer dos de la cocina hasta aquí?",
+          "exEn": "We're in the living room without any chairs. Can you bring two here from the kitchen?",
+          "blank": "traer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-deixis.4",
+          "fr": "Ana me llama desde el patio. Le grito desde mi cuarto: «¡Ya voy!»",
+          "en": "Ana calls me from the yard. I shout from my room, “I'm coming!”",
+          "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently.",
+          "ex": "Ana me llama desde el patio. Le grito desde mi cuarto: «¡Ya voy!»",
+          "exEn": "Ana calls me from the yard. I shout from my room, “I'm coming!”",
+          "blank": "voy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-deixis.5",
+          "fr": "Ahora estoy en la escuela. Mi padre va a venir a buscarme aquí.",
+          "en": "I'm at school now. My father is going to come pick me up here.",
+          "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently.",
+          "ex": "Ahora estoy en la escuela. Mi padre va a venir a buscarme aquí.",
+          "exEn": "I'm at school now. My father is going to come pick me up here.",
+          "blank": "venir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-deixis.6",
+          "fr": "Tengo una carta en la mano. Voy a llevarla al correo de la esquina.",
+          "en": "I've got a letter in my hand. I'm going to take it to the post office on the corner.",
+          "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently.",
+          "ex": "Tengo una carta en la mano. Voy a llevarla al correo de la esquina.",
+          "exEn": "I've got a letter in my hand. I'm going to take it to the post office on the corner.",
+          "blank": "llevarla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-deixis.7",
+          "fr": "Mi prima ya está sentada junto a mí. Me trajo estas fotos de su casa.",
+          "en": "My cousin is sitting beside me now. She brought me these photos from her home.",
+          "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently.",
+          "ex": "Mi prima ya está sentada junto a mí. Me trajo estas fotos de su casa.",
+          "exEn": "My cousin is sitting beside me now. She brought me these photos from her home.",
+          "blank": "trajo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-deixis.8",
+          "fr": "Veo las montañas desde mi ventana. Mañana quiero ir hasta allá.",
+          "en": "I can see the mountains from my window. Tomorrow I want to go over there.",
+          "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently.",
+          "ex": "Veo las montañas desde mi ventana. Mañana quiero ir hasta allá.",
+          "exEn": "I can see the mountains from my window. Tomorrow I want to go over there.",
+          "blank": "ir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-deixis.9",
+          "fr": "Tú estás en el mercado y yo en la cocina. ¿Me traes pan cuando vuelvas aquí?",
+          "en": "You're at the market and I'm in the kitchen. Will you bring me bread when you get back here?",
+          "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently.",
+          "ex": "Tú estás en el mercado y yo en la cocina. ¿Me traes pan cuando vuelvas aquí?",
+          "exEn": "You're at the market and I'm in the kitchen. Will you bring me bread when you get back here?",
+          "blank": "traes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-verbs-deixis.10",
+          "fr": "Estamos en una fiesta y Ana sigue en la oficina. Dice que vendrá en media hora.",
+          "en": "We're at a party and Ana is still at the office. She says she'll come in half an hour.",
+          "note": "Establish where the person speaking is. In these scenes ir and llevar take a person or object away from that point, while venir and traer bring someone or something toward it. Speakers at opposite ends of a phone call may describe the same trip differently.",
+          "ex": "Estamos en una fiesta y Ana sigue en la oficina. Dice que vendrá en media hora.",
+          "exEn": "We're at a party and Ana is still at the office. She says she'll come in half an hour.",
+          "blank": "vendrá",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "motion-verbs-deixis.p1",
+          "fr": "Estoy en la puerta de tu oficina. Tú me llamas desde dentro: «¡Entra!». Te respondo: «¡Ya ___!»",
+          "ask": "Choose the natural reply from the person who is about to move. «Estoy en la puerta de tu oficina. Tú me llamas desde dentro: «¡Entra!». Te respondo: «¡Ya ___!»»",
+          "en": "voy",
+          "ex": "Estoy en la puerta de tu oficina. Tú me llamas desde dentro: «¡Entra!». Te respondo: «¡Ya voy!»",
+          "exEn": "I'm at the door of your office. You call from inside, “Come in!” I answer, “I'm coming!”",
+          "options": [
+            "vengo",
+            "traigo",
+            "llevo"
+          ]
+        },
+        {
+          "id": "motion-verbs-deixis.p2",
+          "fr": "Me quedo aquí en la mesa. Cuando pases por la cocina, ¿me puedes ___ agua aquí?",
+          "ask": "Choose the verb for moving water toward the speaker. «Me quedo aquí en la mesa. Cuando pases por la cocina, ¿me puedes ___ agua aquí?»",
+          "en": "traer",
+          "ex": "Me quedo aquí en la mesa. Cuando pases por la cocina, ¿me puedes traer agua aquí?",
+          "exEn": "I'm staying here at the table. When you go through the kitchen, can you bring me some water here?",
+          "options": [
+            "llevar",
+            "ir",
+            "volver"
+          ]
+        },
+        {
+          "id": "motion-verbs-deixis.p3",
+          "fr": "Mi madre no puede salir de su casa. Desde aquí voy a ___ la comida a su puerta.",
+          "ask": "Choose the form for delivering food from here to her home. «Mi madre no puede salir de su casa. Desde aquí voy a ___ la comida a su puerta.»",
+          "en": "llevarle",
+          "ex": "Mi madre no puede salir de su casa. Desde aquí voy a llevarle la comida a su puerta.",
+          "exEn": "My mother can't leave her home. From here I'm going to take the food to her door.",
+          "options": [
+            "traerme",
+            "venirle",
+            "irla"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regional-lexical-variation",
+      "category": "vocabulary",
+      "level": "B1",
+      "prerequisites": [
+        "everyday-vocab"
+      ],
+      "teaching": {
+        "rule": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts.",
+        "examples": [
+          {
+            "fr": "Mi prima en México pidió jugo de naranja. Su amiga en Madrid llamó zumo a la misma bebida.",
+            "en": "My cousin in Mexico ordered orange juice. Her friend in Madrid called the same drink zumo.",
+            "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts."
+          },
+          {
+            "fr": "En el menú de Lima dice «palta». La foto muestra la fruta que en mi casa llamamos aguacate.",
+            "en": "The menu in Lima says “palta.” The picture shows the fruit we call aguacate at home.",
+            "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ana me mostró su carro. Tiene cuatro puertas y cabe toda la familia.",
+            "en": "Ana showed me her car. It has four doors and the whole family fits inside.",
+            "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts."
+          }
+        ],
+        "commonMistake": "Papa can mean a potato. Papá means dad. Neither the speaker's region nor a similar English spelling is enough to identify the intended word on its own."
+      },
+      "items": [
+        {
+          "id": "regional-lexical-variation.1",
+          "fr": "Mi prima en México pidió jugo de naranja. Su amiga en Madrid llamó zumo a la misma bebida.",
+          "en": "My cousin in Mexico ordered orange juice. Her friend in Madrid called the same drink zumo.",
+          "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts.",
+          "ex": "Mi prima en México pidió jugo de naranja. Su amiga en Madrid llamó zumo a la misma bebida.",
+          "exEn": "My cousin in Mexico ordered orange juice. Her friend in Madrid called the same drink zumo.",
+          "blank": "jugo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "regional-lexical-variation.2",
+          "fr": "En el menú de Lima dice «palta». La foto muestra la fruta que en mi casa llamamos aguacate.",
+          "en": "The menu in Lima says “palta.” The picture shows the fruit we call aguacate at home.",
+          "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts.",
+          "ex": "En el menú de Lima dice «palta». La foto muestra la fruta que en mi casa llamamos aguacate.",
+          "exEn": "The menu in Lima says “palta.” The picture shows the fruit we call aguacate at home.",
+          "blank": "palta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "regional-lexical-variation.3",
+          "fr": "Ana me mostró su carro. Tiene cuatro puertas y cabe toda la familia.",
+          "en": "Ana showed me her car. It has four doors and the whole family fits inside.",
+          "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts.",
+          "ex": "Ana me mostró su carro. Tiene cuatro puertas y cabe toda la familia.",
+          "exEn": "Ana showed me her car. It has four doors and the whole family fits inside.",
+          "blank": "carro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "regional-lexical-variation.4",
+          "fr": "En la receta de mi abuelo pone «patata». Yo uso la palabra papa para ese mismo alimento.",
+          "en": "My grandfather's recipe says “patata.” I use the word papa for the same food.",
+          "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts.",
+          "ex": "En la receta de mi abuelo pone «patata». Yo uso la palabra papa para ese mismo alimento.",
+          "exEn": "My grandfather's recipe says “patata.” I use the word papa for the same food.",
+          "blank": "patata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "regional-lexical-variation.5",
+          "fr": "Mi amigo de Buenos Aires compró frutillas. Hizo un postre con las fresas que había comprado.",
+          "en": "My friend from Buenos Aires bought strawberries. He made a dessert with the strawberries he'd bought.",
+          "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts.",
+          "ex": "Mi amigo de Buenos Aires compró frutillas. Hizo un postre con las fresas que había comprado.",
+          "exEn": "My friend from Buenos Aires bought strawberries. He made a dessert with the strawberries he'd bought.",
+          "blank": "frutillas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "regional-lexical-variation.6",
+          "fr": "Rosa dijo «¿Trajiste plata?». Quería saber si yo tenía dinero para pagar.",
+          "en": "Rosa asked, “Did you bring any cash?” She wanted to know whether I had money to pay.",
+          "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts.",
+          "ex": "Rosa dijo «¿Trajiste plata?». Quería saber si yo tenía dinero para pagar.",
+          "exEn": "Rosa asked, “Did you bring any cash?” She wanted to know whether I had money to pay.",
+          "blank": "plata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "regional-lexical-variation.7",
+          "fr": "El hotel de México anuncia una alberca. Podemos nadar allí sin salir del hotel.",
+          "en": "The hotel in Mexico advertises a pool. We can swim there without leaving the hotel.",
+          "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts.",
+          "ex": "El hotel de México anuncia una alberca. Podemos nadar allí sin salir del hotel.",
+          "exEn": "The hotel in Mexico advertises a pool. We can swim there without leaving the hotel.",
+          "blank": "alberca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "regional-lexical-variation.8",
+          "fr": "Mi amiga española perdió su móvil. La llamé y oí su teléfono debajo del sofá.",
+          "en": "My Spanish friend lost her mobile phone. I called her and heard her phone under the sofa.",
+          "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts.",
+          "ex": "Mi amiga española perdió su móvil. La llamé y oí su teléfono debajo del sofá.",
+          "exEn": "My Spanish friend lost her mobile phone. I called her and heard her phone under the sofa.",
+          "blank": "móvil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "regional-lexical-variation.9",
+          "fr": "Luis aprendió a manejar con su padre. Ahora conduce el auto de la familia.",
+          "en": "Luis learned to drive with his father. Now he drives the family car.",
+          "note": "The same object can have several ordinary names. Infer the referent from the scene and learn the word used by the people speaking. A word can cross national borders and a speaker may use several forms. These examples name individual speakers and contexts.",
+          "ex": "Luis aprendió a manejar con su padre. Ahora conduce el auto de la familia.",
+          "exEn": "Luis learned to drive with his father. Now he drives the family car.",
+          "blank": "manejar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "regional-lexical-variation.10",
+          "fr": "Voy a tomar el autobús. Ese verbo deja clara mi intención al hablar con gente de distintos lugares.",
+          "en": "I'm going to take the bus. That verb makes my intention clear when I talk to people from different places.",
+          "note": "Coger un autobús is common in Spain. In some other communities coger has a vulgar sense.",
+          "ex": "Voy a tomar el autobús. Ese verbo deja clara mi intención al hablar con gente de distintos lugares.",
+          "exEn": "I'm going to take the bus. That verb makes my intention clear when I talk to people from different places.",
+          "blank": "tomar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "regional-lexical-variation.p1",
+          "fr": "Laura escribió desde Argentina: «La pileta del hotel abre a las ocho». Metió su traje de baño en la bolsa.",
+          "ask": "«Laura escribió desde Argentina: «La pileta del hotel abre a las ocho». Metió su traje de baño en la bolsa.» What is Laura planning to use?",
+          "en": "The swimming pool.",
+          "ex": "Laura escribió desde Argentina: «La pileta del hotel abre a las ocho». Metió su traje de baño en la bolsa.",
+          "exEn": "Laura wrote from Argentina, “The hotel pool opens at eight.” She put her swimsuit in her bag.",
+          "options": [
+            "The kitchen sink.",
+            "The drinking fountain.",
+            "The hotel car."
+          ]
+        },
+        {
+          "id": "regional-lexical-variation.p2",
+          "fr": "El vendedor ofrece aguacates. Su clienta pregunta: «¿Cuánto cuestan estas paltas?» y señala la misma caja.",
+          "ask": "«El vendedor ofrece aguacates. Su clienta pregunta: «¿Cuánto cuestan estas paltas?» y señala la misma caja.» How many kinds of fruit are named in this exchange?",
+          "en": "One fruit with two names.",
+          "ex": "El vendedor ofrece aguacates. Su clienta pregunta: «¿Cuánto cuestan estas paltas?» y señala la misma caja.",
+          "exEn": "The seller offers avocados. His customer asks how much the avocados cost and points to the same box.",
+          "options": [
+            "Two unrelated fruits.",
+            "A fruit and a drink.",
+            "A fruit and its tree."
+          ]
+        },
+        {
+          "id": "regional-lexical-variation.p3",
+          "fr": "Mi primo pide zumo de manzana. En el menú local encuentra jugo de manzana.",
+          "ask": "«Mi primo pide zumo de manzana. En el menú local encuentra jugo de manzana.» Which item matches the order?",
+          "en": "Apple juice.",
+          "ex": "Mi primo pide zumo de manzana. En el menú local encuentra jugo de manzana.",
+          "exEn": "My cousin asks for apple juice. He finds apple juice on the local menu.",
+          "options": [
+            "Apple cake.",
+            "Apple seeds.",
+            "Grape juice."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confusable-verb-pairs",
+      "category": "vocabulary",
+      "level": "B1",
+      "prerequisites": [
+        "saber-vs-conocer",
+        "everyday-vocab"
+      ],
+      "teaching": {
+        "rule": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb.",
+        "examples": [
+          {
+            "fr": "No sabía la hora. Entré a preguntar cuándo cerraban.",
+            "en": "I didn't know the time. I went in to ask when they closed.",
+            "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb."
+          },
+          {
+            "fr": "Quería beber algo. Me acerqué a pedir un vaso de agua.",
+            "en": "I wanted something to drink. I went over to ask for a glass of water.",
+            "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tengo tu cuaderno todavía. Te lo voy a devolver el lunes.",
+            "en": "I still have your notebook. I'm going to return it to you on Monday.",
+            "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb."
+          }
+        ],
+        "commonMistake": "Me quedo en casa describes where I stay. Quedo con Ana a las siete arranges a meeting. Check what comes after the verb before translating it."
+      },
+      "items": [
+        {
+          "id": "confusable-verb-pairs.1",
+          "fr": "No sabía la hora. Entré a preguntar cuándo cerraban.",
+          "en": "I didn't know the time. I went in to ask when they closed.",
+          "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb.",
+          "ex": "No sabía la hora. Entré a preguntar cuándo cerraban.",
+          "exEn": "I didn't know the time. I went in to ask when they closed.",
+          "blank": "preguntar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verb-pairs.2",
+          "fr": "Quería beber algo. Me acerqué a pedir un vaso de agua.",
+          "en": "I wanted something to drink. I went over to ask for a glass of water.",
+          "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb.",
+          "ex": "Quería beber algo. Me acerqué a pedir un vaso de agua.",
+          "exEn": "I wanted something to drink. I went over to ask for a glass of water.",
+          "blank": "pedir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verb-pairs.3",
+          "fr": "Tengo tu cuaderno todavía. Te lo voy a devolver el lunes.",
+          "en": "I still have your notebook. I'm going to return it to you on Monday.",
+          "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb.",
+          "ex": "Tengo tu cuaderno todavía. Te lo voy a devolver el lunes.",
+          "exEn": "I still have your notebook. I'm going to return it to you on Monday.",
+          "blank": "devolver",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verb-pairs.4",
+          "fr": "Me gustó mucho el barrio. Espero volver allí en verano.",
+          "en": "I liked the neighborhood a lot. I hope to return there in summer.",
+          "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb.",
+          "ex": "Me gustó mucho el barrio. Espero volver allí en verano.",
+          "exEn": "I liked the neighborhood a lot. I hope to return there in summer.",
+          "blank": "volver",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verb-pairs.5",
+          "fr": "Estoy cansada del viaje. Hoy prefiero quedarme en el hotel.",
+          "en": "I'm tired from the journey. Today I'd rather stay in the hotel.",
+          "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb.",
+          "ex": "Estoy cansada del viaje. Hoy prefiero quedarme en el hotel.",
+          "exEn": "I'm tired from the journey. Today I'd rather stay in the hotel.",
+          "blank": "quedarme",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verb-pairs.6",
+          "fr": "Le escribí a Ana por la mañana. Decidimos quedar en la entrada a las ocho.",
+          "en": "I wrote to Ana in the morning. We decided to meet at the entrance at eight.",
+          "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb.",
+          "ex": "Le escribí a Ana por la mañana. Decidimos quedar en la entrada a las ocho.",
+          "exEn": "I wrote to Ana in the morning. We decided to meet at the entrance at eight.",
+          "blank": "quedar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verb-pairs.7",
+          "fr": "El juego empieza en diez minutos. ¿Quieres jugar con nuestro equipo?",
+          "en": "The game starts in ten minutes. Do you want to play with our team?",
+          "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb.",
+          "ex": "El juego empieza en diez minutos. ¿Quieres jugar con nuestro equipo?",
+          "exEn": "The game starts in ten minutes. Do you want to play with our team?",
+          "blank": "jugar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verb-pairs.8",
+          "fr": "Veo un piano en el salón. Luis sabe tocar una canción que nos gusta.",
+          "en": "I see a piano in the room. Luis knows how to play a song we like.",
+          "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb.",
+          "ex": "Veo un piano en el salón. Luis sabe tocar una canción que nos gusta.",
+          "exEn": "I see a piano in the room. Luis knows how to play a song we like.",
+          "blank": "tocar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verb-pairs.9",
+          "fr": "No quiero llevar peso. Voy a dejar la bolsa aquí mientras camino.",
+          "en": "I don't want to carry extra weight. I'm going to leave the bag here while I walk.",
+          "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb.",
+          "ex": "No quiero llevar peso. Voy a dejar la bolsa aquí mientras camino.",
+          "exEn": "I don't want to carry extra weight. I'm going to leave the bag here while I walk.",
+          "blank": "dejar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verb-pairs.10",
+          "fr": "Busqué la llave en mi bolsillo. Entonces me di cuenta de que seguía en la puerta.",
+          "en": "I looked for the key in my pocket. Then I realized it was still in the door.",
+          "note": "Choose the Spanish verb by what happens in the scene. Pedir requests a thing or action and preguntar requests information. Volver is to return yourself; devolver returns an object. Tocar works for instruments and jugar for games. Reflexive forms can change the meaning of a verb.",
+          "ex": "Busqué la llave en mi bolsillo. Entonces me di cuenta de que seguía en la puerta.",
+          "exEn": "I looked for the key in my pocket. Then I realized it was still in the door.",
+          "blank": "di cuenta",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "confusable-verb-pairs.p1",
+          "fr": "Terminé de leer el libro prestado. Mañana lo voy a ___ a su dueño.",
+          "ask": "Choose the verb for returning an object. «Terminé de leer el libro prestado. Mañana lo voy a ___ a su dueño.»",
+          "en": "devolver",
+          "ex": "Terminé de leer el libro prestado. Mañana lo voy a devolver a su dueño.",
+          "exEn": "I finished the borrowed book. Tomorrow I'm going to give it back to its owner.",
+          "options": [
+            "volver",
+            "quedar",
+            "salir"
+          ]
+        },
+        {
+          "id": "confusable-verb-pairs.p2",
+          "fr": "No entiendo la última línea. Voy a ___ qué significa.",
+          "ask": "Choose the verb for asking a question. «No entiendo la última línea. Voy a ___ qué significa.»",
+          "en": "preguntar",
+          "ex": "No entiendo la última línea. Voy a preguntar qué significa.",
+          "exEn": "I don't understand the last line. I'm going to ask what it means.",
+          "options": [
+            "pedir",
+            "tocar",
+            "devolver"
+          ]
+        },
+        {
+          "id": "confusable-verb-pairs.p3",
+          "fr": "El tren sale tarde. Decidí ___ un poco más en la estación.",
+          "ask": "Choose the form that says I will remain in this place. «El tren sale tarde. Decidí ___ un poco más en la estación.»",
+          "en": "quedarme",
+          "ex": "El tren sale tarde. Decidí quedarme un poco más en la estación.",
+          "exEn": "The train leaves late. I decided to stay at the station a little longer.",
+          "options": [
+            "devolverme",
+            "pedirme",
+            "tocarme"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intonation-patterns",
+      "category": "pronunciation",
+      "level": "B1",
+      "prerequisites": [
+        "question-intonation"
+      ],
+      "teaching": {
+        "rule": "A speaker can state information, ask for confirmation or correct a detail using the same words with a different melody. Stress can mark the part being corrected. The punctuation and speaker's reply tell you what to listen for here. Actual listening and speaking need audio.",
+        "examples": [
+          {
+            "fr": "El guía lee la lista. Dice: «Salimos a las ocho».",
+            "en": "The guide reads the list. He says, “We leave at eight.”",
+            "note": "A final fall is a common way to mark a completed statement."
+          },
+          {
+            "fr": "No oí la hora. Pregunto: «¿Salimos a las ocho?»",
+            "en": "I didn't hear the time. I ask, “Do we leave at eight?”",
+            "note": "The same words can ask for confirmation."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ana dijo que venía el martes. «El jueves», corrigió Luis.",
+            "en": "Ana said she was coming on Tuesday. “Thursday,” Luis corrected her.",
+            "note": "The correction focuses attention on the day."
+          }
+        ],
+        "commonMistake": "A yes-or-no question need not rise in every variety. Read a possible communicative purpose from context and avoid diagnosing someone's accent from punctuation."
+      },
+      "items": [
+        {
+          "id": "intonation-patterns.1",
+          "fr": "El guía lee la lista. Dice: «Salimos a las ocho».",
+          "en": "The guide reads the list. He says, “We leave at eight.”",
+          "note": "A final fall is a common way to mark a completed statement.",
+          "ex": "El guía lee la lista. Dice: «Salimos a las ocho».",
+          "exEn": "The guide reads the list. He says, “We leave at eight.”",
+          "blank": "Salimos a las ocho",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.2",
+          "fr": "No oí la hora. Pregunto: «¿Salimos a las ocho?»",
+          "en": "I didn't hear the time. I ask, “Do we leave at eight?”",
+          "note": "The same words can ask for confirmation.",
+          "ex": "No oí la hora. Pregunto: «¿Salimos a las ocho?»",
+          "exEn": "I didn't hear the time. I ask, “Do we leave at eight?”",
+          "blank": "Salimos a las ocho",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.3",
+          "fr": "Ana dijo que venía el martes. «El jueves», corrigió Luis.",
+          "en": "Ana said she was coming on Tuesday. “Thursday,” Luis corrected her.",
+          "note": "The correction focuses attention on the day.",
+          "ex": "Ana dijo que venía el martes. «El jueves», corrigió Luis.",
+          "exEn": "Ana said she was coming on Tuesday. “Thursday,” Luis corrected her.",
+          "blank": "jueves",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.4",
+          "fr": "Tengo una duda concreta. ¿Dónde empieza la fila?",
+          "en": "I have one specific question. Where does the line start?",
+          "note": "A question word supplies the information being requested.",
+          "ex": "Tengo una duda concreta. ¿Dónde empieza la fila?",
+          "exEn": "I have one specific question. Where does the line start?",
+          "blank": "Dónde",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.5",
+          "fr": "La lista sigue. Necesitamos pan, leche y agua.",
+          "en": "Here's the rest of the list. We need bread, milk and water.",
+          "note": "The final item can close a list; earlier items can signal more to come.",
+          "ex": "La lista sigue. Necesitamos pan, leche y agua.",
+          "exEn": "Here's the rest of the list. We need bread, milk and water.",
+          "blank": "agua",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.6",
+          "fr": "«Traigo dos vasos», dijo Pedro. «Tres vasos», le recordó Ana.",
+          "en": "“I'll bring two glasses,” said Pedro. “Three glasses,” Ana reminded him.",
+          "note": "The changed number can receive prominent stress.",
+          "ex": "«Traigo dos vasos», dijo Pedro. «Tres vasos», le recordó Ana.",
+          "exEn": "“I'll bring two glasses,” said Pedro. “Three glasses,” Ana reminded him.",
+          "blank": "Tres",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.7",
+          "fr": "Marta no entendió la respuesta. Volvió a preguntar: «¿Aquí?»",
+          "en": "Marta didn't understand the answer. She asked again, “Here?”",
+          "note": "A short echo can request confirmation.",
+          "ex": "Marta no entendió la respuesta. Volvió a preguntar: «¿Aquí?»",
+          "exEn": "Marta didn't understand the answer. She asked again, “Here?”",
+          "blank": "Aquí",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.8",
+          "fr": "Todos saben la hora de salida. Solo falta saber cuándo volvemos.",
+          "en": "Everyone knows the departure time. We only need to know when we'll be back.",
+          "note": "This is an indirect question within a whole statement.",
+          "ex": "Todos saben la hora de salida. Solo falta saber cuándo volvemos.",
+          "exEn": "Everyone knows the departure time. We only need to know when we'll be back.",
+          "blank": "cuándo",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.9",
+          "fr": "Luis anunció: «Cierra la tienda». Ana preguntó: «¿Cierra la tienda?»",
+          "en": "Luis announced, “The shop is closing.” Ana asked, “Is the shop closing?”",
+          "note": "The reply asks for confirmation.",
+          "ex": "Luis anunció: «Cierra la tienda». Ana preguntó: «¿Cierra la tienda?»",
+          "exEn": "Luis announced, “The shop is closing.” Ana asked, “Is the shop closing?”",
+          "blank": "Cierra",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.10",
+          "fr": "No cambiamos el día, cambiamos el lugar. Eso es lo que quise aclarar.",
+          "en": "We aren't changing the day; we're changing the place. That's what I wanted to make clear.",
+          "note": "The second noun is the contrast to emphasize.",
+          "ex": "No cambiamos el día, cambiamos el lugar. Eso es lo que quise aclarar.",
+          "exEn": "We aren't changing the day; we're changing the place. That's what I wanted to make clear.",
+          "blank": "lugar",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "intonation-patterns.p1",
+          "fr": "Rosa pregunta: «¿Viene Ana?». Luis contesta: «Viene Elena».",
+          "ask": "«Rosa pregunta: «¿Viene Ana?». Luis contesta: «Viene Elena».» Which word in the reply carries the correction?",
+          "en": "Elena, the person's name.",
+          "ex": "Rosa pregunta: «¿Viene Ana?». Luis contesta: «Viene Elena».",
+          "exEn": "Rosa asks, “Is Ana coming?” Luis replies, “Elena is coming.”",
+          "options": [
+            "Viene, the action.",
+            "Rosa, the person asking.",
+            "The question mark."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "intonation-patterns.p2",
+          "fr": "Ya entendí los dos primeros productos. La voz se detiene tras «pan, leche y queso».",
+          "ask": "«Ya entendí los dos primeros productos. La voz se detiene tras «pan, leche y queso».» What does the final word do in this list?",
+          "en": "It closes the list.",
+          "ex": "Ya entendí los dos primeros productos. La voz se detiene tras «pan, leche y queso».",
+          "exEn": "I understood the first two products. The voice stops after “bread, milk and cheese.”",
+          "options": [
+            "It asks for the first item.",
+            "It corrects the buyer's name.",
+            "It announces a new date."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "intonation-patterns.p3",
+          "fr": "«¿Es hoy la clase?», pregunto. Mi hermana responde: «Sí, hoy mismo».",
+          "ask": "««¿Es hoy la clase?», pregunto. Mi hermana responde: «Sí, hoy mismo».» What response does the first speaker seek?",
+          "en": "Confirmation of the day.",
+          "ex": "«¿Es hoy la clase?», pregunto. Mi hermana responde: «Sí, hoy mismo».",
+          "exEn": "“Is class today?” I ask. My sister replies, “Yes, today.”",
+          "options": [
+            "The teacher's name.",
+            "Directions to class.",
+            "The price of the class."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "regional-consonant-variation",
+      "category": "pronunciation",
+      "level": "B1",
+      "prerequisites": [
+        "seseo-and-distincion",
+        "yeismo-variety"
+      ],
+      "teaching": {
+        "rule": "Speech can vary across regions without changing a word's standard spelling. A syllable-final s may be weakened, ll and y may sound sh-like in parts of the Río de la Plata, and the d in -ado may weaken. These written examples orient listening; they cannot demonstrate the sound itself.",
+        "examples": [
+          {
+            "fr": "Una amiga pide dos vasos. El número indica que quiere más de uno.",
+            "en": "A friend asks for two glasses. The number means she wants more than one.",
+            "note": "The s at the end of dos may be less prominent in some speech."
+          },
+          {
+            "fr": "El saludo dice «buenas noches». Conservamos la s final al escribirlo.",
+            "en": "The greeting says “good evening.” We keep the final s when writing it.",
+            "note": "Pay attention to the end of noches in a recording."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mi prima dice «yo voy». En Buenos Aires, su y puede sonar parecida a sh.",
+            "en": "My cousin says “I'm going.” In Buenos Aires, her y can sound similar to sh.",
+            "note": "The spelling yo stays the same."
+          }
+        ],
+        "commonMistake": "A weakened sound in speech does not license dropping a plural ending in standard writing. One sound also cannot reliably identify a speaker's nationality."
+      },
+      "items": [
+        {
+          "id": "regional-consonant-variation.1",
+          "fr": "Una amiga pide dos vasos. El número indica que quiere más de uno.",
+          "en": "A friend asks for two glasses. The number means she wants more than one.",
+          "note": "The s at the end of dos may be less prominent in some speech.",
+          "ex": "Una amiga pide dos vasos. El número indica que quiere más de uno.",
+          "exEn": "A friend asks for two glasses. The number means she wants more than one.",
+          "blank": "dos",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "regional-consonant-variation.2",
+          "fr": "El saludo dice «buenas noches». Conservamos la s final al escribirlo.",
+          "en": "The greeting says “good evening.” We keep the final s when writing it.",
+          "note": "Pay attention to the end of noches in a recording.",
+          "ex": "El saludo dice «buenas noches». Conservamos la s final al escribirlo.",
+          "exEn": "The greeting says “good evening.” We keep the final s when writing it.",
+          "blank": "noches",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "regional-consonant-variation.3",
+          "fr": "Mi prima dice «yo voy». En Buenos Aires, su y puede sonar parecida a sh.",
+          "en": "My cousin says “I'm going.” In Buenos Aires, her y can sound similar to sh.",
+          "note": "The spelling yo stays the same.",
+          "ex": "Mi prima dice «yo voy». En Buenos Aires, su y puede sonar parecida a sh.",
+          "exEn": "My cousin says “I'm going.” In Buenos Aires, her y can sound similar to sh.",
+          "blank": "yo",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "regional-consonant-variation.4",
+          "fr": "La llave está en el cajón. El sonido inicial puede variar según quién hable.",
+          "en": "The key is in the drawer. The initial sound can vary depending on the speaker.",
+          "note": "The referent is unchanged across pronunciations.",
+          "ex": "La llave está en el cajón. El sonido inicial puede variar según quién hable.",
+          "exEn": "The key is in the drawer. The initial sound can vary depending on the speaker.",
+          "blank": "llave",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "regional-consonant-variation.5",
+          "fr": "Luis ha terminado el trabajo. En una conversación rápida apenas se oye la d.",
+          "en": "Luis has finished the job. In a quick conversation the d is barely audible.",
+          "note": "The standard written participle contains d.",
+          "ex": "Luis ha terminado el trabajo. En una conversación rápida apenas se oye la d.",
+          "exEn": "Luis has finished the job. In a quick conversation the d is barely audible.",
+          "blank": "terminado",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "regional-consonant-variation.6",
+          "fr": "He comprado el pan. Escribo la d aunque en el habla de mi familia suene muy suave.",
+          "en": "I've bought the bread. I write the d even though it sounds very soft in my family's speech.",
+          "note": "Speech can vary across regions without changing a word's standard spelling. A syllable-final s may be weakened, ll and y may sound sh-like in parts of the Río de la Plata, and the d in -ado may weaken. These written examples orient listening; they cannot demonstrate the sound itself.",
+          "ex": "He comprado el pan. Escribo la d aunque en el habla de mi familia suene muy suave.",
+          "exEn": "I've bought the bread. I write the d even though it sounds very soft in my family's speech.",
+          "blank": "comprado",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "regional-consonant-variation.7",
+          "fr": "Mi hermana vive en una calle pequeña. En su voz, ll se parece a la y de yo.",
+          "en": "My sister lives on a small street. In her voice the ll resembles the y in yo.",
+          "note": "Speech can vary across regions without changing a word's standard spelling. A syllable-final s may be weakened, ll and y may sound sh-like in parts of the Río de la Plata, and the d in -ado may weaken. These written examples orient listening; they cannot demonstrate the sound itself.",
+          "ex": "Mi hermana vive en una calle pequeña. En su voz, ll se parece a la y de yo.",
+          "exEn": "My sister lives on a small street. In her voice the ll resembles the y in yo.",
+          "blank": "calle",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "regional-consonant-variation.8",
+          "fr": "En el texto leo «los amigos». La s escrita ayuda a identificar el plural.",
+          "en": "I read “the friends” in the text. The written s helps identify the plural.",
+          "note": "Speech can vary across regions without changing a word's standard spelling. A syllable-final s may be weakened, ll and y may sound sh-like in parts of the Río de la Plata, and the d in -ado may weaken. These written examples orient listening; they cannot demonstrate the sound itself.",
+          "ex": "En el texto leo «los amigos». La s escrita ayuda a identificar el plural.",
+          "exEn": "I read “the friends” in the text. The written s helps identify the plural.",
+          "blank": "los",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "regional-consonant-variation.9",
+          "fr": "En el mapa dice «puerto». Aunque la r de esa palabra suene distinta, seguimos hablando del mismo lugar.",
+          "en": "The map says “port.” Even if the r in that word sounds different, we're still speaking about the same place.",
+          "note": "Some Caribbean speakers vary the realization of syllable-final liquids. This spelling is unchanged.",
+          "ex": "En el mapa dice «puerto». Aunque la r de esa palabra suene distinta, seguimos hablando del mismo lugar.",
+          "exEn": "The map says “port.” Even if the r in that word sounds different, we're still speaking about the same place.",
+          "blank": "puerto",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "regional-consonant-variation.10",
+          "fr": "Mi tía dice que va a trabajar. En su variedad, la j suena suave, como una salida de aire.",
+          "en": "My aunt says she's going to work. In her variety, the j sounds soft, like a puff of air.",
+          "note": "The regional sound gives no reason to change the letter in standard spelling.",
+          "ex": "Mi tía dice que va a trabajar. En su variedad, la j suena suave, como una salida de aire.",
+          "exEn": "My aunt says she's going to work. In her variety, the j sounds soft, like a puff of air.",
+          "blank": "trabajar",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "regional-consonant-variation.p1",
+          "fr": "Un amigo del Río de la Plata pide una llave. Su ll puede sonar parecida a sh.",
+          "ask": "«Un amigo del Río de la Plata pide una llave. Su ll puede sonar parecida a sh.» What changes in this example?",
+          "en": "The possible pronunciation of ll.",
+          "ex": "Un amigo del Río de la Plata pide una llave. Su ll puede sonar parecida a sh.",
+          "exEn": "A friend from the Río de la Plata asks for a key. His ll can sound similar to sh.",
+          "options": [
+            "The spelling of the word.",
+            "The object requested.",
+            "The number of keys requested."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "regional-consonant-variation.p2",
+          "fr": "Un anuncio escrito dice «dos puertas». En una grabación de la misma frase, la s de dos se oye muy poco.",
+          "ask": "«Un anuncio escrito dice «dos puertas». En una grabación de la misma frase, la s de dos se oye muy poco.» How many doors does the message describe?",
+          "en": "Two doors.",
+          "ex": "Un anuncio escrito dice «dos puertas». En una grabación de la misma frase, la s de dos se oye muy poco.",
+          "exEn": "A written sign says “two doors.” In a recording of the same phrase, the s in dos is barely audible.",
+          "options": [
+            "One door.",
+            "Three doors.",
+            "An unknown number of doors."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "regional-consonant-variation.p3",
+          "fr": "En el chat hay que escribir «ya he llegado». En el habla rápida, la d puede ser débil.",
+          "ask": "«En el chat hay que escribir «ya he llegado». En el habla rápida, la d puede ser débil.» Which spelling belongs in the standard written message?",
+          "en": "llegado",
+          "ex": "En el chat hay que escribir «ya he llegado». En el habla rápida, la d puede ser débil.",
+          "exEn": "In the chat you need to write “I've arrived.” In fast speech, the d can be weak.",
+          "options": [
+            "llegao",
+            "yegao",
+            "llegadó"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "spoken-fillers",
+      "category": "phrasing",
+      "level": "B1",
+      "prerequisites": [
+        "everyday-connectors"
+      ],
+      "teaching": {
+        "rule": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think.",
+        "examples": [
+          {
+            "fr": "Me preguntan qué día puedo venir. A ver, el jueves tengo clase, pero el viernes estoy libre.",
+            "en": "They ask me what day I can come. Let's see, I have class on Thursday, but I'm free on Friday.",
+            "note": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think."
+          },
+          {
+            "fr": "No quiero decir que salga caro. O sea, el precio está bien para todo lo que incluye.",
+            "en": "I don't mean it's expensive. I mean, the price is fine for everything it includes.",
+            "note": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "¿Ya terminaste el informe? Bueno, todavía me falta la última página.",
+            "en": "Have you finished the report? Well, I still have the last page to do.",
+            "note": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think."
+          }
+        ],
+        "commonMistake": "A hesitation marker does not add a new event to the story. Listen to the words around it to decide whether the speaker is pausing, correcting or checking agreement."
+      },
+      "items": [
+        {
+          "id": "spoken-fillers.1",
+          "fr": "Me preguntan qué día puedo venir. A ver, el jueves tengo clase, pero el viernes estoy libre.",
+          "en": "They ask me what day I can come. Let's see, I have class on Thursday, but I'm free on Friday.",
+          "note": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think.",
+          "ex": "Me preguntan qué día puedo venir. A ver, el jueves tengo clase, pero el viernes estoy libre.",
+          "exEn": "They ask me what day I can come. Let's see, I have class on Thursday, but I'm free on Friday.",
+          "blank": "A ver",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.2",
+          "fr": "No quiero decir que salga caro. O sea, el precio está bien para todo lo que incluye.",
+          "en": "I don't mean it's expensive. I mean, the price is fine for everything it includes.",
+          "note": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think.",
+          "ex": "No quiero decir que salga caro. O sea, el precio está bien para todo lo que incluye.",
+          "exEn": "I don't mean it's expensive. I mean, the price is fine for everything it includes.",
+          "blank": "O sea",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.3",
+          "fr": "¿Ya terminaste el informe? Bueno, todavía me falta la última página.",
+          "en": "Have you finished the report? Well, I still have the last page to do.",
+          "note": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think.",
+          "ex": "¿Ya terminaste el informe? Bueno, todavía me falta la última página.",
+          "exEn": "Have you finished the report? Well, I still have the last page to do.",
+          "blank": "Bueno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.4",
+          "fr": "No recuerdo su nombre. Eh, creo que empezaba con eme.",
+          "en": "I don't remember his name. Uh, I think it started with M.",
+          "note": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think.",
+          "ex": "No recuerdo su nombre. Eh, creo que empezaba con eme.",
+          "exEn": "I don't remember his name. Uh, I think it started with M.",
+          "blank": "Eh",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.5",
+          "fr": "La reunión es en el local de siempre. Nos vemos en la puerta, ¿no?",
+          "en": "The meeting is at the usual place. We'll see each other at the door, right?",
+          "note": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think.",
+          "ex": "La reunión es en el local de siempre. Nos vemos en la puerta, ¿no?",
+          "exEn": "The meeting is at the usual place. We'll see each other at the door, right?",
+          "blank": "no",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.6",
+          "fr": "¿Me acompañas a la tienda? Es que llevo dos bolsas y necesito ayuda.",
+          "en": "Will you come to the shop with me? It's just that I'm carrying two bags and need help.",
+          "note": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think.",
+          "ex": "¿Me acompañas a la tienda? Es que llevo dos bolsas y necesito ayuda.",
+          "exEn": "Will you come to the shop with me? It's just that I'm carrying two bags and need help.",
+          "blank": "Es que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.7",
+          "fr": "El plan cambió, ¿sabes? Ahora vamos primero a casa de Luis.",
+          "en": "The plan changed, you know? Now we're going to Luis's house first.",
+          "note": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think.",
+          "ex": "El plan cambió, ¿sabes? Ahora vamos primero a casa de Luis.",
+          "exEn": "The plan changed, you know? Now we're going to Luis's house first.",
+          "blank": "sabes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.8",
+          "fr": "Mi amiga me pregunta si voy. Pues sí, pero llegaré después de las ocho.",
+          "en": "My friend asks whether I'm coming. Well, yes, but I'll arrive after eight.",
+          "note": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think.",
+          "ex": "Mi amiga me pregunta si voy. Pues sí, pero llegaré después de las ocho.",
+          "exEn": "My friend asks whether I'm coming. Well, yes, but I'll arrive after eight.",
+          "blank": "Pues",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.9",
+          "fr": "Luis busca la palabra exacta. «Este… fue el martes, creo», dice al fin.",
+          "en": "Luis looks for the exact word. “Um… it was Tuesday, I think,” he finally says.",
+          "note": "Here este introduces hesitation. The speaker is not pointing to an object.",
+          "ex": "Luis busca la palabra exacta. «Este… fue el martes, creo», dice al fin.",
+          "exEn": "Luis looks for the exact word. “Um… it was Tuesday, I think,” he finally says.",
+          "blank": "Este",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.10",
+          "fr": "¿A las seis en la plaza? «Vale», responde mi prima de Madrid, «allí estaré».",
+          "en": "Six in the square? “Okay,” my cousin from Madrid replies, “I'll be there.”",
+          "note": "Short expressions help you hold a turn, soften an answer or restate an idea. Interpret the job the expression does in the exchange. Bueno can open a reluctant answer, o sea can introduce a reformulation, and a ver can give someone time to think.",
+          "ex": "¿A las seis en la plaza? «Vale», responde mi prima de Madrid, «allí estaré».",
+          "exEn": "Six in the square? “Okay,” my cousin from Madrid replies, “I'll be there.”",
+          "blank": "Vale",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "spoken-fillers.p1",
+          "fr": "Ana dice: «No salí del barrio. O sea, todo lo hice cerca de casa».",
+          "ask": "«Ana dice: «No salí del barrio. O sea, todo lo hice cerca de casa».» What does the short expression do?",
+          "en": "It restates the first idea in other words.",
+          "ex": "Ana dice: «No salí del barrio. O sea, todo lo hice cerca de casa».",
+          "exEn": "Ana says, “I didn't leave the neighborhood. I mean, I did everything near home.”",
+          "options": [
+            "It refuses a favor.",
+            "It names a new place.",
+            "It changes the topic to money."
+          ]
+        },
+        {
+          "id": "spoken-fillers.p2",
+          "fr": "«¿Qué fecha te conviene?». Luis responde: «A ver… déjame mirar el calendario».",
+          "ask": "««¿Qué fecha te conviene?». Luis responde: «A ver… déjame mirar el calendario».» What is Luis doing with the opening expression?",
+          "en": "Taking time to check before answering.",
+          "ex": "«¿Qué fecha te conviene?». Luis responde: «A ver… déjame mirar el calendario».",
+          "exEn": "“What date works for you?” Luis replies, “Let's see… let me check the calendar.”",
+          "options": [
+            "Promising that every date works.",
+            "Rejecting the invitation completely.",
+            "Correcting the other person's spelling."
+          ]
+        },
+        {
+          "id": "spoken-fillers.p3",
+          "fr": "Llegamos juntos, ¿no? Así nadie tiene que buscar el sitio solo.",
+          "ask": "«Llegamos juntos, ¿no? Así nadie tiene que buscar el sitio solo.» What does the short question seek?",
+          "en": "Agreement with the plan.",
+          "ex": "Llegamos juntos, ¿no? Así nadie tiene que buscar el sitio solo.",
+          "exEn": "We'll arrive together, right? That way nobody has to look for the place alone.",
+          "options": [
+            "The exact street address.",
+            "The ticket price.",
+            "A reason for being late."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idioms",
+      "category": "phrasing",
+      "level": "B1",
+      "prerequisites": [
+        "everyday-vocab"
+      ],
+      "teaching": {
+        "rule": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone.",
+        "examples": [
+          {
+            "fr": "Olvidé su nombre al presentarla. Creo que metí la pata.",
+            "en": "I forgot her name when I introduced her. I think I put my foot in it.",
+            "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone."
+          },
+          {
+            "fr": "Mi hermano dijo que había un oso en la cocina. Se reía porque me estaba tomando el pelo.",
+            "en": "My brother said there was a bear in the kitchen. He was laughing because he was pulling my leg.",
+            "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El bolso cuesta casi todo mi sueldo. Cuesta un ojo de la cara.",
+            "en": "The bag costs almost my whole salary. It costs an arm and a leg.",
+            "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone."
+          }
+        ],
+        "commonMistake": "Estar en las nubes can explain why someone missed a question. It does not require a plane or a mountain. Keep the article and noun with the expression."
+      },
+      "items": [
+        {
+          "id": "idioms.1",
+          "fr": "Olvidé su nombre al presentarla. Creo que metí la pata.",
+          "en": "I forgot her name when I introduced her. I think I put my foot in it.",
+          "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone.",
+          "ex": "Olvidé su nombre al presentarla. Creo que metí la pata.",
+          "exEn": "I forgot her name when I introduced her. I think I put my foot in it.",
+          "blank": "metí la pata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "idioms.2",
+          "fr": "Mi hermano dijo que había un oso en la cocina. Se reía porque me estaba tomando el pelo.",
+          "en": "My brother said there was a bear in the kitchen. He was laughing because he was pulling my leg.",
+          "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone.",
+          "ex": "Mi hermano dijo que había un oso en la cocina. Se reía porque me estaba tomando el pelo.",
+          "exEn": "My brother said there was a bear in the kitchen. He was laughing because he was pulling my leg.",
+          "blank": "tomando el pelo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "idioms.3",
+          "fr": "El bolso cuesta casi todo mi sueldo. Cuesta un ojo de la cara.",
+          "en": "The bag costs almost my whole salary. It costs an arm and a leg.",
+          "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone.",
+          "ex": "El bolso cuesta casi todo mi sueldo. Cuesta un ojo de la cara.",
+          "exEn": "The bag costs almost my whole salary. It costs an arm and a leg.",
+          "blank": "un ojo de la cara",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "idioms.4",
+          "fr": "No escuché la pregunta de la maestra. Estaba en las nubes pensando en el viaje.",
+          "en": "I didn't hear the teacher's question. I was daydreaming about the trip.",
+          "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone.",
+          "ex": "No escuché la pregunta de la maestra. Estaba en las nubes pensando en el viaje.",
+          "exEn": "I didn't hear the teacher's question. I was daydreaming about the trip.",
+          "blank": "en las nubes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "idioms.5",
+          "fr": "Me escriben mucho desde casa. Desde que me mudé, echo de menos las cenas en familia.",
+          "en": "My family writes to me a lot. Since I moved I've missed our family dinners.",
+          "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone.",
+          "ex": "Me escriben mucho desde casa. Desde que me mudé, echo de menos las cenas en familia.",
+          "exEn": "My family writes to me a lot. Since I moved I've missed our family dinners.",
+          "blank": "echo de menos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "idioms.6",
+          "fr": "Todos estábamos callados al empezar la reunión. Una pregunta sencilla ayudó a romper el hielo.",
+          "en": "We were all quiet at the start of the meeting. A simple question helped break the ice.",
+          "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone.",
+          "ex": "Todos estábamos callados al empezar la reunión. Una pregunta sencilla ayudó a romper el hielo.",
+          "exEn": "We were all quiet at the start of the meeting. A simple question helped break the ice.",
+          "blank": "romper el hielo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "idioms.7",
+          "fr": "Ana me vio con las bolsas. Me echó una mano hasta llegar a mi puerta.",
+          "en": "Ana saw me with the bags. She gave me a hand all the way to my door.",
+          "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone.",
+          "ex": "Ana me vio con las bolsas. Me echó una mano hasta llegar a mi puerta.",
+          "exEn": "Ana saw me with the bags. She gave me a hand all the way to my door.",
+          "blank": "echó una mano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "idioms.8",
+          "fr": "Ya hemos dado muchas vueltas al asunto. Vamos al grano y decidamos hoy.",
+          "en": "We've gone round and round on this matter. Let's get to the point and decide today.",
+          "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone.",
+          "ex": "Ya hemos dado muchas vueltas al asunto. Vamos al grano y decidamos hoy.",
+          "exEn": "We've gone round and round on this matter. Let's get to the point and decide today.",
+          "blank": "al grano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "idioms.9",
+          "fr": "Una vecina cuidó a mi perro mientras yo viajaba. Me sacó de un apuro.",
+          "en": "A neighbor looked after my dog while I was traveling. She got me out of a tight spot.",
+          "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone.",
+          "ex": "Una vecina cuidó a mi perro mientras yo viajaba. Me sacó de un apuro.",
+          "exEn": "A neighbor looked after my dog while I was traveling. She got me out of a tight spot.",
+          "blank": "de un apuro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "idioms.10",
+          "fr": "Perdimos el primer autobús. Por suerte llegamos a tiempo para el segundo.",
+          "en": "We missed the first bus. Luckily we made it in time for the second one.",
+          "note": "Some everyday expressions are understood as a whole. Use the outcome to decide whether the speaker means the literal action or an idiomatic one. Meter la pata can describe a mistake and tomar el pelo can mean teasing someone.",
+          "ex": "Perdimos el primer autobús. Por suerte llegamos a tiempo para el segundo.",
+          "exEn": "We missed the first bus. Luckily we made it in time for the second one.",
+          "blank": "a tiempo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "idioms.p1",
+          "fr": "Dije que la reunión era el martes sin mirar el correo. «Metí la pata», admití cuando vi que era el lunes.",
+          "ask": "«Dije que la reunión era el martes sin mirar el correo. «Metí la pata», admití cuando vi que era el lunes.» What is the speaker admitting?",
+          "en": "Giving the wrong information.",
+          "ex": "Dije que la reunión era el martes sin mirar el correo. «Metí la pata», admití cuando vi que era el lunes.",
+          "exEn": "I said the meeting was Tuesday without checking the email. “I made a mistake,” I admitted when I saw it was Monday.",
+          "options": [
+            "Falling while walking.",
+            "Hiding the email.",
+            "Refusing to attend."
+          ]
+        },
+        {
+          "id": "idioms.p2",
+          "fr": "No pude levantar la mesa solo. Luis me echó una mano y la movimos juntos.",
+          "ask": "«No pude levantar la mesa solo. Luis me echó una mano y la movimos juntos.» What did Luis do?",
+          "en": "He helped move the table.",
+          "ex": "No pude levantar la mesa solo. Luis me echó una mano y la movimos juntos.",
+          "exEn": "I couldn't lift the table on my own. Luis gave me a hand and we moved it together.",
+          "options": [
+            "He moved the meeting.",
+            "He wrote the price down.",
+            "He teased the speaker."
+          ]
+        },
+        {
+          "id": "idioms.p3",
+          "fr": "La chaqueta era preciosa, pero costaba un ojo de la cara. Salí sin comprarla.",
+          "ask": "«La chaqueta era preciosa, pero costaba un ojo de la cara. Salí sin comprarla.» Why did the speaker leave without it?",
+          "en": "It was extremely expensive.",
+          "ex": "La chaqueta era preciosa, pero costaba un ojo de la cara. Salí sin comprarla.",
+          "exEn": "The jacket was beautiful, but it cost an arm and a leg. I left without buying it.",
+          "options": [
+            "It did not fit.",
+            "It was the wrong color.",
+            "The shop had closed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequencing-a-story",
+      "category": "phrasing",
+      "level": "B1",
+      "prerequisites": [
+        "indefinido-vs-imperfecto",
+        "preterito-perfecto",
+        "imperfecto",
+        "estar-gerund-progressive"
+      ],
+      "teaching": {
+        "rule": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente.",
+        "examples": [
+          {
+            "fr": "Al principio pensé que sería fácil. Después vi que faltaba una página.",
+            "en": "At first I thought it would be easy. Then I saw that a page was missing.",
+            "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente."
+          },
+          {
+            "fr": "Primero lavamos los vasos. Luego los pusimos en la mesa.",
+            "en": "First we washed the glasses. Then we put them on the table.",
+            "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Yo hablaba con la maestra. Mientras tanto, Ana buscaba las llaves.",
+            "en": "I was talking with the teacher. Meanwhile, Ana was looking for the keys.",
+            "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente."
+          }
+        ],
+        "commonMistake": "Al principio describes the beginning of a situation. Al final points to how it turned out. Give each expression a real place in the sequence."
+      },
+      "items": [
+        {
+          "id": "sequencing-a-story.1",
+          "fr": "Al principio pensé que sería fácil. Después vi que faltaba una página.",
+          "en": "At first I thought it would be easy. Then I saw that a page was missing.",
+          "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente.",
+          "ex": "Al principio pensé que sería fácil. Después vi que faltaba una página.",
+          "exEn": "At first I thought it would be easy. Then I saw that a page was missing.",
+          "blank": "Al principio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sequencing-a-story.2",
+          "fr": "Primero lavamos los vasos. Luego los pusimos en la mesa.",
+          "en": "First we washed the glasses. Then we put them on the table.",
+          "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente.",
+          "ex": "Primero lavamos los vasos. Luego los pusimos en la mesa.",
+          "exEn": "First we washed the glasses. Then we put them on the table.",
+          "blank": "Luego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sequencing-a-story.3",
+          "fr": "Yo hablaba con la maestra. Mientras tanto, Ana buscaba las llaves.",
+          "en": "I was talking with the teacher. Meanwhile, Ana was looking for the keys.",
+          "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente.",
+          "ex": "Yo hablaba con la maestra. Mientras tanto, Ana buscaba las llaves.",
+          "exEn": "I was talking with the teacher. Meanwhile, Ana was looking for the keys.",
+          "blank": "Mientras tanto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sequencing-a-story.4",
+          "fr": "Esperábamos una tarde tranquila. De pronto se oyó música en toda la calle.",
+          "en": "We were expecting a quiet afternoon. Suddenly music could be heard all along the street.",
+          "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente.",
+          "ex": "Esperábamos una tarde tranquila. De pronto se oyó música en toda la calle.",
+          "exEn": "We were expecting a quiet afternoon. Suddenly music could be heard all along the street.",
+          "blank": "De pronto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sequencing-a-story.5",
+          "fr": "Estuvimos una hora haciendo fila. Al final conseguimos dos entradas juntas.",
+          "en": "We spent an hour in line. In the end we got two seats together.",
+          "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente.",
+          "ex": "Estuvimos una hora haciendo fila. Al final conseguimos dos entradas juntas.",
+          "exEn": "We spent an hour in line. In the end we got two seats together.",
+          "blank": "Al final",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sequencing-a-story.6",
+          "fr": "Salimos del pueblo muy temprano. Poco después empezó a salir el sol.",
+          "en": "We left the village very early. A little later the sun began to rise.",
+          "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente.",
+          "ex": "Salimos del pueblo muy temprano. Poco después empezó a salir el sol.",
+          "exEn": "We left the village very early. A little later the sun began to rise.",
+          "blank": "después",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sequencing-a-story.7",
+          "fr": "Terminé de leer la carta. Enseguida llamé a mi hermana para contarle la noticia.",
+          "en": "I finished reading the letter. Right away I called my sister to tell her the news.",
+          "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente.",
+          "ex": "Terminé de leer la carta. Enseguida llamé a mi hermana para contarle la noticia.",
+          "exEn": "I finished reading the letter. Right away I called my sister to tell her the news.",
+          "blank": "Enseguida",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sequencing-a-story.8",
+          "fr": "Antes de abrir la puerta, escuché una voz. Eso me hizo esperar un momento.",
+          "en": "Before opening the door I heard a voice. That made me wait a moment.",
+          "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente.",
+          "ex": "Antes de abrir la puerta, escuché una voz. Eso me hizo esperar un momento.",
+          "exEn": "Before opening the door I heard a voice. That made me wait a moment.",
+          "blank": "Antes de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sequencing-a-story.9",
+          "fr": "Hicimos una primera prueba en casa. A continuación, repetimos el juego con amigos.",
+          "en": "We did a first trial at home. Next we played the game again with friends.",
+          "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente.",
+          "ex": "Hicimos una primera prueba en casa. A continuación, repetimos el juego con amigos.",
+          "exEn": "We did a first trial at home. Next we played the game again with friends.",
+          "blank": "A continuación",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sequencing-a-story.10",
+          "fr": "El viaje fue largo y llovió mucho. Por fin vimos las luces de nuestro barrio.",
+          "en": "The trip was long and very rainy. At last we saw the lights of our neighborhood.",
+          "note": "Help a listener reconstruct the order of events. Use al principio to establish an initial situation, luego or a continuación to advance, mientras for overlap, and al final for the outcome. An unexpected interruption can be introduced with de pronto or de repente.",
+          "ex": "El viaje fue largo y llovió mucho. Por fin vimos las luces de nuestro barrio.",
+          "exEn": "The trip was long and very rainy. At last we saw the lights of our neighborhood.",
+          "blank": "Por fin",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "sequencing-a-story.p1",
+          "fr": "Yo estaba preparando la cena. Mientras tanto, Luis llamaba a los invitados.",
+          "ask": "«Yo estaba preparando la cena. Mientras tanto, Luis llamaba a los invitados.» Which relationship links the two actions?",
+          "en": "They happened at the same time.",
+          "ex": "Yo estaba preparando la cena. Mientras tanto, Luis llamaba a los invitados.",
+          "exEn": "I was making dinner. Meanwhile, Luis was calling the guests.",
+          "options": [
+            "Luis called after dinner was over.",
+            "Luis called the next day.",
+            "Both actions were canceled."
+          ]
+        },
+        {
+          "id": "sequencing-a-story.p2",
+          "fr": "Pensábamos cerrar temprano y no ocurrió nada durante horas. De repente entró un grupo de veinte personas.",
+          "ask": "«Pensábamos cerrar temprano y no ocurrió nada durante horas. De repente entró un grupo de veinte personas.» Which phrase introduces the unexpected event?",
+          "en": "De repente.",
+          "ex": "Pensábamos cerrar temprano y no ocurrió nada durante horas. De repente entró un grupo de veinte personas.",
+          "exEn": "We were thinking of closing early and nothing happened for hours. Suddenly a group of twenty people came in.",
+          "options": [
+            "Desde entonces.",
+            "Al día siguiente.",
+            "Por costumbre."
+          ]
+        },
+        {
+          "id": "sequencing-a-story.p3",
+          "fr": "Al principio nadie encontraba el lugar. Al final llegamos todos y pudimos empezar.",
+          "ask": "«Al principio nadie encontraba el lugar. Al final llegamos todos y pudimos empezar.» Which part gives the outcome?",
+          "en": "Everyone arrived and the activity began.",
+          "ex": "Al principio nadie encontraba el lugar. Al final llegamos todos y pudimos empezar.",
+          "exEn": "At first nobody could find the place. In the end we all arrived and were able to start.",
+          "options": [
+            "Nobody knew the address at first.",
+            "People were planning a trip.",
+            "Somebody wrote the invitation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expressing-opinion",
+      "category": "phrasing",
+      "level": "B1",
+      "prerequisites": [
+        "irregular-yo-forms",
+        "stem-changing-verbs"
+      ],
+      "teaching": {
+        "rule": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered.",
+        "examples": [
+          {
+            "fr": "A mi parecer, el parque necesita más bancos. Muchas personas tienen que esperar de pie.",
+            "en": "In my view the park needs more benches. Many people have to wait standing up.",
+            "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered."
+          },
+          {
+            "fr": "Creo que la nueva hora funciona bien. Desde el cambio llegamos a tiempo.",
+            "en": "I think the new time works well. Since the change we've been arriving on time.",
+            "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "No creo que una sola clase baste. Todavía nos quedan muchas dudas.",
+            "en": "I don't think one class is enough. We still have many questions.",
+            "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered."
+          }
+        ],
+        "commonMistake": "No estoy de acuerdo addresses a view. Add a reason so the listener can tell which part you question."
+      },
+      "items": [
+        {
+          "id": "expressing-opinion.1",
+          "fr": "A mi parecer, el parque necesita más bancos. Muchas personas tienen que esperar de pie.",
+          "en": "In my view the park needs more benches. Many people have to wait standing up.",
+          "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered.",
+          "ex": "A mi parecer, el parque necesita más bancos. Muchas personas tienen que esperar de pie.",
+          "exEn": "In my view the park needs more benches. Many people have to wait standing up.",
+          "blank": "A mi parecer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "expressing-opinion.2",
+          "fr": "Creo que la nueva hora funciona bien. Desde el cambio llegamos a tiempo.",
+          "en": "I think the new time works well. Since the change we've been arriving on time.",
+          "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered.",
+          "ex": "Creo que la nueva hora funciona bien. Desde el cambio llegamos a tiempo.",
+          "exEn": "I think the new time works well. Since the change we've been arriving on time.",
+          "blank": "funciona",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "expressing-opinion.3",
+          "fr": "No creo que una sola clase baste. Todavía nos quedan muchas dudas.",
+          "en": "I don't think one class is enough. We still have many questions.",
+          "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered.",
+          "ex": "No creo que una sola clase baste. Todavía nos quedan muchas dudas.",
+          "exEn": "I don't think one class is enough. We still have many questions.",
+          "blank": "baste",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "expressing-opinion.4",
+          "fr": "Tu idea me parece útil. Estoy de acuerdo con probarla durante una semana.",
+          "en": "Your idea seems useful to me. I agree with trying it for a week.",
+          "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered.",
+          "ex": "Tu idea me parece útil. Estoy de acuerdo con probarla durante una semana.",
+          "exEn": "Your idea seems useful to me. I agree with trying it for a week.",
+          "blank": "Estoy de acuerdo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "expressing-opinion.5",
+          "fr": "Yo preferiría ir a pie. ¿Qué te parece si dejamos el auto aquí?",
+          "en": "I'd prefer to walk. What do you think if we leave the car here?",
+          "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered.",
+          "ex": "Yo preferiría ir a pie. ¿Qué te parece si dejamos el auto aquí?",
+          "exEn": "I'd prefer to walk. What do you think if we leave the car here?",
+          "blank": "Qué te parece",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "expressing-opinion.6",
+          "fr": "Desde mi punto de vista, el precio es justo. Incluye la comida y el viaje.",
+          "en": "From my point of view the price is fair. It includes the meal and the trip.",
+          "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered.",
+          "ex": "Desde mi punto de vista, el precio es justo. Incluye la comida y el viaje.",
+          "exEn": "From my point of view the price is fair. It includes the meal and the trip.",
+          "blank": "Desde mi punto de vista",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "expressing-opinion.7",
+          "fr": "Entiendo tu propuesta. Sin embargo, me preocupa que no haya tiempo.",
+          "en": "I understand your proposal. However, I'm worried there won't be enough time.",
+          "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered.",
+          "ex": "Entiendo tu propuesta. Sin embargo, me preocupa que no haya tiempo.",
+          "exEn": "I understand your proposal. However, I'm worried there won't be enough time.",
+          "blank": "Sin embargo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "expressing-opinion.8",
+          "fr": "Pienso que Ana tiene razón. A esa hora hay menos gente en la calle.",
+          "en": "I think Ana is right. There are fewer people on the street at that time.",
+          "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered.",
+          "ex": "Pienso que Ana tiene razón. A esa hora hay menos gente en la calle.",
+          "exEn": "I think Ana is right. There are fewer people on the street at that time.",
+          "blank": "tiene",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "expressing-opinion.9",
+          "fr": "No estoy seguro de que todos puedan venir. Primero preguntaría al grupo.",
+          "en": "I'm not sure everyone can come. First I would ask the group.",
+          "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered.",
+          "ex": "No estoy seguro de que todos puedan venir. Primero preguntaría al grupo.",
+          "exEn": "I'm not sure everyone can come. First I would ask the group.",
+          "blank": "puedan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "expressing-opinion.10",
+          "fr": "Yo escogería el segundo plan. ¿Cuál es tu opinión sobre las dos opciones?",
+          "en": "I would choose the second plan. What's your opinion about the two options?",
+          "note": "Give a view, invite another person's reaction and support it with a reason. An affirmed creo que normally introduces an indicative, while a neutral no creo que commonly takes the subjunctive. Phrases such as a mi parecer can make clear whose viewpoint is being offered.",
+          "ex": "Yo escogería el segundo plan. ¿Cuál es tu opinión sobre las dos opciones?",
+          "exEn": "I would choose the second plan. What's your opinion about the two options?",
+          "blank": "tu opinión",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "expressing-opinion.p1",
+          "fr": "Es mi opinión y la afirmo. Creo que el nuevo horario ___ a las familias.",
+          "ask": "Choose the form after the affirmed opinion. «Es mi opinión y la afirmo. Creo que el nuevo horario ___ a las familias.»",
+          "en": "ayuda",
+          "ex": "Es mi opinión y la afirmo. Creo que el nuevo horario ayuda a las familias.",
+          "exEn": "It's my opinion and I stand by it. I think the new schedule helps families.",
+          "options": [
+            "ayude",
+            "ayuden",
+            "ayudar"
+          ]
+        },
+        {
+          "id": "expressing-opinion.p2",
+          "fr": "Tengo dudas sobre el precio. No creo que el viaje ___ tanto.",
+          "ask": "Choose the form for a neutral denial of the claim. «Tengo dudas sobre el precio. No creo que el viaje ___ tanto.»",
+          "en": "cueste",
+          "ex": "Tengo dudas sobre el precio. No creo que el viaje cueste tanto.",
+          "exEn": "I have doubts about the price. I don't think the trip costs that much.",
+          "options": [
+            "cuesta",
+            "costar",
+            "cuestan"
+          ]
+        },
+        {
+          "id": "expressing-opinion.p3",
+          "fr": "Yo prefiero el primer plan, pero quiero oír a Ana. ¿Qué te parece el segundo, Ana?",
+          "ask": "«Yo prefiero el primer plan, pero quiero oír a Ana. ¿Qué te parece el segundo, Ana?» What does the speaker invite Ana to provide?",
+          "en": "Her opinion about the second plan.",
+          "ex": "Yo prefiero el primer plan, pero quiero oír a Ana. ¿Qué te parece el segundo, Ana?",
+          "exEn": "I prefer the first plan, but I want to hear from Ana. What do you think of the second one, Ana?",
+          "options": [
+            "The date of the first trip.",
+            "A refund for the ticket.",
+            "The address of the venue."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cause-and-consequence",
+      "category": "phrasing",
+      "level": "B1",
+      "prerequisites": [
+        "everyday-connectors"
+      ],
+      "teaching": {
+        "rule": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it.",
+        "examples": [
+          {
+            "fr": "Como perdí el turno, tuve que esperar otro día. Esta vez anoté la hora.",
+            "en": "Since I missed my appointment, I had to wait another day. This time I wrote the time down.",
+            "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it."
+          },
+          {
+            "fr": "Hoy hay mucha gente. Por eso llegamos antes de que abriera la puerta.",
+            "en": "It's very crowded today. That's why we arrived before the door opened.",
+            "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "No pude contestar porque estaba en clase. Te llamé al salir.",
+            "en": "I couldn't answer because I was in class. I called you when I left.",
+            "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it."
+          }
+        ],
+        "commonMistake": "No salimos porque llovía explains the decision. Llovía, así que no salimos starts with the cause and gives the result next."
+      },
+      "items": [
+        {
+          "id": "cause-and-consequence.1",
+          "fr": "Como perdí el turno, tuve que esperar otro día. Esta vez anoté la hora.",
+          "en": "Since I missed my appointment, I had to wait another day. This time I wrote the time down.",
+          "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it.",
+          "ex": "Como perdí el turno, tuve que esperar otro día. Esta vez anoté la hora.",
+          "exEn": "Since I missed my appointment, I had to wait another day. This time I wrote the time down.",
+          "blank": "Como",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "cause-and-consequence.2",
+          "fr": "Hoy hay mucha gente. Por eso llegamos antes de que abriera la puerta.",
+          "en": "It's very crowded today. That's why we arrived before the door opened.",
+          "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it.",
+          "ex": "Hoy hay mucha gente. Por eso llegamos antes de que abriera la puerta.",
+          "exEn": "It's very crowded today. That's why we arrived before the door opened.",
+          "blank": "Por eso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "cause-and-consequence.3",
+          "fr": "No pude contestar porque estaba en clase. Te llamé al salir.",
+          "en": "I couldn't answer because I was in class. I called you when I left.",
+          "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it.",
+          "ex": "No pude contestar porque estaba en clase. Te llamé al salir.",
+          "exEn": "I couldn't answer because I was in class. I called you when I left.",
+          "blank": "porque",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "cause-and-consequence.4",
+          "fr": "La tienda cerró temprano, así que fuimos a otra. Allí sí encontramos pan.",
+          "en": "The shop closed early, so we went to another one. We did find bread there.",
+          "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it.",
+          "ex": "La tienda cerró temprano, así que fuimos a otra. Allí sí encontramos pan.",
+          "exEn": "The shop closed early, so we went to another one. We did find bread there.",
+          "blank": "así que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "cause-and-consequence.5",
+          "fr": "Ya que todos están aquí, podemos empezar. El primer punto es la fecha.",
+          "en": "Since everyone is here, we can start. The first point is the date.",
+          "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it.",
+          "ex": "Ya que todos están aquí, podemos empezar. El primer punto es la fecha.",
+          "exEn": "Since everyone is here, we can start. The first point is the date.",
+          "blank": "Ya que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "cause-and-consequence.6",
+          "fr": "El autobús no pasó. Por eso fui caminando a casa.",
+          "en": "The bus didn't come. That's why I walked home.",
+          "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it.",
+          "ex": "El autobús no pasó. Por eso fui caminando a casa.",
+          "exEn": "The bus didn't come. That's why I walked home.",
+          "blank": "Por eso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "cause-and-consequence.7",
+          "fr": "Me quedé en el barrio porque ya estaba oscuro. Volví por la mañana.",
+          "en": "I stayed in the neighborhood because it was already dark. I came back in the morning.",
+          "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it.",
+          "ex": "Me quedé en el barrio porque ya estaba oscuro. Volví por la mañana.",
+          "exEn": "I stayed in the neighborhood because it was already dark. I came back in the morning.",
+          "blank": "porque",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "cause-and-consequence.8",
+          "fr": "Como tenía una llave de más, pude abrirle a Ana. Ella había dejado la suya dentro.",
+          "en": "Since I had a spare key, I could open the door for Ana. She had left hers inside.",
+          "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it.",
+          "ex": "Como tenía una llave de más, pude abrirle a Ana. Ella había dejado la suya dentro.",
+          "exEn": "Since I had a spare key, I could open the door for Ana. She had left hers inside.",
+          "blank": "Como",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "cause-and-consequence.9",
+          "fr": "Había sitio para todos, así que entramos juntos. Nadie tuvo que esperar.",
+          "en": "There was room for everyone, so we went in together. Nobody had to wait.",
+          "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it.",
+          "ex": "Había sitio para todos, así que entramos juntos. Nadie tuvo que esperar.",
+          "exEn": "There was room for everyone, so we went in together. Nobody had to wait.",
+          "blank": "así que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "cause-and-consequence.10",
+          "fr": "Hoy saldré antes porque tengo una cita a las cuatro. Ayer ya avisé al equipo.",
+          "en": "I'll leave early today because I have an appointment at four. I already told the team yesterday.",
+          "note": "Porque and ya que introduce reasons. Como can introduce a reason before the main statement. Así que and por eso introduce a result. Decide whether the sentence after the connector explains an event or follows from it.",
+          "ex": "Hoy saldré antes porque tengo una cita a las cuatro. Ayer ya avisé al equipo.",
+          "exEn": "I'll leave early today because I have an appointment at four. I already told the team yesterday.",
+          "blank": "porque",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "cause-and-consequence.p1",
+          "fr": "Había obras en la calle. Por eso el autobús tardó más de lo normal.",
+          "ask": "«Había obras en la calle. Por eso el autobús tardó más de lo normal.» Which part is the consequence?",
+          "en": "The bus took longer than usual.",
+          "ex": "Había obras en la calle. Por eso el autobús tardó más de lo normal.",
+          "exEn": "There was roadwork in the street. That's why the bus took longer than usual.",
+          "options": [
+            "There was roadwork.",
+            "The street was named.",
+            "The passenger checked a map."
+          ]
+        },
+        {
+          "id": "cause-and-consequence.p2",
+          "fr": "Volvimos a casa porque olvidamos el documento. Sin él no podíamos hacer el trámite.",
+          "ask": "«Volvimos a casa porque olvidamos el documento. Sin él no podíamos hacer el trámite.» What reason does the speaker give for going back?",
+          "en": "They had forgotten the document.",
+          "ex": "Volvimos a casa porque olvidamos el documento. Sin él no podíamos hacer el trámite.",
+          "exEn": "We went back home because we forgot the document. Without it we couldn't complete the procedure.",
+          "options": [
+            "They had already finished the procedure.",
+            "They wanted to rest.",
+            "They had missed the last train."
+          ]
+        },
+        {
+          "id": "cause-and-consequence.p3",
+          "fr": "La sala era pequeña, así que dividimos el grupo en dos. Todos pudieron participar.",
+          "ask": "«La sala era pequeña, así que dividimos el grupo en dos. Todos pudieron participar.» Which phrase can replace the connector without changing the causal direction?",
+          "en": "por eso",
+          "ex": "La sala era pequeña, así que dividimos el grupo en dos. Todos pudieron participar.",
+          "exEn": "The room was small, so we split the group in two. Everyone was able to participate.",
+          "options": [
+            "a pesar de eso",
+            "sin embargo",
+            "al mismo tiempo"
           ]
         }
       ]

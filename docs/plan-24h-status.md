@@ -23,3 +23,12 @@ HANDOVER claude/p24-roadmap: `docs/roadmap-full.md`, docs only, safe to land at 
    - narrow the widened exemptions in `user_data_registry_test.ts`;
    - session 4 must fix `typed-search` (verified-user gate, rate limit, `0036` collate and security definer) before deploying it.
 6. **Do not deploy Kids `0044`** until the owner chooses where a child's data lives (separate project or schema).
+
+## Session 12 status lines
+
+- 9 Dec 18:55 UTC: `docs/roadmap-full.md` is final on this branch. It was revised after an independent review
+  against the handoff (44 points): 37 waves, 224 items, about 11,900 agent-hours. Every release now has an
+  audit wave and a fix-and-submit wave. The Kids classroom, fallback providers, voice routing to the handoff's
+  rule and remote language bundles are items. §10.2 and §10.3 are unchanged in substance; change 1 names
+  `native-ui-candidate.yml` as the quickest route to a macOS gate. Three draft letters for the owner are in
+  appendix E. Docs only: no code, `main` and `expo/` untouched.

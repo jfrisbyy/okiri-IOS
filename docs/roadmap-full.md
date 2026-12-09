@@ -11,7 +11,8 @@ decisions and acceptance criteria, and each wave has a parallel-session layout.
 **What it is built from.** `docs/launch-handoff.md` (binding), `docs/launch-roadmap.md`, `docs/plan-24h.md`
 with Revision 1, every spec in `docs/`, the eight audits of 9 December (`docs/audit-2026-12-09/*.md` on the
 `claude/audit-*` branches), a survey of the code on `main` and on the Codex branches, and the commits and
-status files of the other eleven push sessions as they stood at 17:40 UTC on 9 December. An independent
+status files of the other eleven push sessions as they stood at 17:40 UTC on 9 December, re-read at 18:50 UTC
+(§2.3). An independent
 review of the first complete draft against the handoff found 44 points; the plan below includes them.
 
 ## 0. The short version
@@ -221,6 +222,18 @@ language is switched on when its soak closes, two days after its wave.
 
 This plan treats the push as **Phase 0**. Phase 1 starts from whatever the push has landed on `main`; the
 first item of Phase 1 is to write down exactly what landed and what bounced.
+
+### 2.3 Two hours in (branches re-read at 18:50 UTC)
+
+The push moves faster than a document can follow. Four things had changed by 18:50 UTC, and each bears on
+this plan.
+
+| Change | What it means here |
+|---|---|
+| `main` is at efee6db: the hub, batch 0 and the backend batches B1 and B2, with 1,803 harness tests green. HQ v1, the engine audit and the Kids targets are landing on the integration branch. | Phase 1 starts from a trunk that already holds the hub. INT-1 still writes down what landed and what bounced. |
+| No macOS workflow fires on `main` or on the integration branch yet: `ios-simulator.yml` still triggers only on the old handoff branch. | Change 1 of §10.2 is still open, and `main` has moved without it. |
+| Session 7 reports 16 of 44 languages through the curriculum gate and Spanish wired behind the gate. Session 8 reports all 28 of its languages through it, each language's agent looping on the suite until C1–C6 pass. | The curriculum gate checks that documents exist and are complete. It does not check that an example is true. Session 7's own note says false "verified" tags were found and that "others may remain". The onboarding kit therefore re-checks a sample of each map's verified tags against the cited source before a language reaches L2 (LNG-9), and Q3 tests every generated item against the lexicon. |
+| The lead session added `docs/plan-24h-status.md` to this branch with a handover line and passed changes 1, 3, 4 and 12 of §10.2 to session 1. | Nothing to do here. |
 
 ## 3. The estimate, checked
 
@@ -718,7 +731,7 @@ The push ends with branches; this phase ends with one trunk that builds on a Mac
 |---|---|---|---|---|---|
 | **LNG-5** | Device wiring of the library: `LessonLibraryClient` in the feed and in Learn; library items count as teachable; `lesson_set` feeds full lessons; the placement ceiling rises above B2 | 35–55 | LNG-3, LNG-4 | — | With the bundled file removed in a test build, French A1 is still taught from the library |
 | **LNG-3b** | Remote language bundles: the device config and the concept map of a language as a versioned, checksummed download, cached on the device, with the bundled copy as fallback; a per-language remote flag | 12–18 | LNG-2, LNG-3 | — | A release build with only French bundled downloads the Spanish bundle, verifies it and teaches from it; a corrupted bundle is refused |
-| **LNG-9** | Language onboarding kit, built with Spanish as its first language: one command that runs manifest → lexicon → tokeniser plug-in → seeds → AI-written query bank → news and Discover (CNT-2a) → automatic starter set (36 items × 3 bands, banded by the store-mode signal) → look-alike word list per native language → voice pick with a TTS→ASR check → placement bank → starter lessons and packs → acceptance | 30–42 | LNG-2, LNG-4, LNG-6, LNG-8, ENG-3 | — | The kit takes `es` from gated to a full acceptance report with no hand edit outside the manifest |
+| **LNG-9** | Language onboarding kit, built with Spanish as its first language: one command that runs manifest → lexicon → tokeniser plug-in → seeds → AI-written query bank → news and Discover (CNT-2a) → automatic starter set (36 items × 3 bands, banded by the store-mode signal) → look-alike word list per native language → voice pick with a TTS→ASR check → placement bank → starter lessons and packs → a sample check of 50 of the map's verified tags against their cited sources → acceptance | 30–42 | LNG-2, LNG-4, LNG-6, LNG-8, ENG-3 | — | The kit takes `es` from gated to a full acceptance report with no hand edit outside the manifest |
 | **CNT-2a** | News and Discover for a second language: the rewrite stack and the Discover writer take the target language, with an independent language-and-level check; outlet seeds loaded per language | 25–35 | LNG-7 | — | Spanish has 30 news or Discover items of Okiri's own text at A1–B1, each with a level check from a second model |
 | **CNT-1** | Vet the content, not the list: per-video vetting, automatic channel standing, the approved-channel gate removed; a quota-aware import of the 410 channel seeds; per-domain news vetting with a cached verdict and the owner's block list; the 342 outlet seeds | 45–60 | LNG-7 | — | A new channel's video reaches the pool with no owner action; an `excluded` handle makes the import fail loudly |
 | **LES-3** | Content schema for the rest of the map: situational fields (`whenToUse`, `situation`, `frame`), `ask`/`options` on items, the mediation task format; the content file split by band and language with lazy loading | 30–45 | LNG-3 | — | The validator accepts the new shapes; the 1.12 MB file is no longer loaded whole |
@@ -1558,8 +1571,9 @@ The last phase is depth: every language from A2 to C2, placement pools, speaking
 
 ## 8. The language programme
 
-The handoff promises 44 languages "with complete curricula and content". Today one language is wired and
-none passes the gate the push wrote. This section defines what a language has to pass, in what order the 44
+The handoff promises 44 languages "with complete curricula and content". When the push began one language
+was wired and none passed the gate the push wrote. Two hours in, most maps pass the curriculum gate (§2.3);
+that gate measures documents, not a course. This section defines what a language has to pass, in what order the 44
 arrive, and how AI-only evidence stands in for a native reviewer.
 
 ### 8.1 Six milestones
@@ -1604,7 +1618,7 @@ honest replacement the feature is withheld for that language.
 
 | The briefs ask for | The plan uses | If that is not possible |
 |---|---|---|
-| A native review of every example in the map (8,595 examples are tagged unverified) | Reviewer A must fetch a cited source and change the tag to verified or attested. Two reviewers who read nothing count as agreement, not evidence. | The example is not taught. |
+| A native review of every example in the map (8,595 examples were tagged unverified when the push began) | Reviewer A must fetch a cited source and change the tag to verified or attested. Two reviewers who read nothing count as agreement, not evidence. The kit then samples 50 verified tags per language against their sources; a false tag reopens the language's C6. | The example is not taught. |
 | Native naturalness ratings of generated text | Retrieval from cited text, an attestation rate, a judge from a second model family, and for grades B and C a second family on every shared item | The item is dropped. |
 | A native-labelled speech test set | Public human-labelled sets (FLEURS, Common Voice, WAXAL and similar), plus disagreement between two recognisers calibrated on them | Tap-to-learn on speech is gated by recogniser confidence. |
 | "Check by ear" of synthesised speech | The recogniser round trip (Q4); for tonal pairs, a pitch-contour comparison against cited native audio | The line is not spoken. |

@@ -2,6 +2,44 @@
 
 Built from the eight audit reports in `docs/audit-2026-12-09/*.md` (on the `claude/audit-*` branches). Every session reads **`docs/launch-handoff.md`** first, then this file. Times are UTC. The push starts when the owner approves.
 
+## Revision 1: the owner's answers (9 Dec, ~16:50 UTC). This section overrides everything below it.
+
+**Decided**
+- **Expo keys:** the ones in `expo/` are old and unused; the live keys are only in Supabase. Not a blocker.
+- **OpenRouter stays unfunded during this push.** Nothing in production generates. Sessions test lesson and engine quality **with Claude itself as the writer and judge**: the session's own subagents, given the exact production prompts. Caveat: production uses `openai/gpt-4o-mini`, so the writer model is a separate decision; it is recorded in the roadmap.
+- **Merge all the Codex work.** The hub is the trunk. Superseded branches are dropped once their content is in.
+- **Not doing:**
+  - voice-provider / Deepgram (ElevenLabs stays);
+  - the business side (the old session 8);
+  - flipping store mode live: it stays off, and becomes a **switch in the owner dashboard (Okiri HQ)**;
+  - stopping YouTube caption pulls: they continue.
+- **Okiri Kids v1 is built now**, even if it slips past 18 Dec.
+- **The top priorities are the engine and the learning material:**
+  - the algorithm (ranking, surfacing, likes, dislikes, patterns, mastery and review);
+  - lesson and micro-lesson generation;
+  - mapping content to concepts correctly;
+  - complete, reviewed concept maps and curricula for **all 44 languages**, so we can genuinely teach everything.
+- **A complete roadmap for the whole remaining scope** (about 1,650–2,300 agent-hours), step by step to the finished product. A Fable 5.2 session at max effort writes it and reviews this plan.
+
+**The session lineup (replaces §4's sessions 4–8; sessions 1–3 stay as written, except voice-provider is dropped)**
+
+| # | Branch | Mission |
+|---|---|---|
+| 1 | `claude/p24-integrate` | Integrator A, the main keeper (§4). The only writer of main. Land order: session 4's fixes first, then the hub, salvage, s05 line, s02 line, then the others as they hand over. |
+| 2 | `claude/p24-feed-line` | The s02 feed line (§4). |
+| 3 | `claude/p24-script-line` | The s05 script line and the salvage pack (§4). No voice-provider. |
+| 4 | `claude/p24-backend` | Backend plumbing and reliability: observability (R3), `fr lexiconVersion: 1`, the Deno type fixes, the smoke fix, and the reliability layer (standby keys, fallbacks, health smoke, alerts on 401/402 or reserves outrunning settles). Remove `tmp_lexicon_load` and the legacy functions once nothing calls them. Deploy verified main; **no generation runs** until the owner funds OpenRouter. **The lesson prompt and checker fix moves to session 6.** |
+| 5 | `claude/p24-engine` | **Engine accuracy.** Audit and fix the algorithm end to end: candidate selection, ranking, preference and dislike learning, pattern detection, mastery and spaced review, what gets surfaced and when, and placement and level drift. Phase A (now): build an offline **simulation and evaluation harness** in new files (simulated learners with known profiles, golden expectations, metrics) and write the findings. Phase B (after "R6 landed"): fix the engine on the integrated main. Hot files are touched only in phase B. |
+| 6 | `claude/p24-lessons` | **Lesson generation and content→concept mapping.** Fix the prompt/checker mismatch (R2). Make micro-lessons, word packs, comprehension and scene items correct. Audit and fix how videos, news and Discover are tagged to concepts and levels. Build a **golden set and Claude-as-writer/judge evaluation** for every lesson type, measure pass rates, and fix until each type passes reliably. Backend `_shared/lesson_*`, `lesson_prompts.ts`, `lesson_checks.ts`, the concept-tagging code and tests. Coordinate any `lessons/index.ts` edit with session 3. |
+| 7 | `claude/p24-langs-a` | **Languages A: the Romance and Germanic/Nordic families** (the language lists in `docs/content-sources/by-language/romance.md` and `germanic-nordic.md`, plus en). Owns the **shared standard**: the per-language curriculum template, the concept-map completeness checklist against the A1–C2 taxonomy (`docs/curriculum-map.md`, `ConceptTaxonomy.swift`), and the readiness gate and acceptance suite. For each language: a complete concept map A1–C2 mapped to the shared taxonomy, plus language-specific concepts; the grammar and usage notes per concept; frequency vocabulary plans with a licensed source named and licence-checked; pronunciation and phoneme notes; and a two-independent-AI-reviewer pass with disagreements resolved and logged. Then wire the languages that pass into config behind the gate. |
+| 8 | `claude/p24-langs-b` | **Languages B: Slavic/Greek/Turkish, Asian, African and Creole** (`slavic-greek-turkish.md`, `asian.md`, `african-creole.md`). The same deliverables, using session 7's template: pull it from session 7's branch once posted. Until then, inventory and draft. Also the script and writing-system layer: fonts, RTL, readings and romanisation, IME, and tone marking; as a spec plus gap list, with code where small. |
+| 9 | `claude/p24-store` | App Store readiness, 18+ (§4 session 5), minus anything about store mode. |
+| 10 | `claude/p24-kids` | Okiri Kids v1 (§4 session 6). |
+| 11 | `claude/p24-hq` | **Okiri HQ v1, the owner dashboard** (launch-handoff §11). An owner-only web page under `web/hq/`, admin role plus MFA via Supabase Auth, showing: users, usage, LLM/TTS/Supadata spend, content per language, job health from `ingest_runs` and cron, function errors, and remote-config switches including the **store mode toggle** (written through an owner-only RPC that is audited). Read-only views plus that one audited write path. A migration only if needed, additive only. |
+| 12 | `claude/p24-roadmap` (Fable 5.2, max effort) | **The full roadmap.** It reads everything: the handoff, every spec, all 8 audits, and this plan. It writes `docs/roadmap-full.md`: every remaining work item for the full scope (about 1,650–2,300 agent-hours), grouped into phases and waves with dependencies, hours, owner decisions, acceptance criteria and the parallel-session layout for each wave. It ends at the complete product (both apps, all 44 languages, dashboards, college, own voice pipeline, library, outreach). It also critiques this plan and lists what it would change. Docs only. |
+
+**Hot files** (the §4 shared rules) apply to sessions 4–11 until "R6 landed". Sessions 5 and 6 have the most at stake. Session 5 works in new files until then. Session 6 works in backend `_shared/lesson_*`, which are not hot.
+
 ## 1. Where we are
 
 ### Production (Supabase `ubclvjqvddglcsvgxlaz`)

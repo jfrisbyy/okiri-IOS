@@ -58,15 +58,15 @@ try {
 
   const [display] = await Promise.all([
     context.waitForEvent("page"),
-    host.getByRole("button", { name: "Open projector", exact: true }).click(),
+    host.getByRole("link", { name: "Open projector", exact: true }).click(),
   ]);
   await display.waitForURL((current) => current.pathname === "/teacher/live/display" && !current.hash);
   const displayURL = new URL(display.url());
   assert.equal(displayURL.search, "");
   assert.equal(displayURL.hash, "");
-  const observed = display.locator("#display-prompt");
+  const observed = display.locator("#display-prompt").filter({ hasText: prompt });
   await host.getByRole("button", { name: "Open step", exact: true }).click();
-  await observed.getByText(prompt, { exact: true }).waitFor({ timeout: 15000 });
+  await observed.waitFor({ timeout: 15000 });
   for (const label of ["End session", "Open step", "Pair projector", "Correct option"]) {
     assert.equal(await display.getByRole("button", { name: label, exact: true }).count(), 0);
   }
@@ -79,7 +79,7 @@ try {
   await host.getByRole("button", { name: "Close step", exact: true }).click();
   await host.getByRole("button", { name: "Reveal results", exact: true }).click();
   await host.getByRole("button", { name: "End session", exact: true }).click();
-  await display.getByText(prompt, { exact: true }).waitFor({ state: "hidden", timeout: 15000 });
+  await observed.waitFor({ state: "hidden", timeout: 15000 });
   console.log("Chromium: staff password and TOTP, class selection, paired display, poll and end passed.");
 } finally {
   await browser.close();

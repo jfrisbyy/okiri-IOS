@@ -146,9 +146,16 @@ const SCHOOL_DISCUSSION_CASCADES = new Set([
   "school.class_export_extra_grants.account_id",
 ]);
 
+const LIVE_CLASS_ACCOUNT_CASCADES = new Set([
+  "school.live_class_answers.student_id",
+  "school.live_class_scores.student_id",
+]);
+
 function covered(c: Column): boolean {
   const schoolColumn = `${c.table}.${c.column}`;
-  if (SCHOOL_DISCUSSION_CASCADES.has(schoolColumn)) return c.authDeleteCascade === true;
+  if (SCHOOL_DISCUSSION_CASCADES.has(schoolColumn) || LIVE_CLASS_ACCOUNT_CASCADES.has(schoolColumn)) {
+    return c.authDeleteCascade === true;
+  }
   if (schoolColumn === "school.discussion_moderation_audit.actor_id") return c.authDeleteSetNull === true;
   // The school cleanup worker needs the origin until it removes private objects and the reservation.
   if (schoolColumn === "school.class_media_reservations.account_id") return c.type === "uuid";

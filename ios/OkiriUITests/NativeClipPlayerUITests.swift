@@ -32,6 +32,17 @@ final class NativeClipPlayerUITests: XCTestCase {
         snapshot.name = "Native landscape clip with portrait captions — local fixture"
         snapshot.lifetime = .keepAlways
         add(snapshot)
+
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        XCTAssertTrue(firstToken.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertEqual(play.label, "Play")
+        let landscape = XCTAttachment(screenshot: app.screenshot())
+        landscape.name = "Native clip and active cue in landscape — local fixture"
+        landscape.lifetime = .keepAlways
+        add(landscape)
+        XCUIDevice.shared.orientation = .portrait
+
         firstToken.tap()
         XCTAssertTrue(app.staticTexts["Boat"].waitForExistence(timeout: 5), app.debugDescription)
         app.buttons["Close"].firstMatch.tap()

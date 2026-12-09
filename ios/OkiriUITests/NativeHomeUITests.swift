@@ -23,6 +23,11 @@ final class NativeHomeUITests: XCTestCase {
         XCTAssertTrue(today.waitForExistence(timeout: 20))
         capture(app, "Guest Home")
 
+        let dragOrigin = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.64))
+        let dragEnd = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.60))
+        dragOrigin.press(forDuration: 0.05, thenDragTo: dragEnd)
+        XCTAssertTrue(today.isHittable, "A short drag should settle back on the starting post")
+
         app.swipeUp()
         XCTAssertTrue(account.isHittable)
         XCTAssertTrue(app.buttons["home-feed-picker"].isHittable)

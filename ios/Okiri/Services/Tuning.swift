@@ -166,8 +166,11 @@ nonisolated enum Tuning {
     static let errorHistoryCap: Int = 500
     /// Days of per-day activity / lesson minute history kept (lifetime totals are kept separately).
     static let activityHistoryDays: Int = 90
-    /// Starting IRT ability before placement (θ ≈ A2 band; Home shows "Not placed" until placement).
-    static let defaultAbilityTheta: Double = 0.2
+    /// Starting IRT ability before placement: the centre of A1 (Home shows "Not placed"
+    /// until placement). It was 0.2, so an unplaced learner read as A2 everywhere the
+    /// engine reads the level: the first-session starter band, pool requests, level fit
+    /// (engine audit C6; the spec starts an unknown level at the beginner band).
+    static let defaultAbilityTheta: Double = -0.8
     /// Quiet period after the last local change before the cloud snapshot is uploaded.
     /// Well above the gap between two answers, so a lesson uploads once at the end
     /// (`AppStore.flushToCloud`) instead of re-sending the whole record per answer (store-2-2).

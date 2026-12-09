@@ -1936,11 +1936,12 @@ final class FeedModel {
     /// A content card left: replays (the window looping or caption lines gone back
     /// to), heavy word taps (τ, never taste), and the session's detectors.
     private func tasteCardLeft(_ item: FeedItem, signal: FeedSignal?, watchedSeconds: Double?, now: Date) {
-        var loops = lineReplays.removeValue(forKey: item.id) ?? 0
-        if item.kind.isVideo, let length = item.playWindow?.duration, length > 0, let watchedSeconds,
-           watchedSeconds.isFinite, signal != .skippedFast {
-            loops += max(0, Int((watchedSeconds / length) - Tuning.tasteRewatchCountsFrom))
-        }
+        // Engine audit A2: only replays the learner ASKED for count (a caption line gone
+        // back to). The window looping by itself used to count too, each loop worth a
+        // like: a 15-second Short left playing while its subtitles were read scored
+        // more than a like plus a save, and the length of a video decided taste. A
+        // card watched to the end already books its completion on exit.
+        let loops = lineReplays.removeValue(forKey: item.id) ?? 0
         if loops > 0 { record(.rewatched(loops: loops), for: item, now: now) }
         let fit = TasteFitClass(zone: zones.zone(for: item))
         let taps = tapsOnCard[item.id] ?? 0
@@ -2024,7 +2025,11 @@ final class FeedModel {
     private func recordTyped(_ verdict: AnswerVerdict, prompt: FeedTypedPrompt, gap: GapItem, text: String, now: Date) {
         let format = prompt.kind.answerFormat
         if verdict.isNearMiss {
-            store.recordGradedAnswer(gapId: gap.id, grade: .hard, format: format, isCheckIn: false, now: now)
+            // Engine audit B4: an accent-only slip on a grammar item ("parle" for
+            // "parlé") is not independent proof of the form; it books as assisted.
+            let accentOnGrammar = verdict == .closeAccents && gap.category == .grammar
+            store.recordGradedAnswer(gapId: gap.id, grade: .hard, format: format, isCheckIn: false, now: now,
+                                     firstTry: !accentOnGrammar)
         } else {
             store.recordAnswer(gapId: gap.id, correct: verdict.countsAsCorrect, format: format,
                                firstTry: true, isCheckIn: false, now: now)

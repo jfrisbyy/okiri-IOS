@@ -1006,13 +1006,13 @@ final class AppStore {
     func recordConceptAnswer(conceptId: String?, correct: Bool, weight: Double = 1,
                              isCheckIn: Bool = false, untested: Bool = false,
                              evidence: Set<MasteryEvidenceKind> = [], now: Date = Date(),
-                             originalDayKey: String? = nil) {
+                             originalDayKey: String? = nil, guessRate: Double? = nil) {
         guard let conceptId, weight.isFinite, weight > 0,
               let idx = concepts.firstIndex(where: { $0.id == conceptId }) else { return }
         var concept = concepts[idx]
         concept.applyMasteryAnswer(correct: correct, weight: weight, isCheckIn: isCheckIn,
                                    untested: untested, evidence: evidence, at: now,
-                                   dayKey: originalDayKey ?? dayKey(now))
+                                   dayKey: originalDayKey ?? dayKey(now), guessRate: guessRate)
         commitConcept(concept, at: idx, now: now)
         // Whatever surface produced this evidence (lesson, probe, placement retake,
         // Speak, Converse), the concept is now observed — so it leaves the frontier
@@ -1437,7 +1437,10 @@ final class AppStore {
     }
 
     func dueGaps(at now: Date) -> [GapItem] {
-        visibleGaps.filter { $0.nextReviewAt <= now && $0.nextReviewAt >= now.addingTimeInterval(-86_400) }
+        // Engine audit B8: everything reviewed and due, however long overdue. The
+        // 24-hour window dropped the backlog from the reminder's count exactly when
+        // it was largest. Never-answered items are not reviews (B6).
+        visibleGaps.filter { $0.nextReviewAt <= now && !$0.isNew }
     }
 
     /// The spaced-repetition queue: everything due within the window, weakest first.
@@ -1651,6 +1654,7 @@ final class AppStore {
         let g = grade ?? (correct ? .good : .again)
         let checkIn = isCheckIn ?? (concept(gap.conceptId)?.state == .mastered)
 
+        let spacedAnswer = gap.fsrs.map { $0.reps == 0 || FSRS.spacingCredit(retrievability: FSRS.retrievability(state: $0, now: now)) >= Tuning.gapMasterySpacingCredit } ?? true
         gap.fsrs = FSRS.review(state: gap.fsrs, grade: g, now: now)
         gap.lastReviewedAt = now
         if correct, independentAnswer, gap.reviewedSense != nil, let format,
@@ -1665,24 +1669,21 @@ final class AppStore {
 
         if correct {
             gap.consecutiveCorrect += 1
-            // Update learner ability (IRT-style nudge), bounded by the EVIDENCE: an
-            // item at difficulty b says nothing about ability far above b, so the
-            // gain stops at `b + Tuning.thetaEvidenceCeiling`. Without this the
-            // gain/loss ratchet has a fixed point well above the material — a
-            // beginner drilling A1 Foundation items (b ≈ −1.4…−0.7) would read as B1
-            // inside a week while still locked inside Foundation. Ability is never
-            // LOWERED here: a learner placed high keeps their placement.
-            let evidenceCeiling = gap.irtDifficulty + Tuning.thetaEvidenceCeiling
-            if abilityTheta < evidenceCeiling {
-                let gain = Tuning.thetaGainOnCorrect * (1 - successProbability(theta: abilityTheta, b: gap.irtDifficulty))
-                abilityTheta = min(evidenceCeiling, min(Tuning.abilityThetaCeiling, abilityTheta + gain))
-            }
-            if gap.consecutiveCorrect >= Tuning.gapMasteryStreak && gap.masteredAt == nil {
+            // The working level follows the evidence (`AbilityEstimate`, engine audit
+            // C4–C5): gain and loss are symmetric around the success rate a band means,
+            // and a correct answer never carries ability past the centre of the item's
+            // own band, so easy material answered well is not a promotion.
+            abilityTheta = AbilityEstimate.updated(theta: abilityTheta, correct: true,
+                                                   level: gap.cefrLevel, difficulty: gap.irtDifficulty)
+            // Engine audit B11: the badge is not earned inside one sitting. The streak's
+            // closing answer must be a spaced one (`FSRS.spacingCredit`).
+            if gap.consecutiveCorrect >= Tuning.gapMasteryStreak && gap.masteredAt == nil && spacedAnswer {
                 gap.masteredAt = now
             }
         } else {
             gap.consecutiveCorrect = 0
-            abilityTheta = max(Tuning.abilityThetaFloor, abilityTheta - Tuning.thetaLossOnMiss * successProbability(theta: abilityTheta, b: gap.irtDifficulty))
+            abilityTheta = AbilityEstimate.updated(theta: abilityTheta, correct: false,
+                                                   level: gap.cefrLevel, difficulty: gap.irtDifficulty)
         }
         if g == .again {
             // A lapse un-masters: the badge is earned again with a fresh streak.
@@ -1704,7 +1705,8 @@ final class AppStore {
         }
         recordConceptAnswer(conceptId: gap.conceptId, correct: correct, weight: weight * conceptWeight,
                             isCheckIn: checkIn, untested: assistedSuccess,
-                            evidence: format.map(Tuning.masteryEvidence(for:)) ?? [], now: now)
+                            evidence: format.map(Tuning.masteryEvidence(for:)) ?? [], now: now,
+                            guessRate: format.flatMap { Tuning.masteryGuessRate(format: $0, options: optionCount) })
         if checkIn, !assistedSuccess, let cid = gap.conceptId {
             recordCheckIn(conceptId: cid, passed: correct, now: now)
         }
@@ -3389,7 +3391,11 @@ extension AppStore {
             guard !isPrerequisiteBlocked(gap, blocked: blocked) else { continue }
             if gap.isMastered {
                 if gap.isDueForMasteryCheck(at: now) { count += 1 }
-            } else if gap.nextReviewAt <= now && !gap.needsTranslation {
+            } else if gap.nextReviewAt <= now && !gap.needsTranslation && !gap.isNew {
+                // Engine audit B6: a never-answered item is not a review. Forty seeded
+                // items used to read "50 reviews due" beside ten real ones. `dueNow`
+                // still lists them, after the reviews (`ConceptSelector.selectScoped`),
+                // so a Review lesson with room left tops up with them.
                 count += 1
             }
         }
@@ -5098,7 +5104,14 @@ extension AppStore {
 
     /// The level the vocabulary prior reads: the ranking level once placed, nil (day
     /// one, the beginner prior) before any placement.
-    var vocabularyPriorLevel: CEFRLevel? { hasCompletedAssessment ? learnerLevel : nil }
+    /// Engine audit C7: a beginner still inside Foundation keeps the day-one prior too.
+    /// Placing "I'm a beginner" at A1 used to switch on the A1 prior (96 % of the top
+    /// 500 words assumed known), a STRONGER claim than an unplaced guest's.
+    var vocabularyPriorLevel: CEFRLevel? {
+        guard hasCompletedAssessment else { return nil }
+        let level = learnerLevel
+        return level == .A1 && isInFoundation ? nil : level
+    }
 
     /// The `VocabularyDay` of `date` in this store's calendar.
     func vocabularyDay(_ date: Date) -> Int { VocabularyDay.number(of: date, calendar: calendar) }

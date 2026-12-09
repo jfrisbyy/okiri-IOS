@@ -377,6 +377,22 @@ nonisolated extension Tuning {
     /// earlier day (12 hours: a night apart, not two sides of midnight).
     static let masteryProofMinSpacing: TimeInterval = 12 * 3_600
 
+    /// The guess rate of one answer in `format` shown with `options` choices; nil for
+    /// formats that are produced, not picked.
+    static func masteryGuessRate(format: AnswerFormat, options: Int) -> Double? {
+        switch format {
+        case .trueFalse: return 0.5
+        case .multipleChoice, .probe: return 1 / Double(max(2, options))
+        case .match: return 1 / Double(max(2, matchGuessChoices))
+        case .fillBlank, .translation, .arrange, .speaking, .converse: return nil
+        }
+    }
+    /// The choices a match row is picked among, on average (the forced last pairing books nothing).
+    static let matchGuessChoices: Int = 3
+    /// The spacing credit (`FSRS.spacingCredit`) the answer that completes a gap's
+    /// mastery streak must have: the badge is not earned inside one sitting (audit B11).
+    static let gapMasterySpacingCredit: Double = 0.5
+
     /// The guess rate of one answer: the caller's, or read off the evidence it shows.
     static func masteryGuessRate(_ stated: Double?, evidence: Set<MasteryEvidenceKind>) -> Double {
         let rate = stated ?? (evidence == [.recognition] ? masteryRecognitionGuessRate : 0)

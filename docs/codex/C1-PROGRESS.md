@@ -5,7 +5,7 @@
 - [x] Document manifest and adaptation contract.
 - [x] Prove loader headers, normalization, duplicate handling, bands and digest refusal.
 - [x] es — measured 21,289 lemmas and 35,750 form–lemma rows. [Report](../../backend/tools/lexicon/languages/es/BUILD-REPORT.md)
-- [ ] de source, grant, mapping, measurement.
+- [x] de — measured 27,490 lemmas and 36,269 form–lemma rows. [Report](../../backend/tools/lexicon/languages/de/BUILD-REPORT.md)
 - [ ] it source, grant, mapping, measurement.
 - [ ] pt-BR source, grant, mapping, measurement.
 - [ ] nl source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for de.
+Publish checked report for it.
 
 ## Commits
 

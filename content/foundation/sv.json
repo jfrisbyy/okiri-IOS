@@ -678,7 +678,7 @@
           "ex": "En elev väntar. Hen har en fråga.",
           "exEn": "A student is waiting. They have a question.",
           "blank": "Hen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -690,7 +690,10 @@
           "exEn": "My friends are here. They say hello.",
           "blank": "De",
           "testable": true,
-          "alts": []
+          "alts": [
+            "Dem",
+            "Dom"
+          ]
         }
       ],
       "probes": [
@@ -725,16 +728,16 @@
         {
           "id": "personal-pronouns.p3",
           "fr": "Barnen vinkar. ”Dom vill följa med.”",
-          "en": "De",
+          "en": "the children",
           "ex": "Barnen vinkar. De vill följa med.",
           "exEn": "The children are waving. They want to come along.",
           "options": [
-            "Dem",
-            "Den",
-            "Det"
+            "the speaker alone",
+            "one child only",
+            "the person being addressed alone"
           ],
           "mode": "recognition",
-          "ask": "Barnen vinkar. ”Dom vill följa med.” — In ordinary edited writing, which subject completes “___ vill följa med”?"
+          "ask": "Barnen vinkar. ”Dom vill följa med.” — In the quoted sentence, who wants to come along?"
         }
       ]
     },
@@ -2431,7 +2434,9 @@
           "exEn": "She sees me by the door.",
           "blank": "mig",
           "testable": true,
-          "alts": []
+          "alts": [
+            "mej"
+          ]
         },
         {
           "id": "object-pronouns.2",
@@ -2442,7 +2447,9 @@
           "exEn": "I hear you clearly.",
           "blank": "dig",
           "testable": true,
-          "alts": []
+          "alts": [
+            "dej"
+          ]
         },
         {
           "id": "object-pronouns.3",
@@ -2497,7 +2504,10 @@
           "exEn": "We find them in the kitchen.",
           "blank": "dem",
           "testable": true,
-          "alts": []
+          "alts": [
+            "de",
+            "dom"
+          ]
         },
         {
           "id": "object-pronouns.8",
@@ -2508,7 +2518,9 @@
           "exEn": "He washes himself in the morning.",
           "blank": "sig",
           "testable": true,
-          "alts": []
+          "alts": [
+            "sej"
+          ]
         },
         {
           "id": "object-pronouns.9",
@@ -2519,7 +2531,9 @@
           "exEn": "Can you show me the way?",
           "blank": "mig",
           "testable": true,
-          "alts": []
+          "alts": [
+            "mej"
+          ]
         },
         {
           "id": "object-pronouns.10",
@@ -7398,7 +7412,7 @@
           "ex": "Vi bor i en liten by.",
           "exEn": "We live in a small village.",
           "blank": "by",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7409,7 +7423,7 @@
           "ex": "Hennes hus är gult.",
           "exEn": "Her house is yellow.",
           "blank": "hus",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7420,7 +7434,7 @@
           "ex": "En biograf ligger här.",
           "exEn": "There is a cinema here.",
           "blank": "biograf",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7431,7 +7445,7 @@
           "ex": "Jag vill ha öl till maten.",
           "exEn": "I would like beer with the meal.",
           "blank": "öl",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7442,7 +7456,7 @@
           "ex": "Där finns en ö i sjön.",
           "exEn": "There is an island in the lake.",
           "blank": "ö",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7453,7 +7467,7 @@
           "ex": "Ett får betar där.",
           "exEn": "A sheep grazes there.",
           "blank": "får",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7464,7 +7478,7 @@
           "ex": "Ät innan du går.",
           "exEn": "Eat before you leave.",
           "blank": "Ät",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7475,7 +7489,7 @@
           "ex": "Vi ser ljuset.",
           "exEn": "We see the light.",
           "blank": "ser",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7486,7 +7500,7 @@
           "ex": "Min sko står i hallen.",
           "exEn": "My shoe is in the hall.",
           "blank": "sko",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7497,7 +7511,7 @@
           "ex": "Jag kan vänta en stund.",
           "exEn": "I can wait a while.",
           "blank": "kan",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -7582,7 +7596,7 @@
           "ex": "Anden simmar i dammen.",
           "exEn": "The duck swims in the pond.",
           "blank": "Anden",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7593,7 +7607,7 @@
           "ex": "I sagan flyger anden genom väggen.",
           "exEn": "In the fairy tale the spirit flies through the wall.",
           "blank": "anden",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7604,7 +7618,7 @@
           "ex": "Hon gillar tanken att dela huset.",
           "exEn": "She likes the idea of sharing the house.",
           "blank": "tanken",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7615,7 +7629,7 @@
           "ex": "Fyll tanken innan vi kör.",
           "exEn": "Fill the tank before we drive.",
           "blank": "tanken",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7626,7 +7640,7 @@
           "ex": "Barnen ser tomten med en säck.",
           "exEn": "The children see Santa carrying a sack.",
           "blank": "tomten",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7637,7 +7651,7 @@
           "ex": "Vi ska bygga på tomten vid sjön.",
           "exEn": "We are going to build on the plot by the lake.",
           "blank": "tomten",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7648,7 +7662,7 @@
           "ex": "En flicka vinkar till oss.",
           "exEn": "A girl waves to us.",
           "blank": "flicka",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7659,7 +7673,7 @@
           "ex": "En pojke går förbi.",
           "exEn": "A boy walks past.",
           "blank": "pojke",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7670,7 +7684,7 @@
           "ex": "Min cykel är grön.",
           "exEn": "My bicycle is green.",
           "blank": "cykel",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7681,7 +7695,7 @@
           "ex": "Vi pratar om bilen.",
           "exEn": "We are talking about the car.",
           "blank": "bilen",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -7766,7 +7780,7 @@
           "ex": "Vi badar i en sjö.",
           "exEn": "We swim in a lake.",
           "blank": "sjö",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7777,7 +7791,7 @@
           "ex": "Hon köper en kjol.",
           "exEn": "She buys a skirt.",
           "blank": "kjol",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7788,7 +7802,7 @@
           "ex": "Jag har tjugo kronor kvar.",
           "exEn": "I have twenty kronor left.",
           "blank": "tjugo",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7799,7 +7813,7 @@
           "ex": "En klar stjärna syns på himlen.",
           "exEn": "A bright star is visible in the sky.",
           "blank": "stjärna",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7810,7 +7824,7 @@
           "ex": "Han bär en blå skjorta.",
           "exEn": "He wears a blue shirt.",
           "blank": "skjorta",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7821,7 +7835,7 @@
           "ex": "Jag behöver en sked.",
           "exEn": "I need a spoon.",
           "blank": "sked",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7832,7 +7846,7 @@
           "ex": "Mitt kök är litet.",
           "exEn": "My kitchen is small.",
           "blank": "kök",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7843,7 +7857,7 @@
           "ex": "Vi är sju i laget.",
           "exEn": "There are seven of us on the team.",
           "blank": "sju",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7854,7 +7868,7 @@
           "ex": "Min kind är kall.",
           "exEn": "My cheek is cold.",
           "blank": "kind",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7865,7 +7879,7 @@
           "ex": "När börjar vår lektion?",
           "exEn": "When does our lesson begin?",
           "blank": "lektion",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -7950,7 +7964,7 @@
           "ex": "Hon vill ge mig tid.",
           "exEn": "She wants to give me time.",
           "blank": "ge",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7961,7 +7975,7 @@
           "ex": "Min gata är lugn.",
           "exEn": "My street is quiet.",
           "blank": "gata",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7972,7 +7986,7 @@
           "ex": "De sjunger i en kör.",
           "exEn": "They sing in a choir.",
           "blank": "kör",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7983,7 +7997,7 @@
           "ex": "Min vän kör en stor buss.",
           "exEn": "My friend drives a large bus.",
           "blank": "kör",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7994,7 +8008,7 @@
           "ex": "Jag fryser om min kind.",
           "exEn": "My cheek feels cold.",
           "blank": "kind",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8005,7 +8019,7 @@
           "ex": "Jag ser en svart katt.",
           "exEn": "I see a black cat.",
           "blank": "katt",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8016,7 +8030,7 @@
           "ex": "Ge mig en liten sked.",
           "exEn": "Give me a small spoon.",
           "blank": "sked",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8027,7 +8041,7 @@
           "ex": "Han har en ny sko.",
           "exEn": "He has a new shoe.",
           "blank": "sko",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8038,7 +8052,7 @@
           "ex": "Vi tar emot en gäst.",
           "exEn": "We welcome a guest.",
           "blank": "gäst",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8049,7 +8063,7 @@
           "ex": "Hon bor vid en skog.",
           "exEn": "She lives by a forest.",
           "blank": "skog",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -8134,7 +8148,7 @@
           "ex": "Det står barn på gården.",
           "exEn": "There are children in the yard.",
           "blank": "barn",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8145,7 +8159,7 @@
           "ex": "Min fart är låg.",
           "exEn": "My speed is low.",
           "blank": "fart",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8156,7 +8170,7 @@
           "ex": "Han går för sent till skolan.",
           "exEn": "He goes to school too late.",
           "blank": "för sent",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8167,7 +8181,7 @@
           "ex": "Ljuset är hårt mot ögonen.",
           "exEn": "The light is harsh on the eyes.",
           "blank": "hårt",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8178,7 +8192,7 @@
           "ex": "Vi bor i norr.",
           "exEn": "We live in the north.",
           "blank": "norr",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8189,7 +8203,7 @@
           "ex": "Min skjorta ligger på stolen.",
           "exEn": "My shirt lies on the chair.",
           "blank": "skjorta",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8200,7 +8214,7 @@
           "ex": "Det är ett svenskt ord.",
           "exEn": "It is a Swedish word.",
           "blank": "ord",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8211,7 +8225,7 @@
           "ex": "Är dörren farlig att öppna?",
           "exEn": "Is the door dangerous to open?",
           "blank": "farlig",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8222,7 +8236,7 @@
           "ex": "Jag kommer snart tillbaka.",
           "exEn": "I will be back soon.",
           "blank": "snart",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8233,7 +8247,7 @@
           "ex": "Maten har en sur smak.",
           "exEn": "The food has a sour taste.",
           "blank": "sur",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -8318,7 +8332,7 @@
           "ex": "Min mamma är hemma.",
           "exEn": "My mother is at home.",
           "blank": "mamma",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8329,7 +8343,7 @@
           "ex": "Vi ses på vår station.",
           "exEn": "We will meet at our station.",
           "blank": "station",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8340,7 +8354,7 @@
           "ex": "Hon är pianist.",
           "exEn": "She is a pianist.",
           "blank": "pianist",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8351,7 +8365,7 @@
           "ex": "Jag vill studera svenska.",
           "exEn": "I want to study Swedish.",
           "blank": "studera",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8362,7 +8376,7 @@
           "ex": "Ett litet äpple faller.",
           "exEn": "A little apple falls.",
           "blank": "äpple",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8373,7 +8387,7 @@
           "ex": "Vi gillar vår sommar.",
           "exEn": "We like our summer.",
           "blank": "sommar",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8384,7 +8398,7 @@
           "ex": "Vad gör en journalist?",
           "exEn": "What does a journalist do?",
           "blank": "journalist",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8395,7 +8409,7 @@
           "ex": "Han kan reparera min cykel.",
           "exEn": "He can repair my bike.",
           "blank": "reparera",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8406,7 +8420,7 @@
           "ex": "Hennes syster kommer hit.",
           "exEn": "Her sister is coming here.",
           "blank": "syster",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8417,7 +8431,7 @@
           "ex": "Alla väntar på ett besked.",
           "exEn": "Everyone is waiting for an answer.",
           "blank": "besked",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -8502,8 +8516,10 @@
           "ex": "”Nåt är fel”, säger Bo.",
           "exEn": "“Something is wrong,” says Bo.",
           "blank": "Nåt",
-          "testable": true,
-          "alts": []
+          "testable": false,
+          "alts": [
+            "Något"
+          ]
         },
         {
           "id": "spoken-reduced-forms.2",
@@ -8513,8 +8529,10 @@
           "ex": "”Vi ses sen”, säger hon.",
           "exEn": "“See you later,” she says.",
           "blank": "sen",
-          "testable": true,
-          "alts": []
+          "testable": false,
+          "alts": [
+            "sedan"
+          ]
         },
         {
           "id": "spoken-reduced-forms.3",
@@ -8524,8 +8542,10 @@
           "ex": "Jag ser dig härifrån.",
           "exEn": "I can see you from here.",
           "blank": "dig",
-          "testable": true,
-          "alts": []
+          "testable": false,
+          "alts": [
+            "dej"
+          ]
         },
         {
           "id": "spoken-reduced-forms.4",
@@ -8535,8 +8555,10 @@
           "ex": "Hör du mig nu?",
           "exEn": "Can you hear me now?",
           "blank": "mig",
-          "testable": true,
-          "alts": []
+          "testable": false,
+          "alts": [
+            "mej"
+          ]
         },
         {
           "id": "spoken-reduced-forms.5",
@@ -8546,8 +8568,10 @@
           "ex": "Hon klär på sig.",
           "exEn": "She is getting dressed.",
           "blank": "sig",
-          "testable": true,
-          "alts": []
+          "testable": false,
+          "alts": [
+            "sej"
+          ]
         },
         {
           "id": "spoken-reduced-forms.6",
@@ -8557,7 +8581,7 @@
           "ex": "Vi ska gå ut och äta.",
           "exEn": "We will go out and eat.",
           "blank": "och",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8568,7 +8592,7 @@
           "ex": "Det är kul att läsa.",
           "exEn": "Reading is fun.",
           "blank": "att",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8579,7 +8603,7 @@
           "ex": "Jag kommer strax hem.",
           "exEn": "I will be home shortly.",
           "blank": "Jag",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8590,8 +8614,11 @@
           "ex": "”Dom bor här”, säger hon.",
           "exEn": "“They live here,” she says.",
           "blank": "Dom",
-          "testable": true,
-          "alts": []
+          "testable": false,
+          "alts": [
+            "De",
+            "Dem"
+          ]
         },
         {
           "id": "spoken-reduced-forms.10",
@@ -8601,8 +8628,11 @@
           "ex": "”Jag känner dom”, svarar han.",
           "exEn": "“I know them,” he answers.",
           "blank": "dom",
-          "testable": true,
-          "alts": []
+          "testable": false,
+          "alts": [
+            "de",
+            "dem"
+          ]
         }
       ],
       "probes": [
@@ -8623,30 +8653,30 @@
         {
           "id": "spoken-reduced-forms.p2",
           "fr": "”Dom bor här.”",
-          "en": "De",
+          "en": "They live here.",
           "ex": "”Dom bor här”, säger hon.",
           "exEn": "“They live here,” she says.",
           "options": [
-            "Dem",
-            "Det",
-            "Den"
+            "We live here.",
+            "One person is visiting us.",
+            "I live with them."
           ],
           "mode": "recognition",
-          "ask": "”Dom bor här.” — Choose the edited spelling of the subject in this sentence."
+          "ask": "”Dom bor här.” — What does the speaker say about the group?"
         },
         {
           "id": "spoken-reduced-forms.p3",
-          "fr": "”Vill du ha nåt mer?”",
-          "en": "Vill du ha något mer?",
-          "ex": "”Vill du ha nåt mer?” frågar hon.",
-          "exEn": "“Would you like anything else?” she asks.",
+          "fr": "”Vänta på mej vid dörren.”",
+          "en": "mig",
+          "ex": "”Vänta på mej vid dörren”, säger hon.",
+          "exEn": "“Wait for me by the door,” she says.",
           "options": [
-            "Vill du ha någon här?",
-            "Vill du ha några fler personer?",
-            "Vill du inte ha mer?"
+            "dig",
+            "sig",
+            "oss"
           ],
           "mode": "recognition",
-          "ask": "”Vill du ha nåt mer?” — Which full form keeps the same meaning?"
+          "ask": "”Vänta på mej vid dörren.” — Which everyday spelling preserves the meaning of mej?"
         }
       ]
     },
@@ -8686,7 +8716,7 @@
           "ex": "Är det å som i åtta?",
           "exEn": "Is it å as in eight?",
           "blank": "å",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8697,7 +8727,7 @@
           "ex": "Skriv ä som i äpple.",
           "exEn": "Write ä as in apple.",
           "blank": "ä",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8708,7 +8738,7 @@
           "ex": "Sista bokstaven är ö.",
           "exEn": "The last letter is ö.",
           "blank": "ö",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8719,7 +8749,7 @@
           "ex": "Säg punkt efter namnet.",
           "exEn": "Say dot after the name.",
           "blank": "punkt",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8730,7 +8760,7 @@
           "ex": "Min adress har ett bindestreck.",
           "exEn": "My address has a hyphen.",
           "blank": "bindestreck",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8741,7 +8771,7 @@
           "ex": "Det ska vara ett understreck.",
           "exEn": "It should be an underscore.",
           "blank": "understreck",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8752,7 +8782,7 @@
           "ex": "Vad heter snabel-a på engelska?",
           "exEn": "What is the at sign called in English?",
           "blank": "snabel-a",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8763,7 +8793,7 @@
           "ex": "Hur stavar du namnet?",
           "exEn": "How do you spell the name?",
           "blank": "stavar",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8774,7 +8804,7 @@
           "ex": "Skriv ett dubbel-v först.",
           "exEn": "Write a w first.",
           "blank": "dubbel-v",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8785,7 +8815,7 @@
           "ex": "Efter e kommer f.",
           "exEn": "After e comes f.",
           "blank": "f",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -8870,7 +8900,7 @@
           "ex": "Du kommer ikväll?",
           "exEn": "You are coming tonight?",
           "blank": "ikväll",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8881,7 +8911,7 @@
           "ex": "Du kommer ikväll.",
           "exEn": "You are coming tonight.",
           "blank": "ikväll",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8892,7 +8922,7 @@
           "ex": "Vem kommer i morgon?",
           "exEn": "Who is coming tomorrow?",
           "blank": "Vem",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8903,7 +8933,7 @@
           "ex": "Har du tid nu?",
           "exEn": "Do you have time now?",
           "blank": "tid",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8914,7 +8944,7 @@
           "ex": "Du har tid nu?",
           "exEn": "You have time now?",
           "blank": "tid",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8925,7 +8955,7 @@
           "ex": "Är bussen sen?",
           "exEn": "Is the bus late?",
           "blank": "sen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8936,7 +8966,7 @@
           "ex": "Bussen är sen?",
           "exEn": "The bus is late?",
           "blank": "sen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8947,7 +8977,7 @@
           "ex": "Var ligger ditt hus?",
           "exEn": "Where is your house?",
           "blank": "hus",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8958,7 +8988,7 @@
           "ex": "Du tog den sista?",
           "exEn": "You took the last one?",
           "blank": "sista",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8969,7 +8999,7 @@
           "ex": "Vill du stanna här?",
           "exEn": "Would you like to stay here?",
           "blank": "Vill",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -9054,7 +9084,7 @@
           "ex": "Vi firar jul hos farfar.",
           "exEn": "We celebrate Christmas at Grandpa's house.",
           "blank": "jul",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9065,7 +9095,7 @@
           "ex": "Cykeln har två hjul.",
           "exEn": "The bicycle has two wheels.",
           "blank": "hjul",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9076,7 +9106,7 @@
           "ex": "Tänd ett ljus.",
           "exEn": "Light a candle.",
           "blank": "ljus",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9087,7 +9117,7 @@
           "ex": "Får man ha djur här?",
           "exEn": "Are animals allowed here?",
           "blank": "djur",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9098,7 +9128,7 @@
           "ex": "Den är gjord av trä.",
           "exEn": "It is made of wood.",
           "blank": "gjord",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9109,7 +9139,7 @@
           "ex": "Min gäst väntar nere.",
           "exEn": "My guest is waiting downstairs.",
           "blank": "gäst",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9120,7 +9150,7 @@
           "ex": "De väger jäst till degen.",
           "exEn": "They weigh yeast for the dough.",
           "blank": "jäst",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9131,7 +9161,7 @@
           "ex": "Min hjälm är vit.",
           "exEn": "My helmet is white.",
           "blank": "hjälm",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9142,7 +9172,7 @@
           "ex": "Det är ljust i köket.",
           "exEn": "It is light in the kitchen.",
           "blank": "ljust",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9153,7 +9183,7 @@
           "ex": "Din jacka ligger kvar här.",
           "exEn": "Your jacket is still here.",
           "blank": "jacka",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -9238,7 +9268,7 @@
           "ex": "Nu ska jag skriva hem.",
           "exEn": "Now I am going to write home.",
           "blank": "skriva",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9249,7 +9279,7 @@
           "ex": "Kaffet är starkt idag.",
           "exEn": "The coffee is strong today.",
           "blank": "starkt",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9260,7 +9290,7 @@
           "ex": "Vi behöver bröd till maten.",
           "exEn": "We need bread with the meal.",
           "blank": "bröd",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9271,7 +9301,7 @@
           "ex": "Bilen är svart.",
           "exEn": "The car is black.",
           "blank": "svart",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9282,7 +9312,7 @@
           "ex": "Hon ser ett träd.",
           "exEn": "She sees a tree.",
           "blank": "träd",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9293,7 +9323,7 @@
           "ex": "Den vita vasen är tom.",
           "exEn": "The white vase is empty.",
           "blank": "vasen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9304,7 +9334,7 @@
           "ex": "Vi lyfter en sten.",
           "exEn": "We lift a stone.",
           "blank": "sten",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9315,7 +9345,7 @@
           "ex": "En stjärna lyser där.",
           "exEn": "A star shines there.",
           "blank": "stjärna",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9326,7 +9356,7 @@
           "ex": "Deras gräs är vått.",
           "exEn": "Their grass is wet.",
           "blank": "gräs",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9337,7 +9367,7 @@
           "ex": "Hon talar svenska hemma.",
           "exEn": "She speaks Swedish at home.",
           "blank": "svenska",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -15448,8 +15478,8 @@
           "id": "weak-adjective-after-possessive.p3",
           "fr": "ett nytt rum → ___",
           "en": "mitt nya rum",
-          "ex": "Vår första lektion börjar nu.",
-          "exEn": "Our first lesson is starting now.",
+          "ex": "Det här är mitt nya rum.",
+          "exEn": "This is my new room.",
           "options": [
             "mitt nytt rum",
             "mitt nya rummet",
@@ -17152,7 +17182,7 @@
           "ex": "Vi hälsar på hos mormor hela dagen.",
           "exEn": "We visit Grandma for the whole day.",
           "blank": "på",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17163,7 +17193,7 @@
           "ex": "Jag hälsar på grannen genom att säga hej.",
           "exEn": "I greet the neighbour by saying hello.",
           "blank": "hälsar",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17174,7 +17204,7 @@
           "ex": "Jag tycker om den här låten.",
           "exEn": "I like this song.",
           "blank": "om",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17185,7 +17215,7 @@
           "ex": "Vi ställer in kvällens möte.",
           "exEn": "We cancel this evening's meeting.",
           "blank": "in",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17196,7 +17226,7 @@
           "ex": "Hon skriver ner numret på en lapp.",
           "exEn": "She writes down the number on a note.",
           "blank": "ner",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17207,7 +17237,7 @@
           "ex": "Slå av ljudet en stund.",
           "exEn": "Turn off the sound for a moment.",
           "blank": "av",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17218,7 +17248,7 @@
           "ex": "Han slår på lampan igen.",
           "exEn": "He switches the lamp on again.",
           "blank": "på",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17229,7 +17259,7 @@
           "ex": "Kan du dela ut korten?",
           "exEn": "Can you hand out the cards?",
           "blank": "ut",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17240,7 +17270,7 @@
           "ex": "Vi tar reda på svaret.",
           "exEn": "We find out the answer.",
           "blank": "reda",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17251,7 +17281,7 @@
           "ex": "De kom fram till stationen.",
           "exEn": "They arrived at the station.",
           "blank": "fram",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -17336,7 +17366,7 @@
           "ex": "Min skolväska är tung.",
           "exEn": "My schoolbag is heavy.",
           "blank": "skolväska",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17347,7 +17377,7 @@
           "ex": "En sommardag kan vara lång.",
           "exEn": "A summer day can be long.",
           "blank": "sommardag",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17358,7 +17388,7 @@
           "ex": "Jag hittar inte min husnyckel.",
           "exEn": "I cannot find my house key.",
           "blank": "husnyckel",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17369,7 +17399,7 @@
           "ex": "Vi bor i ett radhus.",
           "exEn": "We live in a terraced house.",
           "blank": "radhus",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17380,7 +17410,7 @@
           "ex": "Det står en kaffekopp här.",
           "exEn": "There is a coffee cup here.",
           "blank": "kaffekopp",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17391,7 +17421,7 @@
           "ex": "Min arbetsplats ligger nära stationen.",
           "exEn": "My workplace is near the station.",
           "blank": "arbetsplats",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17402,7 +17432,7 @@
           "ex": "Jag tar två matlådor till jobbet.",
           "exEn": "I take two lunch boxes to work.",
           "blank": "matlådor",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17413,7 +17443,7 @@
           "ex": "Vi köper ett födelsedagskort.",
           "exEn": "We buy a birthday card.",
           "blank": "födelsedagskort",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17424,7 +17454,7 @@
           "ex": "Den nya busshållplatsen ligger där.",
           "exEn": "The new bus stop is over there.",
           "blank": "busshållplatsen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17435,7 +17465,7 @@
           "ex": "Deras köksbord är runt.",
           "exEn": "Their kitchen table is round.",
           "blank": "köksbord",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -18551,9 +18581,9 @@
           "ex": "Vad tycker ni om rubriken?",
           "exEn": "What do you all think of the heading?",
           "options": [
-            "the cost of the work",
-            "their home addresses",
-            "the time of the next train"
+            "a shorter version of the heading",
+            "a written copy of the heading",
+            "someone to read the heading aloud"
           ],
           "mode": "recognition",
           "ask": "Vad tycker ni om rubriken? — What is the group being asked for?"
@@ -19003,7 +19033,9 @@
           "exEn": "Can you send the picture to me?",
           "blank": "mej",
           "testable": true,
-          "alts": []
+          "alts": [
+            "mig"
+          ]
         },
         {
           "id": "informal-messages.3",
@@ -19014,7 +19046,9 @@
           "exEn": "Do you have something to eat?",
           "blank": "nåt",
           "testable": true,
-          "alts": []
+          "alts": [
+            "något"
+          ]
         },
         {
           "id": "informal-messages.4",
@@ -19025,7 +19059,10 @@
           "exEn": "They are waiting outside the house.",
           "blank": "Dom",
           "testable": true,
-          "alts": []
+          "alts": [
+            "De",
+            "Dem"
+          ]
         },
         {
           "id": "informal-messages.5",
@@ -19036,7 +19073,9 @@
           "exEn": "See you later, okay?",
           "blank": "sen",
           "testable": true,
-          "alts": []
+          "alts": [
+            "sedan"
+          ]
         },
         {
           "id": "informal-messages.6",
@@ -19091,7 +19130,9 @@
           "exEn": "Get in touch when you arrive.",
           "blank": "dig",
           "testable": true,
-          "alts": []
+          "alts": [
+            "dej"
+          ]
         }
       ],
       "probes": [

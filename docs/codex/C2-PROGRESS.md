@@ -24,7 +24,7 @@
 
 ## Next step
 
-Finish Swedish A2 in content/foundation/sv.json, resolve independent Indonesian and Swedish reviews, adjudicate lexical evidence and run both full validator gates for all nine final candidates.
+Resolve final Swedish questions and written-sound scoring in the language packs, record C1 rank evidence, then run and publish all 18 full-level gates.
 
 
 
@@ -69,6 +69,7 @@ Finish Swedish A2 in content/foundation/sv.json, resolve independent Indonesian 
 - bde2933 Make the private frequency review reproducible and simplify Polish practice contexts
 - b39fe3d Simplify Indonesian contexts and incorporate final comparative vocabulary feedback
 - 3691b01 Complete the full Swedish A2 inventory and record nine-language candidate coverage
+- 0f3d162 Honor curriculum scoring exclusions in Spanish and Turkish and refine Polish contexts
 
 ## Current structural inventory
 

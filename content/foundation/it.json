@@ -6807,7 +6807,7 @@
           "exEn": "I eat bread.",
           "blank": "pane",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "pure-vowels.2",
@@ -6818,7 +6818,7 @@
           "exEn": "They sell different kinds of bread here.",
           "blank": "pani",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "pure-vowels.3",
@@ -6829,7 +6829,7 @@
           "exEn": "The moon is visible today.",
           "blank": "luna",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "pure-vowels.4",
@@ -6840,7 +6840,7 @@
           "exEn": "The sun is out today.",
           "blank": "sole",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "pure-vowels.5",
@@ -6851,7 +6851,7 @@
           "exEn": "The wine is on the table.",
           "blank": "vino",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "pure-vowels.6",
@@ -6862,7 +6862,7 @@
           "exEn": "Lina is a friend of mine.",
           "blank": "amica",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "pure-vowels.7",
@@ -6873,7 +6873,7 @@
           "exEn": "I listen to music in my room.",
           "blank": "musica",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "pure-vowels.8",
@@ -6884,7 +6884,7 @@
           "exEn": "I'm looking at the photo.",
           "blank": "foto",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "pure-vowels.9",
@@ -6895,7 +6895,7 @@
           "exEn": "I'll take one.",
           "blank": "uno",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "pure-vowels.10",
@@ -6906,7 +6906,7 @@
           "exEn": "Come by my place tomorrow.",
           "blank": "domani",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -6991,7 +6991,7 @@
           "exEn": "Pass me the shovel.",
           "blank": "pala",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "double-consonants.2",
@@ -7002,7 +7002,7 @@
           "exEn": "Throw the ball.",
           "blank": "palla",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "double-consonants.3",
@@ -7013,7 +7013,7 @@
           "exEn": "The ticket is expensive.",
           "blank": "caro",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "double-consonants.4",
@@ -7024,7 +7024,7 @@
           "exEn": "The cart is full of wood.",
           "blank": "carro",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "double-consonants.5",
@@ -7035,7 +7035,7 @@
           "exEn": "I'm thirsty after the run.",
           "blank": "sete",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "double-consonants.6",
@@ -7046,7 +7046,7 @@
           "exEn": "There are seven of us.",
           "blank": "sette",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "double-consonants.7",
@@ -7057,7 +7057,7 @@
           "exEn": "He lives on the ninth floor.",
           "blank": "nono",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "double-consonants.8",
@@ -7068,7 +7068,7 @@
           "exEn": "My grandfather is reading.",
           "blank": "nonno",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "double-consonants.9",
@@ -7079,7 +7079,7 @@
           "exEn": "I read the notes.",
           "blank": "note",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "double-consonants.10",
@@ -7090,7 +7090,7 @@
           "exEn": "It's already night.",
           "blank": "notte",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -7175,7 +7175,7 @@
           "exEn": "We're preparing dinner.",
           "blank": "cena",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "c-g-before-e-i.2",
@@ -7186,7 +7186,7 @@
           "exEn": "I take the dog outside.",
           "blank": "cane",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "c-g-before-e-i.3",
@@ -7197,7 +7197,7 @@
           "exEn": "I turn the key.",
           "blank": "chiave",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "c-g-before-e-i.4",
@@ -7208,7 +7208,7 @@
           "exEn": "Let's go for a ride.",
           "blank": "giro",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "c-g-before-e-i.5",
@@ -7219,7 +7219,7 @@
           "exEn": "The cat looks at me.",
           "blank": "gatto",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "c-g-before-e-i.6",
@@ -7230,7 +7230,7 @@
           "exEn": "The cheetah runs fast.",
           "blank": "ghepardo",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "c-g-before-e-i.7",
@@ -7241,7 +7241,7 @@
           "exEn": "My friends are dancing.",
           "blank": "amiche",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "c-g-before-e-i.8",
@@ -7252,7 +7252,7 @@
           "exEn": "I'd like some ice.",
           "blank": "ghiaccio",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "c-g-before-e-i.9",
@@ -7263,7 +7263,7 @@
           "exEn": "I say hi to him.",
           "blank": "ciao",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "c-g-before-e-i.10",
@@ -7274,7 +7274,7 @@
           "exEn": "I'm wearing a light jacket.",
           "blank": "giacca",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -7359,7 +7359,7 @@
           "exEn": "My son sings.",
           "blank": "Mio figlio",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "gli-gn-sc-digraphs.2",
@@ -7370,7 +7370,7 @@
           "exEn": "A leaf falls.",
           "blank": "foglia",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "gli-gn-sc-digraphs.3",
@@ -7381,7 +7381,7 @@
           "exEn": "I'm going to the bathroom.",
           "blank": "bagno",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "gli-gn-sc-digraphs.4",
@@ -7392,7 +7392,7 @@
           "exEn": "I remember a dream.",
           "blank": "sogno",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "gli-gn-sc-digraphs.5",
@@ -7403,7 +7403,7 @@
           "exEn": "The fish swims.",
           "blank": "pesce",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "gli-gn-sc-digraphs.6",
@@ -7414,7 +7414,7 @@
           "exEn": "The scene is short.",
           "blank": "scena",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "gli-gn-sc-digraphs.7",
@@ -7425,7 +7425,7 @@
           "exEn": "I go into school.",
           "blank": "scuola",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "gli-gn-sc-digraphs.8",
@@ -7436,7 +7436,7 @@
           "exEn": "I'm wearing a scarf.",
           "blank": "sciarpa",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "gli-gn-sc-digraphs.9",
@@ -7447,7 +7447,7 @@
           "exEn": "There's a spider in the house.",
           "blank": "ragno",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "gli-gn-sc-digraphs.10",
@@ -7458,7 +7458,7 @@
           "exEn": "I use a little garlic.",
           "blank": "aglio",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -7631,7 +7631,7 @@
           "exEn": "I put everything on the table.",
           "blank": "tavolo",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "stress-and-written-accents.10",
@@ -7642,7 +7642,7 @@
           "exEn": "I answer the phone.",
           "blank": "telefono",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -7727,7 +7727,7 @@
           "exEn": "Bari begins with B.",
           "blank": "bi",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.2",
@@ -7738,7 +7738,7 @@
           "exEn": "The first letter of Como is called C.",
           "blank": "ci",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.3",
@@ -7749,7 +7749,7 @@
           "exEn": "The first letter of ho is H.",
           "blank": "acca",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.4",
@@ -7760,7 +7760,7 @@
           "exEn": "Genoa begins with G.",
           "blank": "gi",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.5",
@@ -7771,7 +7771,7 @@
           "exEn": "Florence begins with F.",
           "blank": "effe",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.6",
@@ -7782,7 +7782,7 @@
           "exEn": "There is an L in Lima.",
           "blank": "elle",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.7",
@@ -7793,7 +7793,7 @@
           "exEn": "Milan begins with M.",
           "blank": "emme",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.8",
@@ -7804,7 +7804,7 @@
           "exEn": "Naples begins with N.",
           "blank": "enne",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.9",
@@ -7815,7 +7815,7 @@
           "exEn": "Rome begins with R.",
           "blank": "erre",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.10",
@@ -7826,7 +7826,7 @@
           "exEn": "Rossi is spelled with double S.",
           "blank": "doppia esse",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -7911,7 +7911,7 @@
           "exEn": "Are you coming tomorrow?",
           "blank": "Vieni",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.2",
@@ -7922,7 +7922,7 @@
           "exEn": "You're coming tomorrow.",
           "blank": "Vieni",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.3",
@@ -7933,7 +7933,7 @@
           "exEn": "Is it here?",
           "blank": "È",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.4",
@@ -7944,7 +7944,7 @@
           "exEn": "It's here.",
           "blank": "È",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.5",
@@ -7955,7 +7955,7 @@
           "exEn": "Do you have time?",
           "blank": "Hai",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.6",
@@ -7966,7 +7966,7 @@
           "exEn": "We have time.",
           "blank": "Abbiamo",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.7",
@@ -7977,7 +7977,7 @@
           "exEn": "Are you all leaving now?",
           "blank": "Partite",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.8",
@@ -7988,7 +7988,7 @@
           "exEn": "Is the train leaving?",
           "blank": "parte",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.9",
@@ -7999,7 +7999,7 @@
           "exEn": "Is the door open?",
           "blank": "aperta",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.10",
@@ -8010,7 +8010,7 @@
           "exEn": "The door is open.",
           "blank": "aperta",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -8095,7 +8095,7 @@
           "exEn": "I'm eating a pear.",
           "blank": "pera",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-tap-and-trill.2",
@@ -8106,7 +8106,7 @@
           "exEn": "I'm going for a bike ride.",
           "blank": "giro in bici",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-tap-and-trill.3",
@@ -8117,7 +8117,7 @@
           "exEn": "I can see the tower from home.",
           "blank": "la torre",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-tap-and-trill.4",
@@ -8128,7 +8128,7 @@
           "exEn": "I like running in the morning.",
           "blank": "correre",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-tap-and-trill.5",
@@ -8139,7 +8139,7 @@
           "exEn": "There's some soil on the floor.",
           "blank": "terra",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-tap-and-trill.6",
@@ -8150,7 +8150,7 @@
           "exEn": "The sea is calm.",
           "blank": "mare",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-tap-and-trill.7",
@@ -8161,7 +8161,7 @@
           "exEn": "There's a beer on the table.",
           "blank": "birra",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-tap-and-trill.8",
@@ -8172,7 +8172,7 @@
           "exEn": "I see the red cart.",
           "blank": "il carro rosso",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-tap-and-trill.9",
@@ -8183,7 +8183,7 @@
           "exEn": "She's a dear friend.",
           "blank": "cara",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-tap-and-trill.10",
@@ -8194,7 +8194,7 @@
           "exEn": "The key is made of iron.",
           "blank": "ferro",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -16374,7 +16374,7 @@
           "exEn": "The bread is still warm.",
           "blank": "pane",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "voiceless-stops-unaspirated.2",
@@ -16385,7 +16385,7 @@
           "exEn": "Are you ready for tea?",
           "blank": "tè",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "voiceless-stops-unaspirated.3",
@@ -16396,7 +16396,7 @@
           "exEn": "The dog runs towards me.",
           "blank": "cane",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "voiceless-stops-unaspirated.4",
@@ -16407,7 +16407,7 @@
           "exEn": "Paolo opens the door.",
           "blank": "Paolo",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "voiceless-stops-unaspirated.5",
@@ -16418,7 +16418,7 @@
           "exEn": "The roof is wet today.",
           "blank": "tetto",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "voiceless-stops-unaspirated.6",
@@ -16429,7 +16429,7 @@
           "exEn": "I'll have a coffee before the trip.",
           "blank": "caffè",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "voiceless-stops-unaspirated.7",
@@ -16440,7 +16440,7 @@
           "exEn": "Tighten the nut with your hand.",
           "blank": "dado",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "voiceless-stops-unaspirated.8",
@@ -16451,7 +16451,7 @@
           "exEn": "The cake is for your mother.",
           "blank": "torta",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "voiceless-stops-unaspirated.9",
@@ -16462,7 +16462,7 @@
           "exEn": "The parcel is for the neighbour.",
           "blank": "pacco",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "voiceless-stops-unaspirated.10",
@@ -16473,7 +16473,7 @@
           "exEn": "I put everything in the blue bag.",
           "blank": "tutto",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [

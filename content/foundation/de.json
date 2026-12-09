@@ -7126,7 +7126,7 @@
           "exEn": "We offer help.",
           "blank": "bieten",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "vowel-length.2",
@@ -7137,7 +7137,7 @@
           "exEn": "We ask for help.",
           "blank": "bitten",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "vowel-length.3",
@@ -7148,7 +7148,7 @@
           "exEn": "The rent is going up.",
           "blank": "Miete",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "vowel-length.4",
@@ -7159,7 +7159,7 @@
           "exEn": "The middle is red.",
           "blank": "Mitte",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "vowel-length.5",
@@ -7170,7 +7170,7 @@
           "exEn": "Those are good ovens.",
           "blank": "Öfen",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "vowel-length.6",
@@ -7181,7 +7181,7 @@
           "exEn": "The windows are open.",
           "blank": "offen",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "vowel-length.7",
@@ -7192,7 +7192,7 @@
           "exEn": "The state builds schools.",
           "blank": "Staat",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "vowel-length.8",
@@ -7203,7 +7203,7 @@
           "exEn": "The city is small.",
           "blank": "Stadt",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "vowel-length.9",
@@ -7214,7 +7214,7 @@
           "exEn": "The bed is on the left.",
           "blank": "Bett",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "vowel-length.10",
@@ -7225,7 +7225,7 @@
           "exEn": "The flower bed has flowers.",
           "blank": "Beet",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -7310,7 +7310,7 @@
           "exEn": "The garden is beautiful.",
           "blank": "schön",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "umlauts.2",
@@ -7321,7 +7321,7 @@
           "exEn": "He is already there.",
           "blank": "schon",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "umlauts.3",
@@ -7332,7 +7332,7 @@
           "exEn": "The door opens.",
           "blank": "Tür",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "umlauts.4",
@@ -7343,7 +7343,7 @@
           "exEn": "The animal drinks water.",
           "blank": "Tier",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "umlauts.5",
@@ -7354,7 +7354,7 @@
           "exEn": "The mothers are talking to each other.",
           "blank": "Mütter",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "umlauts.6",
@@ -7365,7 +7365,7 @@
           "exEn": "A bear is sleeping here.",
           "blank": "Bär",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "umlauts.7",
@@ -7376,7 +7376,7 @@
           "exEn": "Birds are flying in the sky.",
           "blank": "Vögel",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "umlauts.8",
@@ -7387,7 +7387,7 @@
           "exEn": "The girl is playing in the sand.",
           "blank": "Mädchen",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "umlauts.9",
@@ -7398,7 +7398,7 @@
           "exEn": "You run to the bus.",
           "blank": "läufst",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "umlauts.10",
@@ -7409,7 +7409,7 @@
           "exEn": "It is quiet in the office.",
           "blank": "Büro",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -7494,7 +7494,7 @@
           "exEn": "That is me.",
           "blank": "ich",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "ich-and-ach-sounds.2",
@@ -7505,7 +7505,7 @@
           "exEn": "The stream is cold.",
           "blank": "Bach",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "ich-and-ach-sounds.3",
@@ -7516,7 +7516,7 @@
           "exEn": "The king is coming.",
           "blank": "König",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "ich-and-ach-sounds.4",
@@ -7527,7 +7527,7 @@
           "exEn": "The light is bright.",
           "blank": "Licht",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "ich-and-ach-sounds.5",
@@ -7538,7 +7538,7 @@
           "exEn": "I'm looking for my cloth.",
           "blank": "Tuch",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "ich-and-ach-sounds.6",
@@ -7549,7 +7549,7 @@
           "exEn": "There is a hole in the fence.",
           "blank": "Loch",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "ich-and-ach-sounds.7",
@@ -7560,7 +7560,7 @@
           "exEn": "That applies to us too.",
           "blank": "auch",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "ich-and-ach-sounds.8",
@@ -7571,7 +7571,7 @@
           "exEn": "The books are heavy.",
           "blank": "Bücher",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "ich-and-ach-sounds.9",
@@ -7582,7 +7582,7 @@
           "exEn": "It is important to me.",
           "blank": "wichtig",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "ich-and-ach-sounds.10",
@@ -7593,7 +7593,7 @@
           "exEn": "The day was long.",
           "blank": "Tag",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -7678,7 +7678,7 @@
           "exEn": "The bike is new.",
           "blank": "Rad",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-devoicing.2",
@@ -7689,7 +7689,7 @@
           "exEn": "The wheels are new.",
           "blank": "Räder",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-devoicing.3",
@@ -7700,7 +7700,7 @@
           "exEn": "Give me some advice.",
           "blank": "Rat",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-devoicing.4",
@@ -7711,7 +7711,7 @@
           "exEn": "The dog is barking.",
           "blank": "Hund",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-devoicing.5",
@@ -7722,7 +7722,7 @@
           "exEn": "Two dogs run away.",
           "blank": "Hunde",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-devoicing.6",
@@ -7733,7 +7733,7 @@
           "exEn": "In May the day gets longer.",
           "blank": "Tag",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-devoicing.7",
@@ -7744,7 +7744,7 @@
           "exEn": "Two days remain.",
           "blank": "Tage",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-devoicing.8",
@@ -7755,7 +7755,7 @@
           "exEn": "A thief ran away.",
           "blank": "Dieb",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-devoicing.9",
@@ -7766,7 +7766,7 @@
           "exEn": "The thieves are gone.",
           "blank": "Diebe",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-devoicing.10",
@@ -7777,7 +7777,7 @@
           "exEn": "The song is short.",
           "blank": "Lied",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -7862,7 +7862,7 @@
           "exEn": "Red is my favorite color.",
           "blank": "Rot",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "uvular-and-vocalised-r.2",
@@ -7873,7 +7873,7 @@
           "exEn": "The teacher is coming later.",
           "blank": "Lehrer",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "uvular-and-vocalised-r.3",
@@ -7884,7 +7884,7 @@
           "exEn": "We are sitting by the gate.",
           "blank": "Tor",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "uvular-and-vocalised-r.4",
@@ -7895,7 +7895,7 @@
           "exEn": "The rain is stopping.",
           "blank": "Regen",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "uvular-and-vocalised-r.5",
@@ -7906,7 +7906,7 @@
           "exEn": "The brother is tired.",
           "blank": "Bruder",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "uvular-and-vocalised-r.6",
@@ -7917,7 +7917,7 @@
           "exEn": "My ear hurts.",
           "blank": "Ohr",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "uvular-and-vocalised-r.7",
@@ -7928,7 +7928,7 @@
           "exEn": "We need butter.",
           "blank": "Butter",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "uvular-and-vocalised-r.8",
@@ -7939,7 +7939,7 @@
           "exEn": "Put the cup down here.",
           "blank": "hier",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "uvular-and-vocalised-r.9",
@@ -7950,7 +7950,7 @@
           "exEn": "The rose is yellow.",
           "blank": "Rose",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "uvular-and-vocalised-r.10",
@@ -7961,7 +7961,7 @@
           "exEn": "The knife is sharp.",
           "blank": "Messer",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -8046,7 +8046,7 @@
           "exEn": "The wine is red.",
           "blank": "Wein",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "sound-spelling-patterns.2",
@@ -8057,7 +8057,7 @@
           "exEn": "We live in Vienna.",
           "blank": "Wien",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "sound-spelling-patterns.3",
@@ -8068,7 +8068,7 @@
           "exEn": "The game is starting.",
           "blank": "Spiel",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "sound-spelling-patterns.4",
@@ -8079,7 +8079,7 @@
           "exEn": "The stone is gray.",
           "blank": "Stein",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "sound-spelling-patterns.5",
@@ -8090,7 +8090,7 @@
           "exEn": "School is over.",
           "blank": "Schule",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "sound-spelling-patterns.6",
@@ -8101,7 +8101,7 @@
           "exEn": "The train is full.",
           "blank": "Zug",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "sound-spelling-patterns.7",
@@ -8112,7 +8112,7 @@
           "exEn": "The water is hot.",
           "blank": "Wasser",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "sound-spelling-patterns.8",
@@ -8123,7 +8123,7 @@
           "exEn": "My father is laughing.",
           "blank": "Vater",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "sound-spelling-patterns.9",
@@ -8134,7 +8134,7 @@
           "exEn": "The boy is here.",
           "blank": "Junge",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "sound-spelling-patterns.10",
@@ -8145,7 +8145,7 @@
           "exEn": "The spring is clear.",
           "blank": "Quelle",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -8230,7 +8230,7 @@
           "exEn": "The mother is reading.",
           "blank": "Mutter",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "word-stress-first-syllable.2",
@@ -8241,7 +8241,7 @@
           "exEn": "We have to get up early.",
           "blank": "aufstehen",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "word-stress-first-syllable.3",
@@ -8252,7 +8252,7 @@
           "exEn": "We are visiting our grandma.",
           "blank": "besuchen",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "word-stress-first-syllable.4",
@@ -8263,7 +8263,7 @@
           "exEn": "The apple is sour.",
           "blank": "Apfel",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "word-stress-first-syllable.5",
@@ -8274,7 +8274,7 @@
           "exEn": "I want to go shopping.",
           "blank": "einkaufen",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "word-stress-first-syllable.6",
@@ -8285,7 +8285,7 @@
           "exEn": "I understand the question.",
           "blank": "verstehe",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "word-stress-first-syllable.7",
@@ -8296,7 +8296,7 @@
           "exEn": "We are going to the bakery.",
           "blank": "Bäckerei",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "word-stress-first-syllable.8",
@@ -8307,7 +8307,7 @@
           "exEn": "This is my family.",
           "blank": "Familie",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "word-stress-first-syllable.9",
@@ -8318,7 +8318,7 @@
           "exEn": "She wants to study at university.",
           "blank": "studieren",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "word-stress-first-syllable.10",
@@ -8329,7 +8329,7 @@
           "exEn": "The newspaper is lying here.",
           "blank": "Zeitung",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -8414,7 +8414,7 @@
           "exEn": "My name begins with the letter J.",
           "blank": "Jott",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.2",
@@ -8425,7 +8425,7 @@
           "exEn": "The last letter is Z.",
           "blank": "Zett",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.3",
@@ -8436,7 +8436,7 @@
           "exEn": "We spell the name with W.",
           "blank": "We",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.4",
@@ -8447,7 +8447,7 @@
           "exEn": "The code ends with V.",
           "blank": "Vau",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.5",
@@ -8458,7 +8458,7 @@
           "exEn": "The place name starts with Ö.",
           "blank": "Ö",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.6",
@@ -8469,7 +8469,7 @@
           "exEn": "My last name contains a Ü.",
           "blank": "Ü",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.7",
@@ -8480,7 +8480,7 @@
           "exEn": "Please write an Ä.",
           "blank": "Ä",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.8",
@@ -8491,7 +8491,7 @@
           "exEn": "A dot comes after the name.",
           "blank": "Punkt",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.9",
@@ -8502,7 +8502,7 @@
           "exEn": "There is a hyphen here.",
           "blank": "Bindestrich",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "alphabet-and-spelling-aloud.10",
@@ -8513,7 +8513,7 @@
           "exEn": "Here Straße is written with an Eszett.",
           "blank": "Eszett",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -8598,7 +8598,7 @@
           "exEn": "Are you coming tomorrow?",
           "blank": "Kommst",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.2",
@@ -8609,7 +8609,7 @@
           "exEn": "When are you coming tomorrow?",
           "blank": "Wann",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.3",
@@ -8620,7 +8620,7 @@
           "exEn": "You're coming tomorrow?",
           "blank": "morgen",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.4",
@@ -8631,7 +8631,7 @@
           "exEn": "Do you have time today?",
           "blank": "Hast",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.5",
@@ -8642,7 +8642,7 @@
           "exEn": "Where does your father work?",
           "blank": "Wo",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.6",
@@ -8653,7 +8653,7 @@
           "exEn": "You live here?",
           "blank": "hier",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.7",
@@ -8664,7 +8664,7 @@
           "exEn": "Is the seat still free?",
           "blank": "Ist",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.8",
@@ -8675,7 +8675,7 @@
           "exEn": "Who is bringing the cake?",
           "blank": "Wer",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.9",
@@ -8686,7 +8686,7 @@
           "exEn": "That's your bike?",
           "blank": "dein",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.10",
@@ -8697,7 +8697,7 @@
           "exEn": "How is your mother?",
           "blank": "Wie",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -15864,7 +15864,7 @@
           "exEn": "She is eating an egg.",
           "blank": "Ei",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "glottal-stop-onsets.2",
@@ -15875,7 +15875,7 @@
           "exEn": "We wait at the entrance.",
           "blank": "Eingang",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "glottal-stop-onsets.3",
@@ -15886,7 +15886,7 @@
           "exEn": "The fried egg is ready.",
           "blank": "Spiegelei",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "glottal-stop-onsets.4",
@@ -15897,7 +15897,7 @@
           "exEn": "The bucket is full.",
           "blank": "Eimer",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "glottal-stop-onsets.5",
@@ -15908,7 +15908,7 @@
           "exEn": "A car stops outside the door.",
           "blank": "Auto",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "glottal-stop-onsets.6",
@@ -15919,7 +15919,7 @@
           "exEn": "Please pay attention to the sign.",
           "blank": "beachten",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "glottal-stop-onsets.7",
@@ -15930,7 +15930,7 @@
           "exEn": "We want to end the game.",
           "blank": "beenden",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "glottal-stop-onsets.8",
@@ -15941,7 +15941,7 @@
           "exEn": "The theater opens soon.",
           "blank": "Theater",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "glottal-stop-onsets.9",
@@ -15952,7 +15952,7 @@
           "exEn": "A red apple is lying here.",
           "blank": "Apfel",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "glottal-stop-onsets.10",
@@ -15963,7 +15963,7 @@
           "exEn": "That is our evening meal.",
           "blank": "Abendessen",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -16048,7 +16048,7 @@
           "exEn": "Say “please” to the guest.",
           "blank": "bitte",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "schwa-and-reduced-endings.2",
@@ -16059,7 +16059,7 @@
           "exEn": "We ask for quiet.",
           "blank": "bitten",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "schwa-and-reduced-endings.3",
@@ -16070,7 +16070,7 @@
           "exEn": "The tea is bitter.",
           "blank": "bitter",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "schwa-and-reduced-endings.4",
@@ -16081,7 +16081,7 @@
           "exEn": "The cup is empty.",
           "blank": "Tasse",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "schwa-and-reduced-endings.5",
@@ -16092,7 +16092,7 @@
           "exEn": "There are cups on the table.",
           "blank": "Tassen",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "schwa-and-reduced-endings.6",
@@ -16103,7 +16103,7 @@
           "exEn": "I live alone.",
           "blank": "wohne",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "schwa-and-reduced-endings.7",
@@ -16114,7 +16114,7 @@
           "exEn": "The guests are staying here.",
           "blank": "wohnen",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "schwa-and-reduced-endings.8",
@@ -16125,7 +16125,7 @@
           "exEn": "The water is running.",
           "blank": "Wasser",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "schwa-and-reduced-endings.9",
@@ -16136,7 +16136,7 @@
           "exEn": "The red flower smells pleasant.",
           "blank": "Blume",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "schwa-and-reduced-endings.10",
@@ -16147,7 +16147,7 @@
           "exEn": "He carries the bags.",
           "blank": "Taschen",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -16232,7 +16232,7 @@
           "exEn": "The path is narrow.",
           "blank": "Pfad",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "affricates-and-clusters.2",
@@ -16243,7 +16243,7 @@
           "exEn": "There is still enough time.",
           "blank": "Zeit",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "affricates-and-clusters.3",
@@ -16254,7 +16254,7 @@
           "exEn": "The cat sleeps outside.",
           "blank": "Katze",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "affricates-and-clusters.4",
@@ -16265,7 +16265,7 @@
           "exEn": "A horse sets off running.",
           "blank": "Pferd",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "affricates-and-clusters.5",
@@ -16276,7 +16276,7 @@
           "exEn": "The plant needs light.",
           "blank": "Pflanze",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "affricates-and-clusters.6",
@@ -16287,7 +16287,7 @@
           "exEn": "The seat is occupied.",
           "blank": "Platz",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "affricates-and-clusters.7",
@@ -16298,7 +16298,7 @@
           "exEn": "It often rains in autumn.",
           "blank": "Herbst",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "affricates-and-clusters.8",
@@ -16311,7 +16311,7 @@
           "alts": [
             "Strasse"
           ],
-          "testable": true
+          "testable": false
         },
         {
           "id": "affricates-and-clusters.9",
@@ -16322,7 +16322,7 @@
           "exEn": "The beach is empty.",
           "blank": "Strand",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "affricates-and-clusters.10",
@@ -16333,7 +16333,7 @@
           "exEn": "The head no longer hurts.",
           "blank": "Kopf",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -16442,7 +16442,7 @@
           "exEn": "In Switzerland people write Strasse.",
           "blank": "Strasse",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "s-sounds.4",
@@ -16490,7 +16490,7 @@
           "exEn": "The sun is already gone.",
           "blank": "Sonne",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "s-sounds.8",
@@ -16610,7 +16610,7 @@
           "exEn": "The checkout is occupied.",
           "blank": "Kasse",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "aspirated-fortis-plosives.2",
@@ -16621,7 +16621,7 @@
           "exEn": "The alley is narrow.",
           "blank": "Gasse",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "aspirated-fortis-plosives.3",
@@ -16632,7 +16632,7 @@
           "exEn": "A pair of shoes costs a lot.",
           "blank": "Paar",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "aspirated-fortis-plosives.4",
@@ -16643,7 +16643,7 @@
           "exEn": "The bar is closed.",
           "blank": "Bar",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "aspirated-fortis-plosives.5",
@@ -16654,7 +16654,7 @@
           "exEn": "The tank is empty.",
           "blank": "Tank",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "aspirated-fortis-plosives.6",
@@ -16665,7 +16665,7 @@
           "exEn": "Thank you very much once again.",
           "blank": "Dank",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "aspirated-fortis-plosives.7",
@@ -16676,7 +16676,7 @@
           "exEn": "The ticket is valid.",
           "blank": "Karte",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "aspirated-fortis-plosives.8",
@@ -16687,7 +16687,7 @@
           "exEn": "The tea has gone cold.",
           "blank": "Tee",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "aspirated-fortis-plosives.9",
@@ -16698,7 +16698,7 @@
           "exEn": "There is rice in the tin.",
           "blank": "Dose",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "aspirated-fortis-plosives.10",
@@ -16709,7 +16709,7 @@
           "exEn": "The parcel is outside the door.",
           "blank": "Paket",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [

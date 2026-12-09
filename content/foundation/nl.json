@@ -7393,7 +7393,7 @@
           "ex": "Het geld is op.",
           "exEn": "The money is gone.",
           "blank": "geld",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7404,7 +7404,7 @@
           "ex": "Mijn hand is koud.",
           "exEn": "My hand is cold.",
           "blank": "hand",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7415,7 +7415,7 @@
           "ex": "Mijn jas is te lang.",
           "exEn": "My coat is too long.",
           "blank": "lang",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7426,7 +7426,7 @@
           "ex": "Het licht blijft aan.",
           "exEn": "The light stays on.",
           "blank": "licht",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7437,7 +7437,7 @@
           "ex": "Ik ga straks naar het werk.",
           "exEn": "I am going to work soon.",
           "blank": "ga",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7448,7 +7448,7 @@
           "ex": "De lach klinkt hard.",
           "exEn": "The laugh sounds loud.",
           "blank": "lach",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7459,7 +7459,7 @@
           "ex": "Hij loopt graag.",
           "exEn": "He enjoys walking.",
           "blank": "graag",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7470,7 +7470,7 @@
           "ex": "De gang is donker.",
           "exEn": "The hallway is dark.",
           "blank": "gang",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7481,7 +7481,7 @@
           "ex": "Ik hoor de regen.",
           "exEn": "I hear the rain.",
           "blank": "hoor",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7492,7 +7492,7 @@
           "ex": "Ze koopt groen papier.",
           "exEn": "She buys green paper.",
           "blank": "groen",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -7577,7 +7577,7 @@
           "ex": "Het huis is leeg.",
           "exEn": "The house is empty.",
           "blank": "huis",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7588,7 +7588,7 @@
           "ex": "Mijn neus is koud.",
           "exEn": "My nose is cold.",
           "blank": "neus",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7599,7 +7599,7 @@
           "ex": "Het ei is vers.",
           "exEn": "The egg is fresh.",
           "blank": "ei",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7610,7 +7610,7 @@
           "ex": "Het ijs smelt.",
           "exEn": "The ice is melting.",
           "blank": "ijs",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7621,7 +7621,7 @@
           "ex": "Ik koop een boek.",
           "exEn": "I buy a book.",
           "blank": "boek",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7632,7 +7632,7 @@
           "ex": "De fiets staat klaar.",
           "exEn": "The bike is ready.",
           "blank": "fiets",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7643,7 +7643,7 @@
           "ex": "Mijn jas is blauw.",
           "exEn": "My coat is blue.",
           "blank": "blauw",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7654,7 +7654,7 @@
           "ex": "Het hout is droog.",
           "exEn": "The wood is dry.",
           "blank": "hout",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7665,7 +7665,7 @@
           "ex": "Dit tuig past goed.",
           "exEn": "This harness fits well.",
           "blank": "tuig",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7676,7 +7676,7 @@
           "ex": "De deur valt dicht.",
           "exEn": "The door swings shut.",
           "blank": "deur",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -7761,7 +7761,7 @@
           "ex": "We lopen samen.",
           "exEn": "We walk together.",
           "blank": "lopen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7772,7 +7772,7 @@
           "ex": "Ik koop een appel.",
           "exEn": "I buy an apple.",
           "blank": "een",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7783,7 +7783,7 @@
           "ex": "Één kaart is genoeg.",
           "exEn": "One ticket is enough.",
           "blank": "Één",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7794,7 +7794,7 @@
           "ex": "De tafel is vrij.",
           "exEn": "The table is free.",
           "blank": "tafel",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7805,7 +7805,7 @@
           "ex": "We werken vandaag.",
           "exEn": "We're working today.",
           "blank": "werken",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7816,7 +7816,7 @@
           "ex": "Die bomen groeien snel.",
           "exEn": "Those trees grow fast.",
           "blank": "bomen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7827,7 +7827,7 @@
           "ex": "Het is mogelijk.",
           "exEn": "It is possible.",
           "blank": "mogelijk",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7838,7 +7838,7 @@
           "ex": "We wonen dichtbij.",
           "exEn": "We live nearby.",
           "blank": "wonen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7849,7 +7849,7 @@
           "ex": "Het water is koud.",
           "exEn": "The water is cold.",
           "blank": "water",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7860,7 +7860,7 @@
           "ex": "Haar sleutel is weg.",
           "exEn": "Her key is gone.",
           "blank": "sleutel",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -7945,7 +7945,7 @@
           "ex": "De reis duurt lang.",
           "exEn": "The trip takes a long time.",
           "blank": "reis",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7956,7 +7956,7 @@
           "ex": "Deze peer is rijp.",
           "exEn": "This pear is ripe.",
           "blank": "peer",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7967,7 +7967,7 @@
           "ex": "Het raam is vies.",
           "exEn": "The window is dirty.",
           "blank": "raam",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7978,7 +7978,7 @@
           "ex": "Het roer is stuk.",
           "exEn": "The rudder is broken.",
           "blank": "roer",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -7989,7 +7989,7 @@
           "ex": "De jas is roze.",
           "exEn": "The coat is pink.",
           "blank": "roze",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8000,7 +8000,7 @@
           "ex": "We gaan naar buiten.",
           "exEn": "We are going outside.",
           "blank": "buiten",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8011,7 +8011,7 @@
           "ex": "Ik ruik brood.",
           "exEn": "I smell bread.",
           "blank": "ruik",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8022,7 +8022,7 @@
           "ex": "Het dorp ligt aan zee.",
           "exEn": "The village is by the sea.",
           "blank": "dorp",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8033,7 +8033,7 @@
           "ex": "Hij neemt de trap.",
           "exEn": "He takes the stairs.",
           "blank": "trap",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8044,7 +8044,7 @@
           "ex": "De deur is zwaar.",
           "exEn": "The door is heavy.",
           "blank": "deur",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -8129,7 +8129,7 @@
           "ex": "De vis zwemt weg.",
           "exEn": "The fish swims away.",
           "blank": "vis",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8140,7 +8140,7 @@
           "ex": "De fles is leeg.",
           "exEn": "The bottle is empty.",
           "blank": "fles",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8151,7 +8151,7 @@
           "ex": "De zon is fel.",
           "exEn": "The sun is bright.",
           "blank": "zon",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8162,7 +8162,7 @@
           "ex": "Ik weet het antwoord.",
           "exEn": "I know the answer.",
           "blank": "weet",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8173,7 +8173,7 @@
           "ex": "De soep kookt.",
           "exEn": "The soup is boiling.",
           "blank": "soep",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8184,7 +8184,7 @@
           "ex": "Het water stroomt.",
           "exEn": "The water flows.",
           "blank": "water",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8195,7 +8195,7 @@
           "ex": "De vogel zingt.",
           "exEn": "The bird is singing.",
           "blank": "vogel",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8206,7 +8206,7 @@
           "ex": "Het zand is heet.",
           "exEn": "The sand is hot.",
           "blank": "zand",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8217,7 +8217,7 @@
           "ex": "Het feest begint.",
           "exEn": "The party is starting.",
           "blank": "feest",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8228,7 +8228,7 @@
           "ex": "We wachten buiten.",
           "exEn": "We wait outside.",
           "blank": "wachten",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -8313,7 +8313,7 @@
           "ex": "De school is dicht.",
           "exEn": "The school is closed.",
           "blank": "school",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8324,7 +8324,7 @@
           "ex": "Hij schrijft een brief.",
           "exEn": "He writes a letter.",
           "blank": "schrijft",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8335,7 +8335,7 @@
           "ex": "Dat is praktisch.",
           "exEn": "That is practical.",
           "blank": "praktisch",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8346,7 +8346,7 @@
           "ex": "De straat is smal.",
           "exEn": "The street is narrow.",
           "blank": "straat",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8357,7 +8357,7 @@
           "ex": "Mijn schoen is nat.",
           "exEn": "My shoe is wet.",
           "blank": "schoen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8368,7 +8368,7 @@
           "ex": "Wij spelen op het strand.",
           "exEn": "We play on the beach.",
           "blank": "strand",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8379,7 +8379,7 @@
           "ex": "Het is logisch.",
           "exEn": "It makes sense.",
           "blank": "logisch",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8390,7 +8390,7 @@
           "ex": "De schaar ligt hier.",
           "exEn": "The scissors are here.",
           "blank": "schaar",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8401,7 +8401,7 @@
           "ex": "Het schrift is dun.",
           "exEn": "The notebook is thin.",
           "blank": "schrift",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8412,7 +8412,7 @@
           "ex": "De lijn is strak.",
           "exEn": "The line is taut.",
           "blank": "strak",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -8497,7 +8497,7 @@
           "ex": "De hond slaapt.",
           "exEn": "The dog is sleeping.",
           "blank": "hond",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8508,7 +8508,7 @@
           "ex": "De honden blaffen.",
           "exEn": "The dogs bark.",
           "blank": "honden",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8519,7 +8519,7 @@
           "ex": "Mijn hart klopt snel.",
           "exEn": "My heart is beating fast.",
           "blank": "hart",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8530,7 +8530,7 @@
           "ex": "De steen is hard.",
           "exEn": "The stone is hard.",
           "blank": "hard",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8541,7 +8541,7 @@
           "ex": "Ik lees een woord.",
           "exEn": "I read a word.",
           "blank": "woord",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8552,7 +8552,7 @@
           "ex": "De woorden staan hier.",
           "exEn": "The words are written here.",
           "blank": "woorden",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8563,7 +8563,7 @@
           "ex": "De krab loopt weg.",
           "exEn": "The crab walks away.",
           "blank": "krab",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8574,7 +8574,7 @@
           "ex": "De krabben zitten in het zand.",
           "exEn": "The crabs are in the sand.",
           "blank": "krabben",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8585,7 +8585,7 @@
           "ex": "De stad is druk.",
           "exEn": "The city is busy.",
           "blank": "stad",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8596,7 +8596,7 @@
           "ex": "De steden zijn groot.",
           "exEn": "The cities are large.",
           "blank": "steden",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -8681,7 +8681,7 @@
           "ex": "Mijn naam begint met een bee.",
           "exEn": "My name starts with a B.",
           "blank": "bee",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8692,7 +8692,7 @@
           "ex": "De straatnaam bevat een zet.",
           "exEn": "The street name contains a Z.",
           "blank": "zet",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8703,7 +8703,7 @@
           "ex": "Ik bedoel de lange ij.",
           "exEn": "I mean the long ij.",
           "blank": "ij",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8714,7 +8714,7 @@
           "ex": "Na de naam komt een punt.",
           "exEn": "After the name comes a dot.",
           "blank": "punt",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8725,7 +8725,7 @@
           "ex": "Schrijf een streepje tussen de namen.",
           "exEn": "Put a hyphen between the names.",
           "blank": "streepje",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8736,7 +8736,7 @@
           "ex": "In mijn adres staat een apenstaartje.",
           "exEn": "My address contains an at sign.",
           "blank": "apenstaartje",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8747,7 +8747,7 @@
           "ex": "Dat schrijf je met een trema.",
           "exEn": "You write that with a diaeresis.",
           "blank": "trema",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8758,7 +8758,7 @@
           "ex": "Mag ik uw naam spellen?",
           "exEn": "May I spell your name?",
           "blank": "spellen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8769,7 +8769,7 @@
           "ex": "Zegt u de letters langzaam?",
           "exEn": "Could you say the letters slowly?",
           "blank": "langzaam",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8780,7 +8780,7 @@
           "ex": "Er staan twee essen in de naam.",
           "exEn": "There are two s letters in the name.",
           "blank": "essen",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -8865,7 +8865,7 @@
           "ex": "Kom je straks?",
           "exEn": "Are you coming later?",
           "blank": "Kom",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8876,7 +8876,7 @@
           "ex": "Wanneer kom je precies?",
           "exEn": "Exactly when are you coming?",
           "blank": "Wanneer",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8887,7 +8887,7 @@
           "ex": "Je komt straks?",
           "exEn": "You're coming later?",
           "blank": "straks",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8898,7 +8898,7 @@
           "ex": "Heb je nog melk?",
           "exEn": "Do you still have milk?",
           "blank": "Heb",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8909,7 +8909,7 @@
           "ex": "Waar werkt Sara?",
           "exEn": "Where does Sara work?",
           "blank": "Waar",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8920,7 +8920,7 @@
           "ex": "De trein is laat?",
           "exEn": "The train is late?",
           "blank": "laat",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8931,7 +8931,7 @@
           "ex": "Is de stoel vrij?",
           "exEn": "Is the chair free?",
           "blank": "Is",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8942,7 +8942,7 @@
           "ex": "Wie komt je halen?",
           "exEn": "Who is coming to pick you up?",
           "blank": "Wie",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8953,7 +8953,7 @@
           "ex": "Dat is jouw fiets?",
           "exEn": "That's your bike?",
           "blank": "fiets",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8964,7 +8964,7 @@
           "ex": "Hoe gaat het nu?",
           "exEn": "How are things now?",
           "blank": "Hoe",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -15101,7 +15101,7 @@
           "ex": "Ik ga haar opbellen.",
           "exEn": "I am going to call her.",
           "blank": "opbellen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15112,7 +15112,7 @@
           "ex": "Hij wil de rekening betalen.",
           "exEn": "He wants to pay the bill.",
           "blank": "betalen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15123,7 +15123,7 @@
           "ex": "Dit is een cadeau voor mijn zus.",
           "exEn": "This is a gift for my sister.",
           "blank": "cadeau",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15134,7 +15134,7 @@
           "ex": "Wil je de dozen inpakken?",
           "exEn": "Would you pack the boxes?",
           "blank": "inpakken",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15145,7 +15145,7 @@
           "ex": "Ik kan het verhaal vertellen.",
           "exEn": "I can tell the story.",
           "blank": "vertellen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15156,7 +15156,7 @@
           "ex": "Ze gaat morgen meedoen.",
           "exEn": "She is going to take part tomorrow.",
           "blank": "meedoen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15167,7 +15167,7 @@
           "ex": "Ik heb mijn sleutel terug.",
           "exEn": "I have my key back.",
           "blank": "sleutel",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15178,7 +15178,7 @@
           "ex": "We eten samen in het hotel.",
           "exEn": "We eat together at the hotel.",
           "blank": "hotel",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15189,7 +15189,7 @@
           "ex": "Ze wil haar tas ophalen.",
           "exEn": "She wants to collect her bag.",
           "blank": "ophalen",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15200,7 +15200,7 @@
           "ex": "Ik kan het niet goed begrijpen.",
           "exEn": "I cannot understand it well.",
           "blank": "begrijpen",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -15285,7 +15285,7 @@
           "ex": "Ik ben m'n sleutel kwijt.",
           "exEn": "I have lost my key.",
           "blank": "m'n",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15296,7 +15296,7 @@
           "ex": "Hij doet z'n jas dicht.",
           "exEn": "He fastens his coat.",
           "blank": "z'n",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15307,7 +15307,7 @@
           "ex": "Ze zoekt d'r tas.",
           "exEn": "She is looking for her bag.",
           "blank": "d'r",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15318,7 +15318,7 @@
           "ex": "Ik neem 'n kop koffie.",
           "exEn": "I will have a cup of coffee.",
           "blank": "'n",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15329,7 +15329,7 @@
           "ex": "'t Regent alweer.",
           "exEn": "It is raining again.",
           "blank": "'t",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15340,7 +15340,7 @@
           "ex": "We zijn bijna thuis.",
           "exEn": "We are almost home.",
           "blank": "We",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15351,7 +15351,7 @@
           "ex": "Morgen zie ik je weer.",
           "exEn": "I will see you again tomorrow.",
           "blank": "je",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15362,7 +15362,7 @@
           "ex": "Waar zijn de kinderen? Ze spelen buiten.",
           "exEn": "Where are the children? They are playing outside.",
           "blank": "Ze",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15373,7 +15373,7 @@
           "ex": "Dat is m'n broer bij de deur.",
           "exEn": "That is my brother by the door.",
           "blank": "m'n",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15384,7 +15384,7 @@
           "ex": "Ik zie z'n fiets nog buiten staan.",
           "exEn": "I can still see his bike outside.",
           "blank": "z'n",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -15469,7 +15469,7 @@
           "ex": "Ik eet kaas op brood.",
           "exEn": "I eat cheese on bread.",
           "blank": "op brood",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15480,7 +15480,7 @@
           "ex": "De zakdoek zit in mijn zak.",
           "exEn": "The handkerchief is in my pocket.",
           "blank": "zakdoek",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15491,7 +15491,7 @@
           "ex": "Er ligt sneeuw op de stoep.",
           "exEn": "There is snow on the pavement.",
           "blank": "op de",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15502,7 +15502,7 @@
           "ex": "Wij lopen langs de voetbalclub.",
           "exEn": "We walk past the football club.",
           "blank": "voetbalclub",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15513,7 +15513,7 @@
           "ex": "De postbode stopt bij ons huis.",
           "exEn": "The postal worker stops at our house.",
           "blank": "postbode",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15524,7 +15524,7 @@
           "ex": "De klapdeur valt dicht.",
           "exEn": "The swing door closes.",
           "blank": "klapdeur",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15535,7 +15535,7 @@
           "ex": "Ik wil dit boek ook bekijken.",
           "exEn": "I would also like to have a look at this book.",
           "blank": "ook bekijken",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15546,7 +15546,7 @@
           "ex": "De hoofddoek is blauw.",
           "exEn": "The headscarf is blue.",
           "blank": "hoofddoek",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15557,7 +15557,7 @@
           "ex": "De opdracht is voor morgen.",
           "exEn": "The assignment is for tomorrow.",
           "blank": "opdracht",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15568,7 +15568,7 @@
           "ex": "De bal ligt op tafel.",
           "exEn": "The ball is on the table.",
           "blank": "op tafel",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -15653,7 +15653,7 @@
           "ex": "De man draagt een jas.",
           "exEn": "The man is wearing a coat.",
           "blank": "man",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15664,7 +15664,7 @@
           "ex": "De maan staat boven het huis.",
           "exEn": "The moon is above the house.",
           "blank": "maan",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15675,7 +15675,7 @@
           "ex": "De buur komt eten.",
           "exEn": "The neighbour is coming to dinner.",
           "blank": "buur",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15686,7 +15686,7 @@
           "ex": "De boer melkt de koe.",
           "exEn": "The farmer milks the cow.",
           "blank": "boer",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15697,7 +15697,7 @@
           "ex": "De warme soep staat klaar.",
           "exEn": "The hot soup is ready.",
           "blank": "soep",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15708,7 +15708,7 @@
           "ex": "Na het fietsen is mijn neus rood.",
           "exEn": "After cycling my nose is red.",
           "blank": "neus",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15719,7 +15719,7 @@
           "ex": "Het hout ligt bij de haard.",
           "exEn": "The wood is by the fireplace.",
           "blank": "hout",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15730,7 +15730,7 @@
           "ex": "Mijn huid voelt droog aan.",
           "exEn": "My skin feels dry.",
           "blank": "huid",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15741,7 +15741,7 @@
           "ex": "De mus zit op de tak.",
           "exEn": "The sparrow is on the branch.",
           "blank": "mus",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -15752,7 +15752,7 @@
           "ex": "De muur is pas geverfd.",
           "exEn": "The wall has just been painted.",
           "blank": "muur",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],

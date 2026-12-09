@@ -56,6 +56,7 @@ struct FeedView: View {
 
     var body: some View {
         FeedScreen(store: store, home: home)
+            .id(store.feedActivationID)
     }
 }
 
@@ -106,18 +107,33 @@ private enum FeedPendingAction {
 /// one primed, the previous one), and a swipe only plays an already-loaded video.
 @MainActor
 private final class FeedPlayerCache {
-    let pool = YouTubePlayerPool.shared
+    private static weak var owner: FeedPlayerCache?
+    private static var poolGeneration: UUID?
+    private let pool = YouTubePlayerPool.shared
     private var meters: [String: FeedWatchMeter] = [:]
+
+    var ownsPool: Bool { Self.owner === self }
+
+    func claim(generation: UUID, onFailure: @escaping (String, PlaybackFailure, Bool) -> Void) {
+        if let previous = Self.poolGeneration, previous != generation { pool.resetFeedControllers() }
+        Self.poolGeneration = generation
+        Self.owner = self
+        pool.onFailure = { [weak self] itemID, failure, preloaded in
+            guard self?.ownsPool == true, Self.poolGeneration == generation else { return }
+            onFailure(itemID, failure, preloaded)
+        }
+    }
 
     /// The card's player, when the pool gave it one (read in the view body: the pool is
     /// observed, so a card re-renders when it gains or loses its player).
     func controller(for item: FeedItem) -> YouTubePlayerController? {
-        pool.controller(for: item.id)
+        ownsPool ? pool.controller(for: item.id) : nil
     }
 
     /// Hand the pool's players to the cards around `currentIndex`.
     func sync(_ model: FeedModel, currentIndex: Int) {
-        let wants = FeedPlayerPoolPlan.wanted(in: model.items, currentIndex: currentIndex)
+        guard ownsPool, Self.poolGeneration == model.playbackGeneration, model.isCurrentActivation else { return }
+        let wants = FeedPlayerPoolPlan.wanted(in: model.items, currentIndex: currentIndex, canMount: model.canMountPlayer)
         let nativeCaptions = Set(wants.compactMap { want -> String? in
             guard let item = model.item(id: want.id), model.needsPlayerCaptions(item) else { return nil }
             return item.id
@@ -125,9 +141,23 @@ private final class FeedPlayerCache {
         pool.sync(wants, items: model.items, nativeCaptions: nativeCaptions, language: model.language.code)
     }
 
-    func removeAll() {
-        pool.releaseAll()
+    func relinquish() {
         meters = [:]
+        guard ownsPool else { return }
+        pool.onFailure = nil
+        pool.releaseAll()
+        Self.owner = nil
+    }
+
+    func isPrimed(_ item: FeedItem) -> Bool { controller(for: item)?.isPrimed == true }
+
+    func pause(_ item: FeedItem) { controller(for: item)?.pause() }
+
+    func breakRun(_ id: String) { meters[id]?.breakRun() }
+
+    func resetAfterReconnect() {
+        guard ownsPool else { return }
+        pool.resetFeedControllers()
     }
 
     func forget(id: String) {
@@ -158,6 +188,7 @@ private struct FeedScreen: View {
     @State private var players = FeedPlayerCache()
     /// Swipe to first frame, for `playback_first_frame` (docs/unavailable-videos.md).
     @State private var firstFrame = FeedFirstFrameClock()
+    @State private var usefulPlaybackID: String?
     /// The page the scroll view is on.
     @State private var currentId: String?
     /// The card last reported as on screen (kept even if the feed drops it).
@@ -212,7 +243,27 @@ private struct FeedScreen: View {
 
     /// The card on screen may play: the feed is visible, the app is active and
     /// no home cover (Learn, Profile, a lesson) is over it.
-    private var screenActive: Bool { isVisible && scenePhase == .active && !(home?.isCovered ?? false) }
+    private var screenActive: Bool {
+        model.isCurrentActivation && isVisible && scenePhase == .active && !(home?.isCovered ?? false)
+    }
+
+    private var connectivity: FeedConnectivity { FeedConnectivityMonitor.shared.connectivity }
+
+    private var canPlayCurrent: Bool {
+        screenActive && !isOverlayPresented && !userPaused && connectivity != .offline
+    }
+
+    private var playbackDeadline: String? {
+        guard canPlayCurrent, let currentId, usefulPlaybackID != currentId,
+              model.item(id: currentId)?.kind.isVideo == true else { return nil }
+        return currentId
+    }
+
+    private var visibleItemID: String? {
+        guard screenActive, !isOverlayPresented, let currentId,
+              let item = model.item(id: currentId), !item.kind.isVideo || usefulPlaybackID == currentId else { return nil }
+        return currentId
+    }
 
     var body: some View {
         GeometryReader { geo in
@@ -224,14 +275,35 @@ private struct FeedScreen: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .task { await initialLoad() }
-        .onAppear { isVisible = true }
+        .task(id: playbackDeadline) { await recoverMissingFrame() }
+        .task(id: visibleItemID) { await measureImpression() }
+        .onAppear {
+            isVisible = true
+            claimPlayers()
+            preloadRetained()
+        }
         .onDisappear {
             isVisible = false
             stopWatching()
+            players.relinquish()
         }
         .onChange(of: currentId) { old, new in pageChanged(from: old, to: new) }
-        .onChange(of: currentId.flatMap { model.item(id: $0) }.map { model.needsPlayerCaptions($0) }) { _, _ in
+        .onChange(of: model.preparation) { _, _ in
             preloadRetained()
+            if let currentId, let item = model.item(id: currentId), model.preparationState(for: item) == .unavailable {
+                videoUnavailable(item: item, code: nil, preloaded: false)
+            }
+        }
+        .onChange(of: visibleItemID) { old, _ in
+            if let old, let item = model.item(id: old) {
+                model.cardVisibilityChanged(item, visibleShare: 0)
+            }
+        }
+        .onChange(of: canPlayCurrent) { _, canPlay in
+            if !canPlay { pausePlayback() }
+        }
+        .onChange(of: connectivity) { old, new in
+            if old == .offline, new != .offline, new != .unknown { reconnect() }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { stopWatching() }
@@ -320,11 +392,12 @@ private struct FeedScreen: View {
             model: model,
             controller: isCurrent && model.canMountPlayer(for: item) ? players.controller(for: item) : nil,
             shouldPlay: FeedPlayerPolicy.shouldPlay(isCurrent: isCurrent, screenVisible: screenActive,
-                                                    overlayPresented: isOverlayPresented, userPaused: userPaused),
+                                                    overlayPresented: isOverlayPresented,
+                                                    userPaused: userPaused || connectivity == .offline),
             isUserPaused: isCurrent && userPaused && item.kind.isVideo,
             savedKeys: savedKeys,
             insets: insets,
-            actions: cardActions
+            actions: cardActions(for: item, controller: players.controller(for: item))
         )
     }
 
@@ -488,8 +561,9 @@ private struct FeedScreen: View {
 
     // MARK: Card actions
 
-    private var cardActions: FeedCardActions {
-        FeedCardActions(
+    private func cardActions(for card: FeedItem, controller: YouTubePlayerController?) -> FeedCardActions {
+        let generation = model.playbackGeneration
+        return FeedCardActions(
             togglePause: { togglePause() },
             doubleTapLike: { item in
                 if FeedChromeRules.doubleTapLikes(isLiked: model.isLiked(item)) {
@@ -522,14 +596,22 @@ private struct FeedScreen: View {
                 if correct { Haptics.success() } else { Haptics.error() }
             },
             playbackChanged: { playing in
-                if playing {
+                guard acceptsPlayback(card, controller: controller, generation: generation) else { return }
+                if playing, canPlayCurrent, controller?.isPlaying == true, controller?.hasFrame == true {
                     model.playbackDidStart()
-                    firstFrameShown()
+                    if usefulPlaybackID != card.id {
+                        usefulPlaybackID = card.id
+                        model.cardPlaybackBecameUseful(card)
+                    }
+                    firstFrameShown(card)
                 } else {
                     model.playbackDidStop()
+                    players.breakRun(card.id)
                 }
             },
             timeSample: { id, time, playing in
+                guard canPlayCurrent, usefulPlaybackID == id,
+                      acceptsPlayback(card, controller: controller, generation: generation) else { return }
                 players.observe(id: id, time: time, isPlaying: playing)
             },
             answerMicro: { item, itemIndex, option in
@@ -601,15 +683,25 @@ private struct FeedScreen: View {
 
     // MARK: Events
 
-    private func initialLoad() async {
-        players.pool.onFailure = { cardId, failure, preloaded in
-            videoUnavailable(cardId: cardId, failure: failure, preloaded: preloaded)
+    private func claimPlayers() {
+        guard isVisible, model.isCurrentActivation else { return }
+        let generation = model.playbackGeneration
+        players.claim(generation: generation) { cardID, failure, preloaded in
+            guard model.acceptsPlayback(generation), isVisible, connectivity != .offline,
+                  let item = model.item(id: cardID), item.video?.videoId == failure.videoId else { return }
+            videoUnavailable(item: item, code: failure.code, preloaded: preloaded)
         }
+    }
+
+    private func initialLoad() async {
+        let generation = model.playbackGeneration
         await model.load()
+        guard model.acceptsPlayback(generation), !Task.isCancelled else { return }
         if currentId == nil, let first = model.items.first {
             currentId = first.id
         }
         await model.prepareAhead(currentIndex: currentIndex)
+        guard model.acceptsPlayback(generation), !Task.isCancelled else { return }
         preloadRetained()
     }
 
@@ -617,16 +709,15 @@ private struct FeedScreen: View {
     /// time, the new one counts as seen, far players go, and the model fetches
     /// and prepares ahead.
     private func pageChanged(from old: String?, to new: String?) {
+        guard model.isCurrentActivation else { return }
         model.playbackDidStop()
         userPaused = false
-        if let old {
-            players.pool.controller(for: old)?.pause()
-            let leaving = model.item(id: old) ?? (shownItem?.id == old ? shownItem : nil)
-            if let leaving {
-                model.cardDidDisappear(leaving, watchedSeconds: players.takeWatched(id: old))
-            }
+        if let old, let leaving = model.item(id: old) ?? (shownItem?.id == old ? shownItem : nil) {
+            players.pause(leaving)
+            model.cardDidDisappear(leaving, watchedSeconds: players.takeWatched(id: old))
         }
         shownItem = nil
+        usefulPlaybackID = nil
         firstFrame.cancel()
         guard let new, let item = model.item(id: new) else {
             preloadRetained()
@@ -634,14 +725,18 @@ private struct FeedScreen: View {
         }
         shownItem = item
         if item.kind.isVideo {
-            firstFrame.cardShown(item.id, at: Date(), preloaded: players.pool.isPrimed(item.id))
+            firstFrame.cardShown(item.id, at: Date(), preloaded: players.isPrimed(item))
         }
-        model.cardDidAppear(item)
+        model.cardDidAppear(item, awaitingFrame: item.kind.isVideo, initiallyVisible: screenActive && !isOverlayPresented)
         preloadRetained()
+        let generation = model.playbackGeneration
         let index = currentIndex
         Task {
+            guard model.acceptsPlayback(generation) else { return }
             await model.loadMoreIfNeeded(currentIndex: index)
-            await model.prepareAhead(currentIndex: index)
+            guard model.acceptsPlayback(generation), currentId == new else { return }
+            await model.prepareAhead(currentIndex: currentIndex)
+            guard model.acceptsPlayback(generation) else { return }
             preloadRetained()
         }
     }
@@ -649,14 +744,53 @@ private struct FeedScreen: View {
     /// Hand the pool's players to the cards around the one on screen (the next one is
     /// primed), before the lazy stack draws their pages.
     private func preloadRetained() {
+        guard isVisible, connectivity != .offline else { return }
         players.sync(model, currentIndex: currentIndex)
     }
 
+    private func acceptsPlayback(_ item: FeedItem, controller: YouTubePlayerController?, generation: UUID) -> Bool {
+        model.acceptsPlayback(generation) && currentId == item.id && controller != nil
+            && players.controller(for: item) === controller
+    }
+
     /// The card on screen started playing: how long the swipe waited for video.
-    private func firstFrameShown() {
-        guard let id = currentId, let item = model.item(id: id),
-              let measured = firstFrame.playing(id, at: Date()) else { return }
+    private func firstFrameShown(_ item: FeedItem) {
+        guard let measured = firstFrame.playing(item.id, at: Date()) else { return }
         model.playbackFirstFrame(item, milliseconds: measured.milliseconds, preloaded: measured.preloaded)
+    }
+
+    private func measureImpression() async {
+        let generation = model.playbackGeneration
+        guard let id = visibleItemID, let item = model.item(id: id) else { return }
+        model.cardVisibilityChanged(item, visibleShare: 1)
+        try? await Task.sleep(for: .milliseconds(Int(Tuning.feedImpressionMinMs)))
+        guard !Task.isCancelled, model.acceptsPlayback(generation), visibleItemID == id else { return }
+        model.cardVisibilityChanged(item, visibleShare: 1)
+    }
+
+    private func recoverMissingFrame() async {
+        let generation = model.playbackGeneration
+        guard let id = playbackDeadline else { return }
+        try? await Task.sleep(for: .milliseconds(Tuning.feedFirstFrameMaxMilliseconds))
+        guard !Task.isCancelled, model.acceptsPlayback(generation), playbackDeadline == id,
+              let item = model.item(id: id) else { return }
+        videoUnavailable(item: item, code: nil, preloaded: false)
+    }
+
+    private func reconnect() {
+        guard isVisible, model.isCurrentActivation else { return }
+        if (model.videoFailure == .offline || model.newsFailure == .offline),
+           !model.items.contains(where: { $0.kind.isContent }) {
+            refresh()
+            return
+        }
+        players.resetAfterReconnect()
+        preloadRetained()
+        let generation = model.playbackGeneration
+        Task {
+            await model.prepareAhead(currentIndex: currentIndex)
+            if model.acceptsPlayback(generation) { preloadRetained() }
+        }
     }
 
     /// A player refused its video (docs/unavailable-videos.md). The owner's rule: never
@@ -664,21 +798,26 @@ private struct FeedScreen: View {
     /// (the failed card leaves, so the next one is already in its place, and YouTube's
     /// error page was never visible: the embed only shows from its first real frame);
     /// ahead, the card is dropped before the learner reaches it.
-    private func videoUnavailable(cardId: String, failure: PlaybackFailure, preloaded: Bool) {
-        guard let item = model.item(id: cardId) else { return }
-        players.forget(id: cardId)
-        if cardId == currentId {
+    private func videoUnavailable(item: FeedItem, code: Int?, preloaded: Bool) {
+        guard model.isCurrentActivation, model.item(id: item.id) != nil else { return }
+        let wasCurrent = model.item(id: currentId ?? "")?.video?.videoId == item.video?.videoId
+        let next = wasCurrent ? FeedPlayerPolicy.recoveryId(after: item, in: model.items) : nil
+        model.playbackUnavailable(item, code: code, preloaded: preloaded && !wasCurrent)
+        players.forget(id: item.id)
+        if wasCurrent {
             firstFrame.cancel()
-            shownItem = nil   // no exit report for a card that never played
-            let next = FeedPlayerPolicy.nextId(after: cardId, in: model.items)
-            model.playbackUnavailable(item, code: failure.code, preloaded: false)
-            currentId = next
-            if next == nil {
-                let index = max(0, model.items.count - 1)
-                Task { await model.loadMoreIfNeeded(currentIndex: index) }
+            shownItem = nil
+            usefulPlaybackID = nil
+            currentId = next.flatMap { model.item(id: $0)?.id } ?? model.items.dropFirst(model.currentIndex).first?.id
+            if currentId == nil {
+                let generation = model.playbackGeneration
+                Task {
+                    let oldIDs = Set(model.items.map(\.id))
+                    await model.loadMoreIfNeeded(currentIndex: max(0, model.items.count - 1))
+                    guard model.acceptsPlayback(generation), currentId == nil else { return }
+                    currentId = model.items.first(where: { !oldIDs.contains($0.id) })?.id ?? model.items.last?.id
+                }
             }
-        } else {
-            model.playbackUnavailable(item, code: failure.code, preloaded: preloaded)
         }
         preloadRetained()
     }
@@ -687,26 +826,41 @@ private struct FeedScreen: View {
         guard let id = currentId, let item = model.item(id: id), item.kind.isVideo else { return }
         Haptics.tap()
         userPaused.toggle()
-        if userPaused { model.playbackDidStop() }
+        if userPaused { pausePlayback() }
+    }
+
+    private func pausePlayback() {
+        if let currentId, let item = model.item(id: currentId) {
+            players.pause(item)
+            players.breakRun(currentId)
+        }
+        firstFrame.cancel()
+        model.playbackDidStop()
     }
 
     /// Feed hidden or app backgrounded: stop the clock and credit the time.
     private func stopWatching() {
-        if let currentId { players.pool.controller(for: currentId)?.pause() }
-        model.playbackDidStop()
+        pausePlayback()
         model.flushWatchCredit()
+        model.persistCache()
     }
 
     private func refresh() {
         Haptics.tap()
         Task {
+            guard model.isCurrentActivation, !model.isLoading else { return }
             stopWatching()
             currentId = nil
             liveToday = nil
-            players.removeAll()
+            usefulPlaybackID = nil
+            players.relinquish()
             await model.refresh()
+            guard model.isCurrentActivation else { return }
+            let generation = model.playbackGeneration
+            claimPlayers()
             currentId = model.items.first?.id
             await model.prepareAhead(currentIndex: 0)
+            guard model.acceptsPlayback(generation) else { return }
             preloadRetained()
         }
     }

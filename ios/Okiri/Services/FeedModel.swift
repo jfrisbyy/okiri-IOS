@@ -66,6 +66,15 @@ nonisolated enum FeedPreparation: Hashable, Sendable {
 @Observable
 final class FeedModel {
     let language: FeedLanguage
+    let activationID: UUID
+    @ObservationIgnored private let cacheOwnerID: String
+    private(set) var playbackGeneration = UUID()
+
+    var isCurrentActivation: Bool { store.feedActivationID == activationID }
+
+    func acceptsPlayback(_ generation: UUID) -> Bool {
+        isCurrentActivation && generation == playbackGeneration
+    }
 
     private struct ComprehensionScope: Equatable {
         let target: String
@@ -115,7 +124,6 @@ final class FeedModel {
     let scenes: FeedSceneController
 
     @ObservationIgnored private let store: AppStore
-    @ObservationIgnored private let learningActivationID: UUID
     /// A queue owner may supply one exact content id for this target and activation.
     @ObservationIgnored var pendingExactReturn: (Date) -> FeedExactReturn? = { _ in nil }
     @ObservationIgnored private let sources: FeedSources
@@ -135,8 +143,11 @@ final class FeedModel {
     @ObservationIgnored private var appearedAt: [String: Date] = [:]
     /// Cards that have appeared at least once in this feed, including quick swipes.
     @ObservationIgnored private var shownItemIDs: Set<String> = []
+    @ObservationIgnored private var awaitingFirstFrame: Set<String> = []
+    @ObservationIgnored private var failedVideoIDs: Set<String> = []
     /// Foreground video time since the last credit.
     @ObservationIgnored private var watchSession: ActivitySession? = nil
+    @ObservationIgnored private var watchedSecondsFromEarlierCards: TimeInterval = 0
     /// Today's card, built once per load from the store.
     @ObservationIgnored private var todayCard: FeedItem? = nil
     /// Micro lessons prepared for this load (the selector's top concepts).
@@ -238,9 +249,10 @@ final class FeedModel {
     init(store: AppStore, language: FeedLanguage? = nil, sources: FeedSources = .live, seed: UInt64? = nil,
          sceneResponder: FeedSceneResponder = .live) {
         self.store = store
-        self.learningActivationID = store.feedActivationID
         self.scenes = FeedSceneController(store: store, responder: sceneResponder)
         self.language = language ?? store.currentTargetLanguage
+        self.activationID = store.feedActivationID
+        self.cacheOwnerID = store.lastSignedInUserId.map { "account:\($0)" } ?? "guest:\(store.guestRecordId)"
         self.sources = sources
         self.ranker = FeedRanker(seed: seed)
         self.insertRandom = LessonRandom(seed: seed.map { $0 &+ 1 })
@@ -297,6 +309,7 @@ final class FeedModel {
     /// With a usable device cache the cached cards show at once (behind the
     /// Today card) and a fresh page is fetched behind them.
     func load(now: Date = Date()) async {
+        guard isCurrentActivation, !hasLoaded, !isLoading, !Task.isCancelled else { return }
         store.follows.syncIfDue(language: language.code, now: now)   // FE-22: the account's follows, when due
         microPacks.refresh(language, now)   // FE-13: refill the pack shelf in the background
         beginFirstSessionIfNeeded()   // FE-15
@@ -306,10 +319,11 @@ final class FeedModel {
     }
 
     private func loadFirstPage(now: Date, useCache: Bool) async {
-        guard !hasLoaded, !isLoading else { return }
+        guard isCurrentActivation, !hasLoaded, !isLoading else { return }
+        let generation = playbackGeneration
         preparePracticeCards(now: now)
         if useCache {
-            let cached = store.feedCache.load(language: language, now: now)
+            let cached = store.feedCache.load(language: language, ownerID: cacheOwnerID, now: now)
             if !cached.isEmpty {
                 pool = cached
                 adoptLexProfiles(cached)
@@ -319,6 +333,7 @@ final class FeedModel {
                     isShowingCachedPage = true
                     // The fresh page joins the pool behind the cached cards.
                     await fetchPage(now: now)
+                    guard acceptsPlayback(generation), !Task.isCancelled else { return }
                     if items.filter({ $0.kind.isContent }).count < Tuning.feedPageSize { composePage(now: now) }
                     isShowingCachedPage = false
                     saveCache(now: now)
@@ -334,6 +349,7 @@ final class FeedModel {
         } else {
             await fetchPage(now: now)
         }
+        guard acceptsPlayback(generation), !Task.isCancelled else { return }
         composePage(now: now)
         hasLoaded = true
         isExhausted = !items.contains { $0.kind.isContent }
@@ -342,7 +358,11 @@ final class FeedModel {
 
     /// Start over: a fresh first page (pull to refresh). Session quota spent stays spent.
     func refresh(now: Date = Date()) async {
-        guard !isLoading else { return }
+        guard isCurrentActivation, !isLoading, !Task.isCancelled else { return }
+        playbackGeneration = UUID()
+        appearedAt = [:]
+        awaitingFirstFrame = []
+        failedVideoIDs = []
         items = []
         pool = []
         cadence = FeedCadence()
@@ -374,6 +394,8 @@ final class FeedModel {
     /// Compose (and fetch, when the pool runs low) the next page once the card
     /// on screen is within `Tuning.feedLoadMoreThreshold` of the end.
     func loadMoreIfNeeded(currentIndex index: Int, now: Date = Date()) async {
+        guard isCurrentActivation, !Task.isCancelled else { return }
+        let generation = playbackGeneration
         currentIndex = max(0, index)
         guard hasLoaded, !isLoading, !isExhausted else { return }
         let nearEnd = index >= items.count - Tuning.feedLoadMoreThreshold
@@ -387,13 +409,15 @@ final class FeedModel {
         // `feedCandidateRefetchBelow` usable ones are left (the direct path: a page).
         let refetchBelow = lastFetchUsedPool ? max(Tuning.feedPageSize, Tuning.feedCandidateRefetchBelow) : Tuning.feedPageSize
         if usable < refetchBelow { await fetchPage(now: now) }
-        guard nearEnd else { return }
+        guard nearEnd, acceptsPlayback(generation), !Task.isCancelled else { return }
         composePage(now: now)
         if items.count == before { isExhausted = true }
         saveCache(now: now)
     }
 
     private func fetchPage(now: Date) async {
+        guard isCurrentActivation, !Task.isCancelled else { return }
+        let generation = playbackGeneration
         isLoading = true
         defer { isLoading = false }
         let allowance = max(0, min(Tuning.feedShortsSearchesPerLoad, Tuning.feedShortsSearchSessionCap - shortsSearchesUsed))
@@ -431,6 +455,7 @@ final class FeedModel {
         }
         let requestedAt = Date()
         let batch = await sources.fetch(request)
+        guard acceptsPlayback(generation), !Task.isCancelled else { return }
         let latency = Date().timeIntervalSince(requestedAt)
         page += 1
         chartTokens = batch.chartTokens
@@ -440,7 +465,9 @@ final class FeedModel {
         if request.page == 0 || batch.newsFailure != nil { newsFailure = batch.newsFailure }
         var known = Set(items.map { $0.id })
         known.formUnion(pool.map { $0.id })
-        let fresh = batch.items.filter { known.insert($0.id).inserted }
+        let fresh = batch.items.filter { item in
+            item.video.map { !failedVideoIDs.contains($0.videoId) } != false && known.insert(item.id).inserted
+        }
         pool += fresh
         for item in fresh { requestIds[item.id] = requestId }
         lastFetchUsedPool = batch.pool != nil
@@ -483,7 +510,7 @@ final class FeedModel {
     }
 
     private func composePage(now: Date) {
-        guard learningActivationID == store.feedActivationID else { return }
+        guard isCurrentActivation else { return }
         if readsActiveLearningTarget { applyFollows() }
         mergeMicroPacks(now: now)   // FE-13: pack cards ready on the shelf join the learning pool
         var context = compositionContext(now: now)
@@ -573,7 +600,7 @@ final class FeedModel {
         // Merely planning it leaves the queue intact for the impression owner.
         var returned: FeedComposition?
         if maxContent > 0, readsActiveLearningTarget, let request = pendingExactReturn(now),
-           request.activationID == learningActivationID, request.targetLanguage == language.code,
+           request.activationID == activationID, request.targetLanguage == language.code,
            let candidate = offered.first(where: { $0.id == request.itemID && $0.kind.isContent }) {
             var attempt = ranker
             let trial = rankedPage(using: &attempt, candidates: [candidate], shown: items,
@@ -598,7 +625,7 @@ final class FeedModel {
     }
 
     private var readsActiveLearningTarget: Bool {
-        learningActivationID == store.feedActivationID && store.currentTargetLanguage.code == language.code
+        isCurrentActivation && store.currentTargetLanguage.code == language.code
     }
 
     private func compositionContext(now: Date) -> FeedRankContext {
@@ -721,7 +748,7 @@ final class FeedModel {
     /// on screen once the event is over; it and the `Tuning.feedFlowLockedAhead`
     /// cards after it never move.
     private func recordFlow(_ outcome: FeedFlowOutcome, onScreen: Int?) {
-        guard learningActivationID == store.feedActivationID else { return }
+        guard isCurrentActivation else { return }
         let easing = flowState.record(outcome)
         let start = max(lastShownIndex + 1, max(onScreen ?? currentIndex, currentIndex) + 1 + max(0, Tuning.feedFlowLockedAhead))
         guard start < items.count else { return }
@@ -912,7 +939,8 @@ final class FeedModel {
 
     /// Keep the content cards from the one on screen onward for the next launch.
     private func saveCache(now: Date) {
-        store.feedCache.save(items, from: currentIndex, language: language, now: now)
+        guard isCurrentActivation else { return }
+        store.feedCache.save(items, from: currentIndex, language: language, ownerID: cacheOwnerID, now: now)
     }
 
     /// Save the cache now (the view calls this when the app leaves the foreground).
@@ -941,13 +969,14 @@ final class FeedModel {
 
     /// Prepare the video cards from the one on screen to `Tuning.feedPrepareAhead` ahead.
     func prepareAhead(currentIndex index: Int) async {
-        guard !items.isEmpty else { return }
+        guard isCurrentActivation, !Task.isCancelled, !items.isEmpty else { return }
+        let generation = playbackGeneration
         let lower = min(max(0, index), items.count - 1)
         let upper = min(items.count - 1, lower + max(0, Tuning.feedPrepareAhead))
         let targets = items[lower...upper].filter { $0.kind.isVideo && preparation[$0.id] == nil }
         await withTaskGroup(of: Void.self) { group in
             for item in targets {
-                group.addTask { await self.prepareClip(for: item) }
+                group.addTask { await self.prepareClip(for: item, generation: generation) }
             }
         }
     }
@@ -956,10 +985,16 @@ final class FeedModel {
     /// as subtitles, and choose a clip's window with `ClipFinder`. A video that
     /// may only play with target-language captions is dropped when they are not
     /// there; any other clip falls back to `ClipFinder.fallbackWindow`.
-    func prepareClip(for item: FeedItem) async {
-        guard let video = item.video, preparation[item.id] == nil else { return }
+    func prepareClip(for item: FeedItem, generation: UUID? = nil) async {
+        let generation = generation ?? playbackGeneration
+        guard acceptsPlayback(generation), !Task.isCancelled,
+              let video = item.video, self.item(id: item.id)?.video?.videoId == video.videoId,
+              preparation[item.id] == nil else { return }
         let id = item.id
         preparation[id] = .loading
+        defer {
+            if acceptsPlayback(generation), preparation[id] == .loading { preparation[id] = nil }
+        }
         // FE-19 store mode: a third-party YouTube video plays with YouTube's captions only (no Okiri caption fetch).
         switch StoreModeClipPlan.plan(for: item, config: remoteConfig()) {
         case .fetchCaptions: break
@@ -974,12 +1009,16 @@ final class FeedModel {
         // Wave 5: a reverse card plays only with its checked AI subtitles in the feed language (never native lines).
         if ReverseVideo.isReverse(item) {
             let lines = await sources.reverseSubtitles(video.videoId, language.code, ReverseVideo.variant(for: store.learnerLevel))
+            guard acceptsPlayback(generation), !Task.isCancelled, preparation[id] == .loading,
+                  self.item(id: id)?.video?.videoId == video.videoId else { return }
             guard !lines.isEmpty else { drop(id); return }
             subtitles[id] = lines
             preparation[id] = .ready
             return
         }
         let result = await sources.captions(video.videoId, language)   // wave 5: captions in the feed's target language
+        guard acceptsPlayback(generation), !Task.isCancelled, preparation[id] == .loading,
+              self.item(id: id)?.video?.videoId == video.videoId else { return }
         switch result {
         case .segments(let segments, let lineLanguage, _):
             let inTarget = language.accepts(lineLanguage)
@@ -1029,19 +1068,27 @@ final class FeedModel {
     /// of that video leaves the feed wherever it is (the view has already moved past one on
     /// screen), it is remembered as unplayable and reported once (`AppStore.recordUnplayable`).
     /// The card gets no exit signal or dwell: the learner did nothing to it.
-    func playbackUnavailable(_ item: FeedItem, code: Int, preloaded: Bool, now: Date = Date()) {
-        guard let videoId = item.video?.videoId else { return }
-        store.recordUnplayable(itemId: item.id, videoId: videoId, code: code, surface: .feed, preloaded: preloaded,
-                               language: language.code, now: now)
+    func playbackUnavailable(_ item: FeedItem, code: Int?, preloaded: Bool, now: Date = Date()) {
+        guard isCurrentActivation, let videoId = item.video?.videoId,
+              self.item(id: item.id)?.video?.videoId == videoId else { return }
+        failedVideoIDs.insert(videoId)
+        if let code {
+            store.recordUnplayable(itemId: item.id, videoId: videoId, code: code, surface: .feed, preloaded: preloaded,
+                                   language: language.code, now: now)
+        }
         for card in items where card.video?.videoId == videoId {
-            appearedAt[card.id] = nil
+            if appearedAt.removeValue(forKey: card.id) != nil { finishWatchCard(now: now, failed: true) }
+            awaitingFirstFrame.remove(card.id)
+            _ = impressions.visibility(card.id, share: 0, now: .distantPast)
             scenes.end(card.id)
         }
         removeCards(ofVideo: videoId)
+        saveCache(now: now)
     }
 
     /// `playback_first_frame`: a swipe waited `milliseconds` for video on `item`.
     func playbackFirstFrame(_ item: FeedItem, milliseconds: Int, preloaded: Bool, now: Date = Date()) {
+        guard isCurrentActivation else { return }
         emit(TelemetryEvents.playbackFirstFrame(itemId: item.id, milliseconds: milliseconds, preloaded: preloaded), now: now)
     }
 
@@ -1064,18 +1111,35 @@ final class FeedModel {
 
     /// A card came on screen: it counts as seen. A level-up card moves the level
     /// baseline, so the same level is never celebrated twice.
-    func cardDidAppear(_ item: FeedItem, now: Date = Date()) {
+    func cardDidAppear(_ item: FeedItem, awaitingFrame: Bool = false, initiallyVisible: Bool = true,
+                       now: Date = Date()) {
+        guard isCurrentActivation else { return }
         appearedAt[item.id] = now
         if let index = items.firstIndex(where: { $0.id == item.id }) {
             currentIndex = index
             shownItemIDs.insert(item.id)
         }
+        if awaitingFrame {
+            awaitingFirstFrame.insert(item.id)
+        } else {
+            markUsefulExposure(item, initiallyVisible: initiallyVisible, now: now)
+        }
+    }
+
+    func cardPlaybackBecameUseful(_ item: FeedItem, now: Date = Date()) {
+        guard isCurrentActivation, self.item(id: item.id)?.video?.videoId == item.video?.videoId,
+              awaitingFirstFrame.remove(item.id) != nil else { return }
+        appearedAt[item.id] = now
+        markUsefulExposure(item, initiallyVisible: true, now: now)
+    }
+
+    private func markUsefulExposure(_ item: FeedItem, initiallyVisible: Bool, now: Date) {
         var taste = store.feedTaste
         taste.markSeen(item.id)
         if case .levelUp(let level)? = item.progress?.moment { taste.levelBaseline = level }
         store.feedTaste = taste
         persist()
-        cardVisibilityChanged(item, visibleShare: 1, now: now)
+        if initiallyVisible { cardVisibilityChanged(item, visibleShare: 1, now: now) }
         profilingCardAppeared(item, now: now)   // FE-23
     }
 
@@ -1083,15 +1147,19 @@ final class FeedModel {
     /// at least `Tuning.feedImpressionMinVisibleShare` visible for
     /// `Tuning.feedImpressionMinMs` makes one impression; the decision is made here.
     func cardVisibilityChanged(_ item: FeedItem, visibleShare: Double, now: Date = Date()) {
+        guard isCurrentActivation, !awaitingFirstFrame.contains(item.id) else { return }
         if impressions.visibility(item.id, share: visibleShare, now: now) { recordImpression(item, now: now) }
     }
 
     /// A card left the screen after `watchedSeconds` of playback (videos): a fast
     /// skip or the watched fraction becomes a signal (`FeedSignal.onExit`).
     func cardDidDisappear(_ item: FeedItem, watchedSeconds: Double? = nil, now: Date = Date()) {
+        guard isCurrentActivation else { return }
         // Scrolling away ends a Talk or Text scene (pass 3).
         scenes.end(item.id)
-        guard let appeared = appearedAt.removeValue(forKey: item.id) else { return }
+        guard let appeared = appearedAt.removeValue(forKey: item.id),
+              awaitingFirstFrame.remove(item.id) == nil else { return }
+        if item.kind.isVideo { finishWatchCard(now: now) }
         store.noteFeedActivity(now: now)   // wave 5: "Create an account to save your progress" after active scrolling
         let current = self.item(id: item.id) ?? item
         let dwell = max(0, now.timeIntervalSince(appeared))
@@ -1124,6 +1192,7 @@ final class FeedModel {
 
     /// The active card's video started (or resumed) playing in the foreground.
     func playbackDidStart(now: Date = Date()) {
+        guard isCurrentActivation else { return }
         if watchSession == nil {
             watchSession = ActivitySession(modality: .watching, startedAt: now)
         } else {
@@ -1136,15 +1205,22 @@ final class FeedModel {
         watchSession?.pause(at: now)
     }
 
+    private func finishWatchCard(now: Date, failed: Bool = false) {
+        if !failed, let watchSession { watchedSecondsFromEarlierCards += watchSession.activeSeconds(at: now) }
+        watchSession = nil
+    }
+
     /// Credit the foreground video time gathered so far to Watching through the
     /// store's activity credit (feed closed, tab changed, app backgrounded).
     /// Returns the minutes credited.
     @discardableResult
     func flushWatchCredit(now: Date = Date()) -> Int {
-        guard var session = watchSession else { return 0 }
-        session.pause(at: now)
-        watchSession = nil
-        return store.creditActivity(.watching, activeSeconds: session.activeSeconds(at: now), now: now)
+        guard isCurrentActivation else { return 0 }
+        finishWatchCard(now: now)
+        let seconds = watchedSecondsFromEarlierCards
+        watchedSecondsFromEarlierCards = 0
+        guard seconds > 0 else { return 0 }
+        return store.creditActivity(.watching, activeSeconds: seconds, now: now)
     }
 
     // MARK: - Signals
@@ -1684,11 +1760,13 @@ final class FeedModel {
 
     /// Count the card's impression if it has qualified by now (before any event about it).
     private func checkImpression(_ item: FeedItem, now: Date) {
+        guard isCurrentActivation, !awaitingFirstFrame.contains(item.id) else { return }
         if impressions.check(item.id, now: now) { recordImpression(item, now: now) }
     }
 
     /// `feed_card_view` (every card), plus `learning_card_view` for a learning card.
     private func recordImpression(_ item: FeedItem, now: Date) {
+        guard isCurrentActivation else { return }
         let current = self.item(id: item.id) ?? item
         let position = (items.firstIndex { $0.id == current.id } ?? currentIndex) + 1
         var context = FeedImpressionContext()
@@ -1794,7 +1872,7 @@ extension FeedModel {
     /// the taste snapshot is fresh. Swipe animations are never blocked: the view only reads
     /// `items`, and the locked cards never change.
     fileprivate func recomposeTail(after left: FeedItem, now: Date) {
-        guard learningActivationID == store.feedActivationID, recomposesPerSwipe, hasLoaded, !isLoading,
+        guard isCurrentActivation, recomposesPerSwipe, hasLoaded, !isLoading,
               let previousInputs = composeInputs,
               let leftIndex = items.firstIndex(where: { $0.id == left.id }) else {
             lastRecomposeSkip = "not ready (loaded \(hasLoaded), loading \(isLoading), inputs \(composeInputs != nil))"
@@ -1930,8 +2008,12 @@ extension FeedModel {
         }
         let clock = ContinuousClock()
         let deadline = clock.now.advanced(by: .milliseconds(Int64(max(0, firstCardBudgetMs))))
-        while !done.finished && clock.now < deadline {
+        while isCurrentActivation && !Task.isCancelled && !done.finished && clock.now < deadline {
             try? await Task.sleep(nanoseconds: Self.raceTickNanoseconds)
+        }
+        guard isCurrentActivation, !Task.isCancelled else {
+            fetching.cancel()
+            return
         }
         if !done.finished {
             firstSessionRaceLost = true

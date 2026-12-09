@@ -99,6 +99,12 @@ nonisolated enum FeedPlayerPolicy {
         let next = index + 1
         return items.indices.contains(next) ? items[next].id : nil
     }
+
+    /// Neighbor after a refusal, skipping every card of the same failed video.
+    static func recoveryId(after item: FeedItem, in items: [FeedItem]) -> String? {
+        guard let index = items.firstIndex(where: { $0.id == item.id }), let video = item.video else { return nil }
+        return items.dropFirst(index + 1).first { $0.video?.videoId != video.videoId }?.id
+    }
 }
 
 // MARK: - Watching

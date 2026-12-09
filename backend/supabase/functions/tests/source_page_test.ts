@@ -36,7 +36,7 @@ const vid = (n: number) => `vid${String(n).padStart(8, "0")}`;
 
 function upload(n: number, opts: Partial<{
   lang: string; seconds: number; kids: boolean; age: boolean; embeddable: boolean; views: number; category: string;
-  published: string; allowed: string[]; blocked: string[]; channel: string;
+  published: string; allowed: string[]; blocked: string[]; channel: string; privacy: string;
 }> = {}): YTVideoItem {
   const s = opts.seconds ?? 60;
   return {
@@ -52,7 +52,7 @@ function upload(n: number, opts: Partial<{
       ...(opts.allowed || opts.blocked ? { regionRestriction: { allowed: opts.allowed, blocked: opts.blocked } } : {}),
     },
     statistics: { viewCount: String(opts.views ?? 1000 * n) },
-    status: { embeddable: opts.embeddable ?? true, privacyStatus: "public", madeForKids: opts.kids ?? false },
+    status: { embeddable: opts.embeddable ?? true, privacyStatus: opts.privacy ?? "public", madeForKids: opts.kids ?? false },
   };
 }
 
@@ -241,15 +241,20 @@ Deno.test("source v2: class reads and first plays fail closed before catalogue o
 
 Deno.test("source v2: entry checks validate a fresh upload and exact moment, without fetching or writing", async () => {
   const item = poolRow(1, "fr", { clip_start: 49, clip_end: 95 });
-  const f = fake(CONFIG, { pool: [item], cache: freshCache([upload(2), upload(3)], undefined, "NEXT"), excluded: [vid(3)] });
+  const f = fake(CONFIG, {
+    pool: [item], cache: freshCache([upload(2), upload(3), upload(4, { privacy: "unlisted" }), upload(5, { privacy: "private" })]),
+    excluded: [vid(3)],
+  });
   const moment = `${channelV2}&entryId=episode:${vid(1)}&start=49&end=95`;
   const results = await Promise.all([
     handleSourcePage(get(moment), f.deps),
     handleSourcePage(get(moment.replace("start=49", "start=50")), f.deps),
     handleSourcePage(get(`${channelV2}&entryId=episode:${vid(2)}`), f.deps),
     handleSourcePage(get(`${channelV2}&entryId=episode:${vid(3)}`), f.deps),
+    handleSourcePage(get(`${channelV2}&entryId=episode:${vid(4)}`), f.deps),
+    handleSourcePage(get(`${channelV2}&entryId=episode:${vid(5)}`), f.deps),
   ]);
-  assertEquals(results.map((response) => response.status), [200, 404, 200, 404]);
+  assertEquals(results.map((response) => response.status), [200, 404, 200, 404, 404, 404]);
   assertEquals(await results[0].json(), { status: "available" });
   f.deps.poolVideos = () => Promise.resolve([]);
   assertEquals((await handleSourcePage(get(moment), f.deps)).status, 404);

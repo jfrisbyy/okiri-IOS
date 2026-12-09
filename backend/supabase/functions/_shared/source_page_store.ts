@@ -81,7 +81,9 @@ export function sourcePageDeps(): SourcePageDeps {
       if (rows.length === 0) return rows;
       const ids = rows.map((row) => row.id);
       const [publicRows, excluded] = await Promise.all([
-        db.from("videos").select("id, region_allowed, region_blocked").eq("visibility", "all").in("pool_status", ["ready", "candidate"]).in("id", ids),
+        db.from("videos").select("id, region_allowed, region_blocked")
+          .eq("visibility", "all").or("privacy_status.is.null,privacy_status.eq.public")
+          .in("pool_status", ["ready", "candidate"]).in("id", ids),
         uploadExclusions(ids, typeof p.country === "string" ? p.country : null),
       ]);
       if (publicRows.error) throw new Error(`source visibility read failed: ${publicRows.error.message}`);

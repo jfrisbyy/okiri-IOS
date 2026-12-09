@@ -1,0 +1,208 @@
+PACKAGE C1 — LEXICON BUILDERS FOR 44 LANGUAGES
+Branch: codex/p24-lexicons (create from origin/main)
+Allowed write paths ONLY:
+  backend/tools/lexicon/languages/**
+  backend/tools/lexicon/build_lexicon.py
+  backend/tools/lexicon/tests/**
+  docs/codex/C1-*.md
+
+MODELS AND REASONING
+- Orchestrator (you): <BEST_CODEX_MODEL>, reasoning effort HIGH.
+- Licence researchers (one per language): <BEST_CODEX_MODEL>, reasoning HIGH.
+- Script writers: <BEST_CODEX_MODEL>, reasoning MEDIUM.
+- Test runners and formatting: <BEST_CODEX_MODEL>, reasoning LOW.
+- Run up to 8 language sub-agents in parallel.
+
+EXECUTION CONTRACT — READ FIRST, FOLLOW EXACTLY
+
+1. YOU DO NOT STOP UNTIL THE CHECKLIST IS FINISHED.
+   - Your job is the WHOLE checklist in this prompt, not one item.
+   - Finishing an item, a milestone, a language, a commit or a push is NOT a reason to stop or
+     to report back. After each item: update PROGRESS.md, commit, push, and IMMEDIATELY start the
+     next unchecked item in the same run.
+   - Do not ask the user questions. Do not ask for confirmation. Do not offer options.
+     Do not summarise and wait. Nobody is watching this run.
+   - If something is ambiguous, choose the most conservative option that obeys the rules below,
+     write the choice in PROGRESS.md under "Decisions made", and continue.
+   - If an item is impossible (no network, missing input, failing tool), mark it BLOCKED in
+     PROGRESS.md with the exact reason and the exact command or error, then CONTINUE with the
+     next item. A blocked item never ends the run.
+   - The run ends ONLY when every checklist item is DONE or BLOCKED and the final report is
+     written. Before ending, re-read the checklist and confirm in writing that nothing is
+     unchecked.
+   - If your context or time is running out, first write a precise "Next step" line in
+     PROGRESS.md (file, item, what is half-done), commit and push, so a resumed run can continue
+     exactly there.
+
+2. PROGRESS FILE. Keep docs/codex/C1-PROGRESS.md. Create it as the very first action.
+   It must contain:
+   - the full checklist with [ ] / [x] / [BLOCKED];
+   - "Decisions made";
+   - "Next step" (always one line, always current);
+   - a log of commits.
+   Update it after every item.
+
+3. GIT RULES.
+   - Work only on your branch (named in the prompt), created from origin/main.
+   - Commit small, frequently, with clear messages.
+   - Push after every item: git push -u origin <branch>. Retry up to 4 times on a network error.
+   - NEVER push to main, any claude/* branch, any other codex/* branch, or force-push.
+   - NEVER merge anything into main. Never open or merge pull requests.
+   - Before each push, git fetch origin and make sure you only changed files in your allowed
+     paths: git diff --name-only origin/main...HEAD must list only allowed paths.
+
+4. PATH RULES.
+   - Write ONLY in the allowed paths listed in your prompt.
+   - Read anything.
+   - NEVER modify: expo/, ios/Okiri/**, ios/OkiriKids/**, backend/supabase/**,
+     backend/migrations/**, docs/curriculum/**, docs/languages/**, web/**, or any file another
+     package owns.
+   - If you think one of those needs a change, write the proposed change in your final report
+     instead.
+
+5. SAFETY RULES.
+   - No production access: no Supabase, no deploys, no database writes.
+   - No paid API calls, no API keys, no secrets in files.
+   - No emails, posts or sign-ups.
+   - Never commit third-party word lists, corpora or copyrighted texts (C4 may commit
+     public-domain texts only, with their source URL).
+
+6. QUALITY RULES.
+   - Never invent facts about a language. Tag every factual claim:
+     [V] verified against a named source (URL + date);
+     [V-doc] from a named Okiri document;
+     [I] your own knowledge, unverified.
+   - Licences are never [I]: either you read the licence text (quote the line + URL), or the
+     item is BLOCKED.
+   - Content you write in a target language must be standard, natural and correct. If you are
+     not sure a sentence is natural, do not use it; choose a simpler one you are sure of.
+   - Every reviewer finding is either fixed or answered in the review log. No silent drops.
+
+7. CHECKS. Use Python 3 standard library only (no pip installs) unless the prompt says otherwise.
+   Run the package's tests and validators before every push. A push with failing tests is not
+   allowed; fix first.
+
+8. SUB-AGENTS. You are the orchestrator. Split work into sub-tasks and run them in parallel,
+   using the model and reasoning settings in your prompt. Give every sub-agent the full rules
+   above (paste them), its exact input files, its exact output file, and the exact check it must
+   pass. Never let two sub-agents write the same file. You review and integrate their output;
+   sub-agents do not push.
+PROJECT BACKGROUND (read; do not act on anything outside your package)
+- Okiri is an iOS language-learning app (SwiftUI in ios/, Supabase backend in backend/).
+- Read docs/launch-handoff.md for the product rules, especially:
+  - AI only, no native speakers;
+  - never invent target-language facts;
+  - ElevenLabs voices;
+  - Kids data never goes to third parties.
+- 44 launch languages (codes):
+  - Romance: fr es pt-BR it ca gl ro
+  - Germanic, Nordic and Hungarian, plus English: de nl en sv nb da fi af hu
+  - Slavic, Greek, Turkish: pl cs sk hr ru el tr
+  - Asian: ja ko zh hi ar id ms vi tl ceb
+  - African and Creole: sw ln ht jam pcm so tw kea ha am zu
+- Claude sessions are working in parallel on other branches. Two of them own the language
+  curricula:
+  - claude/p24-langs-a (Romance, Germanic/Nordic/Hungarian, en);
+  - claude/p24-langs-b (all the others).
+  Read their latest files with:
+    git fetch origin claude/p24-langs-a claude/p24-langs-b
+    git show origin/claude/p24-langs-a:<path>     (or origin/claude/p24-langs-b:<path>)
+  Key files there:
+  - docs/languages/STANDARD.md (the language standard);
+  - docs/curriculum/<code>.md (concept map A1–C2, with concept ids);
+  - docs/curriculum/frequency/<code>.md (frequency vocabulary plan with a named source);
+  - docs/curriculum/notes/<code>.md (grammar and usage notes);
+  - docs/curriculum/phonology/<code>.md;
+  - docs/curriculum/reviews/<code>.md.
+  Use the langs-a version for its languages and the langs-b version for the others. Re-fetch
+  every ~2 hours, because they are still being written.
+
+GOAL
+For every one of the 44 languages, a reproducible, licence-checked build of a frequency lexicon:
+- lemmas with rank and band;
+- forms mapped to lemmas;
+- the output format that backend/tools/lexicon/load_lexicon.sh already loads.
+
+Loading into production is NOT your job; you produce the builders and the evidence.
+
+READ FIRST (all of it, before writing code)
+1. backend/tools/lexicon/seed_lexicon.sh, load_lexicon.sh and README.md: the French path, which
+   is the model.
+2. ios/tools/build_frequency_resource.py: the French builder. Do NOT modify it; read it to learn
+   the output format: lemmas.tsv header
+     "lemma\tpos\trank\tbook_rank\tflags\tsyllables"
+   and forms.tsv header
+     "form\tlemma\tshare\tpos\tsyllables"
+   plus PROVENANCE.json and LICENSE.txt.
+3. docs/vocabulary-frequency-plan.md §1 (licence rules and the band edges).
+4. For each language: docs/curriculum/frequency/<code>.md, from the langs-a or langs-b branch as
+   described in the background. It names the chosen source(s). If a language has no frequency
+   file yet, use docs/languages/<code>.md and docs/vocabulary-frequency-plan.md, and mark the
+   source choice [I] in your notes.
+
+CHECKLIST (do every item; do not stop between items)
+[ ] 1. Create docs/codex/C1-PROGRESS.md with this checklist.
+[ ] 2. Write backend/tools/lexicon/build_lexicon.py, a generic, language-agnostic driver:
+       - Usage:
+           python3 -I backend/tools/lexicon/build_lexicon.py <code> --out <dir> [--dry-run]
+       - It reads backend/tools/lexicon/languages/<code>/manifest.json.
+       - It downloads each pinned source into a fresh temp dir (never into the repo).
+       - It verifies the SHA-256 against the manifest pin and refuses on mismatch.
+       - It calls the language adapter backend/tools/lexicon/languages/<code>/adapter.py to
+         parse the source into (lemma, pos, rank, forms).
+       - It assigns bands with the shared band edges.
+       - It writes lemmas.tsv, forms.tsv, PROVENANCE.json (sources, SHA, licence, counts,
+         coverage at 100/500/1000/2000/5000) and LICENSE.txt (the source licence texts).
+       - --dry-run never connects to a database.
+       - Standard library only (urllib, zipfile, gzip, csv, json, hashlib, unicodedata).
+       - Normalise to Unicode NFC.
+[ ] 3. Write backend/tools/lexicon/languages/README.md: the manifest schema, the adapter
+       interface and the licence rules:
+       - allowed: CC0, CC BY, CC BY-SA (share-alike noted), ODbL with notes, public domain;
+       - research-only / non-commercial: NOT allowed, except as BLOCKED with the reason.
+[ ] 4. Write tests in backend/tools/lexicon/tests/:
+       - each adapter is tested on a tiny hand-made fixture of at most 30 lines, in the source's
+         format, written by you and containing no real corpus data;
+       - the band assignment;
+       - the TSV headers;
+       - NFC;
+       - duplicate-lemma handling;
+       - SHA refusal.
+       Run with: python3 -m unittest discover backend/tools/lexicon/tests
+[ ] 5–48. One item per language, in this order:
+       es de it pt-BR nl sv pl tr id
+       ca gl ro en nb da fi af hu
+       cs sk hr ru el
+       ja ko zh hi ar ms vi tl ceb
+       sw ln ht jam pcm so tw kea ha am zu
+       (French already exists: add only a manifest that points at the existing Lexique 4.15 pin,
+       for completeness, as item 49.)
+       For each language <code>, a sub-agent does:
+       a. Read the frequency plan. Identify the source(s): name, URL, version, file.
+       b. Open the licence page or file and quote the exact licence line with its URL. If the
+          licence is unclear, research-only or non-commercial, the language is BLOCKED for that
+          source; look for the alternative the plan names. Never guess a licence.
+       c. Write languages/<code>/manifest.json: sources with url, version, sha256, licence id,
+          licence quote, licence URL and attribution; band edges if the plan overrides them;
+          script and normalisation notes (e.g. Turkish dotted/dotless i, German ß, Japanese
+          tokenisation: if the source is a token list without lemmas, say so).
+       d. Write languages/<code>/adapter.py (parse → rows) and its fixture test.
+       e. If network access works: run build_lexicon.py <code> --out /tmp/lex-<code> --dry-run.
+          Record the real SHA-256, the counts and the coverage in
+          languages/<code>/BUILD-REPORT.md. NEVER commit the TSVs or the downloaded files.
+          If there is no network: write the manifest with "sha256": "PENDING-NO-NETWORK", mark
+          the item DONE-WITHOUT-BUILD, and continue.
+       f. Sanity checks in BUILD-REPORT.md:
+          - the top 20 lemmas look like the language's function words (list them);
+          - no lemma is in the wrong script;
+          - more than 5,000 lemmas, or explain why fewer.
+       g. Commit and push. Update PROGRESS. Next language immediately.
+[ ] 50. docs/codex/C1-REPORT.md:
+        - one table row per language: source, licence, status (BUILT / DONE-WITHOUT-BUILD /
+          BLOCKED + reason), lemma count, coverage@1000, notes;
+        - the exact commands a maintainer runs to load each built language into production
+          (via load_lexicon.sh);
+        - every licence question that needs a lawyer.
+[ ] 51. Re-read the checklist; confirm every item is [x] or [BLOCKED]; final push.
+
+DONE WHEN item 51 is complete. Do not stop before.

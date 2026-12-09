@@ -1,0 +1,177 @@
+PACKAGE C4 — PUBLIC-DOMAIN RHYMES, FABLES, PROVERBS AND FOLK TALES, 44 LANGUAGES
+Branch: codex/p24-rhymes (create from origin/main)
+Allowed write paths ONLY:
+  marketing/ideas/data/rhymes/** (add new <code>.json files; for de/es/fr/ht, only APPEND new
+    entries, never change or delete existing ones)
+  content/rhymes/**
+  docs/codex/C4-*.md
+
+MODELS AND REASONING
+- Orchestrator (you): <BEST_CODEX_MODEL>, reasoning HIGH.
+- Researchers (one per language): <BEST_CODEX_MODEL>, reasoning HIGH, with web browsing ON.
+- Rights checker (separate sub-agent, independent of the researcher): reasoning XHIGH (or the
+  highest available).
+- Formatting: reasoning LOW.
+- Up to 8 languages in parallel.
+
+EXECUTION CONTRACT — READ FIRST, FOLLOW EXACTLY
+
+1. YOU DO NOT STOP UNTIL THE CHECKLIST IS FINISHED.
+   - Your job is the WHOLE checklist in this prompt, not one item.
+   - Finishing an item, a milestone, a language, a commit or a push is NOT a reason to stop or
+     to report back. After each item: update PROGRESS.md, commit, push, and IMMEDIATELY start the
+     next unchecked item in the same run.
+   - Do not ask the user questions. Do not ask for confirmation. Do not offer options.
+     Do not summarise and wait. Nobody is watching this run.
+   - If something is ambiguous, choose the most conservative option that obeys the rules below,
+     write the choice in PROGRESS.md under "Decisions made", and continue.
+   - If an item is impossible (no network, missing input, failing tool), mark it BLOCKED in
+     PROGRESS.md with the exact reason and the exact command or error, then CONTINUE with the
+     next item. A blocked item never ends the run.
+   - The run ends ONLY when every checklist item is DONE or BLOCKED and the final report is
+     written. Before ending, re-read the checklist and confirm in writing that nothing is
+     unchecked.
+   - If your context or time is running out, first write a precise "Next step" line in
+     PROGRESS.md (file, item, what is half-done), commit and push, so a resumed run can continue
+     exactly there.
+
+2. PROGRESS FILE. Keep docs/codex/C4-PROGRESS.md. Create it as the very first action.
+   It must contain:
+   - the full checklist with [ ] / [x] / [BLOCKED];
+   - "Decisions made";
+   - "Next step" (always one line, always current);
+   - a log of commits.
+   Update it after every item.
+
+3. GIT RULES.
+   - Work only on your branch (named in the prompt), created from origin/main.
+   - Commit small, frequently, with clear messages.
+   - Push after every item: git push -u origin <branch>. Retry up to 4 times on a network error.
+   - NEVER push to main, any claude/* branch, any other codex/* branch, or force-push.
+   - NEVER merge anything into main. Never open or merge pull requests.
+   - Before each push, git fetch origin and make sure you only changed files in your allowed
+     paths: git diff --name-only origin/main...HEAD must list only allowed paths.
+
+4. PATH RULES.
+   - Write ONLY in the allowed paths listed in your prompt.
+   - Read anything.
+   - NEVER modify: expo/, ios/Okiri/**, ios/OkiriKids/**, backend/supabase/**,
+     backend/migrations/**, docs/curriculum/**, docs/languages/**, web/**, or any file another
+     package owns.
+   - If you think one of those needs a change, write the proposed change in your final report
+     instead.
+
+5. SAFETY RULES.
+   - No production access: no Supabase, no deploys, no database writes.
+   - No paid API calls, no API keys, no secrets in files.
+   - No emails, posts or sign-ups.
+   - Never commit third-party word lists, corpora or copyrighted texts (C4 may commit
+     public-domain texts only, with their source URL).
+
+6. QUALITY RULES.
+   - Never invent facts about a language. Tag every factual claim:
+     [V] verified against a named source (URL + date);
+     [V-doc] from a named Okiri document;
+     [I] your own knowledge, unverified.
+   - Licences are never [I]: either you read the licence text (quote the line + URL), or the
+     item is BLOCKED.
+   - Content you write in a target language must be standard, natural and correct. If you are
+     not sure a sentence is natural, do not use it; choose a simpler one you are sure of.
+   - Every reviewer finding is either fixed or answered in the review log. No silent drops.
+
+7. CHECKS. Use Python 3 standard library only (no pip installs) unless the prompt says otherwise.
+   Run the package's tests and validators before every push. A push with failing tests is not
+   allowed; fix first.
+
+8. SUB-AGENTS. You are the orchestrator. Split work into sub-tasks and run them in parallel,
+   using the model and reasoning settings in your prompt. Give every sub-agent the full rules
+   above (paste them), its exact input files, its exact output file, and the exact check it must
+   pass. Never let two sub-agents write the same file. You review and integrate their output;
+   sub-agents do not push.
+PROJECT BACKGROUND (read; do not act on anything outside your package)
+- Okiri is an iOS language-learning app (SwiftUI in ios/, Supabase backend in backend/).
+- Read docs/launch-handoff.md for the product rules, especially:
+  - AI only, no native speakers;
+  - never invent target-language facts;
+  - ElevenLabs voices;
+  - Kids data never goes to third parties.
+- 44 launch languages (codes):
+  - Romance: fr es pt-BR it ca gl ro
+  - Germanic, Nordic and Hungarian, plus English: de nl en sv nb da fi af hu
+  - Slavic, Greek, Turkish: pl cs sk hr ru el tr
+  - Asian: ja ko zh hi ar id ms vi tl ceb
+  - African and Creole: sw ln ht jam pcm so tw kea ha am zu
+- Claude sessions are working in parallel on other branches. Two of them own the language
+  curricula:
+  - claude/p24-langs-a (Romance, Germanic/Nordic/Hungarian, en);
+  - claude/p24-langs-b (all the others).
+  Read their latest files with:
+    git fetch origin claude/p24-langs-a claude/p24-langs-b
+    git show origin/claude/p24-langs-a:<path>     (or origin/claude/p24-langs-b:<path>)
+  Key files there:
+  - docs/languages/STANDARD.md (the language standard);
+  - docs/curriculum/<code>.md (concept map A1–C2, with concept ids);
+  - docs/curriculum/frequency/<code>.md (frequency vocabulary plan with a named source);
+  - docs/curriculum/notes/<code>.md (grammar and usage notes);
+  - docs/curriculum/phonology/<code>.md;
+  - docs/curriculum/reviews/<code>.md.
+  Use the langs-a version for its languages and the langs-b version for the others. Re-fetch
+  every ~2 hours, because they are still being written.
+
+NETWORK. This package needs web access. Check it first:
+  curl -sI https://www.gutenberg.org | head -1
+If there is no network, do item 1 and item 2, then for every language write candidate titles
+only, tagged [I] with no texts, mark every language BLOCKED-NO-NETWORK, write the report, and
+end.
+
+GOAL
+For each of the 44 languages, 15–30 short traditional pieces suitable for a 45–90-second video
+and for Okiri Kids: nursery rhymes, counting rhymes, lullabies, fables, proverbs, riddles and
+short folk tales. Each piece has a VERIFIED public-domain or openly licensed text from a cited
+source.
+
+READ FIRST
+- marketing/ideas/data/rhymes/fr.json, es.json, de.json and ht.json: the existing schema. Follow
+  it exactly; add fields only if needed, and document them.
+- .claude/skills/social-rhyme/SKILL.md: the format and its rules (public-domain text from a
+  cited source only; our own performance).
+- docs/okiri-kids-spec.md: suitability for ages 4–12. Exclude violence, frightening content,
+  stereotypes, and adult themes. Trickster stories are allowed but flagged.
+- docs/content-sources/by-language/*.md: the per-language culture surveys, which already list
+  likely pieces and sources.
+
+RIGHTS RULE (strict)
+- The text is from a source published by 1930 whose author (if known) died by 1955; OR it is
+  traditional/anonymous with a specific printed public-domain source; OR it carries an open
+  licence (CC0 / CC BY / CC BY-SA) on the cited page.
+- Modern adaptations, translations and arrangements are NOT public domain unless they meet the
+  rule themselves.
+- Melodies: note whether the tune is traditional. Never cite a modern recording as the source.
+
+CHECKLIST
+[ ] 1. PROGRESS file.
+[ ] 2. content/rhymes/README.md: the schema of content/rhymes/<code>/<slug>.md, one file per
+       piece with these sections:
+       - original text, exactly as in the source;
+       - the source URL, edition and year;
+       - the rights reasoning;
+       - a literal English gloss line by line, marked "Okiri gloss";
+       - age suitability;
+       - flags.
+[ ] 3–46. One item per language (order: fr es de it pt-BR nl sv pl tr id, then the remaining
+       34). For each:
+       a. RESEARCHER: find candidates. For each kept piece, copy the text verbatim from the
+          cited public-domain source (Gutenberg, Wikisource, national digital libraries,
+          archive.org scans with bibliographic data) and record the URL.
+       b. RIGHTS CHECKER (independent): open each cited source and confirm the text matches and
+          the rights rule holds. Mark each piece RIGHTS-OK / RIGHTS-FAIL / UNSURE (with
+          reasons). Only RIGHTS-OK pieces stay in the catalogue; the others are listed in
+          docs/codex/C4-rejected.md.
+       c. Write content/rhymes/<code>/<slug>.md for each RIGHTS-OK piece, and append
+          catalogue entries to marketing/ideas/data/rhymes/<code>.json.
+       d. Commit, push, update PROGRESS, next language.
+[ ] 47. docs/codex/C4-REPORT.md: per-language counts (kept / rejected / unsure), languages with
+        fewer than 15 kept pieces and why, and sources used.
+[ ] 48. Re-read the checklist; confirm; final push.
+
+DONE WHEN item 48 is complete.

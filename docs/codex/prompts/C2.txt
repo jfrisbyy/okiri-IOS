@@ -1,0 +1,193 @@
+PACKAGE C2 — FOUNDATION TEACHING CONTENT, A1–A2, NINE LANGUAGES
+Branch: codex/p24-content (create from origin/main)
+Allowed write paths ONLY:
+  content/foundation/**
+  ios/tools/validate_language_content.py
+  docs/codex/C2-*.md
+
+MODELS AND REASONING
+- Orchestrator (you): <BEST_CODEX_MODEL>, reasoning effort HIGH.
+- Writer (one per language): <BEST_CODEX_MODEL>, reasoning HIGH.
+- Reviewer A, linguistic accuracy: <BEST_CODEX_MODEL>, reasoning XHIGH (or the highest
+  available).
+- Reviewer B, pedagogy and level fit: <BEST_CODEX_MODEL>, reasoning HIGH.
+- Resolver: <BEST_CODEX_MODEL>, reasoning HIGH.
+- Validator runs and formatting: reasoning LOW.
+- Reviewers A and B must be SEPARATE sub-agents that never see each other's output before
+  writing their own review.
+- Run up to 3 languages in parallel. Inside a language, batch by concept groups of 10.
+
+EXECUTION CONTRACT — READ FIRST, FOLLOW EXACTLY
+
+1. YOU DO NOT STOP UNTIL THE CHECKLIST IS FINISHED.
+   - Your job is the WHOLE checklist in this prompt, not one item.
+   - Finishing an item, a milestone, a language, a commit or a push is NOT a reason to stop or
+     to report back. After each item: update PROGRESS.md, commit, push, and IMMEDIATELY start the
+     next unchecked item in the same run.
+   - Do not ask the user questions. Do not ask for confirmation. Do not offer options.
+     Do not summarise and wait. Nobody is watching this run.
+   - If something is ambiguous, choose the most conservative option that obeys the rules below,
+     write the choice in PROGRESS.md under "Decisions made", and continue.
+   - If an item is impossible (no network, missing input, failing tool), mark it BLOCKED in
+     PROGRESS.md with the exact reason and the exact command or error, then CONTINUE with the
+     next item. A blocked item never ends the run.
+   - The run ends ONLY when every checklist item is DONE or BLOCKED and the final report is
+     written. Before ending, re-read the checklist and confirm in writing that nothing is
+     unchecked.
+   - If your context or time is running out, first write a precise "Next step" line in
+     PROGRESS.md (file, item, what is half-done), commit and push, so a resumed run can continue
+     exactly there.
+
+2. PROGRESS FILE. Keep docs/codex/C2-PROGRESS.md. Create it as the very first action.
+   It must contain:
+   - the full checklist with [ ] / [x] / [BLOCKED];
+   - "Decisions made";
+   - "Next step" (always one line, always current);
+   - a log of commits.
+   Update it after every item.
+
+3. GIT RULES.
+   - Work only on your branch (named in the prompt), created from origin/main.
+   - Commit small, frequently, with clear messages.
+   - Push after every item: git push -u origin <branch>. Retry up to 4 times on a network error.
+   - NEVER push to main, any claude/* branch, any other codex/* branch, or force-push.
+   - NEVER merge anything into main. Never open or merge pull requests.
+   - Before each push, git fetch origin and make sure you only changed files in your allowed
+     paths: git diff --name-only origin/main...HEAD must list only allowed paths.
+
+4. PATH RULES.
+   - Write ONLY in the allowed paths listed in your prompt.
+   - Read anything.
+   - NEVER modify: expo/, ios/Okiri/**, ios/OkiriKids/**, backend/supabase/**,
+     backend/migrations/**, docs/curriculum/**, docs/languages/**, web/**, or any file another
+     package owns.
+   - If you think one of those needs a change, write the proposed change in your final report
+     instead.
+
+5. SAFETY RULES.
+   - No production access: no Supabase, no deploys, no database writes.
+   - No paid API calls, no API keys, no secrets in files.
+   - No emails, posts or sign-ups.
+   - Never commit third-party word lists, corpora or copyrighted texts (C4 may commit
+     public-domain texts only, with their source URL).
+
+6. QUALITY RULES.
+   - Never invent facts about a language. Tag every factual claim:
+     [V] verified against a named source (URL + date);
+     [V-doc] from a named Okiri document;
+     [I] your own knowledge, unverified.
+   - Licences are never [I]: either you read the licence text (quote the line + URL), or the
+     item is BLOCKED.
+   - Content you write in a target language must be standard, natural and correct. If you are
+     not sure a sentence is natural, do not use it; choose a simpler one you are sure of.
+   - Every reviewer finding is either fixed or answered in the review log. No silent drops.
+
+7. CHECKS. Use Python 3 standard library only (no pip installs) unless the prompt says otherwise.
+   Run the package's tests and validators before every push. A push with failing tests is not
+   allowed; fix first.
+
+8. SUB-AGENTS. You are the orchestrator. Split work into sub-tasks and run them in parallel,
+   using the model and reasoning settings in your prompt. Give every sub-agent the full rules
+   above (paste them), its exact input files, its exact output file, and the exact check it must
+   pass. Never let two sub-agents write the same file. You review and integrate their output;
+   sub-agents do not push.
+PROJECT BACKGROUND (read; do not act on anything outside your package)
+- Okiri is an iOS language-learning app (SwiftUI in ios/, Supabase backend in backend/).
+- Read docs/launch-handoff.md for the product rules, especially:
+  - AI only, no native speakers;
+  - never invent target-language facts;
+  - ElevenLabs voices;
+  - Kids data never goes to third parties.
+- 44 launch languages (codes):
+  - Romance: fr es pt-BR it ca gl ro
+  - Germanic, Nordic and Hungarian, plus English: de nl en sv nb da fi af hu
+  - Slavic, Greek, Turkish: pl cs sk hr ru el tr
+  - Asian: ja ko zh hi ar id ms vi tl ceb
+  - African and Creole: sw ln ht jam pcm so tw kea ha am zu
+- Claude sessions are working in parallel on other branches. Two of them own the language
+  curricula:
+  - claude/p24-langs-a (Romance, Germanic/Nordic/Hungarian, en);
+  - claude/p24-langs-b (all the others).
+  Read their latest files with:
+    git fetch origin claude/p24-langs-a claude/p24-langs-b
+    git show origin/claude/p24-langs-a:<path>     (or origin/claude/p24-langs-b:<path>)
+  Key files there:
+  - docs/languages/STANDARD.md (the language standard);
+  - docs/curriculum/<code>.md (concept map A1–C2, with concept ids);
+  - docs/curriculum/frequency/<code>.md (frequency vocabulary plan with a named source);
+  - docs/curriculum/notes/<code>.md (grammar and usage notes);
+  - docs/curriculum/phonology/<code>.md;
+  - docs/curriculum/reviews/<code>.md.
+  Use the langs-a version for its languages and the langs-b version for the others. Re-fetch
+  every ~2 hours, because they are still being written.
+
+GOAL
+For each language, in this order:
+  es, de, it, pt-BR, nl, sv, pl, tr, id
+write teaching content for EVERY A1 concept, then EVERY A2 concept, in that language's concept
+map. It uses the same schema as the French file ios/Okiri/Resources/FoundationContent.json
+("FoundationContent v2"). Each concept gets teaching material plus exactly 3 probes (check
+questions), like the French file.
+
+READ FIRST
+1. ios/Okiri/Resources/FoundationContent.json: the schema and the quality bar. Read at least 10
+   French skills fully: 5 at A1 and 5 at A2.
+2. ios/tools/validate_foundation_content.py: the French validator (stable ids
+   "<skillId>.<n>" / "<skillId>.p<n>", required fields, probes).
+3. For each language, from the langs-a or langs-b branch:
+   - docs/curriculum/<code>.md: the concept map. Concept ids, levels, descriptions,
+     prerequisites, "Recognition only." markers.
+   - docs/curriculum/notes/<code>.md: the grammar and usage notes for each concept. Your content
+     must agree with them.
+   - docs/curriculum/frequency/<code>.md: the vocabulary bands. Use the band 1–2 words for A1,
+     up to band 3 for A2.
+   - docs/languages/STANDARD.md: rules, especially "Never invent target-language text". For
+     content, this means every sentence you write must be standard, natural and correct; when in
+     doubt, use a simpler sentence you are sure of.
+4. docs/launch-handoff.md (content rules).
+
+CHECKLIST
+[ ] 1. Create docs/codex/C2-PROGRESS.md.
+[ ] 2. Write ios/tools/validate_language_content.py (a NEW file; do not edit the French
+       validator).
+       - Usage:
+           python3 ios/tools/validate_language_content.py content/foundation/<code>.json --lang <code> [--level A1|A2] [--full]
+       - It reads the concept ids and levels from the concept map, docs/curriculum/<code>.md,
+         by parsing its machine-readable block. Fetch the map from the right branch into
+         content/foundation/_maps/<code>.md, committed as a snapshot with the source commit hash
+         in the first line.
+       - It applies the same checks as the French validator: schema, stable ids, uniqueness, 3
+         probes per concept, NFC, and no empty fields.
+       - --full requires every concept of the requested level(s).
+       - Recognition-only concepts must have recognition probes only (no production).
+[ ] 3. Write content/foundation/README.md: file per language (content/foundation/<code>.json),
+       schema = FoundationContent v2, "language" field added, how ids work, the review process.
+[ ] 4–12. One item per language (es de it pt-BR nl sv pl tr id). For each:
+       a. Snapshot the map. List the A1 concepts, then the A2 concepts. Skip none; if a concept's
+          description is unclear, follow its notes file.
+       b. WRITER: for each batch of 10 concepts, write the skills (teaching text in English for
+          the learner, target-language examples, 3 probes each), using only vocabulary from the
+          allowed bands plus words the concept itself teaches. Respect the map's variety policy
+          (e.g. es: Latin American standard taught; Peninsular forms recognition only).
+       c. REVIEWER A (accuracy, independent): check every target-language string for grammar,
+          spelling, accents/diacritics, naturalness and agreement with the notes file. Write
+          findings to docs/codex/C2-reviews/<code>-A.md as a table: skill id / string / problem /
+          fix / severity.
+       d. REVIEWER B (pedagogy, independent): level fit, prerequisites respected, probes test the
+          concept and are unambiguous with one correct answer (or all accepted answers listed),
+          no vocabulary above the band. Write findings to docs/codex/C2-reviews/<code>-B.md.
+       e. RESOLVER: apply every fix, or answer each finding in docs/codex/C2-reviews/<code>-resolution.md.
+          Where the two reviewers disagree, choose the more conservative content (simpler,
+          clearly correct).
+       f. Run the validator with --level A1 --full, then --level A2 --full. Both must exit 0.
+       g. Commit and push after each batch of 10 concepts (never lose more than one batch).
+          Update PROGRESS. Continue.
+       h. After A1 is done for a language, do its A2. After A2, move straight to the next
+          language.
+[ ] 13. docs/codex/C2-REPORT.md: per language, concept counts by level, finding counts by
+        severity, unresolved items, and any concept that could not be written (with the
+        reason).
+[ ] 14. Re-read the checklist; confirm all items are [x] or [BLOCKED]; final push.
+
+DONE WHEN item 14 is complete. Do not stop before. This is a long job (around 700+ concepts);
+that is expected.

@@ -1,0 +1,167 @@
+PACKAGE C3 — CONTENT LIBRARY INGEST AND RIGHTS TOOLING
+Branch: codex/p24-library (create from origin/main)
+Allowed write paths ONLY:
+  backend/tools/content-library/**
+  docs/codex/C3-*.md
+
+MODELS AND REASONING
+- Orchestrator (you): <BEST_CODEX_MODEL>, reasoning HIGH.
+- Spec reader / designer: reasoning HIGH.
+- Implementers (one per module): reasoning MEDIUM.
+- Test writers: reasoning MEDIUM.
+- Bulk runs and formatting: reasoning LOW.
+- Up to 5 sub-agents in parallel, one per module below.
+
+EXECUTION CONTRACT — READ FIRST, FOLLOW EXACTLY
+
+1. YOU DO NOT STOP UNTIL THE CHECKLIST IS FINISHED.
+   - Your job is the WHOLE checklist in this prompt, not one item.
+   - Finishing an item, a milestone, a language, a commit or a push is NOT a reason to stop or
+     to report back. After each item: update PROGRESS.md, commit, push, and IMMEDIATELY start the
+     next unchecked item in the same run.
+   - Do not ask the user questions. Do not ask for confirmation. Do not offer options.
+     Do not summarise and wait. Nobody is watching this run.
+   - If something is ambiguous, choose the most conservative option that obeys the rules below,
+     write the choice in PROGRESS.md under "Decisions made", and continue.
+   - If an item is impossible (no network, missing input, failing tool), mark it BLOCKED in
+     PROGRESS.md with the exact reason and the exact command or error, then CONTINUE with the
+     next item. A blocked item never ends the run.
+   - The run ends ONLY when every checklist item is DONE or BLOCKED and the final report is
+     written. Before ending, re-read the checklist and confirm in writing that nothing is
+     unchecked.
+   - If your context or time is running out, first write a precise "Next step" line in
+     PROGRESS.md (file, item, what is half-done), commit and push, so a resumed run can continue
+     exactly there.
+
+2. PROGRESS FILE. Keep docs/codex/C3-PROGRESS.md. Create it as the very first action.
+   It must contain:
+   - the full checklist with [ ] / [x] / [BLOCKED];
+   - "Decisions made";
+   - "Next step" (always one line, always current);
+   - a log of commits.
+   Update it after every item.
+
+3. GIT RULES.
+   - Work only on your branch (named in the prompt), created from origin/main.
+   - Commit small, frequently, with clear messages.
+   - Push after every item: git push -u origin <branch>. Retry up to 4 times on a network error.
+   - NEVER push to main, any claude/* branch, any other codex/* branch, or force-push.
+   - NEVER merge anything into main. Never open or merge pull requests.
+   - Before each push, git fetch origin and make sure you only changed files in your allowed
+     paths: git diff --name-only origin/main...HEAD must list only allowed paths.
+
+4. PATH RULES.
+   - Write ONLY in the allowed paths listed in your prompt.
+   - Read anything.
+   - NEVER modify: expo/, ios/Okiri/**, ios/OkiriKids/**, backend/supabase/**,
+     backend/migrations/**, docs/curriculum/**, docs/languages/**, web/**, or any file another
+     package owns.
+   - If you think one of those needs a change, write the proposed change in your final report
+     instead.
+
+5. SAFETY RULES.
+   - No production access: no Supabase, no deploys, no database writes.
+   - No paid API calls, no API keys, no secrets in files.
+   - No emails, posts or sign-ups.
+   - Never commit third-party word lists, corpora or copyrighted texts (C4 may commit
+     public-domain texts only, with their source URL).
+
+6. QUALITY RULES.
+   - Never invent facts about a language. Tag every factual claim:
+     [V] verified against a named source (URL + date);
+     [V-doc] from a named Okiri document;
+     [I] your own knowledge, unverified.
+   - Licences are never [I]: either you read the licence text (quote the line + URL), or the
+     item is BLOCKED.
+   - Content you write in a target language must be standard, natural and correct. If you are
+     not sure a sentence is natural, do not use it; choose a simpler one you are sure of.
+   - Every reviewer finding is either fixed or answered in the review log. No silent drops.
+
+7. CHECKS. Use Python 3 standard library only (no pip installs) unless the prompt says otherwise.
+   Run the package's tests and validators before every push. A push with failing tests is not
+   allowed; fix first.
+
+8. SUB-AGENTS. You are the orchestrator. Split work into sub-tasks and run them in parallel,
+   using the model and reasoning settings in your prompt. Give every sub-agent the full rules
+   above (paste them), its exact input files, its exact output file, and the exact check it must
+   pass. Never let two sub-agents write the same file. You review and integrate their output;
+   sub-agents do not push.
+PROJECT BACKGROUND (read; do not act on anything outside your package)
+- Okiri is an iOS language-learning app (SwiftUI in ios/, Supabase backend in backend/).
+- Read docs/launch-handoff.md for the product rules, especially:
+  - AI only, no native speakers;
+  - never invent target-language facts;
+  - ElevenLabs voices;
+  - Kids data never goes to third parties.
+- 44 launch languages (codes):
+  - Romance: fr es pt-BR it ca gl ro
+  - Germanic, Nordic and Hungarian, plus English: de nl en sv nb da fi af hu
+  - Slavic, Greek, Turkish: pl cs sk hr ru el tr
+  - Asian: ja ko zh hi ar id ms vi tl ceb
+  - African and Creole: sw ln ht jam pcm so tw kea ha am zu
+- Claude sessions are working in parallel on other branches. Two of them own the language
+  curricula:
+  - claude/p24-langs-a (Romance, Germanic/Nordic/Hungarian, en);
+  - claude/p24-langs-b (all the others).
+  Read their latest files with:
+    git fetch origin claude/p24-langs-a claude/p24-langs-b
+    git show origin/claude/p24-langs-a:<path>     (or origin/claude/p24-langs-b:<path>)
+  Key files there:
+  - docs/languages/STANDARD.md (the language standard);
+  - docs/curriculum/<code>.md (concept map A1–C2, with concept ids);
+  - docs/curriculum/frequency/<code>.md (frequency vocabulary plan with a named source);
+  - docs/curriculum/notes/<code>.md (grammar and usage notes);
+  - docs/curriculum/phonology/<code>.md;
+  - docs/curriculum/reviews/<code>.md.
+  Use the langs-a version for its languages and the langs-b version for the others. Re-fetch
+  every ~2 hours, because they are still being written.
+
+GOAL
+Offline, tested tooling that turns the seed catalogues in backend/seed/catalogue/*.jsonl
+(13 files, about 71,000 rows) into the content-library model of docs/content-library-spec.md:
+source → work → edition → atoms. It applies the strict public-domain rule and lineage-based
+takedown. Output is local files plus SQL drafts for review. NO database access, NO production.
+
+READ FIRST (fully)
+- docs/content-library-spec.md
+- docs/read-and-library-spec.md
+- backend/seed/catalogue/README.md, plus 20 rows of each .jsonl file
+- docs/okiri-kids-spec.md: only the sections on Kids content eligibility
+- The rights rule: creators dead by 1955 and published by 1930, plus the storefront blocks
+  described in the spec. If the spec and this summary disagree, the spec wins; note it.
+
+MODULES (one sub-agent each; Python 3 standard library only)
+1. catalogue_reader.py: stream every .jsonl and normalise it into one Source record type.
+   Record per-file field-mapping notes.
+2. rights.py: decide PUBLIC_DOMAIN / OPEN_LICENSED / BLOCKED / UNKNOWN for each record, with a
+   machine-readable reason (death year, publication year, licence, storefront block). UNKNOWN
+   when data is missing; never guess.
+3. works.py: deduplicate sources into works (same title and author across catalogues, with
+   normalised matching: NFC, case-fold, article stripping per language) and editions
+   (translations, versions). Keep the lineage edges source → edition → work.
+4. atoms.py: the atom model from the spec (chapter / passage / poem / rhyme). Implement the
+   splitter interface and a plain-text splitter. Text download is OPTIONAL and only for
+   PUBLIC_DOMAIN items when network access exists; otherwise the atom manifests are built from
+   metadata only.
+5. takedown.py: given a source id, compute every edition and atom that derives from it (lineage
+   walk) and produce a takedown plan file.
+
+CHECKLIST
+[ ] 1. PROGRESS file.
+[ ] 2. backend/tools/content-library/README.md: the design, mapped to the spec section by
+       section.
+[ ] 3–7. Modules 1–5, each with unit tests in backend/tools/content-library/tests/
+         (python3 -m unittest). Use small fixtures you write yourself.
+[ ] 8. cli.py, which runs the full pipeline over all 13 catalogues into
+       /tmp/content-library-out/ (NOT committed). Commit only:
+       - backend/tools/content-library/RUN-REPORT.md: counts per catalogue / rights state /
+         language, duplicate-merge stats, top UNKNOWN reasons, run time;
+       - a 200-row sample of the output.
+[ ] 9. backend/tools/content-library/sql-draft/*.sql: DRAFT table definitions matching the
+       spec. Clearly marked "DRAFT — not a migration; numbering is assigned by the Okiri lead".
+       Never place files in backend/migrations/.
+[ ] 10. docs/codex/C3-REPORT.md: what works, the counts, spec ambiguities found (each with a
+        proposed resolution), and the next steps.
+[ ] 11. Re-read the checklist; confirm; final push.
+
+DONE WHEN item 11 is complete.

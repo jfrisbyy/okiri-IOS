@@ -1,0 +1,9 @@
+RESUME PACKAGE <C1|C2|C3|C4>.
+1. git fetch origin and check out the branch codex/p24-<lexicons|content|library|rhymes>.
+2. Read docs/codex/<PACKAGE>-PROGRESS.md and its "Next step" line, and
+   docs/codex-handoff-2026-12-09.md (fetch it with:
+   git show origin/claude/okiri-ios-handoff-f2gnkx:docs/codex-handoff-2026-12-09.md), section
+   for this package.
+3. Continue from "Next step" under the SAME execution contract, models and reasoning settings.
+   Do not redo finished items. Do not stop until every checklist item is [x] or [BLOCKED] and
+   the final report exists.

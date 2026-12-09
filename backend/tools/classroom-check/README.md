@@ -38,3 +38,13 @@ bash backend/tools/classroom-check/run_roster_journey.sh fc2d1a166a35bbfbbfdc666
 ```
 
 The disposable database applies the base language schema, S08 organization identity (0048), S10 lifecycle (0049), and S08 grants (0050). It verifies a two-class adult student, a B-only student, the A teacher and co-teacher with MFA, an expired substitute, a parent without a school grant, and a teen in A. During and after A archive, the exact A route is refused by the roster resolver and B remains available.
+
+## Loopback service journey
+
+Run the composed classroom HTTP service with synthetic session, roster, eligibility, ledger, and audit bindings:
+
+```sh
+deno run --check --allow-net=127.0.0.1 --allow-run=python3 backend/tools/classroom-check/run_http_journey.ts
+```
+
+The cases exercise class creation, a prerequisite-aware group assignment, French class policies, concurrent activity and a later retry, dashboard and dataset row parity, role denials, and archive. This harness uses a fixture clock and in-memory adapters. The pinned lifecycle and roster check above exercises the real database grant resolver separately.

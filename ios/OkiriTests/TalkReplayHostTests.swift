@@ -31,7 +31,7 @@ struct TalkReplayHostTests {
         }
 
         func capture(using transport: SpeechLiveTransport, generation: Int,
-                     expectedYields: Int) async throws -> TranscriptionOutcome {
+                     expectedYields: Int, beforeStop: Duration? = nil) async throws -> TranscriptionOutcome {
             let identity = SpeechCaptureIdentity(scope: scope, generation: generation)
             let ticket = live.phase.ticket
             var yieldCount = 0
@@ -46,6 +46,7 @@ struct TalkReplayHostTests {
             let next = await reader.next()
             let frame = try #require(next)
             transport.send(identity, frame)
+            if let beforeStop { try await Task.sleep(for: beforeStop) }
             transport.input.stop()
             let eof = await reader.next()
             #expect(eof == nil)
@@ -68,6 +69,15 @@ struct TalkReplayHostTests {
         let heard = try await host.capture(using: microphone, generation: 1, expectedYields: 1)
         #expect(heard == .text("Je voudrais un café."))
         try await expectFrenchReply(from: host, ticket: ticket, text: "Je voudrais un café.")
+    }
+
+    @Test func manualCaptureDeliversFinalOnStop() async throws {
+        let host = try Host(arguments: ["-test-talk-manual-capture"])
+        await host.live.connect(using: host.audio.join)
+        let ticket = try #require(host.live.phase.ticket)
+        let heard = try await host.capture(using: host.audio.voice(ticket, host.scope, .A1),
+                                           generation: 1, expectedYields: 0, beforeStop: .seconds(3))
+        #expect(heard == .text("Je voudrais un café."))
     }
 
     @Test func deniedMicrophoneRetainsTypedFallback() async throws {

@@ -75,6 +75,11 @@ private struct FeedWatchRequest: Identifiable {
 }
 
 /// What the details sheet asked for, run once it has closed.
+private struct FeedDragStart {
+    let itemID: String
+    let offset: CGFloat
+}
+
 private struct ImpressionActivation: Equatable {
     var cardID: String?
     var isActive: Bool
@@ -156,6 +161,8 @@ private struct FeedScreen: View {
     @State private var currentId: String?
     @State private var scrollId: String?
     @State private var scrollIsIdle = true
+    @State private var dragStart: FeedDragStart?
+    @State private var dragReturnID: String?
     @State private var restoredPosition: FeedSelectionPosition?
     @State private var pendingSeek: FeedResumePlayback?
     @State private var refreshTask: Task<Void, Never>?
@@ -350,14 +357,38 @@ private struct FeedScreen: View {
         .scrollTargetBehavior(.viewAligned(limitBehavior: .alwaysByOne))
         .scrollPosition(id: $scrollId, anchor: .top)
         .onChange(of: scrollId) { _, id in
-            if scrollIsIdle { currentId = id }
+            if scrollIsIdle, dragReturnID == nil { currentId = id }
         }
-        .onScrollPhaseChange { _, phase in
-            scrollIsIdle = phase == .idle
-            if scrollIsIdle { currentId = scrollId }
+        .onScrollPhaseChange { oldPhase, phase, context in
+            updateScrollPhase(from: oldPhase, to: phase, geometry: context.geometry)
         }
         .scrollIndicators(.hidden)
         .ignoresSafeArea()
+    }
+
+    private func updateScrollPhase(from oldPhase: ScrollPhase, to phase: ScrollPhase, geometry: ScrollGeometry) {
+        if phase == .tracking || (phase == .interacting && dragStart == nil) {
+            dragStart = currentId.map { FeedDragStart(itemID: $0, offset: geometry.contentOffset.y) }
+            dragReturnID = nil
+        }
+        if oldPhase == .interacting, let start = dragStart {
+            let distance = abs(geometry.contentOffset.y - start.offset)
+            if distance < geometry.containerSize.height * 0.12 {
+                dragReturnID = start.itemID
+            }
+        }
+        scrollIsIdle = phase == .idle
+        guard scrollIsIdle else { return }
+        if let returnID = dragReturnID, model.item(id: returnID) != nil {
+            currentId = returnID
+            if scrollId != returnID {
+                withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) { scrollId = returnID }
+            }
+        } else {
+            currentId = scrollId
+        }
+        dragStart = nil
+        dragReturnID = nil
     }
 
     /// One page: the Today card (pinned first, drawn here as the home's card), or

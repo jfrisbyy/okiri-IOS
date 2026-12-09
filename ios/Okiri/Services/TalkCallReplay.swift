@@ -75,6 +75,7 @@ final class TalkCallReplay {
                     ? 2 : identity.generation
                 let segment = "cafe-order-\(replayedGeneration)"
                 var sent = false
+                var finishManualCapture: (() -> Void)?
                 return TalkProviderCapture(
                     send: { [self] _ in
                         guard !sent else { return }
@@ -105,22 +106,31 @@ final class TalkCallReplay {
                             onDisconnect(.credentialExpired)
                             return
                         }
+                        let finalSequence = sequence
+                        let finish = {
+                            if self.switchLanguageDuringCapture { onLanguageChange() }
+                            receive(.result(Self.final, stream: stream, segmentID: segment,
+                                            sequence: finalSequence, at: offset + 2_950))
+                            receive(.voice(active: false, at: offset + 3_000))
+                            receive(.tick(at: offset + 6_000))
+                        }
+                        if waitForManualStop {
+                            // Leave VAD active until Stop. VAD-off schedules a real wake
+                            // even when the replay itself does not send a clock tick.
+                            finishManualCapture = finish
+                            return
+                        }
                         receive(.voice(active: false, at: offset + 600))
                         receive(.voice(active: true, at: offset + 2_400))
-                        if switchLanguageDuringCapture { onLanguageChange() }
-                        receive(.result(Self.final, stream: stream, segmentID: segment,
-                                        sequence: sequence, at: offset + 2_950))
-                        receive(.voice(active: false, at: offset + 3_000))
-                        if !waitForManualStop {
-                            receive(.tick(at: offset + 6_000))
-                            receive(.tick(at: offset + 6_001))
-                        }
+                        finish()
+                        receive(.tick(at: offset + 6_001))
                     },
                     finalize: {
-                        if self.waitForManualStop { receive(.tick(at: offset + 6_000)) }
+                        finishManualCapture?()
+                        finishManualCapture = nil
                         return true
                     },
-                    cancel: {}
+                    cancel: { finishManualCapture = nil }
                 )
             },
             providers: ConverseReplyProviders(

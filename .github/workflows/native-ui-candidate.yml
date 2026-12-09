@@ -12,6 +12,10 @@ concurrency:
 
 jobs:
   simulator:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [home-and-playback, speech]
     runs-on: macos-26
     timeout-minutes: 40
     steps:
@@ -19,6 +23,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Test the checked-out candidate
+        env:
+          TEST_GROUP: ${{ matrix.group }}
         shell: bash
         run: |
           set -euo pipefail
@@ -27,26 +33,35 @@ jobs:
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for r,group in sorted(d.items(), reverse=True) if ".iOS-" in r for x in group if x["name"].startswith("iPhone")))')
           xcrun simctl boot "$device"
           xcrun simctl bootstatus "$device" -b
+          if [ "$TEST_GROUP" = speech ]; then
+            selectors=(
+              -only-testing:OkiriTests/TalkReplayHostTests
+              -only-testing:OkiriUITests/TalkReplayUITests
+              -only-testing:OkiriUITests/TalkRecognitionFallbackUITests
+              -only-testing:OkiriUITests/SpeakJournalUITests
+              -only-testing:OkiriUITests/SpeakArchiveUITests
+            )
+          else
+            selectors=(
+              -only-testing:OkiriTests/StoreModeTests
+              -only-testing:OkiriTests/PlaybackAvailabilityTests
+              -only-testing:OkiriTests/WorkspaceContextTests
+              -only-testing:OkiriTests/ContextualLibraryFlowTests
+              -only-testing:OkiriTests/LibraryMediaReturnTests
+              -only-testing:OkiriTests/FeedSelectionTests
+              -only-testing:OkiriUITests/NativeHomeUITests
+              -only-testing:OkiriUITests/OkiriUITests/testGuestOpensLiveWatchCatalogueAndReturns
+              -only-testing:OkiriUITests/OkiriUITests/testArticleCanScrollBackToHeadlineFromFooter
+              -only-testing:OkiriUITests/OkiriUITests/testSmartSearchOpensCreatorProfilePlaysItemAndReturns
+              -only-testing:OkiriUITests/OkiriUITests/testSearchSourceArticleAndBack
+              -only-testing:OkiriUITests/NativeClipPlayerUITests
+              -only-testing:OkiriUITests/ReaderSelectionUITests
+            )
+          fi
           if xcodebuild test -project ios/Okiri.xcodeproj -scheme Okiri \
             -destination "platform=iOS Simulator,id=$device" CODE_SIGNING_ALLOWED=NO \
             -parallel-testing-enabled NO -resultBundlePath native-ui.xcresult \
-            -only-testing:OkiriTests/StoreModeTests \
-            -only-testing:OkiriTests/PlaybackAvailabilityTests \
-            -only-testing:OkiriTests/WorkspaceContextTests \
-            -only-testing:OkiriTests/ContextualLibraryFlowTests \
-            -only-testing:OkiriTests/LibraryMediaReturnTests \
-            -only-testing:OkiriTests/FeedSelectionTests \
-            -only-testing:OkiriUITests/NativeHomeUITests \
-            -only-testing:OkiriUITests/OkiriUITests/testGuestOpensLiveWatchCatalogueAndReturns \
-            -only-testing:OkiriUITests/OkiriUITests/testArticleCanScrollBackToHeadlineFromFooter \
-            -only-testing:OkiriUITests/OkiriUITests/testSmartSearchOpensCreatorProfilePlaysItemAndReturns \
-            -only-testing:OkiriUITests/OkiriUITests/testSearchSourceArticleAndBack \
-            -only-testing:OkiriUITests/NativeClipPlayerUITests \
-            -only-testing:OkiriUITests/ReaderSelectionUITests \
-            -only-testing:OkiriUITests/TalkReplayUITests \
-            -only-testing:OkiriUITests/TalkRecognitionFallbackUITests \
-            -only-testing:OkiriUITests/SpeakJournalUITests \
-            -only-testing:OkiriUITests/SpeakArchiveUITests 2>&1 | tee native-ui-xcodebuild.log; then
+            "${selectors[@]}" 2>&1 | tee native-ui-xcodebuild.log; then
             echo "Okiri simulator test command succeeded at $GITHUB_SHA."
           else
             result=$?
@@ -55,7 +70,7 @@ jobs:
 
           log = Path("native-ui-xcodebuild.log").read_text(errors="replace").splitlines()
           diagnostics = list(dict.fromkeys(
-              line.strip() for line in log if "error:" in line or "Assertion Failure" in line
+              line.strip() for line in log if "error:" in line or "Assertion Failure" in line or "recorded an issue" in line
           ))
           for line in diagnostics[:16]:
               print("::error title=Okiri simulator::" + line[:1000].replace("%", "%25"))
@@ -75,6 +90,12 @@ jobs:
           data = json.loads(Path("native-ui-summary.json").read_text())
           keys = ("totalTestCount", "passedTests", "failedTests", "skippedTests", "result")
           print("::notice title=Okiri XCTest results::" + json.dumps({k: data[k] for k in keys if k in data}))
+          failures = [{
+              "test": problem.get("testIdentifierString") or problem.get("testName") or problem.get("testIdentifier"),
+              "message": str(problem.get("failureText") or problem.get("message", ""))[:500],
+          } for problem in data.get("testFailures", [])]
+          if failures:
+              print("::notice title=Failed XCTest cases::" + json.dumps(failures).replace("%", "%25"))
           PYTHON
               xcrun xcresulttool export attachments --path native-ui.xcresult --output-path native-ui-attachments
             fi
@@ -82,7 +103,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-ui-${{ github.sha }}
+          name: native-ui-${{ github.sha }}-${{ matrix.group }}
           path: |
             native-ui.xcresult
             native-ui-summary.json

@@ -44,14 +44,22 @@ final class NativeClipPlayerUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
 
         firstToken.tap()
-        XCTAssertTrue(app.staticTexts["Boat"].waitForExistence(timeout: 5), app.debugDescription)
-        app.buttons["Close"].firstMatch.tap()
+        let meaning = app.staticTexts["Boat"]
+        XCTAssertTrue(meaning.waitForExistence(timeout: 5), app.debugDescription)
+        let closeCaption = app.buttons["native-caption-close"]
+        XCTAssertTrue(closeCaption.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(closeCaption.isHittable, app.debugDescription)
+        closeCaption.tap()
+        XCTAssertTrue(meaning.waitForNonExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(play.waitForExistence(timeout: 5), app.debugDescription)
 
         play.tap()
         XCTAssertEqual(play.label, "Pause")
         play.tap()
         XCTAssertEqual(play.label, "Play")
-        app.buttons["Close"].tap()
+        let closePlayer = app.buttons["native-clip-close"]
+        XCTAssertTrue(closePlayer.isHittable, app.debugDescription)
+        closePlayer.tap()
         XCTAssertTrue(fixtures.waitForExistence(timeout: 5))
     }
 }

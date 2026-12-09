@@ -115,14 +115,23 @@ struct NativeClipPlayer: View {
             pause()
             player.replaceCurrentItem(with: nil)
         }
+        .accessibilityHidden(transcriptOpen)
         .sheet(isPresented: $transcriptOpen) { transcript }
     }
 
     private var header: some View {
         HStack(spacing: Space.sm) {
-            Button("Close", systemImage: "xmark") { dismiss() }
-                .labelStyle(.iconOnly)
-                .frame(minWidth: 44, minHeight: 44)
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark")
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Close player")
+            .accessibilityIdentifier("native-clip-close")
+            .keyboardShortcut(.cancelAction)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline)
                 Text(sourceName).font(.caption)
@@ -271,6 +280,9 @@ struct NativeClipPlayer: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close") { transcriptOpen = false }
+                        .accessibilityLabel("Close transcript")
+                        .accessibilityIdentifier("native-transcript-close")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
         }
@@ -424,6 +436,7 @@ struct NativePlaybackFixtureView: View {
                                  selectionSource: showsFixtureCaptions ? source : nil,
                                  translations: showsFixtureCaptions ? ["sail": "The boat moves forward.", "water": "The water is calm."] : [:],
                                  onSelection: openSelection)
+                    .accessibilityHidden(gloss != nil)
             } else {
                 VStack(spacing: Space.md) {
                     ContentUnavailableView("Test clip unavailable", systemImage: "film")
@@ -450,6 +463,9 @@ struct NativePlaybackFixtureView: View {
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button("Close") { gloss = nil }
+                            .accessibilityLabel("Close caption")
+                            .accessibilityIdentifier("native-caption-close")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
             }

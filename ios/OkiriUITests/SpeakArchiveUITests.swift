@@ -52,8 +52,8 @@ final class SpeakArchiveUITests: XCTestCase {
 
     @MainActor
     private func openArchive(in app: XCUIApplication) {
-        XCTAssertTrue(app.staticTexts["Profile"].waitForExistence(timeout: 15), app.debugDescription)
-        let button = app.buttons["speak-journal-archive"]
+        XCTAssertTrue(app.navigationBars["My learning"].waitForExistence(timeout: 15), app.debugDescription)
+        let button = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Your voice")).firstMatch
         for _ in 0..<8 where !button.isHittable {
             app.scrollViews.firstMatch.swipeUp()
         }

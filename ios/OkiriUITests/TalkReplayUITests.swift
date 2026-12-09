@@ -71,6 +71,7 @@ final class TalkReplayUITests: XCTestCase {
 
     @MainActor
     func testTalkReplayBackgroundClearsCaptureAndCanReconnect() {
+        continueAfterFailure = false
         let app = openTalkReplay(arguments: ["-test-talk-manual-capture"])
         talkMic(in: app).tap()
         XCTAssertTrue(app.buttons["Stop recording"].waitForExistence(timeout: 10))
@@ -104,12 +105,12 @@ final class TalkReplayUITests: XCTestCase {
 
     @MainActor
     func testTalkReplayReconnectKeepsDraftAndRejectsOldCapture() {
+        continueAfterFailure = false
         let app = openTalkReplay(arguments: ["-test-talk-reconnect"])
         let draft = expireCafeReplayWithDraft(app)
         app.buttons["Reconnect live audio"].tap()
         XCTAssertTrue(app.buttons["Type your reply"].waitForExistence(timeout: 10))
         XCTAssertEqual(draft.value as? String, "Merci")
-        XCTAssertEqual(app.staticTexts.matching(identifier: "Je voudrais un café.").count, 1)
 
         // The replacement receives both a retired final and a replay of the
         // acknowledged first final before it captures the new turn.
@@ -120,7 +121,15 @@ final class TalkReplayUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [merged], timeout: 10), .completed)
         XCTAssertEqual(draft.value as? String, "Merci Je voudrais un café.")
         XCTAssertTrue(app.buttons["Type your reply"].exists)
-        XCTAssertEqual(app.staticTexts.matching(identifier: "Je voudrais un café.").count, 1)
+
+        // Check the full transcript in the recap. The chat viewport can collapse
+        // while the multiline draft has the keyboard.
+        app.buttons["End call and see recap"].tap()
+        XCTAssertTrue(app.staticTexts["Conversation recap"].waitForExistence(timeout: 10))
+        let accepted = app.staticTexts.matching(identifier: "Je voudrais un café.")
+        for _ in 0..<3 where !accepted.firstMatch.isHittable { app.swipeUp() }
+        XCTAssertEqual(accepted.count, 1)
+        XCTAssertFalse(app.staticTexts["Merci Je voudrais un café."].exists)
     }
 
     @MainActor
@@ -136,6 +145,7 @@ final class TalkReplayUITests: XCTestCase {
 
     @MainActor
     func testTalkReplayAccountChangeStopsReconnect() {
+        continueAfterFailure = false
         let app = openTalkReplay(arguments: ["-test-talk-reconnect", "-test-talk-reconnect-scope-loss"])
         _ = expireCafeReplayWithDraft(app)
         app.buttons["Reconnect live audio"].tap()
@@ -175,6 +185,7 @@ final class TalkReplayUITests: XCTestCase {
     private func expireCafeReplayWithDraft(_ app: XCUIApplication) -> XCUIElement {
         talkMic(in: app).tap()
         XCTAssertTrue(app.staticTexts["Bien sûr, un café."].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts.matching(identifier: "Je voudrais un café.").count, 1)
         let draft = app.descendants(matching: .any)["Your reply in French"].firstMatch
         XCTAssertTrue(draft.waitForExistence(timeout: 10))
         draft.tap()
@@ -182,7 +193,6 @@ final class TalkReplayUITests: XCTestCase {
         talkMic(in: app).tap()
         XCTAssertTrue(app.buttons["Reconnect live audio"].waitForExistence(timeout: 10))
         XCTAssertEqual(draft.value as? String, "Merci")
-        XCTAssertEqual(app.staticTexts.matching(identifier: "Je voudrais un café.").count, 1)
         return draft
     }
 }

@@ -4,7 +4,7 @@ import Foundation
 import SwiftUI
 
 /// Seeds synthetic content into an isolated on-device directory for the normal
-/// Profile archive journey on the simulator. No microphone or provider is used.
+/// My learning archive journey on the simulator.
 struct SpeakArchiveReplayLaunchView: View {
     struct Options {
         let id: UUID
@@ -50,7 +50,7 @@ struct SpeakArchiveReplayLaunchView: View {
             case .loading:
                 ProgressView()
             case .ready:
-                ProfileView(isTab: true)
+                MyLearningView(onStart: { _ in })
             case .failed:
                 Text("Speak archive fixture could not be prepared.")
             }

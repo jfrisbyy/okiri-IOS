@@ -127,7 +127,8 @@ import Observation
             let update = try await client.transition(request, scope: scope)
             guard !Task.isCancelled, !retired else { return }
             pending = nil
-            status = nil
+            status = request.action == "revokeDisplay" ? "Projector disconnected." : nil
+            if request.action == "revokeDisplay" { pairing = nil }
             // A mutation started before disconnect must not repopulate a suspended room.
             if state != nil { install(update, authoritative: true) }
         } catch LiveClassClient.Failure.conflict {

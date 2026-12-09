@@ -169,6 +169,8 @@ struct LiveClassRoom: View {
                 announcedPairing = true
             }
         }
+        Button("Disconnect projector") { hostAction = HostAction(action: "revokeDisplay") }
+            .disabled(model.busy || model.hasPendingHostCommand)
         Button("End live class", role: .destructive) { endConfirmation = true }
             .disabled(model.busy || model.hasPendingHostCommand)
     }

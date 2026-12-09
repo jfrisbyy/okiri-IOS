@@ -285,13 +285,14 @@ async function journey() {
     id: "b",
     text: "Synthetic option B",
   }];
+  const approvedCard = {
+    id: "card",
+    kind: "card",
+    sourceID: "synthetic-card",
+    sourceRevision: "revision-1",
+  };
   const steps = [
-    {
-      id: "card",
-      kind: "card",
-      sourceID: "synthetic-card",
-      sourceRevision: "revision-1",
-    },
+    approvedCard,
     {
       id: "poll",
       kind: "poll",
@@ -309,6 +310,14 @@ async function journey() {
       correctOptionID: "a",
     })),
   ];
+
+  async function addApprovedCard(classID: string) {
+    await sql`insert into school.live_class_cards
+      (class_id, source_id, source_revision, target_language, policy_revision, audience, prompt, caption, valid_until)
+      select id, ${approvedCard.sourceID}, ${approvedCard.sourceRevision}, target_language, policy_revision,
+             'adult', 'Synthetic shared card', 'Synthetic authorized caption', now() + interval '1 hour'
+      from public.classrooms where id = ${classID}`;
+  }
 
   async function verifyAudience(
     teacherID: string,
@@ -429,10 +438,7 @@ async function journey() {
           values (${classID}, ${user.id}, 'student', '18_plus', now() - interval '1 day')`;
       }
     }
-    await sql`insert into school.live_class_cards
-      (class_id, source_id, source_revision, target_language, policy_revision, audience, prompt, caption, valid_until)
-      select id, 'synthetic-card', 'revision-1', target_language, policy_revision, 'adult', 'Synthetic shared card',
-             'Synthetic authorized caption', now() + interval '1 hour' from public.classrooms where id = ${classA}`;
+    await addApprovedCard(classA);
     running = await start();
     const staff = signed(teacher.token);
     const learner = signed(a.token);
@@ -663,6 +669,11 @@ async function journey() {
     if (runner) {
       const webTeacher = await account(true);
       await addClass(browserClass, webTeacher.id);
+      for (const student of [a, late]) {
+        await sql`insert into school.class_memberships (class_id, actor_id, role, age_band, valid_from)
+          values (${browserClass}, ${student.id}, 'student', '18_plus', now() - interval '1 day')`;
+      }
+      await addApprovedCard(browserClass);
       const browserSettings: Record<string, string> = {};
       for (
         const name of [
@@ -683,6 +694,10 @@ async function journey() {
           LIVE_BROWSER_PASSWORD: webTeacher.password,
           LIVE_BROWSER_TOTP: webTeacher.seed,
           LIVE_BROWSER_CLASS_ID: browserClass,
+          LIVE_BROWSER_STUDENT_TOKEN_A: a.token,
+          LIVE_BROWSER_STUDENT_TOKEN_B: late.token,
+          LIVE_BROWSER_SOURCE_ID: approvedCard.sourceID,
+          LIVE_BROWSER_SOURCE_REVISION: approvedCard.sourceRevision,
           LIVE_AUTH_URL:
             new URL("auth/v1", loopback("SUPABASE_URL", "http:")).href,
           LIVE_API_URL: running.url,

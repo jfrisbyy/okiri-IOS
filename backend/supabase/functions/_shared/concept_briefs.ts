@@ -23,7 +23,7 @@ type Raw = { languages: Record<string, Record<string, [string, string, string, s
 const MAP_ALIASES: Record<string, string> = { pt: "pt-BR", no: "nb" };
 
 function mapFor(language: string): Record<string, [string, string, string, string]> | null {
-  const langs = (data as Raw).languages;
+  const langs = (data as unknown as Raw).languages;
   return langs[language] ?? langs[MAP_ALIASES[language] ?? ""] ?? null;
 }
 
@@ -41,5 +41,5 @@ export function hasConceptMap(language: string): boolean {
 
 /** Every language code with a map (tests). */
 export function mappedLanguages(): string[] {
-  return Object.keys((data as Raw).languages);
+  return Object.keys((data as unknown as Raw).languages);
 }

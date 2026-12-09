@@ -45,6 +45,17 @@ native-speaker review was done or is assumed. No id was renamed or deleted.
 - **§6 rewritten** so that every check is done by the two AI reviewers and corpus evidence; no
   native review is promised (B4). `ms.md` overlap recomputed: 178 shared, 43 Indonesian-only (B11).
 
+**Migration revision (9 Dec 2026, session 8).** The language files were moved from the interim
+format (`docs/curriculum/notes/README.md`) to the shared standard `docs/languages/STANDARD.md`:
+notes in `notes/id.md`, pronunciation in `phonology/id.md`, the frequency plan in
+`frequency/id.md`, reviews in `reviews/id.md`, and the completeness table of the old notes §1 is
+now the `## Completeness checklist` coverage block of this map. No id was renamed or deleted.
+- **Added (1):** A2 vocabulary `tahu-kenal-and-confusable-verbs`, because the universal domain
+  `v-confusable-verbs` (STANDARD §3.3) had no concept. 221 → 222 concepts (vocabulary 45; A2 46);
+  202 count for level-up. `ms.md` has no such id, so Indonesian-only ids are now 44. This concept
+  was not seen by the two reviewers (logged in `reviews/id.md`, post-review changes).
+- **§6** gains the owner items that the interim review left as open items.
+
 **Variety and orthography.**
 - **Taught for reading, writing and formal speech:** Standard Indonesian (*Bahasa Indonesia*, in
   its *baku* form), the national language of Indonesia, as used in national news, schools and
@@ -88,14 +99,14 @@ forms of one language. They share the 1972 spelling, the affix system and most g
 differ most in everyday vocabulary, pronouns and address, loanword spelling, pronunciation (final
 *-a*) and spoken particles [I]. The Malay map anticipated this file and proposed sharing ids; this
 map does that *(judgement)*:
-- **Ids:** 178 of the 221 ids here are also in `ms.md` [V computed, 9 Dec 2026]: the 103 shared ids of `can-do.md` §2,
+- **Ids:** 178 of the 222 ids here are also in `ms.md` [V computed, 9 Dec 2026]: the 103 shared ids of `can-do.md` §2,
   plus 75 Malay-specific ids reused because the concept is the same. The affix and voice concepts
   are among them (`men-prefix`, `ber-prefix`, `di-passive`, `suffix-kan`, `suffix-i`,
   `ter-prefix`, `memper-verbs`, `ke-an-nouns`, `pe-and-an-nouns`, `object-focus`,
   `yang-relative-clauses`, `stacked-affixes`). Authored explanations can be forked, not
   rewritten, but every description and example must be checked per variety: the descriptions
   here already differ (spoken *sama* for "by", *biar* for "so that").
-- **Indonesian-only ids (25 in round 3; 43 of 221 after the 9 December revisions):** the colloquial layer (`formal-and-colloquial-pairs`,
+- **Indonesian-only ids (25 in round 3; 43 of 221 after the 9 December revisions, 44 of 222 after the migration):** the colloquial layer (`formal-and-colloquial-pairs`,
   `negation-tidak-nggak-bukan`, `nasal-prefix-colloquial`, `suffix-in-colloquial`,
   `ke-accidental-colloquial`, `jakarta-gue-lo`, `jakarta-slang-and-prokem`,
   `particle-ya-and-tags`), the sound system (`full-final-a`, `digraphs-ng-ny-kh-sy`,
@@ -173,8 +184,9 @@ needs to do it:
 Then a teaching order from the grammars and the Malay map, then the difficulties per native
 language as contrast notes.
 
-The map has 221 concepts (202 before the 9 December revision, 220 after the author's pass): grammar 84, vocabulary 44,
-pronunciation 20, phrasing 49, register 24. Of these, 201 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are
+The map has 222 concepts (202 before the 9 December revision, 220 after the author's pass, 221 after the
+resolver, 222 after the migration): grammar 84, vocabulary 45,
+pronunciation 20, phrasing 49, register 24. Of these, 202 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are
 Indonesian-specific or shared with `ms.md`.
 
 ---
@@ -184,12 +196,12 @@ Indonesian-specific or shared with `ms.md`.
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
 | Grammar | 23 | 21 | 24 | 11 | 3 | 2 | 84 |
-| Vocabulary | 15 | 9 | 6 | 8 | 4 | 2 | 44 |
+| Vocabulary | 15 | 10 | 6 | 8 | 4 | 2 | 45 |
 | Pronunciation | 9 | 3 | 2 | 2 | 2 | 2 | 20 |
 | Phrasing | 5 | 6 | 12 | 10 | 9 | 7 | 49 |
 | Register | 3 | 6 | 3 | 3 | 6 | 3 | 24 |
-| **All concepts** | 55 | 45 | 47 | 34 | 24 | 16 | 221 |
-| **Counted for level-up** (pronunciation excluded, D8) | 46 | 42 | 45 | 32 | 22 | 14 | 201 |
+| **All concepts** | 55 | 46 | 47 | 34 | 24 | 16 | 222 |
+| **Counted for level-up** (pronunciation excluded, D8) | 46 | 43 | 45 | 32 | 22 | 14 | 202 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -323,9 +335,9 @@ German [I] (verify). EYD V writes thousands with a dot and decimals with a comma
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (45)**
+**Concepts (46)**
 - Grammar (21): `men-prefix`, `ber-prefix`, `di-passive`, `di-joined-or-apart`, `suffix-kan`, `ter-prefix`, `belum-pernah-masih`, `yang-relative-clauses`, `comparatives`, `conjunctions-and-sequence`, `kalau-and-waktu`, `nya-functions`, `doubling-for-meaning`, `juga-and-pun`, `purpose-untuk-and-biar`, `pe-and-an-nouns`, `nasal-prefix-colloquial`, `negative-pronouns-and-scope`, `frequency-and-habit-words`, `ordinals-fractions-and-approximates`, `verb-chains`.
-- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `holidays-and-calendar-vocab`.
+- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `holidays-and-calendar-vocab`, `tahu-kenal-and-confusable-verbs`.
 - Pronunciation (3): `two-e-sounds`, `diphthongs-ai-au-ei-oi`, `loanword-sounds`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
 - Register (6): `polite-requests`, `informal-messages`, `everyday-religious-formulas`, `indonesia-malaysia-differences`, `jakarta-gue-lo`, `beliau-and-respectful-reference`.
@@ -362,6 +374,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `feelings-vocab` | vocabulary | Feelings and moods, including ter- states and the spoken rasa and kesel | `ter-prefix` | CEFR; usage [I] |
 | `nature-and-animals-vocab` | vocabulary | Forest, sea, volcanoes, plants and animals, with the doubled names | `doubling-for-meaning` | CEFR |
 | `holidays-and-calendar-vocab` | vocabulary | National days and the holidays of each recognised faith (Lebaran, Natal, Nyepi, Waisak, Imlek), puasa and mudik, the holiday bonus THR and cuti bersama, with Islamic month names recognised | `days-months-seasons`, `everyday-religious-formulas` | Usage [I]; setting *(judgement)*; added 9 Dec 2026 (V4) |
+| `tahu-kenal-and-confusable-verbs` | vocabulary | tahu for knowing a fact and kenal for knowing a person or place; pinjam (borrow) against meminjamkan (lend); membawa for both bring and take; pergi and berangkat for leaving; the pair chosen by what is known, lent or left, not by the English verb | `common-verbs`, `suffix-kan` | TBBBI [I]; SAD [I]; added 9 Dec 2026 in the migration to `docs/languages/STANDARD.md` (domain `v-confusable-verbs`) |
 | `two-e-sounds` | pronunciation | Words that differ only in schwa or é, and the most frequent words of each kind | `six-vowels` | EYD ê examples [V]; SAD [I] |
 | `diphthongs-ai-au-ei-oi` | pronunciation | The four written diphthongs ai, au, ei and oi; in speech final -ai and -au often become e and o (pake, kalo), both accepted | `six-vowels` | EYD diphthongs [V]; CJI [I] |
 | `loanword-sounds` | pronunciation | f, v and z in loans (v usually said as f), clusters said the Indonesian way, and English words kept with English sounds in mixed speech | `digraphs-ng-ny-kh-sy` | EYD letter v [V]; usage [I] |
@@ -858,6 +871,94 @@ ranks). No native-speaker review is done or promised; what they cannot settle st
 
 ---
 
+## Completeness checklist
+
+Coverage of the universal domains of `docs/languages/STANDARD.md` §3.3, built in the migration
+(9 Dec 2026) from the old completeness table (`notes/id.md` §1 of the interim format, items
+G1–G30, P1–P6, V1–V4, R1–R4, S1–S3) and this map. All 103 shared ids of `can-do.md` §2 are in
+the map, so there are no `shared:` rows. Every other concept is named in a domain row or a
+`specific` row. One domain, `v-confusable-verbs`, had no concept; `tahu-kenal-and-confusable-verbs`
+was added for it (A2). The three `n/a` domains are true of Indonesian: it has no case and no
+grammatical mood [I; TBBBI, SAD]. Items of the old table that are not domains: S2 (typing and
+input) needs no concept, since EYD's only diacritic *ê* is optional and equal to *e*; S3 (reading
+aids) lives in `six-vowels` and `two-e-sounds`.
+
+```coverage
+g-nominal-classification | numeral-classifiers | No grammatical gender, noun class or case; nouns are classified only by numeral classifiers (orang, buah, ekor) [I; TBBBI]
+g-determiners-definiteness | demonstratives-ini-itu, nya-functions, si-and-sang, tersebut-and-written-reference | No articles; itu, -nya and written tersebut mark a known referent, si and sang mark persons [I; TBBBI]
+g-number | no-plural-and-reduplication, numeral-classifiers | Bare nouns for one or many; doubling, numerals and quantity words show number [I; TBBBI]
+g-personal-reference | personal-pronouns, kami-vs-kita, jakarta-gue-lo, pronoun-clitics-ku-mu, beliau-and-respectful-reference | One pronoun form for all roles; pro-drop taught from A1 inside personal-pronouns
+g-present-nonpast | no-verb-inflection, time-words-not-tense | No tense inflection; the bare verb is the non-past
+g-core-irregular-verbs | verbs-as-whole-words, ada-existential, zero-copula | No irregular or suppletive verbs; the be/have/go/do jobs are done by the zero copula, ada and frequent verbs learnt whole
+g-copula-existential | zero-copula, ada-existential, formal-copulas | Zero copula in speech; adalah and ialah recognised at A1, produced from B2
+g-possession | possession-and-nya, ada-existential | Owner after the thing owned; -nya; ada and punya for have
+g-negation-basic | negation-tidak-nggak-bukan | tidak/nggak against bukan
+g-questions-basic | yes-no-questions, question-words | Intonation, apa/apakah, tags; question words often in situ in speech
+g-modification-basic | head-first-noun-phrase, adjective-predicates, yang-the-one | Modifiers follow the noun; no agreement
+g-space-basic | basic-prepositions-di-ke-dari, place-nouns-atas-bawah-dalam | Prepositions plus place nouns
+g-modality-basic | modal-words-mau-bisa-harus | Modal words before the bare verb
+g-future-near | time-words-not-tense | akan, mau and nanti; no future tense form
+g-past-core | time-words-not-tense, belum-pernah-masih | Past by time words and sudah; no past tense form
+g-past-aspect | time-words-not-tense, frequency-and-habit-words, aspect-telah-sempat-baru | Aspect is lexical (sudah, sedang, pernah, biasanya), never inflectional
+g-future-simple | time-words-not-tense | No future distinct from the near future; akan in writing, mau and nanti in speech
+g-object-reference | personal-pronouns, nya-functions, object-focus | Full pronouns or -nya after the verb; object focus from B1
+g-reflexive-middle | ber-prefix, ter-prefix, sendiri-and-diri | Middle and intransitive senses by ber- and ter-; reflexive diri sendiri at B1
+g-imperative | imperatives-and-ayo, polite-requests | Bare verb, tolong, jangan, ayo, silakan; -lah and the di- request at A2
+g-comparison | comparatives, se-prefix-uses | lebih, paling, ter-, se-
+g-adverbs | frequency-and-habit-words, doubling-for-meaning, adverbs-dengan-secara-and-se-nya | Frequency adverbs and manner doubles at A2; dengan/secara and se-...-nya at B1
+g-time-relations | time-words-not-tense, belum-pernah-masih, time-clauses | sudah, baru, masih, belum, sejak, selama
+g-deixis | demonstratives-ini-itu | ini, itu, sini, situ, sana
+g-quantity | numeral-classifiers, ordinals-fractions-and-approximates, quantifiers | Quantity words before the noun
+g-relative-basic | yang-the-one, yang-relative-clauses | yang for all relatives
+g-necessity-obligation | modal-words-mau-bisa-harus, guessing-and-advice-words | harus and perlu at A1; harusnya and sebaiknya at B1
+g-word-order-clauses | svo-word-order, object-focus, yang-clefts-and-fronting, choosing-the-voice | SVO in main and subordinate clauses alike; voice and fronting move the object or predicate first
+g-case-system | n/a | No case morphology on nouns or pronouns; roles are shown by word order and the voice affixes (g-word-order-clauses, g-passive) [I; TBBBI]
+g-conditional-hypothesis | kalau-and-waktu, concession-and-condition | kalau/jika and seandainya with no change to the verb
+g-mood-intro | n/a | No grammatical mood: wishes (semoga) and hearsay (katanya) are lexical, in hopes-plans-ambitions and reporting-bilang-and-bahwa; hypotheses are in g-conditional-hypothesis [I; TBBBI]
+g-anteriority-past | aspect-telah-sempat-baru, time-words-not-tense | sudah and telah with a past time frame; no pluperfect form
+g-pronoun-system-extended | possession-and-nya, demonstratives-ini-itu, question-words, sendiri-and-diri | No separate possessive pronoun forms; punya, ini/itu alone and question words do the work
+g-relative-extended | relatives-whose-and-where | -nya for whose, tempat or yang for where; the di mana calque
+g-nonfinite-basic | verb-chains, purpose-untuk-and-biar | No infinitive; bare verbs in a row and after untuk
+g-reported-speech-basic | reporting-bilang-and-bahwa | kata, bilang, bahwa, katanya
+g-negation-extended | negative-pronouns-and-scope, juga-and-pun | apa-apa, tidak ada yang, sama sekali, pun
+g-passive | di-passive, object-focus, ter-prefix, ke-accidental-colloquial, choosing-the-voice | di- passive at A2 and object focus at B1; very frequent in speech as well as writing [I; SAD]
+g-counterfactual-past | counterfactual-conditionals | Marked by sudah or tadi, not by verb form
+g-mood-full | n/a | No grammatical mood (see g-mood-intro); the irrealis is lexical and handled in g-counterfactual-past and g-conditional-hypothesis [I; TBBBI]
+g-reported-speech-full | reporting-bilang-and-bahwa, embedded-questions | apakah/apa for whether; no tense shift
+g-future-anteriority | time-clauses, time-words-not-tense | sudah with a future time word or a setelah clause; no future perfect form [I]
+g-causative | suffix-kan, memper-verbs | -kan and memper- causatives
+g-information-structure | yang-clefts-and-fronting, nya-exclamations-and-topics, choosing-the-voice, written-focus-particles | yang clefts, fronting, -nya topics, -lah and pun
+g-nonfinite-advanced | time-clauses, nominal-style | No participles; bare-verb clauses after sambil, setelah and the like, and nominalisation, do this work [I]
+g-indefinites | negative-pronouns-and-scope, juga-and-pun, quantifiers | Doubled question words, pun for any, beberapa and sebagian
+g-literary-forms | literary-forms-recognition, old-spellings-and-classical-texts | Recognition only
+g-sequence-of-tenses | reporting-bilang-and-bahwa | No tense or mood to agree; only time words shift in reported speech, taught there
+g-formal-syntax | formal-clause-linking, written-focus-particles, legal-and-official-formulas | Formal linking, -lah/-kah, official formulas
+g-aspectual-periphrases | aspect-telah-sempat-baru, belum-pernah-masih | telah, sempat, baru, telanjur; masih, pernah
+g-nominal-style | nominal-style, pe-an-and-per-an-nouns | Taught at B2 for news and reports; pe-an and per-an nouns from B1
+p-segmental-inventory | six-vowels, final-k-glottal-stop, digraphs-ng-ny-kh-sy, r-sound, unaspirated-stops-and-final-h, full-final-a, two-e-sounds, loanword-sounds | Schwa against é, final glottal stop, initial ng, tapped r, unaspirated stops
+p-sound-spelling | six-vowels, digraphs-ng-ny-kh-sy, two-e-sounds, diphthongs-ai-au-ei-oi | Near one-to-one; the letter e is the one ambiguity [V EYD]
+p-alphabet-script | alphabet-and-spelling-aloud, eyd-spelling-and-capitals | Latin script, EYD V; no script track
+p-prosody-word | even-stress | No tone, no length; stress light and never scored
+p-intonation | question-intonation, particle-intonation, contrastive-emphasis, expressive-intonation, prosody-for-precision | Phrase-level only
+p-connected-speech | connected-speech-reductions, nasal-prefix-colloquial, diphthongs-ai-au-ei-oi | Recognised, never required
+p-varieties | regional-accent-recognition, regional-accents | Recognition only
+r-address-system | address-terms, personal-pronouns, beliau-and-respectful-reference, jakarta-gue-lo | Titles instead of you; lexical, not affixal
+r-spoken-vs-written | formal-and-colloquial-pairs, informal-messages, ellipsis-in-speech | The baku/colloquial gap is the map's backbone
+r-register-levels | formal-register, formal-and-colloquial-pairs, register-switching, professional-writing-register | baku, neutral colloquial, Jakarta
+r-informal-and-youth | jakarta-gue-lo, jakarta-slang-and-prokem, suffix-in-colloquial, ke-accidental-colloquial | Jakarta forms produced optionally A2–B2
+v-variety-and-borrowing | loanword-layers, borrowed-affixes, regional-languages-in-indonesian, malaysian-malay-recognition, indonesia-malaysia-differences | Malay boundary and the loan layers
+v-confusable-verbs | tahu-kenal-and-confusable-verbs, false-friends | tahu/kenal, pinjam/meminjamkan, membawa, pergi/berangkat (added in the migration)
+v-institutional-lexicon | everyday-admin-vocab, legal-and-official-formulas, titles-and-acronyms-in-the-news | KTP, KK, permits; official formulas
+specific | men-prefix, pe-and-an-nouns, suffix-i, ke-an-nouns, stacked-affixes, compounds-and-their-spelling, root-word-families | The affix system and word formation, the core of Indonesian grammar (old notes §1 G22, G26; language-specific needs)
+specific | reciprocal-and-rhyming-doubles | Reduplication beyond plural: reciprocal, rhyming and partial doubles, ber-...-an
+specific | particle-ya-and-tags, discourse-particles | Spoken discourse particles (old notes §1 G27)
+specific | conjunctions-and-sequence, hedging-adverbs, stylistic-choice, telling-what-you-did | Linking, hedging and style concepts with no universal domain
+specific | di-joined-or-apart, large-numbers-and-figures, acronyms-and-blends | EYD spelling of di-/di, reading figures (dot for thousands, comma for decimals) and acronyms and blends [V EYD]
+specific | everyday-religious-formulas, holidays-and-calendar-vocab, taboo-topics-and-sara, code-switching-with-english, broadcast-pronunciation | Indonesian social setting: faith formulas and holidays of the recognised faiths, SARA topics, English mixing, broadcast speech
+```
+
+---
+
 ## Implementation list
 
 One `concepts` block per level, in the format of `can-do.md` §4 (id, display name, category,
@@ -925,7 +1026,7 @@ place-nouns-atas-bawah-dalam | Place words: atas, bawah, dalam | grammar | A1 | 
 unaspirated-stops-and-final-h | Unaspirated p, t, k and final h | pronunciation | A1 | - | cando.a1.phonology | p, t and k without the puff of air English and Hindi speakers add; h said between like vowels and lightly at the end of a word
 ```
 
-### A2 (45 concepts)
+### A2 (46 concepts)
 
 ```concepts
 men-prefix | meN- verbs | grammar | A2 | verbs-as-whole-words | cando.a2.grammar, cando.a2.reading | The active prefix meN- and its shapes (me-, mem-, men-, meng-, meny-, menge-), with p, t, k and s dropping; finding the root for the dictionary
@@ -972,6 +1073,7 @@ frequency-and-habit-words | How often: sering, jarang, biasanya | grammar | A2 |
 ordinals-fractions-and-approximates | Ordinals, fractions and tens of | grammar | A2 | numeral-classifiers, numbers-time | cando.a2.grammar, cando.a2.reading | pertama, and ke- plus a numeral after the noun for ordinals (ke-2 in figures); setengah, seperempat and per for fractions; puluhan, ratusan and ribuan for tens, hundreds and thousands of; kedua-duanya and ketiganya for both and all three
 verb-chains | Verb chains | grammar | A2 | verbs-as-whole-words | cando.a2.speaking, cando.a2.grammar | Two verbs in a row without a joining word (go and buy, come and fetch), frequent in everyday speech
 holidays-and-calendar-vocab | Holidays and the calendar | vocabulary | A2 | days-months-seasons, everyday-religious-formulas | cando.a2.vocabulary, cando.a2.reading | National days and the holidays of each recognised faith (Lebaran, Natal, Nyepi, Waisak, Imlek), puasa and mudik, the holiday bonus THR and cuti bersama, with Islamic month names recognised
+tahu-kenal-and-confusable-verbs | tahu and kenal, and other verb pairs | vocabulary | A2 | common-verbs, suffix-kan | cando.a2.vocabulary, cando.a2.speaking | tahu for knowing a fact and kenal for knowing a person or place; pinjam (borrow) against meminjamkan (lend); membawa for both bring and take; pergi and berangkat for leaving; the pair chosen by what is known, lent or left, not by the English verb
 beliau-and-respectful-reference | beliau and speaking of elders | register | A2 | address-terms, personal-pronouns | cando.a2.interaction, cando.a2.listening | beliau as the respectful he or she for elders, teachers and officials, Bapak or Ibu plus a name in the third person, and avoiding dia for people of standing
 ```
 

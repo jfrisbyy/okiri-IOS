@@ -120,19 +120,19 @@ expect to find the point", not "I checked it there".
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
 | **In one line** | Greets properly, introduces self and family, buys at the market and takes a matatu or daladala, tells the time in both clocks, when the other person helps | Handles routine tasks; talks about the past, habits and plans; uses object markers, the subjunctive and *amba-* relatives | Independent on familiar topics; tells stories with -*ka*-, uses conditionals and the main verb extensions; follows the news register | Follows news, debates and films; argues and hedges; recognises Sheng and code-switching | Fluent: proverbs, irony, slang, literary and journalistic registers | Understands virtually everything, including verse and dialect; mediates between communities |
-| **Concepts** | 51 | 46 | 41 | 37 | 28 | 17 |
+| **Concepts** | 51 | 46 | 42 | 37 | 28 | 17 |
 | Grammar | 21 | 24 | 17 | 14 | 7 | 3 |
-| Vocabulary | 15 | 10 | 7 | 7 | 5 | 2 |
+| Vocabulary | 15 | 10 | 8 | 7 | 5 | 2 |
 | Pronunciation | 6 | 4 | 2 | 2 | 2 | 2 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 |
 | Register | 4 | 3 | 4 | 4 | 5 | 3 |
-| **Counted for level-up** (pronunciation excluded, D8) | 45 | 42 | 39 | 35 | 26 | 15 |
+| **Counted for level-up** (pronunciation excluded, D8) | 45 | 42 | 40 | 35 | 26 | 15 |
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, §3) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Swahili, children's programmes and songs, slow vlogs with strong visuals, Swahili and native-language subtitles | Cooking and travel vlogs, simple interviews, adverts, slow and clear speech | Interviews, radio magazine shows, BBC Swahili and DW Kiswahili news read clearly, simple drama | Normal-speed news, talk shows, most films and series in the standard; Kenyan media with Sheng flagged | Fast talk shows, comedy, bongo flava and Kenyan music lyrics, Sheng-heavy youth content | Anything: parliamentary debate, taarab and verse, literary readings, regional broadcasts |
 
-**Total:** 220 concepts (grammar 86, vocabulary 46,
+**Total:** 221 concepts (grammar 86, vocabulary 47,
 pronunciation 18, phrasing 47, register 23);
-202 count for level-up (211 and 194 before the 9 December revision). Shared communicative ids from `can-do.md` §2 are reused
+203 count for level-up (220 and 202 before the migration of 9 December 2026, 211 and 194 before the 9 December revision). Shared communicative ids from `can-do.md` §2 are reused
 wherever the target is the same; one is moved (`clothing-vocab` to A2, see the A1
 placement note) and none is left out. `question-intonation` is kept because Swahili marks
 yes/no questions with intonation when *je* is absent.
@@ -315,9 +315,9 @@ bus and ferry tickets, the clinic and pharmacy.
 Can-do statements: `can-do.md` §1, B1 (`cando.b1.*`). Setting: renting, offices and forms,
 radio and TV news.
 
-**Concepts (41)**
+**Concepts (42)**
 - Grammar (17): `infixed-relatives`, `relatives-of-time-place-manner`, `conditional-ki`, `conditional-nge`, `narrative-ka`, `compound-tenses-kuwa`, `passive-extension`, `causative-extension`, `stative-extension`, `reciprocal-extension`, `reported-speech-kwamba`, `possessive-contractions`, `obligation-and-necessity`, `ndi-emphatic-copula`, `enye-enyewe-ingine`, `time-clauses`, `discourse-particles`
-- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `arabic-loanwords`, `large-numbers-and-fractions`
+- Vocabulary (8): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `confusable-verbs`, `arabic-loanwords`, `large-numbers-and-fractions`
 - Pronunciation (2): `kenyan-pronunciation-features`, `connected-speech`
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`
 - Register (4): `formal-register`, `indirectness-and-face`, `formal-letter-conventions`, `everyday-euphemisms-and-taboo`
@@ -329,7 +329,7 @@ radio and TV news.
 | `conditional-ki` | grammar | -ki- for real conditions (if, when) and for simultaneous or background action (while, -ing) | `verb-slot-template` | Moh01; T&S01 |
 | `conditional-nge` | grammar | -nge- in both clauses for present or future hypotheticals (would, if it were), with or without kama; the negative with -singe- (ha- + -nge- also heard) | `conditional-ki` | Moh01; T&S01 |
 | `narrative-ka` | grammar | -ka- for each next event in a past sequence after a first -li- verb: the backbone of storytelling | `past-li` | Moh01; T&S01 |
-| `compound-tenses-kuwa` | grammar | kuwa + a second verb: past progressive (-li-kuwa + -ki- or -na-), past perfect (-li-kuwa + -me-), future progressive, and had already with -sha- | `kuwa-in-other-tenses`, `conditional-ki`, `perfect-me` | Moh01 |
+| `compound-tenses-kuwa` | grammar | kuwa + a second verb: past progressive (-li-kuwa + -ki- or -na-), past perfect (-li-kuwa + -me-), future progressive, future perfect (-ta-kuwa + -me-), and had already with -sha- | `kuwa-in-other-tenses`, `conditional-ki`, `perfect-me` | Moh01 |
 | `passive-extension` | grammar | Passive -w- after a consonant-final root, -liwa/-lewa after a vowel-final root (by vowel harmony), -iwa/-ewa (or -wa with a stem change) with monosyllabic roots and verbs not ending in -a; the agent with na; frequent in news and notices | `applicative-extension` | Moh01; T&S01 |
 | `causative-extension` | grammar | Make or cause someone to do: -ish-/-esh- by vowel harmony, -sh- and -z- with some roots, and lexicalised causatives learnt as words | `applicative-extension` | Moh01; T&S01 |
 | `stative-extension` | grammar | -ik-/-ek- (-lik-/-lek-) for states and possibility (can be done, has got done) without an agent, often with -na- and -me- on signs and in descriptions | `applicative-extension` | Moh01; T&S01 |
@@ -346,6 +346,7 @@ radio and TV news.
 | `housing-vocab` | vocabulary | Renting, rooms, rent, utilities, repairs and neighbours | `home-vocab` | CEFR |
 | `everyday-admin-vocab` | vocabulary | Forms, ID, offices, permits, appointments and fees | — | CEFR |
 | `false-friends` | vocabulary | Loans whose Swahili meaning has shifted from the source, keyed by native language (English, Arabic-origin, Portuguese-origin) | `english-loan-adaptation` | [I] |
+| `confusable-verbs` | vocabulary | Verb pairs learners confuse, each pair learnt together with its contrast: bring vs take (-leta, towards the speaker; -peleka, away), leave (-ondoka, depart; -acha, leave behind, stop, let), hear vs listen (-sikia, which also covers sensing and understanding; -sikiliza), see vs look at or watch (-ona; -tazama, -angalia), know vs understand (-jua; -fahamu) | `common-verbs` | [I]; (verify pair list against TUKI04) |
 | `arabic-loanwords` | vocabulary | The large Arabic-origin layer (time, religion, trade, law, abstract and formal words), how it sits in the classes, and Bantu doublets with a different register | `loan-consonants-dh-th-gh-kh` | Moh01; [I] |
 | `large-numbers-and-fractions` | vocabulary | Hundreds of thousands and millions, fractions (half, quarter), percentages and money amounts in the news | `numbers-time` | Moh01; CEFR |
 | `kenyan-pronunciation-features` | pronunciation | Recognising widespread Kenyan (and up-country Tanzanian) features: simplified Arabic-loan consonants, r and l variation, prenasalisation changes and first-language accents (verify which features to model); recognition only | `loan-consonants-dh-th-gh-kh`, `r-l-distinction` | [I]; (verify) |
@@ -907,7 +908,7 @@ informal-messages | Informal messages | register | A2 | greetings-politeness | c
 sympathy-and-occasion-formulas | Sympathy and occasion formulas | register | A2 | greetings-politeness | cando.a2.interaction, cando.a2.speaking | The expression of sympathy used for misfortune, illness and even tiredness or hard work, congratulations, welcome, and the replies each expects
 ```
 
-### B1 (41)
+### B1 (42)
 
 ```concepts
 infixed-relatives | Infixed relatives | grammar | B1 | relative-amba | cando.b1.grammar, cando.b1.reading | The relative particle inside the verb after -na-, -li- and -taka- (the relative future), and with -si- in negative relatives; frequent in speech, news and formal writing
@@ -915,7 +916,7 @@ relatives-of-time-place-manner | Relatives of time, place and manner | grammar |
 conditional-ki | Conditional and simultaneous -ki- | grammar | B1 | verb-slot-template | cando.b1.grammar, cando.b1.speaking | -ki- for real conditions (if, when) and for simultaneous or background action (while, -ing)
 conditional-nge | Hypothetical -nge- | grammar | B1 | conditional-ki | cando.b1.grammar, cando.b1.speaking | -nge- in both clauses for present or future hypotheticals (would, if it were), with or without kama; the negative with -singe- (ha- + -nge- also heard)
 narrative-ka | Narrative -ka- | grammar | B1 | past-li | cando.b1.grammar, cando.b1.speaking, cando.b1.writing | -ka- for each next event in a past sequence after a first -li- verb: the backbone of storytelling
-compound-tenses-kuwa | Compound tenses with kuwa | grammar | B1 | kuwa-in-other-tenses, conditional-ki, perfect-me | cando.b1.grammar, cando.b1.listening | kuwa + a second verb: past progressive (-li-kuwa + -ki- or -na-), past perfect (-li-kuwa + -me-), future progressive, and had already with -sha-
+compound-tenses-kuwa | Compound tenses with kuwa | grammar | B1 | kuwa-in-other-tenses, conditional-ki, perfect-me | cando.b1.grammar, cando.b1.listening | kuwa + a second verb: past progressive (-li-kuwa + -ki- or -na-), past perfect (-li-kuwa + -me-), future progressive, future perfect (-ta-kuwa + -me-), and had already with -sha-
 passive-extension | Passive extension | grammar | B1 | applicative-extension | cando.b1.grammar, cando.b1.reading | Passive -w- after a consonant-final root, -liwa/-lewa after a vowel-final root (by vowel harmony), -iwa/-ewa (or -wa with a stem change) with monosyllabic roots and verbs not ending in -a; the agent with na; frequent in news and notices
 causative-extension | Causative extension | grammar | B1 | applicative-extension | cando.b1.grammar, cando.b1.speaking | Make or cause someone to do: -ish-/-esh- by vowel harmony, -sh- and -z- with some roots, and lexicalised causatives learnt as words
 stative-extension | Stative extension | grammar | B1 | applicative-extension | cando.b1.grammar, cando.b1.reading | -ik-/-ek- (-lik-/-lek-) for states and possibility (can be done, has got done) without an agent, often with -na- and -me- on signs and in descriptions
@@ -932,6 +933,7 @@ technology-internet-vocab | Technology and the internet | vocabulary | B1 | engl
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary, cando.b1.interaction | Renting, rooms, rent, utilities, repairs and neighbours
 everyday-admin-vocab | Everyday administration | vocabulary | B1 | - | cando.b1.vocabulary, cando.b1.reading | Forms, ID, offices, permits, appointments and fees
 false-friends | False friends | vocabulary | B1 | english-loan-adaptation | cando.b1.vocabulary, cando.b1.reading | Loans whose Swahili meaning has shifted from the source, keyed by native language (English, Arabic-origin, Portuguese-origin)
+confusable-verbs | Confusable verb pairs | vocabulary | B1 | common-verbs | cando.b1.vocabulary | Verb pairs learners confuse, each pair learnt together with its contrast: bring vs take (-leta, towards the speaker; -peleka, away), leave (-ondoka, depart; -acha, leave behind, stop, let), hear vs listen (-sikia, which also covers sensing and understanding; -sikiliza), see vs look at or watch (-ona; -tazama, -angalia), know vs understand (-jua; -fahamu)
 arabic-loanwords | Arabic-origin vocabulary | vocabulary | B1 | loan-consonants-dh-th-gh-kh | cando.b1.vocabulary, cando.b1.reading | The large Arabic-origin layer (time, religion, trade, law, abstract and formal words), how it sits in the classes, and Bantu doublets with a different register
 large-numbers-and-fractions | Large numbers, fractions and percentages | vocabulary | B1 | numbers-time | cando.b1.vocabulary, cando.b1.listening | Hundreds of thousands and millions, fractions (half, quarter), percentages and money amounts in the news
 kenyan-pronunciation-features | Kenyan pronunciation features | pronunciation | B1 | loan-consonants-dh-th-gh-kh, r-l-distinction | cando.b1.phonology, cando.b1.listening | Recognising widespread Kenyan (and up-country Tanzanian) features: simplified Arabic-loan consonants, r and l variation, prenasalisation changes and first-language accents (verify which features to model); recognition only

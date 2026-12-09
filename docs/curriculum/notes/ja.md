@@ -2526,8 +2526,8 @@ Following `vocabulary-frequency-plan.md` §1.2 [V-doc], rewritten by the resolve
 3. **`docs/curriculum/README.md`** still lists ja at 239 concepts; it is outside this session's
    files and needs updating by whoever owns the index (267 after the resolver pass; level counts
    77/61/56/33/24/16; 228 counted for level-up). `docs/non-latin-foundation.md` §2.1 also lists
-   ja as "18, pronunciation (17 at A1, 1 at A2)"; the map now has 19 `script-` ids plus
-   `alphabet-and-spelling-aloud`, one of them (`script-historical-orthography`) at C1.
+   ja as "18, pronunciation (17 at A1, 1 at A2)"; the map now has 18 `script-` ids plus
+   `alphabet-and-spelling-aloud` (19 in all), one of them (`script-historical-orthography`) at C1.
 4. **wordfreq is frozen** (data to about 2021). When the caption pool reaches its size target,
    decide the blend weights (pool against wordfreq) and whether wordfreq stays as a check only.
 5. **Leipzig's Japanese corpora**: a person should open the terms page (blocked for automated

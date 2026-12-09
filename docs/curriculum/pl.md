@@ -152,12 +152,12 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
 | Grammar | 28 | 24 | 21 | 11 | 3 | 3 | 90 |
-| Vocabulary | 15 | 9 | 6 | 6 | 4 | 2 | 42 |
+| Vocabulary | 15 | 10 | 6 | 6 | 4 | 2 | 43 |
 | Pronunciation | 10 | 3 | 3 | 2 | 2 | 2 | 22 |
 | Phrasing | 5 | 6 | 12 | 10 | 9 | 7 | 49 |
 | Register | 3 | 3 | 3 | 4 | 6 | 3 | 22 |
-| **All concepts** | 61 | 45 | 45 | 33 | 24 | 17 | 225 |
-| **Counted for level-up** (excluding pronunciation, D8) | 51 | 42 | 42 | 31 | 22 | 15 | 203 |
+| **All concepts** | 61 | 46 | 45 | 33 | 24 | 17 | 226 |
+| **Counted for level-up** (excluding pronunciation, D8) | 51 | 43 | 42 | 31 | 22 | 15 | 204 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -165,10 +165,11 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 | **Receptive vocabulary target, cumulative lemmas (planning numbers, as French D5)** | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Polish, very slow, strong visuals, both subtitles | Slow, clear learner series, street interviews and children's TV with Polish subtitles | Vlogs, explainers and regional news at moderate speed | Normal-speed news, talk shows, podcasts, most series and films | Fast colloquial speech, stand-up and cabaret, slang, regional speech | Anything, including literary readings and dense debate |
 
-**Total:** 225 concepts (grammar 90, vocabulary 42,
+**Total:** 226 concepts (grammar 90, vocabulary 43,
 pronunciation 22, phrasing 49, register 22);
-203 count for level-up (revision of 9 December 2026: nine added; resolution of the same day:
-`ordinals-and-dates` re-levelled from B1 to A2). Of the ids, 103 are the shared ids of `can-do.md` §2 (all of them) and
+204 count for level-up (revision of 9 December 2026: nine added; resolution of the same day:
+`ordinals-and-dates` re-levelled from B1 to A2; migration of the same day: `wiedziec-znac-umiec`
+added). Of the ids, 103 are the shared ids of `can-do.md` §2 (all of them) and
 the rest are Polish-specific. Nothing is authored yet.
 
 **Why the shape differs.** Polish front-loads case morphology as Czech and German do: A1
@@ -294,9 +295,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (45)**
+**Concepts (46)**
 - Grammar (24): `aspect-pairs`, `future-tense`, `genitive-case`, `dative-case`, `locative-case-full`, `consonant-alternations`, `instrumental-case-full`, `pronoun-case-forms`, `virile-plural`, `plural-cases-basic`, `adjective-declension-singular`, `motion-verbs-determinate`, `comparative-superlative`, `dative-experiencer`, `subordinators-basic`, `conditional-polite`, `numerals-and-case`, `time-expressions`, `relative-ktory`, `diminutives`, `imperative-full-and-niech`, `powinien-should`, `adverbs-from-adjectives`, `ordinals-and-dates`.
-- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `holidays-and-customs-vocab`.
+- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `holidays-and-customs-vocab`, `wiedziec-znac-umiec`.
 - Pronunciation (3): `nasal-vowel-variants`, `consonant-clusters`, `stress-exceptions-and-variation`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
 - Register (3): `polite-requests`, `informal-messages`, `titles-and-address`.
@@ -336,6 +337,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `feelings-vocab` | vocabulary | Feelings and moods, many with a dative person | `dative-experiencer` | CEFR |
 | `nature-and-animals-vocab` | vocabulary | Forests, mountains, lakes, the sea, plants and animals | `locative-case-full` | CEFR |
 | `holidays-and-customs-vocab` | vocabulary | Wigilia and its customs, Easter, All Saints' Day, imieniny and the name-day wish, and what is expected of a guest at each | `days-months-seasons`, `food-drink-vocab` | CEFR; [I]; added 9 Dec 2026 |
+| `wiedziec-znac-umiec` | vocabulary | The three verbs English and Romance speakers merge into know: wiedzieć for a fact (with że, czy or a question word), znać for a person, place or thing (with the object form), umieć for a skill (with an infinitive), kept apart from móc for being able | `modal-verbs`, `accusative-singular` | SAD [I]; added 9 Dec 2026 (migration, STANDARD §3.3 `v-confusable-verbs`) *(judgement)* |
 | `nasal-vowel-variants` | pronunciation | How ą and ę sound before each kind of consonant, the final ą kept nasal (idą), and the everyday e for final ę accepted everywhere | `nasal-vowels` | DUN [I]; MAD [I] |
 | `consonant-clusters` | pronunciation | Long clusters (wszystko, pstrąg, chrząszcz) said without inserted vowels | `sibilant-series`, `voicing-assimilation` | DUN [I] |
 | `stress-exceptions-and-variation` | pronunciation | The careful stress: antepenultimate in past -liśmy and -liście, in the conditional singular and 3pl (-łbym, -łbyś, -łby, -liby) and in -yka and -ika loans (matematyka); fourth from the end in the conditional -libyśmy and -libyście; the everyday second-last stress accepted throughout | `penultimate-stress` | DUN [I]; PWN [I] |
@@ -877,7 +879,7 @@ pan-pani-formal | Pan, pani and państwo | register | A1 | personal-pronouns-and
 everyday-spoken-forms | The Polish you hear | register | A1 | greetings-politeness | cando.a1.listening, cando.a1.interaction | The spoken forms in almost every clip: no and dobra, spoko, dzięki, czemu, gdzie for where to, and the everyday e for final ę; heard from the first week and accepted in casual tasks
 ```
 
-### A2 (45 concepts)
+### A2 (46 concepts)
 
 ```concepts
 aspect-pairs | Aspect pairs | grammar | A2 | past-tense-gender | cando.a2.grammar | Imperfective for process and repetition, perfective for one completed result; pairs made with a prefix (robić, zrobić), a suffix change (kupować, kupić) or another stem (brać, wziąć; mówić, powiedzieć)
@@ -913,6 +915,7 @@ describing-people | Describing people | vocabulary | A2 | adjective-declension-s
 feelings-vocab | Feelings | vocabulary | A2 | dative-experiencer | cando.a2.vocabulary | Feelings and moods, many with a dative person
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | locative-case-full | cando.a2.vocabulary | Forests, mountains, lakes, the sea, plants and animals
 holidays-and-customs-vocab | Holidays and customs | vocabulary | A2 | days-months-seasons, food-drink-vocab | cando.a2.vocabulary, cando.a2.interaction | Wigilia and its customs, Easter, All Saints' Day, imieniny and the name-day wish, and what is expected of a guest at each
+wiedziec-znac-umiec | Knowing: wiedzieć, znać, umieć | vocabulary | A2 | modal-verbs, accusative-singular | cando.a2.vocabulary, cando.a2.grammar | The three verbs English and Romance speakers merge into know: wiedzieć for a fact (with że, czy or a question word), znać for a person, place or thing (with the object form), umieć for a skill (with an infinitive), kept apart from móc for being able
 nasal-vowel-variants | ą and ę in detail | pronunciation | A2 | nasal-vowels | cando.a2.phonology | How ą and ę sound before each kind of consonant, the final ą kept nasal (idą), and the everyday e for final ę accepted everywhere
 consonant-clusters | Consonant clusters | pronunciation | A2 | sibilant-series, voicing-assimilation | cando.a2.phonology | Long clusters (wszystko, pstrąg, chrząszcz) said without inserted vowels
 stress-exceptions-and-variation | Stress exceptions | pronunciation | A2 | penultimate-stress | cando.a2.phonology, cando.a2.listening | The careful stress: antepenultimate in past -liśmy and -liście, in the conditional singular and 3pl (-łbym, -łbyś, -łby, -liby) and in -yka and -ika loans (matematyka); fourth from the end in the conditional -libyśmy and -libyście; the everyday second-last stress accepted throughout

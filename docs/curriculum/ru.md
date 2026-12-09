@@ -101,13 +101,13 @@ Concepts per level and category, as counted by `validate.py`.
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 33 | 29 | 22 | 14 | 6 | 3 | 107 |
+| Grammar | 33 | 30 | 22 | 14 | 6 | 3 | 108 |
 | Vocabulary | 16 | 10 | 7 | 7 | 4 | 2 | 46 |
 | Pronunciation | 9 | 3 | 3 | 2 | 2 | 2 | 21 |
 | Phrasing | 6 | 6 | 12 | 10 | 9 | 7 | 50 |
 | Register | 3 | 4 | 2 | 3 | 6 | 3 | 21 |
-| **All concepts** | 67 | 52 | 46 | 36 | 27 | 17 | 245 |
-| **Counted for level-up** (pronunciation excluded, D8) | 58 | 49 | 43 | 34 | 25 | 15 | 224 |
+| **All concepts** | 67 | 53 | 46 | 36 | 27 | 17 | 246 |
+| **Counted for level-up** (pronunciation excluded, D8) | 58 | 50 | 43 | 34 | 25 | 15 | 225 |
 | of which **script track** (`script-…`) | 12 | 0 | 0 | 0 | 0 | 0 | 12 |
 | **TRKI lexical minimum** (units) | ≤ 780 [V, secondary] | ≤ 1,300 [V, secondary] | ≤ 2,300 [V, secondary] | ~5,100 [V, one source] | ~9,000–11,000 [V, sources disagree] | not checked | |
 | **Okiri receptive target, cumulative lemmas** (as French D5) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ | |
@@ -117,7 +117,7 @@ Concepts per level and category, as counted by `validate.py`.
 | **In one line** | Reads Cyrillic aloud; gets through predictable exchanges with the present, the past and case chunks | Handles routine tasks; tells what happened, choosing aspect; most cases in use | Independent on familiar topics: full declension, motion verbs with prefixes, бы and чтобы | Reads the news: participles, verbal adverbs, the three passives | Follows fast colloquial speech, slang and irony; writes in the formal styles | Controls style and connotation; mediates between communities |
 | **Feed media the learner can follow** | Learner-directed Russian, slow, with stress-marked captions and native-language subtitles | Slow, clear learner series, street interviews with subtitles, children's animation | Standard speech at moderate speed: explainers, vlogs, popular science | Normal-speed news, interviews, most films and series | Fast colloquial speech, stand-up, rap, regional speech | Anything: dense debate, literary readings, wordplay |
 
-**Total:** 245 concepts: grammar 107, vocabulary 46, pronunciation 21, phrasing 50, register 21; 224 count for level-up. Nothing is authored yet. Teaching notes for every id: `notes/ru.md`.
+**Total:** 246 concepts: grammar 108, vocabulary 46, pronunciation 21, phrasing 50, register 21; 225 count for level-up. Nothing is authored yet. Teaching notes for every id: `notes/ru.md`.
 
 **Why the shape differs from French.** A1 is the largest band because it carries the script
 track (12 concepts) and because Russian puts cases into the first sentences: location, "I
@@ -290,8 +290,8 @@ maps should use one convention (see judgement call 11).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (52)**
-- Grammar (29): `aspect-pairs-intro`, `perfective-future`, `genitive-uses`, `genitive-plural`, `dative-case`, `instrumental-case`, `accusative-animate`, `prepositional-full`, `pronouns-all-cases`, `adjective-endings-common-cases`, `reflexive-sya-verbs`, `motion-verbs-uni-multi`, `po-motion-verbs`, `full-imperative`, `consonant-alternations`, `comparatives`, `short-adjective-chunks`, `time-expressions`, `dates-and-ordinals`, `svoy-reflexive-possessive`, `basic-subordination`, `impersonal-states`, `cursive-handwriting-recognition`, `indeclinable-and-plural-only-nouns`, `sebya-sam-drug-druga`, `quantifiers-ves-kazhdyy`, `location-direction-source`, `spatial-prepositions`, `duration-and-frequency`.
+**Concepts (53)**
+- Grammar (30): `aspect-pairs-intro`, `perfective-future`, `genitive-uses`, `genitive-plural`, `dative-case`, `instrumental-case`, `accusative-animate`, `prepositional-full`, `pronouns-all-cases`, `adjective-endings-common-cases`, `reflexive-sya-verbs`, `motion-verbs-uni-multi`, `po-motion-verbs`, `full-imperative`, `consonant-alternations`, `comparatives`, `short-adjective-chunks`, `time-expressions`, `dates-and-ordinals`, `svoy-reflexive-possessive`, `basic-subordination`, `impersonal-states`, `cursive-handwriting-recognition`, `indeclinable-and-plural-only-nouns`, `sebya-sam-drug-druga`, `quantifiers-ves-kazhdyy`, `location-direction-source`, `spatial-prepositions`, `duration-and-frequency`, `adverbs-from-adjectives`.
 - Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `everyday-diminutives`, `confusable-verb-sets`.
 - Pronunciation (3): `consonant-clusters`, `spelling-pronunciation-exceptions`, `intonation-constructions`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
@@ -328,6 +328,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `location-direction-source` | grammar | The three-way system где, куда, откуда: в with the prepositional, accusative and из with the genitive; на, на and с; у, к and от for people; здесь, сюда, отсюда, там, туда, оттуда, дома and домой | `prepositional-location`, `accusative-objects`, `genitive-uses`, `dative-case` | TRKI A2 [I]; RG80 [I] |
 | `spatial-prepositions` | grammar | над, под, перед, за, между and рядом с with the instrumental for position; под and за with the accusative for motion; около, напротив, вокруг and мимо with the genitive | `instrumental-case`, `location-direction-source` | RG80 [I] |
 | `duration-and-frequency` | grammar | The bare accusative for how long (imperfective), за with the accusative for time taken to finish (perfective), на with the accusative for intended duration, каждый and раз в for frequency, по with the dative plural for regular days, уже and ещё with and without negation | `time-expressions`, `aspect-pairs-intro` | RG80 [I]; TRKI A2 [I] |
+| `adverbs-from-adjectives` | grammar | Manner and degree adverbs from adjectives: -о or -е (the same form as the neuter short adjective), по- with -ски from adjectives in -ский (the language adverbs), and the frequent irregular adverbs; adverb versus long adjective after a verb; manner adverbs usually stand before the verb they modify | `adjective-agreement-nominative` | RG80 [I]; added in the STANDARD.md migration (domain g-adverbs) *(judgement)* |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, packaging, prices, card payment and receipts | `everyday-transactions`, `genitive-plural` | CEFR |
 | `travel-transport-vocab` | vocabulary | Tickets, metro, trains, buses and taxis, stops and transfers, and announcements | `motion-verbs-uni-multi`, `instrumental-case` | CEFR |
 | `health-vocab` | vocabulary | Illness, symptoms with у меня болит, doctors, the pharmacy | `body-vocab`, `impersonal-states` | CEFR |
@@ -872,7 +873,7 @@ ty-vs-vy | ты versus вы | register | A1 | personal-pronouns | cando.a1.inter
 everyday-spoken-forms | Everyday spoken forms (recognition) | register | A1 | greetings-politeness | cando.a1.listening | Reduced spoken forms heard from the first clip (now, hello, what, thousand, at all), always shown beside the written form; accepted in chat from A2, except the marked colloquial "what" (recognition); recognition only
 ```
 
-### A2 (52 concepts)
+### A2 (53 concepts)
 
 ```concepts
 aspect-pairs-intro | Aspect: imperfective and perfective | grammar | A2 | past-tense-by-gender, common-verbs | cando.a2.grammar, cando.a2.speaking | Process, repetition and "did you ever" with the imperfective; one completed result with the perfective; verbs learnt in pairs from now on
@@ -904,6 +905,7 @@ quantifiers-ves-kazhdyy | весь, каждый, любой, другой | gra
 location-direction-source | Where, where to, where from | grammar | A2 | prepositional-location, accusative-objects, genitive-uses, dative-case | cando.a2.grammar, cando.a2.speaking | The three-way system где, куда, откуда: в with the prepositional, accusative and из with the genitive; на, на and с; у, к and от for people; здесь, сюда, отсюда, там, туда, оттуда, дома and домой
 spatial-prepositions | Spatial prepositions | grammar | A2 | instrumental-case, location-direction-source | cando.a2.grammar, cando.a2.listening | над, под, перед, за, между and рядом с with the instrumental for position; под and за with the accusative for motion; около, напротив, вокруг and мимо with the genitive
 duration-and-frequency | Duration, frequency and time taken | grammar | A2 | time-expressions, aspect-pairs-intro | cando.a2.grammar, cando.a2.speaking | The bare accusative for how long (imperfective), за with the accusative for time taken to finish (perfective), на with the accusative for intended duration, каждый and раз в for frequency, по with the dative plural for regular days, уже and ещё with and without negation
+adverbs-from-adjectives | Adverbs from adjectives | grammar | A2 | adjective-agreement-nominative | cando.a2.grammar, cando.a2.speaking | Manner and degree adverbs from adjectives: -о or -е (the same form as the neuter short adjective), по- with -ски from adjectives in -ский (the language adverbs), and the frequent irregular adverbs; adverb versus long adjective after a verb; manner adverbs usually stand before the verb they modify
 shopping-money-vocab | Shopping and money | vocabulary | A2 | everyday-transactions, genitive-plural | cando.a2.vocabulary, cando.a2.reading | Shops, quantities, packaging, prices, card payment and receipts
 travel-transport-vocab | Travel and transport | vocabulary | A2 | motion-verbs-uni-multi, instrumental-case | cando.a2.vocabulary, cando.a2.listening | Tickets, metro, trains, buses and taxis, stops and transfers, and announcements
 health-vocab | Health | vocabulary | A2 | body-vocab, impersonal-states | cando.a2.vocabulary, cando.a2.speaking | Illness, symptoms with у меня болит, doctors, the pharmacy

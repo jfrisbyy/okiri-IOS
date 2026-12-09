@@ -691,6 +691,90 @@ Notes on concepts, not new concepts; keyed to ids.
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, built on 9 December 2026 (migration to the
+standard) from the interim completeness table (formerly `notes/pcm.md` §1, items G1–G30, P1–P6, V1–V4,
+R1–R4, S1–S3) and this map. Every universal domain of STANDARD §3.3 has a row; every shared id of
+`can-do.md` §2 is in the map, so there are no `shared:` rows; the `specific` rows list the
+Naija-specific concepts that no domain names. Evidence tags in the notes column follow the map's legend.
+The single `late:` row (`g-relative-basic`) is a resolver decision logged in `reviews/pcm.md`.
+
+```coverage
+g-nominal-classification | no-inflection-pcm | No grammatical gender, noun class or animacy marking (AP17 F40, F54, F58 [V]); the concept teaches the absence
+g-determiners-definiteness | determiners-di-one | di and one, both optional; a bare noun can be definite, indefinite or generic (AP17 F28-F30 [V])
+g-number | plural-dem-pcm, numbers-time | Plural usually unmarked; NOUN + dem when it matters; English -s accepted
+g-personal-reference | pronouns-pcm, object-clitic-am | Not pro-drop; subject, object and emphatic forms differ mainly by tone; object am
+g-present-nonpast | bare-verb-reading-pcm, progressive-habitual-dey | Stative bare verb = present; dey + VERB for ongoing and habitual
+g-core-irregular-verbs | common-verbs, copula-na-be, have-get | No irregular or suppletive verbs; the high-frequency verbs (go, come, get, make, be) are invariant and taught with their marker frames
+g-copula-existential | copula-na-be, stative-verbs-as-adjectives, locative-dey, have-get | Three ways to say "is" (na/be, nothing, dey); e get for "there is"
+g-possession | possessive-before-noun-pcm, have-get, emphatic-possessive-own | Possessor before the noun; get for "have"
+g-negation-basic | negation-no-pcm | One negator no before verb or marker
+g-questions-basic | questions-pcm | Rise alone, abi/shebi, fronted question words
+g-modification-basic | stative-verbs-as-adjectives, common-adjectives | Quality words are state verbs: no copula, no agreement
+g-space-basic | preposition-for-pcm, directions-vocab, place-words-on-top-pcm | for as all-purpose preposition; motion verbs often take none
+g-modality-basic | modals-wan-fit | wan (want, about to), fit (can, may), no fit
+g-future-near | future-go | go + VERB for future and intention
+g-past-core | bare-verb-reading-pcm, completive-don, anterior-bin | Action bare verb = completed past; don completive; bin anterior
+g-past-aspect | progressive-habitual-dey, marker-combinations-pcm, anterior-bin, aspect-nuance-pcm | Aspect is marked by preverbal markers (bin dey = was doing), not by a past tense split
+g-future-simple | future-go | No separate future: go covers near and simple future
+g-object-reference | object-clitic-am, pronouns-pcm | am for third-person objects; other object pronouns by tone
+g-reflexive-middle | reflexive-self-body | POSS + self or body; reciprocal each other
+g-imperative | imperative-make-we | Bare verb; no + VERB; make we for let's
+g-comparison | comparative-pass | QUALITY + pass + STANDARD; pass all; equality forms [I]
+g-adverbs | common-adjectives, time-words-and-duration-pcm, reduplication-pcm | No adverb-forming morphology: degree words after the word, doubling, and time words
+g-time-relations | time-words-and-duration-pcm, completive-don, progressive-habitual-dey | since, till, don tay, now now; don and dey for "just" and "in progress"
+g-deixis | demonstratives-dis-dat | dis, dat; dis one, dat one
+g-quantity | quantifiers-pcm, numbers-time | No measure words or classifiers
+g-relative-basic | relative-clauses-wey | late: all clause-building starts at B1 (resolver decision, reviews disagreement log 3, owner); wey is met as chunks in A2 clips
+g-necessity-obligation | obligation-must-suppose | must, suppose; readings [I]
+g-word-order-clauses | marker-combinations-pcm, serial-verbs-pcm, questions-pcm, topic-and-dislocation-pcm | SVO in main and subordinate clauses (AP17 F1 [V-doc map contrast notes]); fixed preverbal marker order; question words fronted; topic-first dislocation
+g-case-system | n/a | No case morphology on nouns; pronoun forms differ mainly by tone, covered in g-personal-reference
+g-conditional-hypothesis | if-clauses-pcm, irrealis-for-conditional | if / if to say; for in the result of an unreal condition
+g-mood-intro | make-subjunctive, irrealis-for-conditional | make + CLAUSE for wishes and indirect commands; irrealis for
+g-anteriority-past | anterior-bin, marker-combinations-pcm | bin for the past before the past; bin don
+g-pronoun-system-extended | emphatic-possessive-own, demonstratives-dis-dat, questions-pcm, reference-and-ellipsis-pcm | my own, dis one, wetin, dat one
+g-relative-extended | relative-clauses-wey | Gap and resumptive pronoun both taught; no preposition-stranding system beyond wey
+g-nonfinite-basic | serial-verbs-pcm, modals-wan-fit, make-subjunctive | No infinitive or gerund morphology; verb chains and make clauses do the work
+g-reported-speech-basic | complement-sey, reported-speech-pcm | sey after say, tell, know, think
+g-negation-extended | negation-with-markers-pcm, negative-concord-pcm, negative-completive-never | Negative concord is the grammar; never = haven't yet
+g-passive | passive-dem-impersonal | No passive form (AP17 F90 [V]); impersonal dem and patient subjects
+g-counterfactual-past | irrealis-for-conditional, if-clauses-pcm | for + bin / don for would have, should have
+g-mood-full | full-marker-system-pcm, make-subjunctive | No mood inflection; irrealis for chains and make clauses carry the mood contrasts
+g-reported-speech-full | reported-speech-pcm, relaying-detailed-arguments | if for reported questions, make for commands; markers from the speaker's viewpoint
+g-future-anteriority | marker-combinations-pcm, full-marker-system-pcm | go + don chains (AP17 ex 17-64 [V])
+g-causative | causative-make | make + PERSON + VERB; readings [I]
+g-information-structure | focus-na-cleft, predicate-cleft-pcm, topic-and-dislocation-pcm | na clefts, verb-copy clefts, dislocation
+g-nonfinite-advanced | take-instrument-chains, serial-verbs-pcm | No participles; instrument and comitative chains do the work
+g-indefinites | quantifiers-pcm, negative-concord-pcm, word-building | everybody, nobody; high-tone compounds somebody, sometin (AP17 F21 [V])
+g-literary-forms | literary-and-journalistic-register, religious-register-pcm | No separate literary tenses [I]; each register concept carries one recognition item on written-register grammar (notes G30)
+g-sequence-of-tenses | reported-speech-pcm, full-marker-system-pcm | No tense morphology to agree; markers across clauses are chosen from the speaker's viewpoint (backshift [I])
+g-formal-syntax | formal-register, literary-and-journalistic-register | Formal settings mostly switch to Nigerian English; formal Naija uses fuller forms and fewer particles
+g-aspectual-periphrases | aspect-nuance-pcm, full-marker-system-pcm, completive-don | Inchoative dey and don, post-verbal finish
+g-nominal-style | institutional-and-diplomatic-register | Condensed nominal writing is mostly done in English; the Naija equivalents in public communication are taught here
+p-segmental-inventory | vowel-system-pcm, th-stopping-pcm, final-consonants-pcm, labial-velars-kp-gb | Seven vowels, no schwa, no th, coda deletion, kp/gb, ny, prenasalised sounds
+p-sound-spelling | everyday-spelling-pcm, sno-spelling-layer | BBC-style display spelling; SNO as the sound layer
+p-alphabet-script | alphabet-and-spelling-aloud | Latin script; English letter names; no script track
+p-prosody-word | tone-and-pitch-pcm, stress-and-rhythm-pcm | Two tones interacting with phrasal stress (AP17 F120 [V])
+p-intonation | question-intonation, expressive-intonation, prosody-for-precision | Final rise marks most yes/no questions (AP17 F103 [V])
+p-connected-speech | connected-speech-pcm, fast-speech-reductions-pcm | Pronoun reduction, naim, coda resurfacing
+p-varieties | continuum-pronunciation-pcm, regional-accents | English-leaning and regional realisations, all accepted
+r-address-system | greetings-politeness, respect-and-address-terms | No T/V: pronouns carry no politeness (AP17 F18 [V]); titles, kin words and greeting form
+r-spoken-vs-written | informal-messages, formal-register, everyday-spelling-pcm | Most writing is chat or BBC-style; formal writing is English
+r-register-levels | formal-register, continuum-shifting-pcm, register-switching | The scale runs from deep Naija to Nigerian English
+r-informal-and-youth | afrobeats-and-street-lexicon, lagos-street-slang, yabis-and-banter, strong-language-awareness | Recognition only for slang and strong language
+v-variety-and-borrowing | word-origins-pcm, local-language-insertions, regional-variety-recognition, naija-and-english | English, Portuguese and Nigerian-language sources; insertions
+v-confusable-verbs | common-verbs, false-friends, synonym-precision | know/sabi, talk/yarn, carry, hear
+v-institutional-lexicon | everyday-admin-vocab, institutional-and-diplomatic-register | Offices and forms are in English; talking about them in Naija
+specific | sequential-con, naim-sequencing, time-clauses-wen | Narrative sequencing with con and naim; time clauses (see the notes)
+specific | sentence-particles-o-sha, stance-particles-nuance, interjections-and-clicks-pcm, ideophones-pcm | Particles, interjections, clicks and ideophones
+specific | culture-and-ceremony-vocab-pcm, religious-register-pcm, naija-in-media-and-politics, code-switching-for-effect, continuum-shifting-pcm, language-status-and-standardisation | Naija's cultural, religious, media and continuum concepts
+specific | deep-naija-recognition, deep-naija-production, reference-and-ellipsis-pcm | Deep Delta Naija (recognition at B2, production at C2); cross-sentence reference
+specific | sung-and-chanted-naija | Naija in Afrobeats, Afrobeat and street-pop, where melody reshapes word pitch (recognition only)
+```
+
+---
+
 ## Implementation list
 
 One ```concepts block per level, in the seven-field format of `can-do.md` §4. Ids are permanent once

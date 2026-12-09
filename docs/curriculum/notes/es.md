@@ -750,63 +750,63 @@ morphemes, function words and single forms; there are no invented example senten
 ### `subjunctive-wishes-influence`
 - **Form:** Verb of wishing or influence + *que* + present subjunctive when the subjects differ: *querer*, *desear*, *esperar*, *preferir*, *pedir*, *recomendar*, *aconsejar*, *sugerir*, *necesitar*, *permitir*, *prohibir*; same subject takes the infinitive. *Ojalá* (+ optional *que*) + subjunctive.
 - **Use:** Wanting or asking someone else to do something; hopes about others.
-- **Pitfalls:** en speakers calque the object + infinitive frame ("I want you to go") or use the indicative. fr speakers use the indicative after *esperar* (French *espérer que* takes the indicative) [I]. pt-BR speakers transfer *querer que* + subjunctive (positive) [I]. Using *que* + subjunctive with the same subject (all).
+- **Pitfalls:** en speakers calque the object + infinitive frame ("I want you to go") or use the indicative. fr speakers use the indicative after *esperar* (French *espérer que* takes the indicative) [I]. pt-BR speakers transfer *querer que* + subjunctive (positive) [I]. Using *que* + subjunctive with the same subject (all). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Items: choose infinitive vs *que* + subjunctive by subject, typed fill-blank, transform a direct request into a wish, Say-it giving advice. One productive use = a correct trigger + *que* + subjunctive with different subjects (or infinitive with the same subject).
 - **Sources:** Map row and contrast notes (fr), `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I]; NGLE, mood [I].
 
 ### `subjunctive-emotion`
 - **Form:** Emotion trigger + *que* + subjunctive: *alegrarse de que*, *me gusta*/*encanta*/*molesta*/*sorprende*/*preocupa que*, *tener miedo de que*, *temer que*, *sentir que* (= regret; with the indicative *sentir que* means sense or feel [I]); infinitive with the same subject (frame: emotion verb + infinitive, same subject).
 - **Use:** Reacting to someone else's actions or a situation.
-- **Pitfalls:** en and zh-Hans speakers use the indicative. fr speakers transfer *content que* + subjunctive (positive). pt-BR speakers transfer well (positive) [I]. Gustar-type triggers: learners make the person the subject of the main verb (all, from A1).
+- **Pitfalls:** en and zh-Hans speakers use the indicative. fr speakers transfer *content que* + subjunctive (positive). pt-BR speakers transfer well (positive) [I]. Gustar-type triggers: learners make the person the subject of the main verb (all, from A1). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Items: choose mood, typed fill-blank, Say-it reacting to news. One productive use = an emotion trigger followed by a correct subjunctive with a different subject.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I]; NGLE, mood [I].
 
 ### `subjunctive-doubt-denial`
 - **Form:** Subjunctive after doubt or negated belief: *dudar que*, *no creer que*, *no pensar que*, *no es verdad*/*cierto que*, *no estar seguro de que*. Indicative after affirmed belief: *creer que*, *pensar que*, *es verdad que*, *estar seguro de que*. Questions with *creer* allow either mood [I].
 - **Use:** Marking an assertion versus a non-assertion; central in giving opinions (`expressing-opinion`).
-- **Pitfalls:** en speakers use the indicative after negated opinion verbs. fr speakers transfer *je ne pense pas que* + subjunctive (positive) but sometimes use the subjunctive after affirmed *creer*. pt-BR speakers transfer the pattern (largely positive) [I]. Over-generalising "opinion = subjunctive" to affirmed *creo que* (all).
+- **Pitfalls:** en speakers use the indicative after negated opinion verbs. fr speakers transfer *je ne pense pas que* + subjunctive (positive) but sometimes use the subjunctive after affirmed *creer*. pt-BR speakers transfer the pattern (largely positive) [I]. Over-generalising "opinion = subjunctive" to affirmed *creo que* (all). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Paired affirmative and negative frames; items: choose mood, transform affirmed to negated opinion, Say-it disagreeing. One productive use = correct mood after an affirmed or negated opinion verb; both moods must be proven.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I]; NGLE, mood [I].
 
 ### `subjunctive-impersonal`
 - **Form:** *es* + value judgement or necessity + *que* + subjunctive: *es importante*, *necesario*, *posible*, *probable*, *mejor*, *normal*, *raro*, *una pena que*. *es* + truth or certainty + *que* + indicative: *es verdad*, *cierto*, *evidente*, *obvio*, *claro que*. Without a specific subject, the infinitive (*es importante* + infinitive).
 - **Use:** Evaluating facts and stating what is needed.
-- **Pitfalls:** fr speakers use the indicative after *es probable que* (French *il est probable que* takes the indicative) [I]. en speakers use the indicative throughout. pt-BR speakers transfer well (positive) [I]. Negated truth expressions (*no es cierto que*) take the subjunctive (link to previous concept).
+- **Pitfalls:** fr speakers use the indicative after *es probable que* (French *il est probable que* takes the indicative) [I]. en speakers use the indicative throughout. pt-BR speakers transfer well (positive) [I]. Negated truth expressions (*no es cierto que*) take the subjunctive (link to previous concept). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Items: choose mood by expression type, typed fill-blank, choose infinitive vs *que*. One productive use = a correct mood after an impersonal expression with a specific subject.
 - **Sources:** Map row and Judgement call 5, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
 ### `subjunctive-time-clauses`
 - **Form:** *cuando*, *hasta que*, *en cuanto*, *tan pronto como*, *después de que*, *mientras* + present subjunctive for future events; + indicative for habits and past events. *antes de que* always takes the subjunctive. The future tense never follows temporal *cuando* (interrogative *¿cuándo?* may take it).
 - **Use:** Plans tied to a future moment.
-- **Pitfalls:** fr speakers transfer *quand* + future (*cuando iré*). en speakers use the present indicative. pt-BR speakers use the pt future subjunctive (*quando eu for*) and may produce *fuera* or *sea* forms by analogy, or the indicative [I]. Confusing habitual (indicative) with future (subjunctive) contexts (all).
+- **Pitfalls:** fr speakers transfer *quand* + future (*cuando iré*). en speakers use the present indicative. pt-BR speakers use the pt future subjunctive (*quando eu for*) and may produce *fuera* or *sea* forms by analogy, or the indicative [I]. Confusing habitual (indicative) with future (subjunctive) contexts (all). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Items: choose mood by time reference (future vs habit), typed fill-blank, Say-it about future plans with *cuando*. One productive use = a correct subjunctive after a time conjunction referring to the future, and a correct indicative for a habit; both must be proven.
 - **Sources:** Map row and contrast notes (pt-BR, fr), `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
 ### `para-que-purpose`
 - **Form:** *para* + infinitive when the subjects are the same; *para que* + subjunctive when they differ. Never the indicative after *para que*.
 - **Use:** Expressing purpose.
-- **Pitfalls:** pt-BR speakers transfer the pt personal infinitive (*para eu fazer*) as *para yo hacer* [I]. en speakers use *para* + infinitive with a different subject ("for him to come"). fr *pour que* + subjunctive transfers well (positive).
+- **Pitfalls:** pt-BR speakers transfer the pt personal infinitive (*para eu fazer*) as *para yo hacer* [I]. en speakers use *para* + infinitive with a different subject ("for him to come"). fr *pour que* + subjunctive transfers well (positive). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Items: choose infinitive vs *que* + subjunctive, transform, typed fill-blank. One productive use = correct *para que* + subjunctive with a different subject.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
 ### `negative-imperative`
 - **Form:** *no* + present subjunctive for all persons (*no hables*, *no hable*, *no hablen*, *no hablemos*). Object pronouns before the verb in the negative, attached in the affirmative (*hazlo* vs *no lo hagas*). Nosotros commands = subjunctive (*hablemos*), with *vamos* for "let's go"; final *-s* drops before *nos* and *se* (*sentémonos*) [I].
 - **Use:** Prohibitions, warnings, advice; nosotros suggestions.
-- **Pitfalls:** All learners use the affirmative *tú* form after *no* (*no habla*, *no haz*) and attach pronouns in the negative. en speakers miss the accent on attached forms. fr speakers transfer *ne le fais pas* order (positive placement) [I].
+- **Pitfalls:** All learners use the affirmative *tú* form after *no* (*no habla*, *no haz*) and attach pronouns in the negative. en speakers miss the accent on attached forms. fr speakers transfer *ne le fais pas* order (positive placement) [I]. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Items: transform affirmative to negative command (typed), choose pronoun placement, Say-it giving warnings. One productive use = a correct negative command with any pronoun placed before the verb.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
 ### `condicional-simple`
 - **Form:** Infinitive + *-ía*, *-ías*, *-ía*, *-íamos*, *-ían* (*-íais* recognition); irregular stems as in the future (*tendr-*, *podr-*, *har-*, *dir-*, *querr-*, *sabr-*, *saldr-*, *vendr-*, *pondr-*, *habr-*, *cabr-*, *valdr-*).
 - **Use:** Advice (*yo que tú*, *yo en tu lugar* + conditional), polite requests and wishes (*podría*, *me gustaría*), hypotheses (full if-clauses at B2), the future seen from the past in reported speech.
-- **Pitfalls:** en speakers use the conditional for past habits ("would" = imperfect). All confuse conditional *-ía* with -er/-ir imperfect *-ía* (*comería* vs *comía*). fr speakers transfer the conditionnel well (positive). zh-Hans speakers lack a morphological conditional [I].
+- **Pitfalls:** en speakers use the conditional for past habits ("would" = imperfect). All confuse conditional *-ía* with -er/-ir imperfect *-ía* (*comería* vs *comía*). fr speakers transfer the conditionnel well (positive). zh-Hans speakers lack a morphological conditional [I]. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Items: typed fill-blank, transform a request to a polite one, Say-it giving advice. One productive use = a correct conditional form (with irregular stem where needed) for advice or a polite request.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
 ### `pluscuamperfecto`
 - **Form:** Imperfect of *haber* (*había*, *habías*, *había*, *habíamos*, *habían*; *habíais* recognition) + invariable past participle (irregulars as in `preterito-perfecto`).
 - **Use:** A past event before another past event; often with *ya*, *nunca*, *todavía no*.
-- **Pitfalls:** pt-BR speakers transfer *tinha* + participle as *tenía* + participle [I]. en speakers use the preterite where Spanish needs the pluperfect for clear anteriority [I]. fr speakers use *ser* auxiliary for motion verbs (*era ido*) [I].
+- **Pitfalls:** pt-BR speakers transfer *tinha* + participle as *tenía* + participle [I]. en speakers use the preterite where Spanish needs the pluperfect for clear anteriority [I]. fr speakers use *ser* auxiliary for motion verbs (*era ido*) [I]. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Time-line items; typed fill-blank, choose preterite vs pluperfect, Say-it. One productive use = a correct pluperfect for an earlier past event.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
@@ -820,7 +820,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `double-object-pronouns`
 - **Form:** Indirect before direct (*me lo*, *te la*, *nos los*); *le*/*les* become *se* before *lo*, *la*, *los*, *las* (*se lo*, never *le lo*). Placement as single pronouns; when attached, both attach and a written accent is added (*dámelo*, *dárselo*, *dándoselo*). *Se* is ambiguous and can be clarified with *a él*, *a ella*, *a usted*. Latin American colloquial *se los* for *se lo* with a plural recipient, recognition only [I].
 - **Use:** Replacing both objects of giving and telling verbs.
-- **Pitfalls:** fr speakers transfer DO-before-IO order of the third person (*le lui*) as *lo le* [I]. en speakers produce *le lo*. pt-BR speakers avoid clitic clusters and transfer the avoidance [I]. Accents on attached clusters (all).
+- **Pitfalls:** fr speakers transfer DO-before-IO order of the third person (*le lui*) as *lo le* [I]. en speakers produce *le lo*. pt-BR speakers avoid clitic clusters and transfer the avoidance [I]. Accents on attached clusters (all). hi: no clitic pronouns and verb-final order, so hi speakers keep full object pronouns after the verb, omit one of the two clitics, or miss *le* becoming *se* [I].
 - **Teach and prove:** Items: transform both nouns to pronouns (typed), choose the cluster, attach to an infinitive or command. One productive use = a correct *se lo*-type cluster in the right order and position.
 - **Sources:** Map row and contrast notes (pt-BR), `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
@@ -841,7 +841,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `relative-lo-que-el-que`
 - **Form:** *lo que* (what, which = a whole idea); article + *que* (*el que*, *la que*, *los que*, *las que*) after prepositions and without an antecedent (the one who); *quien*/*quienes* for people after prepositions, in non-restrictive clauses and as "whoever". Preposition stays before the relative.
 - **Use:** Relative clauses beyond *que*/*donde*; formal writing.
-- **Pitfalls:** en speakers use *qué* or *que* for "what" and strand prepositions. fr speakers transfer *ce que* to *lo que* (positive) [I]. zh-Hans prenominal relatives [I]. *Quien* in restrictive subject relatives (*la persona quien*) (en).
+- **Pitfalls:** en speakers use *qué* or *que* for "what" and strand prepositions. fr speakers transfer *ce que* to *lo que* (positive) [I]. zh-Hans prenominal relatives [I]. *Quien* in restrictive subject relatives (*la persona quien*) (en). hi: free relatives are built with the correlative pair (*jo* … *vah*), so *lo que* and *el que* may be replaced by a resumed clause [I].
 - **Teach and prove:** Items: combine clauses with a preposition + relative, choose *lo que*/*que*/*el que*, typed fill-blank. One productive use = a correct *lo que* or preposition + article + *que*/*quien* clause.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
@@ -855,14 +855,14 @@ morphemes, function words and single forms; there are no invented example senten
 ### `reported-speech-basic`
 - **Form:** *decir que* + clause; *preguntar si* (yes/no) or *preguntar* + question word (accent kept). With a past reporting verb: present to imperfect, preterite to pluperfect (or unchanged), *ir a* to *iba a*, future to conditional; deictic shifts (*hoy* to *ese día*, *aquí* to *allí*), person shifts. No shift when the content is still true [I]. Reported commands (*decir que* + subjunctive) are B2.
 - **Use:** Retelling what someone said or asked.
-- **Pitfalls:** en speakers confuse *preguntar* (ask a question) with *pedir* (ask for). Colloquial *preguntar que si* is heard and accepted in listening [I]. fr speakers transfer the sequence of tenses (positive) [I]. zh-Hans speakers do not shift tense [I].
+- **Pitfalls:** en speakers confuse *preguntar* (ask a question) with *pedir* (ask for). Colloquial *preguntar que si* is heard and accepted in listening [I]. fr speakers transfer the sequence of tenses (positive) [I]. zh-Hans speakers do not shift tense [I]. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Items: transform direct to reported speech (typed), choose *si*/question word, Say-it relaying a message. One productive use = a correct reported statement or question with appropriate tense shift.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
 ### `se-impersonal-passive`
 - **Form:** Impersonal *se* + third-person singular with no subject (*se vive*, *se trabaja*); passive *se* + verb agreeing with the thing (*se vende*/*se venden*). With a human object marked by *a*, the verb stays singular [I].
 - **Use:** General statements, signs, recipes, instructions; avoiding a named agent.
-- **Pitfalls:** en speakers use *uno*, *tú* or *ellos* everywhere and do not agree the verb. pt-BR speakers transfer colloquial non-agreement (*vende-se casas* type) [I]. fr speakers use *on* and translate it with *uno* [I].
+- **Pitfalls:** en speakers use *uno*, *tú* or *ellos* everywhere and do not agree the verb. pt-BR speakers transfer colloquial non-agreement (*vende-se casas* type) [I]. fr speakers use *on* and translate it with *uno* [I]. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Items: transform an active general statement to *se*, choose singular/plural verb, read signs. One productive use = a correct *se* construction with right agreement.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
@@ -876,28 +876,28 @@ morphemes, function words and single forms; there are no invented example senten
 ### `verbal-periphrases`
 - **Form:** *empezar*/*comenzar a* + infinitive; *volver a* + infinitive (again); *dejar de* + infinitive (stop); *seguir* (*i*) / *continuar* + gerund (keep on); *llevar* + period + gerund (have been doing for); *soler* + infinitive (habitually; present *suele* and imperfect *solía* only) [I].
 - **Use:** Aspect: start, repetition, cessation, continuation, duration up to now, habit (*soler*, an alternative to the imperfect for "used to") [I].
-- **Pitfalls:** en speakers say *seguir a* + infinitive, *parar* + gerund for "stop", and "again" as *otra vez* only (fine, but *volver a* is expected). fr speakers transfer *continuer à* as *seguir a* [I]. pt-BR speakers transfer *voltar a*, *deixar de*, *continuar* + gerund well (positive) [I].
+- **Pitfalls:** en speakers say *seguir a* + infinitive, *parar* + gerund for "stop", and "again" as *otra vez* only (fine, but *volver a* is expected). fr speakers transfer *continuer à* as *seguir a* [I]. pt-BR speakers transfer *voltar a*, *deixar de*, *continuar* + gerund well (positive) [I]. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Items: choose the periphrasis for a time line, typed fill-blank with the right preposition or gerund, Say-it. One productive use = a correct periphrasis with its linking element.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
 ### `future-of-probability`
 - **Form:** Simple future forms (`futuro-simple`) with present-time reference (*estará*, *serán las* + hour); conditional for past probability is B2.
 - **Use:** Guessing or wondering about the present; frequent in questions to oneself.
-- **Pitfalls:** All learners interpret it as future time. en speakers use *debe ser* (acceptable, but the future is expected in listening) [I]. fr speakers know a similar but rarer use [I].
+- **Pitfalls:** All learners interpret it as future time. en speakers use *debe ser* (acceptable, but the future is expected in listening) [I]. fr speakers know a similar but rarer use [I]. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Listening items (is it future or a guess?), choose the meaning, transform *probablemente* + present to future. One productive use = a future form used for present probability in a guess slot.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I].
 
 ### `stressed-possessives`
 - **Form:** *mío*, *tuyo*, *suyo*, *nuestro*, *vuestro* (recognition), each with four forms agreeing with the possessed noun. After the noun (frame: *un* + noun + stressed possessive), after *ser* (frame: *ser* + stressed possessive), with an article as pronouns (*el mío*, *la tuya*); *lo mío* for "my things/my affair".
 - **Use:** Emphasis, contrast, and "of mine".
-- **Pitfalls:** en speakers produce *de mí* for "of mine". pt-BR speakers use the same form before and after the noun and transfer *el mi*/*es mi* [I]. Colloquial *delante mío* type is censured by the DPD and recognised only [I].
+- **Pitfalls:** en speakers produce *de mí* for "of mine". pt-BR speakers use the same form before and after the noun and transfer *el mi*/*es mi* [I]. Colloquial *delante mío* type is censured by the DPD and recognised only [I]. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Items: choose-the-form, transform possessive adjective to pronoun, typed fill-blank. One productive use = a correctly agreeing stressed possessive in context.
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I]; DPD on *delante mío* [I].
 
 ### `leismo-recognition`
 - **Form:** *le* (and *les*) used as the direct object for a male person, where the taught variety has *lo*; *le* for *usted* of either sex in courtesy use [I]. Laísmo and loísmo (la/lo as indirect objects) are censured by the norm [I].
 - **Use:** Frequent in central and northern Spain and present in some Latin American areas [I; the PCIC B1–B2 inventory also notes it, V as below]. The DPD accepts masculine singular personal leísmo [I]. Learners recognise it; they produce *lo*.
-- **Pitfalls:** Reading *le* as an indirect object and misunderstanding who did what (all). Producing leísmo with things (all).
+- **Pitfalls:** Reading *le* as an indirect object and misunderstanding who did what (all). Producing leísmo with things (all). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Listening and reading items with Peninsular sources; identify who is the object. Recognition only.
 - **Sources:** Map variety policy, `docs/curriculum/es.md` [V-doc]; DPD *leísmo* [I]; PCIC Gramática B2 ("Leísmo de persona"), which also notes leísmo in parts of Hispanoamérica [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; B1 placement *(judgement)* in the map [V-doc].
 
@@ -1095,147 +1095,147 @@ morphemes, function words and single forms; there are no invented example senten
 ### `imperfecto-subjuntivo`
 - **Form:** Stem = third-person plural preterite minus *-ron*, plus the -ra endings (*-ra, -ras, -ra, -ramos, -rais, -ran*) or the -se endings (*-se, -ses, -se, -semos, -seis, -sen*); the *nosotros* form takes a written accent on the vowel before the ending (*habláramos*, *tuviésemos*). Irregular preterite stems carry over whole: *tuvie-*, *fue-* (ser and ir share it), *hicie-*, *dije-*, *pusie-*, *pudie-*, and the -j- stems take -eron, so *dijera*, *trajera*, not *-iera*. Stem changes of -ir verbs carry over: *durmiera*, *pidiera*, *sintiera*.
 - **Use:** The subjunctive of the past: after a trigger in the preterite, imperfect, pluperfect or conditional (influence, emotion, doubt, purpose), in hypothetical *si* clauses and after *como si*. The -ra and -se forms are interchangeable in these uses; -ra predominates everywhere; -se is relatively more used in Spain and in formal registers [I]; the PCIC notes for Hispanoamérica a tendency to prefer the -ra forms, with -se in formal registers (9.2.2) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]. *Quisiera* (and *debiera*, *pudiera*) also serve as polite softeners in the main clause.
-- **Pitfalls:** Building the stem on the infinitive (*teniera* for *tuviera*) or on the first-person preterite; forgetting the accent on the *nosotros* form. Mixing -ra and -se within one form. English speakers (no productive past subjunctive) default to the indicative imperfect; French speakers transfer the imparfait (the French imparfait du subjonctif is literary only); pt-BR speakers may reach for the Portuguese future subjunctive after *si* or *cuando*. zh-Hans speakers face the full inflection as new load.
+- **Pitfalls:** Building the stem on the infinitive (*teniera* for *tuviera*) or on the first-person preterite; forgetting the accent on the *nosotros* form. Mixing -ra and -se within one form. English speakers (no productive past subjunctive) default to the indicative imperfect; French speakers transfer the imparfait (the French imparfait du subjonctif is literary only); pt-BR speakers may reach for the Portuguese future subjunctive after *si* or *cuando*. zh-Hans speakers face the full inflection as new load. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Present the stem rule from the preterite table the learner already has, then choose-the-form between present and imperfect subjunctive after a past trigger, typed fill-blank of the form, and transform (present trigger to past trigger). Productive use: one correctly formed imperfect subjunctive (either -ra or -se accepted) in a typed or spoken answer after a past trigger.
 - **Sources:** PCIC Gramática B2 (9.2.2) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; NGLE ch. 4 (verbal inflection) and ch. 24 (subjunctive tenses) [I]; es.md B2 row and variety policy (-ra usual in Latin America) [V-doc].
 
 ### `sequence-of-tenses`
 - **Form:** Main clause present, present perfect, future or imperative: subordinate present or perfect subjunctive. Main clause preterite, imperfect, pluperfect or conditional: subordinate imperfect or pluperfect subjunctive. The relation is labelled *consecutio temporum*.
 - **Use:** Keeps the subjunctive tense in line with the time frame of the trigger in careful speech and writing. The rule is not absolute: a past trigger can take a present subjunctive when the subordinate event still lies ahead or is still valid at the moment of speaking, a pattern frequent in Latin American speech and accepted by the norm.
-- **Pitfalls:** Present subjunctive after a conditional trigger (the conditional takes the imperfect subjunctive); imperfect subjunctive after a present trigger. English speakers have no tense matching in a mood they lack; French speakers, whose spoken French uses the present subjunctive after past triggers, carry that over. Over-applying the rule so strictly that the valid present-after-past option is marked wrong is a grader pitfall, not a learner one.
+- **Pitfalls:** Present subjunctive after a conditional trigger (the conditional takes the imperfect subjunctive); imperfect subjunctive after a present trigger. English speakers have no tense matching in a mood they lack; French speakers, whose spoken French uses the present subjunctive after past triggers, carry that over. Over-applying the rule so strictly that the valid present-after-past option is marked wrong is a grader pitfall, not a learner one. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** A two-column chart of trigger tense and subordinate tense; choose-the-form with the trigger tense varied; transform the trigger from present to past. Productive use: one subordinate subjunctive whose tense matches the main-clause tense in a typed answer; the grader accepts the present after a past trigger where the event is still ahead.
 - **Sources:** PCIC Gramática B2, correlación de tiempos [I]; NGLE ch. 24 (tense correlation) [I].
 
 ### `perfecto-subjuntivo`
 - **Form:** Present subjunctive of *haber* (*haya, hayas, haya, hayamos, hayáis, hayan*) plus the past participle, invariable in *-ado/-ido*, with the irregular participles (*hecho, dicho, visto, puesto, escrito, vuelto, abierto, roto, muerto*).
 - **Use:** A completed event under a present-tense subjunctive trigger: doubt, emotion, value judgement, or a time clause about a future completion (the *cuando* clause of "once it has been done"). It answers to the indicative present perfect in the same frame.
-- **Pitfalls:** Using the indicative *ha* after a trigger; using *haya* plus infinitive; making the participle agree. pt-BR speakers may map it onto the Portuguese compound subjunctive, which is close, but must avoid the Portuguese compound past meaning; English speakers drop the subjunctive. French speakers handle it well (the French subjonctif passé is parallel).
+- **Pitfalls:** Using the indicative *ha* after a trigger; using *haya* plus infinitive; making the participle agree. pt-BR speakers may map it onto the Portuguese compound subjunctive, which is close, but must avoid the Portuguese compound past meaning; English speakers drop the subjunctive. French speakers handle it well (the French subjonctif passé is parallel). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Choose-the-form between *ha* and *haya*, typed fill-blank of *haya* plus participle, and transform from indicative to subjunctive after adding a trigger. Productive use: one correctly formed perfect subjunctive after a present-tense trigger.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 24 [I].
 
 ### `si-clauses-hypothetical`
 - **Form:** *si* plus imperfect subjunctive in the condition, conditional in the result; the clauses may come in either order. Real conditions keep the indicative: *si* plus present with present, future or imperative. *si* never takes the present subjunctive (and in the taught norm not the conditional).
 - **Use:** Unlikely or contrary-to-fact present and future conditions; the contrast with the real condition carries how likely the speaker thinks it is. In informal speech the result clause sometimes uses the imperfect indicative instead of the conditional; recognise it, do not teach it for production.
-- **Pitfalls:** The conditional after *si* (*si tendría*), heard from English "if I would" and in some regional speech, censured by the norm. French speakers use the indicative imperfect after *si*, as in French; pt-BR speakers may use the future subjunctive for the real type. English speakers use the past indicative. Present subjunctive after *si* is a common overgeneralisation from B1.
+- **Pitfalls:** The conditional after *si* (*si tendría*), heard from English "if I would" and in some regional speech, censured by the norm. French speakers use the indicative imperfect after *si*, as in French; pt-BR speakers may use the future subjunctive for the real type. English speakers use the past indicative. Present subjunctive after *si* is a common overgeneralisation from B1. hi: *agar* … *to* conditionals mark the result clause with *to*, which hi speakers may calque as *entonces*; the hypothetical is not marked by a special mood, so they use the indicative after *si* [I].
 - **Teach and prove:** Contrast real and hypothetical with the same verb; choose-the-form for each clause; transform a real condition into a hypothetical one; Say-it of a hypothetical about the learner's life. Productive use: one hypothetical *si* sentence with the imperfect subjunctive in the condition and the conditional in the result.
 - **Sources:** PCIC Gramática B2, oraciones condicionales [I]; NGLE ch. 47 (conditional clauses) [I]; es.md contrast notes, French [V-doc].
 
 ### `pluscuamperfecto-subjuntivo`
 - **Form:** Imperfect subjunctive of *haber* (*hubiera* or *hubiese*, and their persons) plus the past participle.
 - **Use:** A completed event prior to a past subjunctive trigger; regrets and unreal wishes about the past with *ojalá* and *quién*; the condition of a past unreal *si* clause; and, in speech, the result clause too. *Hubiera* plus participle also replaces the conditional perfect in the result clause, accepted by the norm.
-- **Pitfalls:** Using the indicative pluperfect *había* after a trigger; mixing -ra and -se within *hubiera*; confusing *hubiera* with *habría*. English speakers find "had done" for both; French speakers have the literary plus-que-parfait du subjonctif and avoid it, so they reach for the indicative. pt-BR has a parallel form (positive transfer).
+- **Pitfalls:** Using the indicative pluperfect *había* after a trigger; mixing -ra and -se within *hubiera*; confusing *hubiera* with *habría*. English speakers find "had done" for both; French speakers have the literary plus-que-parfait du subjonctif and avoid it, so they reach for the indicative. pt-BR has a parallel form (positive transfer). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Choose-the-form between *había*, *hubiera* and *habría*; typed fill-blank after *ojalá* with a past reference; transform a regret into the pluperfect subjunctive. Productive use: one correct pluperfect subjunctive after a past trigger or *ojalá* about the past.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 24 [I].
 
 ### `condicional-compuesto`
 - **Form:** Conditional of *haber* (*habría, habrías, habría, habríamos, habríais, habrían*) plus the past participle.
 - **Use:** The result of a past unreal condition; a past event that would have happened; conjecture about the past from a past viewpoint (the conditional-perfect of probability, "it must have been" relative to then); and in the press the conditional of rumour about the past.
-- **Pitfalls:** Placing it after *si*; confusing it with the pluperfect subjunctive in the condition. English speakers translate "would have" correctly but then also put it after *si*; French speakers transfer well (*aurait*), including the press use. The probability use is new to most learners and is read as a plain "would have".
+- **Pitfalls:** Placing it after *si*; confusing it with the pluperfect subjunctive in the condition. English speakers translate "would have" correctly but then also put it after *si*; French speakers transfer well (*aurait*), including the press use. The probability use is new to most learners and is read as a plain "would have". hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Choose-the-form between *habría* and *hubiera* by clause; typed fill-blank in the result clause; recognition items for the conjecture reading. Productive use: one conditional perfect in the result clause of a past unreal condition.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 23 (conditional tenses) [I].
 
 ### `si-clauses-past-unreal`
 - **Form:** *si* plus pluperfect subjunctive, with the conditional perfect in the result (or *hubiera* plus participle in both clauses). Mixed types: past condition with a present result (pluperfect subjunctive with the simple conditional) and present condition with a past result (imperfect subjunctive with the conditional perfect).
 - **Use:** Counterfactual past conditions, regrets and reproaches, and weighing what would have changed. *Hubiera… hubiera* in both clauses is frequent in speech across regions and is accepted by the norm; *habría* after *si* is not.
-- **Pitfalls:** *si habría* (from English "if I would have"); simple imperfect subjunctive where the past is meant; losing the time distinction in mixed types. English and French speakers transfer the clause order but not the mood (French *si j'avais su* is indicative). zh-Hans speakers may leave the counterfactual unmarked, relying on context.
+- **Pitfalls:** *si habría* (from English "if I would have"); simple imperfect subjunctive where the past is meant; losing the time distinction in mixed types. English and French speakers transfer the clause order but not the mood (French *si j'avais su* is indicative). zh-Hans speakers may leave the counterfactual unmarked, relying on context. hi: one counterfactual form (habitual participle in both clauses of *agar* … *to*) covers present and past unreality, so hi speakers do not separate *hubiera* + participle from the imperfect subjunctive [I].
 - **Teach and prove:** A grid of the four types (present/past condition × present/past result); choose-the-form per clause; transform a real past event into a counterfactual; Say-it scene target "what would you have done". Productive use: one past unreal condition with a pluperfect subjunctive after *si* and a matching result clause (conditional perfect or *hubiera*).
 - **Sources:** PCIC Gramática B2-C1 [I]; NGLE ch. 47 [I]; DPD *si* (*si* plus conditional censured) [I].
 
 ### `futuro-perfecto`
 - **Form:** Future of *haber* (*habré, habrás, habrá, habremos, habréis, habrán*) plus the past participle.
 - **Use:** An event completed before a future point (with *para* plus a time, *antes de*, *cuando* plus subjunctive). Very frequently in speech, conjecture about a recent past event ("must have, probably has"), the past counterpart of the future of probability.
-- **Pitfalls:** Reading every *habrá* plus participle as future and missing the conjecture; English speakers overuse it where Spanish uses a simple future or present; *habrá* confused with *habría*. French speakers transfer both uses (positive transfer, the futur antérieur has the conjecture use). pt-BR speakers know the form but the conjecture use is rarer in Brazilian speech [I].
+- **Pitfalls:** Reading every *habrá* plus participle as future and missing the conjecture; English speakers overuse it where Spanish uses a simple future or present; *habrá* confused with *habría*. French speakers transfer both uses (positive transfer, the futur antérieur has the conjecture use). pt-BR speakers know the form but the conjecture use is rarer in Brazilian speech [I]. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Two senses taught separately: completion by a deadline, then conjecture contrasted with *debe de haber*. Choose-the-form and recognition of which sense; typed fill-blank. Productive use: one future perfect used for completion or conjecture in a typed or spoken answer.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 23 [I]; es.md prerequisite `future-of-probability` [V-doc].
 
 ### `subjunctive-relative-clauses`
 - **Form:** Relative clause with *que*, *donde* or a preposition plus *el que*: indicative when the antecedent is a specific, known entity; subjunctive when it is unknown, hypothetical, sought, or denied (after *no hay*, *nadie*, *ningún*, *nada*). The personal *a* is usually dropped before an unknown human antecedent.
 - **Use:** The mood signals whether the speaker knows the referent exists: looking for something that may not exist, setting requirements in an ad or a wish list, denying existence. With *lo que* and *el que*, the subjunctive also marks "whatever, whoever" (free choice).
-- **Pitfalls:** Indicative for an unknown referent (English, French and zh-Hans speakers have no mood marking here); subjunctive after a definite, known referent from overgeneralising. Keeping the personal *a* with an unknown antecedent. pt-BR speakers transfer the mood contrast well but may use the future subjunctive with *quem* or *o que* for "whoever, whatever".
+- **Pitfalls:** Indicative for an unknown referent (English, French and zh-Hans speakers have no mood marking here); subjunctive after a definite, known referent from overgeneralising. Keeping the personal *a* with an unknown antecedent. pt-BR speakers transfer the mood contrast well but may use the future subjunctive with *quem* or *o que* for "whoever, whatever". hi: relative-correlative clauses (*jo* … *vah*) carry no mood contrast for known and unknown referents, so hi speakers default to the indicative [I].
 - **Teach and prove:** Minimal pairs by labels (known vs unknown referent) in choose-the-form; typed fill-blank with *no hay nadie que*; scene target writing requirements for a flatmate or a job. Productive use: one subjunctive relative clause after an indefinite, negative or sought antecedent.
 - **Sources:** PCIC Gramática B1-B2 [I]; NGLE ch. 25 (mood in relative clauses) [I].
 
 ### `aunque-mood`
 - **Form:** *aunque* plus indicative or subjunctive; the same choice with *aun cuando* (C1) and *a pesar de que*.
 - **Use:** Indicative presents the concession as a fact the speaker asserts as new information. Present subjunctive presents it as possible or hypothetical, or as a fact already known and not in dispute (the "even if it's so, it doesn't matter" reading). Imperfect subjunctive makes it unlikely or contrary to fact.
-- **Pitfalls:** Treating *aunque* as always indicative (English "although") or always subjunctive. Missing the "already known" use of the subjunctive, which is the hardest part. French speakers know *bien que* plus subjunctive and over-apply it to *aunque*; pt-BR *embora* takes the subjunctive always, so pt-BR speakers over-use it too.
+- **Pitfalls:** Treating *aunque* as always indicative (English "although") or always subjunctive. Missing the "already known" use of the subjunctive, which is the hardest part. French speakers know *bien que* plus subjunctive and over-apply it to *aunque*; pt-BR *embora* takes the subjunctive always, so pt-BR speakers over-use it too. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Explain the three readings with labels; recognition items asking which reading a form gives (new fact / possible / known); choose-the-form in context. Productive use: one *aunque* clause with a mood that fits the stated reading in a typed answer.
 - **Sources:** PCIC Gramática B2, oraciones concesivas [I]; NGLE ch. 47 (concessive clauses) [I].
 
 ### `subjunctive-adverbial-conjunctions`
 - **Form:** Conjunctions that always take the subjunctive: *antes de que*, *sin que*, *a menos que*, *a no ser que*, *con tal de que*, *en caso de que*, *para que* (taught earlier). With the same subject in both clauses, the preposition plus infinitive is used instead (*antes de*, *sin*, *para*, *en caso de*).
 - **Use:** Conditions, exceptions, prior time, absence of an accompanying event; they carry no factual assertion, hence the subjunctive regardless of tense. Note the contrast with *después de que*, which varies by time like *cuando* (subjunctive for future, indicative for past in the norm, with subjunctive spreading in the press).
-- **Pitfalls:** Indicative after *antes de que* in the past (English, French, zh-Hans); a conjugated verb after *antes de que* where both clauses share a subject and the infinitive is required. French speakers transfer *avant que*, *sans que*, *à moins que* (positive transfer) but may add the French expletive *ne* idea. pt-BR transfers well.
+- **Pitfalls:** Indicative after *antes de que* in the past (English, French, zh-Hans); a conjugated verb after *antes de que* where both clauses share a subject and the infinitive is required. French speakers transfer *avant que*, *sans que*, *à moins que* (positive transfer) but may add the French expletive *ne* idea. pt-BR transfers well. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Grouped list with the same-subject infinitive alternative; choose between conjugated subjunctive and infinitive by subject; typed fill-blank. Productive use: one of the conjunctions used with a correctly formed subjunctive, or the infinitive where the subject is shared.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 25 [I].
 
 ### `como-si`
 - **Form:** *como si* plus imperfect subjunctive (simultaneous) or pluperfect subjunctive (prior). Never the present subjunctive or the indicative.
 - **Use:** Comparison with an unreal or imagined situation: behaving or looking as though something were the case. Frequent in descriptions and complaints.
-- **Pitfalls:** Present subjunctive after *como si* because the main clause is present (the sequence-of-tenses rule does not apply here). English "as if he is" leads to the indicative; French *comme si* takes the indicative imperfect, so French speakers use *como si* plus indicative; pt-BR *como se* plus imperfect subjunctive is parallel (positive transfer).
+- **Pitfalls:** Present subjunctive after *como si* because the main clause is present (the sequence-of-tenses rule does not apply here). English "as if he is" leads to the indicative; French *comme si* takes the indicative imperfect, so French speakers use *como si* plus indicative; pt-BR *como se* plus imperfect subjunctive is parallel (positive transfer). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Point out that the tense is fixed regardless of the main verb; choose-the-form; typed fill-blank with a present-tense main clause. Productive use: one *como si* with an imperfect or pluperfect subjunctive.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 47 (comparative conditional) [I].
 
 ### `mood-contrast-meaning`
 - **Form:** Verbs with two meanings by mood: *decir*, *escribir*, *avisar* (report: indicative; command: subjunctive); *sentir* (perceive: indicative; regret: subjunctive); *parecer* (seem, opinion: indicative; react, judge: *parecer bien/mal* plus subjunctive); *comprender*, *entender* (understand a fact: indicative; sympathise: subjunctive). *el hecho de que* plus subjunctive (or indicative) as a known topic.
 - **Use:** The mood carries the meaning difference: information versus influence or evaluation. *El hecho de que* introduces a fact as a topic to be judged, usually with the subjunctive even though it is true.
-- **Pitfalls:** Treating mood as automatic per verb; using the subjunctive for every *decir*. English, French and zh-Hans speakers have no mood clue (French *dire que* with the subjunctive for commands is parallel, a partial help). *No creer que* versus *creer que* is B1 and is a prerequisite, not this concept.
+- **Pitfalls:** Treating mood as automatic per verb; using the subjunctive for every *decir*. English, French and zh-Hans speakers have no mood clue (French *dire que* with the subjunctive for commands is parallel, a partial help). *No creer que* versus *creer que* is B1 and is a prerequisite, not this concept. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Paired labels per verb with the two meanings; recognition items "which meaning does this mood give"; choose-the-form from a stated meaning. Productive use: one of the listed verbs used with the mood that matches the intended meaning.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 25 [I].
 
 ### `reported-speech-backshift`
 - **Form:** With a past reporting verb: present to imperfect, preterite and present perfect to pluperfect (the preterite may stay), future to conditional, future perfect to conditional perfect, present subjunctive to imperfect subjunctive. Commands: imperative becomes *que* plus subjunctive (present after a present reporter, imperfect after a past one). Deictics shift: *aquí* to *allí*, *hoy* to *ese día*, *mañana* to *al día siguiente*, *este* to *ese/aquel*, *venir* to *ir* by viewpoint.
 - **Use:** Relaying what someone said, asked or ordered; summarising a conversation, a meeting or a news item. Backshift is optional when the content is still true; reported questions keep *si* or the question word (with written accent).
-- **Pitfalls:** Reporting a command with the indicative or with *decir de* plus infinitive (a regional and colloquial pattern, not taught); forgetting the accent on reported question words; not shifting time words. English speakers backshift tenses but report commands with an infinitive; French speakers report commands with *de* plus infinitive and transfer it; zh-Hans speakers do not backshift at all.
+- **Pitfalls:** Reporting a command with the indicative or with *decir de* plus infinitive (a regional and colloquial pattern, not taught); forgetting the accent on reported question words; not shifting time words. English speakers backshift tenses but report commands with an infinitive; French speakers report commands with *de* plus infinitive and transfer it; zh-Hans speakers do not backshift at all. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** A shift table; transform direct to reported (typed); choose-the-form for reported commands. Mediation scene target relaying a message. Productive use: one reported command with *que* plus correctly tensed subjunctive, or one statement with correct backshift.
 - **Sources:** PCIC Gramática B2, estilo indirecto [I]; NGLE ch. 43 (reported discourse) [I].
 
 ### `passive-voice`
 - **Form:** *ser* plus participle agreeing with the subject, agent with *por*. *estar* plus participle agreeing, for the resulting state. Passive *se* (taught earlier) with the verb agreeing with the thing.
 - **Use:** The *ser* passive is mainly written: news, history, formal reports, and when the agent is named. *estar* plus participle describes the state after an action. In everyday speech and much writing, passive *se* or an active sentence with the object fronted is preferred; the *ser* passive in the present tense of ongoing events is rare.
-- **Pitfalls:** Overusing the *ser* passive as a calque of English (English and zh-Hans speakers, the latter from the passive marker); forgetting participle agreement; confusing *ser* and *estar* plus participle (process vs state). Using an indirect object as passive subject, which Spanish does not allow (English "I was given"). French speakers transfer the *être* passive and need the *ser*/*estar* split.
+- **Pitfalls:** Overusing the *ser* passive as a calque of English (English and zh-Hans speakers, the latter from the passive marker); forgetting participle agreement; confusing *ser* and *estar* plus participle (process vs state). Using an indirect object as passive subject, which Spanish does not allow (English "I was given"). French speakers transfer the *être* passive and need the *ser*/*estar* split. hi: the *jānā* passive is agentless and often expresses (in)ability, so hi speakers overuse *ser* + participle where Spanish prefers passive *se*, or read a passive as ability [I].
 - **Teach and prove:** Three-way contrast: *ser* passive, *estar* resultative, passive *se*; transform active news-style statements into the *ser* passive; choose between *ser* and *estar*. Productive use: one *ser* passive with correct agreement and *por*, or one correctly chosen *estar* plus agreeing participle.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 41 (passive and middle constructions) [I].
 
 ### `relatives-formal-cuyo`
 - **Form:** *el cual, la cual, los cuales, lo cual*, agreeing with the antecedent, chiefly after prepositions (especially long or compound ones: *a través de*, *debido a*, *según*) and after a comma. *cuyo, cuya, cuyos, cuyas* agreeing with the possessed noun, not the possessor. *lo cual* for a whole clause, like *lo que*.
 - **Use:** Formal and written register: reports, academic and legal text. In speech, *que* or *el que* usually replaces *el cual*; *cuyo* is replaced by *que su* in colloquial speech, which the norm censures (*quesuismo*).
-- **Pitfalls:** Making *cuyo* agree with the possessor (English "whose" has no agreement, French *dont* none either); using *cuyo* as a question word (that is *de quién*); *el cual* directly after the noun without a preposition or comma in a restrictive clause. pt-BR *cujo* is parallel (positive transfer). zh-Hans speakers place relatives before the noun and need the order change.
+- **Pitfalls:** Making *cuyo* agree with the possessor (English "whose" has no agreement, French *dont* none either); using *cuyo* as a question word (that is *de quién*); *el cual* directly after the noun without a preposition or comma in a restrictive clause. pt-BR *cujo* is parallel (positive transfer). zh-Hans speakers place relatives before the noun and need the order change. hi: the relative-correlative pair (*jo* … *vah*) puts the relative clause first and resumes it, so hi speakers may front the clause or add a resuming pronoun; *jiskā* agrees with the possessed noun, like *cuyo* (positive transfer) [I].
 - **Teach and prove:** Agreement drills for *cuyo* (choose-the-form by the following noun); combine two clauses with a preposition plus *el cual* (transform). Productive use: one correctly agreeing *cuyo* or one preposition plus *el cual* form in a written answer.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 44 (relatives) [I]; DPD *cuyo* (*que su*) [I].
 
 ### `verbs-of-change`
 - **Form:** *ponerse* plus adjective (sudden, temporary: mood, colour, state); *volverse* plus adjective (lasting change of character, often unexpected); *hacerse* plus noun or adjective (gradual, by effort or choice: profession, religion, wealth); *quedarse* plus adjective or participle (result after an event, often loss: deaf, alone, surprised); *convertirse en* plus noun (transformation); *llegar a ser* (reaching a status after effort).
 - **Use:** Spanish splits English "become/get/turn" by the kind of change. The choice also depends on what the complement is: *ponerse* rarely takes a noun, *convertirse* needs *en* plus noun.
-- **Pitfalls:** One verb for all (English "become/get", French *devenir*, pt-BR *ficar* overused as *quedarse*); *ponerse* with nouns; *convertirse* without *en*; *hacerse* and *volverse* confused. zh-Hans speakers may use a single "become" verb and an adjective.
+- **Pitfalls:** One verb for all (English "become/get", French *devenir*, pt-BR *ficar* overused as *quedarse*); *ponerse* with nouns; *convertirse* without *en*; *hacerse* and *volverse* confused. zh-Hans speakers may use a single "become" verb and an adjective. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** A table by kind of change; choose-the-verb from a described change; typed fill-blank. Productive use: one verb of change chosen correctly for the kind of change, with correct complement.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 38 (pseudo-copulative verbs) [I].
 
 ### `cleft-sentences`
 - **Form:** *ser* plus the focused element plus a relative: *el que, la que, los que, las que, quien, quienes* for people; *lo que* for things and events; *donde* for place; *cuando* for time; *como* for manner. *ser* agrees in number with the focus and normally matches the tense of the other verb. Pseudo-clefts start with the relative (*lo que*… *es*).
 - **Use:** Focusing one element, often to correct or contrast. Spanish uses the relative chosen by the focus type, never a single "that".
-- **Pitfalls:** *es… que* with a single invariant *que* (a calque of English "it is… that" and French "c'est… que"; frequent in Latin American speech and writing with an adverbial focus, but advised against as *que galicado* in careful style [I]); *ser* not agreeing in number; tense mismatch. zh-Hans speakers use a focus marker without relative clauses. pt-BR invariant *é que* transfers as an error.
+- **Pitfalls:** *es… que* with a single invariant *que* (a calque of English "it is… that" and French "c'est… que"; frequent in Latin American speech and writing with an adverbial focus, but advised against as *que galicado* in careful style [I]); *ser* not agreeing in number; tense mismatch. zh-Hans speakers use a focus marker without relative clauses. pt-BR invariant *é que* transfers as an error. hi: focus is marked with the particle *hī* rather than a cleft, so hi speakers avoid *ser* … *que* clefts [I].
 - **Teach and prove:** Choose the relative by focus type; transform a plain statement into a cleft on a named element; Say-it correction scenes. Productive use: one cleft with *ser* agreeing and the relative matching the focus type.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 40 (emphatic copulative sentences) [I]; DPD *que galicado* [I].
 
 ### `infinitive-constructions`
 - **Form:** *al* plus infinitive (at the moment when, when, as); *de* plus infinitive (if, conditional); *con* plus infinitive (concessive or "just by"); the infinitive as a noun, optionally with *el* (subject or object, singular masculine). Object pronouns attach to the infinitive.
 - **Use:** *al* plus infinitive is common in writing and speech for a simultaneous or immediately prior event; its subject can be different from the main subject and is then placed after the infinitive. *de* plus infinitive is a compact condition, mostly in writing. The infinitive is the Spanish verbal noun where English uses the -ing form.
-- **Pitfalls:** The gerund as a noun (English "-ing" subjects and objects, a major transfer); *al* with a conjugated verb; *de* plus infinitive read as possessive. French and pt-BR speakers use the infinitive as noun well (positive transfer); pt-BR has the personal infinitive, which Spanish lacks, so inflected infinitives must be avoided.
+- **Pitfalls:** The gerund as a noun (English "-ing" subjects and objects, a major transfer); *al* with a conjugated verb; *de* plus infinitive read as possessive. French and pt-BR speakers use the infinitive as noun well (positive transfer); pt-BR has the personal infinitive, which Spanish lacks, so inflected infinitives must be avoided. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Contrast infinitive-as-noun with the English -ing; transform *cuando* clauses into *al* plus infinitive; recognition of *de* plus infinitive as conditional. Productive use: one *al* plus infinitive or one infinitive used as a noun where a gerund would be wrong.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 26 (infinitive) [I].
 
 ### `gerund-clauses`
 - **Form:** The gerund *-ando/-iendo/-yendo* (irregular stems: *diciendo, durmiendo, pidiendo, pudiendo, leyendo, yendo*) used as an adverbial clause, invariable, with pronouns attached (*diciéndolo*, written accent). It may have its own subject placed after it.
 - **Use:** Manner, means, cause and condition; simultaneous or immediately prior to the main event. The understood subject is normally the subject of the main verb; a different subject must be stated after the gerund.
-- **Pitfalls:** Gerund as a noun or as an adjective after a noun (English and zh-Hans speakers; see `gerund-norms` at C1); gerund for a later action; dangling subject. Forgetting the accent when pronouns attach. French speakers transfer the *gérondif* with *en* and may add a preposition; pt-BR transfers well.
+- **Pitfalls:** Gerund as a noun or as an adjective after a noun (English and zh-Hans speakers; see `gerund-norms` at C1); gerund for a later action; dangling subject. Forgetting the accent when pronouns attach. French speakers transfer the *gérondif* with *en* and may add a preposition; pt-BR transfers well. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Classify gerunds by meaning (recognition); transform *porque/si/mientras* clauses into gerunds; choose between gerund and infinitive. Productive use: one adverbial gerund of manner or means with its subject correctly shared with the main clause.
 - **Sources:** PCIC Gramática B2 [I]; NGLE ch. 27 (gerund) [I].
 
 ### `causative-hacer-dejar`
 - **Form:** *hacer* plus infinitive (cause, make); *dejar* plus infinitive (let, allow). Object pronouns go before the conjugated *hacer* or *dejar* (or attach to it in infinitive, gerund or affirmative imperative), not to the dependent infinitive. The causee is a direct object with an intransitive infinitive and an indirect object (*le*) when the infinitive has its own object (with variation). For "have something done", Spanish often uses a reflexive or plain active verb (*cortarse el pelo*) or *mandar* plus infinitive.
 - **Use:** Making someone do something, letting someone do something, and having a service done. *dejar* plus infinitive also means "leave" in other senses; *dejar de* plus infinitive is "stop" (different construction).
-- **Pitfalls:** Attaching the pronoun to the dependent infinitive after a finite *hacer* or *dejar*; using *hacer* for "have something done" (English); *dejar de* confused with *dejar*. French speakers transfer *faire/laisser* plus infinitive well, including pronoun placement (positive transfer). pt-BR speakers may use a subject pronoun for the causee and an inflected infinitive.
+- **Pitfalls:** Attaching the pronoun to the dependent infinitive after a finite *hacer* or *dejar*; using *hacer* for "have something done" (English); *dejar de* confused with *dejar*. French speakers transfer *faire/laisser* plus infinitive well, including pronoun placement (positive transfer). pt-BR speakers may use a subject pronoun for the causee and an inflected infinitive. hi: causatives are morphological (a causative verb form, and a second causative for an intermediary agent), so hi speakers look for one verb and omit *hacer* [I].
 - **Teach and prove:** Pronoun placement drills (transform with pronouns); choose between *hacer*, *dejar*, and a reflexive verb for "have done". Productive use: one causative with the pronoun placed correctly before or attached to *hacer* or *dejar*.
 - **Sources:** PCIC Gramática B2 [I]; NGLE causative constructions [I]; es.md B2 row [V-doc].
 
@@ -1391,70 +1391,70 @@ morphemes, function words and single forms; there are no invented example senten
 ### `subjunctive-fine-contrasts`
 - **Form:** Subjunctive for a known fact placed as topic (*el que* plus subjunctive, *el hecho de que* plus subjunctive) before the comment; *de ahí que* plus subjunctive (consequence, despite the fact being true); the finer points of mood after *quizás* and *tal vez* (subjunctive only possible when they precede the verb; *a lo mejor* indicative only) [I], building on the basic mood choice taught in `hedging-and-nuance` (B2); *no es que* plus subjunctive; *lo de que*.
 - **Use:** Mood marking that a fact is presupposed rather than asserted: the speaker comments on something already known. Mostly written and formal, frequent in argumentation.
-- **Pitfalls:** Indicative after *de ahí que* (because a consequence seems factual); subjunctive with *quizás* placed after the verb. English speakers have no clue; French *le fait que* plus subjunctive is parallel (positive transfer); pt-BR speakers transfer mood well in general.
+- **Pitfalls:** Indicative after *de ahí que* (because a consequence seems factual); subjunctive with *quizás* placed after the verb. English speakers have no clue; French *le fait que* plus subjunctive is parallel (positive transfer); pt-BR speakers transfer mood well in general. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Recognition of the presupposition reading; choose-the-form; transform with *de ahí que*. Productive use: one *de ahí que*, *el hecho de que* or *no es que* with the subjunctive in a written answer.
 - **Sources:** PCIC Gramática C1 [I]; NGLE ch. 25 [I].
 
 ### `nominalisation`
 - **Form:** Deverbal nouns (*-ción, -miento, -aje, -ura*, zero-suffix *el cambio, el uso*), the infinitive with *el*, *lo* plus adjective (*lo importante*), and *el* plus *que* clause; complements with *de* (*la llegada de*).
 - **Use:** Dense formal and academic prose, headlines and reports. Over-nominalisation is a known feature of bureaucratic style and should be moderated.
-- **Pitfalls:** Wrong suffix choice; agent marked with *por* where *de* is required (or *por parte de*); English speakers stack nouns without *de* (noun-noun compounds); zh-Hans speakers build pre-modified noun phrases. French and pt-BR transfer the patterns well.
+- **Pitfalls:** Wrong suffix choice; agent marked with *por* where *de* is required (or *por parte de*); English speakers stack nouns without *de* (noun-noun compounds); zh-Hans speakers build pre-modified noun phrases. French and pt-BR transfer the patterns well. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Transform verb clauses into noun phrases; choose the deverbal noun. Productive use: one correctly formed nominalisation with its *de* complement in a written answer.
 - **Sources:** PCIC Gramática C1 [I]; NGLE ch. 5 (deverbal action nouns) [I].
 
 ### `impersonal-constructions-formal`
 - **Form:** Impersonal *se* (*se* plus third singular, *se* plus *a* plus person); passive *se* with agreement with the thing (*se venden* plus plural noun); *uno* plus verb; third-person plural without subject; *ser* passive; nominal forms.
 - **Use:** Choosing among them by formality and reference: *se* is neutral and frequent; *uno* includes the speaker; the third plural excludes the speaker; the *ser* passive is formal and agent-oriented.
-- **Pitfalls:** A singular verb with a plural thing in passive *se* (*se vende* with a plural noun, frequent but advised against by the norm); mixing *se* with an agent *por*; *se* with a reflexive verb (impossible; *uno* plus *se* plus verb is needed). English speakers overuse "you" (*tú*) generically; French speakers overuse *uno* for *on*.
+- **Pitfalls:** A singular verb with a plural thing in passive *se* (*se vende* with a plural noun, frequent but advised against by the norm); mixing *se* with an agent *por*; *se* with a reflexive verb (impossible; *uno* plus *se* plus verb is needed). English speakers overuse "you" (*tú*) generically; French speakers overuse *uno* for *on*. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Choose the construction for a context; agreement drills for passive *se*. Productive use: one passive *se* with correct agreement or one *uno* with a reflexive verb.
 - **Sources:** PCIC Gramática C1 [I]; DPD *se* [I]; NGLE ch. 41 [I].
 
 ### `advanced-periphrases`
 - **Form:** *venir a* plus infinitive (approximation: comes to about); *andar* plus gerund (going around doing, often critical); *acabar por* plus infinitive or *acabar* plus gerund (end up); *llegar a* plus infinitive (manage to, go so far as); *tener* plus participle agreeing with the object (accumulated result); *ir* plus gerund (gradual); *llevar* plus gerund (duration).
 - **Use:** Nuancing aspect and attitude in speech and writing. *tener* plus participle agrees with the object and stresses the result or accumulation.
-- **Pitfalls:** Reading *venir a* as motion; *tener* plus participle used as a perfect without agreement (pt-BR speakers, whose perfect uses *ter*); *llegar a* confused with *llegar*. English speakers lack equivalents for *andar* plus gerund; French speakers have *finir par* (positive for *acabar por*).
+- **Pitfalls:** Reading *venir a* as motion; *tener* plus participle used as a perfect without agreement (pt-BR speakers, whose perfect uses *ter*); *llegar a* confused with *llegar*. English speakers lack equivalents for *andar* plus gerund; French speakers have *finir par* (positive for *acabar por*). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Recognition of the nuance for each; choose-the-periphrasis for a described meaning. Productive use: one advanced periphrasis used with its correct nuance.
 - **Sources:** PCIC Gramática C1 [I]; NGLE ch. 28 (verbal periphrases) [I].
 
 ### `ra-form-indicative-recognition`
 - **Form:** The -ra form (*fuera*, *dijera*, *llegara*) used with indicative value as a pluperfect (= *había* plus participle) or a preterite, mostly in relative clauses and after *como*, in journalistic and literary writing. The -se form is never used this way.
 - **Use:** Reading the press and literature. The norm accepts it with pluperfect value in literary language and criticises it with simple past value in journalism [I].
-- **Pitfalls:** Reading it as a subjunctive and looking for a trigger. All native groups are surprised by it; pt-BR speakers have the Portuguese simple pluperfect in *-ra* (*fora*, *dissera*), a direct parallel (positive transfer).
+- **Pitfalls:** Reading it as a subjunctive and looking for a trigger. All native groups are surprised by it; pt-BR speakers have the Portuguese simple pluperfect in *-ra* (*fora*, *dissera*), a direct parallel (positive transfer). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Reading items: identify the time value of a -ra form in a quoted press sentence (quoted only from a cited source). Recognition only.
 - **Sources:** NGLE ch. 24 [I]; DPD *-ra* [I]; es.md C1 placement note [V-doc].
 
 ### `information-structure`
 - **Form:** Fronted topic objects with clitic doubling (object first, then the matching *lo/la/los/las* or *le/les* pronoun); subjects after the verb (verb-subject order for new subjects and with intransitives); focus fronting without a clitic; indirect object doubling with *le* even when the noun follows.
 - **Use:** Spanish orders words by old and new information: topic first, new information last. Clitic doubling is obligatory with fronted definite direct objects and very frequent with indirect objects.
-- **Pitfalls:** Fronted object without the doubling clitic; rigid subject-verb-object order (English, French and zh-Hans speakers); English speakers use stress where Spanish moves words; pt-BR speakers drop object pronouns (null objects), which Spanish does not allow with fronted topics.
+- **Pitfalls:** Fronted object without the doubling clitic; rigid subject-verb-object order (English, French and zh-Hans speakers); English speakers use stress where Spanish moves words; pt-BR speakers drop object pronouns (null objects), which Spanish does not allow with fronted topics. hi: topics are fronted freely and focus is marked with particles (*hī*, *bhī*), so hi speakers front an object without the doubling clitic and look for a focus particle instead of word order [I].
 - **Teach and prove:** Transform to front a given element with the correct clitic; choose the natural order for an answer to a question. Productive use: one fronted topic with correct clitic doubling, or one verb-subject order for new information.
 - **Sources:** NGLE ch. 40 (information structure) [I]; es.md B1 `word-order-and-subject-position` as prerequisite domain [V-doc].
 
 ### `conditional-variants`
 - **Form:** *de* plus infinitive (simple or compound: *de haberlo sabido*); a conditional gerund; *como* plus subjunctive (warning or threat); *siempre que*, *siempre y cuando*, *con tal de que*, *a condición de que* plus subjunctive (provisos); *con que* plus subjunctive (as long as only); *en caso de que*.
 - **Use:** Varying conditions in writing and speech; *como* plus subjunctive is a strong spoken warning; *siempre que* means "provided that" with the subjunctive and "whenever" with the indicative.
-- **Pitfalls:** *como* plus indicative read as "since" (it changes meaning: indicative *como* is causal); *siempre que* plus indicative intended as proviso. English speakers lack *como* conditionals; French speakers transfer *à condition que* (positive).
+- **Pitfalls:** *como* plus indicative read as "since" (it changes meaning: indicative *como* is causal); *siempre que* plus indicative intended as proviso. English speakers lack *como* conditionals; French speakers transfer *à condition que* (positive). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Recognition of conditional vs causal *como* by mood; transform *si* clauses into variants. Productive use: one conditional variant with the correct mood.
 - **Sources:** PCIC Gramática C1 [I]; NGLE ch. 47 [I].
 
 ### `concessive-variants`
 - **Form:** *por más que*, *por mucho que* plus indicative or subjunctive; *por muy* plus adjective plus *que* plus subjunctive; *si bien* plus indicative; *aun cuando* plus either mood; *a pesar de que* plus either mood; *aun* plus gerund; *pese a* (formal).
 - **Use:** Variety and precision in concession; *si bien* is formal and written; *por más que* stresses the futility of the effort; mood follows the same logic as *aunque*.
-- **Pitfalls:** *si bien* plus subjunctive; *por muy* plus indicative; *aun* (even, no accent) confused with *aún* (still). English and French speakers lack the *por… que* frame.
+- **Pitfalls:** *si bien* plus subjunctive; *por muy* plus indicative; *aun* (even, no accent) confused with *aún* (still). English and French speakers lack the *por… que* frame. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Choose-the-form by mood and formality; transform *aunque* sentences. Productive use: one concessive variant with correct mood.
 - **Sources:** PCIC Gramática C1 [I]; NGLE ch. 47 [I]; OLE (*aun*/*aún*) [I].
 
 ### `gerund-norms`
 - **Form:** Gerund of posteriority (a gerund for an action after the main one) and the gerund used as an adjective after a noun (a "decree establishing"-type use), both censured by the norm; the accepted exceptions are gerunds of immediately following action and gerunds after nouns in captions and with perception or representation (*hirviendo*, *ardiendo* as adjectives).
 - **Use:** Recognise these in the press and administrative writing; avoid them in careful writing by using a relative clause or *y* plus conjugated verb.
-- **Pitfalls:** English speakers transfer the -ing participle after nouns (the main source of the adjectival gerund); French *participe présent* has the same effect; zh-Hans speakers may chain verbs with gerunds.
+- **Pitfalls:** English speakers transfer the -ing participle after nouns (the main source of the adjectival gerund); French *participe présent* has the same effect; zh-Hans speakers may chain verbs with gerunds. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Spot-the-norm-issue reading items; rewrite with a relative clause. Productive use: one rewrite that replaces a censured gerund with a relative clause or conjugated verb.
 - **Sources:** DPD *gerundio* [I]; NGLE ch. 27 [I].
 
 ### `dequeismo-queismo`
 - **Form:** Dequeísmo: *de que* where only *que* is correct (after *pensar*, *creer*, *decir*, *opinar* when the clause is the direct object). Queísmo: *que* where *de que* (or *en que*, *con que*) is required (after *acordarse de*, *darse cuenta de*, *estar seguro de*, *a pesar de*). Test: replace the clause with *eso*; if *de eso* is needed, *de que* is right.
 - **Use:** Both are common in speech in many regions; avoided in careful writing and educated speech, and censured by the DPD.
-- **Pitfalls:** pt-BR speakers know dequeísmo-like patterns; English speakers drop the preposition (queísmo); French speakers transfer *de ce que* uncertainly. Overcorrection after learning dequeísmo is common.
+- **Pitfalls:** pt-BR speakers know dequeísmo-like patterns; English speakers drop the preposition (queísmo); French speakers transfer *de ce que* uncertainly. Overcorrection after learning dequeísmo is common. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** The *eso* test as a decision tool; choose between *que* and *de que*; error-correction items. Productive use: one correctly chosen *que* or *de que* after a governing verb or adjective in a written answer.
 - **Sources:** DPD *dequeísmo* and *queísmo* [I]; NGLE ch. 43 [I].
 
@@ -1610,28 +1610,28 @@ morphemes, function words and single forms; there are no invented example senten
 ### `future-subjunctive-recognition`
 - **Form:** Built on the third-person plural preterite stem like the imperfect subjunctive, with *-re, -res, -re, -remos, -reis, -ren* (*hubiere*, *fuere*, *tuviere*, *hiciere*); the compound form *hubiere* plus participle.
 - **Use:** Obsolete in speech; survives in legal and administrative texts, set phrases (the fixed formula with *fuere*), and literature before the 18th century. Today's equivalent is the present subjunctive or *si* plus present indicative.
-- **Pitfalls:** Reading it as a typo for the -ra form. pt-BR speakers have a living future subjunctive after *quando*, *se* and relatives, and may produce *-re* forms or analogous structures in Spanish; this is the main production risk.
+- **Pitfalls:** Reading it as a typo for the -ra form. pt-BR speakers have a living future subjunctive after *quando*, *se* and relatives, and may produce *-re* forms or analogous structures in Spanish; this is the main production risk. hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Reading items in cited legal or literary text: identify the form and give the modern equivalent. Recognition only.
 - **Sources:** NGLE ch. 24 (future subjunctive) [I]; es.md contrast notes, Portuguese [V-doc].
 
 ### `literary-enclisis-and-archaism`
 - **Form:** Object pronouns attached to finite verbs (enclisis), as in *díjole*, *hízose*, *diósele*, with written accent rules applying to the whole; the old *vos* as a respectful singular with second-plural forms (*vos sois*); older forms such as *vuestra merced* (origin of *usted*), *mesmo*, *agora*, *maguer*.
 - **Use:** Reading older literature, legal formulas and deliberately archaic or solemn prose; enclisis on finite verbs is now limited to fixed and stylised uses.
-- **Pitfalls:** Misparsing the attached pronoun as part of the verb; confusing the old respectful *vos* with modern voseo. pt-BR speakers know enclisis from formal written Portuguese (positive transfer for parsing).
+- **Pitfalls:** Misparsing the attached pronoun as part of the verb; confusing the old respectful *vos* with modern voseo. pt-BR speakers know enclisis from formal written Portuguese (positive transfer for parsing). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Reading items in cited classical text: separate the pronoun, name the modern equivalent. Recognition only.
 - **Sources:** NGLE ch. 16 (pronoun placement and forms of address, historical notes) [I]; DPD *vos* [I].
 
 ### `stylistic-tense-uses`
 - **Form:** Historical present (narrating the past in the present); narrative imperfect (an imperfect for a single completed event at the end or start of a narrative, frequent in the press and literature); courtesy imperfect (*quería*, *venía a*) softening requests; future of conjecture (*será*), conditional of conjecture about the past (*sería*), future of surprise.
 - **Use:** Choosing a tense for effect rather than time: vividness, politeness, distance, conjecture.
-- **Pitfalls:** Reading the courtesy imperfect as past (English and zh-Hans speakers); reading the narrative imperfect as background; French speakers transfer the *imparfait de politesse* and the *imparfait narratif* (positive transfer).
+- **Pitfalls:** Reading the courtesy imperfect as past (English and zh-Hans speakers); reading the narrative imperfect as background; French speakers transfer the *imparfait de politesse* and the *imparfait narratif* (positive transfer). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Recognition items: name the effect of a tense in a quoted, cited text; transform a request into the courtesy imperfect. Productive use: one courtesy imperfect or conjecture future or conditional used for effect in a typed or spoken answer.
 - **Sources:** NGLE chs. 23-24 (tense uses) [I].
 
 ### `normative-agreement-variation`
 - **Form:** Existential *haber* with a plural noun: the norm keeps the third-person singular (*había*, *hubo*, *habrá*, *ha habido*); the pluralised forms (*habían*, *hubieron*, *habrán*) are widespread in Latin American and eastern Peninsular speech and censured by the DPD. Collective nouns (*la mayoría*, *la gente*, *un grupo de*) with singular or plural verb (*la mayoría de* plus plural noun allows both). *hacer* in time expressions stays singular.
 - **Use:** Recognising the variants as widespread, knowing what the norm accepts, and producing the normative form in careful writing.
-- **Pitfalls:** Pluralising existential *haber* (frequent in many regions and an easy transfer for pt-BR speakers, whose *ter* or *haver* existentials differ, and for English speakers from "there were"); over-correcting collective agreement. French *il y avait* is singular (positive transfer).
+- **Pitfalls:** Pluralising existential *haber* (frequent in many regions and an easy transfer for pt-BR speakers, whose *ter* or *haver* existentials differ, and for English speakers from "there were"); over-correcting collective agreement. French *il y avait* is singular (positive transfer). hi: no specific transfer point recorded beyond the general ones above [I].
 - **Teach and prove:** Error-correction and choose-the-form items. Productive use: one singular existential *haber* with a plural noun in a past or future tense.
 - **Sources:** DPD *haber* (existential, pluralisation) [I]; NGLE ch. 33 (agreement) [I].
 

@@ -1515,7 +1515,7 @@ reduced to frame labels with open slots (written *a* + *b* + slot) or described 
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].
 
 ### `building-consensus`
-- **Form:** *enighed*, *kompromis*, *forlig*, *fælles fodslag*, *bred aftale*; frames *kan vi blive enige om* + noun, *hvad kan alle leve med* (what everyone can live with), *mødes på midten* (meet in the middle) [I].
+- **Form:** *enighed*, *kompromis*, *forlig*, *fælles fodslag*, *bred aftale*; frames *kan vi blive enige om* + noun, *leve med* (live with) in a question to the whole group, *mødes på midten* (meet in the middle) [I].
 - **Use:** Danish meeting culture values agreement across the table [I].
 - **Pitfalls:** Spanish, pt-BR and French speakers can be read as over-assertive; Hindi and zh-Hans speakers as over-deferent [I].
 - **Teach and prove:** Scene target: a simulated meeting with two opposed positions given in the prompt. Pass = the reply names both positions fairly, proposes a concrete middle option with a consensus frame, and asks for agreement with a question, without a bare imperative. One productive use = one consensus move meeting all three criteria.

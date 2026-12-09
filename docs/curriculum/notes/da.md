@@ -2,7 +2,7 @@
 
 ```gate
 language: da
-concepts: 218
+concepts: 220
 written_by: workflow notes agents, 2026-12-09
 ```
 
@@ -13,7 +13,7 @@ hi, pt-BR and fr in mind), Teach and prove, and Sources. It was written by AI no
 9 December 2026. Abbreviations follow the map's §7: DCG = Lundskær-Nielsen & Holmes, *Danish: A
 Comprehensive Grammar* (Routledge); GDS = Hansen & Heltoft, *Grammatik over det Danske Sprog*
 (2011); PHON = Grønnum, *Fonetik og fonologi*, and Basbøll, *The Phonology of Danish* (2005);
-RO = *Retskrivningsordbogen*, 5th ed. (2024); DSN = Dansk Sprognævn; DU = Danskuddannelse and
+RO = *Retskrivningsordbogen*, 5th ed. (November 2024), current update 5.1 (16 December 2025) [V, https://ordregister.dk, read 2026-12-09]; DSN = Dansk Sprognævn; DU = Danskuddannelse and
 Prøve i Dansk 3 / Studieprøven. Every factual claim carries an evidence tag: [V] verified on
 2026-12-09 against the URL named (https://lex.dk/komma and
 https://lex.dk/retskrivningsreformen_i_1948 were read that day), [V-doc] taken from the Okiri
@@ -21,10 +21,16 @@ document named, [V-att] attested in a named corpus, [I] the authors' knowledge, 
 be checked. Target-language material is limited to labels, morphemes, function words and single
 forms; there are no invented example sentences. No native speaker has checked this file.
 
+**Review resolution, 2026-12-09.** The entries were corrected after two independent AI reviews
+(`docs/curriculum/reviews/da.md`): four entries moved from B1 to A2 with the map
+(`relative-clauses-som-der`, `object-shift`, `adjective-irregularities`, `da-vs-naar`), two were
+added (`consonant-clusters`, `verb-and-adjective-prepositions`), and phrase-length Danish was
+reduced to frame labels with open slots (written *a* + *b* + slot) or described in English.
+
 ## A1
 
 ### `noun-gender-en-et`
-- **Form:** Two genders, shown by the indefinite article: common gender (*fælleskøn*) *en*, neuter (*intetkøn*) *et*. Roughly three nouns in four are common gender [I]. Weak cues only: nouns in *-hed*, *-ing*, *-ion*, *-dom* and agent nouns in *-er* are common (*en frihed*, *en avis*); nouns in *-um* and *-eri* are mostly neuter (*et museum*, *et bageri*) [I]. Living beings are mostly common, with frequent exceptions such as *et barn*, *et menneske*, *et dyr* [I].
+- **Form:** Two genders, shown by the indefinite article: common gender (*fælleskøn*) *en*, neuter (*intetkøn*) *et*. Roughly three nouns in four are common gender [I]. Weak cues only: nouns in *-hed*, *-ing*, *-ion*, *-dom* and agent nouns in *-er* are common (*en frihed*, *en station*, *en lærer*); nouns in *-um* and *-eri* are mostly neuter (*et museum*, *et bageri*) [I]. Living beings are mostly common, with frequent exceptions such as *et barn*, *et menneske*, *et dyr* [I].
 - **Use:** Gender decides the article, the definite ending (`definite-suffix`), adjective agreement (`adjective-agreement-indefinite`), the possessive form (*min*/*mit*) and the pronoun *den* or *det* for a thing. It is learnt with every noun, not deduced.
 - **Pitfalls:** Speakers of es, pt-BR, fr and hi expect their masculine/feminine to map onto en/et (it does not; neuter is new to them and biological sex does not decide gender). zh-Hans speakers drop articles altogether. en speakers learn the bare noun and then guess, usually defaulting to *en* (which is right three times in four, so errors cluster on neuter nouns).
 - **Teach and prove:** Every noun is presented with its article (card front *et hus*, never *hus*). Items: choose-the-article, typed fill-blank of *en*/*et*, sort-by-gender. One productive use = a correct article typed or said with a noun in a fill-blank, translate or Say-it item.
@@ -54,15 +60,15 @@ forms; there are no invented example sentences. No native speaker has checked th
 ### `present-tense-one-form`
 - **Form:** The present adds *-r* to the infinitive: *spise*, *spiser*; *bo*, *bor*; *gå*, *går*; *se*, *ser*. The same form serves every person. Exceptions without the plain *-r* pattern: *er* (*være*), *gør* (*gøre*), *ved* (*vide*), the modals *kan*, *vil*, *skal*, *må*, *tør*, *bør*, and the s-verbs (*synes*, `s-verbs`) [I].
 - **Use:** One present for habitual, general and ongoing meanings, and very often for the future with a time word (`future-expressions`). Ongoing action can be stressed with a periphrasis (`progressive-periphrases`, A2), never with *er* plus a verb.
-- **Pitfalls:** en speakers build a progressive from *er* plus the verb. hi speakers may do the same by transfer from *rahā hai* / *tā hai* with *hai* [I]. zh-Hans speakers leave the infinitive without *-r*. es, pt-BR and fr speakers have a positive transfer (one tense) but sometimes look for person endings that do not exist. Everyone adds *-r* to the modals.
-- **Teach and prove:** Present as one rule plus the short exception list. Items: typed fill-blank, transform infinitive to present, choose-the-form against a progressive distractor. One productive use = a correct present form (including the exceptions) typed or said.
+- **Pitfalls:** en speakers build a progressive from *er* plus the verb. hi speakers may do the same by transfer from *rahā hai* / *tā hai* with *hai* [I]. zh-Hans speakers leave the infinitive without *-r*. es, pt-BR and fr speakers have a positive transfer (one tense) but sometimes look for person endings that do not exist. Everyone adds *-r* to the modals. In writing, learners and natives confuse the present *-er* and the infinitive *-e*, which sound alike in speech (`schwa-and-reduced-endings`) [I].
+- **Teach and prove:** Present as one rule plus the short exception list. Items: typed fill-blank, transform infinitive to present, choose-the-form against a progressive distractor, choose *-e* or *-er* after a given word. One productive use = a correct present form (including the exceptions) typed or said.
 - **Sources:** DCG, chapter on verbs: present tense [I]; contrast notes [V-doc: docs/curriculum/da.md §5].
 
 ### `infinitive-with-at`
 - **Form:** Infinitives end in unstressed *-e* (*spise*, *arbejde*); verbs whose stem ends in a stressed vowel have no *-e* (*bo*, *gå*, *se*, *få*, *dø*). The infinitive marker is *at*. It is left out after the modals (`modal-verbs`), after *lade* and, in many constructions, after perception verbs such as *se* and *høre* [I]. In speech *at* and *og* are both commonly pronounced like a short unstressed *å* sound [I].
 - **Use:** *at* plus infinitive follows most verbs, adjectives and nouns that take a verbal complement (expanded at B1, `infinitive-clauses-and-purpose`). The same spelling *at* is also the conjunction "that" (`subordinate-clause-order`).
-- **Pitfalls:** en speakers insert *at* after modals by analogy with "to" (and with "have to", "want to"). es, pt-BR and fr speakers have no marker after their modals, a positive transfer, but leave it out where Danish needs it. Learners and natives alike confuse *at* and *og* in writing, because they sound alike [I].
-- **Teach and prove:** Present the infinitive as the dictionary form, *at* as its label, and the modal exception early. Items: choose *at* or nothing, typed fill-blank, *at*/*og* spelling choice. One productive use = a correct infinitive with or without *at* in a typed or spoken item.
+- **Pitfalls:** en speakers insert *at* after modals by analogy with "to" (and with "have to", "want to"). es, pt-BR and fr speakers have no marker after their modals, a positive transfer, but leave it out where Danish needs it. Learners and natives alike confuse *at* and *og* in writing, because they sound alike [I]. zh-Hans and hi speakers use a bare verb with no marker (Mandarin has no infinitive marker; Hindi's *-nā* form is not a separate word) [I]. Writing *-er* for the infinitive *-e* (or the reverse) after *at* and modals, because the two endings sound alike in speech (`schwa-and-reduced-endings`), is a frequent spelling error of natives and learners [I].
+- **Teach and prove:** Present the infinitive as the dictionary form, *at* as its label, and the modal exception early. Items: choose *at* or nothing, typed fill-blank, *at*/*og* spelling choice, choose *-e* or *-er* after a given word (*at*, a modal, a subject). One productive use = a correct infinitive with or without *at* in a typed or spoken item.
 - **Sources:** DCG, chapter on verbs: the infinitive [I]; PHON on the pronunciation of *at* and *og* [I]; map description [V-doc: docs/curriculum/da.md, A1 table].
 
 ### `vaere-and-have`
@@ -88,9 +94,9 @@ forms; there are no invented example sentences. No native speaker has checked th
 
 ### `negation-ikke`
 - **Form:** *ikke* follows the finite verb in a main clause (and follows the subject when it is inverted); with an auxiliary or modal, *ikke* comes after it and before the infinitive or participle (*kan ikke*, *har ikke*). Negative determiners *ingen* (common and plural) and *intet* (neuter) exist, but speech mostly uses *ikke nogen* and *ikke noget* [I]. *ikke* is often reduced in speech (an *ik'*-like form) [I].
-- **Use:** Sentence negation and short negative answers (*nej*, *ikke*). In subordinate clauses *ikke* moves before the verb (`sentence-adverbial-placement`, A2). Pronoun objects move in front of *ikke* (`object-shift`, B1).
+- **Use:** Sentence negation and short negative answers (*nej*, *ikke*). In subordinate clauses *ikke* moves before the verb (`sentence-adverbial-placement`, A2). Pronoun objects move in front of *ikke* in a simple tense (`object-shift`, A2).
 - **Pitfalls:** es, pt-BR, fr (*ne*), hi and zh-Hans speakers put the negator before the verb. en speakers look for a "do" and put *ikke* after an auxiliary correctly but before a main verb wrongly. Learners over-use the written *ingen*/*intet*, which sounds bookish in speech; the readiness brief lists this as a known LLM failure too.
-- **Teach and prove:** Field-model chart with *ikke* in the adverbial slot. Items: transform positive to negative, tile ordering, choose *ikke nogen*/*ingen* by register. One productive use = a main clause with *ikke* correctly placed, typed or said.
+- **Teach and prove:** Field-model chart with *ikke* in the adverbial slot. Items: transform positive to negative, tile ordering, typed fill-blank. A1 items use noun objects, or the few fixed chunks with a shifted pronoun (verb + *det* + *ikke*) taught as units; no tile item has a free pronoun object before `object-shift` (A2). *ikke nogen* and *ikke noget* are recognised at A1 as fixed chunks; choosing them against *ingen*/*intet* by register is practised in `negation-scope-and-heller` (B1). One productive use = a main clause with *ikke* correctly placed, typed or said.
 - **Sources:** DCG, chapter on negation [I]; spoken preference for *ikke nogen* [I]; LLM failure mode [V-doc: docs/languages/da.md §5].
 
 ### `ja-nej-jo`
@@ -123,7 +129,7 @@ forms; there are no invented example sentences. No native speaker has checked th
 
 ### `possessives`
 - **Form:** *min*/*mit*/*mine*, *din*/*dit*/*dine*, *hans*, *hendes*, *dens*, *dets*, *vores* (written formal *vor*/*vort*/*vore*), *jeres*, *deres* (formal *Deres*). *min*, *din* and *sin* agree with the thing owned; the others do not change. The noun after a possessive takes no definite ending (*min bil*, not *min bilen*). Reflexive *sin* is A2 (`reflexive-possessive-sin`).
-- **Use:** Possessive before the noun, as in English. A postposed possessive (noun + *min*) is Norwegian and Swedish usage, not standard Danish [I].
+- **Use:** Possessive before the noun, as in English. A postposed possessive (noun + *min*) is Norwegian usage (and dialectal elsewhere), not standard Danish [I].
 - **Pitfalls:** en speakers forget agreement (*min hus*). es, pt-BR and fr speakers expect agreement and get it right in principle, but match the owner's gender. hi speakers agree *merā*/*merī* with the owned noun, a positive transfer for the idea. Learners with Norwegian exposure add the definite ending or postpose the possessive.
 - **Teach and prove:** Table with en/et/plural columns for *min*/*din*. Items: choose-the-form, typed fill-blank, transform (*bilen* to *min bil*). One productive use = a correctly agreeing possessive with a bare noun, typed or said.
 - **Sources:** DCG, chapter on pronouns: possessives [I].
@@ -164,11 +170,11 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** GDS, word formation: compounds [I]; RO on writing compounds as one word [I]; compound rule [V-doc: docs/curriculum/da.md §3].
 
 ### `everyday-vocab`
-- **Form:** The first few hundred lemmas of spoken Danish by frequency (function words, frequent nouns, verbs, adverbs and discourse words), ranked from the spoken subsets of Danish Dynaword; each noun carries gender and plural.
+- **Form:** The first few hundred lemmas of spoken Danish by frequency (function words, frequent nouns, verbs, adverbs and discourse words), ranked from FrequencyWords 2018 (OpenSubtitles) and re-weighted for discourse words with Danish Dynaword `spont` [V-doc: docs/curriculum/frequency/da.md]; each noun carries gender and plural.
 - **Use:** The core of every A1 lesson and the pre-teaching list for feed clips.
-- **Pitfalls:** Gender and plural traps as in `noun-gender-en-et`. Norwegian or Swedish forms leaking into Danish (Norwegian *meg*, *deg*, *ikkje* for Danish *mig*, *dig*, *ikke*) [I] in generated content, a known LLM failure [V-doc]. False friends for en speakers start here (*mad*, *gift*, *glad*; `false-friends`).
+- **Pitfalls:** Gender and plural traps as in `noun-gender-en-et`. Norwegian or Swedish forms leaking into Danish in generated content (Bokmål *meg*, *deg*, *hva* for Danish *mig*, *dig*, *hvad*; Swedish *inte*, *jag* for *ikke*, *jeg*) [I], a known LLM failure [V-doc: docs/languages/da.md §5]. False friends for en speakers start here (*mad*, *gift*, *glad*; `false-friends`).
 - **Teach and prove:** Spaced word cards with audio of the spoken form; items: picture match, typed fill-blank, listening match. One productive use = the word typed or said correctly in a context item (nouns with the right article).
-- **Sources:** Frequency plan and Dynaword spoken subsets [V-doc: docs/curriculum/da.md §3; docs/languages/da.md §2]; Norwegian leakage [V-doc: docs/languages/da.md §5].
+- **Sources:** Frequency plan [V-doc: docs/curriculum/frequency/da.md, Sources and Build]; Norwegian leakage [V-doc: docs/languages/da.md §5]; Bokmål and Swedish markers [I].
 
 ### `numbers-time`
 - **Form:** 0–20 and the tens up to 40 (*tyve*, *tredive* often said *tredve*, *fyrre*); from 21 the unit comes first, joined with *og* in one word (*enogtyve*, *femogtredive*) [I]. *hundrede*, *tusind*. Prices in *kroner* (*kr.*); the decimal separator is a comma and thousands take a full stop [I]. Clock: *klokken*, *kvart over*, *kvart i*, *halv* + next hour (*halv tre* = 2:30); the 24-hour clock in writing and schedules, the 12-hour clock common in speech [I].
@@ -201,14 +207,14 @@ forms; there are no invented example sentences. No native speaker has checked th
 ### `home-vocab`
 - **Form:** *et hus*, *en lejlighed*, *et værelse*, *en stue*, *et køkken*, *et badeværelse*, *et soveværelse*, *en seng*, *et bord*, *en stol*, *en dør*, *et vindue*; A1 band.
 - **Use:** Describing where you live; *der er* and position verbs.
-- **Pitfalls:** *værelse* is neuter despite looking like *-else* nouns that learners guess as common [I]. *stue* is the living room, not a kitchen stove. Irregular plurals (*vindue*, *vinduer*).
+- **Pitfalls:** *værelse* is neuter despite looking like *-else* nouns that learners guess as common [I]. *stue* is the living room, not a kitchen stove. *vinduer* is the regular plural (*-r* after a final *-e*, as *pige*, *piger* in `plural-patterns`), not an irregular one [I].
 - **Teach and prove:** Floor-plan picture items; typed fill-blank with articles; Say-it describing a home. One productive use = a home word with correct article in context.
 - **Sources:** CEFR topic [V-doc: docs/curriculum/can-do.md]; genders [I].
 
 ### `colors-vocab`
 - **Form:** *rød*, *grøn*, *blå*, *gul*, *hvid*, *sort*, *grå*, *brun*, *lilla*, *orange*, *lyserød*; with *-t* and *-e* forms (*rødt*, *røde*); *lilla* and *orange* do not inflect; *sort* adds no *-t*; *blå*, *grå* add *-t* [I].
 - **Use:** Clothes, objects, descriptions.
-- **Pitfalls:** Agreement as in `adjective-agreement-indefinite`; es, pt-BR and fr speakers place colours after the noun.
+- **Pitfalls:** Agreement as in `adjective-agreement-indefinite`; es, pt-BR and fr speakers place colours after the noun. The forms that break the rule (*sort*, *lilla*, *orange*) are learnt as whole forms at A1; the rule comes at A2 (`adjective-irregularities`).
 - **Teach and prove:** Picture items with en/et/plural nouns; typed fill-blank of the ending. One productive use = a colour with correct ending in context.
 - **Sources:** DCG, adjectives [I].
 
@@ -228,7 +234,7 @@ forms; there are no invented example sentences. No native speaker has checked th
 
 ### `weather-vocab`
 - **Form:** *vejr*, *regn*, *sne*, *vind*, *sol*, *sky*, *grader*; dummy-subject verbs *det regner*, *det sner*, *det blæser*; adjectives *koldt*, *varmt* (neuter after *det er*) [I].
-- **Use:** Small talk, weather posts and forecasts.
+- **Use:** Small talk, weather posts and forecasts. The weather and time *det* is taught here as A1 chunks; `dummy-det` (B1) covers only *det* as a placeholder for a following clause.
 - **Pitfalls:** es, pt-BR and fr speakers calque *hace frío*/*faz frio*/*il fait froid* with *gøre*; pro-drop speakers (es, pt-BR) and zh-Hans and hi speakers omit *det*. The adjective after *det er* takes *-t*.
 - **Teach and prove:** Forecast pictures; items: choose-the-form, typed fill-blank, Say-it. One productive use = a weather chunk with *det* and the correct form.
 - **Sources:** DCG, dummy *det* [I].
@@ -262,7 +268,7 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** RO, lower case for days and months [I]; DCG, time expressions [I].
 
 ### `ordinals-and-dates`
-- **Form:** *første*, *anden*/*andet*, *tredje*, *fjerde*, *femte*, *sjette*, *syvende*, *ottende*, *niende*, *tiende*, *ellevte*, *tolvte*, then mostly *-ende* (*tyvende*, *enogtyvende*); the score-based tens' ordinals (*halvtredsindstyvende* etc.) are recognised only. Dates: *den* + ordinal + month; written with a full stop (*1.*) [I].
+- **Form:** *første*, *anden*/*andet*, *tredje*, *fjerde*, *femte*, *sjette*, *syvende*, *ottende*, *niende*, *tiende*, *ellevte*, *tolvte*, then mostly *-ende* (*tyvende*, *enogtyvende*), with the irregular *tredivte* (30th) and *enogtredivte* (31st) needed for dates [I]; the score-based tens' ordinals (*halvtredsindstyvende* etc.) are recognised only. Dates: *den* + ordinal + month; written with a full stop (*1.*) [I].
 - **Use:** Dates, floors (*på tredje sal*), rankings.
 - **Pitfalls:** es, pt-BR, fr, hi and zh-Hans speakers use cardinals for dates. en speakers order month before day. *anden* (second) is also the word for "other" [I].
 - **Teach and prove:** Calendar and birthday items; listening dictation of dates. One productive use = a date said or typed with the correct ordinal.
@@ -271,7 +277,7 @@ forms; there are no invented example sentences. No native speaker has checked th
 ### `common-adjectives`
 - **Form:** The most frequent adjectives: *god*, *stor*, *lille* (plural *små*), *ny*, *gammel* (*gamle*), *ung*, *lang*, *kort*, *høj*, *lav*, *glad*, *dårlig*, *billig*, *dyr*, *varm*, *kold*, *sød*, *fin*, *flot*; with *-t*/*-e* forms.
 - **Use:** Description, reactions (*godt*, *fint* as one-word reactions) [I].
-- **Pitfalls:** *lille*/*små* and *gammel*/*gamle* are irregular (B1 detail); *dyr* is expensive and also the noun "animal" [I]; *glad* is stronger "happy" than en "glad".
+- **Pitfalls:** *lille*/*små* and *gammel*/*gamle* are irregular: learnt as whole forms at A1, the rule comes at A2 (`adjective-irregularities`); *dyr* is expensive and also the noun "animal" [I]; *glad* is stronger "happy" than en "glad".
 - **Teach and prove:** Opposites cards; typed fill-blank with agreement. One productive use = a correctly inflected frequent adjective.
 - **Sources:** Frequency list [V-doc: docs/curriculum/da.md §3]; forms [I].
 
@@ -290,10 +296,10 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** PHON (Grønnum; Basbøll), vowel chapters [I]; scoring policy [V-doc: docs/curriculum/da.md §4].
 
 ### `soft-d`
-- **Form:** After a vowel, *d* is usually the soft approximant (close to English *th* in "this"): *mad*, *gade*, *rød*. After *l*, *n* and *r* in many words *d* is silent (*holde*, *mand*, *bord*) [I].
+- **Form:** After a vowel, *d* is usually the soft approximant: *mad*, *gade*, *rød*. English voiced *th* is a partial bridge only: the Danish sound is a velarised approximant that learners often hear as an *l*, and English *th* is too fricative and too dental [V-doc: docs/curriculum/phonology/da.md, citing Grønnum via WIKI, secondary]. After *l*, *n* and *r* in many words *d* is silent (*holde*, *mand*, *bord*) [I].
 - **Use:** Recognising frequent words; a hard *d* is understood but marked.
-- **Pitfalls:** fr, pt-BR, hi and zh-Hans speakers use a stop [d]; hi speakers may use a dental or retroflex stop. es speakers have a similar intervocalic sound (positive). en speakers have the sound but not the spelling link.
-- **Teach and prove:** Listening (hard versus soft), Say-it with scoring of soft against hard *d* (scorable per the map). Practice only, not level-up.
+- **Pitfalls:** fr, pt-BR, hi and zh-Hans speakers use a stop [d]; hi speakers may use a dental or retroflex stop. es speakers have a similar intervocalic sound (positive). en speakers have a partial bridge in voiced *th*, but it is too fricative and too dental, and they lack the spelling link [V-doc: phonology/da.md].
+- **Teach and prove:** Listening (hard versus soft), Say-it with feedback on soft against hard *d* (expected to be scorable once phone-level scoring exists; not measured, map §4). Practice only, not level-up.
 - **Sources:** PHON, consonants [I]; scoring note [V-doc: docs/curriculum/da.md §4].
 
 ### `vocalised-r`
@@ -311,18 +317,18 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** PHON [I]; RO spelling [I]; contrast notes [V-doc: docs/curriculum/da.md §5].
 
 ### `high-frequency-spoken-forms`
-- **Form:** Reduced forms of the most frequent words: *jeg*, *det*, *hvad*, *og*, *at*, *af*, *også*, *meget*, *noget*, each with a spoken form far from its spelling (for example *og* and *at* both a short *å*-like vowel; *meget* close to a two-syllable *majet*-like form) [I]. Exact transcriptions are in the phonology file.
+- **Form:** Reduced forms of the most frequent words: *jeg*, *det*, *hvad*, *og*, *at*, *af*, *også*, *meget*, *noget*, each with a spoken form far from its spelling (for example *og* and *at* both a short *å*-like vowel; *meget* close to a two-syllable *majet*-like form) [I]. Exact transcriptions are in the phonology file. Also for recognition from A1: the few lexicalised topic-drop chunks, where *jeg* or *det* is left out before a frequent verb and *ikke* (the "know not" chunk *ved* + *ikke*; the "can not" chunk *kan* + *ikke*) [I]; productive topic drop stays at C1 (`subject-and-verb-ellipsis`).
 - **Use:** Listening targets from week one; learners may produce the spelling pronunciation without penalty.
 - **Pitfalls:** All learners fail to recognise words they can read. en speakers expect the spelling to guide them.
 - **Teach and prove:** Recognition only in production terms: listening match of spoken form to written word; clips with Danish subtitles. Practice only.
 - **Sources:** PHON [I]; spoken-forms policy *(judgement)* [V-doc: docs/curriculum/da.md, header and §6].
 
 ### `stoed-awareness`
-- **Form:** Stød, a creaky laryngeal feature on some long vowels and voiced consonants; it separates a few pairs (*hun*, *hund*; *man*, *mand*) [I].
+- **Form:** Stød, a creaky laryngeal feature on some long vowels and voiced consonants; it separates many pairs, including noun-verb pairs, though context usually disambiguates (*hun*, *hund*; *man*, *mand*) [V-doc: docs/curriculum/phonology/da.md, citing Grønnum 1998, JIPA p. 103, "an abundance of minimal contrasts"].
 - **Use:** Recognition only at A1; never graded.
 - **Pitfalls:** zh-Hans speakers may hear it as a tone; others do not hear it. Regional speakers lack it, so it is never marked wrong.
 - **Teach and prove:** Recognition only: listening pairs with pictures. Practice only.
-- **Sources:** PHON, stød [I]; policy [V-doc: docs/curriculum/da.md §4].
+- **Sources:** PHON, stød [I]; Grønnum 1998, JIPA p. 103 [V-doc: docs/curriculum/phonology/da.md]; policy [V-doc: docs/curriculum/da.md §4].
 
 ### `plosive-aspiration`
 - **Form:** Initial *p*, *t*, *k* strongly aspirated (*t* also affricated); *b*, *d*, *g* voiceless unaspirated; the contrast is aspiration, not voicing [I].
@@ -331,11 +337,17 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Teach and prove:** Listening discrimination, Say-it. Practice only.
 - **Sources:** PHON, stops [I]; map [V-doc: docs/curriculum/da.md, A1 table].
 
+### `consonant-clusters`
+- **Form:** Initial clusters: *s* + consonant (*sk-*, *sp-*, *st-*, *skr-*, *spr-*, *str-*), consonant + *l* or *r* (*bl-*, *fl-*, *kl-*, *pl-*, *br-*, *dr-*, *fr-*, *gr-*, *kr-*, *pr-*, *tr-*); final clusters (*-st*, *-sk*, *-nd*, *-lt*, *-rt*) and the past endings *-ede* and *-te* after a stem consonant [I]. Single-word examples: *skole*, *sprog*, *stor*, *blå*, *frisk*, *hjælpe* [I].
+- **Use:** Saying words with clusters without an added vowel at the start (prothesis) or inside the cluster (epenthesis), so the word keeps its syllable count and stays recognisable.
+- **Pitfalls:** es speakers add a prothetic *e* before *s* + consonant [V-doc: docs/curriculum/da.md §5]; pt-BR speakers add an *i*-like vowel after final and cluster consonants; zh-Hans and hi speakers insert a vowel inside clusters or after final consonants [V-doc: docs/curriculum/da.md §5; docs/curriculum/phonology/da.md]. fr speakers have most clusters (positive) [I]; en speakers have the *s* clusters (positive) [I].
+- **Teach and prove:** Listening (count the syllables), Say-it with feedback on added vowels. Practice only (pronunciation, D8).
+- **Sources:** PHON [I]; contrast notes [V-doc: docs/curriculum/da.md §5]; phonology entry [V-doc: docs/curriculum/phonology/da.md].
 ### `word-stress-first-syllable`
-- **Form:** Stress on the first syllable of native words; unstressed prefixes *be-* and *for-* (*betale*, *forstå*); final or late stress in many loans (*restaurant*, *universitet*, verbs in *-ere* such as *studere*) [I].
-- **Use:** Intelligibility; scorable.
+- **Form:** Stress on the first syllable of native words; unstressed prefixes *be-*, *for-* and *ge-* (*betale*, *forstå*; *ge-* as in JIPA's examples) [I for *for-*; *be-*, *ge-* V-doc: docs/curriculum/phonology/da.md]; final or late stress in many loans (*restaurant*, *universitet*, verbs in *-ere* such as *studere*) [I].
+- **Use:** Intelligibility; expected to be scorable once phone-level scoring exists, not measured (map §4).
 - **Pitfalls:** fr speakers stress the last syllable; es and pt-BR the penultimate; zh-Hans speakers give every syllable full weight.
-- **Teach and prove:** Stress marking items; Say-it with stress scoring. Practice only.
+- **Teach and prove:** Stress marking items; Say-it with stress feedback. Practice only.
 - **Sources:** PHON, stress [I].
 
 ### `alphabet-and-spelling-aloud`
@@ -348,12 +360,12 @@ forms; there are no invented example sentences. No native speaker has checked th
 ### `question-intonation`
 - **Form:** Questions are marked mainly by word order and tags (*ikke?*); declarative questions and tags carry a modest rise; overall Danish intonation falls through the utterance [I].
 - **Use:** Recognising questions; not over-rising.
-- **Pitfalls:** es, pt-BR, fr and hi speakers rely on a strong final rise with statement order. zh-Hans speakers may expect a final particle (the tag *ikke?* plays a similar role) [I].
+- **Pitfalls:** es, pt-BR, fr and hi speakers rely on a strong final rise with statement order. zh-Hans speakers may expect a final particle (the tag *ikke?* plays a similar role) [I]. en speakers over-rise on questions and tags, as the phonology entry notes [V-doc: docs/curriculum/phonology/da.md]; English rise patterns sound insistent in Danish [I].
 - **Teach and prove:** Listening (question or statement), Say-it; feedback only. Practice only.
 - **Sources:** PHON, intonation [I].
 
 ### `introducing-yourself`
-- **Form:** Chunk frames: *jeg hedder* + name, *jeg kommer fra* + place, *jeg bor i* + city, *jeg er* + age, *jeg er* + job, *jeg taler* + language; questions *hvad hedder du*, *hvor kommer du fra* [I].
+- **Form:** Chunk frames with an open slot: *jeg hedder* + name, *jeg kommer fra* + place, *jeg bor i* + city, *jeg er* + age, *jeg er* + job, *jeg taler* + language; question frames *hvad* + *hedde* + *du* and *hvor* + *komme* + *du* + *fra* (asking name and origin) [I].
 - **Use:** First meetings; first names (`du-as-default`).
 - **Pitfalls:** en speakers say *mit navn er* (possible but stiff) [I]; fr speakers calque *je m'appelle* with a reflexive; es, pt-BR and fr speakers give age with *have*; en speakers add *en* before a job.
 - **Teach and prove:** Scene target (meeting someone); Say-it; typed fill-blank. One productive use = a correct self-introduction turn (name, origin or age) in a scene.
@@ -381,7 +393,7 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** CEFR as French D9 [V-doc]; Danish formats [I].
 
 ### `relaying-simple-information`
-- **Form:** Sign words (*åben*, *lukket*, *åbningstider*, *indgang*, *udgang*, *træk*, *skub*) and numbers, times, prices and places.
+- **Form:** Sign words (*åben*, *lukket*, *åbningstider*, *indgang*, *udgang*, *træk*, *skub*) and numbers, times, prices and places. Signs often use the s-passive (*sælges*, *lejes*, *åbnes*): recognised here as whole chunks meaning "for sale", "for rent", "opens" [I]; the rule is taught in `s-passive` (B1).
 - **Use:** Passing on a detail from a sign or a person.
 - **Pitfalls:** *træk* (pull) and *skub* (push) confused [I]; number hearing (`vigesimal-tens`).
 - **Teach and prove:** Mediation items: read a sign, relay the detail (typed, either language as the item says). One productive use = a correctly relayed detail.
@@ -481,10 +493,10 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** DCG, chapter on verbs: particle verbs [I]; GDS, particle placement [I].
 
 ### `reflexive-verbs`
-- **Form:** Reflexive pronouns *mig*, *dig*, *sig*, *os*, *jer*, *sig*; *sig* only in the third person (and with *man*). Frequent verbs: *sætte sig*, *lægge sig*, *glæde sig til*, *skynde sig*, *føle sig*, *vaske sig*, *klæde sig på* [I].
+- **Form:** Reflexive pronouns *mig*, *dig*, *sig*, *os*, *jer*, *sig*; *sig* only in the third person (and with *man*). Frequent verbs: *sætte sig*, *lægge sig*, *glæde sig til*, *skynde sig*, *føle sig*, *vaske sig*, *klæde sig på* [I]. The reciprocal pronoun *hinanden* (each other) is the default reciprocal for most verbs; a few verbs use the reciprocal *-s* form instead (*mødes*, *ses*; `s-verbs`) [I].
 - **Use:** Everyday routine and feelings.
-- **Pitfalls:** en, zh-Hans and hi speakers omit the pronoun. fr, es and pt-BR speakers have reflexives (positive) but their verb sets differ, and they may use *sig* for every person (from *se*). Object shift (B1) applies to the reflexive.
-- **Teach and prove:** Verb cards with the pronoun slot; items: choose the pronoun, typed fill-blank. One productive use = a reflexive verb with the correct pronoun.
+- **Pitfalls:** en, zh-Hans and hi speakers omit the pronoun. fr, es and pt-BR speakers have reflexives (positive) but their verb sets differ, and they may use *sig* for every person (from *se*). Object shift (A2) applies to the reflexive. es, pt-BR and fr speakers use the reflexive (*se*, *sig*) for "each other" where Danish uses *hinanden* [I].
+- **Teach and prove:** Verb cards with the pronoun slot; items: choose the pronoun, typed fill-blank, choose *sig* or *hinanden*. One productive use = a reflexive verb with the correct pronoun.
 - **Sources:** DCG, chapter on pronouns: reflexive [I].
 
 ### `reflexive-possessive-sin`
@@ -574,10 +586,37 @@ forms; there are no invented example sentences. No native speaker has checked th
 ### `necessity-and-prohibition`
 - **Form:** *skal* (must, by rule or arrangement), *må* (may; in some contexts must), *må ikke* (must not, prohibition), *behøver ikke* (*at*) (need not), *være nødt til at* (have to, necessity) [I].
 - **Use:** Rules, signs, instructions and permissions; *må ikke* on signs is a ban, not an absence of obligation.
-- **Pitfalls:** en speakers read *må ikke* as "don't have to" and *må* only as "must". en, es (*tener que*), pt-BR (*ter que*) and fr (*avoir à*) speakers calque "have to" with *have at*. hi speakers use a dative construction (*mujhe … hai*) and may avoid a personal subject [I].
+- **Pitfalls:** en speakers read *må* only as "may" and miss its "must" sense, and confuse *behøver ikke* (need not) with *må ikke* (must not) [I]. en, es (*tener que*), pt-BR (*ter que*) and fr (*avoir à*) speakers calque "have to" with *have at*. hi speakers use a dative construction (*mujhe … hai*) and may avoid a personal subject [I].
 - **Teach and prove:** Sign and rule scenes. Items: choose *må ikke*/*behøver ikke*, typed fill-blank, translate a rule. One productive use = a correct necessity, prohibition or no-need form.
 - **Sources:** DCG, chapter on verbs: modal verbs [I].
 
+### `relative-clauses-som-der`
+- **Form:** *som* for subject or object; *der* for subject only; the object *som* may be left out; a preposition goes to the end of the clause (stranding), since *som* and *der* cannot follow a preposition. Subordinate order inside, with *ikke* before the verb [I].
+- **Use:** Defining people and things after the noun; A2 since the review resolution, because A2 descriptions and short texts need it (*som* rank 36, *der* rank 19 in the pinned frequency list [V computed, frequency/da.md pin]). *hvor* for places and *hvis* for possession are B2 (`advanced-relatives`).
+- **Pitfalls:** en speakers use *hvem* and *hvad* as relatives (from "who", "which"). fr speakers split *qui*/*que* and look for two forms; es and pt-BR *que* maps to *som* (positive). zh-Hans and hi speakers put the modifier before the noun or use correlatives (*jo … vo*) [I]. Learners put *der* in object position.
+- **Teach and prove:** Combine-two-sentences items; choose *som*/*der*/nothing; tile ordering with stranded prepositions. One productive use = a relative clause with a correct relative word (or omission) and order.
+- **Sources:** DCG, relative clauses [I]; GDS [I].
+
+### `object-shift`
+- **Form:** An unstressed pronoun object (including a reflexive) moves in front of *ikke* and other sentence adverbials when the main verb is the only verb in a main clause; it does not move when there is an auxiliary or modal, or in a subordinate clause; full noun objects never move [I].
+- **Use:** Natural word order with pronouns; *ikke* + stressed pronoun is possible for contrast [I]. A2 since the review resolution: A1–A2 items with a pronoun object and *ikke* need the rule.
+- **Pitfalls:** All learners put *ikke* before the pronoun everywhere, or shift the pronoun past an auxiliary. en speakers, whose order happens to match with "not" after auxiliaries, are confused by the simple-tense case.
+- **Teach and prove:** Field-model items; tile ordering in simple and compound tenses; choose-the-order. One productive use = correct pronoun-and-*ikke* order in a simple tense.
+- **Sources:** GDS, object shift [I]; DCG [I].
+
+### `adjective-irregularities`
+- **Form:** *lille* (singular, both genders and definite), *små* (plural); adjectives in *-el*, *-en*, *-er* drop the *e* before *-e* (*gammel*, *gamle*; *sikker*, *sikre*); adjectives in *-sk* (mostly) and *-t* take no *-t* (*dansk*, *sort*) [I]; adjectives in a stressed vowel take *-t* (*nyt*, *blåt*) and may omit *-e* (*blå*) [I]; indeclinables *lilla*, *orange*, *moderne*, *stille*, *gratis*, *fælles* [I].
+- **Use:** Correct agreement with frequent adjectives. A2 since the review resolution: the most frequent irregulars (*små*, *gamle*, *sort*, *lilla*, nationality adjectives in *-sk*) are met at A1 as whole forms (`common-adjectives`, `colors-vocab`, `introducing-yourself`), and the rule is taught here.
+- **Pitfalls:** All learners over-apply *-t* and *-e*. Learners say *lille* in the plural.
+- **Teach and prove:** Exceptions as sets; transform and fill-blank. One productive use = a correct form of an irregular adjective.
+- **Sources:** DCG, adjective inflection [I]; RO forms [I].
+
+### `da-vs-naar`
+- **Form:** *da* = when, for one event in the past; *når* = when(ever), for repeated events in any tense and for single events in the present or future [I]. *da* also means "as, since" (`causal-concessive-result`) and is a modal particle (`modal-particles`).
+- **Use:** Time clauses with subordinate order. A2 since the review resolution: past narratives (`telling-what-you-did`) need the single-event *da*.
+- **Pitfalls:** en, es (*cuando*), pt-BR (*quando*), fr (*quand*), hi (*jab*) and zh-Hans (*de shíhou*) speakers all have one word and choose by chance [I].
+- **Teach and prove:** Timeline items: one-off or repeated, past or not. Items: choose *da*/*når*, typed fill-blank. One productive use = the correct choice in a time clause.
+- **Sources:** DCG, temporal conjunctions [I].
 ### `shopping-money-vocab`
 - **Form:** *et tilbud* (offer), *udsalg*, *rabat*, *en pose*, *en kasse* (till), *en bon*/*kvittering*, *pant* (bottle and can deposit), *kontant*, *kort*, mobile payment, *en størrelse*, *prisen*; A2 band [I].
 - **Use:** Shops and supermarkets, deposits returned at machines, paying.
@@ -635,10 +674,10 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** CEFR [V-doc]; forms [I].
 
 ### `confusable-verb-pairs`
-- **Form:** *vide* (know a fact; *ved*, *vidste*), *kende* (know a person or place), *kunne* (know a language or skill); *gå* (walk) versus *køre* (go by vehicle); *bo* (live somewhere) versus *leve* (be alive); *tage*, *hente* (fetch), *bringe* (deliver); *lægge*/*stille*/*sætte* [I].
+- **Form:** *vide* (know a fact; *ved*, *vidste*), *kende* (know a person or place), *kunne* (know a language or skill); *gå* (walk) versus *køre* (go by vehicle); *bo* (live somewhere) versus *leve* (be alive); *tage*, *hente* (fetch), *bringe* (deliver); *lægge*/*stille*/*sætte* [I]. *være* (be) against *blive* (become); *blive* also means stay (against *bo*, live somewhere) and is the passive and future-state auxiliary (`blive-passive`, `future-expressions`) [I].
 - **Use:** High-frequency verbs where one learner word maps to several.
-- **Pitfalls:** fr (*savoir*/*connaître*), es (*saber*/*conocer*), pt-BR (*saber*/*conhecer*) and zh-Hans (*zhīdào*/*rènshi*) speakers have the vide/kende split (positive). en and hi speakers do not. en speakers say *gå* for any going.
-- **Teach and prove:** Contrast scenes; choose-the-verb. One productive use = the correct verb in a contrast item.
+- **Pitfalls:** fr (*savoir*/*connaître*), es (*saber*/*conocer*), pt-BR (*saber*/*conhecer*) and zh-Hans (*zhīdào*/*rènshi*) speakers have the vide/kende split (positive). en and hi speakers do not. en speakers say *gå* for any going. Learners use *være* where a change of state needs *blive*; en speakers miss the "stay" sense of *blive* [I].
+- **Teach and prove:** Contrast scenes; choose-the-verb (including *være*/*blive* and *blive*/*bo*). One productive use = the correct verb in a contrast item.
 - **Sources:** DCG [I].
 
 ### `schwa-and-reduced-endings`
@@ -651,7 +690,7 @@ forms; there are no invented example sentences. No native speaker has checked th
 ### `soft-g-and-v`
 - **Form:** After a vowel, *g* and *v* usually become glides that form diphthongs: *g* after a back vowel and *v* become a *u*-like glide (*bog*, *hav*), *g* after a front vowel an *i*-like glide (*mig*, *regn*); in some frequent words *g* is silent (*pige*, *sige*, *kage*) [I]. Initial *g* and *v* are stops and fricatives as expected.
 - **Use:** Recognising and reading aloud frequent words; part of the spelling-to-sound system.
-- **Pitfalls:** All learners pronounce a hard *g* after vowels. es and pt-BR speakers may turn post-vocalic *v* into a *b*-like sound [I]; hi speakers, who have one *v*/*w* sound, have a partial positive for the *v* glide [V-doc: contrast notes].
+- **Pitfalls:** All learners pronounce a hard *g* after vowels. es speakers, whose language merges *b* and *v*, may turn post-vocalic *v* into a *b*-like sound [I]; pt-BR speakers keep a full fricative [v] instead of the glide [w] [I]; hi speakers, who have one *v*/*w* sound, have a partial positive for the *v* glide [V-doc: contrast notes].
 - **Teach and prove:** Word lists grouped by pattern; listening match and Say-it with feedback. Practice only.
 - **Sources:** PHON, consonant lenition and diphthongs [I]; contrast notes [V-doc: docs/curriculum/da.md §5].
 
@@ -670,14 +709,14 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** PHON, stød [I]; policy [V-doc: docs/curriculum/da.md §4].
 
 ### `everyday-connectors`
-- **Form:** Coordinating *og*, *men*, *eller*, *for* (main-clause order after them); subordinating *fordi*, *da* (as, since) (subordinate order, `subordinate-clause-order`); *så*, which as a conjunction "so, therefore" is followed by subject-verb order and as an adverb "then" takes the first position and causes inversion [I].
+- **Form:** Coordinating *og*, *men*, *eller*, *for* (main-clause order after them); subordinating *fordi*, *da* (as, since) (subordinate order, `subordinate-clause-order`); *så*, which as a conjunction "so, therefore" is followed by subject-verb order and as an adverb "then" takes the first position and causes inversion [I]. Correlatives: *både* … *og* (both … and), *enten* … *eller* (either … or), *hverken* … *eller* (neither … nor); a fronted *enten* can take inversion [I].
 - **Use:** Linking simple sentences in speech and short texts.
-- **Pitfalls:** All learners invert after *og* and *men*, or treat *fordi* like *for*. en speakers do not notice the two kinds of *så*. es, pt-BR and fr speakers have one-to-one equivalents in meaning (positive) but no word-order cue.
-- **Teach and prove:** Sort connectors into "no change", "subordinate order" and "inversion". Items: join two clauses with a given connector (tiles), choose the connector, typed fill-blank. One productive use = two clauses joined with the correct order for the connector.
+- **Pitfalls:** All learners invert after *og* and *men*, or treat *fordi* like *for*. en speakers do not notice the two kinds of *så*. es, pt-BR and fr speakers have one-to-one equivalents in meaning (positive) but no word-order cue. en speakers build "neither" with *ikke* instead of *hverken* … *eller* [I].
+- **Teach and prove:** Sort connectors into "no change", "subordinate order" and "inversion". Items: join two clauses with a given connector (tiles), choose the connector, typed fill-blank, join two items with a correlative. One productive use = two clauses joined with the correct order for the connector.
 - **Sources:** DCG, chapter on conjunctions [I]; *så* double use [I].
 
 ### `invitations-and-arrangements`
-- **Form:** Chunks: *har du lyst til at* + infinitive, *skal vi* + infinitive, *vil du med*, accepting *gerne*, *det vil jeg gerne*, declining with *desværre* plus a reason with *for* or *fordi*; times with *på* + day, *klokken* + time, *i næste uge* [I].
+- **Form:** Chunk frames with an open slot: *har du lyst til at* + infinitive, *skal vi* + infinitive, the come-along question *vil* + *du* + *med*; accepting with *gerne* (alone or after *vil*); declining with *desværre* plus a reason with *for* or *fordi*; times with *på* + day, *klokken* + time, *i næste uge* [I].
 - **Use:** Inviting, accepting, declining and fixing a time; Danes often plan social meetings well ahead and use calendars for friends too [I].
 - **Pitfalls:** en speakers translate "do you want to" literally with *vil du*, which is fine but *har du lyst til* is more natural for invitations [I]. es, pt-BR and hi speakers may treat a spontaneous invitation as normal and a vague "maybe" as yes; a non-committal reply in Danish often means no [I].
 - **Teach and prove:** Scene target: arrange a meeting in a chat. Items: choose the reply, typed chat turn, Say-it. One productive use = an invitation, acceptance or reasoned refusal with a time chunk in a scene.
@@ -698,7 +737,7 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** CEFR as French D9 [V-doc]; DCG, *at*-clauses [I].
 
 ### `group-task-language`
-- **Form:** *hvad synes du*, *skal vi* + infinitive, *lad os* + infinitive, *jeg kan tage* + task, *god idé*, *enig*, *det er fint med mig*, *hvem gør hvad* [I].
+- **Form:** Opinion question frame *hvad* + *synes* + subject; *skal vi* + infinitive; *lad os* + infinitive; *jeg kan tage* + task; *god idé*; *enig*; agreeing with *fint* ("fine by me"); asking who does which part with *hvem* + *gøre* + *hvad* [I].
 - **Use:** Suggesting, agreeing and dividing up a practical task with others.
 - **Pitfalls:** *lad os* (let's) confused with *lad være* (don't) [I]. en, es and fr speakers use *tror* for opinion questions (`s-verbs`). Very direct instructions can sound bossy in a group of equals [I].
 - **Teach and prove:** Scene target: plan a shared task in chat or voice. Items: choose the suggestion form, typed turn. One productive use = a suggestion or division of a task with a correct chunk.
@@ -707,7 +746,7 @@ forms; there are no invented example sentences. No native speaker has checked th
 ### `telling-what-you-did`
 - **Form:** Past-tense sequences with time words *først*, *så*, *bagefter*, *til sidst*, *i går*, *i weekenden*, each fronted with inversion [I].
 - **Use:** Short narratives about the weekend, a trip or work.
-- **Pitfalls:** fr and pt-BR speakers use the perfect throughout (`preterite-vs-perfect`). All learners forget inversion after *så* and *bagefter*. zh-Hans and hi speakers drop tense marking after the first verb.
+- **Pitfalls:** fr and pt-BR speakers use the perfect throughout (`preterite-vs-perfect`). All learners forget inversion after *så* and *bagefter*. zh-Hans and hi speakers drop tense marking after the first verb. Learners use *når* for a single past event where Danish needs *da* (`da-vs-naar`, A2).
 - **Teach and prove:** Picture-story prompts; typed or spoken short narrative graded per clause. One productive use = a past clause with a fronted time word and correct inversion.
 - **Sources:** CEFR [V-doc: docs/curriculum/can-do.md]; DCG, word order [I].
 
@@ -755,13 +794,6 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Teach and prove:** Timeline with two past events. Items: choose the tense, typed fill-blank, combine two events with *efter at*. One productive use = a correct pluperfect in a two-event context.
 - **Sources:** DCG, compound tenses [I].
 
-### `relative-clauses-som-der`
-- **Form:** *som* for subject or object; *der* for subject only; the object *som* may be left out; a preposition goes to the end of the clause (stranding), since *som* and *der* cannot follow a preposition. Subordinate order inside, with *ikke* before the verb [I].
-- **Use:** Defining people and things after the noun. *hvor* for places and *hvis* for possession are B2 (`advanced-relatives`).
-- **Pitfalls:** en speakers use *hvem* and *hvad* as relatives (from "who", "which"). fr speakers split *qui*/*que* and look for two forms; es and pt-BR *que* maps to *som* (positive). zh-Hans and hi speakers put the modifier before the noun or use correlatives (*jo … vo*) [I]. Learners put *der* in object position.
-- **Teach and prove:** Combine-two-sentences items; choose *som*/*der*/nothing; tile ordering with stranded prepositions. One productive use = a relative clause with a correct relative word (or omission) and order.
-- **Sources:** DCG, relative clauses [I]; GDS [I].
-
 ### `indirect-questions-and-speech`
 - **Form:** Yes/no questions are reported with *om* (whether), open questions with the *hv*-word, both with subordinate order; when the *hv*-word is the subject, *der* is added (*hvem der*, *hvad der*) [I]. Reported statements with *at*; tense is usually shifted back after a past reporting verb [I].
 - **Use:** Asking politely (*ved du, om* …), reporting what was said or asked.
@@ -776,18 +808,11 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Teach and prove:** Real versus unreal pairs. Items: transform, typed fill-blank, Say-it advice. One productive use = an unreal condition with past tense after *hvis* and a correct main clause.
 - **Sources:** DCG, conditional clauses [I].
 
-### `da-vs-naar`
-- **Form:** *da* = when, for one event in the past; *når* = when(ever), for repeated events in any tense and for single events in the present or future [I]. *da* also means "as, since" (`causal-concessive-result`) and is a modal particle (`modal-particles`).
-- **Use:** Time clauses with subordinate order.
-- **Pitfalls:** en, es (*cuando*), pt-BR (*quando*), fr (*quand*), hi (*jab*) and zh-Hans (*de shíhou*) speakers all have one word and choose by chance [I].
-- **Teach and prove:** Timeline items: one-off or repeated, past or not. Items: choose *da*/*når*, typed fill-blank. One productive use = the correct choice in a time clause.
-- **Sources:** DCG, temporal conjunctions [I].
-
 ### `temporal-conjunctions`
-- **Form:** *før*/*inden* (before), *efter at* (after; *efter* alone is a preposition, though speech often drops *at*) [I], *mens* (while), *indtil* (until), *siden* (since), *så snart* (as soon as). *efter at* + pluperfect when the main clause is in the past [I].
+- **Form:** *før*/*inden* (before), *efter at* (after; *efter* alone is a preposition, though speech often drops *at*) [I], *mens* (while), *indtil* (until), *siden* (since), *så snart* (as soon as). *efter at* + pluperfect when the main clause is in the past [I]. Future anteriority: *når* or *efter at* + present perfect for an action completed before a future one; the written *vil have* + participle future perfect is rare [I].
 - **Use:** Ordering events in narratives and instructions.
 - **Pitfalls:** All learners use *efter* without *at* in writing. *siden* (since) is confused with *for … siden* (ago). zh-Hans and hi speakers put the time clause after the main clause less often (positive for fronting) but miss inversion.
-- **Teach and prove:** Combine events items; choose the conjunction; transform. One productive use = a time clause with the correct conjunction and tense sequence.
+- **Teach and prove:** Combine events items; choose the conjunction; transform. One productive use = a time clause with the correct conjunction and tense sequence. Future anteriority: a typed fill-blank of the present perfect in a *når* or *efter at* clause about the future.
 - **Sources:** DCG, temporal conjunctions [I].
 
 ### `causal-concessive-result`
@@ -811,13 +836,6 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Teach and prove:** Transform, typed fill-blank, choose *for at*/*til at*. One productive use = a correct *at*-infinitive after a verb, adjective, noun or preposition.
 - **Sources:** DCG, the infinitive [I].
 
-### `object-shift`
-- **Form:** An unstressed pronoun object (including a reflexive) moves in front of *ikke* and other sentence adverbials when the main verb is the only verb in a main clause; it does not move when there is an auxiliary or modal, or in a subordinate clause; full noun objects never move [I].
-- **Use:** Natural word order with pronouns; *ikke* + stressed pronoun is possible for contrast [I].
-- **Pitfalls:** All learners put *ikke* before the pronoun everywhere, or shift the pronoun past an auxiliary. en speakers, whose order happens to match with "not" after auxiliaries, are confused by the simple-tense case.
-- **Teach and prove:** Field-model items; tile ordering in simple and compound tenses; choose-the-order. One productive use = correct pronoun-and-*ikke* order in a simple tense.
-- **Sources:** GDS, object shift [I]; DCG [I].
-
 ### `cleft-sentences`
 - **Form:** *det er* / *det var* + focused part + *der* (subject) or *som* (other); in questions *hvem er det, der* … and *hvad er det, (som)* … [I].
 - **Use:** Highlighting one element; very frequent in conversation, including questions [I].
@@ -826,18 +844,11 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** GDS, clefts [I]; frequency claim [I].
 
 ### `dummy-det`
-- **Form:** *det* as a dummy subject for weather, time and distance, and as a placeholder for a following *at*-clause or infinitive (*det er svært at* …, *det er godt, at* …) [I].
+- **Form:** *det* as a placeholder subject or object for a following *at*-clause or infinitive (extraposition: the frames *det er svært* + *at* + infinitive and *det er godt* + *at*-clause) [I]. Weather and time *det* are A1 chunks (`weather-vocab`, `numbers-time`) and are not re-taught here.
 - **Use:** Evaluations and impersonal statements; contrasts with *der* (existence).
 - **Pitfalls:** es and pt-BR (pro-drop), zh-Hans and hi speakers omit *det*. All confuse *det* and *der*.
 - **Teach and prove:** Choose *det*/*der*; transform with extraposition. One productive use = a correct placeholder *det* construction.
 - **Sources:** DCG, *det* and *der* [I].
-
-### `adjective-irregularities`
-- **Form:** *lille* (singular, both genders and definite), *små* (plural); adjectives in *-el*, *-en*, *-er* drop the *e* before *-e* (*gammel*, *gamle*; *sikker*, *sikre*); adjectives in *-sk* (mostly) and *-t* take no *-t* (*dansk*, *sort*) [I]; adjectives in a stressed vowel take *-t* (*nyt*, *blåt*) and may omit *-e* (*blå*) [I]; indeclinables *lilla*, *orange*, *moderne*, *stille*, *gratis*, *fælles* [I].
-- **Use:** Correct agreement with frequent adjectives.
-- **Pitfalls:** All learners over-apply *-t* and *-e*. Learners say *lille* in the plural.
-- **Teach and prove:** Exceptions as sets; transform and fill-blank. One productive use = a correct form of an irregular adjective.
-- **Sources:** DCG, adjective inflection [I]; RO forms [I].
 
 ### `lade-and-faa-constructions`
 - **Form:** *lade* (*lod*, *ladet*) + bare infinitive (let, allow); *lad os* (let's), *lad være (med at)* (don't); *få* + participle (*få repareret*, *få gjort*: get something done, manage to do it); *få* + person + *til at* + infinitive (make or get someone to do) [I].
@@ -857,9 +868,16 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Form:** *heller ikke* (not either; never *også ikke*), *slet ikke*, *ikke engang*, *ikke længere*/*ikke mere*, *aldrig*; with an auxiliary or infinitive, a negative object uses *ikke … nogen*/*noget*, not *ingen*/*intet* [I].
 - **Use:** Negation beyond *ikke*.
 - **Pitfalls:** en speakers produce *også ikke*. es (*tampoco*) and fr (*non plus*) have one form (partial positive). All use *ingen* after a participle.
-- **Teach and prove:** Transform; choose-the-form. One productive use = correct *heller ikke* or *ikke … nogen*.
+- **Teach and prove:** Transform; choose-the-form. One productive use = correct *heller ikke* or *ikke … nogen*. Register item moved here from `negation-ikke`: choose *ikke nogen*/*ikke noget* or *ingen*/*intet* for speech or formal writing.
 - **Sources:** DCG, negation [I].
 
+
+### `verb-and-adjective-prepositions`
+- **Form:** Frequent verbs and adjectives with a fixed preposition, learnt as one unit: *vente på* (wait for), *tænke på* (think of), *tro på* (believe in), *glæde sig til* (look forward to), *interessere sig for* (be interested in), *være glad for* (be fond of, pleased with), *være bange for* (be afraid of), *være træt af* (be tired of) [I]. In questions and relative clauses the preposition stays at the end (stranding): *hvad* … *på*, *som* … *på* [I].
+- **Use:** Any statement or question about what someone waits for, thinks about, likes or fears; stranding is the normal spoken and written order [I].
+- **Pitfalls:** es, pt-BR and fr speakers map their own preposition (*esperar*/*attendre* with no preposition; *pensar en*/*penser à*) [I]. en speakers say *vente for* from "wait for" and *bange af* [I]. All learners move the preposition to the front of a question or relative clause, which Danish does not allow with *som* and *der* [I]. zh-Hans and hi speakers, with postpositions or coverbs, leave the preposition out [I].
+- **Teach and prove:** Verb and adjective cards always shown with their preposition. Items: choose-the-preposition, typed fill-blank, transform a statement into a question with a stranded preposition, translate. One productive use = a correct verb or adjective with its preposition, typed or said, including one stranded case.
+- **Sources:** DCG, prepositions [I]; the Swedish map's parallel concept [V-doc: docs/curriculum/sv.md]; review finding B3 [V-doc: docs/curriculum/reviews/da.md].
 ### `work-and-study-vocab`
 - **Form:** *et job*, *en arbejdsplads*, *en kollega*, *en chef*, *en ansøgning*, *et CV*, *en jobsamtale*, *en fagforening*, *en a-kasse*, *dagpenge*, *løn*; *folkeskole*, *et gymnasium* (upper-secondary school), *en erhvervsuddannelse*, *et universitet*, *SU* [I]; B1 band.
 - **Use:** Applications, the workplace and education.
@@ -889,17 +907,17 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** CEFR; DU [I].
 
 ### `false-friends`
-- **Form:** For en: *eventuelt* (possibly), *aktuel* (current), *gift* (married, poison), *fart* (speed), *bad* (bath), *mad* (food), *glad* (happy), *rar* (nice), *slut* (end), *kind* (cheek), *billet* (ticket), *sø* (lake) [I]. For es, pt-BR, fr: *gymnasium* (school) [I]. Keyed by native language.
+- **Form:** For en: *eventuelt* (possibly), *aktuel* (current), *gift* (married, poison), *fart* (speed), *bad* (bath), *mad* (food), *glad* (happy), *rar* (nice), *slut* (end), *kind* (cheek), *billet* (ticket), *sø* (lake) [I]. For es, pt-BR, fr: *gymnasium* (upper secondary school) [I]. For hi: the en list, since many hi-speaking learners use English as a bridge (map §5 hi note [V-doc]). For zh-Hans: none by cognacy, n/a; the en list applies to learners who use English as a bridge [I]. Keyed by native language.
 - **Use:** Avoiding misreadings.
 - **Pitfalls:** en speakers most exposed; es, pt-BR and fr speakers find *eventuel*/*aktuel* positive. hi speakers who know English share the en list.
-- **Teach and prove:** Choose-the-meaning items per native language. One productive use = a correct meaning choice.
+- **Teach and prove:** Per native language: translate-from-L1 items where the learner must produce the right Danish word, not the look-alike (for en "eventually": *til sidst*, not *eventuelt*), plus choose-the-meaning for recognition. One productive use = the right Danish word typed in a translate item that has a look-alike trap.
 - **Sources:** Contrast notes [V-doc: docs/curriculum/da.md §5]; meanings [I].
 
 ### `particle-verb-meanings`
 - **Form:** Recurring particles: *op* (up, completion), *ud* (out, completion), *ind* (in), *ned* (down, reduction), *af* (off), *over* (over, across), *til* (towards, increase) [I].
 - **Use:** Guessing unknown particle verbs.
 - **Pitfalls:** All learners translate the particle literally.
-- **Teach and prove:** Meaning-sorting items; guess-the-meaning. One productive use = correct meaning for a new particle verb.
+- **Teach and prove:** Meaning-sorting items and guess-the-meaning (recognition); productive items: produce the particle verb for a pictured or described meaning, choosing the particle. One productive use = a correct particle verb produced for a given meaning.
 - **Sources:** DCG; GDS [I].
 
 ### `unit-accent-and-rhythm`
@@ -931,7 +949,7 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** CEFR [V-doc: docs/curriculum/can-do.md]; spoken usage [I].
 
 ### `idioms`
-- **Form:** High-frequency fixed expressions taught as units, each with its register: *det er lige meget* (it does not matter), *det kommer an på* (it depends), *have det godt* (be well), *i orden* (OK, in order), *så vidt jeg ved* (as far as I know) [I]. Selected by spoken frequency.
+- **Form:** High-frequency fixed expressions taught as units, each with its register, given as labels: *lige meget* (with *det er*: it does not matter), *komme an på* (depend on), *have det godt* (be well), *i orden* (OK, in order), *så vidt* (as far as, before a knowing verb) [I]. Selected by spoken frequency.
 - **Use:** Natural conversation.
 - **Pitfalls:** All learners translate idioms word for word. en speakers calque English idioms into Danish (a known LLM failure) [V-doc: docs/languages/da.md §5].
 - **Teach and prove:** Meaning-match and gap-fill with the whole unit. One productive use = an idiom used in a fitting context.
@@ -959,7 +977,7 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** CEFR [V-doc]; DCG [I].
 
 ### `complaints-and-problems`
-- **Form:** *der er et problem med*, *det virker ikke*, *jeg vil gerne klage over*, *kan I* + infinitive, *desværre*; product complaints are *reklamation* [I].
+- **Form:** Frames with an open slot: *der er et problem med* + noun, *jeg vil gerne klage over* + noun, *kan I* + infinitive; *virke* + *ikke* (something does not work); *desværre*; product complaints are *reklamation* [I].
 - **Use:** Explaining a problem calmly and asking for a solution.
 - **Pitfalls:** *virke* (work, function) versus *arbejde* (work, labour) [I]. A very emotional or very formal tone is less effective than calm, factual Danish [I].
 - **Teach and prove:** Scene target (shop, landlord). One productive use = a problem stated and a solution requested in a scene.
@@ -987,7 +1005,7 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** CEFR mediation scales [V-doc: docs/curriculum/can-do.md]; frames [I].
 
 ### `checking-understanding`
-- **Form:** *hvad mener du*, *undskyld, hvad sagde du*, *kan du sige det igen*, *mener du, at* …, *hvad betyder* …, *hvordan staver man det*, indirect *ved du, om* … [I].
+- **Form:** Frames and labels: *hvad betyder* + word, *mener du, at* + clause, indirect *ved du, om* + clause; asking for repetition with *undskyld* + a *hvad* question in the past (*sagde*); asking someone to say it again with *sige* + *igen*; asking for a spelling with *stave*; asking what someone means with *hvad* + *mene* + *du* [I].
 - **Use:** Repeating back, asking for repetition and confirming details in calls and conversations.
 - **Pitfalls:** A bare *hvad?* is normal informally, and learners think it rude [I]. Learners use *hvis* for *om* in indirect questions (`indirect-questions-and-speech`). Asking to switch to English is common but loses practice [I].
 - **Teach and prove:** Listening scenes with unclear input; Say-it. One productive use = a fitting clarification request with correct order.
@@ -1362,10 +1380,10 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** CEFR via `can-do.md` [V-doc]; cultural note [I].
 
 ### `steering-a-discussion`
-- **Form:** *lad os*, *for at opsummere*, *hvad siger resten af jer*, *skal vi*, *vende tilbage til*, *videre til næste punkt* [I].
+- **Form:** Frames and labels: *lad os* + infinitive; *for at opsummere* (to sum up); *resten af jer* (the rest of you) in an opinion question; *skal vi* + infinitive; *vende tilbage til* + topic; *videre til næste punkt* (on to the next item) [I].
 - **Use:** Chairing meetings, study groups and associations (*foreninger*).
 - **Pitfalls:** Hindi and zh-Hans speakers may over-defer to senior participants; Spanish, pt-BR and French speakers may hold the floor too long by Danish norms; English speakers use "guys" calques [I].
-- **Teach and prove:** scene target (chair a short meeting). One productive use = a correct summarising or steering move in a scene.
+- **Teach and prove:** Scene target: chair a short meeting with three simulated speakers and a written agenda. Pass = at least one summarising move (*for at opsummere* + content), one move that invites a quiet participant, and one move that returns to the agenda, each with correct V2 order, in the *du*/*I* register. One productive use = one such steering move judged correct against that rubric.
 - **Sources:** CEFR mediation scales via `can-do.md` [V-doc]; [I].
 
 ### `storytelling-and-anecdote`
@@ -1497,17 +1515,17 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].
 
 ### `building-consensus`
-- **Form:** *enighed*, *kompromis*, *forlig*, *fælles fodslag*, *bred aftale* [I].
+- **Form:** *enighed*, *kompromis*, *forlig*, *fælles fodslag*, *bred aftale*; frames *kan vi blive enige om* + noun, *hvad kan alle leve med* (what everyone can live with), *mødes på midten* (meet in the middle) [I].
 - **Use:** Danish meeting culture values agreement across the table [I].
 - **Pitfalls:** Spanish, pt-BR and French speakers can be read as over-assertive; Hindi and zh-Hans speakers as over-deferent [I].
-- **Teach and prove:** scene target (reach a joint decision). One productive use = a consensus move judged effective.
+- **Teach and prove:** Scene target: a simulated meeting with two opposed positions given in the prompt. Pass = the reply names both positions fairly, proposes a concrete middle option with a consensus frame, and asks for agreement with a question, without a bare imperative. One productive use = one consensus move meeting all three criteria.
 - **Sources:** CEFR via `can-do.md` [V-doc]; cultural note [I].
 
 ### `explaining-how-a-text-works`
-- **Form:** Analysis vocabulary: *afsender*, *modtager*, *budskab*, *vinkling*, *appelformer* (*logos*, *etos*, *patos*) [I].
+- **Form:** Analysis vocabulary: *afsender*, *modtager*, *budskab*, *vinkling*, *appelformer* (*logos*, *etos*, *patos*), *kilde*, *ironi*, *underdrivelse* [I].
 - **Use:** Explaining how a text presents facts and arguments, including slant and irony.
 - **Pitfalls:** All groups miss slant carried by understatement; Romance speakers know the appeal terms (positive) [I].
-- **Teach and prove:** mediation task. One productive use = an analysis that names the slant correctly.
+- **Teach and prove:** Mediation task: a provided Danish news or opinion text, then a typed analysis in Danish of about 80–120 words. Pass = names the sender and intended reader, identifies the angle (*vinkling*) with one quoted word from the text, names one appeal form correctly, and points out one understatement or irony if the text has one. One productive use = an analysis meeting those criteria.
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].
 
 ### `fine-modification`
@@ -1518,43 +1536,43 @@ forms; there are no invented example sentences. No native speaker has checked th
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].
 
 ### `genre-conventions`
-- **Form:** *ansøgning*, *referat*, *rapport*, *anmeldelse*, *kronik*, formal letter; date written with a full stop after the day (*9. december*), months lower case [I].
+- **Form:** *ansøgning*, *referat*, *rapport*, *anmeldelse*, *kronik*, formal letter; the date with a full stop after the day (*9. december*), months lower case; headed sections in reports and *referater*; past tense and third person in a *referat*; the subject line (*Vedr.*) in letters [I].
 - **Use:** Writing complex texts in their expected structure.
 - **Pitfalls:** English speakers capitalise month names; all groups carry L1 genre structure [I].
-- **Teach and prove:** writing tasks. One productive use = a text meeting the genre's conventions.
+- **Teach and prove:** Writing tasks, one per genre. For a typed *referat* of a provided meeting transcript: pass = date in the *9. december* format, headed sections (attendees, items, decisions), past tense throughout, no first-person opinion. For an *ansøgning*: pass = subject line, a reason for applying in the first paragraph, a closing with availability, *du* or a neutral register as the ad uses. One productive use = a text meeting its genre's checklist.
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].
 
 ### `managing-online-friction`
-- **Form:** *tale forbi hinanden*, *undskyld*, emoji softeners [I].
+- **Form:** *tale forbi hinanden* (talk past each other), *undskyld*, *misforståelse*, *jeg mente ikke* + clause (I did not mean), emoji softeners, the softening particles *lige* and *altså* [I].
 - **Use:** Defusing misunderstandings online.
 - **Pitfalls:** Irony misread in text by all groups [I].
-- **Teach and prove:** scene target. One productive use = a defusing reply.
+- **Teach and prove:** Typed reply to a provided hostile or misread comment. Pass = acknowledges the other view, restates the writer's own point without irony, uses at least one softener (*undskyld*, a *tale forbi hinanden* frame or a softening particle), keeps the *du* register and contains no counter-attack. One productive use = a reply meeting all criteria.
 - **Sources:** CEFR via `can-do.md` [V-doc].
 
 ### `self-repair-and-restructuring`
-- **Form:** Fillers and repair markers *øh*, *altså*, *ikke*, *hvad hedder det*, *eller rettere* [I].
+- **Form:** Fillers and repair markers: *øh*, *altså*, *ikke*, the word-search filler built on *hedde* ("what's it called"), *eller rettere* (or rather), *jeg mener* (I mean) [I].
 - **Use:** Repairing so smoothly that listeners hardly notice.
 - **Pitfalls:** L1 fillers (English "um", Spanish *este*, pt-BR *tipo*, French *euh*, zh-Hans *nàge*, Hindi *matlab*) carried over [I].
-- **Teach and prove:** Say-it with a difficulty. One productive use = a smooth repair.
+- **Teach and prove:** Say-it with a built-in difficulty: the prompt withholds one needed word. Pass = the speaker keeps going with a Danish filler or repair marker (not an L1 filler), paraphrases the missing word, and finishes the sentence with correct V2 order, with no switch to another language. One productive use = one repair meeting those criteria.
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].
 
 ### `social-meaning-of-variation`
 - **Form:** Copenhagen speech's dominance, dialect levelling, attitudes to regional and multiethnolect speech [I].
 - **Use:** Understanding what variation signals.
 - **Pitfalls:** Stereotyping speakers by all groups [I].
-- **Teach and prove:** recognition and mediation.
+- **Teach and prove:** Recognition only: identify what a heard accent or form signals (region, generation, Copenhagen standard) and choose the attitude a speaker in a clip expresses; typed explanation tasks are practice only, not counted.
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].
 
 ### `institutional-and-diplomatic-register`
 - **Form:** Courts *byret*, *landsret*, *Højesteret*; *dom*, *tiltalte*, *anklager*, *forsvarer*; legal *nærværende*, *ovennævnte*, *påhviler*; *Hans Majestæt* [I].
 - **Use:** Institutions, courts and formal public speech.
 - **Pitfalls:** Hindi, zh-Hans and Romance speakers over-formalise; English speakers under-formalise [I].
-- **Teach and prove:** reading items; one productive use = a short typed institutional text.
+- **Teach and prove:** Reading items for recognition; productive item: rewrite a provided neutral message as a short typed institutional text (60–100 words). Pass = formal salutation and closing, at least two items of institutional vocabulary used correctly, nominal style where natural, no colloquial forms or particles. One productive use = a text meeting those criteria.
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].
 
 ### `cross-cultural-mediation`
-- **Form:** Norms: *du*-culture, directness, humour, punctuality, *hygge*, *Janteloven* [I].
+- **Form:** Norms: *du*-culture, directness, humour and irony, punctuality, *hygge*, *Janteloven*; mediation frames *i Danmark* + clause, *det betyder ikke, at* + clause (it does not mean that) [I].
 - **Use:** Mediating between Danish and other communities.
 - **Pitfalls:** Stereotypes on both sides; all groups [I].
-- **Teach and prove:** mediation task. One productive use = a balanced explanation.
+- **Teach and prove:** Mediation task: a provided cross-cultural misunderstanding (for example a direct refusal read as rude). Typed or spoken explanation in Danish. Pass = names the Danish norm involved, gives the other side's likely reading, avoids a stereotype or a value judgement, and suggests what each side could do. One productive use = an explanation meeting all four criteria.
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].

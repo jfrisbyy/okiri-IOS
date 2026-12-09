@@ -351,8 +351,8 @@ secondary], checked against SZ's transcription of the North Wind passage [V].
 - **Sources:** SZ p. 93 [V]; WPH Stress section [V, secondary]; PH [I].
 
 ### `spoken-hungarian-reductions`
-- **Target:** recognise and, in informal speech, use the short forms *asszem*, *nemtom*,
-  *szal*, *mer*, *oszt* [V-doc: map]; full forms *azt hiszem*, *nem tudom*, *szóval*, *mert*,
+- **Target:** recognise the short forms *asszem*, *nemtom*, *szal*, *mer*, *oszt* (recognition
+  only at A1; production is taught in `informal-messages`, A2) [V-doc: map]; full forms *azt hiszem*, *nem tudom*, *szóval*, *mert*,
   *aztán* [I]. The fast form [ɒs‿sɛm] for *azt hiszem* is described in WPH [V, secondary].
 - **Common errors:** all: not recognising the short form as a known phrase in clips;
   overusing them in formal scenes (register). en speakers find the idea familiar (*gonna*) [I].

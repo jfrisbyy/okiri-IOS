@@ -306,42 +306,42 @@ are no invented example sentences.
 - **Form:** English letter names, especially the vowel letters *A* (FACE vowel), *E* (FLEECE), *I* (PRICE), *O* (GOAT), *U* (with a *y* glide); *G* and *J*; *R*; *Z* is *zee* (GA) or *zed* (BrE, both accepted); *W* is *double u*. Email symbols: *at*, *dot*, *underscore*, *dash*/*hyphen*. *double* for repeated letters is common in BrE; GA speakers often name the letter twice [I].
 - **Use:** Spelling names, emails and addresses on the phone and at desks.
 - **Pitfalls:** es, pt-BR and fr speakers give *A*, *E*, *I* their own letter names (so *E* sounds like English *A*, *I* like English *E*); fr and es speakers swap *G* and *J*. hi and zh-Hans speakers learn letter names early through school but may use British *zed* [I].
-- **Teach and prove:** Dictation (listen and type), Say-it (spell your name), scene target (give an email address). One productive use = a name or email spelled aloud correctly in a scene.
+- **Teach and prove:** Typed fill-blank from audio (letters heard, typed), choose-the-letter, Say-it (spell your name), scene target (give an email address). Proof: a heard spelling typed correctly, or a name or email spelled aloud in a scene (letter names transcribe as letters, so the transcript checks them; `phonology/en.md` Scoring). Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** CI, A1 [I]; CEFR A1 descriptors [I]; map §4 pronunciation notes in `docs/curriculum/en.md` [V-doc].
 
 ### `th-sounds`
 - **Form:** Voiceless dental fricative (*thin*, *three*, *think*) and voiced dental fricative (*this*, *the*, *they*, *mother*). The voiced one is concentrated in very frequent function words. Usual substitutes: *t*/*d*, *s*/*z*, *f*/*v*.
 - **Use:** Intelligibility is little affected (outside the Lingua Franca Core), so the map weights it low in scoring (judgement call 6).
 - **Pitfalls:** Peninsular es speakers already have the voiceless sound; Latin American es speakers use *s* or *t*. pt-BR speakers use *t*, *d*, *f* or *s*. fr speakers use *s*, *z* or *f*. hi speakers use dental stops, often aspirated for the voiceless one. zh-Hans speakers use *s*, *f*, *z* or *d*.
-- **Teach and prove:** Minimal-pair listening (choose), Say-it with tongue-position card. Pronunciation concepts do not count for level-up (D8); one productive use = a Say-it item where the dental fricative is recognised by the scorer.
+- **Teach and prove:** Minimal-pair listening (choose), Say-it with a tongue-position card as practice. Proof: a hear-and-choose item (*th* word vs its *t*, *s*, *f* or *d* neighbour), or an isolated-word minimal-pair Say-it where a substitution makes the other real word and the transcript shows it. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** LE, all five chapters [I]; LFC (Jenkins 2000) [I]; contrast notes for all five in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `vowel-length-and-quality`
 - **Form:** The FLEECE–KIT pair (*sheep*, *ship*) and GOOSE–FOOT pair (*pool*, *pull*): tense, longer vowels vs lax, shorter, more central ones. TRAP–DRESS (*bad*, *bed*) is a quality contrast between two lax vowels, not a tense-lax pair [I]. Length and quality both carry the contrast.
 - **Use:** Many high-frequency minimal pairs depend on these contrasts; the LFC keeps vowel length contrasts as core [I].
 - **Pitfalls:** es and pt-BR speakers (five and seven vowel systems) merge each pair; fr speakers have no length contrast and nasalise or round vowels; pt-BR speakers nasalise vowels before nasals; zh-Hans speakers merge tense and lax vowels. hi has a short/long *i* and *u* contrast that helps with FLEECE–KIT and GOOSE–FOOT, but TRAP–DRESS remains hard [I].
-- **Teach and prove:** Minimal-pair listening (choose), Say-it with a pair card. Pronunciation (D8): one productive use = a Say-it item where the scorer distinguishes the target vowel from its pair.
+- **Teach and prove:** Minimal-pair listening (choose), Say-it with a pair card as practice. Proof: a hear-and-choose minimal-pair item, or an isolated-word minimal-pair Say-it (one word, no context) where a merger makes the other real word visible in the transcript. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** LE [I]; LFC [I]; Wells lexical sets [I]; contrast notes es, fr and zh-Hans in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `word-stress`
 - **Form:** One primary stressed syllable per word; unstressed syllables often reduce to schwa. Most two-syllable nouns and adjectives stress the first syllable, many two-syllable verbs the second; suffixes such as *-tion*, *-ic*, *-ity* put stress on the syllable before them.
 - **Use:** Wrong stress harms intelligibility more than most single sounds (a core LFC feature) [I].
 - **Pitfalls:** fr speakers stress the last syllable. es and pt-BR speakers carry over the stress of cognates (stress on the wrong syllable of long Latinate words). hi speakers follow Indian English stress placement, the main intelligibility issue for GA listeners (map). zh-Hans speakers give syllables equal weight.
-- **Teach and prove:** Stress-marking choose items, Say-it with a stress card. Pronunciation (D8): one productive use = a Say-it item with stress on the correct syllable.
+- **Teach and prove:** Stress-marking choose items, Say-it with a stress card as practice. Proof: a receptive item, "tap the stressed syllable" of a heard or written word (scored exactly); the transcript cannot see stress. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce [I]; LFC [I]; contrast notes fr, hi and zh-Hans in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `s-ending-pronunciation`
 - **Form:** Three pronunciations of the *-s* ending: *s* after voiceless sounds (*cats*), *z* after voiced sounds and vowels (*dogs*, *plays*), an extra syllable after sibilants (*buses*, *watches*, *judges*). The same rule covers plurals, the third person, possessive *'s* and the contraction *'s*.
 - **Use:** The ending carries grammar (plural, agreement, possession) and must be heard.
 - **Pitfalls:** zh-Hans speakers drop it. es speakers use *s* everywhere (no *z* phoneme). pt-BR speakers add a vowel. fr speakers transfer the silent written *-s* and drop it.
-- **Teach and prove:** Sorting choose items (three groups), Say-it. Pronunciation (D8): one productive use = a Say-it item with the correct variant.
+- **Teach and prove:** Choose-the-form per item (which ending: /s/, /z/ or an extra syllable), Say-it as practice. Proof: a choose-the-ending item, or an isolated-word Say-it of a number-neutral noun list where a dropped ending shows in the transcript (only once the recogniser is tested not to restore it). Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce [I]; `launch-languages.md` §3.4 via the map [V-doc]; contrast notes zh-Hans in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `spelling-sound-mismatch`
 - **Form:** Silent letters (*k* in *know*, *w* in *write*, *b* in *climb*, *gh* in *night*, *l* in *walk*); the final silent *e* that lengthens a vowel (*cap*/*cape*); letter groups with several values (*ough*, *ea*, *ow*); soft and hard *c* and *g*.
 - **Use:** Reading new words aloud and spelling heard words; English spelling is regular in patterns but has many exceptions.
 - **Pitfalls:** es and pt-BR speakers read every letter by their own spelling rules. fr speakers drop final consonants by analogy with French. hi speakers' Indian English may keep spelling pronunciations (recognised as Indian English) [I]. zh-Hans speakers learn words as wholes and guess new ones poorly [I].
-- **Teach and prove:** Listen-and-type dictation, choose-the-pronunciation, Say-it from text. Pronunciation (D8): one productive use = a Say-it item of a pattern word read correctly.
+- **Teach and prove:** Typed fill-blank from audio (a heard pattern word typed), choose-the-pronunciation, Say-it from text. Proof: a heard word typed with the right spelling, or an isolated read-aloud item where the intended word comes out in the transcript. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce [I]; contrast notes es in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `introducing-yourself`
@@ -623,49 +623,49 @@ are no invented example sentences.
 - **Form:** *t* after voiceless sounds other than *t* (*walked*), *d* after voiced sounds and vowels (*played*), an extra syllable only after *t* and *d* (*wanted*, *needed*). Some adjectives keep the extra syllable (*naked*, *wicked*).
 - **Use:** The ending carries past tense and must be heard and said without adding a syllable.
 - **Pitfalls:** es speakers add a syllable to every *-ed* (spelling pronunciation). zh-Hans speakers drop it. pt-BR speakers add a vowel after it.
-- **Teach and prove:** Sorting choose items (three groups), Say-it. Pronunciation (D8): one productive use = a Say-it item with the right variant and no added syllable.
+- **Teach and prove:** Choose-the-form per item (which ending: /t/, /d/ or an extra syllable), Say-it as practice. Proof: a choose-the-ending item, or an isolated-word Say-it where an added syllable or a dropped ending shows in the transcript. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce [I]; contrast notes es and zh-Hans in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `consonant-clusters-no-added-vowel`
 - **Form:** Initial *s*-clusters (*sp*, *st*, *sk*, *str*, *spr*) and final clusters (*-sts*, *-nds*, *-xt*, *-lpt*) said without an added vowel; final consonants kept.
 - **Use:** Clusters carry inflections and are a core LFC area [I].
 - **Pitfalls:** es and hi speakers add a vowel before initial *s*-clusters. pt-BR speakers add a vowel after final stops and in clusters. zh-Hans speakers drop final consonants or add a vowel (Mandarin syllables end only in *n* or *ng*).
-- **Teach and prove:** Listen-and-choose, Say-it with cluster words. Pronunciation (D8): one productive use = a Say-it item with the cluster intact.
+- **Teach and prove:** Listen-and-choose, Say-it with cluster words. Proof: a hear-and-choose item, or an isolated-word Say-it where an added vowel makes another real word (*sport* / *support*) and the transcript shows it. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** LFC [I]; LE, Spanish, Portuguese, Hindi and Chinese chapters [I]; contrast notes in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `labial-and-h-contrasts`
 - **Form:** *v* (lip-teeth, voiced fricative) vs *w* (rounded lips, approximant) vs *b* (stop); *h* as a breathy glottal sound, distinct from silence and from a velar or uvular fricative.
 - **Use:** Minimal pairs (*vest*/*west*, *ban*/*van*, *hat*/*at*) are frequent.
 - **Pitfalls:** es speakers merge *b* and *v* and give *h* a velar sound. hi speakers have one labial approximant for *v* and *w*. pt-BR speakers confuse *h* and *r* (Brazilian initial *r* is glottal or velar). fr speakers drop *h* and sometimes add it before vowels. zh-Hans speakers replace *v* with *w*.
-- **Teach and prove:** Minimal-pair choose, Say-it. Pronunciation (D8): one productive use = a Say-it item with the target consonant recognised.
+- **Teach and prove:** Minimal-pair choose, Say-it as practice. Proof: a hear-and-choose minimal-pair item, or an isolated-word minimal-pair Say-it where a v/w or b/v swap makes the other real word visible in the transcript. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** LE, Spanish, Portuguese, Hindi and French chapters [I]; contrast notes in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `schwa-and-weak-forms`
 - **Form:** Schwa in unstressed syllables (*about*, *banana*, *-tion*); weak forms of *a*, *the*, *of*, *to*, *and*, *can*, *was*, *were*, *for*, *at*, *them*, *some*; strong forms at the end of a clause and for contrast.
 - **Use:** Weak forms make up much of natural speech; without them listening at normal speed fails.
 - **Pitfalls:** es, pt-BR and fr speakers give every syllable a full vowel. hi speakers use few weak forms. zh-Hans speakers give every syllable full weight.
-- **Teach and prove:** Listening choose and dictation items, Say-it with weak-form cards. Pronunciation (D8): one productive use = a Say-it item scored as using the weak form.
+- **Teach and prove:** Listening choose items and typed fill-blank from audio (the weak form heard, typed in full), Say-it with weak-form cards as practice. Proof: a receptive item (choose or type the word heard in its weak form); the transcript cannot see reduction. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce [I]; Roach [I]; contrast notes es and fr in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `sentence-stress-and-rhythm`
 - **Form:** Content words (nouns, main verbs, adjectives, adverbs, negatives) stressed; function words reduced; stressed syllables tend to come at roughly even intervals (stress-based rhythm, not strict isochrony: map judgement call 9).
 - **Use:** Rhythm carries meaning and is central to intelligibility and listening.
 - **Pitfalls:** es, fr, hi and zh-Hans speakers use a syllable-based rhythm; pt-BR speakers less so [I].
-- **Teach and prove:** Listen-and-mark choose items, Say-it with rhythm cards. Pronunciation (D8): one productive use = a Say-it item scored for stress placement on content words.
+- **Teach and prove:** Listen-and-mark choose items, Say-it with rhythm cards as practice. Proof: a receptive item (choose the stressed words in a heard phrase), scored exactly. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce [I]; Roach [I]; contrast notes hi and zh-Hans in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `sibilants-and-affricates`
 - **Form:** *s*/*z* (*sip*, *zip*), *s*/*sh* (*sip*, *ship*), *sh*/*ch* (*ship*, *chip*), *j*/*y* (*jet*, *yet*); the voiced *zh* sound in *measure*, *vision*.
 - **Use:** Frequent minimal pairs; *z* is the plural and third-person ending after voiced sounds.
 - **Pitfalls:** es speakers lack *z* and *sh* and swap *j*/*y*. pt-BR speakers produce *ch* only before *i* [I]. fr speakers merge *sh*/*ch*. hi speakers may replace *z* with *j* [I]. zh-Hans speakers have no voiced *z* or *zh* and map *sh*/*ch* to their retroflex sounds.
-- **Teach and prove:** Minimal-pair choose, Say-it. Pronunciation (D8): one productive use = a Say-it item with the target sound recognised.
+- **Teach and prove:** Minimal-pair choose, Say-it as practice. Proof: a hear-and-choose item, or an isolated-word minimal-pair Say-it where the swap makes the other real word visible in the transcript. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** LE, Spanish, Portuguese, Hindi and Chinese chapters [I]; LFC [I].
 
 ### `final-consonant-voicing`
 - **Form:** Final voiced vs voiceless consonants (*bet*/*bed*, *cap*/*cab*, *back*/*bag*, *rice*/*rise*); the vowel before a voiced consonant is longer, and that length carries much of the contrast.
 - **Use:** Many minimal pairs differ only here.
 - **Pitfalls:** es and pt-BR speakers devoice or drop final obstruents. zh-Hans speakers have no final obstruents. fr speakers keep final voicing and do comparatively well [I].
-- **Teach and prove:** Minimal-pair choose, Say-it. Pronunciation (D8): one productive use = a Say-it item with the voicing (or vowel-length cue) recognised.
+- **Teach and prove:** Minimal-pair choose, Say-it as practice. Proof: a hear-and-choose item (which word: *bet* or *bed*), scored exactly; an isolated-word Say-it counts when the other member of the pair appears in the transcript. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce [I]; LE, Spanish, Portuguese and Chinese chapters [I]; LFC [I].
 
 ### `everyday-connectors`
@@ -982,28 +982,28 @@ are no invented example sentences.
 - **Form:** GA approximant *r* pronounced after vowels (*car*, *hard*, *teacher*); the flapped *t* (and *d*) between vowels before an unstressed syllable (*water*, *better*, *city*), making *latter* and *ladder* sound alike in GA; dark *l* at the end of syllables (*feel*, *milk*).
 - **Use:** Recognising GA speech; production is optional, since British non-rhotic speech and unflapped *t* are accepted (variety policy, LFC).
 - **Pitfalls:** es and pt-BR speakers use a tap or trill; pt-BR speakers' initial *r* is a glottal or velar fricative and their *t*/*d* before *i* become affricates. fr speakers use a uvular *r* and drop post-vocalic *r* (accepted). hi speakers use a tap or trill and retroflex *t*/*d* (Indian English norm, intelligible, low priority). All groups hear the flap as *d*.
-- **Teach and prove:** Listening choose items (flap vs *d*, *r* after vowels), optional Say-it. Pronunciation (D8): one productive use = recognition only by default; Say-it scoring accepts both rhotic and non-rhotic.
+- **Teach and prove:** Listening choose items (flap vs *d*, *r* after vowels, *r* vs *l*), optional Say-it. Proof: a hear-and-choose item (flap heard as *t*, not *d*; *r* vs *l*), or an isolated-word Say-it of an *r*/*l* pair where a swap shows in the transcript; rhotic and non-rhotic production and [t] for the flap are all accepted. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Wells [I]; Celce [I]; contrast notes pt-BR, hi and fr in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `linking-and-connected-speech`
 - **Form:** Consonant-to-vowel linking across word boundaries; linking *r* in non-rhotic BrE (GA pronounces *r* anyway), intrusive *r* in BrE (recognition); glides *y* and *w* between vowels; elision of *t*/*d* in clusters; assimilation (*did you* with a *j* sound); contractions.
 - **Use:** Mainly listening at normal speed; producing linking makes speech smoother.
 - **Pitfalls:** All groups segment word by word in listening. zh-Hans speakers insert glottal stops before vowel-initial words and break words apart [I]. es and fr speakers resyllabify within their own systems and do relatively well with consonant-vowel linking [I].
-- **Teach and prove:** Dictation of connected speech, choose-what-you-heard, Say-it. Pronunciation (D8): one productive use = a Say-it item scored as linked.
+- **Teach and prove:** Typed fill-blank from audio of linked speech, choose-what-you-heard, Say-it as practice. Proof: a receptive item (choose or type the words heard across a link); the transcript cannot show linking. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce [I]; Roach [I].
 
 ### `intonation-questions-lists-tags`
 - **Form:** Falls on statements, wh-questions and commands; rises are typical on yes/no questions (a tendency; many yes/no questions fall) [I]; lists: rise on each item, fall on the last; tags: falling (checking, expecting agreement) vs rising (genuine question). Uptalk is recognised.
 - **Use:** Intonation signals finality, openness and attitude.
 - **Pitfalls:** zh-Hans speakers use pitch for lexical tone and flatten sentence intonation. fr speakers rise at phrase ends. hi speakers' Indian English intonation patterns differ (recognised) [I]. es and pt-BR speakers use a narrower pitch range [I].
-- **Teach and prove:** Listening choose (rise vs fall meaning), Say-it with pitch display. Pronunciation (D8): one productive use = a Say-it item with the target contour.
+- **Teach and prove:** Listening choose (rise vs fall meaning; checking vs asking tag), Say-it as practice (pitch display is an engine need, not built). Proof: a hear-and-choose item on what the contour means, scored exactly. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce [I]; Roach [I]; Wells 2006 [I].
 
 ### `compound-and-phrasal-verb-stress`
 - **Form:** Compound nouns stress the first element (*bookshop*, *greenhouse*, vs the phrase *green house*); phrasal verbs stress the particle; phrasal nouns stress the first part (*takeoff*, *workout*); noun–verb pairs shift stress (*record*, *present*, *object*, *permit*, *increase*: noun first, verb second).
 - **Use:** Stress distinguishes meaning and word class.
 - **Pitfalls:** fr speakers stress the final syllable everywhere. es and pt-BR speakers stress cognates as in their own languages. hi and zh-Hans speakers give equal weight [I].
-- **Teach and prove:** Listening choose (noun or verb), Say-it pairs. Pronunciation (D8): one productive use = a Say-it item with stress on the correct element.
+- **Teach and prove:** Listening choose (noun or verb; compound or phrase), Say-it pairs as practice. Proof: a hear-and-choose item (noun or verb reading from the stress), scored exactly. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce [I]; Roach [I].
 
 ### `spoken-fillers`
@@ -1293,21 +1293,21 @@ are no invented example sentences.
 - **Form:** Moving the nuclear (tonic) stress from its default position (last content word of the intonation unit) to the word that carries contrast, correction or new information, including function words and auxiliaries (stressed *do*, *did*, *was*, full vowel in the auxiliary). Stressed auxiliaries and pronouns take their strong form.
 - **Use:** Signalling what is new or contrasted, correcting a misunderstanding, and emphatic confirmation (stressed auxiliary). The Lingua Franca Core counts nuclear stress placement as essential for intelligibility [I].
 - **Pitfalls:** fr natives stress the final syllable of the phrase and use word order or *c'est... qui* instead of moving stress. es and pt-BR natives use lexical means or fronting rather than stress shift. zh-Hans natives use tone and particles and give every syllable similar weight. hi natives may place nuclear stress on the last word regardless of focus [I].
-- **Teach and prove:** Listen-and-choose (which word is stressed / what is being contrasted?); Say-it with a cued correction; choose the stressed word in a dialogue line. Pronunciation concept, not counted for level-up (D8); one productive use = the nucleus placed on the cued focus word in a scored Say-it.
+- **Teach and prove:** Listen-and-choose (which word is stressed, what is being contrasted); choose the stressed word in a dialogue line; Say-it with a cued correction as practice. Proof: a receptive item (which word was stressed, or what the stress contrasts), scored exactly. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce-Murcia et al. 2010, prominence and contrastive stress [I]; Jenkins 2000, Lingua Franca Core, nuclear stress [I]; map row and §5 French note [V-doc].
 
 ### `stress-shift-in-word-families`
 - **Form:** Stress moves with certain suffixes: stress-attracting *-ic*, *-ity*, *-ion*, *-ian*, *-ial* (stress on the syllable before), self-stressed *-ee*, *-eer*, *-ese*, *-ette*; neutral *-ness*, *-ment*, *-ful*, *-less*, *-er* (no shift). Vowel changes follow (full vowel in a stressed syllable, schwa when unstressed). Single-form examples: *photograph*, *photography*, *photographic*; noun-verb pairs *record*, *present*, *object* (noun first syllable, verb second).
 - **Use:** Getting stress right in derived words, which is important for intelligibility, and recognising related words in fast speech.
 - **Pitfalls:** es, pt-BR and fr natives keep the stress of the cognate in their language (often penultimate or final). fr natives stress the last syllable. zh-Hans natives give equal weight and keep full vowels. hi natives follow Indian English stress, which may differ from GA in derived words [I].
-- **Teach and prove:** Stress-marking item across a family; listen-and-choose stressed syllable; Say-it of family members; noun-verb pair choice. Not counted for level-up (D8); one productive use = correct stress on a derived form in a scored Say-it.
+- **Teach and prove:** Stress-marking item across a family; listen-and-choose the stressed syllable; noun-verb pair choice; Say-it of family members as practice. Proof: "tap the stressed syllable" on a derived form, scored exactly. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Roach 2009, word stress in complex words [I]; Celce-Murcia et al. 2010 [I]; map row `stress-shift-in-word-families` [V-doc].
 
 ### `elision-and-assimilation`
 - **Form:** Elision: loss of /t/ and /d/ between consonants (in clusters like *next*, *last*, *-ed* + consonant), loss of weak vowels (*camera*, *family*, *chocolate*). Assimilation: place assimilation of /t d n/ before bilabials and velars (*ten* before *p*, *b*, *m*), coalescence of /t/ + /j/ to /tʃ/ and /d/ + /j/ to /dʒ/ (*don't you*, *did you*). Glottal stop for /t/ before consonants and (BrE, some AmE) word-finally; GA also has /t/ → flap between vowels (see `rhotic-r-and-flap-t`).
 - **Use:** Normal features of connected speech at all speeds; mostly a listening skill. Producing some (coalescence, cluster /t/ elision) makes speech sound natural, but full forms are never wrong.
 - **Pitfalls:** All five groups expect citation forms and fail to segment fast speech. es and pt-BR natives add vowels to clusters (the opposite process); zh-Hans natives drop final consonants generally (not the same as elision); fr natives do well with liaison-like linking but not glottal stops. hi natives may keep full forms in all positions [I].
-- **Teach and prove:** Dictation of short chunks from authentic audio; listen-and-choose (full form vs reduced); recognition first. Not counted for level-up (D8); productive Say-it optional, recognition items count as practice only.
+- **Teach and prove:** Typed fill-blank from short authentic audio chunks (full form typed); listen-and-choose (full form vs reduced). Proof: a receptive item (the reduced chunk understood and typed or chosen in full); recognition first, productive Say-it optional practice. Mastery criterion: one such receptive item correct, uncued. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Roach 2009, elision and assimilation [I]; Celce-Murcia et al. 2010, connected speech [I]; map row `elision-and-assimilation` [V-doc].
 
 ### `argument-connectors`
@@ -1505,21 +1505,21 @@ are no invented example sentences.
 - **Form:** Nuclear tones: fall (finality, statement), rise (questions, uncertainty), fall-rise (reservation, implication, contrast, partial agreement), rise-fall (surprise, strong feeling), high and low key and pitch range. In GA the fall-rise exists but is used less than in BrE [I].
 - **Use:** Signalling attitude and implied meaning — reservation, surprise, irony, politeness — beyond the words. Misreading tone causes pragmatic misunderstandings.
 - **Pitfalls:** zh-Hans natives use pitch lexically and may use a flat or wide-ranged contour that sounds bored or excited [I]. fr natives use a rising contour at phrase ends that can sound questioning [I]. es and pt-BR natives use a narrower range; hi natives a different set of nuclear placements, both of which can be misread [I].
-- **Teach and prove:** Listen-and-choose the attitude; minimal-pair tone items (same words, different tone); Say-it with a target tone. Not counted for level-up (D8); one productive use = a scored Say-it with the cued tone.
+- **Teach and prove:** Listen-and-choose the attitude; minimal-pair tone items (same words, different tone); Say-it with a target tone as practice. Proof: a hear-and-choose item on the attitude, scored exactly. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce-Murcia et al. 2010, intonation [I]; Wells 2006, *English Intonation* [I]; map row `expressive-intonation` [V-doc].
 
 ### `fast-speech-reduction`
 - **Form:** Reduced forms of fast casual speech: weak forms everywhere, contractions beyond the written ones (*gonna*, *wanna*, *gotta*, *lemme*, *kinda*, *dunno*, *y'all* regional), dropped *h* in pronouns, schwa deletion, flapping and glottal replacement, *-ing* as /ɪn/. AmE and BrE reductions differ (flap vs glottal stop) [I].
 - **Use:** Understanding films, series, podcasts and fast conversation; producing a few reductions in casual speech is natural, but unreduced forms are always acceptable.
 - **Pitfalls:** All groups fail to segment reduced chains; written-form expectations block recognition. Learners who adopt *gonna* may use it in formal writing.
-- **Teach and prove:** Dictation of reduced chunks into full form; listen-and-choose; recognition first. Not counted for level-up (D8); productive use optional (Say-it of a reduced chunk in an informal scene).
+- **Teach and prove:** Typed fill-blank from audio (reduced chunk typed in full form); listen-and-choose; recognition first. Proof: a reduced chunk typed or chosen in full. Productive use optional (Say-it of a reduced chunk in an informal scene), practice only. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce-Murcia et al. 2010, connected speech [I]; Roach 2009 [I]; map row `fast-speech-reduction` [V-doc].
 
 ### `major-varieties-recognition`
 - **Form:** Recognition features of GA (rhotic, flap /t/, *lot*–*palm* merger, /æ/ in *bath*), Southern British (non-rhotic, /ɑː/ in *bath* words, rounded *lot* vowel, glottal /t/ in casual speech), and other major varieties: Australian, Irish, Scottish, Indian English (retroflex /t d/, syllable-based rhythm, *v*/*w* merger), Nigerian and others. Labels and single words only.
 - **Use:** Following speakers of several accents in media and international workplaces; taught for listening, not production.
 - **Pitfalls:** Learners who learned only one model misjudge other varieties as wrong or fail to understand them. hi natives are familiar with Indian English and may find GA or BrE rhythm harder [I]. zh-Hans natives may have learned one model only [I].
-- **Teach and prove:** Identify the variety from a short clip; listen-and-choose words across accents; recognition only. Not counted for level-up (D8); recognition only.
+- **Teach and prove:** Identify the variety from a short clip; listen-and-choose words across accents. Recognition only. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Wells 1982, *Accents of English* [I]; map row and C1 placement note `major-varieties-recognition` [V-doc].
 
 ### `debate-and-persuasion`
@@ -1661,14 +1661,14 @@ are no invented example sentences.
 - **Form:** Full control of nuclear placement, tone choice, pitch range, pausing and tempo to make fine distinctions: defining vs non-defining clauses in speech, scope of negation and of *only*, contrastive and implied meanings, list closure vs continuation.
 - **Use:** Making meaning precise in speech where punctuation is not available; distinguishing what is said from what is implied.
 - **Pitfalls:** Residual native prosody in all groups: French phrase-final prominence, Spanish and Portuguese narrower pitch range, Mandarin lexical tone interference, Indian English nuclear placement (map §5) [V-doc]. These rarely block understanding but can change implied meaning.
-- **Teach and prove:** Say-it with a cued meaning (same words, different meaning); listen-and-choose the intended reading. Not counted for level-up (D8); one productive use = a scored Say-it whose prosody matches the cued meaning.
+- **Teach and prove:** Listen-and-choose the intended reading (same words, different meaning); Say-it with a cued meaning as practice. Proof: a hear-and-choose item on the intended meaning, scored exactly. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce-Murcia et al. 2010, intonation [I]; Wells 2006 [I]; map row `prosody-for-precision` [V-doc].
 
 ### `regional-accents`
 - **Form:** Regional and social accents across the English-speaking world: within the US (Southern, New York, African American English), within the UK and Ireland (Scottish, Irish, Northern English, London), and Australian, New Zealand, South African, Caribbean, West African and South Asian varieties. Features as labels (rhoticity, vowel shifts, *h*-dropping, *th*-fronting).
 - **Use:** Following speakers of any accent after brief exposure; recognition only. Extends `major-varieties-recognition` (C1) to less familiar accents and social variation.
 - **Pitfalls:** All groups struggle with unfamiliar accents in fast speech and may judge non-standard accents negatively. Learners who learned one model may misread features like *th*-fronting as mistakes.
-- **Teach and prove:** Recognition only: identify a region from a clip; transcribe a short cited chunk; match feature to accent. Not counted for level-up (D8); recognition only.
+- **Teach and prove:** Recognition only: identify a region from a clip; type a short cited chunk from audio; match feature to accent. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Wells 1982, *Accents of English* [I]; map row `regional-accents` [V-doc].
 
 ### `allusion-and-wordplay`

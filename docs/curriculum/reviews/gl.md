@@ -72,7 +72,7 @@ the frequency author.
 **Counts.**
 - 45 findings: 19 from A, 26 from B.
 - 44 applied, 0 rejected, 1 sent to the owner (B21).
-- Disagreement log: 6 rows, 2 of them with status `owner`. No row is open.
+- Disagreement log: 7 rows, 2 of them with status `owner` (rows 5 and 7). No row is open.
 
 ---
 

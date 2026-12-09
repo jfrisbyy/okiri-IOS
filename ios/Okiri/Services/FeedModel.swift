@@ -1763,8 +1763,9 @@ final class FeedModel {
     /// Turn a card kind off or on. Upcoming cards of a hidden kind leave the feed.
     /// The Today card cannot be hidden.
     func setHidden(_ kind: FeedKind, _ hidden: Bool) {
-        guard kind.isHideable else { return }
+        guard followScope.activationID == store.feedActivationID, kind.isHideable else { return }
         var taste = store.feedTaste
+        taste.markExplicitFeedPreference()
         if hidden { taste.hiddenKinds.insert(kind) } else { taste.hiddenKinds.remove(kind) }
         store.feedTaste = taste
         persist()
@@ -1775,7 +1776,9 @@ final class FeedModel {
     var stretch: Bool { store.feedTaste.stretch }
 
     func setStretch(_ on: Bool) {
+        guard followScope.activationID == store.feedActivationID else { return }
         var taste = store.feedTaste
+        taste.markExplicitFeedPreference()
         taste.stretch = on
         store.feedTaste = taste
         persist()
@@ -1786,6 +1789,7 @@ final class FeedModel {
 
     /// Forget what the feed learned (settings stay).
     func resetTaste(now: Date = Date()) {
+        guard followScope.activationID == store.feedActivationID else { return }
         var taste = store.feedTaste
         taste.reset()
         store.feedTaste = taste

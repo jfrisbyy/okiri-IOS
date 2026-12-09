@@ -303,6 +303,7 @@ struct LanguagePlumbingTests {
         let store = AppStore(persistence: nil, languageRegistry: [.french, es])
         let tree = FeedTopicTree.bundled
         let french = store.feedTasteScope(targetLanguageCode: "fr")
+        let parkedFrenchModel = FeedModel(store: store)
         store.setDeclaredFeedInterests([.sports, .politics], in: french, tree: tree)
         #expect(store.declaredFeedInterestSeed(in: french).isEmpty)
         try #require(store.switchTargetLanguage(to: "es", now: now))
@@ -314,7 +315,9 @@ struct LanguagePlumbingTests {
         #expect(store.declaredFeedInterestSeed(in: school).isEmpty)
         store.setDeclaredFeedInterests([.music], in: spanish, tree: tree)
         #expect(store.declaredFeedInterestSeed(in: spanish) == [.sports])
-        store.feedTaste.hiddenKinds.insert(.news)
+        parkedFrenchModel.setStretch(true)
+        #expect(store.declaredFeedInterestSeed(in: spanish) == [.sports])
+        FeedModel(store: store).setStretch(false)
         #expect(store.declaredFeedInterestSeed(in: spanish).isEmpty)
         try #require(store.switchTargetLanguage(to: "fr", now: now))
         try #require(store.switchTargetLanguage(to: "es", now: now))

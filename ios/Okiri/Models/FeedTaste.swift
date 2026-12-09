@@ -383,6 +383,8 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
     var hiddenKinds: Set<FeedKind> = []
     /// "Stretch me": rank a level above the learner's best instead of at it.
     var stretch: Bool = false
+    /// Even a choice that matches a default is a personal target's own preference.
+    private(set) var hasExplicitFeedPreference = false
     /// Card ids recently shown, oldest first, capped at `Tuning.feedSeenCap`.
     private(set) var recentlySeen: [String] = []
     /// Card ids the learner liked, oldest first, capped at `Tuning.feedLikedCap`.
@@ -438,9 +440,12 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
     func affinity(for topic: FeedTopic) -> Double { topicAffinity[topic] ?? 0 }
 
     var allowsDeclaredInterestTieBreak: Bool {
-        hiddenKinds.isEmpty && !stretch && notInterestedTopics.isEmpty && notInterestedCreators.isEmpty
+        !hasExplicitFeedPreference && hiddenKinds.isEmpty && !stretch
+            && notInterestedTopics.isEmpty && notInterestedCreators.isEmpty
             && (engagementTotals?.weight ?? 0) < 3
     }
+
+    mutating func markExplicitFeedPreference() { hasExplicitFeedPreference = true }
 
     func hasSeen(_ id: String) -> Bool { recentlySeen.contains(id) }
 
@@ -879,7 +884,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         case levelBaseline
         case nodeEvidence, kindTotals, creatorAffinity, formatAffinity, artistAffinity, musicEngagement, engagementTotals
         case domainBandit, difficultyTolerance, toleranceAt, notInterestedMarks, dwellBaseline
-        case unplayableVideoIds, qualifiedEventIDs
+        case unplayableVideoIds, qualifiedEventIDs, hasExplicitFeedPreference
     }
 
     init(from decoder: Decoder) throws {
@@ -895,6 +900,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         let rawKinds = (try? c.decodeIfPresent([String].self, forKey: .hiddenKinds)) ?? []
         hiddenKinds = Set(rawKinds.compactMap { FeedKind(rawValue: $0) }.filter { $0.isHideable })
         stretch = (try? c.decodeIfPresent(Bool.self, forKey: .stretch)) ?? false
+        hasExplicitFeedPreference = (try? c.decodeIfPresent(Bool.self, forKey: .hasExplicitFeedPreference)) ?? false
         recentlySeen = Array(((try? c.decodeIfPresent([String].self, forKey: .recentlySeen)) ?? []).suffix(Tuning.feedSeenCap))
         likedIds = Array(((try? c.decodeIfPresent([String].self, forKey: .likedIds)) ?? []).suffix(Tuning.feedLikedCap))
         unplayableVideoIds = Array(((try? c.decodeIfPresent([String].self, forKey: .unplayableVideoIds)) ?? []).suffix(Tuning.feedUnplayableCap))
@@ -960,6 +966,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         try c.encode(rawAffinity, forKey: .topicAffinity)
         try c.encode(hiddenKinds.map { $0.rawValue }.sorted(), forKey: .hiddenKinds)
         try c.encode(stretch, forKey: .stretch)
+        if hasExplicitFeedPreference { try c.encode(true, forKey: .hasExplicitFeedPreference) }
         try c.encode(recentlySeen, forKey: .recentlySeen)
         try c.encode(likedIds, forKey: .likedIds)
         if !unplayableVideoIds.isEmpty { try c.encode(unplayableVideoIds, forKey: .unplayableVideoIds) }

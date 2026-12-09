@@ -81,11 +81,20 @@ marked, and none has been checked by a native speaker.
 it (two articles, the *de*/*het* split carried into adjectives, demonstratives and relatives; V2
 and verb-final clauses; separable verbs; verb clusters; the four uses of *er*; diminutives; the
 modal particles), then the order from the ANS and the NT2 exam levels as I know them, then the
-difficulties per native language as contrast notes. The map has 216 concepts: grammar
-81, vocabulary 41, pronunciation 23,
-phrasing 50, register 21; 193 count
-for level-up. All 103 shared ids of `can-do.md` §2 are used; the other 113 are Dutch-specific.
+difficulties per native language as contrast notes. The map has 226 concepts: grammar
+90, vocabulary 42, pronunciation 23,
+phrasing 50, register 21; 203 count
+for level-up. All 103 shared ids of `can-do.md` §2 are used; the other 123 are Dutch-specific.
 It is not a translation of the German map (`de.md`), though the word-order concepts are close.
+
+**Changes, 2026-12-09.** Completeness pass against STANDARD §3 (the `## Completeness checklist`
+section was added before the implementation list). Ten concepts were added for well-known learner
+difficulties and universal domains that had no concept of their own (all descriptions [I]):
+`posture-verbs-staan-liggen-zitten`, `adverbs-and-degree-words`, `quantifiers-and-measure-phrases`,
+`nog-al-pas-and-negative-words`, `verb-spelling-d-and-t` (grammar, A2), `confusable-verbs`
+(vocabulary, A2), `possessive-pronouns-van-mij`, `perfect-vs-simple-past`, `reported-statements`
+(grammar, B1) and `future-perfect` (grammar, B2). No id was renamed, removed or re-levelled; the
+counts above, the level bullets and the summary table include them (216 to 226 concepts).
 
 ---
 
@@ -93,13 +102,13 @@ It is not a translation of the German map (`de.md`), though the word-order conce
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 24 | 18 | 17 | 14 | 5 | 3 | 81 |
-| Vocabulary | 15 | 8 | 6 | 6 | 4 | 2 | 41 |
+| Grammar | 24 | 23 | 20 | 15 | 5 | 3 | 90 |
+| Vocabulary | 15 | 9 | 6 | 6 | 4 | 2 | 42 |
 | Pronunciation | 10 | 4 | 3 | 2 | 2 | 2 | 23 |
 | Phrasing | 5 | 6 | 12 | 10 | 10 | 7 | 50 |
 | Register | 2 | 4 | 3 | 3 | 6 | 3 | 21 |
-| **All concepts** | 56 | 40 | 41 | 35 | 27 | 17 | 216 |
-| **Counted for level-up** (pronunciation excluded, D8) | 46 | 36 | 38 | 33 | 25 | 15 | 193 |
+| **All concepts** | 56 | 46 | 44 | 36 | 27 | 17 | 226 |
+| **Counted for level-up** (pronunciation excluded, D8) | 46 | 42 | 41 | 34 | 25 | 15 | 203 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -218,9 +227,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (40)**
-- Grammar (18): `verb-final-subordinate-clauses`, `imperfect-weak-verbs`, `imperfect-strong-verbs`, `participle-types`, `adjective-ending-e`, `comparative-superlative`, `object-pronouns`, `reflexive-verbs`, `demonstratives-deze-die-dit-dat`, `pronoun-reference-by-gender`, `om-te-infinitive`, `aan-het-progressive`, `er-basic-uses`, `zullen-offers-and-future`, `time-prepositions-geleden-sinds`, `toen-and-als`, `hoeven-niet`, `zou-politeness-forms`.
-- Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
+**Concepts (46)**
+- Grammar (23): `verb-final-subordinate-clauses`, `imperfect-weak-verbs`, `imperfect-strong-verbs`, `participle-types`, `adjective-ending-e`, `comparative-superlative`, `object-pronouns`, `reflexive-verbs`, `demonstratives-deze-die-dit-dat`, `pronoun-reference-by-gender`, `om-te-infinitive`, `aan-het-progressive`, `er-basic-uses`, `zullen-offers-and-future`, `time-prepositions-geleden-sinds`, `toen-and-als`, `hoeven-niet`, `zou-politeness-forms`, `posture-verbs-staan-liggen-zitten`, `adverbs-and-degree-words`, `quantifiers-and-measure-phrases`, `nog-al-pas-and-negative-words`, `verb-spelling-d-and-t`.
+- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `confusable-verbs`.
 - Pronunciation (4): `word-stress`, `weak-forms`, `voicing-assimilation`, `vowel-minimal-pairs`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
 - Register (4): `polite-requests`, `informal-messages`, `softening-even-maar-eens`, `flemish-everyday-recognition`.
@@ -281,8 +290,8 @@ Dutch-specific phrasing id for `cando.a2.speaking`, as in the German map.
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (41)**
-- Grammar (17): `relative-clauses-die-dat`, `er-uses`, `pronominal-adverbs`, `verb-clusters`, `infinitive-for-participle`, `conditional-zou`, `past-perfect`, `passive-worden`, `te-infinitive-verbs`, `subordinators-range`, `connector-adverbs-inversion`, `indirect-questions`, `prepositional-verbs`, `laten-constructions`, `partitive-s-iets-nieuws`, `generic-je-and-men`, `separable-verbs-in-clusters`.
+**Concepts (44)**
+- Grammar (20): `relative-clauses-die-dat`, `er-uses`, `pronominal-adverbs`, `verb-clusters`, `infinitive-for-participle`, `conditional-zou`, `past-perfect`, `passive-worden`, `te-infinitive-verbs`, `subordinators-range`, `connector-adverbs-inversion`, `indirect-questions`, `prepositional-verbs`, `laten-constructions`, `partitive-s-iets-nieuws`, `generic-je-and-men`, `separable-verbs-in-clusters`, `possessive-pronouns-van-mij`, `perfect-vs-simple-past`, `reported-statements`.
 - Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `particle-verb-families`.
 - Pronunciation (3): `sentence-stress-and-rhythm`, `intonation-patterns`, `connected-speech-reductions`.
 - Phrasing (12): `modal-particles`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -345,8 +354,8 @@ recognition; it does not teach them for production.
 
 Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
-**Concepts (35)**
-- Grammar (14): `passive-tenses-and-modals`, `impersonal-passive-er-wordt`, `passive-alternatives`, `conditional-past`, `inverted-conditionals`, `participles-as-adjectives`, `nominalisation`, `reported-claims-zou`, `epistemic-modals`, `advanced-relative-clauses`, `hoe-hoe-proportional`, `cleft-and-focus`, `prepositional-complements`, `middle-field-order-and-niet`.
+**Concepts (36)**
+- Grammar (15): `passive-tenses-and-modals`, `impersonal-passive-er-wordt`, `passive-alternatives`, `conditional-past`, `inverted-conditionals`, `participles-as-adjectives`, `nominalisation`, `reported-claims-zou`, `epistemic-modals`, `advanced-relative-clauses`, `hoe-hoe-proportional`, `cleft-and-focus`, `prepositional-complements`, `middle-field-order-and-niet`, `future-perfect`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (2): `contrastive-focus-accent`, `compound-and-prefix-stress`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -725,6 +734,92 @@ In rough order of impact:
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, read by the acceptance suite (check C2).
+Every universal domain of STANDARD §3.3 has a row; all 103 shared ids of `can-do.md` §2 are in
+the map, so no `shared:` rows are needed; every other concept is named in a domain row or a
+`specific` row. Notes are the author's knowledge [I] unless tagged; levels follow the map.
+
+Domains marked `n/a`: `g-case-system` (no case on nouns), `g-mood-intro` and `g-mood-full` (no
+productive subjunctive; irrealis is *zou* or the simple past) [I]. Domain marked `late:`:
+`g-relative-basic` (relative clauses at B1, after verb-final order at A2) *(judgement)*.
+
+```coverage
+g-nominal-classification | de-vs-het, pronoun-reference-by-gender, diminutive-je, compound-nouns | Two genders in the article system: common (de) and neuter (het); masculine and feminine survive in pronoun reference, kept more in Flanders [I]
+g-determiners-definiteness | de-vs-het, indefinite-article-een | Definite de and het, indefinite een for all genders, no article in the plural indefinite or with jobs after zijn [I]
+g-number | plurals-en-and-s, quantifiers-and-measure-phrases | Plural -en or -s; measure and money words often stay singular after a number [I]
+g-personal-reference | personal-pronouns-full-and-reduced, generic-je-and-men | Obligatory subject pronouns with full and reduced forms; no pro-drop in the standard [I]
+g-present-nonpast | present-tense-endings, verb-stem-spelling, jij-inversion-drops-t | One present for simple and in-progress meaning; endings zero, -t, -en [I]
+g-core-irregular-verbs | zijn-and-hebben, modal-verbs-final-infinitive, common-verbs | zijn, hebben and the modals are the irregular presents learnt at A1 [I]
+g-copula-existential | zijn-and-hebben, er-is-er-zijn, posture-verbs-staan-liggen-zitten | Location is often said with staan, liggen or zitten rather than zijn: added 2026-12-09 [I]
+g-possession | possessives-and-reduced-forms, zijn-and-hebben, possessive-pronouns-van-mij | hebben for have; spoken reduced possessives from A1 [I]
+g-negation-basic | niet-vs-geen | geen for indefinite nouns, niet elsewhere [I]
+g-questions-basic | questions-and-question-words, jij-inversion-drops-t, question-intonation | Verb-first yes/no questions and fronted question words [I]
+g-modification-basic | common-adjectives, colors-vocab, adjective-ending-e | Predicative adjectives take no ending (A1); attributive -e follows at A2 [I]
+g-space-basic | basic-prepositions, directions-vocab, posture-verbs-staan-liggen-zitten | Prepositions only; no case [I]
+g-modality-basic | modal-verbs-final-infinitive, graag-and-houden-van | Modal plus clause-final infinitive [I]
+g-future-near | gaan-future | gaan plus infinitive and the present with a time word [I]
+g-past-core | perfect-tense-hebben-zijn, was-and-had, imperfect-weak-verbs, imperfect-strong-verbs, participle-types | The perfect is the main spoken past; the simple past follows at A2 [I]
+g-past-aspect | perfect-vs-simple-past, aan-het-progressive | Dutch has no grammatical aspect in the past; the perfect vs simple past choice and the aan het progressive do the work; perfect-vs-simple-past added 2026-12-09 [I]
+g-future-simple | zullen-offers-and-future, future-perfect | zullen for promises, predictions and offers [I]
+g-object-reference | object-pronouns | Object pronouns with reduced forms; hen and hun in writing [I]
+g-reflexive-middle | reflexive-verbs | zich and the reflexive pronoun set [I]
+g-imperative | imperative | Bare stem, with an u-form for formal settings [I]
+g-comparison | comparative-superlative, hoe-hoe-proportional | -er and -st with dan [I]
+g-adverbs | adverbs-and-degree-words, middle-field-order-and-niet | Adverbs are uninflected adjectives; degree and frequency words added 2026-12-09; placement order at B2 [I]
+g-time-relations | time-prepositions-geleden-sinds, toen-and-als, aan-het-progressive, nog-al-pas-and-negative-words | geleden, sinds and al with the present, toen, al, nog and pas [I]
+g-deixis | demonstratives-deze-die-dit-dat | deze, die, dit, dat by de or het [I]
+g-quantity | quantifiers-and-measure-phrases, er-basic-uses, partitive-s-iets-nieuws | Quantifiers and measure phrases added 2026-12-09; er with numbers [I]
+g-relative-basic | relative-clauses-die-dat | late: the relative clause needs the verb-final order (A2) and the de/het split of the relative pronoun, so it is placed at B1 as in the NT2 textbook tradition as I know it; A2 learners join clauses with omdat, dat and als instead [I]
+g-necessity-obligation | modal-verbs-final-infinitive, hoeven-niet, epistemic-modals | moeten, hoeven niet te and niet mogen [I]
+g-word-order-clauses | verb-second, verb-final-subordinate-clauses, coordinating-conjunctions, connector-adverbs-inversion, subordinators-range, verb-clusters, middle-field-order-and-niet | V2 in main clauses, verb-final subordinate clauses, a final verb cluster [I]
+g-case-system | n/a | No case on nouns or adjectives; pronoun case is in g-personal-reference and g-object-reference; frozen remnants are case-remnants-recognition (C1, recognition only, under g-literary-forms) [I]
+g-conditional-hypothesis | conditional-zou, zou-politeness-forms | zou plus infinitive or the simple past with als [I]
+g-mood-intro | n/a | No productive subjunctive in current Dutch; irrealis is zou or the simple past, see g-conditional-hypothesis; fixed remnants are subjunctive-remnants-recognition (C1, recognition only, under g-literary-forms) [I]
+g-mood-full | n/a | No mood system to teach in full; see g-mood-intro and g-counterfactual-past [I]
+g-anteriority-past | past-perfect | had or was plus participle [I]
+g-pronoun-system-extended | pronominal-adverbs, er-uses, possessive-pronouns-van-mij, demonstratives-deze-die-dit-dat, generic-je-and-men | Pronominal adverbs (er, daar, waar plus preposition) stand in for pronoun plus preposition; possessive pronouns added 2026-12-09 [I]
+g-relative-extended | relative-clauses-die-dat, advanced-relative-clauses | waar plus preposition and wie after prepositions [I]
+g-nonfinite-basic | om-te-infinitive, te-infinitive-verbs, laten-constructions, infinitive-for-participle | No gerund; te and om te infinitives [I]
+g-reported-speech-basic | reported-statements, indirect-questions | Reported statements added 2026-12-09 [I]
+g-negation-extended | nog-al-pas-and-negative-words, middle-field-order-and-niet | Negative words and the al/nog pairs added 2026-12-09 [I]
+g-passive | passive-worden, passive-tenses-and-modals, impersonal-passive-er-wordt, passive-alternatives | worden for process, zijn in the perfect [I]
+g-counterfactual-past | conditional-past, inverted-conditionals | had plus participle or zou hebben plus participle [I]
+g-reported-speech-full | reported-claims-zou, reported-statements, indirect-questions | zou for unvouched claims [I]
+g-future-anteriority | future-perfect | Added 2026-12-09; mostly written, speech uses the perfect [I]
+g-causative | laten-constructions | laten plus bare infinitive [I]
+g-information-structure | cleft-and-focus, contrastive-focus-accent, stylistic-word-order | Fronting, clefts and accent shift [I]
+g-nonfinite-advanced | participles-as-adjectives, extended-noun-phrases | Participles before nouns and long prenominal phrases [I]
+g-indefinites | quantifiers-and-measure-phrases, nog-al-pas-and-negative-words, partitive-s-iets-nieuws, generic-je-and-men | iemand, iets, niemand, niets, elk, ieder and men [I]
+g-literary-forms | subjunctive-remnants-recognition, case-remnants-recognition, literary-and-archaic-forms | Recognition only [I]
+g-sequence-of-tenses | reported-statements, reported-claims-zou, perfect-vs-simple-past | Tense shift in reporting is optional in speech; no mood agreement [I]
+g-formal-syntax | inverted-conditionals, extended-noun-phrases, ambtelijke-taal, stylistic-word-order | Formal inversion and long noun phrases [I]
+g-aspectual-periphrases | aan-het-progressive, posture-verbs-staan-liggen-zitten, gaan-future | zijn aan het and zitten, staan or liggen te; the posture verbs themselves added 2026-12-09 [I]
+g-nominal-style | nominalisation, extended-noun-phrases, ambtelijke-taal | Nominal style of reports and official Dutch [I]
+p-segmental-inventory | vowel-length-and-spelling, g-and-ch-sounds, diphthongs-ui-eu-ij, schwa-and-final-n, r-variants, w-v-f-z-s-sounds, sch-and-clusters, final-devoicing, vowel-minimal-pairs | Vowel length, g and ch, ui, eu and ij, the w [I]
+p-sound-spelling | vowel-length-and-spelling, verb-stem-spelling, final-devoicing, verb-spelling-d-and-t, spelling-rules-and-reforms | Open and closed syllable spelling; d and t in verbs added 2026-12-09 [I]
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet with ij [I]
+p-prosody-word | word-stress, compound-and-prefix-stress | Stress, no tone [I]
+p-intonation | question-intonation, intonation-patterns, expressive-intonation, sentence-stress-and-rhythm | Intonation marks yes/no and statement-form questions [I]
+p-connected-speech | weak-forms, voicing-assimilation, connected-speech-reductions | Weak forms from A2 [I]
+p-varieties | standard-pronunciation-variation, regional-accents, belgian-dutch-features | Netherlands and Belgian standard pronunciation, then regional accents [I]
+r-address-system | u-vs-jij, greetings-politeness | jij and u, used differently in the Netherlands and Flanders [I]
+r-spoken-vs-written | spoken-vs-written-dutch, everyday-colloquial-dutch, topic-drop-and-ellipsis | Reduced forms and stigmatised spoken forms [I]
+r-register-levels | formal-register, professional-writing-register, register-switching | Formal to familiar [I]
+r-informal-and-youth | informal-messages, everyday-colloquial-dutch, colloquial-lexicon, strong-language-awareness | Including straattaal recognition [I]
+v-variety-and-borrowing | flemish-everyday-recognition, belgian-dutch-features, tussentaal-recognition, variety-and-dialect-awareness, colloquial-lexicon | Netherlands and Belgian standard lexis, English loans [I]
+v-confusable-verbs | confusable-verbs, posture-verbs-staan-liggen-zitten | Added 2026-12-09 [I]
+v-institutional-lexicon | everyday-admin-vocab, ambtelijke-taal, society-politics-vocab | Official and administrative Dutch [I]
+specific | separable-verbs, separable-verbs-in-clusters, particle-verb-families | Separable particle verbs: the particle at the end of the main clause, rejoined in clusters, and the particle meanings (LL §3.4) [V-doc]
+specific | prepositional-verbs, prepositional-complements | Verbs, adjectives and nouns with a fixed preposition, which feed the pronominal adverbs [I]
+specific | modal-particles, softening-even-maar-eens, modal-particle-combinations | The modal particles (toch, wel, maar, even, eens, nou, hoor) that carry attitude in spoken turns [I]
+specific | verb-cluster-variation | Regional and optional order in three- and four-verb clusters [I]
+specific | telling-what-you-did | A2 narration of past events, a communicative concept with no shared id [I]
+```
+
+---
+
 ## Implementation list
 
 One `concepts` block per level, in the format of `can-do.md` §4 (id, display name, category,
@@ -793,7 +888,7 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 u-vs-jij | jij or u | register | A1 | personal-pronouns-full-and-reduced | cando.a1.interaction, cando.a1.speaking | jij and je as the everyday you in the Netherlands, used with most adults including colleagues; u for older strangers, officials and formal letters; u used more widely in Flanders
 ```
 
-### A2 (40 concepts)
+### A2 (46 concepts)
 
 ```concepts
 verb-final-subordinate-clauses | Verb at the end in subordinate clauses | grammar | A2 | verb-second, coordinating-conjunctions | cando.a2.grammar, cando.a2.writing | omdat, dat, als and of send the finite verb to the end; a fronted subordinate clause takes the first position so the main-clause verb follows it; want keeps main-clause order
@@ -836,9 +931,15 @@ polite-requests | Polite requests | register | A2 | zou-politeness-forms, u-vs-j
 informal-messages | Informal messages | register | A2 | u-vs-jij, simple-online-posts | cando.a2.writing, cando.a2.online | Chats and notes to friends: openings, closings and common abbreviations
 softening-even-maar-eens | Softening with even, maar and eens | register | A2 | imperative | cando.a2.interaction, cando.a2.listening | The particles even, maar and eens that make requests and instructions friendly, before the full particle system at B1
 flemish-everyday-recognition | Everyday Belgian Dutch words | register | A2 | greetings-politeness, food-drink-vocab | cando.a2.listening, cando.a2.reading | Recognising frequent Belgian Dutch words and greetings that differ from Netherlands usage, all accepted in answers; Belgian Dutch is a standard variety, not an error
+posture-verbs-staan-liggen-zitten | Position verbs for location | grammar | A2 | zijn-and-hebben, basic-prepositions | cando.a2.grammar, cando.a2.speaking | staan, liggen, zitten and hangen where English says be for where things are: upright things staan, flat things liggen, things inside or held in place zitten; zijn is possible but often less natural; the choice follows shape and position and is learnt with common objects
+adverbs-and-degree-words | Adverbs and degree words | grammar | A2 | common-adjectives, verb-second | cando.a2.grammar, cando.a2.writing | Most adjectives serve unchanged as adverbs, with no ending like English -ly; the degree words heel, erg, best, nogal, vrij, te and zo; frequency words altijd, vaak, soms and nooit after the finite verb, or first with inversion
+quantifiers-and-measure-phrases | Quantifiers and measure phrases | grammar | A2 | plurals-en-and-s, numbers-time | cando.a2.grammar, cando.a2.vocabulary | veel, weinig, meer, minder, genoeg, een paar, alle, alles, allemaal, elk and ieder; measure words straight before the noun with no van, and many measure, weight and money words left singular after a number
+nog-al-pas-and-negative-words | al, nog, pas and negative words | grammar | A2 | niet-vs-geen | cando.a2.grammar, cando.a2.interaction | nooit, niemand, niets, nergens and geen ... meer; the pairs al and nog niet, nog and niet meer, nog geen and geen ... meer; pas for only just or not until; ook niet and ook geen for neither; one negative word per clause, with no double negation in the standard
+verb-spelling-d-and-t | Spelling d and t in verb forms | grammar | A2 | present-tense-endings, jij-inversion-drops-t, imperfect-weak-verbs, participle-types | cando.a2.grammar, cando.a2.writing | Stems ending in d still take -t in the present (wordt, vindt) except after inverted jij; participles end in -d or -t by the 't kofschip rule; present and participle forms that sound alike are told apart by testing with a verb whose forms differ
+confusable-verbs | Confusable verbs | vocabulary | A2 | common-verbs, posture-verbs-staan-liggen-zitten | cando.a2.vocabulary | kennen and weten (people and places vs facts), leren for both learn and teach, liggen and leggen, zitten and zetten, staan and zetten or stellen (being in a position vs putting), brengen, halen and nemen, and gaan and komen as the speaker sees the movement
 ```
 
-### B1 (41 concepts)
+### B1 (44 concepts)
 
 ```concepts
 relative-clauses-die-dat | Relative clauses | grammar | B1 | verb-final-subordinate-clauses, pronoun-reference-by-gender | cando.b1.grammar, cando.b1.writing | die for de-words and plurals, dat for het-words, wat after alles, iets and niets, waar for places, and the verb at the end
@@ -882,9 +983,12 @@ informal-go-between | Informal go-between | phrasing | B1 | relaying-the-main-po
 formal-register | Formal register | register | B1 | u-vs-jij, polite-requests | cando.b1.writing, cando.b1.interaction | Formal emails and letters: Geachte, u throughout, set closings, and the plainer style Dutch institutions now prefer
 spoken-vs-written-dutch | Spoken and written Dutch | register | B1 | possessives-and-reduced-forms, imperfect-strong-verbs | cando.b1.listening, cando.b1.writing | What speech does that writing avoids: reduced pronouns, possessive constructions with z'n and d'r after a name, dropped -n, and spoken forms such as hun as a subject, which natives use but which are stigmatised; recognised, not taught for production
 belgian-dutch-features | Belgian Dutch features | register | B1 | flemish-everyday-recognition, pronoun-reference-by-gender | cando.b1.listening, cando.b1.reading | The accepted features of standard Belgian Dutch: lexis, softer g, voiced v and z, kept final n, wider u, and verb-cluster order preferences
+possessive-pronouns-van-mij | Possessive pronouns and van | grammar | B1 | possessives-and-reduced-forms, demonstratives-deze-die-dit-dat | cando.b1.grammar, cando.b1.speaking | die van mij and dat van jou as the everyday spoken possessive pronouns, de mijne and het mijne mainly in writing; van for possession with nouns, -s after a name in writing, and the spoken name plus z'n or d'r recognised
+perfect-vs-simple-past | Perfect or simple past | grammar | B1 | perfect-tense-hebben-zijn, imperfect-weak-verbs, imperfect-strong-verbs | cando.b1.grammar, cando.b1.speaking, cando.b1.writing | The perfect to report a completed event or open a story, the simple past for the chain of events and background once a story is running, for past habits and states, and as the usual past of zijn, hebben and the modals; not an aspect contrast like the English progressive or the Romance imperfect
+reported-statements | Reporting statements | grammar | B1 | verb-final-subordinate-clauses, indirect-questions | cando.b1.grammar, cando.b1.mediation | zeggen dat, vertellen dat and other reporting verbs with the verb at the end of the dat-clause; the shift of pronouns, possessives and time and place words; a tense shift that is optional in speech; inversion of the reporting verb after a direct quotation
 ```
 
-### B2 (35 concepts)
+### B2 (36 concepts)
 
 ```concepts
 passive-tenses-and-modals | More passives | grammar | B2 | passive-worden, verb-clusters | cando.b2.grammar, cando.b2.reading | The perfect passive with zijn and a participle (no geworden needed in most uses), the passive with modals, and the state reading of is plus participle
@@ -922,6 +1026,7 @@ verb-noun-collocations | Verb-noun collocations | phrasing | B2 | prepositional-
 professional-writing-register | Professional writing | register | B2 | formal-register, nominalisation | cando.b2.writing | Reports, applications and work emails in the plain, direct style Dutch and Belgian workplaces expect
 everyday-colloquial-dutch | Everyday colloquial Dutch | register | B2 | spoken-vs-written-dutch, connected-speech-reductions | cando.b2.listening | Colloquial features of the standard heard in films and conversation: reduced forms, tags, English insertions and casual word order
 tussentaal-recognition | Flemish tussentaal | register | B2 | belgian-dutch-features | cando.b2.listening | Recognising the informal Flemish in-between variety heard in Flemish series and conversation (ge and gij, the -ke diminutive, article and adjective forms); recognition only, never required in production
+future-perfect | Future perfect | grammar | B2 | zullen-offers-and-future, perfect-tense-hebben-zijn, epistemic-modals | cando.b2.grammar, cando.b2.reading | zullen with hebben or zijn and a participle for what will be done by a given time, mostly in writing; the plain perfect with a time word for the same meaning in speech; zal wel with a past participle and hebben or zijn for a guess about the past
 ```
 
 ### C1 (27 concepts)

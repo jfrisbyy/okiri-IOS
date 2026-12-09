@@ -4,7 +4,17 @@
 code. It follows the structure of `can-do.md` §3 and cites only the can-do ids of
 `can-do.md` §1.
 
-**What this is.** The complete A1–C2 concept map for learners of English: 233 concepts,
+**Changes, 2026-12-09** (stage 1, map completeness, `docs/languages/STANDARD.md` §3). Added the
+`## Completeness checklist` section with its coverage block, and 11 concepts for learner
+difficulties or universal domains that had none (233 → 244 concepts; ids of existing concepts
+unchanged): A2 grammar `all-every-each`, `questions-ending-in-prepositions`,
+`capitals-and-punctuation`; A2 pronunciation `sibilants-and-affricates`,
+`final-consonant-voicing`; B1 grammar `adjective-order`, `so-neither-responses`,
+`negative-questions-and-answers`, `unaccusative-and-ergative-verbs`, `subject-verb-agreement`;
+B1 vocabulary `confusable-verb-pairs`. Their placements are from my knowledge of the EGP and of
+Swan & Smith [I] and join the EGP check of judgement call 3.
+
+**What this is.** The complete A1–C2 concept map for learners of English: 244 concepts,
 worked backwards from the shared can-do statements to what English needs, not translated from
 the French map. Where the communicative target is the same as in other languages, the shared ids
 of `can-do.md` §2 are reused at their default level. All grammar and pronunciation ids are
@@ -66,8 +76,8 @@ communicative target from the Companion Volume), **can-do §2** (a shared id).
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
 | **In one line** | Gets through simple, predictable exchanges when the other person slows down and helps | Handles routine daily tasks; talks about the past and plans in simple sentences | Independent: travel, work, opinions and stories on familiar topics | Talks with fluent speakers on most topics without strain; follows and builds an argument | Practical fluency: implicit meaning, register, slang, several accents, long complex texts | Understands virtually everything; conveys fine shades of meaning; mediates between texts, people and cultures |
-| **Concepts** | 53 | 41 | 48 | 42 | 32 | 17 |
-| **Counted for level-up** (excluding pronunciation, D8) | 47 | 36 | 44 | 39 | 29 | 15 |
+| **Concepts** | 53 | 46 | 54 | 42 | 32 | 17 |
+| **Counted for level-up** (excluding pronunciation, D8) | 47 | 39 | 50 | 39 | 29 | 15 |
 | **Measured English vocabulary, X-Lex, of the top 5,000 lemmas** (Milton & Alexiou 2009) [V] | <1,500 | 1,500–2,500 | 2,750–3,250 | 3,250–3,750 | 3,750–4,500 | 4,500–5,000 |
 | **Okiri receptive target, cumulative lemmas** (D5 figures kept; §3) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed English, very slow, with visuals and subtitles in English and the native language | Slow, clear speech; graded video; English subtitles | Standard American or British speech at moderate speed on familiar topics | Normal speed: news, podcasts, most films and series in GA or Southern British | Fast, overlapping, informal speech and slang; several accents | Anything: dense debate, literary readings, regional accents, wordplay-heavy comedy |
@@ -76,15 +86,15 @@ communicative target from the Companion Volume), **can-do §2** (a shared id).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 25 | 20 | 23 | 20 | 11 | 3 | 102 |
-| Vocabulary | 15 | 9 | 8 | 7 | 4 | 2 | 45 |
-| Pronunciation | 6 | 5 | 4 | 3 | 3 | 2 | 23 |
+| Grammar | 25 | 23 | 28 | 20 | 11 | 3 | 110 |
+| Vocabulary | 15 | 9 | 9 | 7 | 4 | 2 | 46 |
+| Pronunciation | 6 | 7 | 4 | 3 | 3 | 2 | 25 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
 | Register | 2 | 2 | 2 | 2 | 5 | 3 | 16 |
-| **All concepts** | **53** | **41** | **48** | **42** | **32** | **17** | **233** |
-| **Counted for level-up** (excluding pronunciation, D8) | 47 | 36 | 44 | 39 | 29 | 15 | 210 |
+| **All concepts** | **53** | **46** | **54** | **42** | **32** | **17** | **244** |
+| **Counted for level-up** (excluding pronunciation, D8) | 47 | 39 | 50 | 39 | 29 | 15 | 219 |
 
-By category: grammar 102, vocabulary 45, pronunciation 23, phrasing 47, register 16. The level-up rule counts every concept except pronunciation (owner
+By category: grammar 110, vocabulary 46, pronunciation 25, phrasing 47, register 16. The level-up rule counts every concept except pronunciation (owner
 decision D8 in `curriculum-map.md`). English is grammar-heavy at A1–B2 because the English
 Grammar Profile places most of the tense-aspect system there, and pronunciation-heavy at A1–B1
 because the five native-language groups share several hard contrasts (§4) *(judgement)*.
@@ -180,10 +190,10 @@ replaces the French `tu-vs-vous`: English has one *you*, and its politeness is l
 
 Serves `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (41)**
-- Grammar (20): `past-simple-be-and-regular`, `past-simple-irregular`, `past-simple-questions-negatives`, `past-continuous`, `present-simple-vs-continuous`, `stative-verbs`, `going-to-future`, `future-arrangements-present-continuous`, `will-future-offers-decisions`, `present-perfect-experience`, `comparatives-superlatives`, `adverbs-of-frequency`, `adverbs-of-manner`, `quantifiers-much-many-a-lot`, `some-any-no-compounds`, `obligation-and-advice-modals`, `would-like-and-could`, `verb-patterns-to-and-ing`, `possessive-pronouns`, `prepositions-of-movement`.
+**Concepts (46)**
+- Grammar (23): `past-simple-be-and-regular`, `past-simple-irregular`, `past-simple-questions-negatives`, `past-continuous`, `present-simple-vs-continuous`, `stative-verbs`, `going-to-future`, `future-arrangements-present-continuous`, `will-future-offers-decisions`, `present-perfect-experience`, `comparatives-superlatives`, `adverbs-of-frequency`, `adverbs-of-manner`, `quantifiers-much-many-a-lot`, `some-any-no-compounds`, `obligation-and-advice-modals`, `would-like-and-could`, `verb-patterns-to-and-ing`, `possessive-pronouns`, `prepositions-of-movement`, `all-every-each`, `questions-ending-in-prepositions`, `capitals-and-punctuation`.
 - Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `common-phrasal-verbs`.
-- Pronunciation (5): `ed-ending-pronunciation`, `consonant-clusters-no-added-vowel`, `labial-and-h-contrasts`, `schwa-and-weak-forms`, `sentence-stress-and-rhythm`.
+- Pronunciation (7): `ed-ending-pronunciation`, `consonant-clusters-no-added-vowel`, `labial-and-h-contrasts`, `schwa-and-weak-forms`, `sentence-stress-and-rhythm`, `sibilants-and-affricates`, `final-consonant-voicing`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
 - Register (2): `polite-requests`, `informal-messages`.
 
@@ -209,6 +219,9 @@ Serves `cando.a2.*` (`can-do.md` §1, A2).
 | `verb-patterns-to-and-ing` | grammar | The common verbs followed by *to* and those followed by *-ing*, and *to* for purpose | `present-simple` | EGP [I] |
 | `possessive-pronouns` | grammar | The independent possessive forms and the question word *whose* | `possessive-determiners` | EGP [I] |
 | `prepositions-of-movement` | grammar | Direction and path prepositions for routes, directions and travel | `prepositions-of-place` | EGP [I] |
+| `all-every-each` | grammar | every and each with a singular noun and verb, all with plural and uncountable nouns, each for individuals vs every for the whole group, and all vs whole | `countable-uncountable-some-any`, `third-person-s` | EGP; LE es, pt, fr, zh [I] |
+| `questions-ending-in-prepositions` | grammar | A preposition left at the end of a wh-question in normal speech and writing, where the five native languages put it before the question word | `wh-questions`, `prepositions-of-place` | PEU; LE es, pt, fr [I] |
+| `capitals-and-punctuation` | grammar | Capitals for I, nationalities, languages, days and months; the apostrophe for possession and contraction only, never for plurals; quotation marks and the decimal point and thousands comma | `days-months-seasons`, `possessive-s` | PEU; LE es, pt, fr [I] |
 | `shopping-money-vocab` | vocabulary | Shops, payment, sizes, receipts, returns and discounts | `numbers-time` | EVP A2 [I] |
 | `travel-transport-vocab` | vocabulary | Tickets, timetables, stations, airports and hotels, with American and British variants | `places-town-vocab` | EVP A2 [I] |
 | `health-vocab` | vocabulary | Symptoms, the doctor and the pharmacy | `body-vocab` | EVP A2 [I] |
@@ -223,6 +236,8 @@ Serves `cando.a2.*` (`can-do.md` §1, A2).
 | `labial-and-h-contrasts` | pronunciation | The v-w and b-v contrasts and a breathy *h* distinct from both silence and a velar or uvular fricative | — | LE es, pt, hi, fr [I] |
 | `schwa-and-weak-forms` | pronunciation | The reduced vowel in unstressed syllables and the weak forms of articles, auxiliaries, prepositions and pronouns | `word-stress` | Celce; Roach [I] |
 | `sentence-stress-and-rhythm` | pronunciation | Content words stressed, function words reduced, and the stress-based rhythm that follows | `word-stress`, `schwa-and-weak-forms` | Celce; Roach [I] |
+| `sibilants-and-affricates` | pronunciation | The s-z, s-sh, sh-ch and j-y contrasts, and a voiced z kept distinct from s | `s-ending-pronunciation` | LE es, pt, hi, zh; LFC [I] |
+| `final-consonant-voicing` | pronunciation | Voiced vs voiceless final consonants, and the longer vowel before a voiced one that carries much of the difference | `consonant-clusters-no-added-vowel` | Celce; LE es, pt, zh; LFC [I] |
 | `everyday-connectors` | phrasing | Joining simple sentences with the core coordinators and *because*, *so*, *then*, *when* | `svo-word-order` | CEFR; can-do §2 |
 | `invitations-and-arrangements` | phrasing | Inviting, accepting, declining with a reason, suggesting, and fixing a time and place | `would-like-and-could`, `future-arrangements-present-continuous`, `will-future-offers-decisions` | CEFR; can-do §2 |
 | `online-transactions` | phrasing | Booking, ordering, account forms and simple delivery problems | `everyday-transactions`, `would-like-and-could` | CEFR; can-do §2 |
@@ -244,9 +259,9 @@ here because listening at A2 depends on them.
 
 Serves `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (48)**
-- Grammar (23): `present-perfect-vs-past-simple`, `present-perfect-for-since-just-yet`, `present-perfect-continuous`, `past-perfect`, `used-to-past-habits`, `future-forms-compared`, `zero-and-first-conditional`, `second-conditional`, `passive-present-past`, `defining-relative-clauses`, `reported-statements`, `indirect-questions`, `reported-questions-requests`, `subject-object-questions`, `question-tags`, `modals-of-deduction-present`, `gerunds-and-infinitives-extended`, `articles-specific-generic`, `phrasal-verb-word-order`, `so-such-too-enough`, `ed-ing-adjectives`, `reflexive-pronouns-and-each-other`, `quantifiers-both-either-neither`.
-- Vocabulary (8): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `phrasal-verbs-by-particle`, `dependent-prepositions`, `us-uk-spelling-and-vocabulary`.
+**Concepts (54)**
+- Grammar (28): `present-perfect-vs-past-simple`, `present-perfect-for-since-just-yet`, `present-perfect-continuous`, `past-perfect`, `used-to-past-habits`, `future-forms-compared`, `zero-and-first-conditional`, `second-conditional`, `passive-present-past`, `defining-relative-clauses`, `reported-statements`, `indirect-questions`, `reported-questions-requests`, `subject-object-questions`, `question-tags`, `modals-of-deduction-present`, `gerunds-and-infinitives-extended`, `articles-specific-generic`, `phrasal-verb-word-order`, `so-such-too-enough`, `ed-ing-adjectives`, `reflexive-pronouns-and-each-other`, `quantifiers-both-either-neither`, `adjective-order`, `so-neither-responses`, `negative-questions-and-answers`, `unaccusative-and-ergative-verbs`, `subject-verb-agreement`.
+- Vocabulary (9): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `phrasal-verbs-by-particle`, `dependent-prepositions`, `us-uk-spelling-and-vocabulary`, `confusable-verb-pairs`.
 - Pronunciation (4): `rhotic-r-and-flap-t`, `linking-and-connected-speech`, `intonation-questions-lists-tags`, `compound-and-phrasal-verb-stress`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (2): `formal-register`, `indirectness-and-softening`.
@@ -276,6 +291,11 @@ Serves `cando.b1.*` (`can-do.md` §1, B1).
 | `ed-ing-adjectives` | grammar | Participle adjectives: the *-ed* form for the person who feels, the *-ing* form for the cause | `adjective-before-noun` | EGP; LE es, pt, fr [I] |
 | `reflexive-pronouns-and-each-other` | grammar | Reflexive forms, *by* plus reflexive, reflexive vs *each other*, and verbs that are reflexive in Romance languages but not in English | `subject-object-pronouns` | EGP; LE es, pt, fr [I] |
 | `quantifiers-both-either-neither` | grammar | Quantifiers for two and for more than two, and their agreement with the verb | `quantifiers-much-many-a-lot` | EGP [I] |
+| `adjective-order` | grammar | The usual order of opinion, size, age, shape, colour, origin, material and purpose before a noun, and commas between adjectives of the same kind | `adjective-before-noun`, `common-adjectives` | EGP; PEU [I] |
+| `so-neither-responses` | grammar | Agreeing with so or neither plus auxiliary plus subject, too and either at the end, and the informal me too and me neither | `short-answers` | EGP; LE all five [I] |
+| `negative-questions-and-answers` | grammar | Negative yes/no questions for surprise and confirmation, and answering by the facts (yes for a positive fact) rather than by agreement with the question | `do-support-questions-negation`, `short-answers` | PEU; LE zh, hi [I] |
+| `unaccusative-and-ergative-verbs` | grammar | Verbs of happening, appearing and changing state that take no passive, and verbs such as open, break and increase used both with and without an object | `passive-present-past` | PEU; LE zh, es [I] |
+| `subject-verb-agreement` | grammar | Agreement across a long subject, with everyone and each, with uncountable nouns ending in -s, with plural-only nouns, and with collective nouns (usually singular in American English, either in British) | `third-person-s`, `countable-uncountable-some-any` | PEU; H&F; Quirk et al. [I] |
 | `work-and-study-vocab` | vocabulary | Workplaces, applications, schools and university, with American and British education terms | `jobs-vocab` | EVP B1 [I] |
 | `technology-internet-vocab` | vocabulary | Devices, apps, accounts and online actions | — | EVP B1 [I] |
 | `housing-vocab` | vocabulary | Renting, buying, repairs and neighbours, with American and British variants | `home-vocab` | EVP B1 [I] |
@@ -284,6 +304,7 @@ Serves `cando.b1.*` (`can-do.md` §1, B1).
 | `phrasal-verbs-by-particle` | vocabulary | Phrasal verbs grouped by what the particle adds (completion, continuation, separation, increase) | `common-phrasal-verbs` | EVP B1; PEU [I] |
 | `dependent-prepositions` | vocabulary | The prepositions that frequent adjectives, verbs and nouns require, learned as chunks | `prepositions-of-place` | EVP B1; PEU [I] |
 | `us-uk-spelling-and-vocabulary` | vocabulary | The regular spelling differences and the common word pairs, produced in American English and recognised in both | `spelling-sound-mismatch` | PEU; variety policy [I] |
+| `confusable-verb-pairs` | vocabulary | Verb pairs learners merge: make vs do, say vs tell, bring vs take, borrow vs lend, look, see and watch, hear vs listen, speak vs talk, rob vs steal, rise vs raise, lie vs lay | `common-verbs` | PEU; LE all five [I] |
 | `rhotic-r-and-flap-t` | pronunciation | The approximant *r* pronounced after vowels (General American), the flapped *t* between vowels, and dark *l* | `consonant-clusters-no-added-vowel` | Wells; Celce [I] |
 | `linking-and-connected-speech` | pronunciation | Consonant-to-vowel linking, linking *r* and the glides that join vowels | `sentence-stress-and-rhythm` | Celce; Roach [I] |
 | `intonation-questions-lists-tags` | pronunciation | Falls on question-word questions and statements, rises on yes/no questions and lists, and rising vs falling tags | `question-tags`, `sentence-stress-and-rhythm` | Celce; Roach [I] |
@@ -774,8 +795,8 @@ hypothesis about frequent errors to check against learner data once it exists.
 5. **No `question-intonation` at A1.** English intonation of questions is taught at B1 with lists
    and tags.
 6. **The *th* sounds taught at A1 but weighted low** in the pronunciation score (LFC; §4).
-7. **Pronunciation concept count.** 233 concepts include 23 pronunciation concepts, which
-   do not count for level-up (D8). If D8 changes, A1 and A2 grow by 6 and 5 counted concepts.
+7. **Pronunciation concept count.** 244 concepts include 25 pronunciation concepts, which
+   do not count for level-up (D8). If D8 changes, A1 and A2 grow by 6 and 7 counted concepts.
 8. **Vocabulary targets kept at the French D5 figures** although English X-Lex figures are higher
    at A2–C1 (§4).
 9. **Stress-based rhythm, not "stress-timing"** on teaching cards (§4).
@@ -856,10 +877,95 @@ hypothesis about frequent errors to check against learner data once it exists.
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4: every universal domain of §3.3, the one
+shared id this map leaves out, and every concept that is neither a shared id nor named in a
+domain row (`specific`). Shared ids present in the map need no row. Domain placements and notes
+are from the concept tables above and carry the same evidence: [I] unless stated. Four domains
+start above their latest level and say why (`late:`); one domain (`g-case-system`) is `n/a`.
+
+```coverage
+g-nominal-classification | countable-uncountable-some-any, subject-object-pronouns | No grammatical gender or noun class [I]; the classification that matters is countable vs uncountable, and he/she/it chosen by the referent, not by the noun
+g-determiners-definiteness | articles-a-an-the, zero-article-generic, articles-specific-generic, article-nuance-advanced | Indefinite, definite and zero article; a spiral concept to C1 because zh and hi have no articles (§5) [I]
+g-number | plural-s-and-irregular-plurals, countable-uncountable-some-any, subject-verb-agreement | Plural -s with irregular plurals, plural after numerals above one; agreement with collective and plural-only nouns at B1 [I]
+g-personal-reference | subject-object-pronouns, obligatory-subject-dummy-it, reflexive-pronouns-and-each-other | No pro-drop: every finite clause needs a subject, including empty it [I]; pronoun case (I/me) lives here
+g-present-nonpast | present-simple, third-person-s, present-continuous, present-simple-vs-continuous, stative-verbs | Simple and continuous present; the only person ending is third-singular -s [I]
+g-core-irregular-verbs | be-forms, have-for-possession, do-support-questions-negation, can-ability, past-simple-irregular | be, have, do (also as auxiliary), can; has, does, goes in third-person-s; irregular pasts at A2 [I]
+g-copula-existential | be-forms, there-is-there-are | be for identity, description and location; there is/are for existence [I]
+g-possession | possessive-determiners, possessive-s, have-for-possession, possessive-pronouns | Possessive determiners chosen by the owner, 's on the owner noun, have for possession [I]
+g-negation-basic | be-questions-negatives, do-support-questions-negation, short-answers | not after be and auxiliaries, do-support elsewhere [I]
+g-questions-basic | be-questions-negatives, do-support-questions-negation, wh-questions, short-answers, questions-ending-in-prepositions | Questions by subject-auxiliary inversion and do-support, not by intonation alone [I]
+g-modification-basic | adjective-before-noun, common-adjectives, ed-ing-adjectives, adjective-order | Invariable adjectives before the noun or after be; order of several adjectives at B1 [I]
+g-space-basic | prepositions-of-place, prepositions-of-movement | Prepositions for place and path; no case [I]
+g-modality-basic | can-ability, would-like-and-could, obligation-and-advice-modals | Modal auxiliaries take the bare infinitive, no -s and no do [I]
+g-future-near | going-to-future, future-arrangements-present-continuous, will-future-offers-decisions | late: be going to sits at A2 with the past simple (A1 placement note, judgement call 4); A1 plans are served by present-tense chunks in everyday-transactions and simple-online-posts (judgement)
+g-past-core | past-simple-be-and-regular, past-simple-irregular, past-simple-questions-negatives, present-perfect-experience, present-perfect-vs-past-simple | Past simple for finished events; the present perfect is a separate, persistent difficulty (§5) [I]
+g-past-aspect | past-continuous, used-to-past-habits, would-for-past-habits, past-perfect-continuous | Background vs event by the past continuous; habitual past by used to and would [I]
+g-future-simple | will-future-offers-decisions, future-forms-compared | will, contrasted with going to and the present forms at B1 [I]
+g-object-reference | subject-object-pronouns, phrasal-verb-word-order | Object pronoun forms (A1) and their place inside phrasal verbs (B1); no object agreement [I]
+g-reflexive-middle | reflexive-pronouns-and-each-other, unaccusative-and-ergative-verbs | late: English reflexives are few and mostly emphatic, so they wait for B1 (EGP placement to verify, judgement call 3); middle and two-way verbs (a passive over-used for happen-type verbs) are a B1 point [I]
+g-imperative | imperatives, polite-requests | Base-form imperative with don't and let's; softening at A2 [I]
+g-comparison | comparatives-superlatives | -er/-est vs more/most, as … as [I]
+g-adverbs | adverbs-of-frequency, adverbs-of-manner | -ly formation and mid vs end position [I]
+g-time-relations | present-continuous, present-perfect-experience, present-perfect-for-since-just-yet, present-perfect-continuous | In progress with the continuous; for, since, just with the present perfect, not the present simple (§5) [I]
+g-deixis | demonstratives-this-that | this/that, these/those [I]
+g-quantity | countable-uncountable-some-any, quantifiers-much-many-a-lot, all-every-each, quantifiers-both-either-neither, so-such-too-enough | Quantifiers chosen by countability and number [I]
+g-relative-basic | defining-relative-clauses | late: defining relatives with who, which and that are placed at B1 following the EGP as recalled [I] (verify against the online EGP, judgement call 3)
+g-necessity-obligation | obligation-and-advice-modals, semi-modals-and-modal-nuance | have to, must, need, should; be to and had better at C1 [I]
+g-word-order-clauses | svo-word-order, adverbs-of-frequency, indirect-questions, fronting-and-end-weight, inversion-negative-adverbials | Fixed SVO in main and subordinate clauses; inversion only in questions and marked formal patterns; statement order in indirect questions [I]
+g-case-system | n/a | English has no case morphology on nouns; possessive 's is a phrase-level clitic (g-possession) and pronoun case is in g-personal-reference [I]
+g-conditional-hypothesis | zero-and-first-conditional, second-conditional | Real conditions with the present in the if-clause; unreal present with past form and would [I]
+g-mood-intro | second-conditional, wish-and-if-only | English irrealis is marked mainly by a backshifted past form (were in every person) rather than a separate mood; its first trigger is the second conditional [I]
+g-mood-full | wish-and-if-only, unreal-past-would-rather, mandative-subjunctive, inverted-conditionals | The unreal past after wish, would rather, it's time, and the base-form mandative subjunctive at C1 [I]
+g-anteriority-past | past-perfect, past-perfect-continuous | had plus past participle [I]
+g-pronoun-system-extended | possessive-pronouns, demonstratives-this-that, subject-object-questions, reflexive-pronouns-and-each-other, some-any-no-compounds | Independent possessives, demonstrative and interrogative pronouns; English has no adverbial pronouns like French en/y [I]
+g-relative-extended | non-defining-relative-clauses, relative-clauses-with-prepositions | late: non-defining relatives and preposition placement are placed at B2 following the EGP as recalled [I]; at B1 English relatives with where and whose are already in defining-relative-clauses (verify, judgement call 3)
+g-nonfinite-basic | verb-patterns-to-and-ing, gerunds-and-infinitives-extended | to-infinitive vs -ing complements and bare infinitive after make and let [I]
+g-reported-speech-basic | reported-statements, indirect-questions | say vs tell and backshift [I]
+g-negation-extended | some-any-no-compounds, quantifiers-both-either-neither, so-neither-responses, negative-questions-and-answers | Single negation with any/no forms, neither/nor, so/neither responses, and answering negative questions by the facts [I]
+g-passive | passive-present-past, passive-all-forms, impersonal-passive-reporting, unaccusative-and-ergative-verbs | be or get plus past participle, and the verbs that take no passive [I]
+g-counterfactual-past | third-conditional, mixed-conditionals, past-modals-regret-criticism, wish-and-if-only | Past perfect in the if-clause, would have in the result [I]
+g-reported-speech-full | reported-questions-requests, reporting-verbs | Reported questions with statement order, reporting verbs with their patterns [I]
+g-future-anteriority | zero-and-first-conditional, future-continuous-and-perfect, future-in-the-past | Present tense after when and if for future time (in zero-and-first-conditional, B1); future perfect at B2 [I]
+g-causative | gerunds-and-infinitives-extended, causative-have-get | make and let plus bare infinitive (B1), have and get plus object plus participle (B2) [I]
+g-information-structure | cleft-sentences, fronting-and-end-weight | it-clefts, what-clefts, fronting and end weight [I]
+g-nonfinite-advanced | participle-clauses, reduced-and-absolute-clauses | Participle and verbless clauses [I]
+g-indefinites | some-any-no-compounds, all-every-each, quantifiers-both-either-neither | some-/any-/no-/every- compounds and distributives [I]
+g-literary-forms | inversion-negative-adverbials, literary-and-archaic-grammar | English has no separate literary tense [I]; formal inversion is met at C1 and older forms (thou, -eth, formulaic subjunctives) are recognition at C2
+g-sequence-of-tenses | reported-statements, future-in-the-past | Backshift in reported speech (B1) and future in the past (B2) [I]
+g-formal-syntax | inversion-negative-adverbials, inverted-conditionals, reduced-and-absolute-clauses, mandative-subjunctive | Formal inversion, if-less conditionals, absolute clauses [I]
+g-aspectual-periphrases | used-to-past-habits, be-used-to-get-used-to, future-in-the-past, semi-modals-and-modal-nuance | used to, be/get used to, be about to, be bound to and similar periphrases [I]
+g-nominal-style | complex-noun-phrases, nominalisation | Nominalisation and heavy noun phrases at C1 [I]
+p-segmental-inventory | th-sounds, vowel-length-and-quality, labial-and-h-contrasts, sibilants-and-affricates, final-consonant-voicing, consonant-clusters-no-added-vowel, rhotic-r-and-flap-t | The contrasts the five native groups merge (§4, §5) [I]
+p-sound-spelling | spelling-sound-mismatch, s-ending-pronunciation, ed-ending-pronunciation | Deep orthography; the -s and -ed endings [I]
+p-alphabet-script | alphabet-and-spelling-aloud, capitals-and-punctuation | Latin alphabet; letter names, capitals and punctuation conventions [I]
+p-prosody-word | word-stress, compound-and-phrasal-verb-stress, stress-shift-in-word-families | Lexical stress; no tone [I]
+p-intonation | intonation-questions-lists-tags, contrastive-and-emphatic-stress, expressive-intonation | Taught at B1 with lists and tags (shared question-intonation not used, see below) [I]
+p-connected-speech | schwa-and-weak-forms, sentence-stress-and-rhythm, linking-and-connected-speech, elision-and-assimilation, fast-speech-reduction | Weak forms, linking, elision, assimilation, glottal stop [I]
+p-varieties | major-varieties-recognition, regional-accents | GA and Southern British first, other varieties including Indian English [I]
+r-address-system | greetings-politeness, titles-and-first-names | One you; address by titles, names and softening words [I]
+r-spoken-vs-written | informal-messages, spoken-fillers, formal-register | Contractions, fillers and informal writing vs formal letters [I]
+r-register-levels | polite-requests, indirectness-and-softening, formal-register, phrasal-vs-latinate-register, register-switching | Formality through vocabulary choice (phrasal vs Latinate) and softening, not pronoun choice [I]
+r-informal-and-youth | colloquial-and-slang-vocab, strong-language-awareness, online-tone-and-register | Slang and taboo for recognition [I]
+v-variety-and-borrowing | us-uk-spelling-and-vocabulary, world-englishes-awareness, word-building | American vs British vocabulary and spelling; world Englishes; English borrows freely, so loanwords are taught as ordinary vocabulary and neologisms through word-building [I]
+v-confusable-verbs | confusable-verb-pairs, false-friends, verb-noun-collocations | make/do, say/tell, bring/take and similar pairs; false friends per native language [I]
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, institutional-and-diplomatic-register | Forms and offices (B1), public life (B2), official and diplomatic English (C2) [I]
+shared:question-intonation | n/a | English marks yes/no questions with inversion and do-support, not intonation alone; question intonation is taught at B1 in intonation-questions-lists-tags (A1 placement note, judgement call 5) [I]
+specific | in-on-at-time, dependent-prepositions | English preposition choice for time and after verbs, nouns and adjectives: lexical, no case [I]
+specific | common-phrasal-verbs, phrasal-verbs-by-particle, phrasal-verbs-idiomatic | Phrasal verbs as vocabulary across A2–B2; their word order is in g-object-reference [I]
+specific | question-tags | Auxiliary-matching tags with reversed polarity, an English-specific checking device (hi invariant tag, §5) [I]
+specific | modals-of-deduction-present, past-modals-deduction, distancing-and-tentative-forms | Epistemic modals and past forms used for distance, beyond the basic modality domain [I]
+specific | verb-patterns-meaning-change, ellipsis-and-substitution | Verbs whose meaning changes with -ing or to; ellipsis with auxiliaries and substitution with so, not, one [I]
+specific | marked-syntax-for-effect, contested-usage | C2 stylistic word order and the prescriptive-usage debates English readers notice (judgement) [I]
+```
+
+---
+
 ## Implementation list
 
-One `concepts` block per level, in the seven-field format of `can-do.md` §4. Totals: 233
-concepts (grammar 102, vocabulary 45, pronunciation 23, phrasing 47, register 16). This is a per-language bundle loaded by language code (`lingala-pilot.md`
+One `concepts` block per level, in the seven-field format of `can-do.md` §4. Totals: 244
+concepts (grammar 110, vocabulary 46, pronunciation 25, phrasing 47, register 16). This is a per-language bundle loaded by language code (`lingala-pilot.md`
 §2.1), not an addition to the French `ConceptTaxonomy.swift`. Descriptions drop the italics used
 in the tables above.
 
@@ -921,7 +1027,7 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 titles-and-first-names | One you: titles and first names | register | A1 | greetings-politeness | cando.a1.interaction, cando.a1.online | English has one you: politeness comes from titles with surnames, first-name use and softening words, not from a pronoun choice
 ```
 
-### A2 (41 concepts)
+### A2 (46 concepts)
 
 ```concepts
 past-simple-be-and-regular | Past simple: was, were and -ed | grammar | A2 | be-forms, present-simple | cando.a2.grammar, cando.a2.speaking | was/were and the regular -ed past with its spelling rules, for finished events and states
@@ -944,6 +1050,9 @@ would-like-and-could | would like, could and may in requests | grammar | A2 | ca
 verb-patterns-to-and-ing | Verb plus to or -ing | grammar | A2 | present-simple | cando.a2.grammar | The common verbs followed by to and those followed by -ing, and to for purpose
 possessive-pronouns | Possessive pronouns and whose | grammar | A2 | possessive-determiners | cando.a2.grammar | The independent possessive forms and the question word whose
 prepositions-of-movement | Prepositions of movement | grammar | A2 | prepositions-of-place | cando.a2.listening, cando.a2.grammar | Direction and path prepositions for routes, directions and travel
+all-every-each | All, every and each | grammar | A2 | countable-uncountable-some-any, third-person-s | cando.a2.grammar | every and each with a singular noun and verb, all with plural and uncountable nouns, each for individuals vs every for the whole group, and all vs whole
+questions-ending-in-prepositions | Questions ending in a preposition | grammar | A2 | wh-questions, prepositions-of-place | cando.a2.interaction, cando.a2.grammar | A preposition left at the end of a wh-question in normal speech and writing, where the five native languages put it before the question word
+capitals-and-punctuation | Capital letters and punctuation | grammar | A2 | days-months-seasons, possessive-s | cando.a2.writing | Capitals for I, nationalities, languages, days and months; the apostrophe for possession and contraction only, never for plurals; quotation marks and the decimal point and thousands comma
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary, cando.a2.reading | Shops, payment, sizes, receipts, returns and discounts
 travel-transport-vocab | Travel and transport | vocabulary | A2 | places-town-vocab | cando.a2.vocabulary, cando.a2.listening | Tickets, timetables, stations, airports and hotels, with American and British variants
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary | Symptoms, the doctor and the pharmacy
@@ -958,6 +1067,8 @@ consonant-clusters-no-added-vowel | Consonant clusters and final consonants | pr
 labial-and-h-contrasts | v, w, b and h | pronunciation | A2 | - | cando.a2.phonology | The v-w and b-v contrasts and a breathy h distinct from both silence and a velar or uvular fricative
 schwa-and-weak-forms | Schwa and weak forms | pronunciation | A2 | word-stress | cando.a2.phonology, cando.a2.listening | The reduced vowel in unstressed syllables and the weak forms of articles, auxiliaries, prepositions and pronouns
 sentence-stress-and-rhythm | Sentence stress and rhythm | pronunciation | A2 | word-stress, schwa-and-weak-forms | cando.a2.phonology | Content words stressed, function words reduced, and the stress-based rhythm that follows
+sibilants-and-affricates | Sibilants and affricates | pronunciation | A2 | s-ending-pronunciation | cando.a2.phonology | The s-z, s-sh, sh-ch and j-y contrasts, and a voiced z kept distinct from s
+final-consonant-voicing | Final voiced and voiceless consonants | pronunciation | A2 | consonant-clusters-no-added-vowel | cando.a2.phonology, cando.a2.listening | Voiced vs voiceless final consonants, and the longer vowel before a voiced one that carries much of the difference
 everyday-connectors | Everyday connectors | phrasing | A2 | svo-word-order | cando.a2.writing, cando.a2.speaking | Joining simple sentences with the core coordinators and because, so, then, when
 invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | would-like-and-could, future-arrangements-present-continuous, will-future-offers-decisions | cando.a2.interaction, cando.a2.online | Inviting, accepting, declining with a reason, suggesting, and fixing a time and place
 online-transactions | Online transactions | phrasing | A2 | everyday-transactions, would-like-and-could | cando.a2.online | Booking, ordering, account forms and simple delivery problems
@@ -967,7 +1078,7 @@ polite-requests | Polite requests | register | A2 | would-like-and-could, greeti
 informal-messages | Informal messages | register | A2 | everyday-connectors | cando.a2.writing, cando.a2.online | Short informal notes, texts and thank-you messages: openings, closings, contractions and common abbreviations
 ```
 
-### B1 (48 concepts)
+### B1 (54 concepts)
 
 ```concepts
 present-perfect-vs-past-simple | Present perfect vs past simple | grammar | B1 | present-perfect-experience, past-simple-irregular | cando.b1.grammar, cando.b1.speaking | Finished time vs time up to now and present relevance; no present perfect with a finished-time adverbial
@@ -993,6 +1104,11 @@ so-such-too-enough | so, such, too, enough | grammar | B1 | adjective-before-nou
 ed-ing-adjectives | -ed vs -ing adjectives | grammar | B1 | adjective-before-noun | cando.b1.grammar, cando.b1.vocabulary | Participle adjectives: the -ed form for the person who feels, the -ing form for the cause
 reflexive-pronouns-and-each-other | Reflexive pronouns and each other | grammar | B1 | subject-object-pronouns | cando.b1.grammar | Reflexive forms, by plus reflexive, reflexive vs each other, and verbs that are reflexive in Romance languages but not in English
 quantifiers-both-either-neither | both, either, neither, each, every, all, none | grammar | B1 | quantifiers-much-many-a-lot | cando.b1.grammar | Quantifiers for two and for more than two, and their agreement with the verb
+adjective-order | Order of several adjectives | grammar | B1 | adjective-before-noun, common-adjectives | cando.b1.grammar, cando.b1.speaking | The usual order of opinion, size, age, shape, colour, origin, material and purpose before a noun, and commas between adjectives of the same kind
+so-neither-responses | So and neither responses | grammar | B1 | short-answers | cando.b1.interaction, cando.b1.grammar | Agreeing with so or neither plus auxiliary plus subject, too and either at the end, and the informal me too and me neither
+negative-questions-and-answers | Negative questions and answering them | grammar | B1 | do-support-questions-negation, short-answers | cando.b1.interaction | Negative yes/no questions for surprise and confirmation, and answering by the facts (yes for a positive fact) rather than by agreement with the question
+unaccusative-and-ergative-verbs | Verbs with no passive and two-way verbs | grammar | B1 | passive-present-past | cando.b1.grammar | Verbs of happening, appearing and changing state that take no passive, and verbs such as open, break and increase used both with and without an object
+subject-verb-agreement | Subject-verb agreement | grammar | B1 | third-person-s, countable-uncountable-some-any | cando.b1.grammar, cando.b1.writing | Agreement across a long subject, with everyone and each, with uncountable nouns ending in -s, with plural-only nouns, and with collective nouns (usually singular in American English, either in British)
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary, cando.b1.reading | Workplaces, applications, schools and university, with American and British education terms
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | - | cando.b1.vocabulary, cando.b1.online | Devices, apps, accounts and online actions
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, buying, repairs and neighbours, with American and British variants
@@ -1001,6 +1117,7 @@ false-friends | False friends | vocabulary | B1 | - | cando.b1.vocabulary | Cogn
 phrasal-verbs-by-particle | Phrasal verbs by particle meaning | vocabulary | B1 | common-phrasal-verbs | cando.b1.vocabulary, cando.b1.listening | Phrasal verbs grouped by what the particle adds (completion, continuation, separation, increase)
 dependent-prepositions | Dependent prepositions | vocabulary | B1 | prepositions-of-place | cando.b1.vocabulary, cando.b1.writing | The prepositions that frequent adjectives, verbs and nouns require, learned as chunks
 us-uk-spelling-and-vocabulary | American and British spelling and words | vocabulary | B1 | spelling-sound-mismatch | cando.b1.vocabulary, cando.b1.reading | The regular spelling differences and the common word pairs, produced in American English and recognised in both
+confusable-verb-pairs | Confusable verb pairs | vocabulary | B1 | common-verbs | cando.b1.vocabulary | Verb pairs learners merge: make vs do, say vs tell, bring vs take, borrow vs lend, look, see and watch, hear vs listen, speak vs talk, rob vs steal, rise vs raise, lie vs lay
 rhotic-r-and-flap-t | American r and the flapped t | pronunciation | B1 | consonant-clusters-no-added-vowel | cando.b1.phonology, cando.b1.listening | The approximant r pronounced after vowels (General American), the flapped t between vowels, and dark l
 linking-and-connected-speech | Linking in connected speech | pronunciation | B1 | sentence-stress-and-rhythm | cando.b1.phonology, cando.b1.listening | Consonant-to-vowel linking, linking r and the glides that join vowels
 intonation-questions-lists-tags | Intonation in questions, lists and tags | pronunciation | B1 | question-tags, sentence-stress-and-rhythm | cando.b1.phonology, cando.b1.interaction | Falls on question-word questions and statements, rises on yes/no questions and lists, and rising vs falling tags

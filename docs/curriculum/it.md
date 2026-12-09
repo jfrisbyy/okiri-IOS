@@ -4,6 +4,17 @@
 code. It follows the structure in `can-do.md` §3 and cites only the can-do ids of
 `can-do.md` §1.
 
+**Changes, 2026-12-09 (completeness check, `docs/languages/STANDARD.md` §3).** Added the
+`## Completeness checklist` section with its coverage block, and 8 concepts for universal domains
+or well-known learner difficulties that had no concept: `r-tap-and-trill` (A1, the r named in
+the en, zh-Hans and pt-BR contrast notes), `voiceless-stops-unaspirated` (A2, named in the en,
+zh-Hans and hi notes), `irregular-noun-gender-and-plural`, `necessity-bisogna-ci-vuole`
+(domain g-necessity-obligation) and `subject-position-and-word-order` (domain
+g-word-order-clauses) at A2, `confusable-verbs` (domain v-confusable-verbs) and
+`verbi-sintagmatici` at B1, `aspectual-periphrases` (domain g-aspectual-periphrases) at C1.
+No id was renamed, removed or re-levelled. All placements and descriptions of the new concepts
+are [I] *(judgement)*. Total 225 → 233.
+
 **Variety taught.** Neo-standard Italian (*italiano neostandard*, Sabatini's *italiano
 dell'uso medio*, Berruto's *neo-standard*): the educated everyday Italian of national media,
 offices and conversation, which accepts a set of features school grammar used to reject
@@ -74,7 +85,7 @@ communicative target taken from the shared layer.
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
 | **In one line** | Simple, predictable exchanges when the other person helps | Routine tasks; past and plans in simple sentences | Independent: travel, work, opinions, stories | Talks with fluent speakers without strain; follows and builds an argument | Practical fluency: register, implicit meaning, regional and colloquial speech | Understands virtually everything; fine shades of meaning; mediates across varieties and cultures |
-| **Concepts** | 51 | 41 | 45 | 39 | 32 | 17 |
+| **Concepts** | 52 | 45 | 47 | 39 | 33 | 17 |
 | **Okiri receptive target, cumulative lemmas** (D5 method) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Frequency layer** (NVdB, §3) | core of the fondamentale | rest of the fondamentale | fondamentale plus first alto uso | full vocabulario di base (~7,000) less some alta disponibilità | beyond the base vocabulary (SUBTLEX-IT 8k) | literary and specialised |
 | **Feed media** | Learner-directed, very slow, visuals, Italian and native-language subtitles | Slow and clear, Italian subtitles | Standard speech at moderate speed on familiar topics | Normal speed: news, most films (regional accents present) | Fast, overlapping, colloquial and regional speech | Anything, including dialect-coloured speech and literary readings |
@@ -83,15 +94,15 @@ communicative target taken from the shared layer.
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 22 | 22 | 24 | 18 | 10 | 3 | 99 |
-| Vocabulary | 15 | 9 | 6 | 7 | 6 | 2 | 45 |
-| Pronunciation | 7 | 3 | 2 | 2 | 1 | 2 | 17 |
+| Grammar | 22 | 25 | 24 | 18 | 11 | 3 | 103 |
+| Vocabulary | 15 | 9 | 8 | 7 | 6 | 2 | 47 |
+| Pronunciation | 8 | 4 | 2 | 2 | 1 | 2 | 19 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
 | Register | 2 | 2 | 2 | 2 | 6 | 3 | 17 |
-| **All concepts** | **51** | **41** | **45** | **39** | **32** | **17** | **225** |
-| **Counted for level-up** (excluding pronunciation, D8) | 44 | 38 | 43 | 37 | 31 | 15 | 208 |
+| **All concepts** | **52** | **45** | **47** | **39** | **33** | **17** | **233** |
+| **Counted for level-up** (excluding pronunciation, D8) | 44 | 41 | 45 | 37 | 32 | 15 | 214 |
 
-**Total:** 225 concepts.
+**Total:** 233 concepts (225 in the 7 December proposal plus 8 added by the completeness check of 9 December 2026).
 
 **Shape compared with French.** Italian A1 carries more form than French A1: two article
 paradigms with sound-conditioned allomorphs, the articulated-preposition grid, null subjects,
@@ -115,7 +126,7 @@ counter, paying first at the till), the *tabaccheria* for tickets, the *farmacia
 
 - Grammar (22): `noun-gender-o-a-e`, `noun-plural-patterns`, `definite-article-forms`, `indefinite-article-forms`, `subject-pronoun-dropping`, `essere-avere-present`, `present-are-ere-ire`, `present-isc-verbs`, `present-irregular-verbs`, `avere-expressions`, `essere-vs-stare`, `c-e-ci-sono`, `negation-non`, `questions-and-question-words`, `adjective-agreement-position`, `possessives-with-article`, `simple-prepositions`, `articulated-prepositions`, `city-country-prepositions`, `piacere-construction`, `modal-verbs`, `passato-prossimo-intro`.
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
-- Pronunciation (7): `pure-vowels`, `double-consonants`, `c-g-before-e-i`, `gli-gn-sc-digraphs`, `stress-and-written-accents`, `alphabet-and-spelling-aloud`, `question-intonation`.
+- Pronunciation (8): `pure-vowels`, `double-consonants`, `c-g-before-e-i`, `gli-gn-sc-digraphs`, `stress-and-written-accents`, `alphabet-and-spelling-aloud`, `question-intonation`, `r-tap-and-trill`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
 - Register (2): `greetings-politeness`, `tu-vs-lei`.
 
@@ -165,6 +176,7 @@ counter, paying first at the till), the *tabaccheria* for tickets, the *farmacia
 | `stress-and-written-accents` | pronunciation | Mostly penultimate stress, antepenultimate and final stress as exceptions, the written accent obligatory only on a stressed final vowel, and the grave versus acute accent on e | `pure-vowels` | Ser ch. I; M&R ch. 1 [I] |
 | `alphabet-and-spelling-aloud` | pronunciation | The 21 native letters, the five foreign letters, spelling with town names as in telephone usage, and saying accents, apostrophes and email symbols | `c-g-before-e-i` | CEFR; PLI A1 |
 | `question-intonation` | pronunciation | The melody that alone turns a statement into a yes/no question, since word order does not change | `questions-and-question-words` | PLI A1; Canepari [I] |
+| `r-tap-and-trill` | pronunciation | The alveolar r, a single tap when written r and a trill when written rr, kept distinct from l; English, French, Brazilian and Mandarin r habits are the usual accent markers | `double-consonants` | Canepari; M&R ch. 1 [I] (added 2026-12-09) |
 | `introducing-yourself` | phrasing | Name, age, nationality, where you live, what you do and the languages you speak | `essere-avere-present`, `avere-expressions`, `city-country-prepositions`, `greetings-politeness` | CEFR |
 | `likes-and-dislikes` | phrasing | Saying what you like or do not like with piacere and the definite article it takes, and asking others | `piacere-construction`, `definite-article-forms` | CEFR |
 | `everyday-transactions` | phrasing | Ordering at a bar or restaurant, buying in a shop, asking prices and quantities, paying | `numbers-time`, `modal-verbs` | CEFR |
@@ -186,9 +198,9 @@ cannot be done without it. Pronunciation has seven concepts, outside the level-u
 Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`). Settings: train stations (ticket
 validation, platform announcements), the post office, a pharmacy.
 
-- Grammar (22): `passato-prossimo-participles`, `auxiliary-choice`, `reflexive-verbs`, `imperfetto`, `present-for-future`, `futuro-semplice`, `stare-gerund-progressive`, `stare-per-and-appena`, `direct-object-pronouns`, `indirect-object-pronouns`, `object-pronoun-agreement`, `negative-concord`, `imperative-informal`, `imperative-formal-lei`, `partitive-and-quantities`, `demonstratives-questo-quello`, `comparatives-superlatives`, `ci-locative`, `ne-partitive`, `time-duration-da-fa-per`, `relative-che`, `adverbs-mente-position`.
+- Grammar (25): `passato-prossimo-participles`, `auxiliary-choice`, `reflexive-verbs`, `imperfetto`, `present-for-future`, `futuro-semplice`, `stare-gerund-progressive`, `stare-per-and-appena`, `direct-object-pronouns`, `indirect-object-pronouns`, `object-pronoun-agreement`, `negative-concord`, `imperative-informal`, `imperative-formal-lei`, `partitive-and-quantities`, `demonstratives-questo-quello`, `comparatives-superlatives`, `ci-locative`, `ne-partitive`, `time-duration-da-fa-per`, `relative-che`, `adverbs-mente-position`, `irregular-noun-gender-and-plural`, `necessity-bisogna-ci-vuole`, `subject-position-and-word-order`.
 - Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `sapere-vs-conoscere`.
-- Pronunciation (3): `open-closed-e-o`, `s-and-z-voicing`, `elision-and-truncation`.
+- Pronunciation (4): `open-closed-e-o`, `s-and-z-voicing`, `elision-and-truncation`, `voiceless-stops-unaspirated`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
 - Register (2): `polite-requests`, `informal-messages`.
 
@@ -214,6 +226,9 @@ validation, platform announcements), the post office, a pharmacy.
 | `ci-locative` | grammar | Ci replacing a place already mentioned, and its position with the verb | `c-e-ci-sono`, `direct-object-pronouns` | PLI A2 |
 | `ne-partitive` | grammar | Ne standing for a noun with a number or quantity, and participle agreement with ne | `partitive-and-quantities`, `direct-object-pronouns` | PLI A2-B1 [I] |
 | `time-duration-da-fa-per` | grammar | Da with the present for something still going on, fa for ago, per for a finished stretch of time | `simple-prepositions`, `passato-prossimo-intro` | PLI A2 |
+| `irregular-noun-gender-and-plural` | grammar | Nouns whose gender goes against the ending (masculines in -ma such as problema, feminines in -o such as mano, foto, radio, nouns in -ista for both genders), irregular plurals (uomo, uovo, dio) and the plurals of nouns in -io and -cia, -gia | `noun-plural-patterns`, `definite-article-forms` | Ser ch. III; M&R ch. 3 [I] (added 2026-12-09) |
+| `necessity-bisogna-ci-vuole` | grammar | Necessity without a personal subject: bisogna and è necessario with an infinitive, ci vuole and ci vogliono agreeing with what is needed (including time), and avere bisogno di for personal need, set against dovere | `modal-verbs`, `c-e-ci-sono` | Ser; M&R [I] (added 2026-12-09) |
+| `subject-position-and-word-order` | grammar | Basic subject-verb-object order, the same in main and subordinate clauses; the subject placed after the verb for new information and with verbs of arriving, appearing and happening; no inversion or auxiliary in questions | `subject-pronoun-dropping`, `questions-and-question-words` | S&V; M&R [I] (added 2026-12-09) |
 | `relative-che` | grammar | Che as subject and object relative pronoun, never omitted | `present-are-ere-ire` | PLI A2 |
 | `adverbs-mente-position` | grammar | Adverbs in -mente from the feminine adjective, irregular adverbs, and the position of già, ancora, sempre, mai with compound tenses | `adjective-agreement-position` | PLI A2 |
 | `shopping-money-vocab` | vocabulary | Shops, weights and measures, prices, payments, receipts and sales | `numbers-time` | CEFR |
@@ -228,6 +243,7 @@ validation, platform announcements), the post office, a pharmacy.
 | `open-closed-e-o` | pronunciation | The seven stressed vowels of the standard, the few minimal pairs, and the wide regional variation that is accepted in grading; unstressed e and o are always closed | `stress-and-written-accents` | Ser ch. I; Canepari; Berruto [I] |
 | `s-and-z-voicing` | pronunciation | Voiced and voiceless s between vowels and voiced and voiceless z, which vary by region; all regional realisations are accepted | `pure-vowels` | Ser ch. I; Canepari [I] |
 | `elision-and-truncation` | pronunciation | Elision with an apostrophe before a vowel, truncation without one, and the frequent spelling traps that follow from the difference | `definite-article-forms`, `indefinite-article-forms` | Ser ch. I [I] |
+| `voiceless-stops-unaspirated` | pronunciation | Voiceless stops pronounced without the puff of air of English p, t, k, and t and d made with the tongue on the teeth rather than further back | `pure-vowels` | Canepari [I] (added 2026-12-09) |
 | `everyday-connectors` | phrasing | E, ma, però, perché, quindi, allora, poi, quando to join simple sentences | — | CEFR; PLI A2 |
 | `invitations-and-arrangements` | phrasing | Making, accepting and declining invitations, suggesting and fixing a time and place | `present-for-future`, `modal-verbs` | CEFR |
 | `online-transactions` | phrasing | Booking, ordering and paying online, and reading confirmations | `shopping-money-vocab` | CEFR (online) |
@@ -250,7 +266,7 @@ Can-do statements: `can-do.md` §1, B1 (`cando.b1.*`). Settings: renting a flat,
 *anagrafe* and *codice fiscale*, a university office.
 
 - Grammar (24): `imperfetto-vs-passato-prossimo`, `trapassato-prossimo`, `condizionale-presente`, `future-of-conjecture`, `congiuntivo-presente-forms`, `congiuntivo-after-opinion`, `congiuntivo-after-will-emotion`, `congiuntivo-after-impersonals`, `infinitive-vs-congiuntivo`, `congiuntivo-imperfetto`, `hypothetical-real`, `hypothetical-possible`, `combined-pronouns`, `clitics-with-nonfinite`, `ci-and-ne-extended`, `si-impersonale`, `si-passivante`, `relative-cui-il-quale`, `indefinites`, `gerund-uses`, `verb-preposition-infinitive`, `reported-speech-present`, `passato-remoto-recognition`, `left-dislocation`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `altered-nouns`.
+- Vocabulary (8): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `altered-nouns`, `confusable-verbs`, `verbi-sintagmatici`.
 - Pronunciation (2): `raddoppiamento-fonosintattico`, `intonation-and-focus`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (2): `formal-register`, `neostandard-vs-normative`.
@@ -287,6 +303,8 @@ Can-do statements: `can-do.md` §1, B1 (`cando.b1.*`). Settings: renting a flat,
 | `everyday-admin-vocab` | vocabulary | The post office, bank, tax code, residence and municipal offices, and the forms they use | — | CEFR [I] |
 | `false-friends` | vocabulary | Words that look like a word in the learner's language but differ in meaning; contents keyed by native language | — | CEFR; contrast notes |
 | `altered-nouns` | vocabulary | The evaluative suffixes for small, large, affectionate and pejorative, and lexicalised forms that have their own meaning | `noun-gender-o-a-e` | Ser ch. XV; M&R ch. 20 [I] |
+| `confusable-verbs` | vocabulary | Verb pairs learners mix up: andare and venire (venire for movement towards the listener), portare and prendere, partire, uscire and lasciare, sentire and ascoltare, vedere and guardare, tornare and restituire | `sapere-vs-conoscere`, `present-irregular-verbs` | M&R [I]; contrast notes (added 2026-12-09) |
+| `verbi-sintagmatici` | vocabulary | Verbs combined with a place adverb into one meaning (verbi sintagmatici such as andare via, tirare fuori, buttare giù, mettere su), frequent in speech and often missing from learners' vocabulary | `common-verbs` | Ser; Simone on verbi sintagmatici [I] (added 2026-12-09) |
 | `raddoppiamento-fonosintattico` | pronunciation | The lengthening of a word's first consonant after a stressed final vowel and after certain short words, standard in central and southern speech and absent in the north; taught for recognition, both accepted | `double-consonants` | Ser ch. I; Loporcaro [I] |
 | `intonation-and-focus` | pronunciation | Statement, list and continuation melodies, and stress on the focused word, with regional melodic differences | `question-intonation` | Canepari [I] |
 | `spoken-fillers` | phrasing | Allora, cioè, insomma, dunque, ecco, tipo and other discourse markers for gaining time and holding the turn | — | CEFR; Bazzanella [I] |
@@ -375,7 +393,7 @@ speech.
 
 Can-do statements: `can-do.md` §1, C1 (`cando.c1.*`).
 
-- Grammar (10): `literary-tenses`, `absolute-participle-clauses`, `nominal-infinitive`, `congiuntivo-main-clause`, `hypothesis-beyond-se`, `conditional-of-report`, `formal-impersonal-constructions`, `complex-relatives`, `word-order-and-focus`, `mood-and-register-choice`.
+- Grammar (11): `literary-tenses`, `absolute-participle-clauses`, `nominal-infinitive`, `congiuntivo-main-clause`, `hypothesis-beyond-se`, `conditional-of-report`, `formal-impersonal-constructions`, `complex-relatives`, `word-order-and-focus`, `mood-and-register-choice`, `aspectual-periphrases`.
 - Vocabulary (6): `academic-lexicon`, `proverbs-and-references`, `synonym-precision`, `burocratese`, `anglicisms-and-neologisms`, `regional-italian-lexicon`.
 - Pronunciation (1): `expressive-intonation`.
 - Phrasing (9): `idiomatic-fluency`, `irony-and-understatement`, `written-cohesion`, `debate-and-persuasion`, `storytelling-and-anecdote`, `wordplay-and-humour`, `synthesis-of-sources`, `steering-a-discussion`, `explaining-cultural-references`.
@@ -386,6 +404,7 @@ Can-do statements: `can-do.md` §1, C1 (`cando.c1.*`).
 | `literary-tenses` | grammar | The trapassato remoto and the full passato remoto system in literary narrative | `passato-remoto-narrative` | Ser ch. XI; CELI 4 [I] |
 | `absolute-participle-clauses` | grammar | Participle clauses with their own subject, and the agreement and clitic attachment they require | `nonfinite-clauses` | S&V; Ser [I] |
 | `nominal-infinitive` | grammar | The infinitive used as a noun with the article | `nonfinite-clauses` | Ser [I] |
+| `aspectual-periphrases` | grammar | Phase and aspect marked with auxiliaries: andare and venire plus gerund for gradual or repeated action, mettersi a and stare lì a, finire per, and the phase verbs cominciare a, smettere di, continuare a | `gerund-uses`, `verb-preposition-infinitive` | S&V; Ser [I] (added 2026-12-09) |
 | `congiuntivo-main-clause` | grammar | The subjunctive for wishes, exhortations and doubt in independent clauses | `congiuntivo-imperfetto` | Ser ch. XIV [I] |
 | `hypothesis-beyond-se` | grammar | Qualora, nel caso in cui, a patto che, ammesso che, the gerund and the participle for conditions | `hypothetical-unreal-past`, `congiuntivo-after-conjunctions` | Ser; CILS C1 [I] |
 | `conditional-of-report` | grammar | The conditional that marks information as unconfirmed, standard in journalism | `condizionale-passato` | Ser; M&R [I] |
@@ -658,7 +677,7 @@ Notes on concepts, not new concepts. Keyed to concept ids.
 7. **NVdB as the frequency spine.** Licence for redistributing the list not checked; SUBTLEX-IT
    and itWaC licences not checked.
 8. **Speech-rate figure for Italian** in Pellegrino et al. (2011) is recalled, not re-read.
-9. **Count at A1 (51)** is slightly above the 45–50 target; `city-country-prepositions` or
+9. **Count at A1 (52 since 9 December; 44 counted for level-up)** is slightly above the 45–50 target; `city-country-prepositions` or
    `present-isc-verbs` could move to A2.
 
 ## 7. Sources
@@ -713,13 +732,93 @@ From knowledge, not re-checked [I]:
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4: every universal domain of §3.3 mapped to
+the concepts that realise it, the shared ids the map leaves out (none: all 103 are in the map),
+and every remaining concept in a `specific` row. Domain assignments are *(judgement)*; the facts
+behind the `n/a` and `late:` notes are [I].
+
+```coverage
+g-nominal-classification | noun-gender-o-a-e, irregular-noun-gender-and-plural | Two genders, masculine and feminine; -o/-a tendency, -e nouns either; exceptions at A2
+g-determiners-definiteness | definite-article-forms, indefinite-article-forms, partitive-and-quantities | Definite and indefinite articles with sound-conditioned forms; partitive di plus article
+g-number | noun-plural-patterns, irregular-noun-gender-and-plural | Plural by final-vowel change; invariable and irregular plurals
+g-personal-reference | subject-pronoun-dropping, essere-avere-present, indirect-object-pronouns | Null subjects; stressed pronoun forms are taught with the indirect objects
+g-present-nonpast | present-are-ere-ire, present-isc-verbs | Three conjugations plus the -isc- type
+g-core-irregular-verbs | essere-avere-present, present-irregular-verbs | essere, avere, andare, fare, stare and the rest
+g-copula-existential | essere-vs-stare, c-e-ci-sono | essere and stare; ci plus essere for existence
+g-possession | possessives-with-article, avere-expressions | Possessives with the article; avere for having
+g-negation-basic | negation-non | non before the verb and clitics
+g-questions-basic | questions-and-question-words, question-intonation | No inversion; intonation and question words
+g-modification-basic | adjective-agreement-position, adjective-position-meaning | Agreement and postnominal default; meaning by position at B2
+g-space-basic | simple-prepositions, articulated-prepositions, city-country-prepositions | Prepositions and their fusion with the article
+g-modality-basic | modal-verbs | volere, potere, dovere plus bare infinitive
+g-future-near | present-for-future | late: Italian has no near-future periphrasis like going to or aller plus infinitive; at A1 plans are said with the plain present and a time word inside present-are-ere-ire, and the present for future is made explicit at A2 with the futuro semplice
+g-past-core | passato-prossimo-intro, passato-prossimo-participles, auxiliary-choice | Passato prossimo from late A1, auxiliary choice at A2
+g-past-aspect | imperfetto, imperfetto-vs-passato-prossimo | Imperfetto forms at A2, the aspect contrast at B1
+g-future-simple | futuro-semplice, future-of-conjecture | Synthetic future; conjectural use at B1
+g-object-reference | direct-object-pronouns, indirect-object-pronouns, object-pronoun-agreement | Clitic object pronouns and participle agreement
+g-reflexive-middle | reflexive-verbs, pronominal-verbs | Reflexives with essere; lexicalised pronominal verbs at B2
+g-imperative | imperative-informal, imperative-formal-lei | tu, noi, voi forms and the Lei form
+g-comparison | comparatives-superlatives | più, meno, -issimo, migliore and the irregular forms
+g-adverbs | adverbs-mente-position | -mente formation and placement
+g-time-relations | time-duration-da-fa-per, stare-gerund-progressive, stare-per-and-appena | da, fa, per; progressive; about to and just
+g-deixis | demonstratives-questo-quello | questo and quello
+g-quantity | partitive-and-quantities, ne-partitive | Partitive and quantity words; ne with quantities
+g-relative-basic | relative-che | che
+g-necessity-obligation | necessity-bisogna-ci-vuole, congiuntivo-after-impersonals, passive-essere-venire-andare | bisogna, ci vuole at A2; necessity plus subjunctive at B1; andare passive at B2
+g-word-order-clauses | subject-position-and-word-order, left-dislocation, word-order-and-focus | SVO in main and subordinate clauses with free subject position; dislocation and focus later
+g-case-system | n/a | Italian nouns carry no case; the case-like distinctions of pronouns are in g-personal-reference and g-object-reference
+g-conditional-hypothesis | condizionale-presente, hypothetical-real, hypothetical-possible | Conditional and the real and possible se-clauses
+g-mood-intro | congiuntivo-presente-forms, congiuntivo-after-opinion, congiuntivo-after-will-emotion, congiuntivo-after-impersonals, infinitive-vs-congiuntivo, congiuntivo-imperfetto | The congiuntivo and its first triggers at B1
+g-anteriority-past | trapassato-prossimo | Trapassato prossimo
+g-pronoun-system-extended | combined-pronouns, clitics-with-nonfinite, ci-and-ne-extended, ci-locative | Clitic clusters, attachment, ci and ne; possessive and demonstrative pronouns share the adjective forms (possessives-with-article, demonstratives-questo-quello)
+g-relative-extended | relative-cui-il-quale, complex-relatives | cui and il quale; complex relatives at C1
+g-nonfinite-basic | verb-preposition-infinitive, gerund-uses | Verb plus a, di or bare infinitive; the gerund
+g-reported-speech-basic | reported-speech-present | Reporting with a present frame
+g-negation-extended | negative-concord, indefinites | Negative concord with non; indefinite and negative words
+g-passive | si-passivante, passive-essere-venire-andare | si passivante at B1; essere, venire, andare passives at B2
+g-counterfactual-past | condizionale-passato, hypothetical-unreal-past | Past conditional and the unreal past se-clause
+g-mood-full | congiuntivo-passato, congiuntivo-trapassato, congiuntivo-after-conjunctions, congiuntivo-in-relatives, indicative-vs-congiuntivo | The full congiuntivo system
+g-reported-speech-full | reported-speech-past | Past frame, tense shift and reported questions
+g-future-anteriority | futuro-anteriore | Futuro anteriore
+g-causative | fare-causative | fare plus infinitive
+g-information-structure | left-dislocation, cleft-sentences, word-order-and-focus | Dislocation with resumptive clitics, clefts, focus
+g-nonfinite-advanced | nonfinite-clauses, absolute-participle-clauses, nominal-infinitive | Gerund and participle clauses; nominal infinitive
+g-indefinites | indefinites | Indefinite pronouns and determiners at B1
+g-literary-forms | passato-remoto-recognition, passato-remoto-narrative, literary-tenses, archaic-and-literary-morphology | Passato remoto (still spoken in parts of the south) and literary forms
+g-sequence-of-tenses | sequence-of-tenses, stylistic-mood-and-tense | Consecutio temporum at B2
+g-formal-syntax | formal-impersonal-constructions, absolute-participle-clauses, conditional-of-report | Formal impersonals, absolute constructions, the journalistic conditional
+g-aspectual-periphrases | stare-gerund-progressive, stare-per-and-appena, aspectual-periphrases | stare forms early; andare and venire plus gerund and phase verbs at C1
+g-nominal-style | nominal-style, nominalisation | Nominal style
+p-segmental-inventory | pure-vowels, double-consonants, r-tap-and-trill, open-closed-e-o, s-and-z-voicing, voiceless-stops-unaspirated | Pure vowels, length, r, open and closed e and o, s and z voicing, unaspirated stops
+p-sound-spelling | c-g-before-e-i, gli-gn-sc-digraphs, stress-and-written-accents | Near-transparent spelling: c and g, digraphs, written accents
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet of 21 native letters plus five foreign ones
+p-prosody-word | stress-and-written-accents | Lexical stress, mostly penultimate (A1, earlier than the domain default)
+p-intonation | question-intonation, intonation-and-focus, expressive-intonation | Intonation alone marks yes/no questions
+p-connected-speech | elision-and-truncation, raddoppiamento-fonosintattico, connected-speech-reductions | Elision, truncation, syntactic doubling, reductions
+p-varieties | regional-pronunciation-recognition, regional-accents | Regional accents for recognition from B2
+r-address-system | tu-vs-lei | tu and Lei
+r-spoken-vs-written | neostandard-vs-normative, spoken-vs-written-italian | Neo-standard versus normative; speech versus writing
+r-register-levels | formal-register, professional-writing-register, register-switching | The register scale
+r-informal-and-youth | colloquial-and-youth-italian, strong-language-awareness | Colloquial, youth and strong language
+v-variety-and-borrowing | regional-italian-lexicon, anglicisms-and-neologisms, dialects-and-regional-italian | Regional synonyms, anglicisms, dialect awareness
+v-confusable-verbs | sapere-vs-conoscere, confusable-verbs | sapere and conoscere at A2; andare and venire, portare and prendere and others at B1
+v-institutional-lexicon | burocratese, everyday-admin-vocab | Administrative Italian
+specific | mood-and-register-choice, congiuntivo-main-clause, hypothesis-beyond-se | Mood choice by register and independent subjunctive uses (Italian's mood system is wider than the domains)
+specific | si-impersonale, essere-vs-stare | The impersonal si (and ci si); essere and stare also in g-copula-existential
+specific | piacere-construction | Dative-experiencer liking, a core early difficulty
+specific | prepositions-nuance | Fine preposition choice at B2
+specific | altered-nouns, word-building, verbi-sintagmatici, false-friends | Evaluative suffixes, word building, verb plus adverb particles
+```
+
 ## Implementation list
 
 One fenced `concepts` block per level, in the format of `can-do.md` §4. Rows map one-to-one onto
 `Concept(id:name:category:cefrLevel:prerequisites:description:)` plus the can-do ids, loaded as
 the Italian bundle by language code (`lingala-pilot.md` §2.1).
 
-### A1 (51 concepts)
+### A1 (52 concepts)
 
 ```concepts
 noun-gender-o-a-e | Noun gender and endings | grammar | A1 | - | cando.a1.grammar, cando.a1.reading | Every noun is masculine or feminine; -o is usually masculine and -a usually feminine, while -e nouns can be either and must be learnt with their article
@@ -766,6 +865,7 @@ gli-gn-sc-digraphs | Gli, gn and sc | pronunciation | A1 | c-g-before-e-i | cand
 stress-and-written-accents | Stress and written accents | pronunciation | A1 | pure-vowels | cando.a1.phonology, cando.a1.writing | Mostly penultimate stress, antepenultimate and final stress as exceptions, the written accent obligatory only on a stressed final vowel, and the grave versus acute accent on e
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | c-g-before-e-i | cando.a1.phonology, cando.a1.writing | The 21 native letters, the five foreign letters, spelling with town names as in telephone usage, and saying accents, apostrophes and email symbols
 question-intonation | Question intonation | pronunciation | A1 | questions-and-question-words | cando.a1.phonology, cando.a1.listening | The melody that alone turns a statement into a yes/no question, since word order does not change
+r-tap-and-trill | Tapped and trilled r | pronunciation | A1 | double-consonants | cando.a1.phonology, cando.a1.listening | The alveolar r, a single tap when written r and a trill when written rr, kept distinct from l; English, French, Brazilian and Mandarin r habits are the usual accent markers
 introducing-yourself | Introducing yourself | phrasing | A1 | essere-avere-present, avere-expressions, city-country-prepositions, greetings-politeness | cando.a1.speaking, cando.a1.interaction, cando.a1.writing | Name, age, nationality, where you live, what you do and the languages you speak
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | piacere-construction, definite-article-forms | cando.a1.speaking, cando.a1.writing | Saying what you like or do not like with piacere and the definite article it takes, and asking others
 everyday-transactions | Everyday transactions | phrasing | A1 | numbers-time, modal-verbs | cando.a1.interaction, cando.a1.listening | Ordering at a bar or restaurant, buying in a shop, asking prices and quantities, paying
@@ -775,7 +875,7 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 tu-vs-lei | Tu vs Lei | register | A1 | essere-avere-present, greetings-politeness | cando.a1.interaction, cando.a1.grammar | The informal tu and the formal Lei, which takes a third-person singular verb whatever the addressee's gender; when to use each
 ```
 
-### A2 (41 concepts)
+### A2 (45 concepts)
 
 ```concepts
 passato-prossimo-participles | Irregular past participles | grammar | A2 | passato-prossimo-intro | cando.a2.grammar, cando.a2.speaking | The high-frequency irregular participles (fatto, detto, preso, messo, visto, scritto and the rest)
@@ -798,6 +898,9 @@ comparatives-superlatives | Comparison | grammar | A2 | adjective-agreement-posi
 ci-locative | Ci for places | grammar | A2 | c-e-ci-sono, direct-object-pronouns | cando.a2.grammar, cando.a2.interaction | Ci replacing a place already mentioned, and its position with the verb
 ne-partitive | Ne with quantities | grammar | A2 | partitive-and-quantities, direct-object-pronouns | cando.a2.grammar, cando.a2.interaction | Ne standing for a noun with a number or quantity, and participle agreement with ne
 time-duration-da-fa-per | Time: da, fa, per | grammar | A2 | simple-prepositions, passato-prossimo-intro | cando.a2.grammar, cando.a2.speaking | Da with the present for something still going on, fa for ago, per for a finished stretch of time
+irregular-noun-gender-and-plural | Irregular noun gender and plurals | grammar | A2 | noun-plural-patterns, definite-article-forms | cando.a2.grammar, cando.a2.vocabulary | Nouns whose gender goes against the ending (masculines in -ma such as problema, feminines in -o such as mano, foto, radio, nouns in -ista for both genders), irregular plurals (uomo, uovo, dio) and the plurals of nouns in -io and -cia, -gia
+necessity-bisogna-ci-vuole | Necessity: bisogna and ci vuole | grammar | A2 | modal-verbs, c-e-ci-sono | cando.a2.grammar, cando.a2.interaction | Necessity without a personal subject: bisogna and è necessario with an infinitive, ci vuole and ci vogliono agreeing with what is needed (including time), and avere bisogno di for personal need, set against dovere
+subject-position-and-word-order | Word order and subject position | grammar | A2 | subject-pronoun-dropping, questions-and-question-words | cando.a2.grammar, cando.a2.listening | Basic subject-verb-object order, the same in main and subordinate clauses; the subject placed after the verb for new information and with verbs of arriving, appearing and happening; no inversion or auxiliary in questions
 relative-che | Relative che | grammar | A2 | present-are-ere-ire | cando.a2.grammar, cando.a2.writing | Che as subject and object relative pronoun, never omitted
 adverbs-mente-position | Adverbs | grammar | A2 | adjective-agreement-position | cando.a2.grammar | Adverbs in -mente from the feminine adjective, irregular adverbs, and the position of già, ancora, sempre, mai with compound tenses
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary, cando.a2.reading | Shops, weights and measures, prices, payments, receipts and sales
@@ -812,6 +915,7 @@ sapere-vs-conoscere | Sapere vs conoscere | vocabulary | A2 | present-irregular-
 open-closed-e-o | Open and closed e and o | pronunciation | A2 | stress-and-written-accents | cando.a2.phonology, cando.a2.listening | The seven stressed vowels of the standard, the few minimal pairs, and the wide regional variation that is accepted in grading; unstressed e and o are always closed
 s-and-z-voicing | Voicing of s and z | pronunciation | A2 | pure-vowels | cando.a2.phonology | Voiced and voiceless s between vowels and voiced and voiceless z, which vary by region; all regional realisations are accepted
 elision-and-truncation | Elision and truncation | pronunciation | A2 | definite-article-forms, indefinite-article-forms | cando.a2.phonology, cando.a2.writing | Elision with an apostrophe before a vowel, truncation without one, and the frequent spelling traps that follow from the difference
+voiceless-stops-unaspirated | Unaspirated p, t, k | pronunciation | A2 | pure-vowels | cando.a2.phonology, cando.a2.listening | Voiceless stops pronounced without the puff of air of English p, t, k, and t and d made with the tongue on the teeth rather than further back
 everyday-connectors | Everyday connectors | phrasing | A2 | - | cando.a2.writing, cando.a2.speaking | E, ma, però, perché, quindi, allora, poi, quando to join simple sentences
 invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | present-for-future, modal-verbs | cando.a2.interaction, cando.a2.online | Making, accepting and declining invitations, suggesting and fixing a time and place
 online-transactions | Online transactions | phrasing | A2 | shopping-money-vocab | cando.a2.online, cando.a2.reading | Booking, ordering and paying online, and reading confirmations
@@ -821,7 +925,7 @@ polite-requests | Polite requests | register | A2 | modal-verbs, tu-vs-lei | can
 informal-messages | Informal messages | register | A2 | tu-vs-lei | cando.a2.online, cando.a2.writing | Openings, closings and abbreviations of texts and chats among friends
 ```
 
-### B1 (45 concepts)
+### B1 (47 concepts)
 
 ```concepts
 imperfetto-vs-passato-prossimo | Imperfetto vs passato prossimo | grammar | B1 | imperfetto, auxiliary-choice | cando.b1.grammar, cando.b1.speaking | Completed events against background, description and habit; verbs whose meaning shifts between the two (sapere, conoscere, dovere, potere)
@@ -854,6 +958,8 @@ housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary, ca
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | - | cando.b1.vocabulary, cando.b1.reading | The post office, bank, tax code, residence and municipal offices, and the forms they use
 false-friends | False friends | vocabulary | B1 | - | cando.b1.vocabulary | Words that look like a word in the learner's language but differ in meaning; contents keyed by native language
 altered-nouns | Diminutives and augmentatives | vocabulary | B1 | noun-gender-o-a-e | cando.b1.vocabulary, cando.b1.reading | The evaluative suffixes for small, large, affectionate and pejorative, and lexicalised forms that have their own meaning
+confusable-verbs | Confusable verbs | vocabulary | B1 | sapere-vs-conoscere, present-irregular-verbs | cando.b1.vocabulary, cando.b1.speaking | Verb pairs learners mix up: andare and venire (venire for movement towards the listener), portare and prendere, partire, uscire and lasciare, sentire and ascoltare, vedere and guardare, tornare and restituire
+verbi-sintagmatici | Verbs with adverb particles | vocabulary | B1 | common-verbs | cando.b1.vocabulary, cando.b1.listening | Verbs combined with a place adverb into one meaning (verbi sintagmatici such as andare via, tirare fuori, buttare giù, mettere su), frequent in speech and often missing from learners' vocabulary
 raddoppiamento-fonosintattico | Syntactic doubling | pronunciation | B1 | double-consonants | cando.b1.phonology, cando.b1.listening | The lengthening of a word's first consonant after a stressed final vowel and after certain short words, standard in central and southern speech and absent in the north; taught for recognition, both accepted
 intonation-and-focus | Sentence intonation and focus | pronunciation | B1 | question-intonation | cando.b1.phonology, cando.b1.speaking | Statement, list and continuation melodies, and stress on the focused word, with regional melodic differences
 spoken-fillers | Spoken fillers | phrasing | B1 | - | cando.b1.interaction, cando.b1.listening | Allora, cioè, insomma, dunque, ecco, tipo and other discourse markers for gaining time and holding the turn
@@ -915,12 +1021,13 @@ professional-writing-register | Professional writing | register | B2 | formal-re
 spoken-vs-written-italian | Spoken vs written Italian | register | B2 | neostandard-vs-normative | cando.b2.listening, cando.b2.writing | The structures typical of speech and of writing and how to move between them
 ```
 
-### C1 (32 concepts)
+### C1 (33 concepts)
 
 ```concepts
 literary-tenses | Literary tenses | grammar | C1 | passato-remoto-narrative | cando.c1.grammar, cando.c1.reading | The trapassato remoto and the full passato remoto system in literary narrative
 absolute-participle-clauses | Absolute participle clauses | grammar | C1 | nonfinite-clauses | cando.c1.grammar, cando.c1.writing | Participle clauses with their own subject, and the agreement and clitic attachment they require
 nominal-infinitive | The nominalised infinitive | grammar | C1 | nonfinite-clauses | cando.c1.grammar, cando.c1.reading | The infinitive used as a noun with the article
+aspectual-periphrases | Aspectual periphrases | grammar | C1 | gerund-uses, verb-preposition-infinitive | cando.c1.grammar, cando.c1.reading | Phase and aspect marked with auxiliaries: andare and venire plus gerund for gradual or repeated action, mettersi a and stare lì a, finire per, and the phase verbs cominciare a, smettere di, continuare a
 congiuntivo-main-clause | Subjunctive in main clauses | grammar | C1 | congiuntivo-imperfetto | cando.c1.grammar, cando.c1.speaking | The subjunctive for wishes, exhortations and doubt in independent clauses
 hypothesis-beyond-se | Conditions beyond se | grammar | C1 | hypothetical-unreal-past, congiuntivo-after-conjunctions | cando.c1.grammar, cando.c1.writing | Qualora, nel caso in cui, a patto che, ammesso che, the gerund and the participle for conditions
 conditional-of-report | Conditional of report | grammar | C1 | condizionale-passato | cando.c1.grammar, cando.c1.reading | The conditional that marks information as unconfirmed, standard in journalism

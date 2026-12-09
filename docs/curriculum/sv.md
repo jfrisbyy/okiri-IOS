@@ -9,6 +9,15 @@ between how Swedish is written and how it is said. It is not a translation of th
 German map. Claude drafted it from reference grammars and general knowledge. No native speaker
 or Swedish linguist has reviewed it.
 
+**Changes, 2026-12-09** (stage 1, map completeness; ids are new, no id renamed or removed).
+Added the `## Completeness checklist` with its coverage block, and 12 concepts for well-known
+difficulties or universal domains that had none: `j-sound-spellings` (A1, pronunciation);
+`article-use-bare-nouns`, `place-vs-direction-adverbs`, `position-and-placement-verbs`,
+`habit-and-progress-periphrases`, `adverbs-from-adjectives`, `quantifiers-mycket-manga`,
+`weak-adjective-after-possessive` (A2, grammar); `confusable-everyday-verbs` (A2, vocabulary);
+`verb-and-adjective-prepositions` (B1, grammar); `future-perfect`, `causative-lata-and-fa`
+(B2, grammar). 219 concepts became 231. The new descriptions are [I] like the rest of the map.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label. Nothing in this map is labelled beta. Routing, sources
 and the build checklist are in `docs/languages/sv.md`.
@@ -103,13 +112,13 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 24 | 19 | 20 | 15 | 5 | 3 | 86 |
-| Vocabulary | 15 | 8 | 6 | 6 | 4 | 2 | 41 |
-| Pronunciation | 10 | 3 | 3 | 2 | 2 | 2 | 22 |
+| Grammar | 24 | 26 | 21 | 17 | 5 | 3 | 96 |
+| Vocabulary | 15 | 9 | 6 | 6 | 4 | 2 | 42 |
+| Pronunciation | 11 | 3 | 3 | 2 | 2 | 2 | 23 |
 | Phrasing | 5 | 6 | 12 | 10 | 10 | 7 | 50 |
 | Register | 2 | 3 | 3 | 3 | 6 | 3 | 20 |
-| **All concepts** | 56 | 39 | 44 | 36 | 27 | 17 | 219 |
-| **Counted for level-up** (excluding pronunciation, D8) | 46 | 36 | 41 | 34 | 25 | 15 | 197 |
+| **All concepts** | 57 | 47 | 45 | 38 | 27 | 17 | 231 |
+| **Counted for level-up** (excluding pronunciation, D8) | 46 | 44 | 42 | 36 | 25 | 15 | 208 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -117,9 +126,9 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 | **Receptive vocabulary target, cumulative lemmas (planning numbers, as French D5)** | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Swedish and easy-Swedish news, very slow, both subtitles | Easy-Swedish TV and radio news, children's TV, slow vlogs with Swedish subtitles | Vlogs, explainers and regular news at moderate speed; Finland Swedish with subtitles | Normal-speed news, talk shows, podcasts, most series | Fast colloquial speech, comedy, youth and multiethnolectal speech, regional standards | Anything: dialect-coloured speech, dense debate, literary readings |
 
-**Total:** 219 concepts (grammar 86, vocabulary 41, pronunciation 22, phrasing 50, register 20);
-197 count for level-up. Of the 219 ids, 103 are the shared ids of `can-do.md` §2 (all used) and
-116 are Swedish-specific. Nothing is authored yet.
+**Total:** 231 concepts (grammar 96, vocabulary 42, pronunciation 23, phrasing 50, register 20);
+208 count for level-up. Of the 231 ids, 103 are the shared ids of `can-do.md` §2 (all used) and
+128 are Swedish-specific. Nothing is authored yet.
 
 **Why the shape differs from German.** Swedish has no case on nouns and one verb form per
 tense, so A1 grammar is lighter than German's in morphology and heavier in two other places:
@@ -149,10 +158,10 @@ display names and can-do ids.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1). Settings: café, kiosk, supermarket, the SL or regional transport card, a personnummer field on forms.
 
-**Concepts (56)**
+**Concepts (57)**
 - Grammar (24): `noun-gender-en-ett`, `definite-suffix`, `noun-plurals`, `personal-pronouns`, `present-tense-r`, `vara-and-ha`, `verb-second-word-order`, `questions-and-inversion`, `inte-placement`, `ja-nej-jo`, `modal-verbs-bare-infinitive`, `infinitive-with-att`, `imperative-forms`, `object-pronouns`, `possessive-determiners`, `genitive-s`, `predicative-adjective-agreement`, `det-finns-existential`, `basic-prepositions-time-place`, `conjunctions-och-men-eller-for`, `compound-nouns`, `past-tense-frequent-verbs`, `gilla-and-tycka-om`, `demonstratives-den-har`.
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
-- Pronunciation (10): `vowel-length-and-quantity`, `nine-vowels`, `pitch-accent-1-and-2`, `sj-and-tj-sounds`, `soft-k-g-sk`, `retroflex-clusters`, `word-stress`, `spoken-reduced-forms`, `alphabet-and-spelling-aloud`, `question-intonation`.
+- Pronunciation (11): `vowel-length-and-quantity`, `nine-vowels`, `pitch-accent-1-and-2`, `sj-and-tj-sounds`, `soft-k-g-sk`, `retroflex-clusters`, `word-stress`, `spoken-reduced-forms`, `alphabet-and-spelling-aloud`, `question-intonation`, `j-sound-spellings`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
 - Register (2): `greetings-politeness`, `du-as-default`.
 
@@ -207,6 +216,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1). Settings: café, kiosk, supermarket
 | `spoken-reduced-forms` | pronunciation | jag as ja, och and att as å, det as de, mig, dig and sig as mej, dej and sej, de and dem as dom, något as nåt, sedan as sen: the forms everyone says | `personal-pronouns`, `object-pronouns` | Spoken-first policy *(judgement)*; RIAD [I] |
 | `alphabet-and-spelling-aloud` | pronunciation | Letter names including å, ä and ö, and the symbols needed to spell an email address | `nine-vowels` | CEFR |
 | `question-intonation` | pronunciation | Questions are marked by word order; a rise on statement-form and echo questions | `questions-and-inversion` | RIAD [I]; keep-or-drop *(judgement)* |
+| `j-sound-spellings` | pronunciation | One sound spelt j, g, gj, dj, hj and lj at the start of a word, with the first letter silent in dj, gj, hj and lj; g said as j after l and r at the end of a syllable | `soft-k-g-sk` | RIAD [I]; SSR [I] |
 | `introducing-yourself` | phrasing | Name, origin, where you live, age, job and languages, and asking the same of others | `vara-and-ha`, `questions-and-inversion`, `greetings-politeness`, `du-as-default` | CEFR (as French D3) |
 | `likes-and-dislikes` | phrasing | Saying what you like and dislike doing and having, with gillar, tycker om and inte | `gilla-and-tycka-om` | CEFR (as French D3) |
 | `everyday-transactions` | phrasing | Ordering, asking prices and paying, mostly by card or app, with kan jag få and jag tar | `numbers-time`, `modal-verbs-bare-infinitive` | CEFR; SFI A [I] |
@@ -232,9 +242,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1). Settings: café, kiosk, supermarket
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (39)**
-- Grammar (19): `past-tense-verb-groups`, `supine-and-perfect`, `perfect-vs-past`, `future-ska-and-kommer-att`, `attributive-adjective-indefinite`, `double-definiteness`, `comparative-superlative`, `reflexive-verbs`, `sin-vs-hans`, `subordinate-clause-order`, `subordinating-conjunctions`, `relative-som`, `time-prepositions`, `particle-verbs`, `modal-forms-past`, `man-generic`, `indefinite-pronouns`, `skulle-vilja-politeness`, `tag-questions-va-eller-hur`.
-- Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
+**Concepts (47)**
+- Grammar (26): `past-tense-verb-groups`, `supine-and-perfect`, `perfect-vs-past`, `future-ska-and-kommer-att`, `attributive-adjective-indefinite`, `double-definiteness`, `comparative-superlative`, `reflexive-verbs`, `sin-vs-hans`, `subordinate-clause-order`, `subordinating-conjunctions`, `relative-som`, `time-prepositions`, `particle-verbs`, `modal-forms-past`, `man-generic`, `indefinite-pronouns`, `skulle-vilja-politeness`, `tag-questions-va-eller-hur`, `article-use-bare-nouns`, `place-vs-direction-adverbs`, `position-and-placement-verbs`, `habit-and-progress-periphrases`, `adverbs-from-adjectives`, `quantifiers-mycket-manga`, `weak-adjective-after-possessive`.
+- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `confusable-everyday-verbs`.
 - Pronunciation (3): `particle-verb-stress`, `compound-word-accent`, `double-consonant-spelling`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
 - Register (3): `polite-requests`, `informal-messages`, `thanking-routines`.
@@ -260,6 +270,13 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `indefinite-pronouns` | grammar | någon, något, några and ingen, inget, inga, said nån, nåt, nåra; inte någon as the usual spoken negative in many positions | `noun-gender-en-ett` | SAG [I]; spoken-first policy |
 | `skulle-vilja-politeness` | grammar | Fixed polite forms: jag skulle vilja, skulle du kunna, kan jag få | `modal-forms-past` | SAG [I]; placement *(judgement)* |
 | `tag-questions-va-eller-hur` | grammar | eller hur, va and visst to check agreement; eller at the end of a question as a softener | `questions-and-inversion` | SAG [I]; frequency *(judgement)* |
+| `article-use-bare-nouns` | grammar | Bare nouns where English or French has an article (after har, spelar and är with typical possessions, sports and jobs), and the definite form where they have none (abstract and generic nouns, many time phrases, body parts) | `definite-suffix`, `jobs-vocab` | SAG [I]; HH [I] |
+| `place-vs-direction-adverbs` | grammar | Pairs for being somewhere and going there: hemma and hem, inne and in, ute and ut, uppe and upp, nere and ner, borta and bort, framme and fram; var and vart, här and hit, där and dit | `basic-prepositions-time-place`, `questions-and-inversion` | SAG [I]; HH [I] |
+| `position-and-placement-verbs` | grammar | Where things are is said with stå, ligga, sitta or hänga by their shape and position, more often than with vara; putting them there with ställa, lägga, sätta or hänga; the strong and weak pairs in the past (låg and la) | `past-tense-verb-groups` | SAG [I]; HH [I] |
+| `habit-and-progress-periphrases` | grammar | No progressive or habitual tense: brukar plus an infinitive for habits; håller på att or håller på med for an action in progress; a posture verb with och (sitter och, står och, ligger och) for an ongoing activity | `present-tense-r`, `infinitive-with-att` | SAG [I]; HH [I] |
+| `adverbs-from-adjectives` | grammar | The -t form of the adjective used as an adverb of manner, adverbs in -vis, and where manner adverbs go in the clause (after the object, unlike sentence adverbs) | `predicative-adjective-agreement` | SAG [I]; HH [I] |
+| `quantifiers-mycket-manga` | grammar | mycket and lite with mass nouns, många and få with plurals; mer and fler; alla, allt, hela, varje, båda and flera | `noun-plurals` | SAG [I]; HH [I] |
+| `weak-adjective-after-possessive` | grammar | After a possessive or a genitive the adjective takes the -a form and the noun stays indefinite; the same pattern after denna, samma, nästa and förra | `attributive-adjective-indefinite`, `possessive-determiners`, `genitive-s` | SAG [I]; HH [I] |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, prices, offers and paying by card or Swish, with cash rarely used | `everyday-transactions` | CEFR; [I] |
 | `travel-transport-vocab` | vocabulary | Tickets, apps, departures, platforms, delays and station announcements, with med for means of transport | `time-prepositions` | CEFR |
 | `health-vocab` | vocabulary | Illness, aches and pains, the health-care phone line and booking, the pharmacy | `reflexive-verbs` | CEFR; SFI B [I] |
@@ -268,6 +285,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `describing-people` | vocabulary | Appearance and character, with adjective agreement before nouns | `attributive-adjective-indefinite` | CEFR |
 | `feelings-vocab` | vocabulary | Feelings and moods, many with känna sig or vara plus an adjective | `reflexive-verbs` | CEFR |
 | `nature-and-animals-vocab` | vocabulary | Landscape, weather in nature, plants and animals, and the right of public access as a word field | `noun-plurals` | CEFR |
+| `confusable-everyday-verbs` | vocabulary | veta, känna and kunna for know; tycka, tro and tänka for think; gå, åka and köra for go; lära, lära sig and plugga for learn and teach; låna for both borrow and lend | `common-verbs` | HH [I]; contrast notes [I] |
 | `particle-verb-stress` | pronunciation | The particle is stressed and the verb is not; stress tells a particle verb from a verb plus preposition | `particle-verbs`, `word-stress` | RIAD [I] |
 | `compound-word-accent` | pronunciation | Compounds take accent 2, with the main stress on the first part and a secondary stress on the last | `pitch-accent-1-and-2`, `compound-nouns` | RIAD [I] |
 | `double-consonant-spelling` | pronunciation | Doubled consonants and ck after short vowels, and the single m and n at the end of words that double before an ending | `vowel-length-and-quantity` | SSR [I]; RIAD [I] |
@@ -296,8 +314,8 @@ obligation newcomers are judged on [I].
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (44)**
-- Grammar (20): `s-passive`, `bli-passive`, `deponent-verbs`, `reciprocal-s-verbs`, `pluperfect`, `conditional-om-clauses`, `past-participle-forms`, `present-participle`, `indirect-questions`, `relative-clauses-advanced`, `sentence-adverb-placement`, `fronting-and-inversion`, `cleft-sentences`, `infinitive-clauses`, `connector-adverbs-and-inversion`, `reported-speech-tense`, `two-part-conjunctions`, `sjalv-and-egen`, `bli-uses`, `written-de-dem`.
+**Concepts (45)**
+- Grammar (21): `s-passive`, `bli-passive`, `deponent-verbs`, `reciprocal-s-verbs`, `pluperfect`, `conditional-om-clauses`, `past-participle-forms`, `present-participle`, `indirect-questions`, `relative-clauses-advanced`, `sentence-adverb-placement`, `fronting-and-inversion`, `cleft-sentences`, `infinitive-clauses`, `connector-adverbs-and-inversion`, `reported-speech-tense`, `two-part-conjunctions`, `sjalv-and-egen`, `bli-uses`, `written-de-dem`, `verb-and-adjective-prepositions`.
 - Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `loanwords-and-anglicisms`.
 - Pronunciation (3): `sentence-stress-and-rhythm`, `connected-speech-reductions`, `intonation-patterns`.
 - Phrasing (12): `discourse-particles`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -325,6 +343,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `sjalv-and-egen` | grammar | själv and själva, egen, eget and egna, and varandra | `reflexive-verbs` | SAG [I] |
 | `bli-uses` | grammar | bli as become, as the passive auxiliary and in fixed expressions; blev vs har blivit | `past-tense-verb-groups` | SAG [I] |
 | `written-de-dem` | grammar | The written split between de as subject and dem as object, which speech covers with dom; dom accepted in informal writing only | `personal-pronouns`, `object-pronouns` | SSR [I]; spoken-first policy |
+| `verb-and-adjective-prepositions` | grammar | The fixed preposition after many verbs and adjectives (tänka på, vänta på, tro på, intresserad av, rädd för), learnt with the word, and kept at the end of questions and relative clauses | `particle-verbs`, `basic-prepositions-time-place` | SAG [I]; HH [I] |
 | `work-and-study-vocab` | vocabulary | Jobs, applications, the workplace, unions and collective agreements as words, school types, university and SFI | `jobs-vocab` | CEFR; SFI C–D [I] |
 | `technology-internet-vocab` | vocabulary | Devices, apps, accounts, BankID and online services, with English loans and their gender | `everyday-vocab` | CEFR |
 | `housing-vocab` | vocabulary | Rental contracts, first-hand and second-hand renting, housing queues, tenant-owner flats and neighbours | `home-vocab` | CEFR; [I] |
@@ -363,8 +382,8 @@ recognition only: scored listening items, nothing scored in production.
 
 Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
-**Concepts (36)**
-- Grammar (15): `passive-forms-advanced`, `ha-deletion`, `participle-attributes`, `nominalisation`, `verb-first-conditionals`, `unreal-past-conditionals`, `subjunctive-remnants`, `concessive-clauses`, `ju-desto`, `particle-vs-prefixed-verbs`, `extraposition-and-det`, `left-dislocation-and-resumptive`, `reported-speech-advanced`, `complex-verb-chains`, `negation-scope`.
+**Concepts (38)**
+- Grammar (17): `passive-forms-advanced`, `ha-deletion`, `participle-attributes`, `nominalisation`, `verb-first-conditionals`, `unreal-past-conditionals`, `subjunctive-remnants`, `concessive-clauses`, `ju-desto`, `particle-vs-prefixed-verbs`, `extraposition-and-det`, `left-dislocation-and-resumptive`, `reported-speech-advanced`, `complex-verb-chains`, `negation-scope`, `future-perfect`, `causative-lata-and-fa`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (2): `contrastive-focus-accent`, `pitch-accent-in-inflection`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -387,6 +406,8 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `reported-speech-advanced` | grammar | ska ha for what someone is said to have done, lär for hearsay, and the reporting verbs of the news | `reported-speech-tense`, `modal-forms-past` | SAG [I] |
 | `complex-verb-chains` | grammar | skulle ha kunnat, borde ha, måste ha: modal perfects for speculation and regret | `modal-forms-past`, `supine-and-perfect` | SAG [I] |
 | `negation-scope` | grammar | inte negating the whole clause vs one part, with fronted objects and in subordinate clauses | `sentence-adverb-placement` | SAG [I] |
+| `future-perfect` | grammar | kommer att ha plus the supine for what will have happened by a point in the future, kept apart from the hearsay ska ha; the perfect in när and innan clauses about the future | `future-ska-and-kommer-att`, `pluperfect` | SAG [I]; HH [I] |
+| `causative-lata-and-fa` | grammar | låta plus a bare infinitive for having something done or letting it happen, få plus a person and att plus an infinitive for getting someone to act, and göra plus an adjective for making someone feel something | `modal-forms-past`, `infinitive-clauses` | SAG [I]; HH [I] |
 | `news-and-media-vocab` | vocabulary | Broadcast and press vocabulary, including public service media and the wording of news reports | `everyday-vocab` | CEFR |
 | `society-politics-vocab` | vocabulary | The Riksdag, government agencies, regions and municipalities, elections, welfare and migration | `news-and-media-vocab` | CEFR |
 | `business-and-economy-vocab` | vocabulary | Companies, the labour market, collective agreements, finance and trade | `work-and-study-vocab` | CEFR |
@@ -723,6 +744,103 @@ In rough order of impact:
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, checked by C2 of
+`ios/tools/languages/acceptance.py`. Each universal domain of STANDARD §3.3 is mapped to the
+concepts that realise it in Swedish; all 103 shared ids of `can-do.md` §2 are in the map, so
+there are no `shared:` rows; every other concept is in a domain row or a `specific` row. The
+notes on each row are [I] unless tagged otherwise.
+
+```coverage
+g-nominal-classification | noun-gender-en-ett | Two genders, common (en) and neuter (ett), with few reliable cues [I]; agreement on adjectives, possessives and participles follows from it
+g-determiners-definiteness | definite-suffix, double-definiteness, article-use-bare-nouns, weak-adjective-after-possessive | Indefinite en/ett before the noun (taught with gender), definite as a suffix, double definiteness with an adjective, and article use that differs from learners' languages [I]
+g-number | noun-plurals, quantifiers-mycket-manga | Five plural types plus vowel-change plurals; numerals take the plural (numbers in numbers-time) [I]
+g-personal-reference | personal-pronouns, object-pronouns, spoken-reduced-forms, man-generic | No pro-drop; subject and object pronoun forms, dom/mej/dej in speech, generic man [I]
+g-present-nonpast | present-tense-r | One present form in -r for all persons [I]
+g-core-irregular-verbs | vara-and-ha, present-tense-r, past-tense-frequent-verbs, past-tense-verb-groups | är, har, gör, vet, kan, vill, ska in the present; var, hade, gick, gjorde, sa as chunks at A1 [I]
+g-copula-existential | vara-and-ha, det-finns-existential, position-and-placement-verbs | vara for identity and description, det finns for existence, position verbs for where things are [I]
+g-possession | possessive-determiners, genitive-s, sin-vs-hans, vara-and-ha | Possessives agreeing with the possessed noun, genitive -s, reflexive sin, and ha for have [I]
+g-negation-basic | inte-placement, ja-nej-jo | inte after the finite verb; jo to contradict a negative question [I]
+g-questions-basic | questions-and-inversion, tag-questions-va-eller-hur | Verb-first yes/no questions and question word plus verb; tags eller hur and va [I]
+g-modification-basic | predicative-adjective-agreement, attributive-adjective-indefinite | Adjectives agree in gender, number and definiteness; predicative at A1, attributive at A2 [I]
+g-space-basic | basic-prepositions-time-place, place-vs-direction-adverbs, position-and-placement-verbs | i and på with places, location vs direction adverbs (hemma/hem), position and placement verbs [I]
+g-modality-basic | modal-verbs-bare-infinitive, infinitive-with-att | Modals with a bare infinitive; att with other verbs [I]
+g-future-near | modal-verbs-bare-infinitive, future-ska-and-kommer-att | Plans with ska (met with the modals at A1) and the present with a time word; kommer att at A2 [I]
+g-past-core | past-tense-frequent-verbs, past-tense-verb-groups, supine-and-perfect, perfect-vs-past | Preterite and perfect (har plus supine); no aspectual split in the past [I]
+g-past-aspect | perfect-vs-past, habit-and-progress-periphrases | No grammatical aspect: habit with brukade or brukar, progress with höll på att or a posture verb with och, completion through tense choice [I]
+g-future-simple | future-ska-and-kommer-att | kommer att for predictions is the future proper, ska for intention [I]
+g-object-reference | object-pronouns, sin-vs-hans, inte-placement | Object pronoun forms; an unstressed pronoun object moves before inte (object shift) [I]
+g-reflexive-middle | reflexive-verbs, deponent-verbs, reciprocal-s-verbs | Reflexive sig verbs and the s-forms with middle, deponent and reciprocal meaning [I]
+g-imperative | imperative-forms | The imperative is the verb stem [I]
+g-comparison | comparative-superlative, ju-desto | -are/-ast, mer/mest, irregular comparison, ju ... desto [I]
+g-adverbs | adverbs-from-adjectives, place-vs-direction-adverbs, sentence-adverb-placement | Adverbs from the -t form, location/direction pairs, and the place of sentence adverbs [I]
+g-time-relations | time-prepositions, habit-and-progress-periphrases | för ... sedan, i, om, på with durations; progress with håller på att [I]
+g-deixis | demonstratives-den-har | den här and den där with the definite noun; written denna and detta [I]
+g-quantity | quantifiers-mycket-manga, indefinite-pronouns | mycket/många, lite/få, alla, hela, varje; någon, ingen [I]
+g-relative-basic | relative-som | som for people and things, droppable as object [I]
+g-necessity-obligation | modal-verbs-bare-infinitive, modal-forms-past, man-generic | behöver, måste and fick (had to), and generic man with måste [I]
+g-word-order-clauses | verb-second-word-order, subordinate-clause-order, sentence-adverb-placement, fronting-and-inversion | Verb second in main clauses; no inversion and inte before the verb in subordinate clauses [I]
+g-case-system | n/a | No case on nouns; genitive -s is a phrase-level ending (genitive-s, under g-possession) and pronoun case (jag/mig, han/honom) is in g-personal-reference [I]
+g-conditional-hypothesis | conditional-om-clauses, verb-first-conditionals | om with the present for real and the past or skulle for unreal conditions [I]
+g-mood-intro | n/a | Swedish has no productive subjunctive: irrealis is marked by past tense and skulle (g-conditional-hypothesis); the remnants (vore, fixed phrases) are in g-mood-full [I]
+g-anteriority-past | pluperfect | hade plus the supine [I]
+g-pronoun-system-extended | possessive-determiners, demonstratives-den-har, indefinite-pronouns, sjalv-and-egen, questions-and-inversion | Possessives used without a noun, demonstratives, interrogatives (vem, vad, vilken), själv and egen [I]
+g-relative-extended | relative-clauses-advanced | vars, vilket for a clause, där and dit, stranded prepositions [I]
+g-nonfinite-basic | infinitive-with-att, infinitive-clauses, present-participle | Infinitive with and without att, för att and utan att clauses, -ande forms; no gerund [I]
+g-reported-speech-basic | reported-speech-tense, indirect-questions | Reporting with att and om, with subordinate-clause order [I]
+g-negation-extended | indefinite-pronouns, two-part-conjunctions, negation-scope | ingen vs inte någon, varken ... eller, and clause vs constituent negation [I]
+g-passive | s-passive, bli-passive, passive-forms-advanced | The s-passive and the bli and vara passives [I]
+g-counterfactual-past | unreal-past-conditionals | om plus hade, with hade or skulle ha [I]
+g-mood-full | subjunctive-remnants | Only vore is still produced; other subjunctives are fixed phrases for recognition [I]
+g-reported-speech-full | reported-speech-advanced, indirect-questions | Hearsay ska ha and lär, reported questions, news reporting verbs [I]
+g-future-anteriority | future-perfect | kommer att ha plus the supine; the perfect in när clauses about the future [I]
+g-causative | causative-lata-and-fa | låta and få constructions [I]
+g-information-structure | cleft-sentences, left-dislocation-and-resumptive, extraposition-and-det, information-structure | Clefts (det är ... som), dislocation, formal det [I]
+g-nonfinite-advanced | past-participle-forms, participle-attributes, present-participle | Agreeing participles and expanded participle attributes [I]
+g-indefinites | indefinite-pronouns, man-generic | någon, något, några, ingen and generic man [I]
+g-literary-forms | subjunctive-remnants, literary-and-archaic-forms | Fixed subjunctives recognised from B2; plural verb forms and dative remnants of older texts at C2, as standard prose dropped them in the 20th century [I]
+g-sequence-of-tenses | reported-speech-tense, reported-speech-advanced | Tense shift in written reporting, often absent in speech [I]
+g-formal-syntax | formal-written-syntax, ha-deletion | ha-deletion and the long sentences of official Swedish [I]
+g-aspectual-periphrases | habit-and-progress-periphrases, bli-uses, complex-verb-chains | brukar, hålla på att, posture verb plus och; bli for change of state; modal chains [I]
+g-nominal-style | nominalisation, nominal-vs-verbal-style | -ning, -else and -het nouns and noun-heavy reports [I]
+p-segmental-inventory | nine-vowels, vowel-length-and-quantity, sj-and-tj-sounds, retroflex-clusters | Rounded front vowels, quantity, the sj- and tj-sounds, retroflex fusion [I]
+p-sound-spelling | soft-k-g-sk, j-sound-spellings, double-consonant-spelling | Soft k, g and sk before front vowels, the j-sound spellings, double consonants after short vowels [I]
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet with å, ä and ö [I]
+p-prosody-word | word-stress, pitch-accent-1-and-2, compound-word-accent, particle-verb-stress, pitch-accent-in-inflection | Initial stress, word accents 1 and 2, quantity [I]
+p-intonation | question-intonation, intonation-patterns, contrastive-focus-accent | Questions marked by order with a rise on statement-form questions; focal accent [I]
+p-connected-speech | spoken-reduced-forms, connected-speech-reductions | Reduced function words from A1, fast-speech reductions for recognition at B1 [I]
+p-varieties | regional-standard-pronunciation, regional-accents | Finland Swedish and regional standards, then dialect-coloured speech [I]
+r-address-system | du-as-default | du to everyone since the du-reform; ni as a polite singular is dated [I]
+r-spoken-vs-written | spoken-vs-written-swedish, written-de-dem | dom/mej/nåt in speech vs de/dem/mig/något in writing [I]
+r-register-levels | formal-register, everyday-colloquial-swedish, register-switching | Formal, neutral and colloquial Swedish [I]
+r-informal-and-youth | colloquial-lexicon, multiethnolect-recognition, everyday-colloquial-swedish | Slang, youth speech and multiethnolectal Swedish [I]
+v-variety-and-borrowing | loanwords-and-anglicisms, regional-standard-recognition | English loans and Finland Swedish and regional vocabulary [I]
+v-confusable-verbs | confusable-everyday-verbs, position-and-placement-verbs, gilla-and-tycka-om | veta/känna/kunna, tycka/tro/tänka, gå/åka/köra, ligga/lägga, sitta/sätta, stå/ställa [I]
+v-institutional-lexicon | everyday-admin-vocab, official-swedish-and-klarsprak | Authorities, letters and plain-language rules [I]
+specific | conjunctions-och-men-eller-for, subordinating-conjunctions, connector-adverbs-and-inversion, concessive-clauses | Clause linking and its word-order effects: coordinators keep main-clause order, subordinators trigger subordinate order, connector adverbs in first position trigger inversion [I]
+specific | compound-nouns, particle-verbs, particle-vs-prefixed-verbs, verb-and-adjective-prepositions | Word formation and verb complements: one-word compounds with linking -s-, stressed particles, particle vs prefixed pairs, fixed prepositions after verbs and adjectives [I]
+specific | skulle-vilja-politeness, thanking-routines, gender-neutral-hen | Swedish politeness routines (skulle vilja, tack för senast) and the pronoun hen [I]
+specific | discourse-particles, modal-particle-nuance, telling-what-you-did | Unstressed ju, väl, nog and their combinations; past narration at A2 [I]
+specific | sentence-stress-and-rhythm | Stress-timed rhythm and focus, with reduced function words [I]
+specific | topic-drop-and-ellipsis, spoken-syntax-features, stylistic-word-order, orthography-and-norm-variants | Spoken syntax (dropped first-position elements, main-clause order after att), marked written order, SAOL norm variants [I]
+```
+
+**Domains marked n/a.** `g-case-system`: Swedish nouns have no case, only the phrase-level
+genitive -s; pronoun case is taught in `personal-pronouns` and `object-pronouns` [I].
+`g-mood-intro`: there is no productive subjunctive to introduce at B1; irrealis is the past
+tense and *skulle* (`conditional-om-clauses`), and the remnants, chiefly *vore*, are in
+`g-mood-full` at B2 [I]. No domain is marked `late:`; `g-literary-forms` starts at B2 with the
+fixed subjunctives of `subjunctive-remnants`, and the older plural verb forms stay at C2.
+
+**Completeness check, 2026-12-09.** The map was compared with the learner difficulties named
+in its own contrast notes, the readiness brief (`docs/languages/sv.md` §5) and the usual
+chapters of a learner grammar such as HH [I: from knowledge, the grammar was not read today].
+Twelve gaps had no concept and were added (listed in the header). Difficulties checked and
+already covered: verb second and subordinate order, *inte* placement and object shift, double
+definiteness, *sin* vs *hans*, particle verbs, the s-forms, *jo*, the spoken forms, word
+accents, quantity, the sj-sound and retroflex fusion.
+
 ## Implementation list
 
 One `concepts` block per level, in the format of `can-do.md` §4 (id, display name, category,
@@ -730,7 +848,7 @@ level, prerequisites, can-do ids, description). Validated with
 `python3 docs/curriculum/validate.py docs/curriculum/sv.md`. The bundle is loaded by language
 code (`lingala-pilot.md` §2.1); it is not appended to the French `ConceptTaxonomy.swift`.
 
-### A1 (56 concepts)
+### A1 (57 concepts)
 
 ```concepts
 noun-gender-en-ett | Noun gender: en and ett | grammar | A1 | - | cando.a1.grammar, cando.a1.vocabulary | Two genders, common (en) and neuter (ett); most nouns are common, so each noun is learnt with its article; few reliable cues
@@ -782,6 +900,7 @@ word-stress | Word stress | pronunciation | A1 | - | cando.a1.phonology | Stress
 spoken-reduced-forms | Everyday spoken forms | pronunciation | A1 | personal-pronouns, object-pronouns | cando.a1.listening, cando.a1.phonology | jag as ja, och and att as å, det as de, mig, dig and sig as mej, dej and sej, de and dem as dom, något as nåt, sedan as sen: the forms everyone says
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | nine-vowels | cando.a1.writing, cando.a1.phonology | Letter names including å, ä and ö, and the symbols needed to spell an email address
 question-intonation | Question intonation | pronunciation | A1 | questions-and-inversion | cando.a1.phonology, cando.a1.interaction | Questions are marked by word order; a rise on statement-form and echo questions
+j-sound-spellings | The j-sound and its spellings | pronunciation | A1 | soft-k-g-sk | cando.a1.phonology, cando.a1.reading | One sound spelt j, g, gj, dj, hj and lj at the start of a word, with the first letter silent in dj, gj, hj and lj; g said as j after l and r at the end of a syllable
 introducing-yourself | Introducing yourself | phrasing | A1 | vara-and-ha, questions-and-inversion, greetings-politeness, du-as-default | cando.a1.speaking, cando.a1.interaction | Name, origin, where you live, age, job and languages, and asking the same of others
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | gilla-and-tycka-om | cando.a1.speaking, cando.a1.online | Saying what you like and dislike doing and having, with gillar, tycker om and inte
 everyday-transactions | Shops, cafés and kiosks | phrasing | A1 | numbers-time, modal-verbs-bare-infinitive | cando.a1.interaction, cando.a1.listening | Ordering, asking prices and paying, mostly by card or app, with kan jag få and jag tar
@@ -791,7 +910,7 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 du-as-default | du for everyone | register | A1 | personal-pronouns | cando.a1.interaction, cando.a1.writing | du is the normal way to address anyone, including strangers and officials; ni is the plural, and ni to one person sounds dated or, to some, overly polite
 ```
 
-### A2 (39 concepts)
+### A2 (47 concepts)
 
 ```concepts
 past-tense-verb-groups | Past tense: the four verb groups | grammar | A2 | past-tense-frequent-verbs | cando.a2.speaking, cando.a2.grammar | -ade, -de and -te, and strong verbs with a vowel change; the frequent irregulars; sa and la as the normal spoken and written forms
@@ -813,6 +932,13 @@ man-generic | man as a general subject | grammar | A2 | personal-pronouns | cand
 indefinite-pronouns | någon, ingen and inte någon | grammar | A2 | noun-gender-en-ett | cando.a2.grammar | någon, något, några and ingen, inget, inga, said nån, nåt, nåra; inte någon as the usual spoken negative in many positions
 skulle-vilja-politeness | Polite forms with skulle and få | grammar | A2 | modal-forms-past | cando.a2.interaction, cando.a2.grammar | Fixed polite forms: jag skulle vilja, skulle du kunna, kan jag få
 tag-questions-va-eller-hur | Tag questions | grammar | A2 | questions-and-inversion | cando.a2.interaction | eller hur, va and visst to check agreement; eller at the end of a question as a softener
+article-use-bare-nouns | No article, or the definite where others have none | grammar | A2 | definite-suffix, jobs-vocab | cando.a2.grammar, cando.a2.writing | Bare nouns where English or French has an article (after har, spelar and är with typical possessions, sports and jobs), and the definite form where they have none (abstract and generic nouns, many time phrases, body parts)
+place-vs-direction-adverbs | Location and direction: hemma and hem | grammar | A2 | basic-prepositions-time-place, questions-and-inversion | cando.a2.grammar, cando.a2.speaking | Pairs for being somewhere and going there: hemma and hem, inne and in, ute and ut, uppe and upp, nere and ner, borta and bort, framme and fram; var and vart, här and hit, där and dit
+position-and-placement-verbs | stå, ligga, sitta and ställa, lägga, sätta | grammar | A2 | past-tense-verb-groups | cando.a2.grammar, cando.a2.vocabulary | Where things are is said with stå, ligga, sitta or hänga by their shape and position, more often than with vara; putting them there with ställa, lägga, sätta or hänga; the strong and weak pairs in the past (låg and la)
+habit-and-progress-periphrases | brukar, håller på att and sitter och | grammar | A2 | present-tense-r, infinitive-with-att | cando.a2.grammar, cando.a2.speaking | No progressive or habitual tense: brukar plus an infinitive for habits; håller på att or håller på med for an action in progress; a posture verb with och (sitter och, står och, ligger och) for an ongoing activity
+adverbs-from-adjectives | Adverbs from adjectives | grammar | A2 | predicative-adjective-agreement | cando.a2.grammar, cando.a2.writing | The -t form of the adjective used as an adverb of manner, adverbs in -vis, and where manner adverbs go in the clause (after the object, unlike sentence adverbs)
+quantifiers-mycket-manga | mycket and många, lite and få | grammar | A2 | noun-plurals | cando.a2.grammar, cando.a2.vocabulary | mycket and lite with mass nouns, många and få with plurals; mer and fler; alla, allt, hela, varje, båda and flera
+weak-adjective-after-possessive | Adjectives after possessives and the genitive | grammar | A2 | attributive-adjective-indefinite, possessive-determiners, genitive-s | cando.a2.grammar, cando.a2.writing | After a possessive or a genitive the adjective takes the -a form and the noun stays indefinite; the same pattern after denna, samma, nästa and förra
 shopping-money-vocab | Shopping and money | vocabulary | A2 | everyday-transactions | cando.a2.vocabulary, cando.a2.reading | Shops, quantities, prices, offers and paying by card or Swish, with cash rarely used
 travel-transport-vocab | Travel and transport | vocabulary | A2 | time-prepositions | cando.a2.vocabulary, cando.a2.listening | Tickets, apps, departures, platforms, delays and station announcements, with med for means of transport
 health-vocab | Health | vocabulary | A2 | reflexive-verbs | cando.a2.vocabulary, cando.a2.speaking | Illness, aches and pains, the health-care phone line and booking, the pharmacy
@@ -821,6 +947,7 @@ leisure-sports-vocab | Leisure and sport | vocabulary | A2 | gilla-and-tycka-om 
 describing-people | Describing people | vocabulary | A2 | attributive-adjective-indefinite | cando.a2.vocabulary, cando.a2.speaking | Appearance and character, with adjective agreement before nouns
 feelings-vocab | Feelings | vocabulary | A2 | reflexive-verbs | cando.a2.vocabulary, cando.a2.online | Feelings and moods, many with känna sig or vara plus an adjective
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | noun-plurals | cando.a2.vocabulary | Landscape, weather in nature, plants and animals, and the right of public access as a word field
+confusable-everyday-verbs | Verbs learners confuse | vocabulary | A2 | common-verbs | cando.a2.vocabulary, cando.a2.speaking | veta, känna and kunna for know; tycka, tro and tänka for think; gå, åka and köra for go; lära, lära sig and plugga for learn and teach; låna for both borrow and lend
 particle-verb-stress | Stress in particle verbs | pronunciation | A2 | particle-verbs, word-stress | cando.a2.phonology | The particle is stressed and the verb is not; stress tells a particle verb from a verb plus preposition
 compound-word-accent | Accent in compounds | pronunciation | A2 | pitch-accent-1-and-2, compound-nouns | cando.a2.phonology | Compounds take accent 2, with the main stress on the first part and a secondary stress on the last
 double-consonant-spelling | Long consonants in spelling | pronunciation | A2 | vowel-length-and-quantity | cando.a2.phonology, cando.a2.writing | Doubled consonants and ck after short vowels, and the single m and n at the end of words that double before an ending
@@ -835,7 +962,7 @@ informal-messages | Informal messages | register | A2 | du-as-default, simple-on
 thanking-routines | Thanking routines | register | A2 | greetings-politeness | cando.a2.interaction, cando.a2.online | Thanks after the event (tack för senast, tack för maten, tack för i dag) as expected social routines
 ```
 
-### B1 (44 concepts)
+### B1 (45 concepts)
 
 ```concepts
 s-passive | The s-passive | grammar | B1 | supine-and-perfect | cando.b1.reading, cando.b1.grammar | Passive with -s in the present and past, as in news, signs and instructions; the agent with av
@@ -858,6 +985,7 @@ two-part-conjunctions | Two-part conjunctions | grammar | B1 | conjunctions-och-
 sjalv-and-egen | själv, egen and varandra | grammar | B1 | reflexive-verbs | cando.b1.grammar | själv and själva, egen, eget and egna, and varandra
 bli-uses | bli | grammar | B1 | past-tense-verb-groups | cando.b1.grammar, cando.b1.vocabulary | bli as become, as the passive auxiliary and in fixed expressions; blev vs har blivit
 written-de-dem | Writing de and dem | grammar | B1 | personal-pronouns, object-pronouns | cando.b1.writing | The written split between de as subject and dem as object, which speech covers with dom; dom accepted in informal writing only
+verb-and-adjective-prepositions | Prepositions chosen by verbs and adjectives | grammar | B1 | particle-verbs, basic-prepositions-time-place | cando.b1.grammar, cando.b1.writing | The fixed preposition after many verbs and adjectives (tänka på, vänta på, tro på, intresserad av, rädd för), learnt with the word, and kept at the end of questions and relative clauses
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary, cando.b1.speaking | Jobs, applications, the workplace, unions and collective agreements as words, school types, university and SFI
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.online | Devices, apps, accounts, BankID and online services, with English loans and their gender
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary, cando.b1.reading | Rental contracts, first-hand and second-hand renting, housing queues, tenant-owner flats and neighbours
@@ -884,7 +1012,7 @@ spoken-vs-written-swedish | Spoken and written Swedish | register | B1 | written
 regional-standard-recognition | Regional standards and Finland Swedish | register | B1 | greetings-politeness, spoken-reduced-forms | cando.b1.listening | Recognising Finland Swedish, the south (Skåne), Gothenburg and Norrland standards; all accepted in grading
 ```
 
-### B2 (36 concepts)
+### B2 (38 concepts)
 
 ```concepts
 passive-forms-advanced | Passive in all forms | grammar | B2 | s-passive, bli-passive | cando.b2.grammar, cando.b2.reading | The s-passive after modals and in the perfect, the bli passive in all tenses, and choosing between them
@@ -902,6 +1030,8 @@ left-dislocation-and-resumptive | Dislocation in speech | grammar | B2 | frontin
 reported-speech-advanced | Hearsay in the news | grammar | B2 | reported-speech-tense, modal-forms-past | cando.b2.reading, cando.b2.mediation | ska ha for what someone is said to have done, lär for hearsay, and the reporting verbs of the news
 complex-verb-chains | Verb chains | grammar | B2 | modal-forms-past, supine-and-perfect | cando.b2.grammar | skulle ha kunnat, borde ha, måste ha: modal perfects for speculation and regret
 negation-scope | Negation scope | grammar | B2 | sentence-adverb-placement | cando.b2.grammar | inte negating the whole clause vs one part, with fronted objects and in subordinate clauses
+future-perfect | Future perfect | grammar | B2 | future-ska-and-kommer-att, pluperfect | cando.b2.grammar, cando.b2.writing | kommer att ha plus the supine for what will have happened by a point in the future, kept apart from the hearsay ska ha; the perfect in när and innan clauses about the future
+causative-lata-and-fa | Causatives with låta and få | grammar | B2 | modal-forms-past, infinitive-clauses | cando.b2.grammar, cando.b2.speaking | låta plus a bare infinitive for having something done or letting it happen, få plus a person and att plus an infinitive for getting someone to act, and göra plus an adjective for making someone feel something
 news-and-media-vocab | News and media | vocabulary | B2 | everyday-vocab | cando.b2.vocabulary, cando.b2.listening | Broadcast and press vocabulary, including public service media and the wording of news reports
 society-politics-vocab | Society and politics | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary, cando.b2.reading | The Riksdag, government agencies, regions and municipalities, elections, welfare and migration
 business-and-economy-vocab | Business and economy | vocabulary | B2 | work-and-study-vocab | cando.b2.vocabulary | Companies, the labour market, collective agreements, finance and trade

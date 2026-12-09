@@ -66,11 +66,22 @@ to labels and function words, as `can-do.md` §3 requires; every one is [I] unle
 do it (three genders, the article as an ending, the genitive-dative case, the clitic system with
 doubling, *să* and the subjunctive, the spoken future and past), then the order from Nivel prag
 and the Moldovan adult curriculum as I know them, then the difficulties per native language as
-contrast notes. The map has 201 concepts: grammar 73, vocabulary
-43, pronunciation 20, phrasing 48, register
-17; 181 count for level-up. All 103 shared ids of `can-do.md` §2 are used;
+contrast notes. The map has 213 concepts: grammar 83, vocabulary
+44, pronunciation 20, phrasing 48, register
+18; 193 count for level-up. All 103 shared ids of `can-do.md` §2 are used;
 the rest are Romanian-specific. Romanian is a Latin-script language: there is no script track,
 only the diacritic letters (`letters-and-diacritics`).
+
+**Changes, 2026-12-09** (completeness check against `STANDARD.md` §3; no id renamed, removed or
+re-levelled). Twelve concepts added where a universal domain or a well-known learner difficulty
+had no concept [I; *(judgement)* for the levels]: `present-irregular-verbs` (A1, core irregular
+verbs), `verb-stem-alternations` (A2, the o/oa, e/ea and t/ț, s/ș alternations inside verb stems),
+`genitive-dative-prepositions` (A2, space), `duration-and-recent-past` (A2, time relations),
+`quantifiers-and-measures` (A2, quantity), `word-order-and-subject-position` (B1, clause order),
+`possessive-and-interrogative-pronouns` (B1, extended pronouns), `aspectual-verbs` (B1, aspectual
+periphrases), `confusable-verbs` (B1, confusable verbs), `future-perfect` (B2, future anteriority),
+`causative-face-sa` (B2, causative) and `slang-and-youth-language` (C1, informal and youth speech).
+The `## Completeness checklist` section is new.
 
 ---
 
@@ -78,13 +89,13 @@ only the diacritic letters (`letters-and-diacritics`).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 22 | 20 | 18 | 8 | 4 | 1 | 73 |
-| Vocabulary | 16 | 8 | 6 | 7 | 4 | 2 | 43 |
+| Grammar | 23 | 24 | 21 | 10 | 4 | 1 | 83 |
+| Vocabulary | 16 | 8 | 7 | 7 | 4 | 2 | 44 |
 | Pronunciation | 9 | 3 | 2 | 2 | 1 | 3 | 20 |
 | Phrasing | 5 | 6 | 11 | 10 | 9 | 7 | 48 |
-| Register | 2 | 4 | 2 | 1 | 5 | 3 | 17 |
-| **All concepts** | 54 | 41 | 39 | 28 | 23 | 16 | 201 |
-| **Counted for level-up** (pronunciation excluded, D8) | 45 | 38 | 37 | 26 | 22 | 13 | 181 |
+| Register | 2 | 4 | 2 | 1 | 6 | 3 | 18 |
+| **All concepts** | 55 | 45 | 43 | 30 | 24 | 16 | 213 |
+| **Counted for level-up** (pronunciation excluded, D8) | 46 | 42 | 41 | 28 | 23 | 13 | 193 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -117,8 +128,8 @@ minibus, prices in lei); the can-dos themselves are unchanged.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
-**Concepts (54)**
-- Grammar (22): `noun-gender-three-genders`, `noun-plurals`, `definite-article-suffix`, `indefinite-articles`, `personal-pronouns`, `present-tense-groups`, `subject-pronoun-dropping`, `ez-esc-verbs`, `a-fi-to-be`, `a-avea-to-have`, `existential-este-exista`, `sa-subjunctive-chunks`, `o-sa-future`, `perfect-compus-frequent`, `negation-nu`, `question-words`, `adjective-agreement`, `possessives-after-noun`, `demonstratives-spoken`, `basic-prepositions`, `dative-likes-and-feelings`, `coordinating-conjunctions`.
+**Concepts (55)**
+- Grammar (23): `noun-gender-three-genders`, `noun-plurals`, `definite-article-suffix`, `indefinite-articles`, `personal-pronouns`, `present-tense-groups`, `subject-pronoun-dropping`, `ez-esc-verbs`, `a-fi-to-be`, `a-avea-to-have`, `existential-este-exista`, `sa-subjunctive-chunks`, `o-sa-future`, `perfect-compus-frequent`, `negation-nu`, `question-words`, `adjective-agreement`, `possessives-after-noun`, `demonstratives-spoken`, `basic-prepositions`, `dative-likes-and-feelings`, `coordinating-conjunctions`, `present-irregular-verbs`.
 - Vocabulary (16): `everyday-vocab`, `numbers-time`, `numbers-gender-and-de`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
 - Pronunciation (9): `central-vowels`, `letters-and-diacritics`, `c-and-g-spelling`, `final-non-syllabic-i`, `diphthongs-and-glides`, `word-stress`, `high-frequency-spoken-forms`, `alphabet-and-spelling-aloud`, `question-intonation`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
@@ -180,6 +191,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `relaying-simple-information` | phrasing | Passing on a name, number, price, time or place from a sign, notice or another person | `numbers-time`, `basic-prepositions` | CEFR (shared id) |
 | `greetings-politeness` | register | Greetings by time of day, the casual hi and bye, how are you, thanks (with the everyday mersi) and simple apologies | — | CEFR; spoken-usage note [I] |
 | `tu-and-dumneavoastra` | register | tu for friends, family and peers; dumneavoastră with second person plural verbs for strangers, older people and service; the in-between dumneata recognised | `personal-pronouns`, `greetings-politeness` | GBLR [I]; cultural note [I] |
+| `present-irregular-verbs` | grammar | a vrea, a lua, a da, a sta, a bea, a ști, a veni and a mânca, whose present forms do not follow the group endings; learnt as whole paradigms, ranked by frequency (a fi and a avea are separate concepts) | `present-tense-groups` | GBLR [I]; added 9 December 2026 *(judgement)* |
 
 **Placement.**
 - **The article as an ending** (`definite-article-suffix`) is A1 because it is on almost every
@@ -204,8 +216,8 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (41)**
-- Grammar (20): `perfect-compus-full`, `imperfect`, `perfect-vs-imperfect`, `literary-future-voi`, `subjunctive-present-forms`, `conditional-present`, `direct-object-clitics`, `pe-and-clitic-doubling`, `dative-clitics-full`, `genitive-dative-case`, `genitival-article-al`, `reflexive-verbs`, `imperative`, `comparatives-superlatives`, `adverbs-from-adjectives`, `indefinite-and-negative-words`, `relative-care-ce`, `demonstratives-written`, `ordinal-numbers`, `ca-ca-and-ca-sa`.
+**Concepts (45)**
+- Grammar (24): `perfect-compus-full`, `imperfect`, `perfect-vs-imperfect`, `literary-future-voi`, `subjunctive-present-forms`, `conditional-present`, `direct-object-clitics`, `pe-and-clitic-doubling`, `dative-clitics-full`, `genitive-dative-case`, `genitival-article-al`, `reflexive-verbs`, `imperative`, `comparatives-superlatives`, `adverbs-from-adjectives`, `indefinite-and-negative-words`, `relative-care-ce`, `demonstratives-written`, `ordinal-numbers`, `ca-ca-and-ca-sa`, `verb-stem-alternations`, `genitive-dative-prepositions`, `duration-and-recent-past`, `quantifiers-and-measures`.
 - Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
 - Pronunciation (3): `vowel-hiatus-and-triphthongs`, `connected-speech-elision`, `consonant-clusters`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `hai-gata-and-other-particles`.
@@ -254,6 +266,10 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `informal-messages` | register | Short messages to friends: greetings, emoji, common chat abbreviations | `everyday-connectors` | CEFR (shared id) |
 | `vocative-and-titles` | register | Vocative forms (doamnă, domnule, and names such as Ioane, Mario) and titles before jobs (doamna doctor, domnule profesor) | `tu-and-dumneavoastra` | GBLR [I]; cultural note [I] |
 | `texting-without-diacritics` | register | Many people type casual messages without ă, â, î, ș, ț; read them easily, while Okiri always writes with diacritics | `letters-and-diacritics`, `informal-messages` | spoken and online usage note [I] |
+| `verb-stem-alternations` | grammar | Vowel changes (o to oa, e to ea) and consonant changes before -i (t to ț, s to ș, d to z) inside the stem across the present and subjunctive, as in pot and poate, plec and pleacă, simt and simți; learnt with each verb | `present-tense-groups`, `present-irregular-verbs` | GBLR [I]; added 9 December 2026 *(judgement)* |
+| `genitive-dative-prepositions` | grammar | Compound prepositions that take the genitive (în fața, în spatele, deasupra, din cauza, împotriva) and the few that take the dative (datorită, conform, grație); with a pronoun they take a possessive form (în fața mea) | `genitive-dative-case`, `basic-prepositions` | GBLR [I]; added 9 December 2026 *(judgement)* |
+| `duration-and-recent-past` | grammar | de plus a time with the present for something still going on (for or since), acum plus a time for ago, tocmai and abia for just; no progressive form, the present covers in progress | `present-tense-groups`, `perfect-compus-frequent`, `numbers-time` | GBLR [I]; added 9 December 2026 *(judgement)* |
+| `quantifiers-and-measures` | grammar | mult, puțin, câțiva, destul, toți and fiecare with their agreeing forms, and measures and containers with de (a kilo of, a bottle of) | `adjective-agreement`, `indefinite-articles` | GBLR [I]; added 9 December 2026 *(judgement)* |
 
 **Placement.**
 - **Case and clitics together.** `genitive-dative-case`, `dative-clitics-full`,
@@ -270,9 +286,9 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (39)**
-- Grammar (18): `conditional-past`, `if-clauses`, `pluperfect`, `passive-with-fi`, `reflexive-passive-se`, `gerund`, `supine`, `infinitive-with-a`, `clitic-clusters`, `adverbial-clitics-mai-tot-si`, `indirect-speech`, `presumptive-o-fi`, `time-clauses`, `adjective-before-noun`, `relative-oblique-forms`, `possessive-third-person`, `modals-in-all-tenses`, `distributive-and-collective-numbers`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `romania-moldova-lexical-variation`.
+**Concepts (43)**
+- Grammar (21): `conditional-past`, `if-clauses`, `pluperfect`, `passive-with-fi`, `reflexive-passive-se`, `gerund`, `supine`, `infinitive-with-a`, `clitic-clusters`, `adverbial-clitics-mai-tot-si`, `indirect-speech`, `presumptive-o-fi`, `time-clauses`, `adjective-before-noun`, `relative-oblique-forms`, `possessive-third-person`, `modals-in-all-tenses`, `distributive-and-collective-numbers`, `word-order-and-subject-position`, `possessive-and-interrogative-pronouns`, `aspectual-verbs`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `romania-moldova-lexical-variation`, `confusable-verbs`.
 - Pronunciation (2): `moldovan-standard-pronunciation`, `sentence-stress-and-rhythm`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (2): `formal-register`, `diminutives-in-speech`.
@@ -318,6 +334,10 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `informal-go-between` | phrasing | Relaying the main sense of what one person says to another in an informal setting | `indirect-speech` | CEFR (shared id) |
 | `formal-register` | register | Formal letters and emails (Stimate domnule, Cu stimă) and formal speech with dumneavoastră | `polite-requests` | CEFR (shared id) |
 | `diminutives-in-speech` | register | -uț, -ică, -el, -ș and others for warmth and politeness in everyday speech (a little coffee, a moment) | `noun-plurals` | GBLR (word formation) [I]; spoken-usage note [I] |
+| `word-order-and-subject-position` | grammar | SVO by default with free variation; the subject often follows the verb when it is new or with verbs of coming and happening; clitics and nu stay before the verb; main and subordinate clauses share one order | `subject-pronoun-dropping`, `direct-object-clitics`, `question-words` | GBLR [I]; added 9 December 2026 *(judgement)* |
+| `possessive-and-interrogative-pronouns` | grammar | al meu, a mea, ai mei, ale mele standing alone for mine and yours; the interrogatives cui (to whom) and al cui, a cui (whose), agreeing with the thing owned | `genitival-article-al`, `possessives-after-noun`, `question-words` | GBLR [I]; added 9 December 2026 *(judgement)* |
+| `aspectual-verbs` | grammar | Phase verbs and the pattern each takes: a începe să, a continua să, a se apuca de, a termina de, a se opri din, a fi pe cale să; de plus supine after finishing verbs | `sa-subjunctive-chunks`, `supine` | GBLR [I]; added 9 December 2026 *(judgement)* |
+| `confusable-verbs` | vocabulary | a ști and a cunoaște (know), a duce and a aduce (take and bring), a pleca and a lăsa (leave), a auzi and a asculta (hear and listen), a juca and a se juca (play) | `common-verbs` | GBLR [I]; added 9 December 2026 *(judgement)* |
 
 **Placement.**
 - **`if-clauses`**: Romanian uses the conditional in both halves of an unreal condition, which
@@ -335,8 +355,8 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
 Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
-**Concepts (28)**
-- Grammar (8): `subjunctive-past`, `clitic-left-dislocation`, `long-infinitive-nouns`, `participial-and-gerund-clauses`, `subjunctive-in-subordinate-clauses`, `relative-genitive-al-carui`, `restrictive-decat-and-nici`, `dative-reflexive-possession`.
+**Concepts (30)**
+- Grammar (10): `subjunctive-past`, `clitic-left-dislocation`, `long-infinitive-nouns`, `participial-and-gerund-clauses`, `subjunctive-in-subordinate-clauses`, `relative-genitive-al-carui`, `restrictive-decat-and-nici`, `dative-reflexive-possession`, `future-perfect`, `causative-face-sa`.
 - Vocabulary (7): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `anglicisms-in-work-speech`.
 - Pronunciation (2): `stress-and-meaning-pairs`, `fast-speech-reductions`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -372,6 +392,8 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `structuring-an-argument` | phrasing | Thesis, reasons, examples and conclusion in an essay or a talk | `argument-connectors` | CEFR (shared id) |
 | `verb-noun-collocations` | phrasing | a lua o decizie, a face o greșeală, a pune o întrebare and other fixed pairs | `common-verbs` | CEFR (shared id) |
 | `professional-writing-register` | register | Work emails, reports and applications, with the right greetings and closings | `formal-register` | CEFR (shared id) |
+| `future-perfect` | grammar | voi fi plus participle for something finished before a future point; mainly formal and written, read more than produced | `literary-future-voi`, `perfect-compus-full` | GBLR [I]; added 9 December 2026 *(judgement)* |
+| `causative-face-sa` | grammar | a face să and a lăsa să plus subjunctive for make and let, and a pune pe cineva să for having someone do something | `subjunctive-present-forms` | GBLR [I]; added 9 December 2026 *(judgement)* |
 
 **Placement.** B2 grammar is mostly reading-driven: long infinitives as nouns, compressed clauses
 and the relative genitive are frequent in news and reports [I]. `clitic-left-dislocation` is B2
@@ -382,12 +404,12 @@ emphasis, not meaning. `anglicisms-in-work-speech` is taught as real usage, not 
 
 Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 
-**Concepts (23)**
+**Concepts (24)**
 - Grammar (4): `perfect-simplu-recognition`, `regional-morphology-recognition`, `nonstandard-forms-awareness`, `news-officialese`.
 - Vocabulary (4): `academic-lexicon`, `proverbs-and-references`, `synonym-precision`, `word-origins`.
 - Pronunciation (1): `expressive-intonation`.
 - Phrasing (9): `debate-and-persuasion`, `explaining-cultural-references`, `idiomatic-fluency`, `irony-and-understatement`, `steering-a-discussion`, `storytelling-and-anecdote`, `synthesis-of-sources`, `wordplay-and-humour`, `written-cohesion`.
-- Register (5): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `wooden-language-recognition`.
+- Register (6): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `wooden-language-recognition`, `slang-and-youth-language`.
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
@@ -414,6 +436,7 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 | `strong-language-awareness` | register | Swearing and slurs in films and online: what they mean and how strong they are, for recognition | `register-switching` | CEFR (shared id) |
 | `literary-and-journalistic-register` | register | The styles of quality journalism and literary prose | `long-infinitive-nouns` | CEFR (shared id) |
 | `wooden-language-recognition` | register | Limbă de lemn: the empty bureaucratic and political phrasing that Romanians themselves name and mock, read critically | `news-officialese` | cultural note [I] |
+| `slang-and-youth-language` | register | Argou and youth words heard in vlogs, music and online (mișto, nasol, fain, frate), with their age and regional colour; recognised first, used only where it fits | `informal-messages`, `spoken-fillers` | GBLR [I]; added 9 December 2026 *(judgement)* |
 
 **Placement.** C1 adds what Romanians themselves comment on: the literary simple past (still used
 in everyday speech in parts of Oltenia [I]), regional forms, the norm-versus-usage debates, and the
@@ -646,6 +669,84 @@ In rough order of impact:
 
 ---
 
+## Completeness checklist
+
+Coverage of the universal domains of `docs/languages/STANDARD.md` §3.3 and of the shared ids of
+`can-do.md` §2, in the format of `STANDARD.md` §3.4. All 103 shared ids are in the map, so there
+are no `shared:` rows. Every other concept is named in a domain row or a `specific` row. Notes are
+[I] unless marked; no domain is `n/a` and none is late.
+
+```coverage
+g-nominal-classification | noun-gender-three-genders | Three genders; the neuter is masculine in the singular and feminine in the plural [I]
+g-determiners-definiteness | definite-article-suffix, indefinite-articles | The definite article is an ending on the noun; un, o, niște before it [I]
+g-number | noun-plurals, numbers-gender-and-de | Plural endings with stem changes; de after numbers from 20 [I]
+g-personal-reference | personal-pronouns, subject-pronoun-dropping | Pro-drop; clitic pronouns are in g-object-reference [I]
+g-present-nonpast | present-tense-groups, ez-esc-verbs | Four infinitive classes with the -ez and -esc infixes [I]
+g-core-irregular-verbs | a-fi-to-be, a-avea-to-have, present-irregular-verbs | be and have, then the other high-frequency irregular presents [I]
+g-copula-existential | a-fi-to-be, existential-este-exista | One copula a fi; există and este for existence [I]
+g-possession | possessives-after-noun, a-avea-to-have, genitive-dative-case, genitival-article-al | Possessives after the definite noun; genitive case and al for of [I]
+g-negation-basic | negation-nu | nu before the verb and its clitics [I]
+g-questions-basic | question-words | Intonation for yes/no; question words without inversion [I]
+g-modification-basic | adjective-agreement, adjective-before-noun | Post-nominal agreeing adjectives; pre-nominal for emphasis at B1 [I]
+g-space-basic | basic-prepositions, genitive-dative-prepositions | Simple prepositions as chunks at A1; compound prepositions with the genitive at A2 [I]
+g-modality-basic | sa-subjunctive-chunks | vreau să, pot să, trebuie să plus subjunctive [I]
+g-future-near | o-sa-future | o să is the everyday future [I]
+g-past-core | perfect-compus-frequent, perfect-compus-full | The compound past is the past of speech [I]
+g-past-aspect | imperfect, perfect-vs-imperfect | Aspect in the past is the imperfect against the compound past [I]
+g-future-simple | literary-future-voi | voi plus infinitive, recognised at A2, written from B1 [I]
+g-object-reference | direct-object-clitics, dative-clitics-full, pe-and-clitic-doubling, clitic-clusters | Accusative and dative clitics with doubling [I]
+g-reflexive-middle | reflexive-verbs, dative-reflexive-possession | Accusative and dative reflexives; the se passive is in g-passive [I]
+g-imperative | imperative | Short irregular tu forms and nu plus infinitive for the negative [I]
+g-comparison | comparatives-superlatives | mai, cel mai with agreeing cel [I]
+g-adverbs | adverbs-from-adjectives, adverbial-clitics-mai-tot-si | Adjective as adverb; short adverbs inside the verb group [I]
+g-time-relations | duration-and-recent-past, time-clauses | de, acum, tocmai; no progressive form [I]
+g-deixis | demonstratives-spoken, demonstratives-written | Spoken ăsta and ăla first, written acesta and acela at A2 [I]
+g-quantity | quantifiers-and-measures, indefinite-articles, distributive-and-collective-numbers | niște at A1, agreeing quantifiers at A2, distributive câte at B1 [I]
+g-relative-basic | relative-care-ce | care with pe for objects, ce, unde [I]
+g-necessity-obligation | sa-subjunctive-chunks, modals-in-all-tenses | Invariable trebuie să from A1, its tenses and ar trebui at B1 [I]
+g-word-order-clauses | word-order-and-subject-position, clitic-clusters, clitic-left-dislocation | SVO with free variation and frequent VS; clitics fixed before the verb; one order in all clauses [I]
+g-case-system | genitive-dative-case, vocative-and-titles, relative-oblique-forms | Nominative-accusative and genitive-dative forms, mostly on the article; vocative; started at A2 with chunks at A1 (dative-likes-and-feelings) [I]
+g-conditional-hypothesis | conditional-present, if-clauses | The conditional in both halves of an unreal condition [I]
+g-mood-intro | sa-subjunctive-chunks, subjunctive-present-forms | The să subjunctive after modals and wishes [I]
+g-anteriority-past | pluperfect | The synthetic pluperfect, mainly written [I]
+g-pronoun-system-extended | possessive-and-interrogative-pronouns, demonstratives-written, possessive-third-person | al meu, cui and al cui; demonstrative pronouns; lui, ei against său, sa [I]
+g-relative-extended | relative-oblique-forms, relative-genitive-al-carui | Case forms of care and the relative genitive [I]
+g-nonfinite-basic | infinitive-with-a, gerund, supine, sa-subjunctive-chunks | Speech prefers să where other languages use the infinitive; the supine is Romanian-specific [I]
+g-reported-speech-basic | indirect-speech | că, să, dacă; the tense usually stays as spoken [I]
+g-negation-extended | indefinite-and-negative-words, restrictive-decat-and-nici | Double negation with nimeni, nimic; nu ... decât [I]
+g-passive | passive-with-fi, reflexive-passive-se | The se passive is the spoken one [I]
+g-counterfactual-past | conditional-past, subjunctive-past | aș fi făcut and să fi făcut [I]
+g-mood-full | subjunctive-in-subordinate-clauses, subjunctive-past, presumptive-o-fi | Subjunctive after conjunctions; the presumptive as a further mood [I]
+g-reported-speech-full | indirect-speech | No obligatory tense shift; reported questions with dacă are in indirect-speech [I]
+g-future-anteriority | future-perfect | voi fi plus participle, mainly written [I]
+g-causative | causative-face-sa | a face să, a lăsa să plus subjunctive [I]
+g-information-structure | clitic-left-dislocation, word-order-and-subject-position, sentence-stress-and-rhythm | Fronting with a doubled clitic; subject position and stress for focus [I]
+g-nonfinite-advanced | participial-and-gerund-clauses, long-infinitive-nouns | Participle and gerund clauses; the long infinitive as a noun [I]
+g-indefinites | indefinite-and-negative-words | cineva, ceva, nimeni and the rest, taught at A2 [I]
+g-literary-forms | perfect-simplu-recognition, archaic-and-literary-forms, literary-future-voi | The simple past for recognition; older literary forms at C2 [I]
+g-sequence-of-tenses | indirect-speech, subjunctive-in-subordinate-clauses | Romanian has no obligatory sequence of tenses; tense and mood choice across clauses is taught here [I]
+g-formal-syntax | news-officialese, infinitive-with-a, participial-and-gerund-clauses | Formal written syntax of news and administration [I]
+g-aspectual-periphrases | aspectual-verbs, adverbial-clitics-mai-tot-si | Phase verbs; mai, tot, și for again, still, already [I]
+g-nominal-style | long-infinitive-nouns, news-officialese | Nominal style of news and official texts [I]
+p-segmental-inventory | central-vowels, final-non-syllabic-i, diphthongs-and-glides, vowel-hiatus-and-triphthongs, consonant-clusters | ă and î, the non-syllabic final i, glides [I]
+p-sound-spelling | letters-and-diacritics, c-and-g-spelling | Mostly phonemic spelling; c and g before e and i [I]
+p-alphabet-script | alphabet-and-spelling-aloud, letters-and-diacritics | Latin alphabet with five diacritic letters; no script track [I]
+p-prosody-word | word-stress, stress-and-meaning-pairs | Free, unmarked stress [I]
+p-intonation | question-intonation, sentence-stress-and-rhythm, expressive-intonation | Yes/no questions by intonation alone [I]
+p-connected-speech | connected-speech-elision, high-frequency-spoken-forms, fast-speech-reductions | Hyphenated elisions and spoken contractions [I]
+p-varieties | moldovan-standard-pronunciation, regional-accents | Moldovan standard at B1, regional accents at C2 [I]
+r-address-system | tu-and-dumneavoastra, vocative-and-titles | tu, dumneata, dumneavoastră; vocative and titles [I]
+r-spoken-vs-written | high-frequency-spoken-forms, texting-without-diacritics, nonstandard-forms-awareness | Spoken forms first; written forms and the norm alongside [I]
+r-register-levels | formal-register, professional-writing-register, register-switching | Formal, neutral and casual [I]
+r-informal-and-youth | slang-and-youth-language, strong-language-awareness, diminutives-in-speech | Argou, youth words and swearing for recognition; diminutives from B1 [I]
+v-variety-and-borrowing | romania-moldova-lexical-variation, anglicisms-in-work-speech, word-origins | Romania and Moldova; English loans; the layers of the lexicon [I]
+v-confusable-verbs | confusable-verbs | know, take and bring, leave, hear and listen, play [I]
+v-institutional-lexicon | everyday-admin-vocab, wooden-language-recognition | Admin words from B1; officialese read critically at C1 [I]
+specific | dative-likes-and-feelings, coordinating-conjunctions, ordinal-numbers, ca-ca-and-ca-sa, verb-stem-alternations | Romanian-specific grammar with no universal domain
+specific | hai-gata-and-other-particles | The spoken particles hai, gata, păi, lasă [I]
+specific | moldovan-standard-pronunciation, regional-morphology-recognition, older-spellings, social-meaning-of-variation | Variety, norm and spelling history
+```
+
 ## Implementation list
 
 One `concepts` block per level, in the format of `can-do.md` §4 (id, display name, category,
@@ -653,7 +754,7 @@ level, prerequisites, can-do ids, description). Validated with
 `python3 docs/curriculum/validate.py docs/curriculum/ro.md`. The bundle is loaded by language
 code (`lingala-pilot.md` §2.1).
 
-### A1 (54 concepts)
+### A1 (55 concepts)
 
 ```concepts
 noun-gender-three-genders | Three genders | grammar | A1 | - | cando.a1.grammar, cando.a1.vocabulary | Masculine, feminine and neuter; the neuter acts as masculine in the singular and feminine in the plural, so each noun is learnt with its singular and plural
@@ -710,9 +811,10 @@ simple-online-posts | Simple posts and online forms | phrasing | A1 | introducin
 relaying-simple-information | Passing on simple information | phrasing | A1 | numbers-time, basic-prepositions | cando.a1.mediation, cando.a1.reading | Passing on a name, number, price, time or place from a sign, notice or another person
 greetings-politeness | Greetings and leave-takings | register | A1 | - | cando.a1.interaction, cando.a1.listening | Greetings by time of day, the casual hi and bye, how are you, thanks (with the everyday mersi) and simple apologies
 tu-and-dumneavoastra | tu and dumneavoastră | register | A1 | personal-pronouns, greetings-politeness | cando.a1.interaction, cando.a1.writing | tu for friends, family and peers; dumneavoastră with second person plural verbs for strangers, older people and service; the in-between dumneata recognised
+present-irregular-verbs | Irregular present verbs | grammar | A1 | present-tense-groups | cando.a1.grammar, cando.a1.speaking | a vrea, a lua, a da, a sta, a bea, a ști, a veni and a mânca, whose present forms do not follow the group endings; learnt as whole paradigms, ranked by frequency (a fi and a avea are separate concepts)
 ```
 
-### A2 (41 concepts)
+### A2 (45 concepts)
 
 ```concepts
 perfect-compus-full | The compound past | grammar | A2 | perfect-compus-frequent | cando.a2.grammar, cando.a2.speaking | Regular and irregular participles (-at, -ut, -it, -s, -t), and where nu and object clitics go (nu l-am văzut)
@@ -756,9 +858,13 @@ polite-requests | Polite requests | register | A2 | conditional-present, tu-and-
 informal-messages | Informal messages | register | A2 | everyday-connectors | cando.a2.writing, cando.a2.online | Short messages to friends: greetings, emoji, common chat abbreviations
 vocative-and-titles | Addressing people | register | A2 | tu-and-dumneavoastra | cando.a2.interaction, cando.a2.listening | Vocative forms (doamnă, domnule, and names such as Ioane, Mario) and titles before jobs (doamna doctor, domnule profesor)
 texting-without-diacritics | Messages without diacritics | register | A2 | letters-and-diacritics, informal-messages | cando.a2.reading, cando.a2.online | Many people type casual messages without ă, â, î, ș, ț; read them easily, while Okiri always writes with diacritics
+verb-stem-alternations | Stem changes in the verb | grammar | A2 | present-tense-groups, present-irregular-verbs | cando.a2.grammar, cando.a2.speaking | Vowel changes (o to oa, e to ea) and consonant changes before -i (t to ț, s to ș, d to z) inside the stem across the present and subjunctive, as in pot and poate, plec and pleacă, simt and simți; learnt with each verb
+genitive-dative-prepositions | Prepositions with the genitive and dative | grammar | A2 | genitive-dative-case, basic-prepositions | cando.a2.grammar, cando.a2.listening | Compound prepositions that take the genitive (în fața, în spatele, deasupra, din cauza, împotriva) and the few that take the dative (datorită, conform, grație); with a pronoun they take a possessive form (în fața mea)
+duration-and-recent-past | For, since, ago and just | grammar | A2 | present-tense-groups, perfect-compus-frequent, numbers-time | cando.a2.grammar, cando.a2.speaking | de plus a time with the present for something still going on (for or since), acum plus a time for ago, tocmai and abia for just; no progressive form, the present covers in progress
+quantifiers-and-measures | mult, puțin, toți, fiecare | grammar | A2 | adjective-agreement, indefinite-articles | cando.a2.grammar, cando.a2.vocabulary | mult, puțin, câțiva, destul, toți and fiecare with their agreeing forms, and measures and containers with de (a kilo of, a bottle of)
 ```
 
-### B1 (39 concepts)
+### B1 (43 concepts)
 
 ```concepts
 conditional-past | The past conditional | grammar | B1 | conditional-present | cando.b1.grammar | aș fi făcut for regrets and the unreal past
@@ -800,9 +906,13 @@ checking-understanding | Checking understanding | phrasing | B1 | question-words
 informal-go-between | Go-between for friends | phrasing | B1 | indirect-speech | cando.b1.mediation | Relaying the main sense of what one person says to another in an informal setting
 formal-register | Formal register | register | B1 | polite-requests | cando.b1.writing, cando.b1.interaction | Formal letters and emails (Stimate domnule, Cu stimă) and formal speech with dumneavoastră
 diminutives-in-speech | Diminutives | register | B1 | noun-plurals | cando.b1.listening, cando.b1.vocabulary | -uț, -ică, -el, -ș and others for warmth and politeness in everyday speech (a little coffee, a moment)
+word-order-and-subject-position | Word order and the subject after the verb | grammar | B1 | subject-pronoun-dropping, direct-object-clitics, question-words | cando.b1.grammar, cando.b1.listening | SVO by default with free variation; the subject often follows the verb when it is new or with verbs of coming and happening; clitics and nu stay before the verb; main and subordinate clauses share one order
+possessive-and-interrogative-pronouns | Mine, whose and to whom | grammar | B1 | genitival-article-al, possessives-after-noun, question-words | cando.b1.grammar, cando.b1.interaction | al meu, a mea, ai mei, ale mele standing alone for mine and yours; the interrogatives cui (to whom) and al cui, a cui (whose), agreeing with the thing owned
+aspectual-verbs | Starting, continuing and finishing | grammar | B1 | sa-subjunctive-chunks, supine | cando.b1.grammar, cando.b1.speaking | Phase verbs and the pattern each takes: a începe să, a continua să, a se apuca de, a termina de, a se opri din, a fi pe cale să; de plus supine after finishing verbs
+confusable-verbs | Verb pairs learners confuse | vocabulary | B1 | common-verbs | cando.b1.vocabulary, cando.b1.speaking | a ști and a cunoaște (know), a duce and a aduce (take and bring), a pleca and a lăsa (leave), a auzi and a asculta (hear and listen), a juca and a se juca (play)
 ```
 
-### B2 (28 concepts)
+### B2 (30 concepts)
 
 ```concepts
 subjunctive-past | The past subjunctive | grammar | B2 | conditional-past | cando.b2.grammar | să fi făcut for unreal wishes, regrets and uncertainty
@@ -833,9 +943,11 @@ relaying-detailed-arguments | Relaying detailed arguments | phrasing | B2 | summ
 structuring-an-argument | Structuring an argument | phrasing | B2 | argument-connectors | cando.b2.writing, cando.b2.speaking | Thesis, reasons, examples and conclusion in an essay or a talk
 verb-noun-collocations | Verb-noun collocations | phrasing | B2 | common-verbs | cando.b2.vocabulary, cando.b2.writing | a lua o decizie, a face o greșeală, a pune o întrebare and other fixed pairs
 professional-writing-register | Professional writing | register | B2 | formal-register | cando.b2.writing | Work emails, reports and applications, with the right greetings and closings
+future-perfect | The future perfect | grammar | B2 | literary-future-voi, perfect-compus-full | cando.b2.grammar, cando.b2.reading | voi fi plus participle for something finished before a future point; mainly formal and written, read more than produced
+causative-face-sa | Making and letting someone do something | grammar | B2 | subjunctive-present-forms | cando.b2.grammar, cando.b2.speaking | a face să and a lăsa să plus subjunctive for make and let, and a pune pe cineva să for having someone do something
 ```
 
-### C1 (23 concepts)
+### C1 (24 concepts)
 
 ```concepts
 perfect-simplu-recognition | The simple past | grammar | C1 | perfect-compus-full | cando.c1.reading, cando.c1.listening | The literary simple past (făcui, făcu) of novels and fairy tales, also alive in everyday speech in Oltenia; recognised only
@@ -861,6 +973,7 @@ online-tone-and-register | Online tone | register | C1 | online-collaboration | 
 strong-language-awareness | Strong language | register | C1 | register-switching | cando.c1.listening | Swearing and slurs in films and online: what they mean and how strong they are, for recognition
 literary-and-journalistic-register | Literary and journalistic register | register | C1 | long-infinitive-nouns | cando.c1.reading | The styles of quality journalism and literary prose
 wooden-language-recognition | Wooden language | register | C1 | news-officialese | cando.c1.reading, cando.c1.mediation | Limbă de lemn: the empty bureaucratic and political phrasing that Romanians themselves name and mock, read critically
+slang-and-youth-language | Slang and youth speech | register | C1 | informal-messages, spoken-fillers | cando.c1.listening, cando.c1.online | Argou and youth words heard in vlogs, music and online (mișto, nasol, fain, frate), with their age and regional colour; recognised first, used only where it fits
 ```
 
 ### C2 (16 concepts)

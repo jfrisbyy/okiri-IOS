@@ -8,6 +8,18 @@ code. It follows the structure in `can-do.md` §3 and is the Norwegian bundle th
 `speak.routing.agentLanguages` lists Norwegian as `no`, and Deepgram and ElevenLabs use `no`
 [V]. The bundle loader needs an alias `no` → `nb` (brief, build checklist).
 
+**Changes, 2026-12-09** (stage 1, map completeness; STANDARD §3):
+- Added the `## Completeness checklist` section with its coverage block.
+- Added 9 concepts for universal domains or well-known learner difficulties that had none:
+  `interrogative-hvilken-and-hva-slags` (A1), `progressive-and-habitual`,
+  `posture-verbs-for-location`, `bare-nouns-without-article`, `adverbs-from-adjectives`,
+  `quantity-words`, `necessity-and-trenger-ikke` (A2), `confusable-verbs` (B1),
+  `future-perfect` (B2). All are [I] from general knowledge of Norwegian grammar (NRG not
+  read today).
+- Re-levelled `relative-clauses-som` from B1 to A2 (id unchanged), so the first relative clauses
+  sit within their domain's latest level.
+- Totals: 211 → 220 concepts, 188 → 197 counted for level-up.
+
 **Variety and orthography.**
 - **Written standard taught (produced and graded):** Bokmål in the official 2005 norm and its
   later adjustments, as recorded in *Norsk Ordbank* and *Bokmålsordboka* (Språkrådet and the
@@ -64,7 +76,7 @@ to labels and function words (`can-do.md` §3); every one is [I] unless marked.
 (three genders with an optional feminine, the suffixed article and double definiteness, V2 and
 the placement of *ikke*, particle verbs, the two passives, tonal accents and retroflexes, and a
 landscape of dialects with two written standards), then the order from the adult curriculum and
-the grammars, then the contrast notes. The map has 211 concepts: grammar 72, vocabulary 42, pronunciation 23, phrasing 50, register 24; 188 count for level-up. All 103 shared ids of
+the grammars, then the contrast notes. The map has 220 concepts: grammar 80, vocabulary 43, pronunciation 23, phrasing 50, register 24; 197 count for level-up. All 103 shared ids of
 `can-do.md` §2 are used; the rest are Norwegian-specific. Many Norwegian ids mirror the Danish
 map's (`da.md`), because the grammars are close; the differences are listed in §2's placement
 notes.
@@ -75,13 +87,13 @@ notes.
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 20 | 19 | 16 | 11 | 4 | 2 | 72 |
-| Vocabulary | 16 | 8 | 6 | 6 | 4 | 2 | 42 |
+| Grammar | 21 | 26 | 15 | 12 | 4 | 2 | 80 |
+| Vocabulary | 16 | 8 | 7 | 6 | 4 | 2 | 43 |
 | Pronunciation | 11 | 3 | 3 | 2 | 2 | 2 | 23 |
 | Phrasing | 5 | 6 | 12 | 10 | 10 | 7 | 50 |
 | Register | 3 | 3 | 4 | 3 | 8 | 3 | 24 |
-| **All concepts** | 55 | 39 | 41 | 32 | 28 | 16 | 211 |
-| **Counted for level-up** (pronunciation excluded, D8) | 44 | 36 | 38 | 30 | 26 | 14 | 188 |
+| **All concepts** | 56 | 46 | 41 | 33 | 28 | 16 | 220 |
+| **Counted for level-up** (pronunciation excluded, D8) | 45 | 43 | 38 | 31 | 26 | 14 | 197 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -115,8 +127,8 @@ can-dos themselves are unchanged.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
-**Concepts (55)**
-- Grammar (20): `noun-gender-three`, `definite-suffix`, `plural-patterns`, `personal-pronouns`, `present-tense-one-form`, `infinitive-with-aa`, `vaere-and-ha`, `verb-second`, `questions-hv-and-verb-first`, `negation-ikke`, `ja-nei-jo`, `modal-verbs`, `det-er-existential`, `adjective-agreement-indefinite`, `possessives-after-noun`, `past-frequent-verbs`, `imperative`, `basic-prepositions`, `coordinating-conjunctions`, `compound-nouns`.
+**Concepts (56)**
+- Grammar (21): `noun-gender-three`, `definite-suffix`, `plural-patterns`, `personal-pronouns`, `present-tense-one-form`, `infinitive-with-aa`, `vaere-and-ha`, `verb-second`, `questions-hv-and-verb-first`, `negation-ikke`, `ja-nei-jo`, `modal-verbs`, `det-er-existential`, `adjective-agreement-indefinite`, `possessives-after-noun`, `past-frequent-verbs`, `imperative`, `basic-prepositions`, `coordinating-conjunctions`, `compound-nouns`, `interrogative-hvilken-and-hva-slags`.
 - Vocabulary (16): `everyday-vocab`, `numbers-time`, `old-counting-order`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
 - Pronunciation (11): `vowel-inventory`, `vowel-length-and-double-consonants`, `tonal-accents`, `retroflex-clusters`, `sj-and-kj-sounds`, `sound-spelling-patterns`, `high-frequency-spoken-forms`, `r-sound`, `word-stress-first-syllable`, `alphabet-and-spelling-aloud`, `question-intonation`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
@@ -144,6 +156,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `basic-prepositions` | grammar | i, på, til, fra, med, om and hos in fixed chunks for times and places, where the choice between i and på must be learnt per noun | — | NRG [I]; chunk-first *(judgement)* |
 | `coordinating-conjunctions` | grammar | Joining words and main clauses with og, men, eller and for, which leave word order unchanged | `verb-second` | NRG [I] |
 | `compound-nouns` | grammar | Compounds are written as one word (writing them apart is a common error that changes meaning); the last part gives gender and plural; the linking -s- and -e- | `noun-gender-three` | Språkrådet guidance [I]; NRG [I] |
+| `interrogative-hvilken-and-hva-slags` | grammar | hvilken, hvilket and hvilke agree in gender and number with the noun they ask about; speech often uses hva slags and hva for en, ei or et instead | `questions-hv-and-verb-first`, `noun-gender-three` | NRG [I]; spoken-usage note [I] |
 | `everyday-vocab` | vocabulary | The most frequent words of everyday speech, ranked from spoken sources (§3), each noun learnt with its gender and plural | `noun-gender-three` | NoTa-Oslo [V exists]; CEFR |
 | `numbers-time` | vocabulary | Numbers in the official tens-first order, prices in kroner, the 24-hour clock, and halv for the half hour before (half three is 2:30), with kvart over and kvart på | — | NRG [I]; CEFR |
 | `old-counting-order` | vocabulary | The units-before-tens order (one-and-twenty) that the 1951 reform replaced, still heard from older speakers and in some fixed uses; recognised, not produced | `numbers-time` | NRG [I]; history [I] |
@@ -198,8 +211,8 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (39)**
-- Grammar (19): `past-tense-weak`, `past-tense-strong`, `present-perfect`, `preterite-vs-perfect`, `future-expressions`, `double-definiteness`, `comparative-superlative`, `subordinate-clause-order`, `sentence-adverbial-placement`, `particle-verbs`, `reflexive-verbs`, `reflexive-possessive-sin`, `s-verbs`, `demonstratives-spoken`, `possession-with-til`, `man-and-indefinite-pronouns`, `adverbs-of-motion-and-place`, `time-expressions`, `modal-past-and-polite-forms`.
+**Concepts (46)**
+- Grammar (26): `past-tense-weak`, `past-tense-strong`, `present-perfect`, `preterite-vs-perfect`, `future-expressions`, `double-definiteness`, `comparative-superlative`, `subordinate-clause-order`, `sentence-adverbial-placement`, `particle-verbs`, `reflexive-verbs`, `reflexive-possessive-sin`, `s-verbs`, `demonstratives-spoken`, `possession-with-til`, `man-and-indefinite-pronouns`, `adverbs-of-motion-and-place`, `time-expressions`, `modal-past-and-polite-forms`, `relative-clauses-som`, `progressive-and-habitual`, `posture-verbs-for-location`, `bare-nouns-without-article`, `adverbs-from-adjectives`, `quantity-words`, `necessity-and-trenger-ikke`.
 - Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
 - Pronunciation (3): `tonal-accent-patterns`, `thick-l-recognition`, `unstressed-e-and-endings`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
@@ -226,6 +239,13 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `adverbs-of-motion-and-place` | grammar | Pairs with one form for movement and one for location (home, out, in, up, down) | `basic-prepositions` | NRG [I] |
 | `time-expressions` | grammar | for ... siden for ago, i for duration, om for a time ahead, på for time taken, and siden with the perfect | `basic-prepositions`, `present-perfect` | NRG [I] |
 | `modal-past-and-polite-forms` | grammar | kunne, ville, skulle, måtte and burde; could you and I would like as polite requests | `modal-verbs` | NRG [I] |
+| `relative-clauses-som` | grammar | som for subject and object, left out when it is the object; the preposition at the end; som after a subject question word in an indirect question | `subordinate-clause-order` | NRG [I] |
+| `progressive-and-habitual` | grammar | There is no progressive verb form: the plain present, holder på med å, or a posture verb plus og (sitter og, står og, ligger og) with both verbs in the same tense mark an ongoing action; pleier å and pleide å mark habits | `present-tense-one-form`, `infinitive-with-aa` | NRG [I] |
+| `posture-verbs-for-location` | grammar | Location is usually stated with står (upright), ligger (flat), sitter (fixed in place) or henger rather than er, for things as well as people, also after det in existential sentences | `det-er-existential`, `basic-prepositions` | NRG [I] |
+| `bare-nouns-without-article` | grammar | No article with jobs, nationality and religion after være and bli, and with possessions and activities named as a type (having a car or a dog, taking the bus); English speakers tend to add en, others leave it out where it is needed | `noun-gender-three`, `definite-suffix` | NRG [I] |
+| `adverbs-from-adjectives` | grammar | The neuter -t form of an adjective serves as the adverb of manner, adjectives in -ig stay unchanged; degree words veldig, ganske, litt, altfor and så, with spoken intensifiers recognised | `adjective-agreement-indefinite` | NRG [I] |
+| `quantity-words` | grammar | mye and lite with mass nouns, mange and få with plurals, litt, flere and færre; measure phrases take no word for of (a cup coffee, a kilo apples) | `plural-patterns`, `man-and-indefinite-pronouns` | NRG [I] |
+| `necessity-and-trenger-ikke` | grammar | må ikke means must not (a prohibition), so need not is trenger ikke (å); være nødt til and ha behov for for necessity; lov and ikke lov on signs and in rules | `modal-verbs` | NRG [I] |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, offers, bottle deposits, mobile payment and receipts | `everyday-transactions` | CEFR |
 | `travel-transport-vocab` | vocabulary | Trains, buses, trams, ferries and planes, tickets in apps, departures and delays, with announcements | `basic-prepositions` | CEFR |
 | `health-vocab` | vocabulary | Illness, symptoms, the regular GP, the pharmacy and calling in sick | `body-vocab` | CEFR; HK-dir læreplan [I] |
@@ -252,14 +272,21 @@ differences: `double-definiteness` (the article in front and the ending on the n
 `possession-with-til`, the everyday spoken possessive. `past-tense-weak` accepts both official
 endings of the first weak class. `softening-with-da-and-bare` is A2 because sentence-final *da*
 is everywhere in speech and changes the tone of a request or question [I].
+`relative-clauses-som` moved here from B1 on 9 December 2026: subject and object *som* are
+needed for A2 descriptions of people and things, and the universal domain for first relative
+clauses ends at A2 (STANDARD §3.3) *(judgement)*. The other A2 additions of that date
+(`progressive-and-habitual`, `posture-verbs-for-location`, `bare-nouns-without-article`,
+`adverbs-from-adjectives`, `quantity-words`, `necessity-and-trenger-ikke`) close completeness
+gaps found by the checklist; A2 grammar is heavy (26) but most of these are short points met in
+routine A2 texts.
 
 ### B1: Threshold
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
 **Concepts (41)**
-- Grammar (16): `s-passive`, `bli-passive`, `pluperfect`, `relative-clauses-som`, `indirect-questions-and-speech`, `hypothetical-conditionals`, `da-vs-naar`, `temporal-conjunctions`, `causal-concessive-result`, `connector-adverbs-and-inversion`, `infinitive-clauses-and-purpose`, `object-shift`, `cleft-sentences`, `dummy-det`, `adjective-irregularities`, `la-and-faa-constructions`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `particle-verb-meanings`.
+- Grammar (15): `s-passive`, `bli-passive`, `pluperfect`, `indirect-questions-and-speech`, `hypothetical-conditionals`, `da-vs-naar`, `temporal-conjunctions`, `causal-concessive-result`, `connector-adverbs-and-inversion`, `infinitive-clauses-and-purpose`, `object-shift`, `cleft-sentences`, `dummy-det`, `adjective-irregularities`, `la-and-faa-constructions`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `particle-verb-meanings`, `confusable-verbs`.
 - Pronunciation (3): `sentence-stress-and-rhythm`, `connected-speech-reductions`, `dialect-melodies`.
 - Phrasing (12): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`, `modal-particles`.
 - Register (4): `formal-register`, `spoken-vs-written-norwegian`, `dialect-recognition`, `nynorsk-recognition`.
@@ -269,7 +296,6 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `s-passive` | grammar | Passive with -s on the infinitive and present for rules, instructions and general statements, as on signs and in recipes | `present-tense-one-form` | NRG [I] |
 | `bli-passive` | grammar | bli or ble plus participle for events and the past; av for the agent | `present-perfect`, `s-passive` | NRG [I] |
 | `pluperfect` | grammar | hadde plus participle for an earlier past, especially with etter at | `present-perfect` | NRG [I] |
-| `relative-clauses-som` | grammar | som for subject and object, left out when it is the object; the preposition at the end; som after a subject question word in an indirect question | `subordinate-clause-order` | NRG [I] |
 | `indirect-questions-and-speech` | grammar | om for yes/no questions and question words for open ones, with subordinate word order; tense backshift in reported speech | `subordinate-clause-order`, `questions-hv-and-verb-first` | NRG [I] |
 | `hypothetical-conditionals` | grammar | hvis plus past tense with ville or skulle plus infinitive for unreal present conditions; hvis bare for wishes | `modal-past-and-polite-forms`, `subordinate-clause-order` | NRG [I] |
 | `da-vs-naar` | grammar | da for a single past event, når for repeated events and for the present and future | `subordinate-clause-order`, `preterite-vs-perfect` | NRG [I] |
@@ -288,6 +314,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `everyday-admin-vocab` | vocabulary | Registering an address, the national identity number, tax returns and the welfare office | `everyday-vocab` | CEFR; HK-dir læreplan [I] |
 | `false-friends` | vocabulary | Words that look like words in the learner's language but differ in meaning, keyed by native language | `everyday-vocab` | CEFR; contrast notes |
 | `particle-verb-meanings` | vocabulary | The recurring meanings of opp, ut, inn, ned, av, over and til across verbs, to guess unknown particle verbs | `particle-verbs` | NRG [I] |
+| `confusable-verbs` | vocabulary | vite, kjenne and kunne for three kinds of knowing; ligge and legge, sitte and sette (being in a position vs putting); gå on foot vs kjøre and dra by vehicle or for leaving; låne for both borrow and lend; hente, ta med and bringe | `past-tense-strong`, `posture-verbs-for-location` | NRG [I]; Bokmålsordboka [I] |
 | `sentence-stress-and-rhythm` | pronunciation | Stress-timed rhythm, the main accent on new information, and weak forms of pronouns and auxiliaries | `word-stress-first-syllable`, `unstressed-e-and-endings` | Kristoffersen [I] |
 | `connected-speech-reductions` | pronunciation | Recognising the reductions of fast speech (dropped endings, merged words); recognition only, nothing graded in production | `high-frequency-spoken-forms` | Kristoffersen [I]; placement *(judgement)* |
 | `dialect-melodies` | pronunciation | The low-tone melodies of the East and the high-tone melodies of the West and North, so that a rising end is not misread as a question | `tonal-accent-patterns`, `question-intonation` | Kristoffersen [I] |
@@ -308,8 +335,9 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `dialect-recognition` | register | The main dialect areas (East, West, Trøndelag, North) recognised by a few markers (the word for I, the r, the melody); dialects are normal on TV, at work and in school | `spoken-vs-written-norwegian`, `dialect-melodies` | Språkrådet [I]; Kristoffersen [I] |
 | `nynorsk-recognition` | register | Recognising the other written standard on NRK, in public life and in Western media: its main spelling and form differences from Bokmål; never required in production | `spoken-vs-written-norwegian` | SSB målformstatistikk [V]; Språkrådet [I] |
 
-**Placement.** B1 grammar matches the Danish map (passives, relative clauses, conditionals,
-object shift, clefts). The register band is where Norwegian differs: `dialect-recognition` and
+**Placement.** B1 grammar matches the Danish map (passives, conditionals, object shift,
+clefts); relative clauses with *som* moved to A2 on 9 December 2026, and `confusable-verbs`
+(vocabulary) was added then. The register band is where Norwegian differs: `dialect-recognition` and
 `nynorsk-recognition` are B1, not C1, because a B1 learner following NRK or a Norwegian workplace
 meets both every day *(judgement)*. They are recognition targets with listening and reading
 items only. `dialect-melodies` (pronunciation) supports them: Western and Northern melodies
@@ -319,8 +347,8 @@ end high, which learners misread as questions [I].
 
 Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
-**Concepts (32)**
-- Grammar (11): `passive-choice`, `participles-as-adjectives`, `past-conditional`, `verb-first-conditionals`, `nominalisation`, `modal-perfect-hearsay`, `advanced-relatives`, `group-genitive`, `particle-vs-prefix-verbs`, `topicalisation-and-fronting`, `bokmaal-optional-forms`.
+**Concepts (33)**
+- Grammar (12): `passive-choice`, `participles-as-adjectives`, `past-conditional`, `verb-first-conditionals`, `nominalisation`, `modal-perfect-hearsay`, `advanced-relatives`, `group-genitive`, `particle-vs-prefix-verbs`, `topicalisation-and-fronting`, `bokmaal-optional-forms`, `future-perfect`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (2): `contrastive-focus-accent`, `tonal-accent-in-production`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -339,6 +367,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `particle-vs-prefix-verbs` | grammar | Pairs where the particle verb is literal and the prefixed verb is figurative or formal | `particle-verbs` | NRG [I] |
 | `topicalisation-and-fronting` | grammar | Choosing the first position for topic, contrast and linking; fronted objects and clauses | `connector-adverbs-and-inversion`, `object-shift` | NRG [I] |
 | `bokmaal-optional-forms` | grammar | The official choices within Bokmål (feminine or masculine forms, -a or -et past, pairs of radical and conservative spellings) and keeping one's choices consistent in a text | `past-tense-weak`, `noun-gender-three` | Norsk Ordbank [V licence]; Språkrådet 2005 norm [I] |
+| `future-perfect` | grammar | vil ha, skal ha and kommer til å ha plus participle for what will be done by a given time; in speech the present perfect with a time word is the usual choice | `future-expressions`, `present-perfect` | NRG [I] |
 | `news-and-media-vocab` | vocabulary | Broadcast and press vocabulary, including the public broadcaster and the wording of news reports | `everyday-vocab` | CEFR |
 | `society-politics-vocab` | vocabulary | The Storting, government, counties and municipalities, parties, elections, the welfare state and Sámi institutions | `news-and-media-vocab` | CEFR |
 | `business-and-economy-vocab` | vocabulary | Companies, the labour market, oil and the sovereign wealth fund, finance and trade | `work-and-study-vocab` | CEFR |
@@ -609,6 +638,90 @@ In rough order of impact:
 
 ---
 
+## Completeness checklist
+
+The coverage block of STANDARD §3.4. Every universal domain of §3.3 is mapped to concepts of this
+map or marked `n/a` with a reason true of Norwegian Bokmål; every concept is a shared id, named
+in a domain row, or listed in a `specific` row. All 103 shared ids of `can-do.md` §2 are in the
+map, so no `shared:` rows are needed. Facts in the notes are [I] (general knowledge of Norwegian
+grammar; NRG and Kristoffersen were not read today) unless marked. The completeness check against
+Norwegian's well-known learner difficulties (the readiness brief `docs/languages/nb.md`, the
+contrast notes in §5 and the reference grammar as known [I]) added nine concepts on 9 December
+2026, listed in the header's change note.
+
+```coverage
+g-nominal-classification | noun-gender-three, compound-nouns | Three genders (en, ei, et), with feminine nouns allowed masculine forms in Bokmål; the last part of a compound gives the gender [I]
+g-determiners-definiteness | definite-suffix, double-definiteness, bare-nouns-without-article, demonstratives-spoken | Indefinite article before the noun, definite as a suffix, double definiteness with adjectives, and article omission with jobs and type nouns [I]
+g-number | plural-patterns, unstressed-e-and-endings | Plural -er or -r, zero plural in many one-syllable neuters, a few irregulars; nouns after numerals are plural [I]
+g-personal-reference | personal-pronouns, man-and-indefinite-pronouns, dummy-det | No person endings on verbs, so the subject pronoun is always present; subject and object forms [I]
+g-present-nonpast | present-tense-one-form, infinitive-with-aa | One present form in -r for every person [I]
+g-core-irregular-verbs | vaere-and-ha, past-frequent-verbs, past-tense-strong | være and ha, then the frequent strong verbs learnt by frequency [I]
+g-copula-existential | vaere-and-ha, det-er-existential, posture-verbs-for-location | være for identity and description; det er and det finnes for existence; posture verbs for location [I]
+g-possession | possessives-after-noun, possession-with-til, reflexive-possessive-sin, group-genitive, vaere-and-ha | Possessive after the definite noun in speech, -s genitive, til-possession, reflexive sin; have is ha [I]
+g-negation-basic | negation-ikke, ja-nei-jo | ikke after the finite verb; jo to contradict a negative [I]
+g-questions-basic | questions-hv-and-verb-first, interrogative-hvilken-and-hva-slags | Verb-first yes/no questions and hv-words with V2 [I]
+g-modification-basic | adjective-agreement-indefinite, double-definiteness, adjective-irregularities | Adjectives agree in gender, number and definiteness and come before the noun [I]
+g-space-basic | basic-prepositions, adverbs-of-motion-and-place, posture-verbs-for-location | Prepositions (i or på learnt per noun) and motion vs location adverb pairs [I]
+g-modality-basic | modal-verbs | kan, vil, skal, må with a bare infinitive [I]
+g-future-near | modal-verbs, future-expressions | skal for plans at A1; the present with a time word and kommer til å at A2 [I]
+g-past-core | past-frequent-verbs, past-tense-weak, past-tense-strong, present-perfect, preterite-vs-perfect | Preterite and har-perfect, distributed much as in English [I]
+g-past-aspect | progressive-and-habitual, preterite-vs-perfect | No grammatical aspect in the past; habit is pleide å and ongoing action a posture verb plus og or holdt på med å [I]
+g-future-simple | future-expressions | No future tense; skal, vil, kommer til å and the present with a time word [I]
+g-object-reference | personal-pronouns, object-shift | Object pronoun forms; unstressed pronoun objects shift before ikke [I]
+g-reflexive-middle | reflexive-verbs, s-verbs | seg and the other reflexives; -s verbs for reciprocal and deponent meanings [I]
+g-imperative | imperative | The imperative is the verb stem [I]
+g-comparison | comparative-superlative | -ere and -est, mer and mest, irregulars, enn [I]
+g-adverbs | adverbs-from-adjectives, adverbs-of-motion-and-place, sentence-adverbial-placement | Manner adverbs from the neuter -t form; placement of sentence adverbials by clause type [I]
+g-time-relations | time-expressions, progressive-and-habitual, da-vs-naar | Ago, for, in and since with siden, i, om; ongoing action without a progressive form [I]
+g-deixis | demonstratives-spoken | den her and den der in speech; denne, dette, disse in writing [I]
+g-quantity | quantity-words, man-and-indefinite-pronouns | mye and mange, litt and få; measure phrases without a word for of [I]
+g-relative-basic | relative-clauses-som | som for subject and object, omitted as object; re-levelled to A2 on 9 December 2026 [I]
+g-necessity-obligation | necessity-and-trenger-ikke, modal-past-and-polite-forms | må ikke is a prohibition, so need not is trenger ikke; være nødt til; burde [I]
+g-word-order-clauses | verb-second, subordinate-clause-order, sentence-adverbial-placement, connector-adverbs-and-inversion, object-shift, complex-sentence-architecture | V2 in main clauses; subject before verb and adverbial before verb in subordinate clauses [I]
+g-case-system | n/a | Nouns have no case morphology; only the -s genitive (g-possession) and the subject and object forms of pronouns (g-personal-reference) remain [I]
+g-conditional-hypothesis | hypothetical-conditionals, verb-first-conditionals | hvis plus present for real and plus past with ville or skulle for unreal conditions [I]
+g-mood-intro | n/a | No productive subjunctive in Bokmål: irrealis is marked by the past tense and ville or skulle, see g-conditional-hypothesis; old subjunctive forms survive only in set phrases (fixed-subjunctive-forms, listed under g-literary-forms) [I]
+g-anteriority-past | pluperfect | hadde plus participle, especially with etter at [I]
+g-pronoun-system-extended | reflexive-possessive-sin, demonstratives-spoken, interrogative-hvilken-and-hva-slags, man-and-indefinite-pronouns | Possessives also stand alone with the same forms; hvilken agrees with the noun [I]
+g-relative-extended | relative-clauses-som, advanced-relatives | Preposition stranding with som at A2; hvis, noe som, hvor and preposition plus relative in formal writing at B2 [I]
+g-nonfinite-basic | infinitive-with-aa, infinitive-clauses-and-purpose | å plus infinitive; for å for purpose; uten å, i stedet for å [I]
+g-reported-speech-basic | indirect-questions-and-speech | at-clauses with subordinate word order [I]
+g-negation-extended | negation-ikke, sentence-adverbial-placement, object-shift, necessity-and-trenger-ikke | ingen vs ikke noen, the position of ikke by clause type and with pronoun objects [I]
+g-passive | s-passive, bli-passive, passive-choice | Two passives: -s for rules and general statements, bli for events [I]
+g-counterfactual-past | past-conditional | hvis plus past perfect with ville ha, and the spoken hadde ... hadde pattern [I]
+g-mood-full | n/a | No mood category beyond the imperative: there is no subjunctive to choose against the indicative, so mood choice after conjunctions does not arise; irrealis is covered by g-conditional-hypothesis and g-counterfactual-past [I]
+g-reported-speech-full | indirect-questions-and-speech, modal-perfect-hearsay | Reported questions with om and question words, tense backshift; skal ha for reported claims [I]
+g-future-anteriority | future-perfect | vil ha, skal ha, kommer til å ha plus participle; the perfect with a time word in speech [I]
+g-causative | la-and-faa-constructions | la for letting and having something done, få for getting it done [I]
+g-information-structure | cleft-sentences, topicalisation-and-fronting, contrastive-focus-accent | det er ... som clefts, very frequent in speech; the first position for topic and contrast [I]
+g-nonfinite-advanced | participles-as-adjectives, participial-constructions | Present participles in -ende and past participles as adjectives; long participle phrases in formal writing [I]
+g-indefinites | man-and-indefinite-pronouns | noen, noe, ingen, alle, alt and man [I]
+g-literary-forms | fixed-subjunctive-forms, older-norms-and-riksmaal | No separate literary tenses; old subjunctive forms in set phrases and pre-reform spellings are recognition targets [I]
+g-sequence-of-tenses | indirect-questions-and-speech, pluperfect | Backshift in reported speech and the pluperfect for anteriority; no mood agreement [I]
+g-formal-syntax | verb-first-conditionals, participial-constructions, complex-sentence-architecture, stylistic-word-order | Formal written syntax: verb-first conditions, compressed participle phrases, long embedded sentences [I]
+g-aspectual-periphrases | progressive-and-habitual | Posture verb plus og, holde på med å and pleie å are taught at A2 because they are everyday speech [I]
+g-nominal-style | nominalisation | -ing, -else and -het nouns and the nominal style of news and reports [I]
+p-segmental-inventory | vowel-inventory, vowel-length-and-double-consonants, retroflex-clusters, sj-and-kj-sounds, r-sound, thick-l-recognition, unstressed-e-and-endings | Nine vowel letters with front rounded vowels, distinctive length, retroflexes, the sh and kj sounds [I]
+p-sound-spelling | sound-spelling-patterns, high-frequency-spoken-forms | Silent letters, double consonants after short vowels, and the spoken forms of frequent words [I]
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet with æ, ø and å [I]
+p-prosody-word | word-stress-first-syllable, tonal-accents, tonal-accent-patterns, tonal-accent-in-production | First-syllable stress and the two tonal accents, never graded [I]
+p-intonation | question-intonation, sentence-stress-and-rhythm, dialect-melodies, contrastive-focus-accent, expressive-intonation | Questions marked mainly by word order; dialect melodies end low in the East and high in the West [I]
+p-connected-speech | connected-speech-reductions, high-frequency-spoken-forms | Reductions of fast speech, recognition only [I]
+p-varieties | dialect-melodies, regional-pronunciation, regional-accents | No spoken standard: dialect listening starts at B1 [I]
+r-address-system | du-as-default, greetings-politeness | du with practically everyone; De recognition only [I]
+r-spoken-vs-written | spoken-vs-written-norwegian, subject-and-verb-ellipsis | Written Bokmål vs spoken dialects and regional standards [I]
+r-register-levels | formal-register, professional-writing-register, register-switching | A flat register scale: du and first names even in formal letters [I]
+r-informal-and-youth | everyday-colloquial-norwegian, colloquial-lexicon, multiethnolect-awareness, strong-language-awareness | Colloquial and youth speech, the Oslo multiethnolect recognised only [I]
+v-variety-and-borrowing | english-in-norwegian, bokmaal-optional-forms, nynorsk-recognition, nynorsk-reading-fluency, scandinavian-neighbour-languages, dialect-recognition | Two written standards, optional forms within Bokmål, English loans and the neighbour languages [I]
+v-confusable-verbs | confusable-verbs, s-verbs, particle-vs-prefix-verbs | vite, kjenne, kunne; ligge and legge, sitte and sette; gå vs kjøre; synes, tror, mener [I]
+v-institutional-lexicon | everyday-admin-vocab, officialese-and-plain-language | Letters from the welfare office and tax authority, and plain-language guidance [I]
+specific | old-counting-order, takk-routines, softening-with-da-and-bare, telling-what-you-did | Norwegian-specific: the pre-1951 number order (recognition), the thank-you routines, sentence-final da and bare, and narrating the past with the new past forms
+specific | particle-verbs, particle-verb-meanings, s-verbs, modal-particles, modal-particle-combinations | Particle verbs with stressed particles and the modal particles jo, vel, nok, da, altså
+specific | da-vs-naar, temporal-conjunctions, causal-concessive-result, coordinating-conjunctions | Conjunction choices that change word order or tense (da for one past event, når for repeated ones)
+specific | modal-perfect-hearsay, modal-past-and-polite-forms, la-and-faa-constructions | Modal perfects for hearsay and inference; past modals as politeness
+specific | dialect-recognition, nynorsk-recognition, nynorsk-reading-fluency, scandinavian-neighbour-languages, bokmaal-optional-forms, older-norms-and-riksmaal | The two written standards and the dialect landscape (also named in domain rows)
+```
+
 ## Implementation list
 
 One `concepts` block per level, in the format of `can-do.md` §4 (id, display name, category,
@@ -616,7 +729,7 @@ level, prerequisites, can-do ids, description). Validated with
 `python3 docs/curriculum/validate.py docs/curriculum/nb.md`. The bundle is loaded by language
 code (`lingala-pilot.md` §2.1), with `no` as an alias of `nb`.
 
-### A1 (55 concepts)
+### A1 (56 concepts)
 
 ```concepts
 noun-gender-three | Noun gender: en, ei and et | grammar | A1 | - | cando.a1.grammar, cando.a1.vocabulary | Masculine (en), feminine (ei) and neuter (et); Bokmål lets feminine nouns take masculine forms, and both are correct; Eastern speech keeps the feminine for many everyday nouns
@@ -639,6 +752,7 @@ imperative | Imperative | grammar | A1 | infinitive-with-aa | cando.a1.listening
 basic-prepositions | Basic prepositions as chunks | grammar | A1 | - | cando.a1.grammar, cando.a1.mediation | i, på, til, fra, med, om and hos in fixed chunks for times and places, where the choice between i and på must be learnt per noun
 coordinating-conjunctions | og, men, eller, for | grammar | A1 | verb-second | cando.a1.writing | Joining words and main clauses with og, men, eller and for, which leave word order unchanged
 compound-nouns | Compound nouns | grammar | A1 | noun-gender-three | cando.a1.reading, cando.a1.vocabulary | Compounds are written as one word (writing them apart is a common error that changes meaning); the last part gives gender and plural; the linking -s- and -e-
+interrogative-hvilken-and-hva-slags | Which and what kind | grammar | A1 | questions-hv-and-verb-first, noun-gender-three | cando.a1.grammar, cando.a1.interaction | hvilken, hvilket and hvilke agree in gender and number with the noun they ask about; speech often uses hva slags and hva for en, ei or et instead
 everyday-vocab | Everyday words | vocabulary | A1 | noun-gender-three | cando.a1.vocabulary, cando.a1.listening | The most frequent words of everyday speech, ranked from spoken sources (§3), each noun learnt with its gender and plural
 numbers-time | Numbers, prices and time | vocabulary | A1 | - | cando.a1.listening, cando.a1.mediation | Numbers in the official tens-first order, prices in kroner, the 24-hour clock, and halv for the half hour before (half three is 2:30), with kvart over and kvart på
 old-counting-order | The older units-first numbers | vocabulary | A1 | numbers-time | cando.a1.listening | The units-before-tens order (one-and-twenty) that the 1951 reform replaced, still heard from older speakers and in some fixed uses; recognised, not produced
@@ -676,7 +790,7 @@ du-as-default | du with everyone | register | A1 | personal-pronouns | cando.a1.
 takk-routines | Thank-you routines | register | A1 | greetings-politeness | cando.a1.interaction, cando.a1.listening | The thanks expected after a meal, for the last time you met and at the end of the day, and their standard answers; Norwegian has no everyday word for please, so kan du and takk do that work
 ```
 
-### A2 (39 concepts)
+### A2 (46 concepts)
 
 ```concepts
 past-tense-weak | Past tense: weak verbs | grammar | A2 | past-frequent-verbs | cando.a2.grammar, cando.a2.speaking | The regular past patterns (-et or -a, -te, -de, -dde); Bokmål allows both -et and -a in the first group, and both are accepted
@@ -698,6 +812,13 @@ man-and-indefinite-pronouns | man and indefinite pronouns | grammar | A2 | perso
 adverbs-of-motion-and-place | Home and at home, out and outside | grammar | A2 | basic-prepositions | cando.a2.grammar | Pairs with one form for movement and one for location (home, out, in, up, down)
 time-expressions | Ago, for, in | grammar | A2 | basic-prepositions, present-perfect | cando.a2.grammar, cando.a2.speaking | for ... siden for ago, i for duration, om for a time ahead, på for time taken, and siden with the perfect
 modal-past-and-polite-forms | Past modals and polite forms | grammar | A2 | modal-verbs | cando.a2.grammar, cando.a2.interaction | kunne, ville, skulle, måtte and burde; could you and I would like as polite requests
+relative-clauses-som | Relative clauses | grammar | A2 | subordinate-clause-order | cando.a2.grammar, cando.a2.writing | som for subject and object, left out when it is the object; the preposition at the end; som after a subject question word in an indirect question
+progressive-and-habitual | Ongoing and habitual actions | grammar | A2 | present-tense-one-form, infinitive-with-aa | cando.a2.grammar, cando.a2.speaking | There is no progressive verb form: the plain present, holder på med å, or a posture verb plus og (sitter og, står og, ligger og) with both verbs in the same tense mark an ongoing action; pleier å and pleide å mark habits
+posture-verbs-for-location | Where things are: står, ligger, sitter | grammar | A2 | det-er-existential, basic-prepositions | cando.a2.grammar, cando.a2.vocabulary | Location is usually stated with står (upright), ligger (flat), sitter (fixed in place) or henger rather than er, for things as well as people, also after det in existential sentences
+bare-nouns-without-article | Nouns without an article | grammar | A2 | noun-gender-three, definite-suffix | cando.a2.grammar | No article with jobs, nationality and religion after være and bli, and with possessions and activities named as a type (having a car or a dog, taking the bus); English speakers tend to add en, others leave it out where it is needed
+adverbs-from-adjectives | Adverbs from adjectives and degree words | grammar | A2 | adjective-agreement-indefinite | cando.a2.grammar | The neuter -t form of an adjective serves as the adverb of manner, adjectives in -ig stay unchanged; degree words veldig, ganske, litt, altfor and så, with spoken intensifiers recognised
+quantity-words | Quantities: mye, mange, litt, få | grammar | A2 | plural-patterns, man-and-indefinite-pronouns | cando.a2.grammar, cando.a2.vocabulary | mye and lite with mass nouns, mange and få with plurals, litt, flere and færre; measure phrases take no word for of (a cup coffee, a kilo apples)
+necessity-and-trenger-ikke | Must not and need not | grammar | A2 | modal-verbs | cando.a2.grammar, cando.a2.reading | må ikke means must not (a prohibition), so need not is trenger ikke (å); være nødt til and ha behov for for necessity; lov and ikke lov on signs and in rules
 shopping-money-vocab | Shopping and money | vocabulary | A2 | everyday-transactions | cando.a2.vocabulary, cando.a2.reading | Shops, quantities, offers, bottle deposits, mobile payment and receipts
 travel-transport-vocab | Travel and transport | vocabulary | A2 | basic-prepositions | cando.a2.vocabulary, cando.a2.listening | Trains, buses, trams, ferries and planes, tickets in apps, departures and delays, with announcements
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary, cando.a2.interaction | Illness, symptoms, the regular GP, the pharmacy and calling in sick
@@ -726,7 +847,6 @@ softening-with-da-and-bare | Softening with da and bare | register | A2 | impera
 s-passive | The s-passive | grammar | B1 | present-tense-one-form | cando.b1.grammar, cando.b1.reading | Passive with -s on the infinitive and present for rules, instructions and general statements, as on signs and in recipes
 bli-passive | The bli-passive | grammar | B1 | present-perfect, s-passive | cando.b1.grammar | bli or ble plus participle for events and the past; av for the agent
 pluperfect | Past perfect | grammar | B1 | present-perfect | cando.b1.grammar, cando.b1.speaking | hadde plus participle for an earlier past, especially with etter at
-relative-clauses-som | Relative clauses | grammar | B1 | subordinate-clause-order | cando.b1.grammar, cando.b1.writing | som for subject and object, left out when it is the object; the preposition at the end; som after a subject question word in an indirect question
 indirect-questions-and-speech | Reported questions and speech | grammar | B1 | subordinate-clause-order, questions-hv-and-verb-first | cando.b1.grammar, cando.b1.mediation | om for yes/no questions and question words for open ones, with subordinate word order; tense backshift in reported speech
 hypothetical-conditionals | If I were | grammar | B1 | modal-past-and-polite-forms, subordinate-clause-order | cando.b1.grammar, cando.b1.speaking | hvis plus past tense with ville or skulle plus infinitive for unreal present conditions; hvis bare for wishes
 da-vs-naar | da or når | grammar | B1 | subordinate-clause-order, preterite-vs-perfect | cando.b1.grammar | da for a single past event, når for repeated events and for the present and future
@@ -745,6 +865,7 @@ housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary, ca
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | Registering an address, the national identity number, tax returns and the welfare office
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that look like words in the learner's language but differ in meaning, keyed by native language
 particle-verb-meanings | Particle verb meanings | vocabulary | B1 | particle-verbs | cando.b1.vocabulary, cando.b1.listening | The recurring meanings of opp, ut, inn, ned, av, over and til across verbs, to guess unknown particle verbs
+confusable-verbs | Verbs learners confuse | vocabulary | B1 | past-tense-strong, posture-verbs-for-location | cando.b1.vocabulary, cando.b1.speaking | vite, kjenne and kunne for three kinds of knowing; ligge and legge, sitte and sette (being in a position vs putting); gå on foot vs kjøre and dra by vehicle or for leaving; låne for both borrow and lend; hente, ta med and bringe
 sentence-stress-and-rhythm | Sentence stress and rhythm | pronunciation | B1 | word-stress-first-syllable, unstressed-e-and-endings | cando.b1.phonology | Stress-timed rhythm, the main accent on new information, and weak forms of pronouns and auxiliaries
 connected-speech-reductions | Connected speech | pronunciation | B1 | high-frequency-spoken-forms | cando.b1.listening | Recognising the reductions of fast speech (dropped endings, merged words); recognition only, nothing graded in production
 dialect-melodies | Regional melodies | pronunciation | B1 | tonal-accent-patterns, question-intonation | cando.b1.listening, cando.b1.phonology | The low-tone melodies of the East and the high-tone melodies of the West and North, so that a rising end is not misread as a question
@@ -766,7 +887,7 @@ dialect-recognition | Recognising the main dialects | register | B1 | spoken-vs-
 nynorsk-recognition | Reading Nynorsk | register | B1 | spoken-vs-written-norwegian | cando.b1.reading | Recognising the other written standard on NRK, in public life and in Western media: its main spelling and form differences from Bokmål; never required in production
 ```
 
-### B2 (32 concepts)
+### B2 (33 concepts)
 
 ```concepts
 passive-choice | Choosing a passive | grammar | B2 | s-passive, bli-passive | cando.b2.grammar, cando.b2.writing | s-passive for rules and general statements, bli-passive for events; har blitt in the perfect; modal plus passive infinitive
@@ -780,6 +901,7 @@ group-genitive | The group genitive | grammar | B2 | possession-with-til | cando
 particle-vs-prefix-verbs | Particle and prefix verbs | grammar | B2 | particle-verbs | cando.b2.grammar, cando.b2.vocabulary | Pairs where the particle verb is literal and the prefixed verb is figurative or formal
 topicalisation-and-fronting | What goes first | grammar | B2 | connector-adverbs-and-inversion, object-shift | cando.b2.grammar, cando.b2.speaking | Choosing the first position for topic, contrast and linking; fronted objects and clauses
 bokmaal-optional-forms | Bokmål's optional forms | grammar | B2 | past-tense-weak, noun-gender-three | cando.b2.writing, cando.b2.reading | The official choices within Bokmål (feminine or masculine forms, -a or -et past, pairs of radical and conservative spellings) and keeping one's choices consistent in a text
+future-perfect | Future perfect | grammar | B2 | future-expressions, present-perfect | cando.b2.grammar, cando.b2.writing | vil ha, skal ha and kommer til å ha plus participle for what will be done by a given time; in speech the present perfect with a time word is the usual choice
 news-and-media-vocab | News and media | vocabulary | B2 | everyday-vocab | cando.b2.vocabulary, cando.b2.listening | Broadcast and press vocabulary, including the public broadcaster and the wording of news reports
 society-politics-vocab | Society and politics | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary, cando.b2.reading | The Storting, government, counties and municipalities, parties, elections, the welfare state and Sámi institutions
 business-and-economy-vocab | Business and economy | vocabulary | B2 | work-and-study-vocab | cando.b2.vocabulary | Companies, the labour market, oil and the sovereign wealth fund, finance and trade

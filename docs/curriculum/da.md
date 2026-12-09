@@ -59,7 +59,16 @@ to labels and function words, as `can-do.md` §3 requires; every one is [I] unle
 it (two genders, the suffixed article, V2 and the placement of *ikke*, particle verbs, the
 s-passive, the reduced spoken forms, the score-based tens), then the order from DU and the
 grammars, then the difficulties per native language as contrast notes. The map has
-208 concepts: grammar 72, vocabulary 42, pronunciation 22, phrasing 50, register 22; 186 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are Danish-specific.
+218 concepts: grammar 79, vocabulary 44, pronunciation 23, phrasing 50, register 22; 195 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are Danish-specific.
+
+
+**Changes, 2026-12-09 (completeness check, STANDARD §3).** The `## Completeness checklist` was
+added and the map checked against the universal domains and the known learner difficulties.
+Ten concepts were added, all [I] (DCG, PHON, RO from memory, not re-read today): `plosive-aspiration`
+and `ordinals-and-dates` (A1); `posture-verbs`, `progressive-periphrases`, `adverb-formation-t`,
+`quantifiers-meget-mange`, `necessity-and-prohibition` and `confusable-verb-pairs` (A2);
+`pleje-at-habitual` and `negation-scope-and-heller` (B1). No id was renamed, removed or
+re-levelled. Domains marked `n/a` or `late:` are listed in the checklist with their reasons.
 
 ---
 
@@ -67,13 +76,13 @@ grammars, then the difficulties per native language as contrast notes. The map h
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 20 | 19 | 16 | 11 | 4 | 2 | 72 |
-| Vocabulary | 16 | 8 | 6 | 6 | 4 | 2 | 42 |
-| Pronunciation | 9 | 4 | 3 | 2 | 2 | 2 | 22 |
+| Grammar | 20 | 24 | 18 | 11 | 4 | 2 | 79 |
+| Vocabulary | 17 | 9 | 6 | 6 | 4 | 2 | 44 |
+| Pronunciation | 10 | 4 | 3 | 2 | 2 | 2 | 23 |
 | Phrasing | 5 | 6 | 12 | 10 | 10 | 7 | 50 |
 | Register | 3 | 3 | 3 | 3 | 7 | 3 | 22 |
-| **All concepts** | 53 | 40 | 40 | 32 | 27 | 16 | 208 |
-| **Counted for level-up** (pronunciation excluded, D8) | 44 | 36 | 37 | 30 | 25 | 14 | 186 |
+| **All concepts** | 55 | 46 | 42 | 32 | 27 | 16 | 218 |
+| **Counted for level-up** (pronunciation excluded, D8) | 45 | 42 | 39 | 30 | 25 | 14 | 195 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -85,7 +94,7 @@ grammars, then the difficulties per native language as contrast notes. The map h
 **Why the shape differs from German.** Danish verbs do not inflect for person and nouns have no
 case, so A1 grammar is smaller than German's. The weight moves to listening: Danish
 pronunciation reduces heavily, and learners who read well often cannot follow speech [I]. A1
-has nine pronunciation concepts, as German does, but three of them are listening targets
+has ten pronunciation concepts, one more than German, and three of them are listening targets
 (`high-frequency-spoken-forms`, `stoed-awareness`, `soft-d`), and B1 adds
 `connected-speech-reductions` and `unit-accent-and-rhythm`.
 
@@ -108,10 +117,10 @@ the can-dos themselves are unchanged.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
-**Concepts (53)**
+**Concepts (55)**
 - Grammar (20): `noun-gender-en-et`, `definite-suffix`, `plural-patterns`, `personal-pronouns`, `present-tense-one-form`, `infinitive-with-at`, `vaere-and-have`, `verb-second`, `questions-hv-and-verb-first`, `negation-ikke`, `ja-nej-jo`, `modal-verbs`, `der-er-existential`, `adjective-agreement-indefinite`, `possessives`, `past-frequent-verbs`, `imperative`, `basic-prepositions`, `coordinating-conjunctions`, `compound-nouns`.
-- Vocabulary (16): `everyday-vocab`, `numbers-time`, `vigesimal-tens`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
-- Pronunciation (9): `vowel-inventory`, `soft-d`, `vocalised-r`, `sound-spelling-patterns`, `high-frequency-spoken-forms`, `stoed-awareness`, `word-stress-first-syllable`, `alphabet-and-spelling-aloud`, `question-intonation`.
+- Vocabulary (17): `everyday-vocab`, `numbers-time`, `vigesimal-tens`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`, `ordinals-and-dates`.
+- Pronunciation (10): `vowel-inventory`, `soft-d`, `vocalised-r`, `sound-spelling-patterns`, `high-frequency-spoken-forms`, `stoed-awareness`, `word-stress-first-syllable`, `alphabet-and-spelling-aloud`, `question-intonation`, `plosive-aspiration`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
 - Register (3): `greetings-politeness`, `du-as-default`, `tak-routines`.
 
@@ -151,6 +160,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `directions-vocab` | vocabulary | Left, right, straight on and position words inside instructions | `imperative` | CEFR |
 | `jobs-vocab` | vocabulary | Job titles (mostly one form for women and men) and no article after være with a job | `noun-gender-en-et` | DCG [I] |
 | `days-months-seasons` | vocabulary | Days, months and seasons written with small letters, with på for days and i for months | `basic-prepositions` | RO [I] |
+| `ordinals-and-dates` | vocabulary | Ordinal numbers (første, anden, tredje and on) for dates, floors and rankings; a full stop after a written number marks an ordinal in dates; the score-based ordinals of the tens recognised | `numbers-time`, `days-months-seasons` | DCG [I]; RO [I] |
 | `common-adjectives` | vocabulary | The most frequent adjectives, with their -t and -e forms | `adjective-agreement-indefinite` | frequency list (§3) [I] |
 | `common-verbs` | vocabulary | The most frequent verbs in speech, with their past forms marked | `present-tense-one-form` | frequency list (§3) [I] |
 | `vowel-inventory` | pronunciation | A large set of vowel qualities including y, æ, ø and å, long and short; one written vowel can stand for several sounds | — | PHON [I] |
@@ -159,6 +169,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `sound-spelling-patterns` | pronunciation | Silent h before v and j, soft g and v after vowels, double consonants after short vowels, and the many silent or weakened final letters | `vowel-inventory` | PHON [I]; RO [I] |
 | `high-frequency-spoken-forms` | pronunciation | The reduced spoken forms of the most frequent words (I, it, what, and, to, of, also, much, something), taught from day one so real speech is recognisable | `sound-spelling-patterns` | PHON [I]; spoken corpus check (§3) *(judgement)* |
 | `stoed-awareness` | pronunciation | The creaky glottal feature on some syllables, which separates a few word pairs; heard and recognised, never graded in production at this level | `vowel-inventory` | PHON [I] |
+| `plosive-aspiration` | pronunciation | Word-initial p, t and k are strongly aspirated (t also affricated) and b, d and g are voiceless and unaspirated, so the contrast is aspiration, not voicing; speakers of voicing languages hear b, d and g as p, t and k | `vowel-inventory` | PHON [I] |
 | `word-stress-first-syllable` | pronunciation | Stress on the first syllable of native words, unstressed prefixes be- and for-, and final stress in many loans | — | PHON [I] |
 | `alphabet-and-spelling-aloud` | pronunciation | Letter names including æ, ø and å, and the symbols needed to spell an email address | `sound-spelling-patterns` | CEFR |
 | `question-intonation` | pronunciation | Questions are marked mainly by word order and tags; statement-form questions and the tag ikke carry a modest rise, smaller than many learners expect | `questions-hv-and-verb-first` | PHON [I] |
@@ -189,9 +200,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (40)**
-- Grammar (19): `past-tense-weak`, `past-tense-strong`, `present-perfect`, `preterite-vs-perfect`, `future-expressions`, `adjective-definite-form`, `comparative-superlative`, `subordinate-clause-order`, `sentence-adverbial-placement`, `particle-verbs`, `reflexive-verbs`, `reflexive-possessive-sin`, `s-verbs`, `demonstratives-spoken`, `genitive-s`, `man-and-indefinite-pronouns`, `adverbs-of-motion-and-place`, `time-expressions`, `modal-past-and-polite-forms`.
-- Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
+**Concepts (46)**
+- Grammar (24): `past-tense-weak`, `past-tense-strong`, `present-perfect`, `preterite-vs-perfect`, `future-expressions`, `adjective-definite-form`, `comparative-superlative`, `subordinate-clause-order`, `sentence-adverbial-placement`, `particle-verbs`, `reflexive-verbs`, `reflexive-possessive-sin`, `s-verbs`, `demonstratives-spoken`, `genitive-s`, `man-and-indefinite-pronouns`, `adverbs-of-motion-and-place`, `time-expressions`, `modal-past-and-polite-forms`, `posture-verbs`, `progressive-periphrases`, `adverb-formation-t`, `quantifiers-meget-mange`, `necessity-and-prohibition`.
+- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `confusable-verb-pairs`.
 - Pronunciation (4): `schwa-and-reduced-endings`, `soft-g-and-v`, `vowel-length-and-double-consonants`, `stoed-minimal-pairs`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
 - Register (3): `polite-requests`, `informal-messages`, `softening-with-lige-and-bare`.
@@ -217,6 +228,11 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `adverbs-of-motion-and-place` | grammar | Pairs with one form for movement and one for location (home, out, in, up, down) | `basic-prepositions` | DCG [I] |
 | `time-expressions` | grammar | for ... siden for ago, i for duration, om for a time ahead, på for time taken, and siden with the perfect | `basic-prepositions`, `present-perfect` | DCG [I] |
 | `modal-past-and-polite-forms` | grammar | kunne, ville, skulle and måtte; could you and I would like as polite requests | `modal-verbs` | DCG [I] |
+| `posture-verbs` | grammar | ligge, stå and sidde say where things and people are, often where English uses be, and their placing partners lægge, stille and sætte say where you put them | `basic-prepositions`, `present-tense-one-form` | DCG [I] |
+| `progressive-periphrases` | grammar | Danish has no progressive tense; an ongoing action is shown with være ved at, være i gang med, or a position verb plus og (sidder og, står og, ligger og) | `posture-verbs` | DCG [I]; GDS [I] |
+| `adverb-formation-t` | grammar | Most adjectives make an adverb of manner by adding -t, so the adverb looks like the neuter adjective; adjectives that take no -t (see adjective-irregularities) use the bare form | `adjective-agreement-indefinite` | DCG [I] |
+| `quantifiers-meget-mange` | grammar | meget and lidt with uncountable nouns against mange and få with plurals, mere against flere, nogle against nogen, hver and hvert, begge and alle | `plural-patterns` | DCG [I] |
+| `necessity-and-prohibition` | grammar | være nødt til for having to, må ikke for prohibition against behøver ikke for no need, and the two meanings of må (may and must) | `modal-verbs` | DCG [I] |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, offers, deposits on bottles, mobile payment and receipts | `everyday-transactions` | CEFR |
 | `travel-transport-vocab` | vocabulary | Trains, buses, the metro, bikes and bike lanes, tickets, check-in cards and delays, with announcements | `basic-prepositions` | CEFR |
 | `health-vocab` | vocabulary | Illness, symptoms, the doctor's phone hour, the pharmacy and calling in sick | `body-vocab` | CEFR; DU [I] |
@@ -225,6 +241,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `describing-people` | vocabulary | Appearance and character, with adjective forms | `adjective-definite-form` | CEFR |
 | `feelings-vocab` | vocabulary | Feelings and moods, many with reflexive verbs | `reflexive-verbs` | CEFR |
 | `nature-and-animals-vocab` | vocabulary | Coast, beach, forest, fields, weather and animals, with their plurals | `plural-patterns` | CEFR |
+| `confusable-verb-pairs` | vocabulary | vide, kende and kunne for know; gå and køre for going on foot or by vehicle; bo and leve for live; tage, hente and bringe; lægge, stille and sætte for put | `common-verbs` | DCG [I] |
 | `schwa-and-reduced-endings` | pronunciation | Unstressed e merges with neighbouring sounds, so endings like -e, -er, -en, -ene and -ede can sound alike; context carries the grammar | `vocalised-r`, `soft-d` | PHON [I] |
 | `soft-g-and-v` | pronunciation | g and v after vowels turning into glides and diphthongs, and the frequent words where g is silent | `sound-spelling-patterns` | PHON [I] |
 | `vowel-length-and-double-consonants` | pronunciation | Vowel length distinguishes words; a double consonant after a vowel marks it short | `vowel-inventory` | PHON [I]; RO [I] |
@@ -247,13 +264,17 @@ adjective (`adjective-definite-form`) is A2 for `describing-people`. `demonstrat
 teaches the spoken *den her* pattern first; the written demonstratives are recognised.
 `softening-with-lige-and-bare` brings forward two particles from B1 `modal-particles`, because
 Danish requests without them can sound abrupt *(judgement)*.
+The 2026-12-09 additions sit here because they are everyday speech: `posture-verbs` (where
+things are), `progressive-periphrases` (Danish has no progressive tense, so what is going on now
+needs a periphrasis), `quantifiers-meget-mange`, `adverb-formation-t`, `necessity-and-prohibition`
+(the two meanings of *må* and *behøver ikke*) and `confusable-verb-pairs` *(judgement)*.
 
 ### B1: Threshold
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (40)**
-- Grammar (16): `s-passive`, `blive-passive`, `pluperfect`, `relative-clauses-som-der`, `indirect-questions-and-speech`, `hypothetical-conditionals`, `da-vs-naar`, `temporal-conjunctions`, `causal-concessive-result`, `connector-adverbs-and-inversion`, `infinitive-clauses-and-purpose`, `object-shift`, `cleft-sentences`, `dummy-det`, `adjective-irregularities`, `lade-and-faa-constructions`.
+**Concepts (42)**
+- Grammar (18): `s-passive`, `blive-passive`, `pluperfect`, `relative-clauses-som-der`, `indirect-questions-and-speech`, `hypothetical-conditionals`, `da-vs-naar`, `temporal-conjunctions`, `causal-concessive-result`, `connector-adverbs-and-inversion`, `infinitive-clauses-and-purpose`, `object-shift`, `cleft-sentences`, `dummy-det`, `adjective-irregularities`, `lade-and-faa-constructions`, `pleje-at-habitual`, `negation-scope-and-heller`.
 - Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `particle-verb-meanings`.
 - Pronunciation (3): `unit-accent-and-rhythm`, `connected-speech-reductions`, `intonation-patterns`.
 - Phrasing (12): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`, `modal-particles`.
@@ -277,6 +298,8 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `dummy-det` | grammar | det for weather, time and distance, and as a placeholder for an at-clause or infinitive that follows | `der-er-existential` | DCG [I] |
 | `adjective-irregularities` | grammar | The small and little pair, adjectives in -sk and -t that take no -t, indeclinable adjectives and the pattern of gammel and gamle | `adjective-definite-form` | DCG [I]; RO [I] |
 | `lade-and-faa-constructions` | grammar | lade for letting and having something done; få plus participle for getting something done or managing it | `modal-verbs` | DCG [I] |
+| `pleje-at-habitual` | grammar | plejer at for what usually happens and plejede at for past habits (used to); Danish has no past aspect, so the plain past also carries habit and background | `infinitive-with-at`, `past-tense-weak` | DCG [I] |
+| `negation-scope-and-heller` | grammar | heller ikke for not either, slet ikke, ikke engang, ikke længere and ikke mere; ingen and intet are avoided after a participle or infinitive, where ikke ... nogen or noget is used | `negation-ikke`, `sentence-adverbial-placement`, `man-and-indefinite-pronouns` | DCG [I] |
 | `work-and-study-vocab` | vocabulary | Jobs, workplaces, applications, unions and unemployment funds, school types and education | `jobs-vocab` | CEFR; DU [I] |
 | `technology-internet-vocab` | vocabulary | Devices, apps, accounts and digital public services, with English loans and their Danish gender | `everyday-vocab` | CEFR |
 | `housing-vocab` | vocabulary | Renting, waiting lists, cooperative housing, deposits, utilities and neighbours | `home-vocab` | CEFR; DU [I] |
@@ -309,6 +332,9 @@ because clefts are very frequent in Danish conversation [I] (verify against spok
 `modal-particles` gets its own phrasing concept, as in German. Two Danish register ids:
 `spoken-vs-written-danish`, because the gap is large, and `informality-and-flat-hierarchy`,
 because first-name informality at work is a real B1 interaction need [I].
+`pleje-at-habitual` and `negation-scope-and-heller` (added 2026-12-09) are B1: habits in the
+past need the regular past first, and the restriction on *ingen* after an auxiliary needs the
+perfect and adverbial placement of A2 *(judgement)*.
 
 ### B2: Vantage
 
@@ -622,6 +648,85 @@ In rough order of impact:
 
 ---
 
+## Completeness checklist
+
+The coverage block of STANDARD §3.4, written 9 December 2026. Every universal domain of
+STANDARD §3.3 has a row; all 103 shared ids of `can-do.md` §2 are in the map, so there are no
+`shared:` rows; every other concept is in a domain row or a `specific` row. Reasons for `n/a`
+and `late:` are [I] (DCG, GDS), not re-read today.
+
+```coverage
+g-nominal-classification | noun-gender-en-et | Two genders, common (en) and neuter (et); no animacy or noun classes [I]
+g-determiners-definiteness | definite-suffix, adjective-definite-form, noun-gender-en-et | Indefinite en/et in front; definite as a suffix, or den/det/de before an adjective [I]
+g-number | plural-patterns, quantifiers-meget-mange | Three plural types learnt per noun; numerals take the ordinary plural [I]
+g-personal-reference | personal-pronouns, du-as-default | Subject and object pronoun forms; no pro-drop; no clitics [I]
+g-present-nonpast | present-tense-one-form, infinitive-with-at | One present form for every person [I]
+g-core-irregular-verbs | vaere-and-have, past-frequent-verbs, past-tense-strong | The present is regular even for frequent verbs; irregularity sits in the past and participle [I]
+g-copula-existential | vaere-and-have, der-er-existential, posture-verbs | være, der er, and ligge/stå/sidde for location [I]
+g-possession | possessives, vaere-and-have, genitive-s, reflexive-possessive-sin, group-genitive | Agreeing possessives, have, the -s genitive and reflexive sin [I]
+g-negation-basic | negation-ikke, ja-nej-jo | ikke after the finite verb; jo answers a negative question [I]
+g-questions-basic | questions-hv-and-verb-first | Verb-first yes/no questions and hv-questions [I]
+g-modification-basic | adjective-agreement-indefinite, adjective-definite-form, adjective-irregularities | -t and -e agreement; the definite -e form [I]
+g-space-basic | basic-prepositions, adverbs-of-motion-and-place, posture-verbs | No case; prepositions, motion/location adverb pairs and position verbs [I]
+g-modality-basic | modal-verbs | kan, vil, skal, må with a bare infinitive [I]
+g-future-near | modal-verbs, future-expressions | skal for plans at A1; present with a time word and kommer til at at A2 [I]
+g-past-core | past-frequent-verbs, past-tense-weak, past-tense-strong, present-perfect, preterite-vs-perfect | Preterite and perfect [I]
+g-past-aspect | pleje-at-habitual, progressive-periphrases, preterite-vs-perfect | No grammatical aspect; habit with plejede at, ongoing action with periphrases, the plain past for background [I]
+g-future-simple | future-expressions | No future tense; skal, vil, kommer til at and the present [I]
+g-object-reference | personal-pronouns, object-shift | Object pronoun forms (A1) and object shift (B1) [I]
+g-reflexive-middle | reflexive-verbs, s-verbs, reflexive-possessive-sin | sig and the deponent and reciprocal s-verbs [I]
+g-imperative | imperative, softening-with-lige-and-bare | The stem as imperative [I]
+g-comparison | comparative-superlative | -ere and -est, mere and mest [I]
+g-adverbs | adverb-formation-t, sentence-adverbial-placement, adverbs-of-motion-and-place | -t adverbs and the placement of sentence adverbials [I]
+g-time-relations | time-expressions, progressive-periphrases, present-perfect | ago, for, since, in progress [I]
+g-deixis | demonstratives-spoken | den her and den der in speech, denne and dette in writing [I]
+g-quantity | quantifiers-meget-mange, man-and-indefinite-pronouns | meget and mange, nogle and nogen, alle [I]
+g-relative-basic | relative-clauses-som-der | late: som and der are introduced at B1 because a relative clause needs subordinate-clause order and the placement of ikke before the verb, both A2; A2 learners meet relatives only as chunks *(judgement)*
+g-necessity-obligation | necessity-and-prohibition, modal-verbs, modal-past-and-polite-forms | skal and må, være nødt til, behøver ikke [I]
+g-word-order-clauses | verb-second, subordinate-clause-order, sentence-adverbial-placement, connector-adverbs-and-inversion, topicalisation-and-fronting, complex-sentence-architecture, stylistic-word-order | V2 in main clauses, subject-verb order with ikke before the verb in subordinate clauses (the field model) [I]
+g-case-system | n/a | Danish nouns have no case; the -s genitive is in g-possession and pronoun case (jeg and mig) in g-personal-reference [I]
+g-conditional-hypothesis | hypothetical-conditionals, verb-first-conditionals | hvis plus past with ville; verb-first conditions in writing [I]
+g-mood-intro | n/a | Danish has no productive subjunctive; irrealis is the past tense plus ville (g-conditional-hypothesis); the surviving fixed forms are in g-literary-forms [I]
+g-anteriority-past | pluperfect | havde or var plus participle [I]
+g-pronoun-system-extended | possessives, reflexive-possessive-sin, demonstratives-spoken, dummy-det, man-and-indefinite-pronouns | Possessive and demonstrative pronouns, placeholder det; interrogatives are in g-questions-basic [I]
+g-relative-extended | relative-clauses-som-der, advanced-relatives | hvis, hvilket, hvor and preposition plus relative [I]
+g-nonfinite-basic | infinitive-with-at, infinitive-clauses-and-purpose | at plus infinitive; for at; uden at [I]
+g-reported-speech-basic | indirect-questions-and-speech | om and hv-words with subordinate order [I]
+g-negation-extended | negation-scope-and-heller, negation-ikke | heller ikke, ikke engang; ingen against ikke nogen [I]
+g-passive | s-passive, blive-passive, passive-choice | Two passives [I]
+g-counterfactual-past | past-conditional | ville have plus participle [I]
+g-mood-full | n/a | No mood system to complete: unreal meaning is carried by tense (g-conditional-hypothesis, g-counterfactual-past) and the few subjunctive relics are in g-literary-forms [I]
+g-reported-speech-full | indirect-questions-and-speech, modal-perfect-hearsay | Backshift and reported questions at B1; hearsay skal have at B2 [I]
+g-future-anteriority | temporal-conjunctions, present-perfect | Future anteriority is the present perfect in a time clause; a separate future perfect is rare [I]
+g-causative | lade-and-faa-constructions | lade and få [I]
+g-information-structure | cleft-sentences, topicalisation-and-fronting, object-shift, dummy-det | Clefts with det er ... der/som, fronting, object shift [I]
+g-nonfinite-advanced | participles-as-adjectives, participial-constructions | -ende and past participles before nouns [I]
+g-indefinites | man-and-indefinite-pronouns | man, nogen, noget, ingen, alle, alt [I]
+g-literary-forms | older-orthography, fixed-subjunctive-forms | Pre-1948 spelling and old plural verb forms; subjunctive relics [I]
+g-sequence-of-tenses | indirect-questions-and-speech, complex-sentence-architecture | Tense backshift across clauses; no mood agreement [I]
+g-formal-syntax | verb-first-conditionals, participial-constructions, stylistic-word-order, complex-sentence-architecture | Formal written syntax [I]
+g-aspectual-periphrases | progressive-periphrases, pleje-at-habitual, future-expressions | være ved at, position verb plus og, plejer at, kommer til at [I]
+g-nominal-style | nominalisation, officialese | Nominal style of news, reports and authorities [I]
+p-segmental-inventory | vowel-inventory, soft-d, vocalised-r, plosive-aspiration, soft-g-and-v, stoed-awareness, stoed-minimal-pairs, stoed-in-production | Vowels, soft d, r, aspiration, stød [I]
+p-sound-spelling | sound-spelling-patterns, high-frequency-spoken-forms, vowel-length-and-double-consonants, schwa-and-reduced-endings | Silent letters, reduced forms, double consonants [I]
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet plus æ, ø, å [I]
+p-prosody-word | word-stress-first-syllable, stoed-minimal-pairs, unit-accent-and-rhythm | Stress, stød pairs, unit accent; no lexical tone [I]
+p-intonation | question-intonation, intonation-patterns, contrastive-focus-accent, expressive-intonation | Falling melody; a modest question rise [I]
+p-connected-speech | connected-speech-reductions, schwa-and-reduced-endings, high-frequency-spoken-forms | Heavy reductions, recognition first [I]
+p-varieties | regional-standard-pronunciation, regional-accents | Regional standards (C1) and accents (C2) [I]
+r-address-system | du-as-default | du with nearly everyone; De recognised only [I]
+r-spoken-vs-written | spoken-vs-written-danish | The large gap between speech and spelling [I]
+r-register-levels | formal-register, informality-and-flat-hierarchy, professional-writing-register, register-switching | Formal, neutral and informal Danish [I]
+r-informal-and-youth | everyday-colloquial-danish, strong-language-awareness, dialect-and-multiethnolect-awareness | Colloquial speech, swearing, multiethnolect [I]
+v-variety-and-borrowing | english-in-danish, scandinavian-neighbour-languages, dialect-and-multiethnolect-awareness | English loans, Norwegian and Swedish, dialects [I]
+v-confusable-verbs | confusable-verb-pairs, s-verbs, particle-vs-prefix-verbs | know, go, live, put; synes, tror, mener [I]
+v-institutional-lexicon | officialese, everyday-admin-vocab | Letters from authorities, digital post [I]
+specific | compound-nouns, coordinating-conjunctions, da-vs-naar, temporal-conjunctions, causal-concessive-result, particle-verbs, subject-and-verb-ellipsis, comma-rules | Danish grammar with no universal domain (compounds, conjunctions, particle verbs, ellipsis, the comma rules)
+specific | vigesimal-tens, ordinals-and-dates, particle-verb-meanings, colloquial-lexicon | Danish vocabulary concepts: the score-based tens, ordinals and dates, particle-verb meanings, colloquial words
+specific | telling-what-you-did, modal-particles, modal-particle-combinations | Danish phrasing concepts: narrating the past, the modal particles (jo, nok, vel, da, lige)
+specific | tak-routines, softening-with-lige-and-bare | Danish register concepts: thank-you routines, softening particles
+```
+
 ## Implementation list
 
 One `concepts` block per level, in the format of `can-do.md` §4 (id, display name, category,
@@ -629,7 +734,7 @@ level, prerequisites, can-do ids, description). Validated with
 `python3 docs/curriculum/validate.py docs/curriculum/da.md`. The bundle is loaded by language
 code (`lingala-pilot.md` §2.1).
 
-### A1 (53 concepts)
+### A1 (55 concepts)
 
 ```concepts
 noun-gender-en-et | Noun gender: en and et | grammar | A1 | - | cando.a1.grammar, cando.a1.vocabulary | Two genders, common (en) and neuter (et); most nouns are common, so each noun is learnt with its article, with a few cues such as the endings -hed and -ing (common)
@@ -666,6 +771,7 @@ places-town-vocab | Places in town | vocabulary | A1 | noun-gender-en-et | cando
 directions-vocab | Directions | vocabulary | A1 | imperative | cando.a1.listening, cando.a1.vocabulary | Left, right, straight on and position words inside instructions
 jobs-vocab | Jobs | vocabulary | A1 | noun-gender-en-et | cando.a1.speaking, cando.a1.vocabulary | Job titles (mostly one form for women and men) and no article after være with a job
 days-months-seasons | Days, months and seasons | vocabulary | A1 | basic-prepositions | cando.a1.vocabulary, cando.a1.writing | Days, months and seasons written with small letters, with på for days and i for months
+ordinals-and-dates | Ordinals and dates | vocabulary | A1 | numbers-time, days-months-seasons | cando.a1.vocabulary, cando.a1.writing | Ordinal numbers (første, anden, tredje and on) for dates, floors and rankings; a full stop after a written number marks an ordinal in dates; the score-based ordinals of the tens recognised
 common-adjectives | Common adjectives | vocabulary | A1 | adjective-agreement-indefinite | cando.a1.vocabulary, cando.a1.speaking | The most frequent adjectives, with their -t and -e forms
 common-verbs | Common verbs | vocabulary | A1 | present-tense-one-form | cando.a1.vocabulary | The most frequent verbs in speech, with their past forms marked
 vowel-inventory | Danish vowels | pronunciation | A1 | - | cando.a1.phonology, cando.a1.listening | A large set of vowel qualities including y, æ, ø and å, long and short; one written vowel can stand for several sounds
@@ -674,6 +780,7 @@ vocalised-r | The Danish r | pronunciation | A1 | vowel-inventory | cando.a1.pho
 sound-spelling-patterns | Spelling and sound | pronunciation | A1 | vowel-inventory | cando.a1.phonology, cando.a1.reading | Silent h before v and j, soft g and v after vowels, double consonants after short vowels, and the many silent or weakened final letters
 high-frequency-spoken-forms | How the commonest words are said | pronunciation | A1 | sound-spelling-patterns | cando.a1.listening, cando.a1.phonology | The reduced spoken forms of the most frequent words (I, it, what, and, to, of, also, much, something), taught from day one so real speech is recognisable
 stoed-awareness | Stød: hearing it | pronunciation | A1 | vowel-inventory | cando.a1.listening | The creaky glottal feature on some syllables, which separates a few word pairs; heard and recognised, never graded in production at this level
+plosive-aspiration | Aspiration: p, t, k against b, d, g | pronunciation | A1 | vowel-inventory | cando.a1.phonology, cando.a1.listening | Word-initial p, t and k are strongly aspirated (t also affricated) and b, d and g are voiceless and unaspirated, so the contrast is aspiration, not voicing; speakers of voicing languages hear b, d and g as p, t and k
 word-stress-first-syllable | Word stress | pronunciation | A1 | - | cando.a1.phonology | Stress on the first syllable of native words, unstressed prefixes be- and for-, and final stress in many loans
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | sound-spelling-patterns | cando.a1.writing, cando.a1.phonology | Letter names including æ, ø and å, and the symbols needed to spell an email address
 question-intonation | Question intonation | pronunciation | A1 | questions-hv-and-verb-first | cando.a1.phonology, cando.a1.interaction | Questions are marked mainly by word order and tags; statement-form questions and the tag ikke carry a modest rise, smaller than many learners expect
@@ -687,7 +794,7 @@ du-as-default | du with almost everyone | register | A1 | personal-pronouns | ca
 tak-routines | Thank-you routines | register | A1 | greetings-politeness | cando.a1.interaction, cando.a1.listening | The thanks expected after a meal, for the last time you met and on leaving, and their standard answers; Danish has no everyday word for please, so tone and tak do that work
 ```
 
-### A2 (40 concepts)
+### A2 (46 concepts)
 
 ```concepts
 past-tense-weak | Past tense: weak verbs | grammar | A2 | past-frequent-verbs | cando.a2.grammar, cando.a2.speaking | The two regular past patterns, -ede and -te, and how to tell which a verb takes
@@ -709,6 +816,11 @@ man-and-indefinite-pronouns | man and indefinite pronouns | grammar | A2 | perso
 adverbs-of-motion-and-place | Home and at home, out and outside | grammar | A2 | basic-prepositions | cando.a2.grammar | Pairs with one form for movement and one for location (home, out, in, up, down)
 time-expressions | Ago, for, in | grammar | A2 | basic-prepositions, present-perfect | cando.a2.grammar, cando.a2.speaking | for ... siden for ago, i for duration, om for a time ahead, på for time taken, and siden with the perfect
 modal-past-and-polite-forms | Past modals and polite forms | grammar | A2 | modal-verbs | cando.a2.grammar, cando.a2.interaction | kunne, ville, skulle and måtte; could you and I would like as polite requests
+posture-verbs | Position verbs: ligge, stå, sidde | grammar | A2 | basic-prepositions, present-tense-one-form | cando.a2.grammar, cando.a2.speaking | ligge, stå and sidde say where things and people are, often where English uses be, and their placing partners lægge, stille and sætte say where you put them
+progressive-periphrases | Saying what is going on now | grammar | A2 | posture-verbs | cando.a2.grammar, cando.a2.speaking | Danish has no progressive tense; an ongoing action is shown with være ved at, være i gang med, or a position verb plus og (sidder og, står og, ligger og)
+adverb-formation-t | Adverbs from adjectives | grammar | A2 | adjective-agreement-indefinite | cando.a2.grammar | Most adjectives make an adverb of manner by adding -t, so the adverb looks like the neuter adjective; adjectives that take no -t (see adjective-irregularities) use the bare form
+quantifiers-meget-mange | Quantity words | grammar | A2 | plural-patterns | cando.a2.grammar, cando.a2.vocabulary | meget and lidt with uncountable nouns against mange and få with plurals, mere against flere, nogle against nogen, hver and hvert, begge and alle
+necessity-and-prohibition | Must, must not and need not | grammar | A2 | modal-verbs | cando.a2.grammar, cando.a2.interaction | være nødt til for having to, må ikke for prohibition against behøver ikke for no need, and the two meanings of må (may and must)
 shopping-money-vocab | Shopping and money | vocabulary | A2 | everyday-transactions | cando.a2.vocabulary, cando.a2.reading | Shops, quantities, offers, deposits on bottles, mobile payment and receipts
 travel-transport-vocab | Travel and transport | vocabulary | A2 | basic-prepositions | cando.a2.vocabulary, cando.a2.listening | Trains, buses, the metro, bikes and bike lanes, tickets, check-in cards and delays, with announcements
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary, cando.a2.interaction | Illness, symptoms, the doctor's phone hour, the pharmacy and calling in sick
@@ -717,6 +829,7 @@ leisure-sports-vocab | Leisure and sport | vocabulary | A2 | likes-and-dislikes 
 describing-people | Describing people | vocabulary | A2 | adjective-definite-form | cando.a2.vocabulary, cando.a2.speaking | Appearance and character, with adjective forms
 feelings-vocab | Feelings | vocabulary | A2 | reflexive-verbs | cando.a2.vocabulary | Feelings and moods, many with reflexive verbs
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | plural-patterns | cando.a2.vocabulary | Coast, beach, forest, fields, weather and animals, with their plurals
+confusable-verb-pairs | Verbs learners confuse | vocabulary | A2 | common-verbs | cando.a2.vocabulary | vide, kende and kunne for know; gå and køre for going on foot or by vehicle; bo and leve for live; tage, hente and bringe; lægge, stille and sætte for put
 schwa-and-reduced-endings | Unstressed endings | pronunciation | A2 | vocalised-r, soft-d | cando.a2.phonology, cando.a2.listening | Unstressed e merges with neighbouring sounds, so endings like -e, -er, -en, -ene and -ede can sound alike; context carries the grammar
 soft-g-and-v | Soft g and v | pronunciation | A2 | sound-spelling-patterns | cando.a2.phonology | g and v after vowels turning into glides and diphthongs, and the frequent words where g is silent
 vowel-length-and-double-consonants | Long and short vowels | pronunciation | A2 | vowel-inventory | cando.a2.phonology | Vowel length distinguishes words; a double consonant after a vowel marks it short
@@ -732,7 +845,7 @@ informal-messages | Informal messages | register | A2 | simple-online-posts | ca
 softening-with-lige-and-bare | Softening with lige, bare and gerne | register | A2 | imperative | cando.a2.interaction, cando.a2.listening | The small words that make requests and permissions friendly (just, only, gladly); without them a request can sound abrupt
 ```
 
-### B1 (40 concepts)
+### B1 (42 concepts)
 
 ```concepts
 s-passive | The s-passive | grammar | B1 | present-tense-one-form | cando.b1.grammar, cando.b1.reading | Passive with -s on the infinitive and present for rules, instructions and general statements, as on signs and in recipes
@@ -751,6 +864,8 @@ cleft-sentences | det er ... der | grammar | B1 | relative-clauses-som-der | can
 dummy-det | det as a placeholder | grammar | B1 | der-er-existential | cando.b1.grammar | det for weather, time and distance, and as a placeholder for an at-clause or infinitive that follows
 adjective-irregularities | Irregular adjectives | grammar | B1 | adjective-definite-form | cando.b1.grammar | The small and little pair, adjectives in -sk and -t that take no -t, indeclinable adjectives and the pattern of gammel and gamle
 lade-and-faa-constructions | lade and få | grammar | B1 | modal-verbs | cando.b1.grammar | lade for letting and having something done; få plus participle for getting something done or managing it
+pleje-at-habitual | Habits: plejer at | grammar | B1 | infinitive-with-at, past-tense-weak | cando.b1.grammar, cando.b1.speaking | plejer at for what usually happens and plejede at for past habits (used to); Danish has no past aspect, so the plain past also carries habit and background
+negation-scope-and-heller | Negation beyond ikke | grammar | B1 | negation-ikke, sentence-adverbial-placement, man-and-indefinite-pronouns | cando.b1.grammar | heller ikke for not either, slet ikke, ikke engang, ikke længere and ikke mere; ingen and intet are avoided after a participle or infinitive, where ikke ... nogen or noget is used
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary, cando.b1.speaking | Jobs, workplaces, applications, unions and unemployment funds, school types and education
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.online | Devices, apps, accounts and digital public services, with English loans and their Danish gender
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary, cando.b1.reading | Renting, waiting lists, cooperative housing, deposits, utilities and neighbours

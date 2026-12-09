@@ -26,6 +26,27 @@ every capability has a vendor, including pronunciation assessment.
   as labels. The one form checked today is the 2016 respelling *adéu* to *adeu*
   [V, secondary: Wikipedia, Catalan orthography].
 
+**Changes, 2026-12-09** (stage 1, map completeness, against `docs/languages/STANDARD.md` §3).
+Added the `## Completeness checklist` section and its coverage block. A completeness pass
+against the universal domains and Catalan's well-known learner difficulties found eight gaps,
+each added as a concept (no id renamed or removed; all descriptions [I], to be checked with
+the rest of the map):
+- `velar-verbs` (A2 grammar): the velar-stem verb family [I];
+- `anar-venir-portar-dur` (A2 vocabulary): the motion and carrying verbs, domain
+  `v-confusable-verbs` [I];
+- `diphthongs-and-diaeresis` (A2 pronunciation): diphthongs and the diaeresis, domain
+  `p-sound-spelling` [I];
+- `si-clauses-real` (B1 grammar): real conditions, domain `g-conditional-hypothesis` [I];
+- `subject-position-and-inversion` (B1 grammar): word order, domain `g-word-order-clauses`,
+  which had no concept [I];
+- `futur-compost` (B2 grammar): the future perfect, domain `g-future-anteriority`, which had
+  no concept [I];
+- `causative-fer-deixar` (B2 grammar): domain `g-causative`, which had no concept [I];
+- `indefinites-extended` (B2 grammar): domain `g-indefinites`, beyond the A2 negative
+  indefinites [I].
+
+Total 216 to 224 concepts; summary table, level bullets and level tables updated.
+
 ---
 
 ## Dialect, orthography and the Spanish-contact decision
@@ -141,13 +162,13 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 24 | 21 | 18 | 17 | 3 | 2 | 85 |
-| Vocabulary | 15 | 10 | 7 | 7 | 4 | 2 | 45 |
-| Pronunciation | 8 | 3 | 2 | 2 | 1 | 2 | 18 |
+| Grammar | 24 | 22 | 20 | 20 | 3 | 2 | 91 |
+| Vocabulary | 15 | 11 | 7 | 7 | 4 | 2 | 46 |
+| Pronunciation | 8 | 4 | 2 | 2 | 1 | 2 | 19 |
 | Phrasing | 6 | 5 | 11 | 10 | 9 | 7 | 48 |
 | Register | 2 | 4 | 3 | 3 | 5 | 3 | 20 |
-| **All concepts** | 55 | 43 | 41 | 39 | 22 | 16 | 216 |
-| **Counted for level-up** (excluding pronunciation, D8) | 47 | 40 | 39 | 37 | 21 | 14 | 198 |
+| **All concepts** | 55 | 46 | 43 | 42 | 22 | 16 | 224 |
+| **Counted for level-up** (excluding pronunciation, D8) | 47 | 42 | 41 | 40 | 21 | 14 | 205 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -155,7 +176,7 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, as French D5) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Catalan (Easy Catalan, OK Català), children's songs (*El Pot Petit*, Dàmaris Gelabert), slow vlogs with strong visuals | SX3 cartoons, simple interviews, ballads and pop with lyrics, À Punt and IB3 short news items | Talk radio (Catalunya Ràdio, RAC1), podcasts, interviews, slow TV news | *TN* and À Punt news, 3Cat series, football talk, most podcasts | Fast comedy and sketch shows, *La Sotana*, rap lyrics, overlapping talk shows | Anything: Balearic and North-Western local radio, parliament debates, literature readings, wordplay |
 
-**Total:** 216 concepts. The shape follows Spanish more than the creole maps: A1–B2
+**Total:** 224 concepts (216 in the first draft, 8 added on 9 December 2026). The shape follows Spanish more than the creole maps: A1–B2
 carry the verb system, the subjunctive and the weak pronouns; C1–C2 lean on register,
 variety and phrasing.
 
@@ -163,8 +184,9 @@ variety and phrasing.
 - `personal-article`, `periphrastic-past`, `past-tense-choice`, `pronoun-en-partitive`,
   `pronoun-hi-locative`, `pronoun-combinations`, `en-and-hi-with-verbs`,
   `molt-gaire-massa`, `deure-probability`, `preposition-drop-and-change`,
-  `participle-agreement-with-pronouns`;
-- `vowel-reduction`, `dialect-vowel-differences`, `quarts-time-system`;
+  `participle-agreement-with-pronouns`, `velar-verbs`, `subject-position-and-inversion`;
+- `vowel-reduction`, `dialect-vowel-differences`, `quarts-time-system`, `diphthongs-and-diaeresis`,
+  `anar-venir-portar-dur`;
 - `keeping-it-in-catalan`, `spanish-in-everyday-catalan`, `bilingual-conversation-norms`,
   `barbarisms-and-standard-equivalents`, `standard-vs-colloquial`;
 - `valencian-recognition-basics`, `balearic-recognition`, `northern-and-alguerese-recognition`.
@@ -259,9 +281,9 @@ bakery, the bar, Rodalies trains, bilingual Catalan-Spanish signage.
 
 **Can do:** `cando.a2.*` in `can-do.md` §1.
 
-- Grammar (21): `perfet-compost`, `periphrastic-past`, `past-tense-choice`, `imperfet`, `direct-object-pronouns`, `indirect-object-pronouns`, `pronoun-forms-and-placement`, `pronoun-en-partitive`, `pronoun-hi-locative`, `reflexive-verbs`, `imperative`, `obligation-haver-de-caldre`, `comparatives-superlatives`, `molt-gaire-massa`, `acabar-de-and-soler`, `duration-fa-que`, `indefinites-res-ningu-mai-cap`, `per-and-per-a`, `relative-que-on`, `adverbs-ment`, `futur-simple`.
-- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `quarts-time-system`, `saber-vs-coneixer`.
-- Pronunciation (3): `elision-and-linking`, `voicing-across-words`, `silent-final-consonants`.
+- Grammar (22): `perfet-compost`, `periphrastic-past`, `past-tense-choice`, `imperfet`, `direct-object-pronouns`, `indirect-object-pronouns`, `pronoun-forms-and-placement`, `pronoun-en-partitive`, `pronoun-hi-locative`, `reflexive-verbs`, `imperative`, `obligation-haver-de-caldre`, `comparatives-superlatives`, `molt-gaire-massa`, `acabar-de-and-soler`, `duration-fa-que`, `indefinites-res-ningu-mai-cap`, `per-and-per-a`, `relative-que-on`, `adverbs-ment`, `futur-simple`, `velar-verbs`.
+- Vocabulary (11): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `quarts-time-system`, `saber-vs-coneixer`, `anar-venir-portar-dur`.
+- Pronunciation (4): `elision-and-linking`, `voicing-across-words`, `silent-final-consonants`, `diphthongs-and-diaeresis`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
 - Register (4): `polite-requests`, `informal-messages`, `spanish-in-everyday-catalan`, `valencian-recognition-basics`.
 
@@ -288,6 +310,7 @@ bakery, the bar, Rodalies trains, bilingual Catalan-Spanish signage.
 | `relative-que-on` | grammar | Joining clauses with que and on, without the accent of the question word què | `question-words-and-que` | GIEC [I] |
 | `adverbs-ment` | grammar | Adverbs built on the feminine adjective | `adjective-agreement` | GIEC [I] |
 | `futur-simple` | grammar | Future forms and the irregular stems, for predictions, promises and plans; frequent in Catalan speech | `present-regular` | GIEC [I]; NL A2 [I] |
+| `velar-verbs` | grammar | Verbs of the beure, viure, conèixer, prendre and dir type, whose first person present, participle and subjunctive take a velar c or g in the stem; taught as a family because the stem returns in later tenses | `irregular-present-core` | GIEC [I]; WYD [I] |
 | `shopping-money-vocab` | vocabulary | Shops, markets, sizes, quantities, prices and payment | `numbers-time` | NL A2 [I] |
 | `travel-transport-vocab` | vocabulary | Transport, tickets, stations and announcements (Rodalies, metro, bus) | `places-town-vocab` | NL A2 [I] |
 | `health-vocab` | vocabulary | Symptoms, the doctor and the pharmacy, with fer mal built like agradar | `body-vocab`, `agradar-construction` | NL A2 [I] |
@@ -298,9 +321,11 @@ bakery, the bar, Rodalies trains, bilingual Catalan-Spanish signage.
 | `nature-and-animals-vocab` | vocabulary | Animals, the coast and the mountains, landscapes and the natural world | `weather-vocab` | NL A2 [I] |
 | `quarts-time-system` | vocabulary | The traditional system that counts quarters towards the next hour (un quart de, dos quarts de, tres quarts de), still common in speech alongside digital time | `numbers-time` | GIEC [I]; WYD [I] |
 | `saber-vs-coneixer` | vocabulary | Knowing facts and how to do something against being familiar with people and places | `irregular-present-core` | GIEC [I] |
+| `anar-venir-portar-dur` | vocabulary | Venir for movement towards where the speaker or the listener is and anar for elsewhere; portar and dur for bringing and taking; the choices differ from Spanish and English | `irregular-present-core` | GIEC [I]; WYD [I] |
 | `elision-and-linking` | pronunciation | Vowels merging across word boundaries and final consonants linking to the next vowel, so words run together | `vowel-reduction` | GIEC phonology [I] |
 | `voicing-across-words` | pronunciation | Final consonants devoiced at a pause and voiced before a vowel or voiced consonant (the s of els amics) | `s-z-voicing` | GIEC phonology [I] |
 | `silent-final-consonants` | pronunciation | Final t after n and l, final r in many words, and the plural forms where they come back | `letter-sound-correspondences` | GIEC phonology [I] |
+| `diphthongs-and-diaeresis` | pronunciation | Falling diphthongs, the u pronounced after g and q (gü, qü), and the diaeresis that marks a hiatus or a pronounced u | `letter-sound-correspondences`, `stress-and-written-accent` | OIEC [I] |
 | `everyday-connectors` | phrasing | I, però, perquè, doncs, llavors, després and aleshores for linking simple sentences | `relative-que-on` | CEFR (shared id) |
 | `invitations-and-arrangements` | phrasing | Suggesting, accepting, declining, fixing a time and place, and apologising | `modal-plus-infinitive`, `talking-about-plans`, `days-months-seasons` | CEFR (shared id) |
 | `online-transactions` | phrasing | Ordering, booking and following a website's instructions, often written as infinitives or vostè commands | `everyday-transactions`, `shopping-money-vocab` | CEFR (shared id) |
@@ -327,7 +352,7 @@ bakery, the bar, Rodalies trains, bilingual Catalan-Spanish signage.
 
 **Can do:** `cando.b1.*` in `can-do.md` §1.
 
-- Grammar (18): `present-subjunctive-forms`, `subjunctive-wishes-influence`, `subjunctive-emotion-judgement`, `subjunctive-doubt-denial`, `subjunctive-time-purpose`, `negative-imperative`, `conditional-simple`, `plusquamperfet`, `past-tenses-in-narrative`, `pronoun-combinations`, `en-and-hi-with-verbs`, `ser-estar-extended`, `relatives-extended`, `neuter-ho-and-allo`, `reported-speech-basic`, `impersonal-and-passive-es`, `verbal-periphrases`, `deure-probability`.
+- Grammar (20): `present-subjunctive-forms`, `subjunctive-wishes-influence`, `subjunctive-emotion-judgement`, `subjunctive-doubt-denial`, `subjunctive-time-purpose`, `negative-imperative`, `conditional-simple`, `plusquamperfet`, `past-tenses-in-narrative`, `pronoun-combinations`, `en-and-hi-with-verbs`, `ser-estar-extended`, `relatives-extended`, `neuter-ho-and-allo`, `reported-speech-basic`, `impersonal-and-passive-es`, `verbal-periphrases`, `deure-probability`, `si-clauses-real`, `subject-position-and-inversion`.
 - Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `regional-lexical-variation`, `festivals-and-traditions-vocab`.
 - Pronunciation (2): `intonation-patterns`, `dialect-vowel-differences`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -353,6 +378,8 @@ bakery, the bar, Rodalies trains, bilingual Catalan-Spanish signage.
 | `impersonal-and-passive-es` | grammar | Es for general statements and passive meaning, with the verb agreeing with the thing (es venen pisos) | `reflexive-verbs` | GIEC [I] |
 | `verbal-periphrases` | grammar | Començar a, tornar a, deixar de, posar-se a and continuar plus gerund | `modal-plus-infinitive`, `estar-gerund-progressive` | GIEC [I] |
 | `deure-probability` | grammar | Deure plus infinitive for what is probably true (deu ser), frequent in speech, and the future of probability | `futur-simple` | GIEC [I]; WYD [I] |
+| `si-clauses-real` | grammar | Si with the present for real conditions, with the present, future or imperative in the result; no future and no present subjunctive after si | `futur-simple`, `imperative` | GIEC [I] |
+| `subject-position-and-inversion` | grammar | SVO as the default in all clauses; the subject after the verb with verbs of appearing and happening and for new information; nothing between a question word and the verb | `question-words-and-que`, `subject-pronoun-dropping` | GIEC [I]; WYD [I] |
 | `work-and-study-vocab` | vocabulary | Workplaces, studies and applications, and the education system's names | `jobs-vocab` | NL B1 [I] |
 | `technology-internet-vocab` | vocabulary | Devices, apps and online life, with the Catalan terms (TERMCAT) and the English ones natives also use | `everyday-vocab` | TERMCAT [I] |
 | `housing-vocab` | vocabulary | Renting, neighbourhoods (barri, pis, lloguer), repairs and household problems | `home-vocab` | NL B1 [I] |
@@ -392,7 +419,7 @@ bakery, the bar, Rodalies trains, bilingual Catalan-Spanish signage.
 
 **Can do:** `cando.b2.*` in `can-do.md` §1.
 
-- Grammar (17): `imperfect-subjunctive`, `sequence-of-tenses`, `perfect-subjunctive`, `si-clauses-hypothetical`, `conditional-perfect`, `si-clauses-past-unreal`, `subjunctive-relative-clauses`, `concessive-encara-que`, `subjunctive-adverbial-conjunctions`, `com-si`, `reported-speech-backshift`, `passive-voice`, `preposition-drop-and-change`, `verbs-of-change`, `participle-agreement-with-pronouns`, `focus-constructions`, `infinitive-and-gerund-clauses`.
+- Grammar (20): `imperfect-subjunctive`, `sequence-of-tenses`, `perfect-subjunctive`, `si-clauses-hypothetical`, `conditional-perfect`, `si-clauses-past-unreal`, `subjunctive-relative-clauses`, `concessive-encara-que`, `subjunctive-adverbial-conjunctions`, `com-si`, `reported-speech-backshift`, `passive-voice`, `preposition-drop-and-change`, `verbs-of-change`, `participle-agreement-with-pronouns`, `focus-constructions`, `infinitive-and-gerund-clauses`, `indefinites-extended`, `causative-fer-deixar`, `futur-compost`.
 - Vocabulary (7): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `barbarisms-and-standard-equivalents`.
 - Pronunciation (2): `connected-speech-reductions`, `emphatic-stress-and-focus`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -417,6 +444,9 @@ bakery, the bar, Rodalies trains, bilingual Catalan-Spanish signage.
 | `participle-agreement-with-pronouns` | grammar | The optional agreement of the participle with a preceding la, les or en (l'he vista), common in careful speech and writing | `pronoun-combinations`, `perfet-compost` | GIEC [I] |
 | `focus-constructions` | grammar | Fronting and dislocation with a resumptive pronoun (el pa, el compro jo) and clefts; the criticised és per això que recognised | `relatives-extended` | GIEC [I] |
 | `infinitive-and-gerund-clauses` | grammar | En plus infinitive for when, de plus infinitive for if, and gerund clauses for manner and cause | `estar-gerund-progressive`, `basic-prepositions` | GIEC [I] |
+| `indefinites-extended` | grammar | Algú, alguna cosa, tothom, qualsevol, cadascun, cada, altre, tots dos and ambdós, and the formal quelcom and sengles | `indefinites-res-ningu-mai-cap` | GIEC [I] |
+| `causative-fer-deixar` | grammar | Fer and deixar plus infinitive; pronouns go with fer or deixar, and the person who acts becomes an indirect object when the infinitive has an object | `pronoun-combinations`, `modal-plus-infinitive` | GIEC [I]; WYD [I] |
+| `futur-compost` | grammar | Future of haver plus participle for what will be finished by a future point, and for probability about the recent past | `futur-simple`, `perfet-compost` | GIEC [I] |
 | `news-and-media-vocab` | vocabulary | The language of news, headlines and current affairs in 3Cat, À Punt, IB3 and the press | `everyday-vocab` | CEFR (shared id) |
 | `society-politics-vocab` | vocabulary | Government, the Generalitat, Parlament, Corts and Consell, elections and institutions, named neutrally | `news-and-media-vocab` | CEFR (shared id) |
 | `business-and-economy-vocab` | vocabulary | Work, companies, tourism and the economy | `news-and-media-vocab` | CEFR (shared id) |
@@ -797,6 +827,84 @@ Notes on concepts, keyed by id, not new concepts. All are [I] unless marked.
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4: every universal domain of §3.3, then
+the language-specific concepts. All 103 shared ids of `can-do.md` §2 are in the map, so no
+`shared:` row is needed. Notes are [I] unless marked; the map is the evidence for which
+concepts exist.
+
+```coverage
+g-nominal-classification | noun-gender | Two genders, masculine and feminine; no neuter on nouns
+g-determiners-definiteness | definite-articles, indefinite-articles, personal-article | Definite and indefinite articles, apostrophised l', and the personal article before names; no partitive article (the pronoun en does that work, see pronoun-en-partitive)
+g-number | plural-formation | Plural -s, -os and -es with spelling changes; numerals take the plural
+g-personal-reference | subject-pronouns, subject-pronoun-dropping | Null-subject language; object and adverbial weak pronouns are in g-object-reference and g-pronoun-system-extended
+g-present-nonpast | present-regular, inchoative-ir-verbs | Three conjugations and the -eix- inchoative -ir verbs
+g-core-irregular-verbs | irregular-present-core | Ser, estar, anar, fer, tenir, venir, poder, voler, saber, dir, veure
+g-copula-existential | ser-and-estar, haver-hi-existential, ser-estar-extended | Two copulas and hi ha
+g-possession | possessives-with-article, tenir-expressions | Possessives with the article; tenir for have
+g-negation-basic | negation-no-pas | No before the verb, optional pas
+g-questions-basic | question-words-and-que | Intonation questions, initial que, question words
+g-modification-basic | adjective-agreement, common-adjectives | Four-form and two-form adjectives, mostly after the noun
+g-space-basic | basic-prepositions, article-contractions, directions-vocab | A and en for place, contractions al, del, pel
+g-modality-basic | modal-plus-infinitive | Voler, poder, haver de with an infinitive
+g-future-near | talking-about-plans | Present with a time word; anar a plus infinitive recognised only, because vaig plus infinitive is a past in Catalan
+g-past-core | perfet-compost, periphrastic-past, past-tense-choice | Two everyday pasts chosen by time frame
+g-past-aspect | imperfet, past-tenses-in-narrative | Imperfect against the perfective pasts
+g-future-simple | futur-simple | Synthetic future, frequent in speech
+g-object-reference | direct-object-pronouns, indirect-object-pronouns, pronoun-forms-and-placement | Weak object pronouns, proclitic or enclitic, with their four shapes
+g-reflexive-middle | reflexive-verbs, impersonal-and-passive-es | Reflexive es and the middle or impersonal es
+g-imperative | imperative, negative-imperative | Affirmative imperative; negative with no plus subjunctive
+g-comparison | comparatives-superlatives | Més and menys que, tan and tant com, -íssim
+g-adverbs | adverbs-ment | -ment adverbs on the feminine adjective
+g-time-relations | duration-fa-que, acabar-de-and-soler, estar-gerund-progressive | Ago, since, for, just, usually, in progress
+g-deixis | demonstratives-aquest-aquell | Two-way Central system; Valencian three-way system recognised
+g-quantity | molt-gaire-massa, pronoun-en-partitive | Quantifiers with the molt and gaire split; en for an unspecified quantity
+g-relative-basic | relative-que-on | Que and on
+g-necessity-obligation | obligation-haver-de-caldre | Haver de, caldre, s'ha de
+g-word-order-clauses | subject-position-and-inversion, pronoun-combinations, focus-constructions | SVO with free subject position (verb-subject with unaccusatives and new information), the same order in main and subordinate clauses; clitic order in pronoun-combinations
+g-case-system | n/a | Catalan nouns have no case morphology; case survives only in the weak pronouns (el, li, en, hi), covered in g-object-reference and g-pronoun-system-extended
+g-conditional-hypothesis | conditional-simple, si-clauses-real, si-clauses-hypothetical | Conditional forms, real conditions at B1, unlikely conditions with the imperfect subjunctive at B2
+g-mood-intro | present-subjunctive-forms, subjunctive-wishes-influence, subjunctive-emotion-judgement, subjunctive-doubt-denial, subjunctive-time-purpose | Present subjunctive by trigger
+g-anteriority-past | plusquamperfet | Havia plus participle
+g-pronoun-system-extended | en-and-hi-with-verbs, pronoun-combinations, neuter-ho-and-allo, relatives-extended | Adverbial en and hi, combinations, neuter ho, això and allò; possessive pronouns share the possessive forms (possessives-with-article)
+g-relative-extended | relatives-extended, subjunctive-relative-clauses | Preposition plus què or qui, el qual, cosa que
+g-nonfinite-basic | verbal-periphrases, modal-plus-infinitive, estar-gerund-progressive | Infinitive and gerund after verbs
+g-reported-speech-basic | reported-speech-basic | Dir que, preguntar si
+g-negation-extended | indefinites-res-ningu-mai-cap | Negative words with double negation; cap and gens
+g-passive | passive-voice, impersonal-and-passive-es | Ser plus participle and the preferred es passive
+g-counterfactual-past | conditional-perfect, si-clauses-past-unreal | Hauria and hagués plus participle
+g-mood-full | imperfect-subjunctive, perfect-subjunctive, subjunctive-adverbial-conjunctions, concessive-encara-que, com-si | Past subjunctives, conjunctions and mood choice
+g-reported-speech-full | reported-speech-backshift | Backshift, reported questions and commands
+g-future-anteriority | futur-compost, subjunctive-time-purpose | Future perfect; quan with the subjunctive for future time
+g-causative | causative-fer-deixar | Fer and deixar plus infinitive
+g-information-structure | focus-constructions | Dislocation with resumptive pronouns, fronting and clefts
+g-nonfinite-advanced | infinitive-and-gerund-clauses | En and de plus infinitive, gerund clauses
+g-indefinites | indefinites-extended | Algú, tothom, qualsevol, cadascun, quelcom, sengles
+g-literary-forms | literary-simple-past, archaic-and-literary-forms | Perfet simple and older forms, recognition only
+g-sequence-of-tenses | sequence-of-tenses | Subjunctive tense agreement
+g-formal-syntax | formal-syntax-control, preposition-drop-and-change | Essay syntax; the standard preposition drop and change before que and infinitives
+g-aspectual-periphrases | verbal-periphrases, acabar-de-and-soler, deure-probability | Començar a, tornar a, deixar de, soler, deure
+g-nominal-style | formal-syntax-control | Nominalisation is part of formal-syntax-control at C1
+p-segmental-inventory | vowel-system, vowel-reduction, s-z-voicing, tap-and-trill-r | Seven stressed vowels, reduction, voiced sibilants, tap and trill
+p-sound-spelling | letter-sound-correspondences, stress-and-written-accent, silent-final-consonants, diphthongs-and-diaeresis | Digraphs, accents, silent finals, diphthongs and the diaeresis
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet with ç, l·l and accents
+p-prosody-word | stress-and-written-accent | Lexical stress shown by rule and the written accent
+p-intonation | question-intonation, intonation-patterns, emphatic-stress-and-focus, expressive-intonation | Yes/no questions marked by melody
+p-connected-speech | elision-and-linking, voicing-across-words, connected-speech-reductions | Elision, linking, voicing across words, fast-speech reductions
+p-varieties | dialect-vowel-differences, regional-accents | Valencian, Balearic, North-Western and other accents
+r-address-system | tu-voste-vosaltres | Tu, vostè, vosaltres; vós recognised
+r-spoken-vs-written | spanish-in-everyday-catalan, formal-register, standard-vs-colloquial | Spoken Spanish-contact forms against the written standard
+r-register-levels | formal-register, professional-writing-register, standard-vs-colloquial, register-switching | Standard, colloquial and Spanish-mixed registers
+r-informal-and-youth | informal-messages, colloquial-and-youth-lexicon, strong-language-awareness | Chat spelling, slang, swearing for recognition
+v-variety-and-borrowing | regional-lexical-variation, valencian-recognition-basics, barbarisms-and-standard-equivalents, technology-internet-vocab | Regional words, Valencian forms, Spanish loans and their standard equivalents, TERMCAT neologisms
+v-confusable-verbs | saber-vs-coneixer, anar-venir-portar-dur, verbs-of-change | Saber and conèixer, anar and venir, portar and dur, verbs of becoming
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab | Admin and institutional vocabulary; the shared institutional-and-diplomatic-register follows at C2
+specific | personal-article, inchoative-ir-verbs, agradar-construction, keeping-it-in-catalan, quarts-time-system, velar-verbs | Catalan concepts with no universal domain (A1–A2); see the notes
+specific | pronoun-hi-locative, deure-probability, diminutives-et, bilingual-conversation-norms, festivals-and-traditions-vocab, participle-agreement-with-pronouns | Weak pronoun hi, probability with deure, diminutives, bilingual norms, festivals, participle agreement
+specific | per-and-per-a, normative-pronoun-system, balearic-recognition, variety-awareness, northern-and-alguerese-recognition | Per and per a, the normative pronoun system and the variety-recognition concepts
+```
+
 ## Implementation list
 
 One fenced `concepts` block per level, in the seven-field format of `can-do.md` §4:
@@ -864,7 +972,7 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 tu-voste-vosaltres | Tu, vostè and vosaltres | register | A1 | subject-pronouns, greetings-politeness | cando.a1.interaction, cando.a1.grammar | Tu among peers and increasingly in service, vostè for formal distance, vosaltres as the everyday plural; vós heard in Valencian and formal or older speech
 ```
 
-### A2 (43 concepts)
+### A2 (46 concepts)
 
 ```concepts
 perfet-compost | Present perfect (he parlat) | grammar | A2 | irregular-present-core | cando.a2.grammar, cando.a2.speaking | Haver plus past participle for today, this week and experiences, with the irregular participles (fet, dit, vist, escrit, pogut)
@@ -888,6 +996,7 @@ per-and-per-a | Per and per a | grammar | A2 | basic-prepositions | cando.a2.gra
 relative-que-on | Relatives que and on | grammar | A2 | question-words-and-que | cando.a2.grammar, cando.a2.writing | Joining clauses with que and on, without the accent of the question word què
 adverbs-ment | Adverbs in -ment | grammar | A2 | adjective-agreement | cando.a2.grammar | Adverbs built on the feminine adjective
 futur-simple | The simple future | grammar | A2 | present-regular | cando.a2.grammar | Future forms and the irregular stems, for predictions, promises and plans; frequent in Catalan speech
+velar-verbs | Verbs with a velar stem (-c-, -g-) | grammar | A2 | irregular-present-core | cando.a2.grammar | Verbs of the beure, viure, conèixer, prendre and dir type, whose first person present, participle and subjunctive take a velar c or g in the stem; learnt as a family because the same stem returns in later tenses
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary, cando.a2.reading | Shops, markets, sizes, quantities, prices and payment
 travel-transport-vocab | Travel and transport | vocabulary | A2 | places-town-vocab | cando.a2.vocabulary, cando.a2.listening | Transport, tickets, stations and announcements (Rodalies, metro, bus)
 health-vocab | Health | vocabulary | A2 | body-vocab, agradar-construction | cando.a2.vocabulary | Symptoms, the doctor and the pharmacy, with fer mal built like agradar
@@ -898,9 +1007,11 @@ feelings-vocab | Feelings | vocabulary | A2 | ser-and-estar | cando.a2.vocabular
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | weather-vocab | cando.a2.vocabulary | Animals, the coast and the mountains, landscapes and the natural world
 quarts-time-system | Telling the time with quarts | vocabulary | A2 | numbers-time | cando.a2.vocabulary, cando.a2.listening | The traditional system that counts quarters towards the next hour (un quart de, dos quarts de, tres quarts de), still common in speech alongside digital time
 saber-vs-coneixer | Saber and conèixer | vocabulary | A2 | irregular-present-core | cando.a2.vocabulary, cando.a2.grammar | Knowing facts and how to do something against being familiar with people and places
+anar-venir-portar-dur | Anar and venir, portar and dur | vocabulary | A2 | irregular-present-core | cando.a2.vocabulary, cando.a2.interaction | Venir for movement towards where the speaker or the listener is and anar for elsewhere; portar and dur for bringing and taking; the choices differ from Spanish and English
 elision-and-linking | Elision and linking | pronunciation | A2 | vowel-reduction | cando.a2.phonology, cando.a2.listening | Vowels merging across word boundaries and final consonants linking to the next vowel, so words run together
 voicing-across-words | Voicing across words | pronunciation | A2 | s-z-voicing | cando.a2.phonology | Final consonants devoiced at a pause and voiced before a vowel or voiced consonant (the s of els amics)
 silent-final-consonants | Silent final consonants | pronunciation | A2 | letter-sound-correspondences | cando.a2.phonology, cando.a2.listening | Final t after n and l, final r in many words, and the plural forms where they come back
+diphthongs-and-diaeresis | Diphthongs and the diaeresis | pronunciation | A2 | letter-sound-correspondences, stress-and-written-accent | cando.a2.phonology, cando.a2.reading | Falling diphthongs (ai, ei, oi, au, eu, iu, ou), the u that is pronounced after g and q (gü, qü), and the diaeresis on i and u that marks a hiatus or a pronounced u
 everyday-connectors | Everyday connectors | phrasing | A2 | relative-que-on | cando.a2.writing, cando.a2.speaking | I, però, perquè, doncs, llavors, després and aleshores for linking simple sentences
 invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | modal-plus-infinitive, talking-about-plans, days-months-seasons | cando.a2.interaction, cando.a2.online | Suggesting, accepting, declining, fixing a time and place, and apologising
 online-transactions | Online transactions | phrasing | A2 | everyday-transactions, shopping-money-vocab | cando.a2.online, cando.a2.reading | Ordering, booking and following a website's instructions, often written as infinitives or vostè commands
@@ -912,7 +1023,7 @@ spanish-in-everyday-catalan | Spanish words in everyday Catalan | register | A2 
 valencian-recognition-basics | Valencian forms | register | A2 | present-regular, demonstratives-aquest-aquell, possessives-with-article | cando.a2.listening, cando.a2.reading | Recognising este and eixe, the first person in -e, meua and seua, eixir and xiquet, and the subjunctive in -e and -a; all accepted when a learner produces them
 ```
 
-### B1 (41 concepts)
+### B1 (43 concepts)
 
 ```concepts
 present-subjunctive-forms | Present subjunctive forms | grammar | B1 | irregular-present-core | cando.b1.grammar | Central forms in -i (and -i for every conjugation), the irregular stems, and Valencian forms in -e and -a recognised and accepted
@@ -933,6 +1044,8 @@ reported-speech-basic | Reported speech | grammar | B1 | periphrastic-past, impe
 impersonal-and-passive-es | Impersonal and passive es | grammar | B1 | reflexive-verbs | cando.b1.grammar, cando.b1.reading | Es for general statements and passive meaning, with the verb agreeing with the thing (es venen pisos)
 verbal-periphrases | Verbal periphrases | grammar | B1 | modal-plus-infinitive, estar-gerund-progressive | cando.b1.grammar | Començar a, tornar a, deixar de, posar-se a and continuar plus gerund
 deure-probability | Deure for probability | grammar | B1 | futur-simple | cando.b1.grammar, cando.b1.speaking | Deure plus infinitive for what is probably true (deu ser), frequent in speech, and the future of probability
+si-clauses-real | Real conditions with si | grammar | B1 | futur-simple, imperative | cando.b1.grammar, cando.b1.speaking | Si with the present for real and likely conditions, with the present, future or imperative in the result; no future and no present subjunctive after si
+subject-position-and-inversion | Word order and the position of the subject | grammar | B1 | question-words-and-que, subject-pronoun-dropping | cando.b1.grammar, cando.b1.listening | Subject-verb-object as the default in main and subordinate clauses; the subject after the verb with verbs of appearing and happening and for new information; nothing between a question word and the verb
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Workplaces, studies and applications, and the education system's names
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.online | Devices, apps and online life, with the Catalan terms (TERMCAT) and the English ones natives also use
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, neighbourhoods (barri, pis, lloguer), repairs and household problems
@@ -958,7 +1071,7 @@ diminutives-et | Diminutives and augmentatives | register | B1 | noun-gender | c
 bilingual-conversation-norms | Catalan beside Spanish | register | B1 | keeping-it-in-catalan, spanish-in-everyday-catalan | cando.b1.interaction, cando.b1.online | When and why speakers switch to Spanish, how bilingual conversations work, and polite ways to keep a conversation in Catalan
 ```
 
-### B2 (39 concepts)
+### B2 (42 concepts)
 
 ```concepts
 imperfect-subjunctive | Imperfect subjunctive | grammar | B2 | present-subjunctive-forms, periphrastic-past | cando.b2.grammar | Central forms in -és and -éssim after past triggers; Valencian forms in -ara and -era recognised and accepted
@@ -978,6 +1091,9 @@ verbs-of-change | Verbs of becoming | grammar | B2 | reflexive-verbs, ser-estar-
 participle-agreement-with-pronouns | Participle agreement with pronouns | grammar | B2 | pronoun-combinations, perfet-compost | cando.b2.grammar | The optional agreement of the participle with a preceding la, les or en (l'he vista), common in careful speech and writing
 focus-constructions | Focus and clefts | grammar | B2 | relatives-extended | cando.b2.grammar, cando.b2.speaking | Fronting and dislocation with a resumptive pronoun (el pa, el compro jo) and clefts; the criticised és per això que recognised
 infinitive-and-gerund-clauses | Infinitive and gerund clauses | grammar | B2 | estar-gerund-progressive, basic-prepositions | cando.b2.grammar, cando.b2.writing | En plus infinitive for when, de plus infinitive for if, and gerund clauses for manner and cause
+indefinites-extended | Indefinite pronouns and determiners | grammar | B2 | indefinites-res-ningu-mai-cap | cando.b2.grammar, cando.b2.reading | Algú, alguna cosa, tothom, qualsevol, cadascun and cada, altre, tots dos and ambdós, and the formal quelcom and sengles met in writing
+causative-fer-deixar | Causative fer and deixar | grammar | B2 | pronoun-combinations, modal-plus-infinitive | cando.b2.grammar, cando.b2.speaking | Fer plus infinitive for having something done and deixar plus infinitive for letting; the pronouns go with fer or deixar, and the person who acts becomes an indirect object when the infinitive has its own object
+futur-compost | Future perfect (haurà fet) | grammar | B2 | futur-simple, perfet-compost | cando.b2.grammar | Haver in the future plus participle for what will be finished by a point in the future, and for probability about the recent past
 news-and-media-vocab | News and media | vocabulary | B2 | everyday-vocab | cando.b2.vocabulary, cando.b2.listening | The language of news, headlines and current affairs in 3Cat, À Punt, IB3 and the press
 society-politics-vocab | Society and politics | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary, cando.b2.reading | Government, the Generalitat, Parlament, Corts and Consell, elections and institutions, named neutrally
 business-and-economy-vocab | Business and economy | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary | Work, companies, tourism and the economy

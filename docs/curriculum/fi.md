@@ -14,6 +14,14 @@ Finnish linguist has reviewed it.
 full launch level, with no beta label. Nothing in this map is labelled beta. Routing, sources
 and the build checklist are in `docs/languages/fi.md`.
 
+**Changes, 2026-12-09** (completeness check against `docs/languages/STANDARD.md` §3). Added the
+`## Completeness checklist` section with its coverage block, and 8 concepts for Finnish learner
+difficulties or universal domains that had none (ids new, no existing id renamed or removed; all
+forms [I]): `present-for-future` (A1, no future tense), `reverse-gradation`,
+`predicative-partitive`, `reflexive-itse`, `numerals-in-cases` (A2), `genitive-plural`,
+`plural-only-nouns`, `confusable-verb-pairs` (B1). Totals are now 228 concepts (206 for
+level-up). The readiness brief `docs/languages/fi.md` still says 220.
+
 **Evidence tags.**
 - **[V]** checked today (8 December 2026) against a source named in Sources.
 - **[I]** from my own knowledge, not checked here.
@@ -110,13 +118,13 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 25 | 18 | 18 | 16 | 6 | 3 | 86 |
-| Vocabulary | 15 | 8 | 6 | 6 | 4 | 2 | 41 |
+| Grammar | 26 | 22 | 20 | 16 | 6 | 3 | 93 |
+| Vocabulary | 15 | 8 | 7 | 6 | 4 | 2 | 42 |
 | Pronunciation | 10 | 3 | 3 | 2 | 2 | 2 | 22 |
 | Phrasing | 5 | 6 | 12 | 10 | 10 | 7 | 50 |
 | Register | 3 | 3 | 3 | 3 | 6 | 3 | 21 |
-| **All concepts** | 58 | 38 | 42 | 37 | 28 | 17 | 220 |
-| **Counted for level-up** (excluding pronunciation, D8) | 48 | 35 | 39 | 35 | 26 | 15 | 198 |
+| **All concepts** | 59 | 42 | 45 | 37 | 28 | 17 | 228 |
+| **Counted for level-up** (excluding pronunciation, D8) | 49 | 39 | 42 | 35 | 26 | 15 | 206 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -124,9 +132,9 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 | **Receptive vocabulary target, cumulative lemmas (planning numbers, as French D5)** | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Finnish and easy-Finnish news (selkouutiset), very slow, both subtitles | Easy-Finnish news, children's TV, slow vlogs in clear puhekieli with Finnish subtitles | Vlogs, explainers and regular news at moderate speed | Normal-speed news, talk shows, podcasts, most series | Fast colloquial speech, comedy, slang, regional speech | Anything: dialect, dense debate, literary readings |
 
-**Total:** 220 concepts (grammar 86, vocabulary 41, pronunciation 22, phrasing 50, register
-21); 198 count for level-up. Of the 220 ids, 102 are shared ids of `can-do.md` §2 (all of
-them except `question-intonation`, left out on purpose; see A1) and 118 are Finnish-specific.
+**Total:** 228 concepts (grammar 93, vocabulary 42, pronunciation 22, phrasing 50, register
+21); 206 count for level-up. Of the 228 ids, 102 are shared ids of `can-do.md` §2 (all of
+them except `question-intonation`, left out on purpose; see A1) and 126 are Finnish-specific.
 Nothing is authored yet.
 
 **Why the shape differs.** Finnish front-loads case morphology the way German front-loads
@@ -156,8 +164,8 @@ names and can-do ids.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1). Every concept shows the kirjakieli and puhekieli forms together.
 
-**Concepts (58)**
-- Grammar (25): `no-articles-no-gender`, `personal-pronouns`, `olla-present`, `verb-types-present`, `negative-verb`, `yes-no-questions-ko`, `question-words`, `echo-answers`, `nominative-plural-t`, `consonant-gradation-basics`, `noun-stem-types`, `partitive-singular`, `genitive-singular`, `inner-local-cases`, `outer-local-cases`, `possession-minulla-on`, `existential-sentences`, `demonstratives`, `imperative-singular`, `infinitive-after-verbs`, `liking-with-elative`, `passive-as-we`, `conjunctions-ja-mutta-tai-vai`, `past-of-frequent-verbs`, `compound-nouns`.
+**Concepts (59)**
+- Grammar (26): `no-articles-no-gender`, `personal-pronouns`, `olla-present`, `verb-types-present`, `negative-verb`, `yes-no-questions-ko`, `question-words`, `echo-answers`, `nominative-plural-t`, `consonant-gradation-basics`, `noun-stem-types`, `partitive-singular`, `genitive-singular`, `inner-local-cases`, `outer-local-cases`, `possession-minulla-on`, `existential-sentences`, `demonstratives`, `imperative-singular`, `infinitive-after-verbs`, `liking-with-elative`, `passive-as-we`, `conjunctions-ja-mutta-tai-vai`, `past-of-frequent-verbs`, `compound-nouns`, `present-for-future`.
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
 - Pronunciation (10): `vowel-length`, `consonant-length`, `front-rounded-vowels`, `diphthongs`, `vowel-harmony`, `first-syllable-stress`, `letter-sound-correspondence`, `spoken-finnish-reductions`, `d-and-loan-sounds`, `alphabet-and-spelling-aloud`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
@@ -190,6 +198,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1). Every concept shows the kirjakieli 
 | `conjunctions-ja-mutta-tai-vai` | grammar | Joining words and clauses; vai for or in questions and tai elsewhere | `verb-types-present` | ISK [I] |
 | `past-of-frequent-verbs` | grammar | Late A1, as chunks: olin, oli, menin, kävin, söin, tein, with their spoken forms | `olla-present` | Frequency *(judgement)* |
 | `compound-nouns` | grammar | The last part is the head and takes the endings; the first part is often a genitive | `noun-stem-types` | ISK [I] |
+| `present-for-future` | grammar | Finnish has no future tense: the present with a time word (huomenna) for plans and future events, and aikoa plus the infinitive for intentions | `verb-types-present`, `infinitive-after-verbs` | ISK [I]; KAR [I] |
 | `everyday-vocab` | vocabulary | Core words for people, things and daily life, each with its stem | `noun-stem-types` | Frequency list |
 | `numbers-time` | vocabulary | Numbers with the spoken yks, kaks, viis, kuus, seittemän and kaheksan, the partitive after numbers, prices in euros and the 24-hour clock | `partitive-singular` | CEFR; UK [I] |
 | `family-vocab` | vocabulary | Family members, with the spoken forms used inside families | `noun-stem-types` | CEFR |
@@ -240,8 +249,8 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1). Every concept shows the kirjakieli 
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (38)**
-- Grammar (18): `past-tense-imperfect`, `past-negative`, `perfect-tense`, `plural-stem-i`, `partitive-plural`, `adjective-case-agreement`, `object-cases`, `necessity-genitive-subject`, `postpositions-genitive`, `time-expressions-cases`, `conditional-politeness`, `possessive-suffix-recognition`, `clitics-kin-kaan`, `comparative-superlative`, `subordinators-etta-kun-koska-jos`, `verb-government-cases`, `impersonal-passive-present`, `motion-and-direction`.
+**Concepts (42)**
+- Grammar (22): `past-tense-imperfect`, `past-negative`, `perfect-tense`, `plural-stem-i`, `partitive-plural`, `adjective-case-agreement`, `object-cases`, `necessity-genitive-subject`, `postpositions-genitive`, `time-expressions-cases`, `conditional-politeness`, `possessive-suffix-recognition`, `clitics-kin-kaan`, `comparative-superlative`, `subordinators-etta-kun-koska-jos`, `verb-government-cases`, `impersonal-passive-present`, `motion-and-direction`, `reverse-gradation`, `predicative-partitive`, `reflexive-itse`, `numerals-in-cases`.
 - Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
 - Pronunciation (3): `boundary-gemination`, `long-word-rhythm`, `quantity-in-endings`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
@@ -267,6 +276,10 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `verb-government-cases` | grammar | Verbs that take a fixed case (odottaa and auttaa with the partitive, käydä with the inessive), learnt as units | `inner-local-cases`, `partitive-singular` | ISK [I] |
 | `impersonal-passive-present` | grammar | The impersonal passive for what people do, on signs and in instructions | `passive-as-we` | ISK [I] |
 | `motion-and-direction` | grammar | Verbs of motion with the direction cases, and mistä, mihin and minne | `inner-local-cases`, `outer-local-cases` | ISK [I] |
+| `reverse-gradation` | grammar | Words whose basic form has the weak grade and whose inflected forms have the strong grade (hammas, hampaan; hypätä, hyppään): nouns in -e and -as and verb types 3 and 4, learnt by type | `consonant-gradation-basics`, `noun-stem-types` | ISK [I]; KAR [I] |
+| `predicative-partitive` | grammar | The predicative adjective or noun in the partitive after a mass noun or a plural subject (hyvää, isoja) and in the nominative after a countable singular one | `partitive-singular`, `partitive-plural` | ISK [I]; SM [I] |
+| `reflexive-itse` | grammar | itse in its cases with a possessive suffix (itseni, itsensä) for myself and herself, the spoken itte- forms, and itse for emphasis; many reflexive meanings are verbs of their own instead | `possessive-suffix-recognition` | ISK [I]; UK [I] |
+| `numerals-in-cases` | grammar | Ordinals (ensimmäinen, toinen), dates, and numbers taking case endings like nouns (kahdessa, kolmannella), with clock times using puoli, yli and vaille | `numbers-time`, `inner-local-cases`, `outer-local-cases` | ISK [I]; SM [I] |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, prices, offers and paying by card or MobilePay | `everyday-transactions` | CEFR; [I] |
 | `travel-transport-vocab` | vocabulary | Tickets, apps, departures, platforms, delays and announcements | `motion-and-direction` | CEFR |
 | `health-vocab` | vocabulary | Illness and pain with the adessive (minulla on kuumetta), booking at the health centre, the pharmacy | `possession-minulla-on` | CEFR; OPH [I] |
@@ -300,9 +313,9 @@ on silence, small talk and directness are where newcomers most often misread peo
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (42)**
-- Grammar (18): `pluperfect`, `conditional-full`, `if-clauses-real-unreal`, `relative-joka`, `indirect-questions`, `possessive-suffixes-production`, `passive-past-and-perfect`, `imperative-plural-and-lets`, `essive-and-translative`, `ma-infinitive-forms`, `adverbs-sti`, `indefinite-pronouns`, `nominative-object-rule`, `abstract-local-case-uses`, `zero-person`, `more-subordinators`, `connector-adverbs`, `participles-as-adjectives-basic`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `everyday-slang-and-loans`.
+**Concepts (45)**
+- Grammar (20): `pluperfect`, `conditional-full`, `if-clauses-real-unreal`, `relative-joka`, `indirect-questions`, `possessive-suffixes-production`, `passive-past-and-perfect`, `imperative-plural-and-lets`, `essive-and-translative`, `ma-infinitive-forms`, `adverbs-sti`, `indefinite-pronouns`, `nominative-object-rule`, `abstract-local-case-uses`, `zero-person`, `more-subordinators`, `connector-adverbs`, `participles-as-adjectives-basic`, `genitive-plural`, `plural-only-nouns`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `everyday-slang-and-loans`, `confusable-verb-pairs`.
 - Pronunciation (3): `sentence-stress-and-rhythm`, `connected-speech-reductions`, `intonation-patterns`.
 - Phrasing (12): `discourse-particles-and-clitics`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (3): `formal-register`, `spoken-vs-written-finnish`, `indirect-politeness`.
@@ -327,12 +340,15 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `more-subordinators` | grammar | vaikka, jotta, ennen kuin, sen jälkeen kun and kunnes | `subordinators-etta-kun-koska-jos` | ISK [I] |
 | `connector-adverbs` | grammar | siksi, sen takia, kuitenkin, lisäksi, sitten and eli | `more-subordinators` | ISK [I] |
 | `participles-as-adjectives-basic` | grammar | The present -va, past -nut and passive -ttu participles before nouns and on signs | `perfect-tense` | ISK [I] |
+| `genitive-plural` | grammar | The genitive plural endings -en, -den, -tten, -iden and -itten, which stem types take which, and the genitive plural before postpositions and in necessity sentences | `plural-stem-i`, `genitive-singular` | ISK [I]; KAR [I] |
+| `plural-only-nouns` | grammar | Nouns used only or mostly in the plural (housut, sakset, häät) and the plural numerals yhdet and kahdet that count them | `nominative-plural-t`, `numerals-in-cases` | ISK [I] |
 | `work-and-study-vocab` | vocabulary | Jobs, applications, the workplace, unions, school types, vocational school and university | `jobs-vocab` | CEFR; OPH [I] |
 | `technology-internet-vocab` | vocabulary | Devices, apps, accounts and online services, with English loans and their Finnish forms | `everyday-vocab` | CEFR |
 | `housing-vocab` | vocabulary | Renting, housing companies, the sauna shift, deposits and neighbours | `home-vocab` | CEFR; [I] |
 | `everyday-admin-vocab` | vocabulary | Henkilötunnus, registration, Kela, Migri, tax cards, banks and letters from authorities | `everyday-vocab` | CEFR; OPH [I] |
 | `false-friends` | vocabulary | Words that look like words in the learner's language but differ in meaning, keyed by native language | `everyday-vocab` | CEFR; contrast notes |
 | `everyday-slang-and-loans` | vocabulary | The colloquial words of daily life (kiva, duuni, kämppä, fiilis, okei) and the intensifiers of speech | `kirjakieli-and-puhekieli` | UK [I]; PAU [I] |
+| `confusable-verb-pairs` | vocabulary | tietää, tuntea and osata for know; tuoda and viedä for bring and take; lähteä and jättää for leave; with the case each verb governs | `common-verbs`, `verb-government-cases` | ISK [I]; KS [I] |
 | `sentence-stress-and-rhythm` | pronunciation | Even rhythm, the phrase accent on new information and unstressed function words | `first-syllable-stress`, `long-word-rhythm` | STY [I] |
 | `connected-speech-reductions` | pronunciation | Recognising the reductions of fast puhekieli (merged pronouns and verbs, dropped endings) without being required to produce them | `spoken-finnish-reductions`, `sentence-stress-and-rhythm` | UK [I]; placement *(judgement)* |
 | `intonation-patterns` | pronunciation | Falling melody in statements and questions alike, a narrow pitch range, and continuation melody in lists | `sentence-stress-and-rhythm` | STY [I] |
@@ -734,6 +750,92 @@ In rough order of impact:
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4. Every universal domain of STANDARD §3.3
+is mapped to concepts of this map or marked `n/a` with a reason true of Finnish; the one shared
+id the map leaves out has its own row; every other concept that is neither a shared id nor named
+in a domain row is listed in a `specific` row. Claims about Finnish in the notes are [I] unless
+marked otherwise; the domain list is [V-doc] (STANDARD §3.3). The 8 concepts added on 9 December
+2026 came out of this check (see Changes in the header).
+
+```coverage
+g-nominal-classification | no-articles-no-gender | No grammatical gender or noun classes; one third-person pronoun for he and she [I]
+g-determiners-definiteness | no-articles-no-gender, existential-sentences, word-order-and-focus, demonstratives | No articles; definiteness shows through word order, existential order and object case; spoken se and yks are not articles [I]
+g-number | nominative-plural-t, partitive-singular, plural-stem-i, partitive-plural, genitive-plural, plural-only-nouns | Plural -t and -i-; numerals other than one take the partitive singular [I]
+g-personal-reference | personal-pronouns, verb-types-present, olla-present | Person marked on the verb; written first and second person drop the pronoun, speech keeps it; se and ne for people in speech [I]
+g-present-nonpast | verb-types-present | Personal endings on the stem across six verb types [I]
+g-core-irregular-verbs | olla-present, common-verbs, past-of-frequent-verbs | Finnish verbs are largely regular by type; olla and a few frequent verbs (nähdä, tehdä) are taught as chunks [I]
+g-copula-existential | olla-present, existential-sentences | olla for identity and description; place-first existential sentences [I]
+g-possession | possession-minulla-on, genitive-singular, possessive-suffix-recognition, possessive-suffixes-production | No have-verb: adessive plus on; genitive and possessive suffixes for possessors [I]
+g-negation-basic | negative-verb, echo-answers | The inflected negative verb plus the stem; ei alone as no [I]
+g-questions-basic | yes-no-questions-ko, question-words | Clitic -ko/-kö on the fronted word; spoken -ks [I]
+g-modification-basic | common-adjectives, adjective-case-agreement, predicative-partitive | Adjectives precede the noun and agree in case and number; predicative partitive with mass and plural subjects [I]
+g-space-basic | inner-local-cases, outer-local-cases, postpositions-genitive, motion-and-direction | Six local cases and genitive postpositions instead of prepositions [I]
+g-modality-basic | infinitive-after-verbs | haluta, voida, osata, saada plus the basic infinitive [I]
+g-future-near | present-for-future | No future tense; the present with a time word, and aikoa plus the infinitive [I]
+g-past-core | past-of-frequent-verbs, past-tense-imperfect, past-negative, perfect-tense | Imperfect for completed events; perfect for experience and present relevance [I]
+g-past-aspect | perfect-tense, object-cases, aspect-through-case | No habitual vs completed split in the past tenses; boundedness is marked by the object case (partitive vs total object) [I]
+g-future-simple | present-for-future | No future tense distinct from the present; the same concept covers both future domains [I]
+g-object-reference | object-cases, nominative-object-rule | Object case (partitive, genitive-form, nominative) and personal pronouns in -t [I]
+g-reflexive-middle | reflexive-itse, automative-verbs | itse with possessive suffixes for reflexives; middle meaning by derived automative verbs [I]
+g-imperative | imperative-singular, imperative-plural-and-lets | Singular imperative at A1, plural and the passive as let's at B1 [I]
+g-comparison | comparative-superlative, comparison-advanced | -mpi and -in with kuin, then the partitive comparative [I]
+g-adverbs | time-expressions-cases, adverbs-sti | Many Finnish adverbials are case forms (time-expressions-cases, A2); the -sti derivation follows at B1 [I]
+g-time-relations | time-expressions-cases, perfect-tense, ma-infinitive-forms | sitten and päästä for ago and in; the perfect with a duration for since and for; olla -massa for in progress [I]
+g-deixis | demonstratives | tämä, tuo, se and the spoken tää, toi, se [I]
+g-quantity | partitive-singular, partitive-plural, numbers-time, numerals-in-cases, indefinite-pronouns | Amounts are marked by the partitive; numerals inflect like nouns [I]
+g-relative-basic | relative-joka, colloquial-syntax | late: joka inflects in every case and number, so it needs case agreement and the plural stem (A2) first; placed at B1 as in the Suomen mestari order [I]
+g-necessity-obligation | necessity-genitive-subject, necessive-on-tehtava | Genitive subject with täytyy, pitää, tarvitsee; the -tava form in formal text [I]
+g-word-order-clauses | existential-sentences, subordinators-etta-kun-koska-jos, word-order-and-focus, stylistic-word-order | SVO by default, the same order in subordinate clauses, and free order for topic and focus [I]
+g-case-system | partitive-singular, genitive-singular, inner-local-cases, outer-local-cases, object-cases, plural-stem-i, genitive-plural, essive-and-translative, abstract-local-case-uses, verb-government-cases, rare-cases-recognition | About fifteen cases, obligatory from A1 [I]
+g-conditional-hypothesis | conditional-politeness, conditional-full, if-clauses-real-unreal | The -isi- conditional in both clauses for unreal conditions [I]
+g-mood-intro | n/a | No subjunctive: irrealis is marked by the conditional mood (g-conditional-hypothesis); the potential mood is in g-mood-full [I]
+g-anteriority-past | pluperfect | olin plus the -nut participle [I]
+g-pronoun-system-extended | demonstratives, question-words, possessive-suffix-recognition, possessive-suffixes-production, reflexive-itse | Demonstrative and interrogative pronouns inflect for case; possession uses the genitive and suffixes, not possessive pronouns [I]
+g-relative-extended | relative-joka, colloquial-syntax | joka in all cases covers relatives with prepositions; spoken mikä as a relative [I]
+g-nonfinite-basic | infinitive-after-verbs, ma-infinitive-forms | The basic infinitive after verbs; the -maan, -massa, -masta forms [I]
+g-reported-speech-basic | subordinators-etta-kun-koska-jos, indirect-questions | että clauses and -ko questions for reporting [I]
+g-negation-extended | past-negative, clitics-kin-kaan, indefinite-pronouns, matta-and-maton | -kaan, kukaan and mikään in negative scope; -matta and -maton [I]
+g-passive | impersonal-passive-present, passive-past-and-perfect, passive-other-moods | The impersonal passive (no agent) in all tenses and moods [I]
+g-counterfactual-past | conditional-full, if-clauses-real-unreal | The perfect conditional (olisin tehnyt) in both clauses [I]
+g-mood-full | conditional-full, imperative-plural-and-lets, potential-mood-recognition | Four moods: indicative, conditional, imperative and the rare potential (recognition) [I]
+g-reported-speech-full | indirect-questions, referative-construction | Reported speech with että or the referative participle construction; no obligatory backshift [I]
+g-future-anteriority | perfect-tense, temporal-construction | Anteriority in the future uses the perfect (kun olen ...); there is no future perfect [I]
+g-causative | causative-verbs | Derived -ttA- causative verbs [I]
+g-information-structure | word-order-and-focus, contrastive-emphasis, discourse-particles-and-clitics | Topic first, focus by fronting and clitics (-hAn, -pA); no cleft construction is needed [I]
+g-nonfinite-advanced | participles-as-adjectives-basic, participle-attributes, agent-participle, referative-construction, temporal-construction, final-construction, instructive-infinitive, matta-and-maton | The participial and infinitival constructions that replace subordinate clauses in writing [I]
+g-indefinites | indefinite-pronouns | joku, jokin, kukaan, mikään, kaikki, jokainen [I]
+g-literary-forms | potential-mood-recognition, rare-cases-recognition, literary-and-archaic-forms | Potential mood, rare cases, fifth infinitive and older forms, recognition only [I]
+g-sequence-of-tenses | referative-construction, if-clauses-real-unreal | Tense across clauses shows in the choice of participle in the referative construction (-vAn for simultaneous, -neen for earlier) and in conditional agreement [I]
+g-formal-syntax | participle-attributes, nominal-vs-verbal-style, official-finnish | Formal written syntax is the participle-heavy, nominal style of official and news text [I]
+g-aspectual-periphrases | ma-infinitive-forms, aspect-through-case | olla -massa for progressive, -maan for going to; aspect otherwise via object case [I]
+g-nominal-style | nominalisation, nominal-vs-verbal-style | -minen nouns and the noun-heavy style of reports [I]
+p-segmental-inventory | vowel-length, consonant-length, front-rounded-vowels, diphthongs, d-and-loan-sounds | Phonemic length for vowels and consonants, front rounded vowels, trilled r [I]
+p-sound-spelling | letter-sound-correspondence, vowel-harmony, quantity-in-endings | Near one-to-one spelling; doubled letters mark length; harmony chooses the ending vowel [I]
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet with å, ä, ö [I]
+p-prosody-word | first-syllable-stress, long-word-rhythm | Fixed first-syllable stress, secondary stress in long words; no tone [I]
+p-intonation | sentence-stress-and-rhythm, intonation-patterns, contrastive-emphasis, expressive-intonation | Falling melody in statements and questions; narrow pitch range [I]
+p-connected-speech | spoken-finnish-reductions, connected-speech-reductions, boundary-gemination, assimilation-across-words | Puhekieli reductions, boundary gemination and nasal assimilation [I]
+p-varieties | dialect-pronunciation, regional-accents | Regional colloquial Finnish for recognition [I]
+r-address-system | sina-and-te | sinä to almost everyone; te to one person in some formal settings [I]
+r-spoken-vs-written | kirjakieli-and-puhekieli, spoken-vs-written-finnish | Two registers taught side by side from A1 [I]
+r-register-levels | formal-register, formal-spoken-standard, everyday-colloquial-finnish, register-switching | Kirjakieli, spoken standard, puhekieli and slang [I]
+r-informal-and-youth | everyday-slang-and-loans, everyday-colloquial-finnish, colloquial-lexicon, colloquial-syntax | Helsinki slang and youth speech [I]
+v-variety-and-borrowing | everyday-slang-and-loans, colloquial-lexicon, dialect-awareness | English loans in slang, Helsinki slang, dialect words [I]
+v-confusable-verbs | confusable-verb-pairs | tietää, tuntea, osata; tuoda and viedä; lähteä and jättää [I]
+v-institutional-lexicon | everyday-admin-vocab, official-finnish | Kela, Migri and authority letters [I]
+shared:question-intonation | n/a | Finnish marks questions with -ko/-kö or a question word, and question melody falls like a statement, so a rising question pattern is not taught (see A1 placement) [I]
+specific | consonant-gradation-basics, noun-stem-types, compound-nouns, liking-with-elative, passive-as-we, conjunctions-ja-mutta-tai-vai | A1 Finnish-specific grammar: gradation, stems, compounds, elative government, the spoken we-form, vai vs tai
+specific | spoken-finnish-reductions | A1 puhekieli pronunciation (also in p-connected-speech)
+specific | telling-what-you-did | A2 phrasing for narrating past events with the past and perfect; not a shared id
+specific | clitics-kin-kaan, more-subordinators, connector-adverbs, zero-person, reverse-gradation, numerals-in-cases | Finnish-specific grammar A2-B1: clitics, subordinators, connectors, the zero person, reverse gradation, inflected numerals
+specific | concessive-and-conditional-connectives, discourse-particles-and-clitics, clitic-combinations, topic-drop-and-ellipsis, orthography-and-norm-points | Connectives, particles and clitics, ellipsis, norm points of written Finnish
+specific | conversation-norms, indirect-politeness, everyday-colloquial-finnish, formal-spoken-standard, dialect-awareness, official-finnish, particle-nuance | Finnish register and pragmatics: silence and directness, indirect requests, spoken standard, dialects, particle nuance
+```
+
+---
+
 ## Implementation list
 
 One `concepts` block per level, in the format of `can-do.md` §4 (id, display name, category,
@@ -741,7 +843,7 @@ level, prerequisites, can-do ids, description). Validated with
 `python3 docs/curriculum/validate.py docs/curriculum/fi.md`. The bundle is loaded by language
 code (`lingala-pilot.md` §2.1); it is not appended to the French `ConceptTaxonomy.swift`.
 
-### A1 (58 concepts)
+### A1 (59 concepts)
 
 ```concepts
 no-articles-no-gender | No articles, no gender | grammar | A1 | - | cando.a1.grammar | Finnish has no articles and no grammatical gender; one pronoun covers he and she; definiteness shows in word order and case
@@ -769,6 +871,7 @@ passive-as-we | The spoken we-form | grammar | A1 | verb-types-present, personal
 conjunctions-ja-mutta-tai-vai | ja, mutta, tai, vai | grammar | A1 | verb-types-present | cando.a1.writing | Joining words and clauses; vai for or in questions and tai elsewhere
 past-of-frequent-verbs | Past tense of frequent verbs | grammar | A1 | olla-present | cando.a1.speaking, cando.a1.online | Late A1, as chunks: olin, oli, menin, kävin, söin, tein, with their spoken forms
 compound-nouns | Compound nouns | grammar | A1 | noun-stem-types | cando.a1.reading, cando.a1.vocabulary | The last part is the head and takes the endings; the first part is often a genitive
+present-for-future | Present for the future | grammar | A1 | verb-types-present, infinitive-after-verbs | cando.a1.grammar, cando.a1.speaking | Finnish has no future tense: the present with a time word (huomenna) for plans and future events, and aikoa plus the infinitive for intentions
 everyday-vocab | Everyday words | vocabulary | A1 | noun-stem-types | cando.a1.vocabulary, cando.a1.listening | Core words for people, things and daily life, each with its stem
 numbers-time | Numbers, prices and time | vocabulary | A1 | partitive-singular | cando.a1.listening, cando.a1.mediation | Numbers with the spoken yks, kaks, viis, kuus, seittemän and kaheksan, the partitive after numbers, prices in euros and the 24-hour clock
 family-vocab | Family | vocabulary | A1 | noun-stem-types | cando.a1.speaking, cando.a1.vocabulary | Family members, with the spoken forms used inside families
@@ -804,7 +907,7 @@ kirjakieli-and-puhekieli | Written and spoken Finnish | register | A1 | personal
 sina-and-te | sinä and te | register | A1 | personal-pronouns | cando.a1.interaction | sinä is the normal way to address almost anyone; te to one person is formal, used in some service settings and to some elderly people
 ```
 
-### A2 (38 concepts)
+### A2 (42 concepts)
 
 ```concepts
 past-tense-imperfect | Past tense | grammar | A2 | past-of-frequent-verbs, consonant-gradation-basics | cando.a2.speaking, cando.a2.grammar | The -i- past with its stem changes by verb type
@@ -825,6 +928,10 @@ subordinators-etta-kun-koska-jos | että, kun, koska, jos | grammar | A2 | conju
 verb-government-cases | Verbs and their cases | grammar | A2 | inner-local-cases, partitive-singular | cando.a2.grammar, cando.a2.vocabulary | Verbs that take a fixed case (odottaa and auttaa with the partitive, käydä with the inessive), learnt as units
 impersonal-passive-present | The passive for people in general | grammar | A2 | passive-as-we | cando.a2.reading, cando.a2.grammar | The impersonal passive for what people do, on signs and in instructions
 motion-and-direction | Where from and where to | grammar | A2 | inner-local-cases, outer-local-cases | cando.a2.grammar, cando.a2.speaking | Verbs of motion with the direction cases, and mistä, mihin and minne
+reverse-gradation | Reverse consonant gradation | grammar | A2 | consonant-gradation-basics, noun-stem-types | cando.a2.grammar | Words whose basic form has the weak grade and whose inflected forms have the strong grade (hammas, hampaan; hypätä, hyppään): nouns in -e and -as and verb types 3 and 4, learnt by type
+predicative-partitive | Partitive after olla | grammar | A2 | partitive-singular, partitive-plural | cando.a2.grammar, cando.a2.writing | The predicative adjective or noun in the partitive after a mass noun or a plural subject (hyvää, isoja) and in the nominative after a countable singular one
+reflexive-itse | itse and reflexive meaning | grammar | A2 | possessive-suffix-recognition | cando.a2.grammar | itse in its cases with a possessive suffix (itseni, itsensä) for myself and herself, the spoken itte- forms, and itse for emphasis; many reflexive meanings are verbs of their own instead
+numerals-in-cases | Numbers in cases and ordinals | grammar | A2 | numbers-time, inner-local-cases, outer-local-cases | cando.a2.grammar, cando.a2.listening | Ordinals (ensimmäinen, toinen), dates, and numbers taking case endings like nouns (kahdessa, kolmannella), with clock times using puoli, yli and vaille
 shopping-money-vocab | Shopping and money | vocabulary | A2 | everyday-transactions | cando.a2.vocabulary, cando.a2.reading | Shops, quantities, prices, offers and paying by card or MobilePay
 travel-transport-vocab | Travel and transport | vocabulary | A2 | motion-and-direction | cando.a2.vocabulary, cando.a2.listening | Tickets, apps, departures, platforms, delays and announcements
 health-vocab | Health | vocabulary | A2 | possession-minulla-on | cando.a2.vocabulary, cando.a2.speaking | Illness and pain with the adessive (minulla on kuumetta), booking at the health centre, the pharmacy
@@ -847,7 +954,7 @@ informal-messages | Informal messages | register | A2 | kirjakieli-and-puhekieli
 conversation-norms | Silence, small talk and directness | register | A2 | greetings-politeness | cando.a2.interaction, cando.a2.mediation | Comfortable silence, little small talk with strangers, direct requests and meaning what you say, and how not to misread them
 ```
 
-### B1 (42 concepts)
+### B1 (45 concepts)
 
 ```concepts
 pluperfect | Pluperfect | grammar | B1 | perfect-tense | cando.b1.grammar, cando.b1.writing | olin plus the -nut participle for an earlier past
@@ -868,12 +975,15 @@ zero-person | The zero person | grammar | B1 | necessity-genitive-subject | cand
 more-subordinators | More subordinators | grammar | B1 | subordinators-etta-kun-koska-jos | cando.b1.writing | vaikka, jotta, ennen kuin, sen jälkeen kun and kunnes
 connector-adverbs | Linking adverbs | grammar | B1 | more-subordinators | cando.b1.writing | siksi, sen takia, kuitenkin, lisäksi, sitten and eli
 participles-as-adjectives-basic | Participles as adjectives | grammar | B1 | perfect-tense | cando.b1.reading | The present -va, past -nut and passive -ttu participles before nouns and on signs
+genitive-plural | Genitive plural | grammar | B1 | plural-stem-i, genitive-singular | cando.b1.grammar | The genitive plural endings -en, -den, -tten, -iden and -itten, which stem types take which, and the genitive plural before postpositions and in necessity sentences
+plural-only-nouns | Plural-only nouns | grammar | B1 | nominative-plural-t, numerals-in-cases | cando.b1.grammar, cando.b1.vocabulary | Nouns used only or mostly in the plural (housut, sakset, häät) and the plural numerals yhdet and kahdet that count them
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary, cando.b1.speaking | Jobs, applications, the workplace, unions, school types, vocational school and university
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.online | Devices, apps, accounts and online services, with English loans and their Finnish forms
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary, cando.b1.reading | Renting, housing companies, the sauna shift, deposits and neighbours
 everyday-admin-vocab | Everyday administration | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | Henkilötunnus, registration, Kela, Migri, tax cards, banks and letters from authorities
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that look like words in the learner's language but differ in meaning, keyed by native language
 everyday-slang-and-loans | Everyday colloquial words | vocabulary | B1 | kirjakieli-and-puhekieli | cando.b1.vocabulary, cando.b1.listening | The colloquial words of daily life (kiva, duuni, kämppä, fiilis, okei) and the intensifiers of speech
+confusable-verb-pairs | Confusable verbs | vocabulary | B1 | common-verbs, verb-government-cases | cando.b1.vocabulary | tietää, tuntea and osata for know; tuoda and viedä for bring and take; lähteä and jättää for leave; with the case each verb governs
 sentence-stress-and-rhythm | Sentence stress and rhythm | pronunciation | B1 | first-syllable-stress, long-word-rhythm | cando.b1.phonology | Even rhythm, the phrase accent on new information and unstressed function words
 connected-speech-reductions | Fast-speech reductions | pronunciation | B1 | spoken-finnish-reductions, sentence-stress-and-rhythm | cando.b1.listening, cando.b1.phonology | Recognising the reductions of fast puhekieli (merged pronouns and verbs, dropped endings) without being required to produce them
 intonation-patterns | Intonation | pronunciation | B1 | sentence-stress-and-rhythm | cando.b1.phonology | Falling melody in statements and questions alike, a narrow pitch range, and continuation melody in lists

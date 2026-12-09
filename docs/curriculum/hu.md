@@ -15,6 +15,17 @@ full launch level, with no beta label (`redesign-pass3-notes.md`, "Nine more lau
 languages"). Nothing in this map is labelled beta. Routing, sources and the build checklist are
 in `docs/languages/hu.md`.
 
+**Changes, 2026-12-09.** Added the `## Completeness checklist` section (`docs/languages/STANDARD.md`
+§3) before the implementation list. A completeness pass against the universal domains, the
+contrast notes and the learner grammars cited below (from memory, [I]) found ten well-known
+difficulties with no concept, so ten concepts were added, all at A2 (no existing id renamed,
+removed or re-levelled): grammar `object-pronouns-engem-teged`, `reflexive-suffix-verbs`,
+`manner-adverbs-an-en`, `possessive-pronouns-enyem`, `personal-postpositions`,
+`demonstrative-case-agreement`, `ordinals-and-multiplicatives`, `mixed-and-neutral-vowel-words`;
+vocabulary `confusable-verb-pairs`, `diminutives-and-short-forms`. The map now has 227 concepts
+(206 counted for level-up). The new ids still need entries in the notes file
+(`docs/curriculum/notes/hu.md`).
+
 **Evidence tags.**
 - **[V]** checked today (8 December 2026) against a source named in Sources.
 - **[I]** from my own knowledge, not checked here.
@@ -103,13 +114,13 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 29 | 19 | 18 | 12 | 4 | 3 | 85 |
-| Vocabulary | 15 | 8 | 6 | 6 | 4 | 2 | 41 |
+| Grammar | 29 | 27 | 18 | 12 | 4 | 3 | 93 |
+| Vocabulary | 15 | 10 | 6 | 6 | 4 | 2 | 43 |
 | Pronunciation | 9 | 3 | 3 | 2 | 2 | 2 | 21 |
 | Phrasing | 5 | 6 | 12 | 10 | 9 | 7 | 49 |
 | Register | 3 | 3 | 3 | 3 | 6 | 3 | 21 |
-| **All concepts** | 61 | 39 | 42 | 33 | 25 | 17 | 217 |
-| **Counted for level-up** (excluding pronunciation, D8) | 52 | 36 | 39 | 31 | 23 | 15 | 196 |
+| **All concepts** | 61 | 49 | 42 | 33 | 25 | 17 | 227 |
+| **Counted for level-up** (excluding pronunciation, D8) | 52 | 46 | 39 | 31 | 23 | 15 | 206 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -117,7 +128,7 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 | **Receptive vocabulary target, cumulative lemmas (planning numbers, as French D5)** | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Hungarian, very slow, strong visuals, both subtitles | Slow, clear learner series, children's content and street interviews with subtitles | Vlogs, explainers and news at moderate speed | Normal-speed news, talk shows, podcasts, most series | Fast colloquial speech, comedy, slang, regional and cross-border speech | Anything, including literary readings and dense debate |
 
-**Total:** 217 concepts (grammar 85, vocabulary 41, pronunciation 21, phrasing 49, register 21); 196 count for level-up. Of the ids, 103 are the shared ids of `can-do.md` §2 (all of them) and
+**Total:** 227 concepts (grammar 93, vocabulary 43, pronunciation 21, phrasing 49, register 21); 206 count for level-up. Of the ids, 103 are the shared ids of `can-do.md` §2 (all of them) and
 the rest are Hungarian-specific. Nothing is authored yet.
 
 **Why the shape differs.** Hungarian front-loads morphology, as Finnish and German do. The A1
@@ -242,9 +253,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (39)**
-- Grammar (19): `past-tense-full`, `verbal-prefixes-basics`, `prefix-separation`, `future-and-fog`, `possessed-plural-and-cases`, `possessive-construction`, `personal-infinitive`, `conditional-polite`, `imperative-basic`, `stem-alternations`, `comparative-superlative`, `time-expressions-cases`, `three-way-place-adverbs`, `pronouns-with-case-endings`, `subordinators-basic`, `potential-hat-het`, `is-sem-and-double-negation`, `compound-nouns-and-derivation`, `adjective-agreement-rules`.
-- Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
+**Concepts (49)**
+- Grammar (27): `past-tense-full`, `verbal-prefixes-basics`, `prefix-separation`, `future-and-fog`, `possessed-plural-and-cases`, `possessive-construction`, `personal-infinitive`, `conditional-polite`, `imperative-basic`, `stem-alternations`, `comparative-superlative`, `time-expressions-cases`, `three-way-place-adverbs`, `pronouns-with-case-endings`, `subordinators-basic`, `potential-hat-het`, `is-sem-and-double-negation`, `compound-nouns-and-derivation`, `adjective-agreement-rules`, `object-pronouns-engem-teged`, `reflexive-suffix-verbs`, `manner-adverbs-an-en`, `possessive-pronouns-enyem`, `personal-postpositions`, `demonstrative-case-agreement`, `ordinals-and-multiplicatives`, `mixed-and-neutral-vowel-words`.
+- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `confusable-verb-pairs`, `diminutives-and-short-forms`.
 - Pronunciation (3): `assimilation-in-speech`, `length-contrasts-in-words`, `focus-stress`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
 - Register (3): `polite-requests`, `informal-messages`, `tetszik-address`.
@@ -290,6 +301,16 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `polite-requests` | register | Requests with the conditional, legyen szíves and lenne szíves, kérem and kérlek | `conditional-polite`, `te-vs-on-and-maga` | CEFR; [I] |
 | `informal-messages` | register | Short chats in written colloquial Hungarian, with its short forms, emoji habits and abbreviations | `spoken-hungarian-reductions`, `simple-online-posts` | CEFR; [I] |
 | `tetszik-address` | register | tetszik plus an infinitive as the respectful way children and younger adults address older people (hogy tetszik lenni?); heard constantly, produced with older people | `te-vs-on-and-maga`, `infinitive-after-verbs` | KON [I]; register id *(judgement)* |
+| `object-pronouns-engem-teged` | grammar | engem, téged, őt, minket, titeket, őket; a first- or second-person object takes the indefinite conjugation and a third-person one the definite; őt and őket are usually left out because the definite ending already shows them | `definite-conjugation`, `lak-lek-form`, `accusative-t` | RO [I]; KK [I] |
+| `reflexive-suffix-verbs` | grammar | Everyday verbs that are reflexive or middle by their suffix, not by a pronoun (mosakodik, öltözik, fésülködik, borotválkozik), mostly -ik verbs; where Spanish, French and Portuguese use a reflexive pronoun | `present-indefinite-conjugation` | RO [I]; KK [I] |
+| `manner-adverbs-an-en` | grammar | Adverbs of manner from adjectives with -n, -an/-en and -ul/-ül (szépen, gyorsan, rosszul), and the irregular jól | `vowel-harmony-suffix-choice`, `common-adjectives` | RO [I] |
+| `possessive-pronouns-enyem` | grammar | enyém, tiéd, övé, miénk, tietek, övék for mine, yours and so on, their plurals (enyéim), and kié? for whose? | `possessive-suffixes-singular` | RO [I] |
+| `personal-postpositions` | grammar | Postpositions take person endings in place of a pronoun (mellettem, előtted, alatta, közöttünk), as the cases do in pronouns-with-case-endings | `postpositions-basic`, `possessive-suffixes-singular` | RO [I] |
+| `demonstrative-case-agreement` | grammar | ez and az take the same case and plural as their noun, with the article kept and the final consonant assimilated (ebben a házban, abból, ezzel, azokat) | `demonstratives-ez-az`, `inner-local-cases` | RO [I] |
+| `ordinals-and-multiplicatives` | grammar | Ordinals with -dik and the irregular első and második, -szor/-szer/-ször for how many times, and fractions with -ad/-ed (harmad, negyed) | `numbers-time`, `vowel-harmony-suffix-choice` | RO [I] |
+| `mixed-and-neutral-vowel-words` | grammar | Words with only i, í or é that nevertheless take back endings (híd, ír, cél), and mixed-vowel words and loans whose set of endings is learnt with the word | `vowel-harmony-suffix-choice`, `stem-alternations` | PH [I]; RO [I] |
+| `confusable-verb-pairs` | vocabulary | tud and ismer for know, hoz and visz for bring and take, jön and megy for come and go, kér and kérdez for ask, tanul and tanít for learn and teach | `common-verbs` | RO [I]; contrast notes |
+| `diminutives-and-short-forms` | vocabulary | Diminutives in -ka/-ke and -cska/-cske, and the short -i forms of names and everyday words (Peti, Zsuzsi, csoki, fagyi), frequent in casual speech and with children | `everyday-vocab` | RO [I]; frequency first *(judgement)* |
 
 **Placement.** A2 is the verbal-prefix band: prefixes for direction and completion, and the
 rule that moves the prefix after the verb under negation, focus and questions
@@ -718,6 +739,94 @@ In rough order of impact:
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, checked by
+`python3 ios/tools/languages/acceptance.py --lang hu` (check C2). Each universal domain of
+STANDARD §3.3 is mapped to the concepts of this map that realise it; two domains start above the
+domain's latest level and carry a `late:` reason (`g-relative-basic`, `g-literary-forms`). No
+domain is marked n/a: where Hungarian lacks the category (pluperfect, future perfect, productive
+passive, sequence of tenses), the row names the concepts that teach how Hungarian does without
+it. All 103 shared ids of `can-do.md` §2 are in the map, so there are no `shared:` rows. Every
+other concept is named in a domain row or a `specific` row. Notes on Hungarian are [I] unless
+tagged otherwise; placements are *(judgement)*.
+
+```coverage
+g-nominal-classification | no-gender-one-pronoun | No grammatical gender or noun classes; one third-person pronoun (ő, ők) for he, she and they [I]
+g-determiners-definiteness | articles-a-az-egy, demonstrative-case-agreement | Definite a/az and indefinite egy; definiteness also selects the verb conjugation (g-object-reference) [I]
+g-number | plural-k, possessed-plural-and-cases | Plural -k with linking vowels; the noun stays singular after numerals and quantity words; possessed plural -i- [I]
+g-personal-reference | personal-pronouns-and-drop, pronouns-with-case-endings, personal-postpositions | Person shown by the verb ending, subject pronouns only for emphasis; pronouns carry case and postpositions take person endings [I]
+g-present-nonpast | present-indefinite-conjugation, definite-conjugation | One non-past tense in two conjugations, indefinite and definite [I]
+g-core-irregular-verbs | irregular-present-verbs, van-and-zero-copula | van, megy, jön, eszik, iszik, tesz, vesz, visz, hisz, alszik [I]
+g-copula-existential | van-and-zero-copula, negation-nem-and-nincs | No van in the third person before a noun or adjective; van for place and existence, nincs for its negative [I]
+g-possession | possessive-suffixes-singular, possession-nekem-van, possessive-construction, possessed-plural-and-cases, possessive-pronouns-enyem, e-and-ek-forms | Possessive endings on the owned noun; no verb for have, the dative plus van instead [I]
+g-negation-basic | negation-nem-and-nincs | nem before what it negates, nincs for not there; it takes the position before the verb (with prefix-separation at A2) [I]
+g-questions-basic | yes-no-questions, question-words | Yes/no questions by melody alone; question words in the focus slot before the verb [I]
+g-modification-basic | common-adjectives, adjective-agreement-rules | An adjective before a noun takes no endings (taught with common-adjectives at A1); a predicate adjective takes the plural (A2) [I]
+g-space-basic | inner-local-cases, surface-local-cases, proximity-local-cases, postpositions-basic, three-way-place-adverbs | Nine local case endings in three series (where, where to, where from) and postpositions in place of prepositions [I]
+g-modality-basic | infinitive-after-verbs, kell-and-lehet, potential-hat-het | akar, tud, szeret plus -ni; kell, lehet, szabad; the -hat/-het suffix for may and can [I]
+g-future-near | present-indefinite-conjugation, future-and-fog | No separate near-future form: the present tense with a time word expresses plans from A1; fog and lesz at A2 [I]
+g-past-core | past-of-frequent-verbs, past-tense-full | One past tense (-t/-tt) for every past meaning, in both conjugations [I]
+g-past-aspect | aspect-through-prefixes, verbal-prefixes-basics | No aspectual past tenses: completion is marked by verbal prefixes (meg-), ongoing action by the prefix placed after the verb [I]
+g-future-simple | future-and-fog | fog plus the infinitive, lesz for will be, and the present tense with a time word [I]
+g-object-reference | accusative-t, definite-conjugation, lak-lek-form, object-pronouns-engem-teged | Object ending -t, the definite conjugation for definite objects, -lak/-lek for I ... you, and object pronouns [I]
+g-reflexive-middle | reflexive-suffix-verbs, reflexive-and-reciprocal, passive-alternatives | Reflexive and middle meaning mostly by verb suffix (A2); the reflexive pronoun maga and egymás at B1 [I]
+g-imperative | imperative-basic | The -j imperative with its sound changes, prefix placement and ne [I]
+g-comparison | comparative-superlative | -bb, leg-, mint [I]
+g-adverbs | manner-adverbs-an-en, three-way-place-adverbs | Manner adverbs with -n/-an/-en and -ul/-ül; place adverbs in three series [I]
+g-time-relations | time-expressions-cases, aspect-through-prefixes | óta for since, ezelőtt for ago, múlva for in, -ig for until; ongoing action by prefix order (B1) [I]
+g-deixis | demonstratives-ez-az, demonstrative-case-agreement, three-way-place-adverbs | ez and az with the article kept and the noun's case copied; itt/ott, ide/oda, innen/onnan [I]
+g-quantity | plural-k, ordinals-and-multiplicatives, indefinite-pronouns | Quantity words take a singular noun; ordinals, -szor/-szer for times, fractions; minden, semmi, valami [I]
+g-relative-basic | relative-clauses | late: relative pronouns carry the full case system (akit, amiben, akinek) and pick the conjugation of their clause, so they follow the A1-A2 cases and conjugations; A2 learners join clauses with subordinators-basic [I] *(judgement)*
+g-necessity-obligation | kell-and-lehet, personal-infinitive | kell and muszáj with a plain or personal infinitive [I]
+g-word-order-clauses | focus-before-verb, prefix-separation, topic-focus-word-order, marked-word-order, stylistic-word-order | Order is set by information structure (topic, focus directly before the verb, then the rest) in main and subordinate clauses alike, not by grammatical role; the verbal prefix moves with focus and negation [I]
+g-case-system | accusative-t, dative-nak-nek, instrumental-val-vel, inner-local-cases, surface-local-cases, proximity-local-cases, time-expressions-cases, translative-essive-and-ert, rare-cases-recognition | About eighteen case endings; the core ones start at A1, the rare ones are recognition at B2 [I]
+g-conditional-hypothesis | conditional-polite, conditional-full, if-clauses-real-unreal | -na/-ne and -ná/-né, polite units at A2, full conditional and ha-clauses at B1 [I]
+g-mood-intro | subjunctive-in-clauses, imperative-basic | The imperative-subjunctive forms after wanting, asking and purpose with hogy [I]
+g-anteriority-past | past-tense-full, aspect-through-prefixes | Modern standard Hungarian has no pluperfect: one past tense, with már, előtte and the completive prefix showing what happened first; the old past plus volt form is literary only [I]
+g-pronoun-system-extended | possessive-pronouns-enyem, e-and-ek-forms, pronouns-with-case-endings, reflexive-and-reciprocal, indefinite-pronouns, question-words, pointer-words-azt-hogy | Possessive pronouns (enyém), -é, pronouns with case endings, pointer pronouns (azt, arról) [I]
+g-relative-extended | relative-clauses, pointer-words-azt-hogy | aki, ami, amely and their cases; pointer words in the main clause [I]
+g-nonfinite-basic | infinitive-after-verbs, personal-infinitive, adverbial-participle-va-ve, adjectival-participles | -ni with and without person endings; -va/-ve; -ó/-ő and -t/-tt participles [I]
+g-reported-speech-basic | pointer-words-azt-hogy, indirect-questions-e | azt mondta, hogy with the original tense kept; -e for indirect yes/no questions [I]
+g-negation-extended | is-sem-and-double-negation, indefinite-pronouns | sem and se; obligatory double negation with senki, semmi, sehol [I]
+g-passive | passive-alternatives, future-and-able-participles, literary-and-archaic-forms | No productive passive in modern speech: third-person plural, -ódik/-ődik verbs and van with -va/-ve; the old -tatik/-tetik passive is literary (C2, recognition) [I]
+g-counterfactual-past | past-conditional-uses, conditional-full | The past conditional with volna, and lett volna [I]
+g-mood-full | subjunctive-in-clauses, infinitive-correlatives, colloquial-grammar-recognition | Subjunctive after hogy in purpose and pointer-word constructions (ahhoz, hogy); the colloquial indicative-subjunctive merger recognised at C1 [I]
+g-reported-speech-full | reported-speech-tense, indirect-questions-e | No tense shift: the original tense is kept; reporting verbs and állítólag [I]
+g-future-anteriority | aspect-through-prefixes, future-and-fog | No future perfect: a prefixed present or fog with mire or addigra marks completion before a future point [I]
+g-causative | causative-tat-tet | -at/-et and -tat/-tet [I]
+g-information-structure | focus-before-verb, topic-focus-word-order, marked-word-order, focus-stress | Topic and focus are coded by position and stress, the core of Hungarian syntax (Kiss) [I]
+g-nonfinite-advanced | adjectival-participles, participial-phrases-written, future-and-able-participles, adverbial-participle-va-ve | Long pre-noun participial phrases of writing; -andó/-endő and -ható/-hető [I]
+g-indefinites | indefinite-pronouns | vala-, bár-, akár-, minden-, se- series [I]
+g-literary-forms | literary-and-archaic-forms | late: the old passive, the -ván/-vén participle and the past plus volt are rare even in current literature, so under the frequency-first decision they are recognition only at C2 [I] *(judgement)*
+g-sequence-of-tenses | reported-speech-tense, complex-sentence-architecture | Hungarian has no sequence of tenses: subordinate clauses keep the tense of the original viewpoint, which is the point taught [I]
+g-formal-syntax | participial-phrases-written, nominal-and-legal-style, complex-sentence-architecture | Formal writing is marked by long participial phrases, nominal style and pointer-word chains rather than inversion [I]
+g-aspectual-periphrases | aspect-through-prefixes, adverbial-participle-va-ve, aspectual-nuance | Aspect and phase by prefixes, prefix order and van/marad with -va/-ve, not by auxiliaries [I]
+g-nominal-style | nominal-style, nominal-and-legal-style | Nominalisations with -ás/-és in formal and legal writing [I]
+p-segmental-inventory | vowel-length-and-quality, front-rounded-vowels, consonant-length, palatal-consonants, digraph-consonants | Vowel and consonant length, ö/ő/ü/ű, the palatals gy, ty, ny [I]
+p-sound-spelling | digraph-consonants, vowel-length-and-quality, assimilation-in-speech, length-contrasts-in-words | Spelling is close to phonemic; digraphs, accents for length, and assimilation that spelling does not show [I]
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet with accented vowels and digraph letters; no script track [I]
+p-prosody-word | first-syllable-stress, length-contrasts-in-words | Fixed first-syllable stress; vowel and consonant quantity [I]
+p-intonation | question-intonation, intonation-patterns, focus-stress, expressive-intonation | The yes/no rise-fall, falling statements, focus stress [I]
+p-connected-speech | assimilation-in-speech, spoken-hungarian-reductions, connected-speech-reductions | Voicing and j-assimilation; reductions of fast speech [I]
+p-varieties | regional-pronunciation-recognition, dialect-pronunciation, regional-accents | Regional and cross-border pronunciation, recognised [I]
+r-address-system | te-vs-on-and-maga, names-and-titles, tetszik-address | te, ön, maga and tetszik; family name first, néni and bácsi [I]
+r-spoken-vs-written | spoken-vs-written-hungarian, informal-messages, spoken-hungarian-reductions | Short forms, the -k first person of -ik verbs, -ba for -ban in casual speech [I]
+r-register-levels | formal-register, everyday-colloquial-hungarian, media-register, professional-writing-register | From official to colloquial [I]
+r-informal-and-youth | everyday-slang-and-loans, colloquial-lexicon, strong-language-awareness | tök, király, durva; youth and Budapest slang [I]
+v-variety-and-borrowing | everyday-slang-and-loans, loanword-pronunciation, dialect-awareness, technology-internet-vocab | English and German loans and their Hungarian spelling; cross-border vocabulary [I]
+v-confusable-verbs | confusable-verb-pairs | tud/ismer, hoz/visz, jön/megy, kér/kérdez, tanul/tanít [I]
+v-institutional-lexicon | everyday-admin-vocab, official-hungarian, nominal-and-legal-style | kormányablak, forms, decisions from authorities [I]
+specific | vowel-harmony-suffix-choice, stem-final-a-e-lengthening, stem-alternations, mixed-and-neutral-vowel-words | Agglutinative morphophonology: which ending variant a stem takes and how the stem changes before it; no universal domain covers it [I]
+specific | ik-verbs, prefix-figurative-meanings | The -ik conjugation and the lexicalised meanings of prefixed verbs [I]
+specific | compound-nouns-and-derivation, verb-derivation, noun-adjective-derivation | Compounding and productive derivation, the main route to vocabulary growth (word-building is the shared id) [I]
+specific | coordinating-conjunctions, subordinators-basic, connector-adverbs, concessive-clauses | Clause linking with és, de, mert, hogy, ezért, bár and the comma rules of AkH [I]
+specific | discourse-particles, telling-what-you-did, indirect-politeness, diminutives-and-short-forms | Hungarian discourse particles (hát, na, ugye), narrating the past, softening, and the diminutives and short forms of casual speech [I]
+specific | reading-aloud-fluency, orthography-and-norm-points | Reading long compounds aloud; AkH 12 spelling points such as j and ly and compound spelling [V-doc: AkH 12 edition, this map's Sources]
+```
+
+---
+
 ## Implementation list
 
 One `concepts` block per level, in the format of `can-do.md` §4 (id, display name, category,
@@ -791,7 +900,7 @@ te-vs-on-and-maga | te, ön and maga | register | A1 | personal-pronouns-and-dro
 names-and-titles | Names and titles | register | A1 | greetings-politeness | cando.a1.reading, cando.a1.interaction | Family name before given name, úr and asszony after the name, néni and bácsi for older people, and the traditional -né married names recognised
 ```
 
-### A2 (39 concepts)
+### A2 (49 concepts)
 
 ```concepts
 past-tense-full | Past tense | grammar | A2 | past-of-frequent-verbs, definite-conjugation | cando.a2.grammar, cando.a2.speaking | -t or -tt by stem type in both conjugations, and the one past tense for every past meaning
@@ -833,6 +942,16 @@ telling-what-you-did | Telling what you did | phrasing | A2 | past-tense-full, e
 polite-requests | Polite requests | register | A2 | conditional-polite, te-vs-on-and-maga | cando.a2.interaction | Requests with the conditional, legyen szíves and lenne szíves, kérem and kérlek
 informal-messages | Informal messages | register | A2 | spoken-hungarian-reductions, simple-online-posts | cando.a2.writing, cando.a2.online | Short chats in written colloquial Hungarian, with its short forms, emoji habits and abbreviations
 tetszik-address | The tetszik form | register | A2 | te-vs-on-and-maga, infinitive-after-verbs | cando.a2.interaction, cando.a2.listening | tetszik plus an infinitive as the respectful way children and younger adults address older people (hogy tetszik lenni?); heard constantly, produced with older people
+object-pronouns-engem-teged | Object pronouns | grammar | A2 | definite-conjugation, lak-lek-form, accusative-t | cando.a2.grammar, cando.a2.speaking | engem, téged, őt, minket, titeket, őket; a first- or second-person object takes the indefinite conjugation and a third-person one the definite; őt and őket are usually left out because the definite ending already shows them
+reflexive-suffix-verbs | Reflexive and middle verbs by suffix | grammar | A2 | present-indefinite-conjugation | cando.a2.grammar, cando.a2.speaking | Everyday verbs that are reflexive or middle by their suffix, not by a pronoun (mosakodik, öltözik, fésülködik, borotválkozik), mostly -ik verbs; where Spanish, French and Portuguese use a reflexive pronoun
+manner-adverbs-an-en | Adverbs of manner | grammar | A2 | vowel-harmony-suffix-choice, common-adjectives | cando.a2.grammar | Adverbs of manner from adjectives with -n, -an/-en and -ul/-ül (szépen, gyorsan, rosszul), and the irregular jól
+possessive-pronouns-enyem | Possessive pronouns | grammar | A2 | possessive-suffixes-singular | cando.a2.grammar | enyém, tiéd, övé, miénk, tietek, övék for mine, yours and so on, their plurals (enyéim), and kié? for whose?
+personal-postpositions | Postpositions with person endings | grammar | A2 | postpositions-basic, possessive-suffixes-singular | cando.a2.grammar | Postpositions take person endings in place of a pronoun (mellettem, előtted, alatta, közöttünk), as the cases do in pronouns-with-case-endings
+demonstrative-case-agreement | ez and az with case endings | grammar | A2 | demonstratives-ez-az, inner-local-cases | cando.a2.grammar | ez and az take the same case and plural as their noun, with the article kept and the final consonant assimilated (ebben a házban, abból, ezzel, azokat)
+ordinals-and-multiplicatives | Ordinals, times and fractions | grammar | A2 | numbers-time, vowel-harmony-suffix-choice | cando.a2.grammar, cando.a2.vocabulary | Ordinals with -dik and the irregular első and második, -szor/-szer/-ször for how many times, and fractions with -ad/-ed (harmad, negyed)
+mixed-and-neutral-vowel-words | Harmony in neutral and mixed words | grammar | A2 | vowel-harmony-suffix-choice, stem-alternations | cando.a2.grammar, cando.a2.writing | Words with only i, í or é that nevertheless take back endings (híd, ír, cél), and mixed-vowel words and loans whose set of endings is learnt with the word
+confusable-verb-pairs | Verb pairs learners confuse | vocabulary | A2 | common-verbs | cando.a2.vocabulary | tud and ismer for know, hoz and visz for bring and take, jön and megy for come and go, kér and kérdez for ask, tanul and tanít for learn and teach
+diminutives-and-short-forms | Diminutives and short forms | vocabulary | A2 | everyday-vocab | cando.a2.vocabulary, cando.a2.listening | Diminutives in -ka/-ke and -cska/-cske, and the short -i forms of names and everyday words (Peti, Zsuzsi, csoki, fagyi), frequent in casual speech and with children
 ```
 
 ### B1 (42 concepts)

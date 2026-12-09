@@ -6,6 +6,15 @@ the structure of `docs/curriculum/can-do.md` §3. The concepts are worked backwa
 shared can-do statements (`can-do.md` §1) to what Spanish needs; they are not a translation of
 the French map (`curriculum-map.md`).
 
+**Changes, 2026-12-09 (completeness check, STANDARD.md §3).** Added the `## Completeness
+checklist` section with its coverage block. The check against the universal domains and the
+well-known learner difficulties found ten gaps, added as new concepts (no id renamed or removed):
+A2 `prepositional-pronouns`, `preposition-plus-infinitive`, `quantifiers`, `pero-vs-sino`,
+`exclamatives`; B1 `si-clauses-real`, `word-order-and-subject-position`,
+`adjective-position-meaning`, `confusable-verb-pairs`; B2 `causative-hacer-dejar`. Their levels
+are [I] *(judgement)*, to be checked with the rest against the PCIC Gramática inventory
+(Judgement call 1). The map now has 243 concepts.
+
 **Variety policy.**
 - **Taught (produced and graded):** a general Latin American standard. Seseo (no /θ/), yeísmo
   (ll and y alike), *ustedes* as the only plural "you", tú and usted in the singular, the
@@ -65,13 +74,13 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 23 | 22 | 23 | 20 | 11 | 4 | 103 |
-| Vocabulary | 15 | 9 | 7 | 7 | 5 | 2 | 45 |
+| Grammar | 23 | 27 | 26 | 21 | 11 | 4 | 112 |
+| Vocabulary | 15 | 9 | 8 | 7 | 5 | 2 | 46 |
 | Pronunciation | 10 | 3 | 2 | 2 | 1 | 2 | 20 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
 | Register | 2 | 3 | 3 | 2 | 5 | 3 | 18 |
-| **All concepts** | 55 | 42 | 46 | 41 | 31 | 18 | 233 |
-| **Counted for level-up** (excluding pronunciation, D8) | 45 | 39 | 44 | 39 | 30 | 16 | 213 |
+| **All concepts** | 55 | 47 | 50 | 42 | 31 | 18 | 243 |
+| **Counted for level-up** (excluding pronunciation, D8) | 45 | 44 | 48 | 40 | 30 | 16 | 223 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -173,7 +182,7 @@ pronunciation, as French files `accent-marks` *(judgement)*.
 
 **Can do:** `cando.a2.*` in `can-do.md` §1.
 
-- Grammar (22): `preterito-indefinido-regular`, `preterito-indefinido-irregular`, `preterito-perfecto`, `perfecto-vs-indefinido-variety`, `imperfecto`, `indefinido-vs-imperfecto`, `personal-a`, `direct-object-pronouns`, `indirect-object-pronouns`, `reflexive-verbs`, `imperative-tu-usted`, `tener-que-hay-que`, `comparatives-superlatives`, `muy-vs-mucho`, `acabar-de-recent-past`, `duration-hace-desde`, `indefinite-and-negative-words`, `por-para-basic`, `relative-que-donde`, `adverbs-mente`, `apocope-adjectives`, `futuro-simple`.
+- Grammar (27): `preterito-indefinido-regular`, `preterito-indefinido-irregular`, `preterito-perfecto`, `perfecto-vs-indefinido-variety`, `imperfecto`, `indefinido-vs-imperfecto`, `personal-a`, `direct-object-pronouns`, `indirect-object-pronouns`, `reflexive-verbs`, `imperative-tu-usted`, `tener-que-hay-que`, `comparatives-superlatives`, `muy-vs-mucho`, `acabar-de-recent-past`, `duration-hace-desde`, `indefinite-and-negative-words`, `por-para-basic`, `relative-que-donde`, `adverbs-mente`, `apocope-adjectives`, `futuro-simple`, `prepositional-pronouns`, `preposition-plus-infinitive`, `quantifiers`, `pero-vs-sino`, `exclamatives`.
 - Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `saber-vs-conocer`.
 - Pronunciation (3): `spirant-b-d-g`, `linking-and-synalepha`, `diphthongs-and-hiatus`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
@@ -203,6 +212,11 @@ pronunciation, as French files `accent-marks` *(judgement)*.
 | `adverbs-mente` | grammar | Adverbs built on the feminine adjective, keeping its written accent | `adjective-agreement` | PCIC Gramática A2 [I]; OLE [I] |
 | `apocope-adjectives` | grammar | Buen, mal, primer, tercer, algún, ningún and gran before a noun, and the change of meaning of gran | `adjective-agreement` | PCIC Gramática A2 [I] |
 | `futuro-simple` | grammar | Future forms and the irregular stems, for predictions and promises; less frequent than ir a in speech | `ir-a-future` | PCIC Gramática A2 [I] |
+| `prepositional-pronouns` | grammar | Mí, ti and sí after a preposition, the fused forms conmigo, contigo and consigo, yo and tú after entre and según, and a mí for emphasis or contrast with gustar-type verbs | `subject-pronouns`, `basic-prepositions`, `gustar-type-verbs` | PCIC Gramática A1-A2 [I]; A2 placement *(judgement)* |
+| `preposition-plus-infinitive` | grammar | After a preposition (antes de, después de, sin, para) the verb is an infinitive where English uses an -ing form; the gerund never follows a preposition | `basic-prepositions`, `querer-poder-infinitive` | PCIC Gramática A2 [I]; NGLE (the infinitive) [I] |
+| `quantifiers` | grammar | Todo with an article, invariable cada, otro with no indefinite article before it, and demasiado, bastante and poco agreeing before a noun but invariable as adverbs | `muy-vs-mucho`, `definite-articles` | PCIC Gramática A2 [I] |
+| `pero-vs-sino` | grammar | Pero for a contrast that adds, sino after a negative to replace what was denied, and sino que before a conjugated verb | `negation-no`, `everyday-connectors` | PCIC Gramática A2-B1 [I]; A2 placement *(judgement)* |
+| `exclamatives` | grammar | Qué before a noun, adjective or adverb, qué with a noun followed by tan or más, cuánto and cómo in exclamations, all with the written accent and the opening ¡ | `question-words`, `inverted-question-exclamation-marks` | PCIC Gramática A2 [I]; OLE (diacritic accent) [I] |
 | `shopping-money-vocab` | vocabulary | Shops, sizes, quantities, prices, payment and the local currency names | `numbers-time` | PCIC Nociones específicas A2 [I] |
 | `travel-transport-vocab` | vocabulary | Transport, tickets, stations, hotels, and the regional names for buses and cars | `places-town-vocab` | PCIC Nociones específicas A2 [I] |
 | `health-vocab` | vocabulary | Symptoms, the doctor and the pharmacy, with doler built like gustar | `body-vocab`, `gustar-type-verbs` | PCIC Nociones específicas A2 [I] |
@@ -238,8 +252,8 @@ files `savoir-vs-connaitre`.
 
 **Can do:** `cando.b1.*` in `can-do.md` §1.
 
-- Grammar (23): `presente-subjuntivo-forms`, `subjunctive-wishes-influence`, `subjunctive-emotion`, `subjunctive-doubt-denial`, `subjunctive-impersonal`, `subjunctive-time-clauses`, `para-que-purpose`, `negative-imperative`, `condicional-simple`, `pluscuamperfecto`, `past-tenses-in-narrative`, `double-object-pronouns`, `por-vs-para`, `ser-estar-meaning-shift`, `relative-lo-que-el-que`, `neuter-lo`, `reported-speech-basic`, `se-impersonal-passive`, `accidental-se`, `verbal-periphrases`, `future-of-probability`, `stressed-possessives`, `leismo-recognition`.
-- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `motion-verbs-deixis`, `regional-lexical-variation`.
+- Grammar (26): `presente-subjuntivo-forms`, `subjunctive-wishes-influence`, `subjunctive-emotion`, `subjunctive-doubt-denial`, `subjunctive-impersonal`, `subjunctive-time-clauses`, `para-que-purpose`, `negative-imperative`, `condicional-simple`, `pluscuamperfecto`, `past-tenses-in-narrative`, `double-object-pronouns`, `por-vs-para`, `ser-estar-meaning-shift`, `relative-lo-que-el-que`, `neuter-lo`, `reported-speech-basic`, `se-impersonal-passive`, `accidental-se`, `verbal-periphrases`, `future-of-probability`, `stressed-possessives`, `leismo-recognition`, `si-clauses-real`, `word-order-and-subject-position`, `adjective-position-meaning`.
+- Vocabulary (8): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `motion-verbs-deixis`, `regional-lexical-variation`, `confusable-verb-pairs`.
 - Pronunciation (2): `intonation-patterns`, `regional-consonant-variation`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (3): `formal-register`, `voseo-recognition`, `diminutives-ito`.
@@ -269,6 +283,9 @@ files `savoir-vs-connaitre`.
 | `future-of-probability` | grammar | Using the simple future to guess about the present | `futuro-simple` | PCIC Gramática B1 [I] |
 | `stressed-possessives` | grammar | Mío, tuyo, suyo and their forms after a noun, and with an article as pronouns | `possessive-adjectives` | PCIC Gramática A2-B1 [I]; B1 placement *(judgement)* |
 | `leismo-recognition` | grammar | Recognising *le* for a masculine person as direct object, frequent in Spain and accepted by the norm; *lo* stays the form produced | `direct-object-pronouns`, `indirect-object-pronouns` | DPD *leísmo* [I] |
+| `si-clauses-real` | grammar | Conditional si with the present indicative for real or likely conditions, and a present, future or command in the main clause; never the present subjunctive or the future after conditional si | `futuro-simple`, `imperative-tu-usted` | PCIC Gramática A2-B1 [I]; B1 placement *(judgement)* |
+| `word-order-and-subject-position` | grammar | Flexible subject-verb-object order: the subject after the verb in questions with a question word, with gustar-type verbs and with verbs of appearing and happening, and new information placed last | `subject-pronoun-dropping`, `question-words`, `gustar-type-verbs` | NGLE (word order) [I]; B1 placement *(judgement)* |
+| `adjective-position-meaning` | grammar | Adjectives whose meaning changes before and after the noun (grande, viejo, pobre, nuevo, mismo, cierto, único), and descriptive adjectives placed first for emphasis or style | `apocope-adjectives` | PCIC Gramática B1 [I]; NGLE (the adjective) [I] |
 | `work-and-study-vocab` | vocabulary | Workplaces, studies, applications and the education system's names by country | `jobs-vocab` | PCIC Nociones específicas B1 [I] |
 | `technology-internet-vocab` | vocabulary | Devices, apps and online life, with the Latin American and Peninsular terms | `everyday-vocab` | PCIC Nociones específicas B1 [I] |
 | `housing-vocab` | vocabulary | Renting, neighbourhoods, repairs and household problems | `home-vocab` | PCIC Nociones específicas B1 [I] |
@@ -276,6 +293,7 @@ files `savoir-vs-connaitre`.
 | `false-friends` | vocabulary | Words that look like the learner's own but mean something else, keyed by native language | `everyday-vocab` | CEFR (shared id); contrast notes below |
 | `motion-verbs-deixis` | vocabulary | Choosing between the motion verbs by where the speaker is, which differs from English and French usage | `everyday-vocab` | NGLE [I]; PCIC Gramática B1 [I] |
 | `regional-lexical-variation` | vocabulary | Frequent everyday words that differ between Mexico, the Andes, the Southern Cone, the Caribbean and Spain, and the taboo ones | `everyday-vocab` | DPD [I]; ASALE *Diccionario de americanismos* [I] |
+| `confusable-verb-pairs` | vocabulary | Pedir and preguntar, salir, irse and dejar, quedar and quedarse, volver and devolver, tocar and jugar, and darse cuenta against realizar | `saber-vs-conocer`, `motion-verbs-deixis` | PCIC Nociones específicas B1 [I]; *(judgement)* |
 | `intonation-patterns` | pronunciation | Falling statements and question-word questions, rising yes/no questions, lists, and the melody of a contrast | `question-intonation` | PCIC Pronunciación B1 [I] |
 | `regional-consonant-variation` | pronunciation | Recognising aspirated or dropped s, the Rioplatense sh-like ll and y, weakened final d, and Caribbean r and l | `seseo-and-distincion`, `yeismo-variety` | NGLE *Fonética* [I]; DPD [I] |
 | `spoken-fillers` | phrasing | Fillers and hesitation markers, and which are regional | `everyday-connectors` | CEFR (shared id); PCIC Tácticas B1 [I] |
@@ -307,7 +325,7 @@ than its morphology at this level *(judgement)*.
 
 **Can do:** `cando.b2.*` in `can-do.md` §1.
 
-- Grammar (20): `imperfecto-subjuntivo`, `sequence-of-tenses`, `perfecto-subjuntivo`, `si-clauses-hypothetical`, `pluscuamperfecto-subjuntivo`, `condicional-compuesto`, `si-clauses-past-unreal`, `futuro-perfecto`, `subjunctive-relative-clauses`, `aunque-mood`, `subjunctive-adverbial-conjunctions`, `como-si`, `mood-contrast-meaning`, `reported-speech-backshift`, `passive-voice`, `relatives-formal-cuyo`, `verbs-of-change`, `cleft-sentences`, `infinitive-constructions`, `gerund-clauses`.
+- Grammar (21): `imperfecto-subjuntivo`, `sequence-of-tenses`, `perfecto-subjuntivo`, `si-clauses-hypothetical`, `pluscuamperfecto-subjuntivo`, `condicional-compuesto`, `si-clauses-past-unreal`, `futuro-perfecto`, `subjunctive-relative-clauses`, `aunque-mood`, `subjunctive-adverbial-conjunctions`, `como-si`, `mood-contrast-meaning`, `reported-speech-backshift`, `passive-voice`, `relatives-formal-cuyo`, `verbs-of-change`, `cleft-sentences`, `infinitive-constructions`, `gerund-clauses`, `causative-hacer-dejar`.
 - Vocabulary (7): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `prepositional-verbs`.
 - Pronunciation (2): `emphatic-stress-and-focus`, `connected-speech-reductions`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -335,6 +353,7 @@ than its morphology at this level *(judgement)*.
 | `cleft-sentences` | grammar | Ser plus a relative clause for focus, with ser agreeing and the relative chosen for person, place, time and manner | `relative-lo-que-el-que` | PCIC Gramática B2 [I]; NGLE ch. 40 [I] |
 | `infinitive-constructions` | grammar | Al plus infinitive for when, de plus infinitive for if, and the infinitive used as a noun | `querer-poder-infinitive` | PCIC Gramática B2 [I] |
 | `gerund-clauses` | grammar | The gerund for manner, means, cause and condition, and whose subject it takes | `estar-gerund-progressive` | PCIC Gramática B2 [I]; NGLE ch. 27 [I] |
+| `causative-hacer-dejar` | grammar | Hacer and dejar plus infinitive for making and letting someone act, the object pronoun placed before hacer or dejar, and a reflexive verb where English says have something done | `infinitive-constructions`, `double-object-pronouns` | PCIC Gramática B2 [I]; NGLE (causative constructions) [I] |
 | `news-and-media-vocab` | vocabulary | The language of news, headlines and current affairs | `everyday-vocab` | PCIC Nociones específicas B2 [I] |
 | `society-politics-vocab` | vocabulary | Government, elections, social issues and institutions, with country-specific names | `news-and-media-vocab` | PCIC Nociones específicas B2 [I] |
 | `business-and-economy-vocab` | vocabulary | Companies, markets, prices, inflation and employment | `work-and-study-vocab` | PCIC Nociones específicas B2 [I] |
@@ -770,6 +789,89 @@ here), `docs/lingala-pilot.md` (§2.4 table format).
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4: every universal domain of §3.3 mapped to
+the concepts that realise it in Spanish (or `n/a` with a reason), and every remaining concept
+listed in a `specific` row. All 103 shared communicative ids of `can-do.md` §2 are in the map, so
+no `shared:` row is needed. No domain starts above its latest level, so no row needs `late:`.
+Notes are [I] unless tagged otherwise. Checked against the Spanish learner difficulties in the
+contrast notes above and the PCIC inventory headings on 9 December 2026; the ten concepts added
+that day are listed in the header.
+
+```coverage
+g-nominal-classification | noun-gender | Two genders, masculine and feminine; the -o and -a tendency with exceptions [I]
+g-determiners-definiteness | definite-articles, indefinite-articles, contractions-al-del, neuter-lo, article-fine-points | Definite and indefinite articles; no partitive, a bare noun takes its place [I]
+g-number | plural-formation | Plural in -s and -es on nouns, articles and adjectives [I]
+g-personal-reference | subject-pronouns, subject-pronoun-dropping, prepositional-pronouns | Pro-drop language: the verb ending marks person; prepositional forms mí, ti, conmigo [I]
+g-present-nonpast | present-ar-er-ir | Three regular conjugations in the present [I]
+g-core-irregular-verbs | irregular-yo-forms, stem-changing-verbs, ser-vs-estar, tener-expressions | Ser, estar, ir, tener and the yo-irregular and stem-changing verbs, all at A1 [I]
+g-copula-existential | ser-vs-estar, hay-existential, ser-estar-meaning-shift | Two copulas (ser, estar) and existential hay [I]
+g-possession | possessive-adjectives, tener-expressions, stressed-possessives | Unstressed and stressed possessives; tener for have [I]
+g-negation-basic | negation-no | No before the verb and its clitics [I]
+g-questions-basic | question-words, question-intonation | Yes/no questions by intonation alone; question words with written accent [I]
+g-modification-basic | adjective-agreement, apocope-adjectives, adjective-position-meaning | Agreement in gender and number, usually after the noun [I]
+g-space-basic | basic-prepositions, contractions-al-del, directions-vocab | Prepositions; en covers both in and on [I]
+g-modality-basic | querer-poder-infinitive | Querer, poder and necesitar plus infinitive [I]
+g-future-near | ir-a-future | Ir a plus infinitive, the spoken default for plans [I]
+g-past-core | preterito-indefinido-regular, preterito-indefinido-irregular, preterito-perfecto, perfecto-vs-indefinido-variety | Preterite produced (Latin American pattern), perfect also taught; Peninsular perfect accepted [I]
+g-past-aspect | imperfecto, indefinido-vs-imperfecto, past-tenses-in-narrative | Preterite against imperfect; starts at A2, where the PCIC places the past tenses [V-doc: this map, Sources, secondary source]
+g-future-simple | futuro-simple, future-of-probability | Synthetic future, distinct from ir a; also used for conjecture [I]
+g-object-reference | direct-object-pronouns, indirect-object-pronouns, double-object-pronouns, personal-a, leismo-recognition | Clitic pronouns lo, la, le and se; personal a marks specific human objects [I]
+g-reflexive-middle | reflexive-verbs, accidental-se, verbs-of-change | Reflexive se, middle and accidental se, pseudo-reflexive verbs of change [I]
+g-imperative | imperative-tu-usted, negative-imperative | Affirmative tú and usted commands at A2; negative commands use subjunctive forms (B1) [I]
+g-comparison | comparatives-superlatives | Más, menos, tan, irregular comparatives and -ísimo [I]
+g-adverbs | adverbs-mente, muy-vs-mucho | Adverbs in -mente on the feminine adjective [I]
+g-time-relations | duration-hace-desde, acabar-de-recent-past, estar-gerund-progressive | Hace, desde, desde hace, acabar de and estar plus gerund [I]
+g-deixis | demonstratives, motion-verbs-deixis | Three-way demonstratives este, ese, aquel; ir and venir, traer and llevar by speaker position [I]
+g-quantity | quantifiers, muy-vs-mucho, indefinite-and-negative-words | Todo, cada, otro, mucho, poco, demasiado, bastante [I]
+g-relative-basic | relative-que-donde | Que and donde [I]
+g-necessity-obligation | tener-que-hay-que | Tener que, hay que and deber [I]
+g-word-order-clauses | word-order-and-subject-position, double-object-pronouns, information-structure | SVO with flexible subject position; same order in main and subordinate clauses; clitics before the finite verb [I]
+g-case-system | n/a | Spanish nouns have no case morphology; case survives only in pronouns (yo, me, mí), covered by g-personal-reference and g-object-reference [I]
+g-conditional-hypothesis | si-clauses-real, condicional-simple, si-clauses-hypothetical | Real conditions with si plus indicative (B1); unreal present with imperfect subjunctive (B2) [I]
+g-mood-intro | presente-subjuntivo-forms, subjunctive-wishes-influence, subjunctive-emotion, subjunctive-doubt-denial, subjunctive-impersonal, subjunctive-time-clauses, para-que-purpose | Present subjunctive and its first triggers at B1 [I]
+g-anteriority-past | pluscuamperfecto | Pluperfect with había [I]
+g-pronoun-system-extended | stressed-possessives, neuter-lo, relative-lo-que-el-que, question-words | Possessive pronouns el mío; neuter lo and lo que; interrogative pronouns qué, cuál, quién [I]
+g-relative-extended | relative-lo-que-el-que, relatives-formal-cuyo, subjunctive-relative-clauses | El que, quien, el cual, cuyo; mood in relative clauses [I]
+g-nonfinite-basic | querer-poder-infinitive, preposition-plus-infinitive, verbal-periphrases | Verb plus infinitive, preposition plus infinitive, aspectual periphrases with gerund [I]
+g-reported-speech-basic | reported-speech-basic | Reporting statements with decir que [I]
+g-negation-extended | indefinite-and-negative-words, pero-vs-sino | Negative words with obligatory double negation (A2); sino after negation [I]
+g-passive | se-impersonal-passive, passive-voice | Passive se is the everyday form; ser plus participle mainly written [I]
+g-counterfactual-past | condicional-compuesto, pluscuamperfecto-subjuntivo, si-clauses-past-unreal | Habría plus participle and hubiera plus participle [I]
+g-mood-full | imperfecto-subjuntivo, perfecto-subjuntivo, subjunctive-adverbial-conjunctions, aunque-mood, como-si, mood-contrast-meaning, subjunctive-fine-contrasts | The full subjunctive system [I]
+g-reported-speech-full | reported-speech-backshift | Tense and mood backshift, reported questions and commands [I]
+g-future-anteriority | futuro-perfecto, subjunctive-time-clauses | Future perfect; present subjunctive (not future) after cuando for future time [I]
+g-causative | causative-hacer-dejar | Hacer and dejar plus infinitive [I]
+g-information-structure | cleft-sentences, information-structure | Ser clefts, fronted topics with clitic doubling [I]
+g-nonfinite-advanced | gerund-clauses, infinitive-constructions, gerund-norms | Adverbial gerund and infinitive clauses [I]
+g-indefinites | indefinite-and-negative-words, quantifiers | Alguien, nadie, alguno, ninguno, cualquiera, otro [I]
+g-literary-forms | ra-form-indicative-recognition, future-subjunctive-recognition, literary-enclisis-and-archaism | Recognition only: -ra with indicative value, future subjunctive, enclisis on finite verbs [I]
+g-sequence-of-tenses | sequence-of-tenses, stylistic-tense-uses | Tense agreement between main and subjunctive clauses [I]
+g-formal-syntax | impersonal-constructions-formal, conditional-variants, concessive-variants, normative-agreement-variation | Formal impersonals, conditional and concessive variants, normative agreement [I]
+g-aspectual-periphrases | verbal-periphrases, advanced-periphrases | Empezar a, dejar de, llevar plus gerund; andar, venir a, acabar por [I]
+g-nominal-style | nominalisation | Nominalisation in formal writing [I]
+p-segmental-inventory | five-vowels, tapped-and-trilled-r, b-v-merger, spirant-b-d-g, seseo-and-distincion, yeismo-variety | Five vowels, tap and trill, soft b d g; seseo and yeísmo taught [I]
+p-sound-spelling | letter-sound-correspondences, stress-and-written-accent, inverted-question-exclamation-marks | Highly regular spelling taught once and early [I]
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet with ñ [I]
+p-prosody-word | stress-and-written-accent, diphthongs-and-hiatus | Free word stress marked by the written accent when not predictable [I]
+p-intonation | question-intonation, intonation-patterns, emphatic-stress-and-focus, expressive-intonation | Rising yes/no melody at A1; broader patterns from B1 [I]
+p-connected-speech | linking-and-synalepha, connected-speech-reductions | Linking and synalepha from A2; casual reductions at B2 [I]
+p-varieties | regional-consonant-variation, regional-accents | Regional consonants at B1; accents and their social meaning at C2 [I]
+r-address-system | tu-usted-ustedes, vosotros-recognition, voseo-recognition, address-pragmatics-by-country | Tú, usted, ustedes produced; vosotros and voseo recognised [I]
+r-spoken-vs-written | informal-messages, spoken-fillers, formal-register, connected-speech-reductions | Spanish speech and writing differ less in grammar than French; the difference is fillers, reductions, texting forms and formal written choices [I]
+r-register-levels | formal-register, professional-writing-register, register-switching | Formal, neutral and familiar registers [I]
+r-informal-and-youth | regional-colloquial-lexicon, strong-language-awareness, diminutives-ito | Regional slang and swearing differ by country, so taught per region [I]
+v-variety-and-borrowing | regional-lexical-variation, regional-colloquial-lexicon, anglicisms-and-calques, variety-awareness | Pan-Hispanic lexical variation and anglicisms [I]
+v-confusable-verbs | saber-vs-conocer, confusable-verb-pairs, motion-verbs-deixis, ser-vs-estar | Saber and conocer at A2; pedir and preguntar, quedar and quedarse at B1 [I]
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, institutional-and-diplomatic-register | Administrative language from B1; institutional and diplomatic register at C2 [I]
+specific | gustar-type-verbs, por-para-basic, por-vs-para | Spanish-specific: the reversed experiencer construction and the por/para split (both difficulties named in the contrast notes) [I]
+specific | prepositional-verbs, dequeismo-queismo | Spanish-specific: verbs governing a fixed preposition and the de que/que norm question (DPD) [I]
+specific | exclamatives | Exclamatives with qué, cuánto, cómo and the opening ¡ (orthography and grammar together) [I]
+```
+
+---
+
 ## Implementation list
 
 One fenced `concepts` block per level, in the seven-field format of `can-do.md` §4:
@@ -837,7 +939,7 @@ greetings-politeness | Greetings & politeness | register | A1 | - | cando.a1.int
 tu-usted-ustedes | Tú, usted and ustedes | register | A1 | subject-pronouns, greetings-politeness | cando.a1.interaction, cando.a1.online | Tú for friends and peers, usted for strangers and service, ustedes for any plural you; vosotros noted as Spain's informal plural
 ```
 
-### A2 (42 concepts)
+### A2 (47 concepts)
 
 ```concepts
 preterito-indefinido-regular | Preterite (indefinido): regular | grammar | A2 | present-ar-er-ir | cando.a2.grammar, cando.a2.speaking | Regular preterite forms for completed past events, with the accented yo and third-person endings
@@ -862,6 +964,11 @@ relative-que-donde | Relative que and donde | grammar | A2 | question-words | ca
 adverbs-mente | Adverbs in -mente | grammar | A2 | adjective-agreement | cando.a2.grammar | Adverbs built on the feminine adjective, keeping its written accent
 apocope-adjectives | Shortened adjectives | grammar | A2 | adjective-agreement | cando.a2.grammar | Buen, mal, primer, tercer, algún, ningún and gran before a noun, and the change of meaning of gran
 futuro-simple | Simple future | grammar | A2 | ir-a-future | cando.a2.grammar | Future forms and the irregular stems, for predictions and promises; less frequent than ir a in speech
+prepositional-pronouns | Prepositional pronouns | grammar | A2 | subject-pronouns, basic-prepositions, gustar-type-verbs | cando.a2.grammar | Mí, ti and sí after a preposition, the fused forms conmigo, contigo and consigo, yo and tú after entre and según, and a mí for emphasis or contrast with gustar-type verbs
+preposition-plus-infinitive | Preposition plus infinitive | grammar | A2 | basic-prepositions, querer-poder-infinitive | cando.a2.grammar, cando.a2.writing | After a preposition (antes de, después de, sin, para) the verb is an infinitive where English uses an -ing form; the gerund never follows a preposition
+quantifiers | Quantifiers: todo, cada, otro | grammar | A2 | muy-vs-mucho, definite-articles | cando.a2.grammar | Todo with an article, invariable cada, otro with no indefinite article before it, and demasiado, bastante and poco agreeing before a noun but invariable as adverbs
+pero-vs-sino | Pero vs sino | grammar | A2 | negation-no, everyday-connectors | cando.a2.grammar, cando.a2.writing | Pero for a contrast that adds, sino after a negative to replace what was denied, and sino que before a conjugated verb
+exclamatives | Exclamatives with qué, cuánto, cómo | grammar | A2 | question-words, inverted-question-exclamation-marks | cando.a2.grammar, cando.a2.speaking | Qué before a noun, adjective or adverb, qué with a noun followed by tan or más, cuánto and cómo in exclamations, all with the written accent and the opening ¡
 shopping-money-vocab | Shopping & money | vocabulary | A2 | numbers-time | cando.a2.vocabulary, cando.a2.reading | Shops, sizes, quantities, prices, payment and the local currency names
 travel-transport-vocab | Travel & transport | vocabulary | A2 | places-town-vocab | cando.a2.vocabulary, cando.a2.listening | Transport, tickets, stations, hotels, and the regional names for buses and cars
 health-vocab | Health | vocabulary | A2 | body-vocab, gustar-type-verbs | cando.a2.vocabulary | Symptoms, the doctor and the pharmacy, with doler built like gustar
@@ -884,7 +991,7 @@ informal-messages | Informal messages | register | A2 | greetings-politeness, tu
 vosotros-recognition | Vosotros (recognition) | register | A2 | tu-usted-ustedes, present-ar-er-ir | cando.a2.listening, cando.a2.reading | Recognising the vosotros forms and os in Peninsular speech and texts; ustedes stays the form produced
 ```
 
-### B1 (46 concepts)
+### B1 (50 concepts)
 
 ```concepts
 presente-subjuntivo-forms | Present subjunctive: forms | grammar | B1 | irregular-yo-forms, stem-changing-verbs | cando.b1.grammar | Forms built on the yo stem with the opposite theme vowel, the six irregulars and the stem changes
@@ -910,6 +1017,9 @@ verbal-periphrases | Verbal periphrases | grammar | B1 | querer-poder-infinitive
 future-of-probability | Future of probability | grammar | B1 | futuro-simple | cando.b1.grammar, cando.b1.listening | Using the simple future to guess about the present
 stressed-possessives | Stressed possessives | grammar | B1 | possessive-adjectives | cando.b1.grammar | Mío, tuyo, suyo and their forms after a noun, and with an article as pronouns
 leismo-recognition | Leísmo (recognition) | grammar | B1 | direct-object-pronouns, indirect-object-pronouns | cando.b1.grammar, cando.b1.listening | Recognising le for a masculine person as direct object, frequent in Spain and accepted by the norm; lo stays the form produced
+si-clauses-real | Real conditions with si | grammar | B1 | futuro-simple, imperative-tu-usted | cando.b1.grammar, cando.b1.speaking | Conditional si with the present indicative for real or likely conditions, and a present, future or command in the main clause; never the present subjunctive or the future after conditional si
+word-order-and-subject-position | Word order and subject position | grammar | B1 | subject-pronoun-dropping, question-words, gustar-type-verbs | cando.b1.grammar, cando.b1.speaking | Flexible subject-verb-object order: the subject after the verb in questions with a question word, with gustar-type verbs and with verbs of appearing and happening, and new information placed last
+adjective-position-meaning | Adjective position and meaning | grammar | B1 | apocope-adjectives | cando.b1.grammar, cando.b1.writing | Adjectives whose meaning changes before and after the noun (grande, viejo, pobre, nuevo, mismo, cierto, único), and descriptive adjectives placed first for emphasis or style
 work-and-study-vocab | Work & study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Workplaces, studies, applications and the education system's names by country
 technology-internet-vocab | Technology & internet | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Devices, apps and online life, with the Latin American and Peninsular terms
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, neighbourhoods, repairs and household problems
@@ -917,6 +1027,7 @@ everyday-admin-vocab | Everyday admin | vocabulary | B1 | numbers-time | cando.b
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that look like the learner's own but mean something else, keyed by native language
 motion-verbs-deixis | Ir, venir, llevar, traer | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.grammar | Choosing between the motion verbs by where the speaker is, which differs from English and French usage
 regional-lexical-variation | Regional vocabulary | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | Frequent everyday words that differ between Mexico, the Andes, the Southern Cone, the Caribbean and Spain, and the taboo ones
+confusable-verb-pairs | Confusable verb pairs | vocabulary | B1 | saber-vs-conocer, motion-verbs-deixis | cando.b1.vocabulary | Pedir and preguntar, salir, irse and dejar, quedar and quedarse, volver and devolver, tocar and jugar, and darse cuenta against realizar
 intonation-patterns | Intonation patterns | pronunciation | B1 | question-intonation | cando.b1.phonology | Falling statements and question-word questions, rising yes/no questions, lists, and the melody of a contrast
 regional-consonant-variation | Regional consonants (recognition) | pronunciation | B1 | seseo-and-distincion, yeismo-variety | cando.b1.phonology, cando.b1.listening | Recognising aspirated or dropped s, the Rioplatense sh-like ll and y, weakened final d, and Caribbean r and l
 spoken-fillers | Spoken fillers | phrasing | B1 | everyday-connectors | cando.b1.interaction, cando.b1.listening | Fillers and hesitation markers, and which are regional
@@ -935,7 +1046,7 @@ voseo-recognition | Voseo (recognition) | register | B1 | tu-usted-ustedes, pres
 diminutives-ito | Diminutives and affect | register | B1 | noun-gender | cando.b1.vocabulary, cando.b1.interaction | -ito and its regional variants for smallness, affection and politeness, especially frequent in Latin America
 ```
 
-### B2 (41 concepts)
+### B2 (42 concepts)
 
 ```concepts
 imperfecto-subjuntivo | Imperfect subjunctive | grammar | B2 | presente-subjuntivo-forms, preterito-indefinido-irregular | cando.b2.grammar | Forms built on the third-person plural preterite, the -ra and -se endings (-ra usual in Latin America), after past triggers
@@ -958,6 +1069,7 @@ verbs-of-change | Verbs of change | grammar | B2 | reflexive-verbs, ser-estar-me
 cleft-sentences | Cleft sentences | grammar | B2 | relative-lo-que-el-que | cando.b2.grammar, cando.b2.speaking | Ser plus a relative clause for focus, with ser agreeing and the relative chosen for person, place, time and manner
 infinitive-constructions | Infinitive constructions | grammar | B2 | querer-poder-infinitive | cando.b2.grammar, cando.b2.reading | Al plus infinitive for when, de plus infinitive for if, and the infinitive used as a noun
 gerund-clauses | Adverbial gerund clauses | grammar | B2 | estar-gerund-progressive | cando.b2.grammar, cando.b2.reading | The gerund for manner, means, cause and condition, and whose subject it takes
+causative-hacer-dejar | Causatives: hacer and dejar | grammar | B2 | infinitive-constructions, double-object-pronouns | cando.b2.grammar | Hacer and dejar plus infinitive for making and letting someone act, the object pronoun placed before hacer or dejar, and a reflexive verb where English says have something done
 news-and-media-vocab | News & media | vocabulary | B2 | everyday-vocab | cando.b2.vocabulary, cando.b2.listening | The language of news, headlines and current affairs
 society-politics-vocab | Society & politics | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary | Government, elections, social issues and institutions, with country-specific names
 business-and-economy-vocab | Business & economy | vocabulary | B2 | work-and-study-vocab | cando.b2.vocabulary | Companies, markets, prices, inflation and employment

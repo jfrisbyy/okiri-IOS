@@ -132,8 +132,8 @@ username or password to enter. (If the owner chooses a hidden review login inste
 
 - **Phase B, guest surfaces (done on `claude/p24-store`, 9 Dec):** a guest who opens Talk, Speak, a guide, a word
   lookup or caption translation now gets a sign-in call to action (`FeatureGate.guestAccess`, `GuestSignInCard`)
-  instead of "… isn't available in this build". Still open until "R6 landed": scene and Say-it cards are still
-  composed for guests (the `FeedModel.swift` edit); they show the sign-in line when used. Re-read §5.2 against the
+  instead of "… isn't available in this build". Scene and Say-it cards are no longer composed
+  for guests. Re-read §5.2 against the
   submitted build, and check on a device that the "Sign in" button opens the account sheet from Talk and Speak.
 
 - The AI features the notes mention must work: the OpenRouter balance funded and the keys rotated (plan §3

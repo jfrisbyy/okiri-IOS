@@ -495,6 +495,21 @@ struct PoolFeedTests {
         #expect(batch.pool?.droppedItems == 2)
     }
 
+    /// Scene and Say-it cards need a session: composed for a learner with one, never for a guest.
+    @Test func sceneAndSayItCardsAreNotComposedForAGuest() async throws {
+        func kinds(open: Bool) async throws -> [FeedItem] {
+            let store = EngineFixtures.store()
+            let model = try poolModel(store, .french, transport: EchoPoolTransport(fixture: try fixture(.french)), seed: 21)
+            if open { model.guestAccessOverride = .open }
+            await model.load(now: now)
+            for index in 0..<40 { await model.loadMoreIfNeeded(currentIndex: index, now: now) }
+            return model.items
+        }
+        let guest = try await kinds(open: false)
+        #expect(!guest.contains { $0.kind == .talkScene || $0.kind == .textScene || $0.sayIt != nil })
+        #expect(guest.contains { $0.kind.isContent })
+    }
+
     @Test func aFailedPoolFallsBackAndRestsBeforeAskingAgain() async throws {
         let response = try fixture(.french)
         let transport = StubPoolTransport([.failed(.http(500)), .response(response)])

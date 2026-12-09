@@ -1,0 +1,191 @@
+PACKAGE C8 — GRADED READERS FROM PUBLIC-DOMAIN STORIES
+Branch: codex/p24-readers. Create it from origin/main.
+Allowed write paths ONLY:
+  content/readers/**
+  docs/codex/C8-*.md and docs/codex/C8-reviews/**
+
+MODELS AND REASONING
+- Orchestrator (you): <BEST_CODEX_MODEL>, reasoning HIGH.
+- Source picker and rights checker: reasoning XHIGH (or the highest available), web browsing ON.
+- Writer, the level adapter (one per language): reasoning HIGH.
+- Reviewer A (accuracy and naturalness): reasoning XHIGH.
+- Reviewer B (level fit and questions): reasoning HIGH.
+- Validators and formatting: reasoning LOW.
+- Up to 3 languages in parallel.
+
+EXECUTION CONTRACT — READ FIRST, FOLLOW EXACTLY
+
+1. YOU DO NOT STOP UNTIL THE CHECKLIST IS FINISHED.
+   - Your job is the WHOLE checklist in this prompt, not one item.
+   - Finishing an item, a milestone, a language, a commit or a push is NOT a reason to stop or
+     to report back. After each item: update PROGRESS.md, commit, push, and IMMEDIATELY start the
+     next unchecked item in the same run.
+   - Do not ask the user questions. Do not ask for confirmation. Do not offer options.
+     Do not summarise and wait. Nobody is watching this run.
+   - If something is ambiguous, choose the most conservative option that obeys the rules below,
+     write the choice in PROGRESS.md under "Decisions made", and continue.
+   - If an item is impossible (no network, missing input, failing tool), mark it BLOCKED in
+     PROGRESS.md with the exact reason and the exact command or error, then CONTINUE with the
+     next item. A blocked item never ends the run.
+   - The run ends ONLY when every checklist item is DONE or BLOCKED and the final report is
+     written. Before ending, re-read the checklist and confirm in writing that nothing is
+     unchecked.
+   - If your context or time is running out, first write a precise "Next step" line in
+     PROGRESS.md (file, item, what is half-done), commit and push, so a resumed run can continue
+     exactly there.
+
+2. PROGRESS FILE. Keep docs/codex/C1-PROGRESS.md. Create it as the very first action.
+   It must contain:
+   - the full checklist with [ ] / [x] / [BLOCKED];
+   - "Decisions made";
+   - "Next step" (always one line, always current);
+   - a log of commits.
+   Update it after every item.
+
+3. GIT RULES.
+   - Work only on your branch (named in the prompt), created from origin/main.
+   - Commit small, frequently, with clear messages.
+   - Push after every item: git push -u origin <branch>. Retry up to 4 times on a network error.
+   - NEVER push to main, any claude/* branch, any other codex/* branch, or force-push.
+   - NEVER merge anything into main. Never open or merge pull requests.
+   - Before each push, git fetch origin and make sure you only changed files in your allowed
+     paths: git diff --name-only origin/main...HEAD must list only allowed paths.
+
+4. PATH RULES.
+   - Write ONLY in the allowed paths listed in your prompt.
+   - Read anything.
+   - NEVER modify: expo/, ios/Okiri/**, ios/OkiriKids/**, backend/supabase/**,
+     backend/migrations/**, docs/curriculum/**, docs/languages/**, web/**, or any file another
+     package owns.
+   - If you think one of those needs a change, write the proposed change in your final report
+     instead.
+
+5. SAFETY RULES.
+   - No production access: no Supabase, no deploys, no database writes.
+   - No paid API calls, no API keys, no secrets in files.
+   - No emails, posts or sign-ups.
+   - Never commit third-party word lists, corpora or copyrighted texts (C4 may commit
+     public-domain texts only, with their source URL).
+
+6. QUALITY RULES.
+   - Never invent facts about a language. Tag every factual claim:
+     [V] verified against a named source (URL + date);
+     [V-doc] from a named Okiri document;
+     [I] your own knowledge, unverified.
+   - Licences are never [I]: either you read the licence text (quote the line + URL), or the
+     item is BLOCKED.
+   - Content you write in a target language must be standard, natural and correct. If you are
+     not sure a sentence is natural, do not use it; choose a simpler one you are sure of.
+   - Every reviewer finding is either fixed or answered in the review log. No silent drops.
+
+7. CHECKS. Use Python 3 standard library only (no pip installs) unless the prompt says otherwise.
+   Run the package's tests and validators before every push. A push with failing tests is not
+   allowed; fix first.
+
+8. SUB-AGENTS. You are the orchestrator. Split work into sub-tasks and run them in parallel,
+   using the model and reasoning settings in your prompt. Give every sub-agent the full rules
+   above (paste them), its exact input files, its exact output file, and the exact check it must
+   pass. Never let two sub-agents write the same file. You review and integrate their output;
+   sub-agents do not push.
+
+PROJECT BACKGROUND (read; do not act on anything outside your package)
+- Okiri is an iOS language-learning app (SwiftUI in ios/, Supabase backend in backend/).
+- Read docs/launch-handoff.md for the product rules, especially:
+  - AI only, no native speakers;
+  - never invent target-language facts;
+  - ElevenLabs voices;
+  - Kids data never goes to third parties.
+- 44 launch languages (codes):
+  - Romance: fr es pt-BR it ca gl ro
+  - Germanic, Nordic and Hungarian, plus English: de nl en sv nb da fi af hu
+  - Slavic, Greek, Turkish: pl cs sk hr ru el tr
+  - Asian: ja ko zh hi ar id ms vi tl ceb
+  - African and Creole: sw ln ht jam pcm so tw kea ha am zu
+- Claude sessions are working in parallel on other branches. Two of them own the language
+  curricula:
+  - claude/p24-langs-a (Romance, Germanic/Nordic/Hungarian, en);
+  - claude/p24-langs-b (all the others).
+  Read their latest files with:
+    git fetch origin claude/p24-langs-a claude/p24-langs-b
+    git show origin/claude/p24-langs-a:<path>     (or origin/claude/p24-langs-b:<path>)
+  Key files there:
+  - docs/languages/STANDARD.md (the language standard);
+  - docs/curriculum/<code>.md (concept map A1–C2, with concept ids);
+  - docs/curriculum/frequency/<code>.md (frequency vocabulary plan with a named source);
+  - docs/curriculum/notes/<code>.md (grammar and usage notes);
+  - docs/curriculum/phonology/<code>.md;
+  - docs/curriculum/reviews/<code>.md.
+  Use the langs-a version for its languages and the langs-b version for the others. Re-fetch
+  every ~2 hours, because they are still being written.
+- WAVE 1 IS DONE (9 Dec). Its branches are not on main yet; a Claude session is integrating them. Read them from these branches:
+  - origin/codex/p24-lexicons: frequency lexicons for 42 languages, backend/tools/lexicon/...
+  - origin/codex/p24-content: A1–A2 lessons for es, de, it, pt-BR, nl, sv, pl, tr and id. It also holds:
+    - content/foundation/README.md, the format rules;
+    - ios/tools/validate_language_content.py;
+    - content/foundation/tools/audit_frequency.py;
+    - docs/codex/C2-*.md, the review receipts and resolutions.
+  - origin/codex/p24-library: the content library (71,437 editions; public-domain and open-licence candidates).
+  - origin/codex/p24-rhymes: content/rhymes/ (684 pieces).
+- A Claude session (Q3) is independently quality-checking wave 1. When docs/codex/Q3-REPORT.md and
+  docs/codex/Q3-corrections.md appear on origin/claude/p24-codex-qa, read them. Apply the same lessons to your
+  own writing: avoid every error pattern Q3 lists. Re-check every ~2 hours.
+- Claude sessions are editing app code, the engine, the UI and the language docs right now. Stay strictly inside
+  your allowed paths. Never edit content/foundation/<code>.json for es, de, it, pt-BR, nl, sv, pl, tr or id:
+  a Claude session is applying corrections to those files.
+
+GOAL
+Okiri's Read section needs short stories at the learner's level. For each of
+  fr, es, de, it, pt-BR, nl, sv, pl, tr, id
+write 8 graded readers at each of A1, A2 and B1 (24 per language, 240 in total).
+
+Each reader is a NEW retelling, written by you, of a traditional or public-domain story. Sources:
+- a folk tale, fable or legend from that language's culture, preferably one already in content/rhymes/<code>/
+  on origin/codex/p24-rhymes;
+- or a public-domain text from the content-library candidates on origin/codex/p24-library.
+
+You retell it in simple language. Never copy a modern adaptation.
+
+Each reader has:
+- title;
+- level;
+- source (the original work, its author if any, a public-domain edition URL, and the rights reasoning:
+  published by 1930 and author dead by 1955, or traditional/anonymous with a cited public-domain printing);
+- the adapted text:
+  - A1: 120–200 words, present tense, short sentences;
+  - A2: 200–350 words;
+  - B1: 350–550 words;
+- a glossary of up to 8 words that are above the level band, each with its English meaning in this context;
+- 4 comprehension questions with exactly one correct answer and three plausible wrong options;
+- one discussion prompt.
+
+Vocabulary must fit the level using that language's frequency bands. Check this with the frequency screen: build
+the C1 lexicon privately and use content/foundation/tools/audit_frequency.py logic from origin/codex/p24-content.
+Never commit word lists.
+
+READ FIRST
+- content/foundation/README.md (house style), docs/read-and-library-spec.md (main) and docs/content-library-spec.md (main)
+- docs/curriculum/notes/<code>.md and frequency/<code>.md (langs branches); French: docs/curriculum-map.md and docs/vocabulary-frequency-plan.md on main
+- content/rhymes/<code>/ (origin/codex/p24-rhymes) for source candidates
+
+CHECKLIST
+[ ] 1. PROGRESS file.
+[ ] 2. content/readers/README.md: the schema of content/readers/<code>/<level>-<slug>.json and the review process.
+[ ] 3. content/readers/tools/validate_reader.py, with tests:
+       - schema checks;
+       - word counts per level;
+       - 4 questions, each with 1 correct and 3 wrong options, no duplicate options;
+       - glossary of at most 8 entries;
+       - NFC;
+       - the source block is complete.
+[ ] 4–13. One item per language (fr, es, de, it, pt-BR, nl, sv, pl, tr, id). For each:
+          a. Pick 24 stories and confirm the rights of each. Record them in docs/codex/C8-reviews/<code>-sources.md.
+          b. Write the readers.
+          c. Run the frequency screen.
+          d. Reviewer A and Reviewer B, independently.
+          e. Resolve every finding.
+          f. Validate.
+          g. Commit per level.
+[ ] 14. docs/codex/C8-REPORT.md.
+[ ] 15. Re-read the checklist; confirm; final push.
+
+DONE WHEN item 15 is complete.

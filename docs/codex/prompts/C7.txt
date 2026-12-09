@@ -1,0 +1,184 @@
+PACKAGE C7 — SCRIPT PRIMERS FOR THE EIGHT NON-LATIN LANGUAGES
+Branch: codex/p24-scripts. Create it from origin/main.
+Allowed write paths ONLY:
+  content/scripts/**
+  docs/codex/C7-*.md and docs/codex/C7-reviews/**
+
+MODELS AND REASONING
+- Orchestrator (you): <BEST_CODEX_MODEL>, reasoning HIGH.
+- Script author (one per language): <BEST_CODEX_MODEL>, reasoning HIGH.
+- Licence researcher: reasoning HIGH, web browsing ON.
+- Reviewer A (accuracy of characters, sounds and romanisation): reasoning XHIGH (or the highest available).
+- Reviewer B (teaching order and drills): reasoning HIGH.
+- Formatting and validator runs: reasoning LOW.
+- Up to 4 languages in parallel.
+
+EXECUTION CONTRACT — READ FIRST, FOLLOW EXACTLY
+
+1. YOU DO NOT STOP UNTIL THE CHECKLIST IS FINISHED.
+   - Your job is the WHOLE checklist in this prompt, not one item.
+   - Finishing an item, a milestone, a language, a commit or a push is NOT a reason to stop or
+     to report back. After each item: update PROGRESS.md, commit, push, and IMMEDIATELY start the
+     next unchecked item in the same run.
+   - Do not ask the user questions. Do not ask for confirmation. Do not offer options.
+     Do not summarise and wait. Nobody is watching this run.
+   - If something is ambiguous, choose the most conservative option that obeys the rules below,
+     write the choice in PROGRESS.md under "Decisions made", and continue.
+   - If an item is impossible (no network, missing input, failing tool), mark it BLOCKED in
+     PROGRESS.md with the exact reason and the exact command or error, then CONTINUE with the
+     next item. A blocked item never ends the run.
+   - The run ends ONLY when every checklist item is DONE or BLOCKED and the final report is
+     written. Before ending, re-read the checklist and confirm in writing that nothing is
+     unchecked.
+   - If your context or time is running out, first write a precise "Next step" line in
+     PROGRESS.md (file, item, what is half-done), commit and push, so a resumed run can continue
+     exactly there.
+
+2. PROGRESS FILE. Keep docs/codex/C1-PROGRESS.md. Create it as the very first action.
+   It must contain:
+   - the full checklist with [ ] / [x] / [BLOCKED];
+   - "Decisions made";
+   - "Next step" (always one line, always current);
+   - a log of commits.
+   Update it after every item.
+
+3. GIT RULES.
+   - Work only on your branch (named in the prompt), created from origin/main.
+   - Commit small, frequently, with clear messages.
+   - Push after every item: git push -u origin <branch>. Retry up to 4 times on a network error.
+   - NEVER push to main, any claude/* branch, any other codex/* branch, or force-push.
+   - NEVER merge anything into main. Never open or merge pull requests.
+   - Before each push, git fetch origin and make sure you only changed files in your allowed
+     paths: git diff --name-only origin/main...HEAD must list only allowed paths.
+
+4. PATH RULES.
+   - Write ONLY in the allowed paths listed in your prompt.
+   - Read anything.
+   - NEVER modify: expo/, ios/Okiri/**, ios/OkiriKids/**, backend/supabase/**,
+     backend/migrations/**, docs/curriculum/**, docs/languages/**, web/**, or any file another
+     package owns.
+   - If you think one of those needs a change, write the proposed change in your final report
+     instead.
+
+5. SAFETY RULES.
+   - No production access: no Supabase, no deploys, no database writes.
+   - No paid API calls, no API keys, no secrets in files.
+   - No emails, posts or sign-ups.
+   - Never commit third-party word lists, corpora or copyrighted texts (C4 may commit
+     public-domain texts only, with their source URL).
+
+6. QUALITY RULES.
+   - Never invent facts about a language. Tag every factual claim:
+     [V] verified against a named source (URL + date);
+     [V-doc] from a named Okiri document;
+     [I] your own knowledge, unverified.
+   - Licences are never [I]: either you read the licence text (quote the line + URL), or the
+     item is BLOCKED.
+   - Content you write in a target language must be standard, natural and correct. If you are
+     not sure a sentence is natural, do not use it; choose a simpler one you are sure of.
+   - Every reviewer finding is either fixed or answered in the review log. No silent drops.
+
+7. CHECKS. Use Python 3 standard library only (no pip installs) unless the prompt says otherwise.
+   Run the package's tests and validators before every push. A push with failing tests is not
+   allowed; fix first.
+
+8. SUB-AGENTS. You are the orchestrator. Split work into sub-tasks and run them in parallel,
+   using the model and reasoning settings in your prompt. Give every sub-agent the full rules
+   above (paste them), its exact input files, its exact output file, and the exact check it must
+   pass. Never let two sub-agents write the same file. You review and integrate their output;
+   sub-agents do not push.
+
+PROJECT BACKGROUND (read; do not act on anything outside your package)
+- Okiri is an iOS language-learning app (SwiftUI in ios/, Supabase backend in backend/).
+- Read docs/launch-handoff.md for the product rules, especially:
+  - AI only, no native speakers;
+  - never invent target-language facts;
+  - ElevenLabs voices;
+  - Kids data never goes to third parties.
+- 44 launch languages (codes):
+  - Romance: fr es pt-BR it ca gl ro
+  - Germanic, Nordic and Hungarian, plus English: de nl en sv nb da fi af hu
+  - Slavic, Greek, Turkish: pl cs sk hr ru el tr
+  - Asian: ja ko zh hi ar id ms vi tl ceb
+  - African and Creole: sw ln ht jam pcm so tw kea ha am zu
+- Claude sessions are working in parallel on other branches. Two of them own the language
+  curricula:
+  - claude/p24-langs-a (Romance, Germanic/Nordic/Hungarian, en);
+  - claude/p24-langs-b (all the others).
+  Read their latest files with:
+    git fetch origin claude/p24-langs-a claude/p24-langs-b
+    git show origin/claude/p24-langs-a:<path>     (or origin/claude/p24-langs-b:<path>)
+  Key files there:
+  - docs/languages/STANDARD.md (the language standard);
+  - docs/curriculum/<code>.md (concept map A1–C2, with concept ids);
+  - docs/curriculum/frequency/<code>.md (frequency vocabulary plan with a named source);
+  - docs/curriculum/notes/<code>.md (grammar and usage notes);
+  - docs/curriculum/phonology/<code>.md;
+  - docs/curriculum/reviews/<code>.md.
+  Use the langs-a version for its languages and the langs-b version for the others. Re-fetch
+  every ~2 hours, because they are still being written.
+- WAVE 1 IS DONE (9 Dec). Its branches are not on main yet; a Claude session is integrating them. Read them from these branches:
+  - origin/codex/p24-lexicons: frequency lexicons for 42 languages, backend/tools/lexicon/...
+  - origin/codex/p24-content: A1–A2 lessons for es, de, it, pt-BR, nl, sv, pl, tr and id. It also holds:
+    - content/foundation/README.md, the format rules;
+    - ios/tools/validate_language_content.py;
+    - content/foundation/tools/audit_frequency.py;
+    - docs/codex/C2-*.md, the review receipts and resolutions.
+  - origin/codex/p24-library: the content library (71,437 editions; public-domain and open-licence candidates).
+  - origin/codex/p24-rhymes: content/rhymes/ (684 pieces).
+- A Claude session (Q3) is independently quality-checking wave 1. When docs/codex/Q3-REPORT.md and
+  docs/codex/Q3-corrections.md appear on origin/claude/p24-codex-qa, read them. Apply the same lessons to your
+  own writing: avoid every error pattern Q3 lists. Re-check every ~2 hours.
+- Claude sessions are editing app code, the engine, the UI and the language docs right now. Stay strictly inside
+  your allowed paths. Never edit content/foundation/<code>.json for es, de, it, pt-BR, nl, sv, pl, tr or id:
+  a Claude session is applying corrections to those files.
+
+GOAL
+A learner of a non-Latin-script language must learn to read the script before the A1 lessons make sense. For each of
+  ja (hiragana, then katakana), ko (hangul), ru (Cyrillic), el (Greek), ar (Arabic, right-to-left, joining forms),
+  hi (Devanagari, matras, conjuncts), zh (pinyin with tones, then the first 150 most frequent characters), am (Ge'ez fidel)
+build a script primer as data the app can later teach from.
+
+A primer is a sequence of small units (4–8 symbols each) in a sensible teaching order. Each symbol has:
+- its forms;
+- its name;
+- its standard romanisation (name the romanisation system used);
+- an IPA value;
+- a plain-English sound hint;
+- 2–3 example words. Example words must come ONLY from that language's C1 lexicon top bands
+  (origin/codex/p24-lexicons; build privately, never commit lists) or from the A1 vocabulary in
+  docs/curriculum/frequency/<code>.md.
+
+Each unit also has:
+- recognition drills (symbol → sound, sound → symbol);
+- a short reading drill using only symbols learned so far.
+
+Stroke order: do NOT copy stroke data into the repo. Reference an openly licensed source by URL and licence
+(for example KanjiVG, CC BY-SA 3.0, for kana and kanji). Record the licence and leave the fetch for later.
+
+READ FIRST
+- docs/writing-systems.md and docs/non-latin-foundation.md (origin/claude/p24-langs-b, then main)
+- docs/curriculum/<code>.md and docs/curriculum/phonology/<code>.md for each language (origin/claude/p24-langs-b)
+- content/foundation/README.md (origin/codex/p24-content), for the house style of items and probes
+
+CHECKLIST
+[ ] 1. PROGRESS file.
+[ ] 2. content/scripts/README.md: the schema of content/scripts/<code>/primer.json. Required fields:
+       - units → symbols (forms, name, romanisation, romanisation system, IPA, hint, examples) → drills;
+       - right-to-left and joining-form fields for ar;
+       - matra and conjunct fields for hi;
+       - tone fields for zh.
+[ ] 3. content/scripts/tools/validate_primer.py, with unittest tests:
+       - schema checks;
+       - every symbol taught before it is used in a reading drill;
+       - every example word attested in the provided lexicon or vocabulary list;
+       - Unicode NFC;
+       - no duplicate symbols.
+[ ] 4–11. One item per language (ja, ko, ru, el, ar, hi, zh, am): author → Reviewer A → Reviewer B → resolver →
+          validator. Write the reviews to docs/codex/C7-reviews/<code>-A.md, -B.md and -resolution.md. Commit
+          after each language.
+[ ] 12. docs/codex/C7-REPORT.md: per language, units, symbols, drills, open issues, and the licence of every
+        referenced external source.
+[ ] 13. Re-read the checklist; confirm; final push.
+
+DONE WHEN item 13 is complete.

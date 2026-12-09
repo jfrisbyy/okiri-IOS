@@ -7241,6 +7241,1837 @@
           "exEn": "The actress reads the script."
         }
       ]
+    },
+    {
+      "id": "days-months-seasons",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Write ordinary weekday and month names in lowercase inside a sentence. Learn time expressions such as we wtorek for on Tuesday and w lipcu for in July. In dates the day is followed by a genitive month form.",
+        "examples": [
+          {
+            "fr": "Kurs zaczyna się w poniedziałek.",
+            "en": "The course starts on Monday.",
+            "note": "The weekday is written in lowercase."
+          },
+          {
+            "fr": "Wracam we wtorek.",
+            "en": "I am coming back on Tuesday.",
+            "note": "The usual phrase is we wtorek."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pracuję w środę.",
+            "en": "I am working on Wednesday.",
+            "note": "Środa changes to środę here."
+          }
+        ],
+        "commonMistake": "Do not capitalize every month name as in English. Compare lipiec as the name and piąty lipca for July fifth."
+      },
+      "items": [
+        {
+          "id": "days-months-seasons.1",
+          "fr": "Kurs zaczyna się w poniedziałek.",
+          "en": "The course starts on Monday.",
+          "ex": "Kurs zaczyna się w poniedziałek.",
+          "exEn": "The course starts on Monday.",
+          "note": "The weekday is written in lowercase.",
+          "blank": "poniedziałek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.2",
+          "fr": "Wracam we wtorek.",
+          "en": "I am coming back on Tuesday.",
+          "ex": "Wracam we wtorek.",
+          "exEn": "I am coming back on Tuesday.",
+          "note": "The usual phrase is we wtorek.",
+          "blank": "wtorek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.3",
+          "fr": "Pracuję w środę.",
+          "en": "I am working on Wednesday.",
+          "ex": "Pracuję w środę.",
+          "exEn": "I am working on Wednesday.",
+          "note": "Środa changes to środę here.",
+          "blank": "środę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.4",
+          "fr": "Spotkamy się w piątek.",
+          "en": "We will meet on Friday.",
+          "ex": "Spotkamy się w piątek.",
+          "exEn": "We will meet on Friday.",
+          "note": "W piątek is on Friday.",
+          "blank": "piątek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.5",
+          "fr": "Odpoczywam w niedzielę.",
+          "en": "I rest on Sunday.",
+          "ex": "Odpoczywam w niedzielę.",
+          "exEn": "I rest on Sunday.",
+          "note": "Niedziela becomes niedzielę.",
+          "blank": "niedzielę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.6",
+          "fr": "W styczniu jest zimno.",
+          "en": "It is cold in January.",
+          "ex": "W styczniu jest zimno.",
+          "exEn": "It is cold in January.",
+          "note": "Styczeń becomes styczniu.",
+          "blank": "styczniu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.7",
+          "fr": "Mam urodziny w maju.",
+          "en": "My birthday is in May.",
+          "ex": "Mam urodziny w maju.",
+          "exEn": "My birthday is in May.",
+          "note": "Maj becomes maju.",
+          "blank": "maju",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.8",
+          "fr": "Piątego lipca mam urlop.",
+          "en": "I have a day off on July fifth.",
+          "ex": "Piątego lipca mam urlop.",
+          "exEn": "I have a day off on July fifth.",
+          "note": "Dates use lipca.",
+          "blank": "lipca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.9",
+          "fr": "Latem jest u nas ciepło.",
+          "en": "It is warm here in summer.",
+          "ex": "Latem jest u nas ciepło.",
+          "exEn": "It is warm here in summer.",
+          "note": "Latem means in summer.",
+          "blank": "ciepło",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.10",
+          "fr": "Zimą wcześnie robi się ciemno.",
+          "en": "It gets dark early in winter.",
+          "ex": "Zimą wcześnie robi się ciemno.",
+          "exEn": "It gets dark early in winter.",
+          "note": "Zimą means in winter.",
+          "blank": "Zimą",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "days-months-seasons.p1",
+          "ask": "Which means on Tuesday?",
+          "fr": "dzień",
+          "en": "we wtorek",
+          "options": [
+            "w środę",
+            "w czwartek",
+            "w piątek"
+          ],
+          "ex": "Mam czas we wtorek.",
+          "exEn": "I have time on Tuesday."
+        },
+        {
+          "id": "days-months-seasons.p2",
+          "ask": "Which form comes after piątego in a July date? piątego ___",
+          "fr": "piątego ___",
+          "en": "lipca",
+          "options": [
+            "lipiec",
+            "lipcem",
+            "lipcu"
+          ],
+          "ex": "Piątego lipca wracam.",
+          "exEn": "I am coming back on July fifth."
+        },
+        {
+          "id": "days-months-seasons.p3",
+          "ask": "Which season does zimą name?",
+          "fr": "Zimą jest chłodno.",
+          "en": "winter",
+          "options": [
+            "spring",
+            "summer",
+            "autumn"
+          ],
+          "ex": "Zimą jest chłodno.",
+          "exEn": "It is chilly in winter."
+        }
+      ]
+    },
+    {
+      "id": "common-adjectives",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use everyday adjectives to describe size, age, temperature or cost. Adjectives agree with the noun even after jest. In friendly everyday speech fajny can mean nice or enjoyable, as in fajny film.",
+        "examples": [
+          {
+            "fr": "Ten plecak jest duży.",
+            "en": "This backpack is large.",
+            "note": "Duży describes overall size."
+          },
+          {
+            "fr": "To małe pudełko.",
+            "en": "It is a small box.",
+            "note": "Małe agrees with pudełko."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ta droga jest krótka.",
+            "en": "This road is short.",
+            "note": "Krótka describes its length."
+          }
+        ],
+        "commonMistake": "Duży means big and długi means long. Choose the property being described."
+      },
+      "items": [
+        {
+          "id": "common-adjectives.1",
+          "fr": "Ten plecak jest duży.",
+          "en": "This backpack is large.",
+          "ex": "Ten plecak jest duży.",
+          "exEn": "This backpack is large.",
+          "note": "Duży describes overall size.",
+          "blank": "duży",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.2",
+          "fr": "To małe pudełko.",
+          "en": "It is a small box.",
+          "ex": "To małe pudełko.",
+          "exEn": "It is a small box.",
+          "note": "Małe agrees with pudełko.",
+          "blank": "małe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.3",
+          "fr": "Ta droga jest krótka.",
+          "en": "This road is short.",
+          "ex": "Ta droga jest krótka.",
+          "exEn": "This road is short.",
+          "note": "Krótka describes its length.",
+          "blank": "krótka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.4",
+          "fr": "Mam nowy zegarek.",
+          "en": "I have a new watch.",
+          "ex": "Mam nowy zegarek.",
+          "exEn": "I have a new watch.",
+          "note": "Nowy means new.",
+          "blank": "nowy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.5",
+          "fr": "To stary most.",
+          "en": "It is an old bridge.",
+          "ex": "To stary most.",
+          "exEn": "It is an old bridge.",
+          "note": "Stary means old.",
+          "blank": "stary",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.6",
+          "fr": "Zupa jest ciepła.",
+          "en": "The soup is warm.",
+          "ex": "Zupa jest ciepła.",
+          "exEn": "The soup is warm.",
+          "note": "Ciepła describes temperature.",
+          "blank": "ciepła",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.7",
+          "fr": "Ten sok jest zimny.",
+          "en": "This juice is cold.",
+          "ex": "Ten sok jest zimny.",
+          "exEn": "This juice is cold.",
+          "note": "Zimny agrees with sok.",
+          "blank": "zimny",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.8",
+          "fr": "To drogi hotel.",
+          "en": "It is an expensive hotel.",
+          "ex": "To drogi hotel.",
+          "exEn": "It is an expensive hotel.",
+          "note": "Drogi describes the price.",
+          "blank": "drogi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.9",
+          "fr": "Znalazłam tani bilet.",
+          "en": "I found a cheap ticket.",
+          "ex": "Znalazłam tani bilet.",
+          "exEn": "I found a cheap ticket.",
+          "note": "Tani means inexpensive.",
+          "blank": "tani",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.10",
+          "fr": "To był fajny dzień.",
+          "en": "It was a nice day.",
+          "ex": "To był fajny dzień.",
+          "exEn": "It was a nice day.",
+          "note": "Fajny is conversational.",
+          "blank": "fajny",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-adjectives.p1",
+          "ask": "Which is the opposite of drogi when talking about a hotel price?",
+          "fr": "hotel",
+          "en": "tani",
+          "options": [
+            "krótki",
+            "stary",
+            "mały"
+          ],
+          "ex": "Ten hotel jest tani.",
+          "exEn": "This hotel is cheap."
+        },
+        {
+          "id": "common-adjectives.p2",
+          "ask": "In To fajny film, what opinion does fajny express?",
+          "fr": "To fajny film.",
+          "en": "the film is enjoyable",
+          "options": [
+            "the film is old",
+            "the film is cold",
+            "the film is long"
+          ],
+          "ex": "To fajny film.",
+          "exEn": "It is an enjoyable film."
+        },
+        {
+          "id": "common-adjectives.p3",
+          "ask": "Choose the adjective meaning cold for water. ___ woda",
+          "fr": "___ woda",
+          "en": "zimna",
+          "options": [
+            "zimny",
+            "zimne",
+            "zimną"
+          ],
+          "ex": "To zimna woda.",
+          "exEn": "It is cold water."
+        }
+      ]
+    },
+    {
+      "id": "common-verbs",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn an everyday verb from an infinitive and a present form. For actions with an endpoint, compare a process and its completed result: robić and zrobić, czytać and przeczytać. Some very common verbs, such as być, do not have an ordinary one-to-one aspect partner.",
+        "examples": [
+          {
+            "fr": "Co teraz robisz?",
+            "en": "What are you doing now?",
+            "note": "Robić: robię, robisz; zrobić gives a completed result."
+          },
+          {
+            "fr": "Czytasz jeszcze list?",
+            "en": "Are you still reading the letter?",
+            "note": "Czytać: czytam, czytasz; przeczytać means to finish reading it."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Piszę krótką wiadomość.",
+            "en": "I am writing a short message.",
+            "note": "Pisać: piszę, piszesz; napisać gives the written result."
+          }
+        ],
+        "commonMistake": "A completed partner such as przeczytać does not have the same ordinary present-time meaning as czytać."
+      },
+      "items": [
+        {
+          "id": "common-verbs.1",
+          "fr": "Co teraz robisz?",
+          "en": "What are you doing now?",
+          "ex": "Co teraz robisz?",
+          "exEn": "What are you doing now?",
+          "note": "Robić: robię, robisz; zrobić gives a completed result.",
+          "blank": "robisz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.2",
+          "fr": "Czytasz jeszcze list?",
+          "en": "Are you still reading the letter?",
+          "ex": "Czytasz jeszcze list?",
+          "exEn": "Are you still reading the letter?",
+          "note": "Czytać: czytam, czytasz; przeczytać means to finish reading it.",
+          "blank": "Czytasz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.3",
+          "fr": "Piszę krótką wiadomość.",
+          "en": "I am writing a short message.",
+          "ex": "Piszę krótką wiadomość.",
+          "exEn": "I am writing a short message.",
+          "note": "Pisać: piszę, piszesz; napisać gives the written result.",
+          "blank": "Piszę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.4",
+          "fr": "Jem małą kanapkę.",
+          "en": "I am eating a small sandwich.",
+          "ex": "Jem małą kanapkę.",
+          "exEn": "I am eating a small sandwich.",
+          "note": "Jeść: jem, jesz; zjeść gives the completed meal or item.",
+          "blank": "Jem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.5",
+          "fr": "Pijesz wodę?",
+          "en": "Are you drinking water?",
+          "ex": "Pijesz wodę?",
+          "exEn": "Are you drinking water?",
+          "note": "Pić: piję, pijesz; wypić means to finish drinking it.",
+          "blank": "Pijesz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.6",
+          "fr": "Biorę bilet ze stołu.",
+          "en": "I am taking a ticket from the table.",
+          "ex": "Biorę bilet ze stołu.",
+          "exEn": "I am taking a ticket from the table.",
+          "note": "Brać: biorę, bierzesz; wziąć is perfective.",
+          "blank": "Biorę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.7",
+          "fr": "Daję psu wodę.",
+          "en": "I am giving the dog water.",
+          "ex": "Daję psu wodę.",
+          "exEn": "I am giving the dog water.",
+          "note": "Dawać: daję, dajesz; dać is perfective.",
+          "blank": "Daję",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.8",
+          "fr": "Otwieram drzwi do kuchni.",
+          "en": "I am opening the kitchen door.",
+          "ex": "Otwieram drzwi do kuchni.",
+          "exEn": "I am opening the kitchen door.",
+          "note": "Otwierać: otwieram, otwierasz; otworzyć is perfective.",
+          "blank": "Otwieram",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.9",
+          "fr": "Czekasz na autobus?",
+          "en": "Are you waiting for the bus?",
+          "ex": "Czekasz na autobus?",
+          "exEn": "Are you waiting for the bus?",
+          "note": "Czekać: czekam, czekasz; poczekać frames a period of waiting.",
+          "blank": "Czekasz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.10",
+          "fr": "Widzę twój dom.",
+          "en": "I can see your house.",
+          "ex": "Widzę twój dom.",
+          "exEn": "I can see your house.",
+          "note": "Widzieć: widzę, widzisz; seeing as an event is often zobaczyć.",
+          "blank": "Widzę",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-verbs.p1",
+          "ask": "Which verb describes writing a message in progress?",
+          "fr": "Co robisz teraz?",
+          "en": "Piszę wiadomość.",
+          "options": [
+            "Piję wodę.",
+            "Czytam list.",
+            "Jem obiad."
+          ],
+          "ex": "Piszę wiadomość.",
+          "exEn": "I am writing a message."
+        },
+        {
+          "id": "common-verbs.p2",
+          "ask": "Which infinitive names the completed act paired with robić?",
+          "fr": "robić",
+          "en": "zrobić",
+          "options": [
+            "pić",
+            "jeść",
+            "czytać"
+          ],
+          "ex": "Chcę to zrobić.",
+          "exEn": "I want to get it done."
+        },
+        {
+          "id": "common-verbs.p3",
+          "ask": "Switch from “I drink” to “you drink.” Ja piję, ty ___.",
+          "fr": "Ja piję, ty ___.",
+          "en": "pijesz",
+          "options": [
+            "piję",
+            "pije",
+            "piją"
+          ],
+          "ex": "Ja piję, ty pijesz.",
+          "exEn": "I drink, you drink."
+        }
+      ]
+    },
+    {
+      "id": "letter-sound-correspondence",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Common letter groups can represent a single consonant. In the reference pronunciation ó sounds like u and rz like ż. Compare ł, which is close to English w, with Polish w, normally close to English v before a vowel.",
+        "examples": [
+          {
+            "fr": "Łódź to duże miasto.",
+            "en": "Łódź is a large city.",
+            "note": "Initial ł is close to English w."
+          },
+          {
+            "fr": "Woda jest na stole.",
+            "en": "The water is on the table.",
+            "note": "Initial w here is close to English v."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ten chleb jest dobry.",
+            "en": "This bread is good.",
+            "note": "Ch normally spells one consonant."
+          }
+        ],
+        "commonMistake": "Do not read the Polish letter w as English w. In woda the initial sound is closer to English v."
+      },
+      "items": [
+        {
+          "id": "letter-sound-correspondence.1",
+          "fr": "Łódź to duże miasto.",
+          "en": "Łódź is a large city.",
+          "ex": "Łódź to duże miasto.",
+          "exEn": "Łódź is a large city.",
+          "note": "Initial ł is close to English w.",
+          "blank": "Łódź",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "letter-sound-correspondence.2",
+          "fr": "Woda jest na stole.",
+          "en": "The water is on the table.",
+          "ex": "Woda jest na stole.",
+          "exEn": "The water is on the table.",
+          "note": "Initial w here is close to English v.",
+          "blank": "Woda",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "letter-sound-correspondence.3",
+          "fr": "Ten chleb jest dobry.",
+          "en": "This bread is good.",
+          "ex": "Ten chleb jest dobry.",
+          "exEn": "This bread is good.",
+          "note": "Ch normally spells one consonant.",
+          "blank": "chleb",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "letter-sound-correspondence.4",
+          "fr": "Lubię ten ser.",
+          "en": "I like this cheese.",
+          "ex": "Lubię ten ser.",
+          "exEn": "I like this cheese.",
+          "note": "S starts the word with a plain s sound.",
+          "blank": "ser",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "letter-sound-correspondence.5",
+          "fr": "Szafa stoi w rogu.",
+          "en": "The wardrobe stands in the corner.",
+          "ex": "Szafa stoi w rogu.",
+          "exEn": "The wardrobe stands in the corner.",
+          "note": "Sz spells one consonant.",
+          "blank": "Szafa",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "letter-sound-correspondence.6",
+          "fr": "Czapka leży w domu.",
+          "en": "The cap is at home.",
+          "ex": "Czapka leży w domu.",
+          "exEn": "The cap is at home.",
+          "note": "Cz represents an affricate.",
+          "blank": "Czapka",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "letter-sound-correspondence.7",
+          "fr": "Żaba siedzi w wodzie.",
+          "en": "The frog sits in the water.",
+          "ex": "Żaba siedzi w wodzie.",
+          "exEn": "The frog sits in the water.",
+          "note": "Ż is a single consonant.",
+          "blank": "Żaba",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "letter-sound-correspondence.8",
+          "fr": "Rzeka jest długa.",
+          "en": "The river is long.",
+          "ex": "Rzeka jest długa.",
+          "exEn": "The river is long.",
+          "note": "Rz begins rzeka with the same consonant as ż in żaba.",
+          "blank": "Rzeka",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "letter-sound-correspondence.9",
+          "fr": "Na stole jest dżem.",
+          "en": "There is jam on the table.",
+          "ex": "Na stole jest dżem.",
+          "exEn": "There is jam on the table.",
+          "note": "Dż spells the initial affricate.",
+          "blank": "dżem",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "letter-sound-correspondence.10",
+          "fr": "Mój brudny kubek stoi tutaj.",
+          "en": "My dirty mug is here.",
+          "ex": "Mój brudny kubek stoi tutaj.",
+          "exEn": "My dirty mug is here.",
+          "note": "U has the same vowel quality as ó.",
+          "blank": "brudny",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "letter-sound-correspondence.p1",
+          "ask": "Which Polish lettering gives an English-w-like onset in łapa?",
+          "fr": "łapa",
+          "en": "ł",
+          "options": [
+            "w",
+            "l",
+            "r"
+          ],
+          "ex": "Pies podnosi łapę.",
+          "exEn": "The dog lifts its paw.",
+          "mode": "recognition"
+        },
+        {
+          "id": "letter-sound-correspondence.p2",
+          "ask": "Which letter has the same vowel sound as ó?",
+          "fr": "ó",
+          "en": "u",
+          "options": [
+            "o",
+            "a",
+            "y"
+          ],
+          "ex": "Stół jest tutaj.",
+          "exEn": "The table is here.",
+          "mode": "recognition"
+        },
+        {
+          "id": "letter-sound-correspondence.p3",
+          "ask": "How many consonant sounds does initial sz normally spell in szafa?",
+          "fr": "szafa",
+          "en": "one",
+          "options": [
+            "two",
+            "three",
+            "none"
+          ],
+          "ex": "Szafa jest pusta.",
+          "exEn": "The wardrobe is empty.",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "sibilant-series",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Polish distinguishes three hissing series. Compare s in sok, sz in szok and the softer ś in śpi. There are corresponding contrasts in other sets, including c, cz and ć. Listen for which consonant begins the word.",
+        "examples": [
+          {
+            "fr": "Ten sok jest dla mamy.",
+            "en": "This juice is for Mum.",
+            "note": "Sok starts with plain s."
+          },
+          {
+            "fr": "To był szok dla rodziny.",
+            "en": "It was a shock for the family.",
+            "note": "Szok starts with sz."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dziecko śpi spokojnie.",
+            "en": "The child is sleeping peacefully.",
+            "note": "Śpi starts with soft ś."
+          }
+        ],
+        "commonMistake": "Do not collapse sz and ś into a single sound simply because both may remind an English speaker of sh."
+      },
+      "items": [
+        {
+          "id": "sibilant-series.1",
+          "fr": "Ten sok jest dla mamy.",
+          "en": "This juice is for Mum.",
+          "ex": "Ten sok jest dla mamy.",
+          "exEn": "This juice is for Mum.",
+          "note": "Sok starts with plain s.",
+          "blank": "sok",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "sibilant-series.2",
+          "fr": "To był szok dla rodziny.",
+          "en": "It was a shock for the family.",
+          "ex": "To był szok dla rodziny.",
+          "exEn": "It was a shock for the family.",
+          "note": "Szok starts with sz.",
+          "blank": "szok",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "sibilant-series.3",
+          "fr": "Dziecko śpi spokojnie.",
+          "en": "The child is sleeping peacefully.",
+          "ex": "Dziecko śpi spokojnie.",
+          "exEn": "The child is sleeping peacefully.",
+          "note": "Śpi starts with soft ś.",
+          "blank": "śpi",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "sibilant-series.4",
+          "fr": "Ta cena jest za wysoka.",
+          "en": "This price is too high.",
+          "ex": "Ta cena jest za wysoka.",
+          "exEn": "This price is too high.",
+          "note": "Cena starts with c.",
+          "blank": "cena",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "sibilant-series.5",
+          "fr": "Mamy jeszcze czas.",
+          "en": "We still have time.",
+          "ex": "Mamy jeszcze czas.",
+          "exEn": "We still have time.",
+          "note": "Czas starts with cz.",
+          "blank": "czas",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "sibilant-series.6",
+          "fr": "To moje ciało.",
+          "en": "This is my body.",
+          "ex": "To moje ciało.",
+          "exEn": "This is my body.",
+          "note": "Ci before a vowel represents the soft ć type.",
+          "blank": "ciało",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "sibilant-series.7",
+          "fr": "Mam nowe siano.",
+          "en": "I have new hay.",
+          "ex": "Mam nowe siano.",
+          "exEn": "I have new hay.",
+          "note": "Si before a vowel gives the soft ś type.",
+          "blank": "siano",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "sibilant-series.8",
+          "fr": "Ten szal jest szary.",
+          "en": "This scarf is grey.",
+          "ex": "Ten szal jest szary.",
+          "exEn": "This scarf is grey.",
+          "note": "Szal begins with sz.",
+          "blank": "szal",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "sibilant-series.9",
+          "fr": "Daj mi żółty kubek.",
+          "en": "Give me the yellow mug.",
+          "ex": "Daj mi żółty kubek.",
+          "exEn": "Give me the yellow mug.",
+          "note": "Ż begins the voiced counterpart of the sz series.",
+          "blank": "żółty",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "sibilant-series.10",
+          "fr": "Lubię zimę.",
+          "en": "I like winter.",
+          "ex": "Lubię zimę.",
+          "exEn": "I like winter.",
+          "note": "The z before i is soft here.",
+          "blank": "zimę",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "sibilant-series.p1",
+          "ask": "If the first sound of sok changes to the sz sound but the rest stays the same, which word results?",
+          "fr": "sok",
+          "en": "szok",
+          "options": [
+            "soki",
+            "krok",
+            "stok"
+          ],
+          "ex": "To był szok.",
+          "exEn": "It was a shock.",
+          "mode": "recognition"
+        },
+        {
+          "id": "sibilant-series.p2",
+          "ask": "Which begins with the SOFT ś-type consonant rather than plain s or sz?",
+          "fr": "siano · sok · szok · sala",
+          "en": "siano",
+          "options": [
+            "sok",
+            "szok",
+            "sala"
+          ],
+          "ex": "Siano jest suche.",
+          "exEn": "The hay is dry.",
+          "mode": "recognition"
+        },
+        {
+          "id": "sibilant-series.p3",
+          "ask": "Which begins with the cz sound rather than the consonant at the start of cena or ciało?",
+          "fr": "czas · cena · ciało · cel",
+          "en": "czas",
+          "options": [
+            "cena",
+            "ciało",
+            "cel"
+          ],
+          "ex": "Mam czas na kawę.",
+          "exEn": "I have time for coffee.",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "soft-consonants-and-i",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "The soft consonant written ś at the end of a word or before another consonant is often written si before a vowel. The same pattern appears with ć/ci, ń/ni, ź/zi and dź/dzi. In words like nie, the i marks softness without adding another syllable.",
+        "examples": [
+          {
+            "fr": "To jest koń.",
+            "en": "That is a horse.",
+            "note": "At the end, softness is written ń."
+          },
+          {
+            "fr": "Widzę konia.",
+            "en": "I see a horse.",
+            "note": "Before a, the same soft consonant is spelled ni."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Śnieg już pada.",
+            "en": "It is snowing already.",
+            "note": "Ś before the consonant n is written with an acute."
+          }
+        ],
+        "commonMistake": "Do not split nie into two syllables. Here i signals the softness of n before e."
+      },
+      "items": [
+        {
+          "id": "soft-consonants-and-i.1",
+          "fr": "To jest koń.",
+          "en": "That is a horse.",
+          "ex": "To jest koń.",
+          "exEn": "That is a horse.",
+          "note": "At the end, softness is written ń.",
+          "blank": "koń",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "soft-consonants-and-i.2",
+          "fr": "Widzę konia.",
+          "en": "I see a horse.",
+          "ex": "Widzę konia.",
+          "exEn": "I see a horse.",
+          "note": "Before a, the same soft consonant is spelled ni.",
+          "blank": "konia",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "soft-consonants-and-i.3",
+          "fr": "Śnieg już pada.",
+          "en": "It is snowing already.",
+          "ex": "Śnieg już pada.",
+          "exEn": "It is snowing already.",
+          "note": "Ś before the consonant n is written with an acute.",
+          "blank": "Śnieg",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "soft-consonants-and-i.4",
+          "fr": "To jest sieć.",
+          "en": "It is a net.",
+          "ex": "To jest sieć.",
+          "exEn": "It is a net.",
+          "note": "Si before e marks softness, and final ć takes an acute.",
+          "blank": "sieć",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "soft-consonants-and-i.5",
+          "fr": "Tu rośnie cienka trawa.",
+          "en": "Thin grass grows here.",
+          "ex": "Tu rośnie cienka trawa.",
+          "exEn": "Thin grass grows here.",
+          "note": "Ci before e marks softness.",
+          "blank": "cienka",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "soft-consonants-and-i.6",
+          "fr": "Dzień był długi.",
+          "en": "The day was long.",
+          "ex": "Dzień był długi.",
+          "exEn": "The day was long.",
+          "note": "Dzi before e represents the soft consonant.",
+          "blank": "Dzień",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "soft-consonants-and-i.7",
+          "fr": "To nie ja.",
+          "en": "It is not me.",
+          "ex": "To nie ja.",
+          "exEn": "It is not me.",
+          "note": "Nie is one syllable.",
+          "blank": "nie",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "soft-consonants-and-i.8",
+          "fr": "Woda jest ciepła.",
+          "en": "The water is warm.",
+          "ex": "Woda jest ciepła.",
+          "exEn": "The water is warm.",
+          "note": "Ci before e is a soft consonant.",
+          "blank": "ciepła",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "soft-consonants-and-i.9",
+          "fr": "Ziemia jest mokra.",
+          "en": "The ground is wet.",
+          "ex": "Ziemia jest mokra.",
+          "exEn": "The ground is wet.",
+          "note": "Zi before e represents soft ź.",
+          "blank": "Ziemia",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "soft-consonants-and-i.10",
+          "fr": "Mam dłoń na stole.",
+          "en": "My hand is on the table.",
+          "ex": "Mam dłoń na stole.",
+          "exEn": "My hand is on the table.",
+          "note": "The final soft consonant is written ń.",
+          "blank": "dłoń",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "soft-consonants-and-i.p1",
+          "ask": "How many syllables are normally heard in nie?",
+          "fr": "nie",
+          "en": "one",
+          "options": [
+            "two",
+            "three",
+            "four"
+          ],
+          "ex": "Nie chcę spać.",
+          "exEn": "I do not want to sleep.",
+          "mode": "recognition"
+        },
+        {
+          "id": "soft-consonants-and-i.p2",
+          "ask": "What does i do before a in konia?",
+          "fr": "konia",
+          "en": "marks a soft n without a separate syllable",
+          "options": [
+            "adds a separate stressed i",
+            "makes n hard",
+            "silences a"
+          ],
+          "ex": "Szukam konia.",
+          "exEn": "I am looking for a horse.",
+          "mode": "recognition"
+        },
+        {
+          "id": "soft-consonants-and-i.p3",
+          "ask": "Which spelling marks soft ń at the END of the word for horse?",
+          "fr": "horse",
+          "en": "koń",
+          "options": [
+            "kon",
+            "koni",
+            "kąt"
+          ],
+          "ex": "Koń biegnie.",
+          "exEn": "The horse is running.",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "y-vs-i-vowel",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Polish y and i represent different vowels. The contrast can change meaning: być means to be, while bić means to hit. Listen to the vowel and to the preceding consonant, which is often affected by i.",
+        "examples": [
+          {
+            "fr": "Chcę tam być.",
+            "en": "I want to be there.",
+            "note": "Być has y."
+          },
+          {
+            "fr": "Nie wolno bić dzieci.",
+            "en": "Hitting children is forbidden.",
+            "note": "Bić has i."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "To my dzwonimy.",
+            "en": "We are the ones calling.",
+            "note": "My has y and means we."
+          }
+        ],
+        "commonMistake": "Do not replace y everywhere with i. Być and bić are two different verbs."
+      },
+      "items": [
+        {
+          "id": "y-vs-i-vowel.1",
+          "fr": "Chcę tam być.",
+          "en": "I want to be there.",
+          "ex": "Chcę tam być.",
+          "exEn": "I want to be there.",
+          "note": "Być has y.",
+          "blank": "być",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "y-vs-i-vowel.2",
+          "fr": "Nie wolno bić dzieci.",
+          "en": "Hitting children is forbidden.",
+          "ex": "Nie wolno bić dzieci.",
+          "exEn": "Hitting children is forbidden.",
+          "note": "Bić has i.",
+          "blank": "bić",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "y-vs-i-vowel.3",
+          "fr": "To my dzwonimy.",
+          "en": "We are the ones calling.",
+          "ex": "To my dzwonimy.",
+          "exEn": "We are the ones calling.",
+          "note": "My has y and means we.",
+          "blank": "my",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "y-vs-i-vowel.4",
+          "fr": "Daj mi ten sok.",
+          "en": "Give me that juice.",
+          "ex": "Daj mi ten sok.",
+          "exEn": "Give me that juice.",
+          "note": "Mi has i and means to me.",
+          "blank": "mi",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "y-vs-i-vowel.5",
+          "fr": "Jaki to typ?",
+          "en": "What type is it?",
+          "ex": "Jaki to typ?",
+          "exEn": "What type is it?",
+          "note": "Typ contains y.",
+          "blank": "typ",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "y-vs-i-vowel.6",
+          "fr": "Mam list dla taty.",
+          "en": "I have a letter for Dad.",
+          "ex": "Mam list dla taty.",
+          "exEn": "I have a letter for Dad.",
+          "note": "List contains i.",
+          "blank": "list",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "y-vs-i-vowel.7",
+          "fr": "To jest dym.",
+          "en": "That is smoke.",
+          "ex": "To jest dym.",
+          "exEn": "That is smoke.",
+          "note": "Dym has y.",
+          "blank": "dym",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "y-vs-i-vowel.8",
+          "fr": "On ma film na telefonie.",
+          "en": "He has a film on his phone.",
+          "ex": "On ma film na telefonie.",
+          "exEn": "He has a film on his phone.",
+          "note": "Film has i.",
+          "blank": "film",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "y-vs-i-vowel.9",
+          "fr": "Ty masz mapę.",
+          "en": "You have the map.",
+          "ex": "Ty masz mapę.",
+          "exEn": "You have the map.",
+          "note": "Ty contains y.",
+          "blank": "Ty",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "y-vs-i-vowel.10",
+          "fr": "Bilet do kina jest tani.",
+          "en": "A cinema ticket is cheap.",
+          "ex": "Bilet do kina jest tani.",
+          "exEn": "A cinema ticket is cheap.",
+          "note": "Kina contains i.",
+          "blank": "kina",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "y-vs-i-vowel.p1",
+          "ask": "Changing być to bić changes which vowel?",
+          "fr": "być → bić",
+          "en": "y to i",
+          "options": [
+            "i to y",
+            "a to i",
+            "e to y"
+          ],
+          "ex": "Nie chcę tam być.",
+          "exEn": "I do not want to be there.",
+          "mode": "recognition"
+        },
+        {
+          "id": "y-vs-i-vowel.p2",
+          "ask": "Which word means “to hit,” with the i vowel?",
+          "fr": "być / bić",
+          "en": "bić",
+          "options": [
+            "być",
+            "myć",
+            "żyć"
+          ],
+          "ex": "Nie należy bić.",
+          "exEn": "One should not hit.",
+          "mode": "recognition"
+        },
+        {
+          "id": "y-vs-i-vowel.p3",
+          "ask": "Which pair contrasts “we” with “to me” by changing y to i?",
+          "fr": "short pronouns",
+          "en": "my / mi",
+          "options": [
+            "ty / my",
+            "mi / ci",
+            "my / wy"
+          ],
+          "ex": "My tu mieszkamy.",
+          "exEn": "We live here.",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "nasal-vowels",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Written ą and ę change their realization with the following sound. Before stop consonants, a vowel plus a nasal consonant is common. Before a fricative the nasal quality spreads differently. At the end of a word, ę often sounds close to ordinary e.",
+        "examples": [
+          {
+            "fr": "To moja ręka.",
+            "en": "This is my hand.",
+            "note": "Before k, the nasal element anticipates the back of the mouth."
+          },
+          {
+            "fr": "Na stole leży ząb z plastiku.",
+            "en": "There is a plastic tooth on the table.",
+            "note": "Before b the nasal component is made with the lips."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Idę do babci.",
+            "en": "I am going to Grandma's.",
+            "note": "Final ę often has very weak or absent nasalization."
+          }
+        ],
+        "commonMistake": "Do not pronounce a separate n after every written nasal vowel. Compare the different environments in ręka, wąż and final idę."
+      },
+      "items": [
+        {
+          "id": "nasal-vowels.1",
+          "fr": "To moja ręka.",
+          "en": "This is my hand.",
+          "ex": "To moja ręka.",
+          "exEn": "This is my hand.",
+          "note": "Before k, the nasal element anticipates the back of the mouth.",
+          "blank": "ręka",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowels.2",
+          "fr": "Na stole leży ząb z plastiku.",
+          "en": "There is a plastic tooth on the table.",
+          "ex": "Na stole leży ząb z plastiku.",
+          "exEn": "There is a plastic tooth on the table.",
+          "note": "Before b the nasal component is made with the lips.",
+          "blank": "ząb",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowels.3",
+          "fr": "Idę do babci.",
+          "en": "I am going to Grandma's.",
+          "ex": "Idę do babci.",
+          "exEn": "I am going to Grandma's.",
+          "note": "Final ę often has very weak or absent nasalization.",
+          "blank": "Idę",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowels.4",
+          "fr": "To mój kąt.",
+          "en": "It is my corner.",
+          "ex": "To mój kąt.",
+          "exEn": "It is my corner.",
+          "note": "Before t, a nasal consonant can be heard.",
+          "blank": "kąt",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowels.5",
+          "fr": "W lesie jest wąż.",
+          "en": "There is a snake in the forest.",
+          "ex": "W lesie jest wąż.",
+          "exEn": "There is a snake in the forest.",
+          "note": "The nasal vowel occurs before a fricative.",
+          "blank": "wąż",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowels.6",
+          "fr": "Kupuję świeże mięso.",
+          "en": "I am buying fresh meat.",
+          "ex": "Kupuję świeże mięso.",
+          "exEn": "I am buying fresh meat.",
+          "note": "Here ę precedes s.",
+          "blank": "mięso",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowels.7",
+          "fr": "Ona ma pięć lat.",
+          "en": "She is five years old.",
+          "ex": "Ona ma pięć lat.",
+          "exEn": "She is five years old.",
+          "note": "The nasal element adapts before the affricate.",
+          "blank": "pięć",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowels.8",
+          "fr": "Czekam na pociąg.",
+          "en": "I am waiting for a train.",
+          "ex": "Czekam na pociąg.",
+          "exEn": "I am waiting for a train.",
+          "note": "The nasal component before g is formed at the back of the mouth.",
+          "blank": "pociąg",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowels.9",
+          "fr": "Chcę tam zostać.",
+          "en": "I want to stay there.",
+          "ex": "Chcę tam zostać.",
+          "exEn": "I want to stay there.",
+          "note": "Final ę is often close to e.",
+          "blank": "Chcę",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "nasal-vowels.10",
+          "fr": "Siedzę pod dębem.",
+          "en": "I am sitting under the oak.",
+          "ex": "Siedzę pod dębem.",
+          "exEn": "I am sitting under the oak.",
+          "note": "Before b, the nasal component uses the lips.",
+          "blank": "dębem",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "nasal-vowels.p1",
+          "ask": "Which word contains a written nasal vowel immediately before k, where the nasal component anticipates that consonant?",
+          "fr": "ręka · idę · wąs · chcę",
+          "en": "ręka",
+          "options": [
+            "idę",
+            "wąs",
+            "chcę"
+          ],
+          "ex": "Ręka mnie boli.",
+          "exEn": "My hand hurts.",
+          "mode": "recognition"
+        },
+        {
+          "id": "nasal-vowels.p2",
+          "ask": "Which is normal for final ę in ordinary speech in idę?",
+          "fr": "idę",
+          "en": "it can sound close to e",
+          "options": [
+            "it must always end in a strong m",
+            "it always becomes a",
+            "it adds a second final syllable"
+          ],
+          "ex": "Już idę.",
+          "exEn": "I am coming now.",
+          "mode": "recognition"
+        },
+        {
+          "id": "nasal-vowels.p3",
+          "ask": "Before b in zęby, where is the nasal consonant made?",
+          "fr": "zęby",
+          "en": "at the lips, like m",
+          "options": [
+            "at the teeth like s",
+            "at the back like k",
+            "at the throat like h"
+          ],
+          "ex": "To moje zęby.",
+          "exEn": "These are my teeth.",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "penultimate-stress",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Most ordinary Polish words have stress on the next-to-last syllable. Count syllables from the end rather than stressing a fixed written letter. Dom is one syllable; in a longer word such as kanapa, the middle syllable gets the usual stress.",
+        "examples": [
+          {
+            "fr": "To kanapa mamy.",
+            "en": "This is Mum's sofa.",
+            "note": "Ka-NA-pa has stress on its middle syllable."
+          },
+          {
+            "fr": "Tu jest ulica Długa.",
+            "en": "This is Długa Street.",
+            "note": "U-LI-ca has stress on its middle syllable."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Szukam telefonu.",
+            "en": "I am looking for a phone.",
+            "note": "Te-le-FO-nu has penultimate stress."
+          }
+        ],
+        "commonMistake": "In a three-syllable word with the regular pattern, the middle syllable carries the stress, not the first one."
+      },
+      "items": [
+        {
+          "id": "penultimate-stress.1",
+          "fr": "To kanapa mamy.",
+          "en": "This is Mum's sofa.",
+          "ex": "To kanapa mamy.",
+          "exEn": "This is Mum's sofa.",
+          "note": "Ka-NA-pa has stress on its middle syllable.",
+          "blank": "kanapa",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "penultimate-stress.2",
+          "fr": "Tu jest ulica Długa.",
+          "en": "This is Długa Street.",
+          "ex": "Tu jest ulica Długa.",
+          "exEn": "This is Długa Street.",
+          "note": "U-LI-ca has stress on its middle syllable.",
+          "blank": "ulica",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "penultimate-stress.3",
+          "fr": "Szukam telefonu.",
+          "en": "I am looking for a phone.",
+          "ex": "Szukam telefonu.",
+          "exEn": "I am looking for a phone.",
+          "note": "Te-le-FO-nu has penultimate stress.",
+          "blank": "telefonu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "penultimate-stress.4",
+          "fr": "Lubię to miasto.",
+          "en": "I like this city.",
+          "ex": "Lubię to miasto.",
+          "exEn": "I like this city.",
+          "note": "MIA-sto has two syllables.",
+          "blank": "miasto",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "penultimate-stress.5",
+          "fr": "Ona gotuje obiad.",
+          "en": "She is cooking lunch.",
+          "ex": "Ona gotuje obiad.",
+          "exEn": "She is cooking lunch.",
+          "note": "Go-TU-je stresses the second-to-last syllable.",
+          "blank": "gotuje",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "penultimate-stress.6",
+          "fr": "On pracuje w szkole.",
+          "en": "He works in a school.",
+          "ex": "On pracuje w szkole.",
+          "exEn": "He works in a school.",
+          "note": "Pra-CU-je stresses the middle syllable.",
+          "blank": "pracuje",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "penultimate-stress.7",
+          "fr": "Czy to sobota?",
+          "en": "Is that Saturday?",
+          "ex": "Czy to sobota?",
+          "exEn": "Is that Saturday?",
+          "note": "So-BO-ta follows the regular rule.",
+          "blank": "sobota",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "penultimate-stress.8",
+          "fr": "Dziś jest niedziela.",
+          "en": "Today is Sunday.",
+          "ex": "Dziś jest niedziela.",
+          "exEn": "Today is Sunday.",
+          "note": "Nie-DZIE-la stresses the middle syllable.",
+          "blank": "niedziela",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "penultimate-stress.9",
+          "fr": "To moja rodzina.",
+          "en": "This is my family.",
+          "ex": "To moja rodzina.",
+          "exEn": "This is my family.",
+          "note": "Ro-DZI-na stresses the middle syllable.",
+          "blank": "rodzina",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "penultimate-stress.10",
+          "fr": "Ona mieszka blisko.",
+          "en": "She lives nearby.",
+          "ex": "Ona mieszka blisko.",
+          "exEn": "She lives nearby.",
+          "note": "MIESZ-ka stresses the first of two syllables.",
+          "blank": "mieszka",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "penultimate-stress.p1",
+          "ask": "Where is the regular stress in ka-na-pa?",
+          "fr": "kanapa",
+          "en": "NA",
+          "options": [
+            "KA",
+            "PA",
+            "all three equally"
+          ],
+          "ex": "Kanapa jest wygodna.",
+          "exEn": "The sofa is comfortable.",
+          "mode": "recognition"
+        },
+        {
+          "id": "penultimate-stress.p2",
+          "ask": "Which syllable is most prominent in ro-dzi-na?",
+          "fr": "rodzina",
+          "en": "the middle syllable dzi",
+          "options": [
+            "the first syllable ro",
+            "the final syllable na",
+            "all syllables equally"
+          ],
+          "ex": "To duża rodzina.",
+          "exEn": "It is a large family.",
+          "mode": "recognition"
+        },
+        {
+          "id": "penultimate-stress.p3",
+          "ask": "Which syllable is stressed in the regular two-syllable word mia-sto?",
+          "fr": "miasto",
+          "en": "the first (mia)",
+          "options": [
+            "the second (sto)",
+            "neither",
+            "both equally"
+          ],
+          "ex": "Miasto już śpi.",
+          "exEn": "The city is already asleep.",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "voicing-assimilation",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In isolation or before a pause, many Polish words end in a voiceless consonant sound even when the spelling has a voiced letter. A related form may reveal the spelling again: compare chleb with chleba. Neighbouring consonants can also affect voicing.",
+        "examples": [
+          {
+            "fr": "To dobry chleb.",
+            "en": "It is good bread.",
+            "note": "Before a pause, final b sounds like p."
+          },
+          {
+            "fr": "Nie ma chleba.",
+            "en": "There is no bread.",
+            "note": "The b before a vowel is voiced."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "To stary sad.",
+            "en": "It is an old orchard.",
+            "note": "The final d can sound like t."
+          }
+        ],
+        "commonMistake": "Do not respell chleb with p just because the final sound can resemble p before a pause."
+      },
+      "items": [
+        {
+          "id": "voicing-assimilation.1",
+          "fr": "To dobry chleb.",
+          "en": "It is good bread.",
+          "ex": "To dobry chleb.",
+          "exEn": "It is good bread.",
+          "note": "Before a pause, final b sounds like p.",
+          "blank": "chleb",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "voicing-assimilation.2",
+          "fr": "Nie ma chleba.",
+          "en": "There is no bread.",
+          "ex": "Nie ma chleba.",
+          "exEn": "There is no bread.",
+          "note": "The b before a vowel is voiced.",
+          "blank": "chleba",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "voicing-assimilation.3",
+          "fr": "To stary sad.",
+          "en": "It is an old orchard.",
+          "ex": "To stary sad.",
+          "exEn": "It is an old orchard.",
+          "note": "The final d can sound like t.",
+          "blank": "sad",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "voicing-assimilation.4",
+          "fr": "Nie widzę sadu.",
+          "en": "I do not see the orchard.",
+          "ex": "Nie widzę sadu.",
+          "exEn": "I do not see the orchard.",
+          "note": "The related form has d before u.",
+          "blank": "sadu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "voicing-assimilation.5",
+          "fr": "To ważny kod.",
+          "en": "It is an important code.",
+          "ex": "To ważny kod.",
+          "exEn": "It is an important code.",
+          "note": "Final d is devoiced before a pause.",
+          "blank": "kod",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "voicing-assimilation.6",
+          "fr": "Do wpisania kodu mam minutę.",
+          "en": "I have a minute to enter the code.",
+          "ex": "Do wpisania kodu mam minutę.",
+          "exEn": "I have a minute to enter the code.",
+          "note": "Before a vowel the d is voiced.",
+          "blank": "kodu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "voicing-assimilation.7",
+          "fr": "On lubi miód.",
+          "en": "He likes honey.",
+          "ex": "On lubi miód.",
+          "exEn": "He likes honey.",
+          "note": "Final d can sound like t before a pause.",
+          "blank": "miód",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "voicing-assimilation.8",
+          "fr": "Nie chcę miodu.",
+          "en": "I do not want honey.",
+          "ex": "Nie chcę miodu.",
+          "exEn": "I do not want honey.",
+          "note": "D is voiced before u.",
+          "blank": "miodu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "voicing-assimilation.9",
+          "fr": "Proszę o podpis.",
+          "en": "I would like a signature.",
+          "ex": "Proszę o podpis.",
+          "exEn": "I would like a signature.",
+          "note": "The d before voiceless p is pronounced voiceless.",
+          "blank": "podpis",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "voicing-assimilation.10",
+          "fr": "Kwiat stoi w wodzie.",
+          "en": "The flower is standing in water.",
+          "ex": "Kwiat stoi w wodzie.",
+          "exEn": "The flower is standing in water.",
+          "note": "W after voiceless k sounds like f here.",
+          "blank": "Kwiat",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "voicing-assimilation.p1",
+          "ask": "Before a pause, what final sound is expected in chleb?",
+          "fr": "chleb",
+          "en": "a p-like sound",
+          "options": [
+            "an m-like sound",
+            "a vowel",
+            "an r-like sound"
+          ],
+          "ex": "To chleb.",
+          "exEn": "It is bread.",
+          "mode": "recognition"
+        },
+        {
+          "id": "voicing-assimilation.p2",
+          "ask": "Which related form helps recover final written d in sad?",
+          "fr": "sad",
+          "en": "sadu",
+          "options": [
+            "sat",
+            "sok",
+            "sól"
+          ],
+          "ex": "Nie ma sadu.",
+          "exEn": "There is no orchard.",
+          "mode": "recognition"
+        },
+        {
+          "id": "voicing-assimilation.p3",
+          "ask": "What usually happens to written w after k at the start of kwiat?",
+          "fr": "kwiat",
+          "en": "it sounds like f",
+          "options": [
+            "it becomes the English w sound",
+            "it adds a syllable",
+            "it becomes b"
+          ],
+          "ex": "Widzę kwiat.",
+          "exEn": "I see a flower.",
+          "mode": "recognition"
+        }
+      ]
     }
   ]
 }

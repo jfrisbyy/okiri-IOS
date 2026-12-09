@@ -1,0 +1,1846 @@
+{
+  "version": 2,
+  "language": "tr",
+  "skills": [
+    {
+      "id": "no-gender-and-o",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use o for one person or thing you are talking about. The same pronoun refers back to a man, a woman or an object. Use onlar to refer back to several people.",
+        "examples": [
+          {
+            "fr": "Annem burada. O doktor.",
+            "en": "My mother is here. She is a doctor.",
+            "note": "O refers back to annem."
+          },
+          {
+            "fr": "Babam evde. O hasta.",
+            "en": "My father is at home. He is ill.",
+            "note": "O refers back to babam."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "İki kardeşim var. Onlar öğrenci.",
+            "en": "I have two siblings. They are students.",
+            "note": "Onlar refers to more than one person."
+          }
+        ],
+        "commonMistake": "You cannot tell a person's gender from o alone. Look for a name or a word such as annem to find out who is meant."
+      },
+      "items": [
+        {
+          "id": "no-gender-and-o.1",
+          "fr": "Annem burada. O doktor.",
+          "en": "My mother is here. She is a doctor.",
+          "ex": "Annem burada. O doktor.",
+          "exEn": "My mother is here. She is a doctor.",
+          "blank": "O",
+          "note": "O refers back to annem.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-gender-and-o.2",
+          "fr": "Babam evde. O hasta.",
+          "en": "My father is at home. He is ill.",
+          "ex": "Babam evde. O hasta.",
+          "exEn": "My father is at home. He is ill.",
+          "blank": "O",
+          "note": "O refers back to babam.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-gender-and-o.3",
+          "fr": "İki kardeşim var. Onlar öğrenci.",
+          "en": "I have two siblings. They are students.",
+          "ex": "İki kardeşim var. Onlar öğrenci.",
+          "exEn": "I have two siblings. They are students.",
+          "blank": "Onlar",
+          "note": "Onlar refers to more than one person.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-gender-and-o.4",
+          "fr": "Ece ile tanış. O arkadaşım.",
+          "en": "Meet Ece. She is my friend.",
+          "ex": "Ece ile tanış. O arkadaşım.",
+          "exEn": "Meet Ece. She is my friend.",
+          "blank": "O",
+          "note": "The name establishes who o refers to.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-gender-and-o.5",
+          "fr": "Ali'yi tanıyorum. O komşum.",
+          "en": "I know Ali. He is my neighbor.",
+          "ex": "Ali'yi tanıyorum. O komşum.",
+          "exEn": "I know Ali. He is my neighbor.",
+          "blank": "O",
+          "note": "The pronoun stays the same for Ali.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-gender-and-o.6",
+          "fr": "Kedim çok yaşlı. O şimdi uyuyor.",
+          "en": "My cat is very old. It is sleeping now.",
+          "ex": "Kedim çok yaşlı. O şimdi uyuyor.",
+          "exEn": "My cat is very old. It is sleeping now.",
+          "blank": "O",
+          "note": "O can refer back to an animal.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-gender-and-o.7",
+          "fr": "Bu benim ablam. O öğretmen.",
+          "en": "This is my older sister. She is a teacher.",
+          "ex": "Bu benim ablam. O öğretmen.",
+          "exEn": "This is my older sister. She is a teacher.",
+          "blank": "O",
+          "note": "Ablam supplies the family relationship.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-gender-and-o.8",
+          "fr": "Dedem yürüyor. O çok hızlı.",
+          "en": "My grandfather is walking. He is very fast.",
+          "ex": "Dedem yürüyor. O çok hızlı.",
+          "exEn": "My grandfather is walking. He is very fast.",
+          "blank": "O",
+          "note": "The pronoun itself does not specify a man.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-gender-and-o.9",
+          "fr": "Arkadaşlarım geldi. Onlar dışarıda.",
+          "en": "My friends have arrived. They are outside.",
+          "ex": "Arkadaşlarım geldi. Onlar dışarıda.",
+          "exEn": "My friends have arrived. They are outside.",
+          "blank": "Onlar",
+          "note": "A plural group can be referred to with onlar.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-gender-and-o.10",
+          "fr": "Bu benim dayım. O Ankara'da.",
+          "en": "This is my maternal uncle. He is in Ankara.",
+          "ex": "Bu benim dayım. O Ankara'da.",
+          "exEn": "This is my maternal uncle. He is in Ankara.",
+          "blank": "O",
+          "note": "The family word identifies the person.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "no-gender-and-o.p1",
+          "fr": "Teyzem geldi. ___ evde.",
+          "en": "O",
+          "options": [
+            "Biz",
+            "Siz",
+            "Onlar"
+          ],
+          "ex": "Teyzem geldi. O evde.",
+          "exEn": "My aunt has arrived. She is at home.",
+          "mode": "recognition",
+          "ask": "Choose the pronoun for my aunt."
+        },
+        {
+          "id": "no-gender-and-o.p2",
+          "fr": "Amcam hasta. ___ yatıyor.",
+          "en": "O",
+          "options": [
+            "Ben",
+            "Biz",
+            "Onlar"
+          ],
+          "ex": "Amcam hasta. O yatıyor.",
+          "exEn": "My uncle is ill. He is lying down.",
+          "mode": "recognition",
+          "ask": "Which pronoun refers to my uncle?"
+        },
+        {
+          "id": "no-gender-and-o.p3",
+          "fr": "Kardeşlerim mutlu. ___ burada.",
+          "en": "Onlar",
+          "options": [
+            "O",
+            "Ben",
+            "Sen"
+          ],
+          "ex": "Kardeşlerim mutlu. Onlar burada.",
+          "exEn": "My siblings are happy. They are here.",
+          "mode": "recognition",
+          "ask": "Which pronoun refers to all my siblings?"
+        }
+      ]
+    },
+    {
+      "id": "no-definite-article-bir",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Turkish has no separate word that always means the. Use bir to introduce one nonspecific thing. In phrases such as küçük bir ev, the adjective usually comes before bir.",
+        "examples": [
+          {
+            "fr": "Küçük bir ev arıyorum.",
+            "en": "I am looking for a small house.",
+            "note": "Küçük comes before bir."
+          },
+          {
+            "fr": "Yeni bir kitap aldım.",
+            "en": "I bought a new book.",
+            "note": "Bir introduces a book for the first time."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kapı açık.",
+            "en": "The door is open.",
+            "note": "The known door needs no article."
+          }
+        ],
+        "commonMistake": "Keep the familiar thing bare when Turkish needs no article. Do not put bu in front of every noun that has the in English."
+      },
+      "items": [
+        {
+          "id": "no-definite-article-bir.1",
+          "fr": "Küçük bir ev arıyorum.",
+          "en": "I am looking for a small house.",
+          "ex": "Küçük bir ev arıyorum.",
+          "exEn": "I am looking for a small house.",
+          "blank": "Küçük bir ev",
+          "note": "Küçük comes before bir.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-definite-article-bir.2",
+          "fr": "Yeni bir kitap aldım.",
+          "en": "I bought a new book.",
+          "ex": "Yeni bir kitap aldım.",
+          "exEn": "I bought a new book.",
+          "blank": "Yeni bir kitap",
+          "note": "Bir introduces a book for the first time.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-definite-article-bir.3",
+          "fr": "Kapı açık.",
+          "en": "The door is open.",
+          "ex": "Kapı açık.",
+          "exEn": "The door is open.",
+          "blank": "Kapı",
+          "note": "The known door needs no article.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-definite-article-bir.4",
+          "fr": "Güzel bir gün başladı.",
+          "en": "A beautiful day has begun.",
+          "ex": "Güzel bir gün başladı.",
+          "exEn": "A beautiful day has begun.",
+          "blank": "Güzel bir gün",
+          "note": "Bir follows güzel.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-definite-article-bir.5",
+          "fr": "Bir soru sorabilir miyim?",
+          "en": "May I ask a question?",
+          "ex": "Bir soru sorabilir miyim?",
+          "exEn": "May I ask a question?",
+          "blank": "Bir soru",
+          "note": "Bir introduces the question.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-definite-article-bir.6",
+          "fr": "Kırmızı bir elma istiyorum.",
+          "en": "I want a red apple.",
+          "ex": "Kırmızı bir elma istiyorum.",
+          "exEn": "I want a red apple.",
+          "blank": "Kırmızı bir elma",
+          "note": "Place the color before bir.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-definite-article-bir.7",
+          "fr": "Pencere kapalı.",
+          "en": "The window is closed.",
+          "ex": "Pencere kapalı.",
+          "exEn": "The window is closed.",
+          "blank": "Pencere",
+          "note": "The context identifies which window.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-definite-article-bir.8",
+          "fr": "Eski bir masa bulduk.",
+          "en": "We found an old table.",
+          "ex": "Eski bir masa bulduk.",
+          "exEn": "We found an old table.",
+          "blank": "Eski bir masa",
+          "note": "Eski describes masa.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-definite-article-bir.9",
+          "fr": "Bir arkadaşım geldi.",
+          "en": "A friend of mine has arrived.",
+          "ex": "Bir arkadaşım geldi.",
+          "exEn": "A friend of mine has arrived.",
+          "blank": "Bir arkadaşım",
+          "note": "Bir singles out one friend.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "no-definite-article-bir.10",
+          "fr": "Çay hazır.",
+          "en": "The tea is ready.",
+          "ex": "Çay hazır.",
+          "exEn": "The tea is ready.",
+          "blank": "Çay",
+          "note": "The tea can be understood without a definite article.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "no-definite-article-bir.p1",
+          "fr": "___ aldım.",
+          "en": "Mavi bir kalem",
+          "options": [
+            "Mavi kalem bir",
+            "Bir kalem mavi",
+            "Kalem bir mavi"
+          ],
+          "ex": "Mavi bir kalem aldım.",
+          "exEn": "I bought a blue pen.",
+          "mode": "recognition",
+          "ask": "Choose the usual noun phrase for a blue pen."
+        },
+        {
+          "id": "no-definite-article-bir.p2",
+          "fr": "___ var.",
+          "en": "Boş bir oda",
+          "options": [
+            "Oda boş bir",
+            "Bir oda boş",
+            "Boş oda bir"
+          ],
+          "ex": "Boş bir oda var.",
+          "exEn": "There is an empty room.",
+          "mode": "recognition",
+          "ask": "Which phrase introduces an empty room?"
+        },
+        {
+          "id": "no-definite-article-bir.p3",
+          "fr": "Otobüs burada.",
+          "en": "The bus is here.",
+          "options": [
+            "That bus is over there.",
+            "There are two buses.",
+            "There is no bus."
+          ],
+          "ex": "Otobüs burada.",
+          "exEn": "The bus is here.",
+          "mode": "recognition",
+          "ask": "You are waiting for a known bus. What does this sentence mean?"
+        }
+      ]
+    },
+    {
+      "id": "personal-pronouns-and-drop",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Ben, sen, o, biz, siz and onlar name the speaker, listener or other people. A Turkish verb ending often already identifies its subject. Say the pronoun when you want to contrast or emphasize someone.",
+        "examples": [
+          {
+            "fr": "Geliyorum.",
+            "en": "I am coming.",
+            "note": "The ending -um identifies the speaker."
+          },
+          {
+            "fr": "Gidiyoruz.",
+            "en": "We are going.",
+            "note": "The ending -uz identifies the group including the speaker."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ben bekliyorum, sen git.",
+            "en": "I will wait. You go.",
+            "note": "Ben and sen contrast the two people."
+          }
+        ],
+        "commonMistake": "Look at the ending before adding a pronoun. Geliyorum already says that I am coming."
+      },
+      "items": [
+        {
+          "id": "personal-pronouns-and-drop.1",
+          "fr": "Geliyorum.",
+          "en": "I am coming.",
+          "ex": "Geliyorum.",
+          "exEn": "I am coming.",
+          "blank": "Geliyorum",
+          "note": "The ending -um identifies the speaker.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-and-drop.2",
+          "fr": "Gidiyoruz.",
+          "en": "We are going.",
+          "ex": "Gidiyoruz.",
+          "exEn": "We are going.",
+          "blank": "Gidiyoruz",
+          "note": "The ending -uz identifies the group including the speaker.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-and-drop.3",
+          "fr": "Ben bekliyorum, sen git.",
+          "en": "I will wait. You go.",
+          "ex": "Ben bekliyorum, sen git.",
+          "exEn": "I will wait. You go.",
+          "blank": "Ben",
+          "note": "Ben and sen contrast the two people.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-and-drop.4",
+          "fr": "Neredesin?",
+          "en": "Where are you?",
+          "ex": "Neredesin?",
+          "exEn": "Where are you?",
+          "blank": "Neredesin",
+          "note": "The ending -sin addresses one familiar person.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-and-drop.5",
+          "fr": "Anlıyorum.",
+          "en": "I understand.",
+          "ex": "Anlıyorum.",
+          "exEn": "I understand.",
+          "blank": "Anlıyorum",
+          "note": "No separate ben is needed here.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-and-drop.6",
+          "fr": "Oturuyoruz.",
+          "en": "We are sitting.",
+          "ex": "Oturuyoruz.",
+          "exEn": "We are sitting.",
+          "blank": "Oturuyoruz",
+          "note": "The ending expresses we.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-and-drop.7",
+          "fr": "Siz nerelisiniz?",
+          "en": "Where are you from?",
+          "ex": "Siz nerelisiniz?",
+          "exEn": "Where are you from?",
+          "blank": "Siz",
+          "note": "Siz is appropriate in a polite conversation.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-and-drop.8",
+          "fr": "Sen kal, ben giderim.",
+          "en": "You stay. I will go.",
+          "ex": "Sen kal, ben giderim.",
+          "exEn": "You stay. I will go.",
+          "blank": "Sen",
+          "note": "The two pronouns mark a contrast.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-and-drop.9",
+          "fr": "Hazırım.",
+          "en": "I am ready.",
+          "ex": "Hazırım.",
+          "exEn": "I am ready.",
+          "blank": "Hazırım",
+          "note": "The ending on the adjective identifies the speaker.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-and-drop.10",
+          "fr": "Biliyorum.",
+          "en": "I know.",
+          "ex": "Biliyorum.",
+          "exEn": "I know.",
+          "blank": "Biliyorum",
+          "note": "The person ending lets you leave out ben.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "personal-pronouns-and-drop.p1",
+          "fr": "Yürüyoruz.",
+          "en": "We are walking.",
+          "options": [
+            "I am walking.",
+            "You are walking.",
+            "They are walking."
+          ],
+          "ex": "Yürüyoruz.",
+          "exEn": "We are walking.",
+          "mode": "recognition",
+          "ask": "Who is walking?"
+        },
+        {
+          "id": "personal-pronouns-and-drop.p2",
+          "fr": "Eve geliyorum.",
+          "en": "I am coming home.",
+          "options": [
+            "She is coming home.",
+            "We are coming home.",
+            "You are coming home."
+          ],
+          "ex": "Eve geliyorum.",
+          "exEn": "I am coming home.",
+          "mode": "recognition",
+          "ask": "Who is coming home?"
+        },
+        {
+          "id": "personal-pronouns-and-drop.p3",
+          "fr": "Çalışıyorsun.",
+          "en": "You are working.",
+          "options": [
+            "We are working.",
+            "I am working.",
+            "They are working."
+          ],
+          "ex": "Çalışıyorsun.",
+          "exEn": "You are working.",
+          "mode": "recognition",
+          "ask": "Who is working?"
+        }
+      ]
+    },
+    {
+      "id": "e-type-vowel-harmony",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Two-way endings use a after a, ı, o or u, and e after e, i, ö or ü. Usually the word's last vowel decides. Learn exceptions such as saat with their endings.",
+        "examples": [
+          {
+            "fr": "Evler küçük.",
+            "en": "The houses are small.",
+            "note": "The e in ev takes -ler."
+          },
+          {
+            "fr": "Arabalar hazır.",
+            "en": "The cars are ready.",
+            "note": "The last a in araba takes -lar."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Saatler durdu.",
+            "en": "The clocks stopped.",
+            "note": "Saat takes front-vowel -ler as a lexical exception."
+          }
+        ],
+        "commonMistake": "Look at the last vowel, even when an earlier vowel would suggest a different ending. Saat is a common exception and takes saatler."
+      },
+      "items": [
+        {
+          "id": "e-type-vowel-harmony.1",
+          "fr": "Evler küçük.",
+          "en": "The houses are small.",
+          "ex": "Evler küçük.",
+          "exEn": "The houses are small.",
+          "blank": "Evler",
+          "note": "The e in ev takes -ler.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "e-type-vowel-harmony.2",
+          "fr": "Arabalar hazır.",
+          "en": "The cars are ready.",
+          "ex": "Arabalar hazır.",
+          "exEn": "The cars are ready.",
+          "blank": "Arabalar",
+          "note": "The last a in araba takes -lar.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "e-type-vowel-harmony.3",
+          "fr": "Saatler durdu.",
+          "en": "The clocks stopped.",
+          "ex": "Saatler durdu.",
+          "exEn": "The clocks stopped.",
+          "blank": "Saatler",
+          "note": "Saat takes front-vowel -ler as a lexical exception.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "e-type-vowel-harmony.4",
+          "fr": "Günler kısa.",
+          "en": "The days are short.",
+          "ex": "Günler kısa.",
+          "exEn": "The days are short.",
+          "blank": "Günler",
+          "note": "The ü in gün takes -ler.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "e-type-vowel-harmony.5",
+          "fr": "Çocuklar bahçede.",
+          "en": "The children are in the garden.",
+          "ex": "Çocuklar bahçede.",
+          "exEn": "The children are in the garden.",
+          "blank": "Çocuklar",
+          "note": "The last u in çocuk takes -lar.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "e-type-vowel-harmony.6",
+          "fr": "Gözler kapalı.",
+          "en": "The eyes are closed.",
+          "ex": "Gözler kapalı.",
+          "exEn": "The eyes are closed.",
+          "blank": "Gözler",
+          "note": "Ö goes with the front vowel e.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "e-type-vowel-harmony.7",
+          "fr": "Kadınlar burada.",
+          "en": "The women are here.",
+          "ex": "Kadınlar burada.",
+          "exEn": "The women are here.",
+          "blank": "Kadınlar",
+          "note": "Dotless ı goes with a.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "e-type-vowel-harmony.8",
+          "fr": "Öğrenciler geldi.",
+          "en": "The students arrived.",
+          "ex": "Öğrenciler geldi.",
+          "exEn": "The students arrived.",
+          "blank": "Öğrenciler",
+          "note": "The final i in öğrenci goes with e.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "e-type-vowel-harmony.9",
+          "fr": "Odalar boş.",
+          "en": "The rooms are empty.",
+          "ex": "Odalar boş.",
+          "exEn": "The rooms are empty.",
+          "blank": "Odalar",
+          "note": "The final a selects -lar.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "e-type-vowel-harmony.10",
+          "fr": "Köyler uzak.",
+          "en": "The villages are far away.",
+          "ex": "Köyler uzak.",
+          "exEn": "The villages are far away.",
+          "blank": "Köyler",
+          "note": "Ö in köy selects -ler.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "e-type-vowel-harmony.p1",
+          "fr": "Köprü + çoğul: ___.",
+          "en": "köprüler",
+          "options": [
+            "köprülar",
+            "köprülür",
+            "köprülir"
+          ],
+          "ex": "Bu köprüler yeni.",
+          "exEn": "These bridges are new.",
+          "mode": "recognition",
+          "ask": "Choose the plural of köprü."
+        },
+        {
+          "id": "e-type-vowel-harmony.p2",
+          "fr": "Okul + çoğul: ___.",
+          "en": "okullar",
+          "options": [
+            "okuller",
+            "okullir",
+            "okullür"
+          ],
+          "ex": "Okullar bugün açık.",
+          "exEn": "The schools are open today.",
+          "mode": "recognition",
+          "ask": "Choose the plural of okul."
+        },
+        {
+          "id": "e-type-vowel-harmony.p3",
+          "fr": "Şehir + çoğul: ___.",
+          "en": "şehirler",
+          "options": [
+            "şehirlar",
+            "şehirlor",
+            "şehirlur"
+          ],
+          "ex": "Şehirler çok farklı.",
+          "exEn": "The cities are very different.",
+          "mode": "recognition",
+          "ask": "Choose the plural of şehir."
+        }
+      ]
+    },
+    {
+      "id": "i-type-vowel-harmony",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Four-way endings choose ı after a or ı, i after e or i, u after o or u, and ü after ö or ü. You hear all four in words for my things such as kızım, evim, kolum and gözüm.",
+        "examples": [
+          {
+            "fr": "Kızım evde.",
+            "en": "My daughter is at home.",
+            "note": "The last ı in kız selects -ım."
+          },
+          {
+            "fr": "Evim yakın.",
+            "en": "My home is nearby.",
+            "note": "Ev takes -im."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Gözüm ağrıyor.",
+            "en": "My eye hurts.",
+            "note": "Ö selects rounded front ü."
+          }
+        ],
+        "commonMistake": "Do not replace dotless ı or ü with i. For common exceptions learn the complete word and ending together."
+      },
+      "items": [
+        {
+          "id": "i-type-vowel-harmony.1",
+          "fr": "Kızım evde.",
+          "en": "My daughter is at home.",
+          "ex": "Kızım evde.",
+          "exEn": "My daughter is at home.",
+          "blank": "Kızım",
+          "note": "The last ı in kız selects -ım.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "i-type-vowel-harmony.2",
+          "fr": "Evim yakın.",
+          "en": "My home is nearby.",
+          "ex": "Evim yakın.",
+          "exEn": "My home is nearby.",
+          "blank": "Evim",
+          "note": "Ev takes -im.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "i-type-vowel-harmony.3",
+          "fr": "Gözüm ağrıyor.",
+          "en": "My eye hurts.",
+          "ex": "Gözüm ağrıyor.",
+          "exEn": "My eye hurts.",
+          "blank": "Gözüm",
+          "note": "Ö selects rounded front ü.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "i-type-vowel-harmony.4",
+          "fr": "Kolum iyi.",
+          "en": "My arm is fine.",
+          "ex": "Kolum iyi.",
+          "exEn": "My arm is fine.",
+          "blank": "Kolum",
+          "note": "O selects rounded back u.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "i-type-vowel-harmony.5",
+          "fr": "Adım Elif.",
+          "en": "My name is Elif.",
+          "ex": "Adım Elif.",
+          "exEn": "My name is Elif.",
+          "blank": "Adım",
+          "note": "A selects dotless ı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "i-type-vowel-harmony.6",
+          "fr": "Dilim yanıyor.",
+          "en": "My tongue is burning.",
+          "ex": "Dilim yanıyor.",
+          "exEn": "My tongue is burning.",
+          "blank": "Dilim",
+          "note": "İ selects -im.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "i-type-vowel-harmony.7",
+          "fr": "Boyum kısa.",
+          "en": "I am short.",
+          "ex": "Boyum kısa.",
+          "exEn": "I am short.",
+          "blank": "Boyum",
+          "note": "Boy takes -um.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "i-type-vowel-harmony.8",
+          "fr": "Günüm güzel geçti.",
+          "en": "I had a nice day.",
+          "ex": "Günüm güzel geçti.",
+          "exEn": "I had a nice day.",
+          "blank": "Günüm",
+          "note": "Ü selects -üm.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "i-type-vowel-harmony.9",
+          "fr": "Kuşum uyuyor.",
+          "en": "My bird is sleeping.",
+          "ex": "Kuşum uyuyor.",
+          "exEn": "My bird is sleeping.",
+          "blank": "Kuşum",
+          "note": "U selects -um.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "i-type-vowel-harmony.10",
+          "fr": "Saçım uzun.",
+          "en": "My hair is long.",
+          "ex": "Saçım uzun.",
+          "exEn": "My hair is long.",
+          "blank": "Saçım",
+          "note": "A selects -ım.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "i-type-vowel-harmony.p1",
+          "fr": "Ses + ben: benim ___.",
+          "en": "sesim",
+          "options": [
+            "sesım",
+            "sesum",
+            "sesüm"
+          ],
+          "ex": "Sesim çok kısık.",
+          "exEn": "My voice is very hoarse.",
+          "mode": "recognition",
+          "ask": "Which word means my voice?"
+        },
+        {
+          "id": "i-type-vowel-harmony.p2",
+          "fr": "Yol + ben: benim ___.",
+          "en": "yolum",
+          "options": [
+            "yolim",
+            "yolım",
+            "yolüm"
+          ],
+          "ex": "Yolum uzun.",
+          "exEn": "I have a long way to go.",
+          "mode": "recognition",
+          "ask": "Which word means my road?"
+        },
+        {
+          "id": "i-type-vowel-harmony.p3",
+          "fr": "Gül + ben: benim ___.",
+          "en": "gülüm",
+          "options": [
+            "gülum",
+            "gülümı",
+            "gülümü"
+          ],
+          "ex": "Gülüm açtı.",
+          "exEn": "My rose bloomed.",
+          "mode": "recognition",
+          "ask": "Choose the form for my rose as the subject."
+        }
+      ]
+    },
+    {
+      "id": "suffix-consonant-alternation",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Location endings begin with t after a word ending in f, s, t, k, ç, ş, h or p. After other consonants or a vowel, they begin with d. The vowel of this ending still follows two-way harmony.",
+        "examples": [
+          {
+            "fr": "Parkta buluşuyoruz.",
+            "en": "We are meeting in the park.",
+            "note": "The final k in park takes -ta."
+          },
+          {
+            "fr": "İşte çok mutluyum.",
+            "en": "I am very happy at work.",
+            "note": "The final ş in iş takes -te."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Evde bekliyor.",
+            "en": "Someone is waiting at home.",
+            "note": "The voiced v in ev takes -de."
+          }
+        ],
+        "commonMistake": "Check the very last sound of the stem. Ev takes -de, while iş takes -te."
+      },
+      "items": [
+        {
+          "id": "suffix-consonant-alternation.1",
+          "fr": "Parkta buluşuyoruz.",
+          "en": "We are meeting in the park.",
+          "ex": "Parkta buluşuyoruz.",
+          "exEn": "We are meeting in the park.",
+          "blank": "Parkta",
+          "note": "The final k in park takes -ta.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "suffix-consonant-alternation.2",
+          "fr": "İşte çok mutluyum.",
+          "en": "I am very happy at work.",
+          "ex": "İşte çok mutluyum.",
+          "exEn": "I am very happy at work.",
+          "blank": "İşte",
+          "note": "The final ş in iş takes -te.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "suffix-consonant-alternation.3",
+          "fr": "Evde bekliyor.",
+          "en": "Someone is waiting at home.",
+          "ex": "Evde bekliyor.",
+          "exEn": "Someone is waiting at home.",
+          "blank": "Evde",
+          "note": "The voiced v in ev takes -de.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "suffix-consonant-alternation.4",
+          "fr": "Otobüste yer var.",
+          "en": "There is room on the bus.",
+          "ex": "Otobüste yer var.",
+          "exEn": "There is room on the bus.",
+          "blank": "Otobüste",
+          "note": "The final s in otobüs takes -te.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "suffix-consonant-alternation.5",
+          "fr": "Sokakta kimse yok.",
+          "en": "There is nobody in the street.",
+          "ex": "Sokakta kimse yok.",
+          "exEn": "There is nobody in the street.",
+          "blank": "Sokakta",
+          "note": "The final k in sokak takes -ta.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "suffix-consonant-alternation.6",
+          "fr": "Sınıfta üç kişi var.",
+          "en": "There are three people in the classroom.",
+          "ex": "Sınıfta üç kişi var.",
+          "exEn": "There are three people in the classroom.",
+          "blank": "Sınıfta",
+          "note": "The final f in sınıf takes -ta.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "suffix-consonant-alternation.7",
+          "fr": "Sepette elma var.",
+          "en": "There is an apple in the basket.",
+          "ex": "Sepette elma var.",
+          "exEn": "There is an apple in the basket.",
+          "blank": "Sepette",
+          "note": "The final t in sepet takes -te.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "suffix-consonant-alternation.8",
+          "fr": "Ağaçta bir kuş var.",
+          "en": "There is a bird in the tree.",
+          "ex": "Ağaçta bir kuş var.",
+          "exEn": "There is a bird in the tree.",
+          "blank": "Ağaçta",
+          "note": "The final ç in ağaç takes -ta.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "suffix-consonant-alternation.9",
+          "fr": "Bahçede oynuyorlar.",
+          "en": "They are playing in the garden.",
+          "ex": "Bahçede oynuyorlar.",
+          "exEn": "They are playing in the garden.",
+          "blank": "Bahçede",
+          "note": "The final vowel in bahçe takes -de.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "suffix-consonant-alternation.10",
+          "fr": "Kitapta bir resim var.",
+          "en": "There is a picture in the book.",
+          "ex": "Kitapta bir resim var.",
+          "exEn": "There is a picture in the book.",
+          "blank": "Kitapta",
+          "note": "The final p in kitap takes -ta.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "suffix-consonant-alternation.p1",
+          "fr": "Yurt + yer: ___.",
+          "en": "yurtta",
+          "options": [
+            "yurtda",
+            "yurtde",
+            "yurtte"
+          ],
+          "ex": "Yurtta kalıyorum.",
+          "exEn": "I am staying in a dormitory.",
+          "mode": "recognition",
+          "ask": "Choose the form meaning in the dormitory."
+        },
+        {
+          "id": "suffix-consonant-alternation.p2",
+          "fr": "Market + yer: ___.",
+          "en": "markette",
+          "options": [
+            "marketde",
+            "marketta",
+            "marketda"
+          ],
+          "ex": "Markette sıra var.",
+          "exEn": "There is a line at the market.",
+          "mode": "recognition",
+          "ask": "Choose the form meaning at the market."
+        },
+        {
+          "id": "suffix-consonant-alternation.p3",
+          "fr": "Okul + yer: ___.",
+          "en": "okulda",
+          "options": [
+            "okulta",
+            "okulde",
+            "okulte"
+          ],
+          "ex": "Okulda ders var.",
+          "exEn": "There is class at school.",
+          "mode": "recognition",
+          "ask": "Choose the form meaning at school."
+        }
+      ]
+    },
+    {
+      "id": "buffer-consonants",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "After a vowel, a direction or object ending often needs y. Use s before the third-person possessive vowel on a vowel-final noun. A case ending following that third-person possessive takes n.",
+        "examples": [
+          {
+            "fr": "Arabaya bindim.",
+            "en": "I got into the car.",
+            "note": "Araba takes linking y before the direction ending."
+          },
+          {
+            "fr": "Çantası ağır.",
+            "en": "His bag is heavy.",
+            "note": "Çanta takes -sı for his or her bag."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Çantasını buldu.",
+            "en": "She found her bag.",
+            "note": "N comes after the possessive ending before the object ending."
+          }
+        ],
+        "commonMistake": "Check whose thing it is before adding a case ending. Arabaya means to the car. Arabasına means to his or her car."
+      },
+      "items": [
+        {
+          "id": "buffer-consonants.1",
+          "fr": "Arabaya bindim.",
+          "en": "I got into the car.",
+          "ex": "Arabaya bindim.",
+          "exEn": "I got into the car.",
+          "blank": "Arabaya",
+          "note": "Araba takes linking y before the direction ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "buffer-consonants.2",
+          "fr": "Çantası ağır.",
+          "en": "His bag is heavy.",
+          "ex": "Çantası ağır.",
+          "exEn": "His bag is heavy.",
+          "blank": "Çantası",
+          "note": "Çanta takes -sı for his or her bag.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "buffer-consonants.3",
+          "fr": "Çantasını buldu.",
+          "en": "She found her bag.",
+          "ex": "Çantasını buldu.",
+          "exEn": "She found her bag.",
+          "blank": "Çantasını",
+          "note": "N comes after the possessive ending before the object ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "buffer-consonants.4",
+          "fr": "Kapıyı açtım.",
+          "en": "I opened the door.",
+          "ex": "Kapıyı açtım.",
+          "exEn": "I opened the door.",
+          "blank": "Kapıyı",
+          "note": "Y links kapı and the object ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "buffer-consonants.5",
+          "fr": "Odaya girdik.",
+          "en": "We went into the room.",
+          "ex": "Odaya girdik.",
+          "exEn": "We went into the room.",
+          "blank": "Odaya",
+          "note": "Oda needs y before -a.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "buffer-consonants.6",
+          "fr": "Annesi evde.",
+          "en": "His mother is at home.",
+          "ex": "Annesi evde.",
+          "exEn": "His mother is at home.",
+          "blank": "Annesi",
+          "note": "Anne takes -si.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "buffer-consonants.7",
+          "fr": "Babasına sordu.",
+          "en": "She asked her father.",
+          "ex": "Babasına sordu.",
+          "exEn": "She asked her father.",
+          "blank": "Babasına",
+          "note": "N links the possessive and direction endings.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "buffer-consonants.8",
+          "fr": "Masayı sildim.",
+          "en": "I wiped the table.",
+          "ex": "Masayı sildim.",
+          "exEn": "I wiped the table.",
+          "blank": "Masayı",
+          "note": "Y follows the final a in masa.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "buffer-consonants.9",
+          "fr": "Odasında bir masa var.",
+          "en": "There is a table in his room.",
+          "ex": "Odasında bir masa var.",
+          "exEn": "There is a table in his room.",
+          "blank": "Odasında",
+          "note": "N comes before the location ending after odası.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "buffer-consonants.10",
+          "fr": "Arabası yeni.",
+          "en": "Her car is new.",
+          "ex": "Arabası yeni.",
+          "exEn": "Her car is new.",
+          "blank": "Arabası",
+          "note": "S joins araba to the third-person possessive vowel.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "buffer-consonants.p1",
+          "fr": "Sandalyeyi değil, ___ aldım. (masa)",
+          "en": "masayı",
+          "options": [
+            "masası",
+            "masay",
+            "masaı"
+          ],
+          "ex": "Masayı aldım.",
+          "exEn": "I took the table.",
+          "mode": "recognition",
+          "ask": "Choose the direct object meaning the table."
+        },
+        {
+          "id": "buffer-consonants.p2",
+          "fr": "Ece'nin ___ burada. (anne)",
+          "en": "annesi",
+          "options": [
+            "anneyi",
+            "anneye",
+            "annem"
+          ],
+          "ex": "Ece'nin annesi burada.",
+          "exEn": "Ece's mother is here.",
+          "mode": "recognition",
+          "ask": "Choose the form for Ece's mother."
+        },
+        {
+          "id": "buffer-consonants.p3",
+          "fr": "Can kendi ___ bindi. (araba)",
+          "en": "arabasına",
+          "options": [
+            "arabasını",
+            "arabasında",
+            "arabasıyla"
+          ],
+          "ex": "Can kendi arabasına bindi.",
+          "exEn": "Can got into his own car.",
+          "mode": "recognition",
+          "ask": "Which form gives the destination after bindi?"
+        }
+      ]
+    },
+    {
+      "id": "consonant-softening",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Learn common nouns together with a vowel-initial ending. Final p, ç, t or k often changes, as in kitap and kitabı. A few nouns lose a vowel or double a consonant. Each change belongs to its word.",
+        "examples": [
+          {
+            "fr": "Kitabı açtım.",
+            "en": "I opened the book.",
+            "note": "Kitap changes p to b before -ı."
+          },
+          {
+            "fr": "Ağacı gördüm.",
+            "en": "I saw the tree.",
+            "note": "Ağaç changes ç to c before -ı."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Topu attım.",
+            "en": "I threw the ball.",
+            "note": "Top keeps p before -u."
+          }
+        ],
+        "commonMistake": "Do not soften every final consonant. Compare kitabı, the book, with topu, the ball."
+      },
+      "items": [
+        {
+          "id": "consonant-softening.1",
+          "fr": "Kitabı açtım.",
+          "en": "I opened the book.",
+          "ex": "Kitabı açtım.",
+          "exEn": "I opened the book.",
+          "blank": "Kitabı",
+          "note": "Kitap changes p to b before -ı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-softening.2",
+          "fr": "Ağacı gördüm.",
+          "en": "I saw the tree.",
+          "ex": "Ağacı gördüm.",
+          "exEn": "I saw the tree.",
+          "blank": "Ağacı",
+          "note": "Ağaç changes ç to c before -ı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-softening.3",
+          "fr": "Topu attım.",
+          "en": "I threw the ball.",
+          "ex": "Topu attım.",
+          "exEn": "I threw the ball.",
+          "blank": "Topu",
+          "note": "Top keeps p before -u.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-softening.4",
+          "fr": "Çocuğu tanıyorum.",
+          "en": "I know the child.",
+          "ex": "Çocuğu tanıyorum.",
+          "exEn": "I know the child.",
+          "blank": "Çocuğu",
+          "note": "Çocuk changes k to ğ before -u.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-softening.5",
+          "fr": "Rengi çok güzel.",
+          "en": "Its color is very beautiful.",
+          "ex": "Rengi çok güzel.",
+          "exEn": "Its color is very beautiful.",
+          "blank": "Rengi",
+          "note": "Renk changes nk to ng before -i.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-softening.6",
+          "fr": "İsmim Deniz.",
+          "en": "My name is Deniz.",
+          "ex": "İsmim Deniz.",
+          "exEn": "My name is Deniz.",
+          "blank": "İsmim",
+          "note": "İsim loses its second vowel before -im.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-softening.7",
+          "fr": "Burnum üşüyor.",
+          "en": "My nose is cold.",
+          "ex": "Burnum üşüyor.",
+          "exEn": "My nose is cold.",
+          "blank": "Burnum",
+          "note": "Burun loses the second u in burnum.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-softening.8",
+          "fr": "Şehri gezdik.",
+          "en": "We toured the city.",
+          "ex": "Şehri gezdik.",
+          "exEn": "We toured the city.",
+          "blank": "Şehri",
+          "note": "Şehir becomes şehr- before -i.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-softening.9",
+          "fr": "Kağıdı katladım.",
+          "en": "I folded the paper.",
+          "ex": "Kağıdı katladım.",
+          "exEn": "I folded the paper.",
+          "blank": "Kağıdı",
+          "note": "Kağıt changes t to d before -ı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "consonant-softening.10",
+          "fr": "Hakkı var.",
+          "en": "She has the right.",
+          "ex": "Hakkı var.",
+          "exEn": "She has the right.",
+          "blank": "Hakkı",
+          "note": "Hak doubles its k before the possessive ending.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "consonant-softening.p1",
+          "fr": "Kanat + ı: ___.",
+          "en": "kanadı",
+          "options": [
+            "kanatı",
+            "kanattı",
+            "kanadu"
+          ],
+          "ex": "Kuşun kanadı küçük.",
+          "exEn": "The bird's wing is small.",
+          "mode": "recognition",
+          "ask": "Choose the form for its wing."
+        },
+        {
+          "id": "consonant-softening.p2",
+          "fr": "Ağız + ım: ___.",
+          "en": "ağzım",
+          "options": [
+            "ağızım",
+            "ağzıma",
+            "ağzum"
+          ],
+          "ex": "Ağzım kuru.",
+          "exEn": "My mouth is dry.",
+          "mode": "recognition",
+          "ask": "Choose the form for my mouth."
+        },
+        {
+          "id": "consonant-softening.p3",
+          "fr": "Renk + i: ___.",
+          "en": "rengi",
+          "options": [
+            "renki",
+            "renği",
+            "renkı"
+          ],
+          "ex": "Rengi çok koyu.",
+          "exEn": "Its color is very dark.",
+          "mode": "recognition",
+          "ask": "Choose the form for its color."
+        }
+      ]
+    },
+    {
+      "id": "personal-endings-copula",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "To say who someone is or how they feel now, attach a person ending directly to the noun or adjective. Compare hazırım, I am ready, and hazırsın, you are ready. In ordinary third-person statements there can be no ending at all.",
+        "examples": [
+          {
+            "fr": "Öğrenciyim.",
+            "en": "I am a student.",
+            "note": "Linking y follows the final vowel of öğrenci."
+          },
+          {
+            "fr": "Yorgunsun.",
+            "en": "You are tired.",
+            "note": "-sun identifies one familiar listener."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O doktor.",
+            "en": "She is a doctor.",
+            "note": "There is no person ending in this third-person description."
+          }
+        ],
+        "commonMistake": "Choose the person ending before translating English am, is or are. Do not add a separate olmak to a simple present description."
+      },
+      "items": [
+        {
+          "id": "personal-endings-copula.1",
+          "fr": "Öğrenciyim.",
+          "en": "I am a student.",
+          "ex": "Öğrenciyim.",
+          "exEn": "I am a student.",
+          "blank": "Öğrenciyim",
+          "note": "Linking y follows the final vowel of öğrenci.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-endings-copula.2",
+          "fr": "Yorgunsun.",
+          "en": "You are tired.",
+          "ex": "Yorgunsun.",
+          "exEn": "You are tired.",
+          "blank": "Yorgunsun",
+          "note": "-sun identifies one familiar listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-endings-copula.3",
+          "fr": "O doktor.",
+          "en": "She is a doctor.",
+          "ex": "O doktor.",
+          "exEn": "She is a doctor.",
+          "blank": "doktor",
+          "note": "There is no person ending in this third-person description.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-endings-copula.4",
+          "fr": "Hazırız.",
+          "en": "We are ready.",
+          "ex": "Hazırız.",
+          "exEn": "We are ready.",
+          "blank": "Hazırız",
+          "note": "-ız includes the speaker and others.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-endings-copula.5",
+          "fr": "Bugün mutluyum.",
+          "en": "I am happy today.",
+          "ex": "Bugün mutluyum.",
+          "exEn": "I am happy today.",
+          "blank": "mutluyum",
+          "note": "A vowel-final adjective takes y before -um.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-endings-copula.6",
+          "fr": "Hastasınız.",
+          "en": "You are ill.",
+          "ex": "Hastasınız.",
+          "exEn": "You are ill.",
+          "blank": "Hastasınız",
+          "note": "-sınız can address one person politely.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-endings-copula.7",
+          "fr": "Ben öğretmenim.",
+          "en": "I am a teacher.",
+          "ex": "Ben öğretmenim.",
+          "exEn": "I am a teacher.",
+          "blank": "öğretmenim",
+          "note": "The person ending is attached directly to the noun.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-endings-copula.8",
+          "fr": "Sen haklısın.",
+          "en": "You are right.",
+          "ex": "Sen haklısın.",
+          "exEn": "You are right.",
+          "blank": "haklısın",
+          "note": "The -sın ending goes on the adjective.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-endings-copula.9",
+          "fr": "Biz iyiyiz.",
+          "en": "We are well.",
+          "ex": "Biz iyiyiz.",
+          "exEn": "We are well.",
+          "blank": "iyiyiz",
+          "note": "İyi takes linking y before -iz.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-endings-copula.10",
+          "fr": "Şimdi evdeyim.",
+          "en": "I am at home now.",
+          "ex": "Şimdi evdeyim.",
+          "exEn": "I am at home now.",
+          "blank": "evdeyim",
+          "note": "The person ending can follow a location ending.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "personal-endings-copula.p1",
+          "fr": "Ben ___. (mutlu)",
+          "en": "mutluyum",
+          "options": [
+            "mutlusun",
+            "mutluyuz",
+            "mutlusunuz"
+          ],
+          "ex": "Ben mutluyum.",
+          "exEn": "I am happy.",
+          "mode": "recognition",
+          "ask": "Choose the ending for I."
+        },
+        {
+          "id": "personal-endings-copula.p2",
+          "fr": "Biz ___. (yorgun)",
+          "en": "yorgunuz",
+          "options": [
+            "yorgunum",
+            "yorgunsun",
+            "yorgunsunuz"
+          ],
+          "ex": "Biz yorgunuz.",
+          "exEn": "We are tired.",
+          "mode": "recognition",
+          "ask": "Choose the ending for we."
+        },
+        {
+          "id": "personal-endings-copula.p3",
+          "fr": "Siz ___. (hazır)",
+          "en": "hazırsınız",
+          "options": [
+            "hazırım",
+            "hazırız",
+            "hazırsın"
+          ],
+          "ex": "Siz hazırsınız.",
+          "exEn": "You are ready.",
+          "mode": "recognition",
+          "ask": "Choose the form for polite or plural you."
+        }
+      ]
+    },
+    {
+      "id": "plural-lar-ler",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "For an ordinary plural, use -lar or -ler according to the last vowel. After a numeral or a quantity such as birkaç, keep the noun singular. Üç elma already tells you there are three.",
+        "examples": [
+          {
+            "fr": "Kalemler masada.",
+            "en": "The pens are on the table.",
+            "note": "Kalem takes -ler."
+          },
+          {
+            "fr": "Kitaplar ağır.",
+            "en": "The books are heavy.",
+            "note": "Kitap takes -lar."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "İki kitap aldım.",
+            "en": "I bought two books.",
+            "note": "After iki, kitap stays singular."
+          }
+        ],
+        "commonMistake": "Use a singular noun after iki or birkaç. Adding a plural ending there gives the wrong ordinary counting expression."
+      },
+      "items": [
+        {
+          "id": "plural-lar-ler.1",
+          "fr": "Kalemler masada.",
+          "en": "The pens are on the table.",
+          "ex": "Kalemler masada.",
+          "exEn": "The pens are on the table.",
+          "blank": "Kalemler",
+          "note": "Kalem takes -ler.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plural-lar-ler.2",
+          "fr": "Kitaplar ağır.",
+          "en": "The books are heavy.",
+          "ex": "Kitaplar ağır.",
+          "exEn": "The books are heavy.",
+          "blank": "Kitaplar",
+          "note": "Kitap takes -lar.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plural-lar-ler.3",
+          "fr": "İki kitap aldım.",
+          "en": "I bought two books.",
+          "ex": "İki kitap aldım.",
+          "exEn": "I bought two books.",
+          "blank": "kitap",
+          "note": "After iki, kitap stays singular.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plural-lar-ler.4",
+          "fr": "Üç elma yedim.",
+          "en": "I ate three apples.",
+          "ex": "Üç elma yedim.",
+          "exEn": "I ate three apples.",
+          "blank": "elma",
+          "note": "Üç already gives the number.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plural-lar-ler.5",
+          "fr": "Kediler uyuyor.",
+          "en": "The cats are sleeping.",
+          "ex": "Kediler uyuyor.",
+          "exEn": "The cats are sleeping.",
+          "blank": "Kediler",
+          "note": "The plural of kedi is kediler.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plural-lar-ler.6",
+          "fr": "Birkaç gün kaldık.",
+          "en": "We stayed for a few days.",
+          "ex": "Birkaç gün kaldık.",
+          "exEn": "We stayed for a few days.",
+          "blank": "gün",
+          "note": "Birkaç is followed by singular gün.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plural-lar-ler.7",
+          "fr": "Dört oda var.",
+          "en": "There are four rooms.",
+          "ex": "Dört oda var.",
+          "exEn": "There are four rooms.",
+          "blank": "oda",
+          "note": "Oda stays singular after dört.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plural-lar-ler.8",
+          "fr": "Bardaklar temiz.",
+          "en": "The glasses are clean.",
+          "ex": "Bardaklar temiz.",
+          "exEn": "The glasses are clean.",
+          "blank": "Bardaklar",
+          "note": "The final a in bardak takes -lar.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plural-lar-ler.9",
+          "fr": "Beş kişi geliyor.",
+          "en": "Five people are coming.",
+          "ex": "Beş kişi geliyor.",
+          "exEn": "Five people are coming.",
+          "blank": "kişi",
+          "note": "Use kişi after a numeral.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plural-lar-ler.10",
+          "fr": "Kapılar kapalı.",
+          "en": "The doors are closed.",
+          "ex": "Kapılar kapalı.",
+          "exEn": "The doors are closed.",
+          "blank": "Kapılar",
+          "note": "Kapı takes -lar after dotless ı.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "plural-lar-ler.p1",
+          "fr": "Altı ___ var. (çocuk)",
+          "en": "çocuk",
+          "options": [
+            "çocuklar",
+            "çocukları",
+            "çocuklara"
+          ],
+          "ex": "Altı çocuk var.",
+          "exEn": "There are six children.",
+          "mode": "recognition",
+          "ask": "Choose the noun after six."
+        },
+        {
+          "id": "plural-lar-ler.p2",
+          "fr": "Bir sandalye, çok sayıda ___.",
+          "en": "sandalye",
+          "options": [
+            "sandalyeler",
+            "sandalyeleri",
+            "sandalyeye"
+          ],
+          "ex": "Çok sayıda sandalye var.",
+          "exEn": "There are many chairs.",
+          "mode": "recognition",
+          "ask": "Which form follows çok sayıda?"
+        },
+        {
+          "id": "plural-lar-ler.p3",
+          "fr": "Bir köpek. Şimdi ___ burada.",
+          "en": "köpekler",
+          "options": [
+            "köpeklar",
+            "köpeklir",
+            "köpeklür"
+          ],
+          "ex": "Köpekler burada.",
+          "exEn": "The dogs are here.",
+          "mode": "recognition",
+          "ask": "Choose the ordinary plural noun."
+        }
+      ]
+    }
+  ]
+}

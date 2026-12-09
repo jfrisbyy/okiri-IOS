@@ -145,7 +145,7 @@
         {
           "id": "noun-gender-pt.p1",
           "fr": "___ problema é novo.",
-          "ask": "Choose the article for problema.",
+          "ask": "Choose the article for problema. «___ problema é novo.»",
           "en": "O",
           "options": [
             "A",
@@ -158,7 +158,7 @@
         {
           "id": "noun-gender-pt.p2",
           "fr": "A mão está ___.",
-          "ask": "Which adjective agrees with mão?",
+          "ask": "Which adjective agrees with mão? «A mão está ___.»",
           "en": "fria",
           "options": [
             "frio",
@@ -171,7 +171,7 @@
         {
           "id": "noun-gender-pt.p3",
           "fr": "Quero ___ leite.",
-          "ask": "Choose the definite article for leite.",
+          "ask": "Choose the definite article for leite. «Quero ___ leite.»",
           "en": "o",
           "options": [
             "a",
@@ -326,7 +326,7 @@
         {
           "id": "articles-definite-indefinite.p1",
           "fr": "Preciso de ___ cadeira.",
-          "ask": "Choose an indefinite article for cadeira.",
+          "ask": "Choose an indefinite article for cadeira. «Preciso de ___ cadeira.»",
           "en": "uma",
           "options": [
             "um",
@@ -339,7 +339,7 @@
         {
           "id": "articles-definite-indefinite.p2",
           "fr": "___ livros estão aqui.",
-          "ask": "Choose the definite plural article.",
+          "ask": "Choose the definite plural article. «___ livros estão aqui.»",
           "en": "Os",
           "options": [
             "As",
@@ -352,7 +352,7 @@
         {
           "id": "articles-definite-indefinite.p3",
           "fr": "Tenho ___ ideias.",
-          "ask": "Which word means some in this phrase?",
+          "ask": "Which word means some in this phrase? «Tenho ___ ideias.»",
           "en": "umas",
           "options": [
             "um",
@@ -493,12 +493,12 @@
         },
         {
           "id": "noun-plurals-regular.10",
-          "fr": "Guarde os papéis.",
-          "en": "Put the papers away.",
-          "note": "Papel has a different ending pattern; notice this frequently seen plural.",
-          "ex": "Guarde os papéis.",
-          "exEn": "Put the papers away.",
-          "blank": "papéis",
+          "fr": "Os rapazes chegaram cedo.",
+          "en": "The young men arrived early.",
+          "note": "Final -z takes -es in this plural.",
+          "ex": "Os rapazes chegaram cedo.",
+          "exEn": "The young men arrived early.",
+          "blank": "rapazes",
           "alts": [],
           "testable": true
         }
@@ -507,7 +507,7 @@
         {
           "id": "noun-plurals-regular.p1",
           "fr": "um homem, dois ___",
-          "ask": "Complete the plural of homem.",
+          "ask": "Complete the plural of homem. «um homem, dois ___»",
           "en": "homens",
           "options": [
             "homems",
@@ -520,7 +520,7 @@
         {
           "id": "noun-plurals-regular.p2",
           "fr": "uma luz, três ___",
-          "ask": "Complete the plural of luz.",
+          "ask": "Complete the plural of luz. «uma luz, três ___»",
           "en": "luzes",
           "options": [
             "luzs",
@@ -533,7 +533,7 @@
         {
           "id": "noun-plurals-regular.p3",
           "fr": "uma flor, duas ___",
-          "ask": "Complete the plural of flor.",
+          "ask": "Complete the plural of flor. «uma flor, duas ___»",
           "en": "flores",
           "options": [
             "flors",
@@ -688,7 +688,7 @@
         {
           "id": "subject-pronouns-br.p1",
           "fr": "___ falam português?",
-          "ask": "Which form addresses a group?",
+          "ask": "Which form addresses a group? «___ falam português?»",
           "en": "Vocês",
           "options": [
             "Você",
@@ -701,7 +701,7 @@
         {
           "id": "subject-pronouns-br.p2",
           "fr": "Você ___ aqui.",
-          "ask": "Which verb goes with você?",
+          "ask": "Which verb goes with você? «Você ___ aqui.»",
           "en": "mora",
           "options": [
             "moro",
@@ -714,7 +714,7 @@
         {
           "id": "subject-pronouns-br.p3",
           "fr": "___ somos amigos.",
-          "ask": "Which pronoun means we?",
+          "ask": "Which pronoun means we? «___ somos amigos.»",
           "en": "Nós",
           "options": [
             "Eles",
@@ -869,7 +869,7 @@
         {
           "id": "a-gente-for-nos.p1",
           "fr": "A gente ___ às oito.",
-          "ask": "Complete this conversational sentence.",
+          "ask": "Complete this conversational sentence. «A gente ___ às oito.»",
           "en": "chega",
           "options": [
             "chegamos",
@@ -882,7 +882,7 @@
         {
           "id": "a-gente-for-nos.p2",
           "fr": "Nós ___ às oito.",
-          "ask": "Now use nós.",
+          "ask": "Now use nós. «Nós ___ às oito.»",
           "en": "chegamos",
           "options": [
             "chega",
@@ -895,7 +895,7 @@
         {
           "id": "a-gente-for-nos.p3",
           "fr": "A gente gosta daqui.",
-          "ask": "Who is included?",
+          "ask": "Who is included? «A gente gosta daqui.»",
           "en": "the speaker and others",
           "options": [
             "only the listener",
@@ -1050,7 +1050,7 @@
         {
           "id": "present-regular-ar-er-ir.p1",
           "fr": "Nós ___ aqui.",
-          "ask": "Give the present of trabalhar.",
+          "ask": "Give the present of trabalhar. «Nós ___ aqui.»",
           "en": "trabalhamos",
           "options": [
             "trabalha",
@@ -1063,7 +1063,7 @@
         {
           "id": "present-regular-ar-er-ir.p2",
           "fr": "Eu ___ arroz.",
-          "ask": "Give the present of comer.",
+          "ask": "Give the present of comer. «Eu ___ arroz.»",
           "en": "como",
           "options": [
             "come",
@@ -1076,7 +1076,7 @@
         {
           "id": "present-regular-ar-er-ir.p3",
           "fr": "Vocês ___ a caixa.",
-          "ask": "Give the present of abrir.",
+          "ask": "Give the present of abrir. «Vocês ___ a caixa.»",
           "en": "abrem",
           "options": [
             "abre",
@@ -1231,7 +1231,7 @@
         {
           "id": "present-irregular-core.p1",
           "fr": "Eu ___ o jantar.",
-          "ask": "Complete with fazer.",
+          "ask": "Complete with fazer. «Eu ___ o jantar.»",
           "en": "faço",
           "options": [
             "fazo",
@@ -1244,7 +1244,7 @@
         {
           "id": "present-irregular-core.p2",
           "fr": "Eu não ___ a resposta.",
-          "ask": "Complete with saber.",
+          "ask": "Complete with saber. «Eu não ___ a resposta.»",
           "en": "sei",
           "options": [
             "sabo",
@@ -1257,7 +1257,7 @@
         {
           "id": "present-irregular-core.p3",
           "fr": "Você ___ ajudar?",
-          "ask": "Complete with poder.",
+          "ask": "Complete with poder. «Você ___ ajudar?»",
           "en": "pode",
           "options": [
             "posso",
@@ -1412,7 +1412,7 @@
         {
           "id": "ser-vs-estar.p1",
           "fr": "Eu ___ de Salvador.",
-          "ask": "Choose the form giving origin.",
+          "ask": "Choose the form giving origin. «Eu ___ de Salvador.»",
           "en": "sou",
           "options": [
             "estou",
@@ -1425,7 +1425,7 @@
         {
           "id": "ser-vs-estar.p2",
           "fr": "Eu ___ na praia agora.",
-          "ask": "Choose the form giving the speaker's location.",
+          "ask": "Choose the form giving the speaker's location. «Eu ___ na praia agora.»",
           "en": "estou",
           "options": [
             "sou",
@@ -1438,7 +1438,7 @@
         {
           "id": "ser-vs-estar.p3",
           "fr": "A festa ___ na minha casa.",
-          "ask": "Choose the form identifying an event's scheduled location.",
+          "ask": "Choose the form identifying an event's scheduled location. «A festa ___ na minha casa.»",
           "en": "é",
           "options": [
             "sou",
@@ -1593,7 +1593,7 @@
         {
           "id": "ter-existential.p1",
           "fr": "Na sala ___ duas cadeiras.",
-          "ask": "In conversational Brazilian Portuguese, say there are two chairs.",
+          "ask": "In conversational Brazilian Portuguese, say there are two chairs. «Na sala ___ duas cadeiras.»",
           "en": "tem",
           "options": [
             "têm",
@@ -1606,7 +1606,7 @@
         {
           "id": "ter-existential.p2",
           "fr": "Meus irmãos ___ um carro.",
-          "ask": "Complete the plural possession sentence.",
+          "ask": "Complete the plural possession sentence. «Meus irmãos ___ um carro.»",
           "en": "têm",
           "options": [
             "tem",
@@ -1619,7 +1619,7 @@
         {
           "id": "ter-existential.p3",
           "fr": "___ uma saída à direita.",
-          "ask": "Which word can mean there is in a written notice?",
+          "ask": "Which word can mean there is in a written notice? «___ uma saída à direita.»",
           "en": "Há",
           "options": [
             "Sou",
@@ -1774,7 +1774,7 @@
         {
           "id": "negation-nao.p1",
           "fr": "Eu ___ falo alemão.",
-          "ask": "Negate the sentence.",
+          "ask": "Negate the sentence. «Eu ___ falo alemão.»",
           "en": "não",
           "options": [
             "já",
@@ -1787,7 +1787,7 @@
         {
           "id": "negation-nao.p2",
           "fr": "Ela…",
-          "ask": "Which says She doesn't know me?",
+          "ask": "Which says She doesn't know me? «Ela…»",
           "en": "não me conhece.",
           "options": [
             "me conhece.",
@@ -1800,7 +1800,7 @@
         {
           "id": "negation-nao.p3",
           "fr": "Você vai?",
-          "ask": "Which person says they are not going?",
+          "ask": "Which person says they are not going? «Você vai?»",
           "en": "Eu não vou.",
           "options": [
             "Eu vou.",
@@ -1809,6 +1809,1816 @@
           ],
           "ex": "Eu não vou hoje.",
           "exEn": "I'm not going today."
+        }
+      ]
+    },
+    {
+      "id": "questions-pt",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement.",
+        "examples": [
+          {
+            "fr": "Onde você mora?",
+            "en": "Where do you live?",
+            "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement."
+          },
+          {
+            "fr": "Quando você volta?",
+            "en": "When are you coming back?",
+            "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Quem vem hoje?",
+            "en": "Who's coming today?",
+            "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement."
+          }
+        ],
+        "commonMistake": "Do not add an equivalent of English do before the verb. Você mora aqui? is already a complete question."
+      },
+      "items": [
+        {
+          "id": "questions-pt.1",
+          "fr": "Onde você mora?",
+          "en": "Where do you live?",
+          "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement.",
+          "ex": "Onde você mora?",
+          "exEn": "Where do you live?",
+          "blank": "Onde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "questions-pt.2",
+          "fr": "Quando você volta?",
+          "en": "When are you coming back?",
+          "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement.",
+          "ex": "Quando você volta?",
+          "exEn": "When are you coming back?",
+          "blank": "Quando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "questions-pt.3",
+          "fr": "Quem vem hoje?",
+          "en": "Who's coming today?",
+          "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement.",
+          "ex": "Quem vem hoje?",
+          "exEn": "Who's coming today?",
+          "blank": "Quem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "questions-pt.4",
+          "fr": "Como você se chama?",
+          "en": "What's your name?",
+          "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement.",
+          "ex": "Como você se chama?",
+          "exEn": "What's your name?",
+          "blank": "Como",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "questions-pt.5",
+          "fr": "Quanto custa o café?",
+          "en": "How much does the coffee cost?",
+          "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement.",
+          "ex": "Quanto custa o café?",
+          "exEn": "How much does the coffee cost?",
+          "blank": "Quanto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "questions-pt.6",
+          "fr": "Qual é o seu nome?",
+          "en": "What is your name?",
+          "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement.",
+          "ex": "Qual é o seu nome?",
+          "exEn": "What is your name?",
+          "blank": "Qual",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "questions-pt.7",
+          "fr": "O que você quer?",
+          "en": "What do you want?",
+          "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement.",
+          "ex": "O que você quer?",
+          "exEn": "What do you want?",
+          "blank": "O que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "questions-pt.8",
+          "fr": "Por que ele saiu?",
+          "en": "Why did he leave?",
+          "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement.",
+          "ex": "Por que ele saiu?",
+          "exEn": "Why did he leave?",
+          "blank": "Por que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "questions-pt.9",
+          "fr": "Você estuda aqui?",
+          "en": "Do you study here?",
+          "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement.",
+          "ex": "Você estuda aqui?",
+          "exEn": "Do you study here?",
+          "blank": "estuda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "questions-pt.10",
+          "fr": "De quem é o livro?",
+          "en": "Whose book is it?",
+          "note": "A yes-or-no question can keep statement word order: Você trabalha aqui? Question words such as onde, quando and quem ask for a particular kind of information. In writing, the final question mark helps you distinguish a question from a statement.",
+          "ex": "De quem é o livro?",
+          "exEn": "Whose book is it?",
+          "blank": "quem",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "questions-pt.p1",
+          "fr": "___ fica o banco?",
+          "ask": "Choose the word asking about a place. «___ fica o banco?»",
+          "en": "Onde",
+          "options": [
+            "Quem",
+            "Quando",
+            "Quanto"
+          ],
+          "ex": "Onde fica o banco?",
+          "exEn": "Where is the bank?"
+        },
+        {
+          "id": "questions-pt.p2",
+          "fr": "___ está na porta?",
+          "ask": "Choose the word asking about a person. «___ está na porta?»",
+          "en": "Quem",
+          "options": [
+            "Onde",
+            "Quando",
+            "Quanto"
+          ],
+          "ex": "Quem está na porta?",
+          "exEn": "Who is at the door?"
+        },
+        {
+          "id": "questions-pt.p3",
+          "fr": "Ele faltou.",
+          "ask": "Which asks for a reason? «Ele faltou.»",
+          "en": "Por que ele faltou?",
+          "options": [
+            "Quando ele faltou?",
+            "Quem faltou?",
+            "Onde ele estava?"
+          ],
+          "ex": "Por que ele faltou ontem?",
+          "exEn": "Why was he absent yesterday?"
+        }
+      ]
+    },
+    {
+      "id": "echo-verb-answers",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation.",
+        "examples": [
+          {
+            "fr": "Você gosta daqui?",
+            "en": "Do you like it here?",
+            "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation."
+          },
+          {
+            "fr": "Gosto, sim.",
+            "en": "Yes, I do like it.",
+            "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Não gosto, não.",
+            "en": "No, I don't like it.",
+            "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation."
+          }
+        ],
+        "commonMistake": "Repeating the listener's verb form can change who is answering: Você tem tempo? is answered by Tenho, not Tem, when you mean I have time."
+      },
+      "items": [
+        {
+          "id": "echo-verb-answers.1",
+          "fr": "Você gosta daqui?",
+          "en": "Do you like it here?",
+          "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation.",
+          "ex": "Você gosta daqui?",
+          "exEn": "Do you like it here?",
+          "blank": "gosta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "echo-verb-answers.2",
+          "fr": "Gosto, sim.",
+          "en": "Yes, I do like it.",
+          "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation.",
+          "ex": "Gosto, sim.",
+          "exEn": "Yes, I do like it.",
+          "blank": "Gosto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "echo-verb-answers.3",
+          "fr": "Não gosto, não.",
+          "en": "No, I don't like it.",
+          "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation.",
+          "ex": "Não gosto, não.",
+          "exEn": "No, I don't like it.",
+          "blank": "Não gosto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "echo-verb-answers.4",
+          "fr": "Você quer água?",
+          "en": "Do you want water?",
+          "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation.",
+          "ex": "Você quer água?",
+          "exEn": "Do you want water?",
+          "blank": "quer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "echo-verb-answers.5",
+          "fr": "Quero, por favor.",
+          "en": "Yes please, I do.",
+          "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation.",
+          "ex": "Quero, por favor.",
+          "exEn": "Yes please, I do.",
+          "blank": "Quero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "echo-verb-answers.6",
+          "fr": "Você tem tempo?",
+          "en": "Do you have time?",
+          "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation.",
+          "ex": "Você tem tempo?",
+          "exEn": "Do you have time?",
+          "blank": "tem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "echo-verb-answers.7",
+          "fr": "Tenho, sim.",
+          "en": "Yes, I do have time.",
+          "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation.",
+          "ex": "Tenho, sim.",
+          "exEn": "Yes, I do have time.",
+          "blank": "Tenho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "echo-verb-answers.8",
+          "fr": "Vocês podem voltar?",
+          "en": "Can you all come back?",
+          "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation.",
+          "ex": "Vocês podem voltar?",
+          "exEn": "Can you all come back?",
+          "blank": "podem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "echo-verb-answers.9",
+          "fr": "Podemos, sim.",
+          "en": "Yes, we can.",
+          "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation.",
+          "ex": "Podemos, sim.",
+          "exEn": "Yes, we can.",
+          "blank": "Podemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "echo-verb-answers.10",
+          "fr": "Não posso agora.",
+          "en": "I can't right now.",
+          "note": "A natural Brazilian reply to a yes-or-no question often repeats the verb, changed for the person answering. To Você quer café? the speaker can answer Quero. To decline, use Não, obrigado or Não quero, depending on the situation.",
+          "ex": "Não posso agora.",
+          "exEn": "I can't right now.",
+          "blank": "Não posso",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "echo-verb-answers.p1",
+          "fr": "Você fala português?",
+          "ask": "Reply for yourself in the affirmative. «Você fala português?»",
+          "en": "Falo.",
+          "options": [
+            "Fala.",
+            "Falamos.",
+            "Falam."
+          ],
+          "ex": "Falo, sim.",
+          "exEn": "Yes, I do."
+        },
+        {
+          "id": "echo-verb-answers.p2",
+          "fr": "Vocês vão amanhã?",
+          "ask": "Reply for your group in the affirmative. «Vocês vão amanhã?»",
+          "en": "Vamos.",
+          "options": [
+            "Vão.",
+            "Vai.",
+            "Vou."
+          ],
+          "ex": "Vamos amanhã.",
+          "exEn": "We're going tomorrow."
+        },
+        {
+          "id": "echo-verb-answers.p3",
+          "fr": "Você quer café?",
+          "ask": "Decline a coffee using the verb. «Você quer café?»",
+          "en": "Não quero.",
+          "options": [
+            "Quero.",
+            "Queremos.",
+            "Quer."
+          ],
+          "ex": "Não quero café agora.",
+          "exEn": "I don't want coffee now."
+        }
+      ]
+    },
+    {
+      "id": "contractions-de-em-with-articles",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela.",
+        "examples": [
+          {
+            "fr": "A porta do carro está aberta.",
+            "en": "The car door is open.",
+            "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela."
+          },
+          {
+            "fr": "Estou na escola.",
+            "en": "I'm at school.",
+            "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O livro é dela.",
+            "en": "The book is hers.",
+            "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela."
+          }
+        ],
+        "commonMistake": "Use na escola for in the school. Do not split em and a when the article belongs with the noun here."
+      },
+      "items": [
+        {
+          "id": "contractions-de-em-with-articles.1",
+          "fr": "A porta do carro está aberta.",
+          "en": "The car door is open.",
+          "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela.",
+          "ex": "A porta do carro está aberta.",
+          "exEn": "The car door is open.",
+          "blank": "do",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-de-em-with-articles.2",
+          "fr": "Estou na escola.",
+          "en": "I'm at school.",
+          "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela.",
+          "ex": "Estou na escola.",
+          "exEn": "I'm at school.",
+          "blank": "na",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-de-em-with-articles.3",
+          "fr": "O livro é dela.",
+          "en": "The book is hers.",
+          "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela.",
+          "ex": "O livro é dela.",
+          "exEn": "The book is hers.",
+          "blank": "dela",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-de-em-with-articles.4",
+          "fr": "Vim da cidade.",
+          "en": "I came from the city.",
+          "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela.",
+          "ex": "Vim da cidade.",
+          "exEn": "I came from the city.",
+          "blank": "da",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-de-em-with-articles.5",
+          "fr": "Moro no centro.",
+          "en": "I live downtown.",
+          "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela.",
+          "ex": "Moro no centro.",
+          "exEn": "I live downtown.",
+          "blank": "no",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-de-em-with-articles.6",
+          "fr": "As chaves estão nas bolsas.",
+          "en": "The keys are in the bags.",
+          "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela.",
+          "ex": "As chaves estão nas bolsas.",
+          "exEn": "The keys are in the bags.",
+          "blank": "nas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-de-em-with-articles.7",
+          "fr": "Gosto dos livros.",
+          "en": "I like the books.",
+          "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela.",
+          "ex": "Gosto dos livros.",
+          "exEn": "I like the books.",
+          "blank": "dos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-de-em-with-articles.8",
+          "fr": "Falamos das crianças.",
+          "en": "We talked about the children.",
+          "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela.",
+          "ex": "Falamos das crianças.",
+          "exEn": "We talked about the children.",
+          "blank": "das",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-de-em-with-articles.9",
+          "fr": "O nome dele é Paulo.",
+          "en": "His name is Paulo.",
+          "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela.",
+          "ex": "O nome dele é Paulo.",
+          "exEn": "His name is Paulo.",
+          "blank": "dele",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-de-em-with-articles.10",
+          "fr": "Há luz nos quartos.",
+          "en": "There is light in the rooms.",
+          "note": "De and em contract with definite articles. Combine de and o to make do, or em and a to make na. The same pattern appears in dos, das, nos and nas. De also combines with ele or ela in dele and dela.",
+          "ex": "Há luz nos quartos.",
+          "exEn": "There is light in the rooms.",
+          "blank": "nos",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "contractions-de-em-with-articles.p1",
+          "fr": "A casa ___ meus pais está aqui.",
+          "ask": "Combine de with os. «A casa ___ meus pais está aqui.»",
+          "en": "dos",
+          "options": [
+            "das",
+            "nos",
+            "na"
+          ],
+          "ex": "A casa dos meus pais está aqui.",
+          "exEn": "My parents' house is here."
+        },
+        {
+          "id": "contractions-de-em-with-articles.p2",
+          "fr": "O pão está ___ forno.",
+          "ask": "Combine em with o. «O pão está ___ forno.»",
+          "en": "no",
+          "options": [
+            "do",
+            "da",
+            "na"
+          ],
+          "ex": "O pão está no forno.",
+          "exEn": "The bread is in the oven."
+        },
+        {
+          "id": "contractions-de-em-with-articles.p3",
+          "fr": "O carro pertence a ela.",
+          "ask": "Which means hers? «O carro pertence a ela.»",
+          "en": "É dela.",
+          "options": [
+            "É dele.",
+            "É nosso.",
+            "É meu."
+          ],
+          "ex": "A bicicleta é dela.",
+          "exEn": "The bicycle is hers."
+        }
+      ]
+    },
+    {
+      "id": "basic-prepositions-pt",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form.",
+        "examples": [
+          {
+            "fr": "Sou de Recife.",
+            "en": "I'm from Recife.",
+            "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form."
+          },
+          {
+            "fr": "Vou para casa.",
+            "en": "I'm going home.",
+            "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Moro em Santos.",
+            "en": "I live in Santos.",
+            "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form."
+          }
+        ],
+        "commonMistake": "An origin and a destination use different prepositions. Vim de Recife gives the origin; fui para Recife gives the destination."
+      },
+      "items": [
+        {
+          "id": "basic-prepositions-pt.1",
+          "fr": "Sou de Recife.",
+          "en": "I'm from Recife.",
+          "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form.",
+          "ex": "Sou de Recife.",
+          "exEn": "I'm from Recife.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions-pt.2",
+          "fr": "Vou para casa.",
+          "en": "I'm going home.",
+          "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form.",
+          "ex": "Vou para casa.",
+          "exEn": "I'm going home.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions-pt.3",
+          "fr": "Moro em Santos.",
+          "en": "I live in Santos.",
+          "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form.",
+          "ex": "Moro em Santos.",
+          "exEn": "I live in Santos.",
+          "blank": "em",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions-pt.4",
+          "fr": "Falei com minha irmã.",
+          "en": "I spoke with my sister.",
+          "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form.",
+          "ex": "Falei com minha irmã.",
+          "exEn": "I spoke with my sister.",
+          "blank": "com",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions-pt.5",
+          "fr": "Passamos por Campinas.",
+          "en": "We passed through Campinas.",
+          "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form.",
+          "ex": "Passamos por Campinas.",
+          "exEn": "We passed through Campinas.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions-pt.6",
+          "fr": "Vou a pé.",
+          "en": "I go on foot.",
+          "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form.",
+          "ex": "Vou a pé.",
+          "exEn": "I go on foot.",
+          "blank": "a",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions-pt.7",
+          "fr": "Viajo de ônibus.",
+          "en": "I travel by bus.",
+          "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form.",
+          "ex": "Viajo de ônibus.",
+          "exEn": "I travel by bus.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions-pt.8",
+          "fr": "Isso é para você.",
+          "en": "This is for you.",
+          "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form.",
+          "ex": "Isso é para você.",
+          "exEn": "This is for you.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions-pt.9",
+          "fr": "Café com leite, por favor.",
+          "en": "Coffee with milk, please.",
+          "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form.",
+          "ex": "Café com leite, por favor.",
+          "exEn": "Coffee with milk, please.",
+          "blank": "com",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions-pt.10",
+          "fr": "Cheguei de Salvador.",
+          "en": "I arrived from Salvador.",
+          "note": "Use de for origin, em for location, para for destination or purpose, and com for company. Por often introduces a route. In conversation para is often pronounced pra, while para is a useful neutral written form.",
+          "ex": "Cheguei de Salvador.",
+          "exEn": "I arrived from Salvador.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "basic-prepositions-pt.p1",
+          "fr": "Vou ___ a Ana.",
+          "ask": "Choose the preposition for company. «Vou ___ a Ana.»",
+          "en": "com",
+          "options": [
+            "por",
+            "em",
+            "até"
+          ],
+          "ex": "Vou com a Ana.",
+          "exEn": "I'm going with Ana."
+        },
+        {
+          "id": "basic-prepositions-pt.p2",
+          "fr": "Sou ___ Minas Gerais.",
+          "ask": "Choose the preposition for origin. «Sou ___ Minas Gerais.»",
+          "en": "de",
+          "options": [
+            "em",
+            "com",
+            "para"
+          ],
+          "ex": "Sou de Minas Gerais.",
+          "exEn": "I'm from Minas Gerais."
+        },
+        {
+          "id": "basic-prepositions-pt.p3",
+          "fr": "Como você vai?",
+          "ask": "Which expression says on foot? «Como você vai?»",
+          "en": "a pé",
+          "options": [
+            "de trem",
+            "de carro",
+            "de barco"
+          ],
+          "ex": "Eu vou a pé hoje.",
+          "exEn": "I'm walking today."
+        }
+      ]
+    },
+    {
+      "id": "possessives-and-dele",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun.",
+        "examples": [
+          {
+            "fr": "Minha casa é pequena.",
+            "en": "My house is small.",
+            "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun."
+          },
+          {
+            "fr": "Meus livros estão aqui.",
+            "en": "My books are here.",
+            "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A bolsa é dele.",
+            "en": "The bag belongs to him.",
+            "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun."
+          }
+        ],
+        "commonMistake": "For her books, os livros dela uses dela because of the owner, even though livros is masculine and plural."
+      },
+      "items": [
+        {
+          "id": "possessives-and-dele.1",
+          "fr": "Minha casa é pequena.",
+          "en": "My house is small.",
+          "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun.",
+          "ex": "Minha casa é pequena.",
+          "exEn": "My house is small.",
+          "blank": "Minha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-and-dele.2",
+          "fr": "Meus livros estão aqui.",
+          "en": "My books are here.",
+          "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun.",
+          "ex": "Meus livros estão aqui.",
+          "exEn": "My books are here.",
+          "blank": "Meus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-and-dele.3",
+          "fr": "A bolsa é dele.",
+          "en": "The bag belongs to him.",
+          "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun.",
+          "ex": "A bolsa é dele.",
+          "exEn": "The bag belongs to him.",
+          "blank": "dele",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-and-dele.4",
+          "fr": "O telefone dela tocou.",
+          "en": "Her phone rang.",
+          "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun.",
+          "ex": "O telefone dela tocou.",
+          "exEn": "Her phone rang.",
+          "blank": "dela",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-and-dele.5",
+          "fr": "Cadê seus óculos?",
+          "en": "Where are your glasses?",
+          "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun.",
+          "ex": "Cadê seus óculos?",
+          "exEn": "Where are your glasses?",
+          "blank": "seus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-and-dele.6",
+          "fr": "Nossa rua é curta.",
+          "en": "Our street is short.",
+          "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun.",
+          "ex": "Nossa rua é curta.",
+          "exEn": "Our street is short.",
+          "blank": "Nossa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-and-dele.7",
+          "fr": "Nossos amigos chegaram.",
+          "en": "Our friends arrived.",
+          "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun.",
+          "ex": "Nossos amigos chegaram.",
+          "exEn": "Our friends arrived.",
+          "blank": "Nossos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-and-dele.8",
+          "fr": "A chave é minha.",
+          "en": "The key is mine.",
+          "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun.",
+          "ex": "A chave é minha.",
+          "exEn": "The key is mine.",
+          "blank": "minha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-and-dele.9",
+          "fr": "Suas filhas estudam aqui?",
+          "en": "Do your daughters study here?",
+          "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun.",
+          "ex": "Suas filhas estudam aqui?",
+          "exEn": "Do your daughters study here?",
+          "blank": "Suas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-and-dele.10",
+          "fr": "Os filhos deles moram perto.",
+          "en": "Their children live nearby.",
+          "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun.",
+          "ex": "Os filhos deles moram perto.",
+          "exEn": "Their children live nearby.",
+          "blank": "deles",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "possessives-and-dele.p1",
+          "fr": "___ irmãs trabalham aqui.",
+          "ask": "Complete with my. «___ irmãs trabalham aqui.»",
+          "en": "Minhas",
+          "options": [
+            "Meus",
+            "Meu",
+            "Minha"
+          ],
+          "ex": "Minhas irmãs trabalham aqui.",
+          "exEn": "My sisters work here."
+        },
+        {
+          "id": "possessives-and-dele.p2",
+          "fr": "O livro é ___.",
+          "ask": "Say clearly that this is Ana's book. «O livro é ___.»",
+          "en": "dela",
+          "options": [
+            "dele",
+            "meu",
+            "nosso"
+          ],
+          "ex": "O livro é dela.",
+          "exEn": "The book is hers."
+        },
+        {
+          "id": "possessives-and-dele.p3",
+          "fr": "___ carro é pequeno.",
+          "ask": "Complete with our. «___ carro é pequeno.»",
+          "en": "Nosso",
+          "options": [
+            "Nossa",
+            "Nossos",
+            "Nossas"
+          ],
+          "ex": "Nosso carro é pequeno.",
+          "exEn": "Our car is small."
+        }
+      ]
+    },
+    {
+      "id": "adjective-agreement-pt",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes.",
+        "examples": [
+          {
+            "fr": "A casa é branca.",
+            "en": "The house is white.",
+            "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes."
+          },
+          {
+            "fr": "Os carros são brancos.",
+            "en": "The cars are white.",
+            "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A rua é grande.",
+            "en": "The street is big.",
+            "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes."
+          }
+        ],
+        "commonMistake": "Do not change a word just because the noun is feminine. A casa grande uses grande unchanged."
+      },
+      "items": [
+        {
+          "id": "adjective-agreement-pt.1",
+          "fr": "A casa é branca.",
+          "en": "The house is white.",
+          "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes.",
+          "ex": "A casa é branca.",
+          "exEn": "The house is white.",
+          "blank": "branca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-pt.2",
+          "fr": "Os carros são brancos.",
+          "en": "The cars are white.",
+          "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes.",
+          "ex": "Os carros são brancos.",
+          "exEn": "The cars are white.",
+          "blank": "brancos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-pt.3",
+          "fr": "A rua é grande.",
+          "en": "The street is big.",
+          "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes.",
+          "ex": "A rua é grande.",
+          "exEn": "The street is big.",
+          "blank": "grande",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-pt.4",
+          "fr": "Os livros são novos.",
+          "en": "The books are new.",
+          "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes.",
+          "ex": "Os livros são novos.",
+          "exEn": "The books are new.",
+          "blank": "novos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-pt.5",
+          "fr": "As bolsas são novas.",
+          "en": "The bags are new.",
+          "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes.",
+          "ex": "As bolsas são novas.",
+          "exEn": "The bags are new.",
+          "blank": "novas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-pt.6",
+          "fr": "O café está quente.",
+          "en": "The coffee is hot.",
+          "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes.",
+          "ex": "O café está quente.",
+          "exEn": "The coffee is hot.",
+          "blank": "quente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-pt.7",
+          "fr": "As lojas estão abertas.",
+          "en": "The shops are open.",
+          "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes.",
+          "ex": "As lojas estão abertas.",
+          "exEn": "The shops are open.",
+          "blank": "abertas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-pt.8",
+          "fr": "Os meninos estão felizes.",
+          "en": "The boys are happy.",
+          "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes.",
+          "ex": "Os meninos estão felizes.",
+          "exEn": "The boys are happy.",
+          "blank": "felizes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-pt.9",
+          "fr": "As caixas são pequenas.",
+          "en": "The boxes are small.",
+          "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes.",
+          "ex": "As caixas são pequenas.",
+          "exEn": "The boxes are small.",
+          "blank": "pequenas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-pt.10",
+          "fr": "O quarto é pequeno.",
+          "en": "The room is small.",
+          "note": "A descriptive adjective usually follows the noun and agrees in gender and number. Branco becomes branca, brancos or brancas. Grande keeps the same singular form with either gender but still has a plural, grandes.",
+          "ex": "O quarto é pequeno.",
+          "exEn": "The room is small.",
+          "blank": "pequeno",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "adjective-agreement-pt.p1",
+          "fr": "Estas flores são ___.",
+          "ask": "Match bonitas to the noun. «Estas flores são ___.»",
+          "en": "bonitas",
+          "options": [
+            "bonito",
+            "bonitos",
+            "bonita"
+          ],
+          "ex": "Estas flores são bonitas.",
+          "exEn": "These flowers are beautiful."
+        },
+        {
+          "id": "adjective-agreement-pt.p2",
+          "fr": "Os quartos são ___.",
+          "ask": "Match the plural of grande. «Os quartos são ___.»",
+          "en": "grandes",
+          "options": [
+            "grande",
+            "grandas",
+            "grandos"
+          ],
+          "ex": "Os quartos são grandes.",
+          "exEn": "The rooms are big."
+        },
+        {
+          "id": "adjective-agreement-pt.p3",
+          "fr": "Minha camisa é ___.",
+          "ask": "Choose the singular adjective. «Minha camisa é ___.»",
+          "en": "nova",
+          "options": [
+            "novo",
+            "novos",
+            "novas"
+          ],
+          "ex": "Minha camisa é nova.",
+          "exEn": "My shirt is new."
+        }
+      ]
+    },
+    {
+      "id": "gostar-de",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject.",
+        "examples": [
+          {
+            "fr": "Eu gosto de café.",
+            "en": "I like coffee.",
+            "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject."
+          },
+          {
+            "fr": "Você gosta de ler?",
+            "en": "Do you like reading?",
+            "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Gostamos do filme.",
+            "en": "We like the movie.",
+            "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject."
+          }
+        ],
+        "commonMistake": "Do not copy the Spanish construction me gusta. Portuguese uses eu gosto and keeps de before the object."
+      },
+      "items": [
+        {
+          "id": "gostar-de.1",
+          "fr": "Eu gosto de café.",
+          "en": "I like coffee.",
+          "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject.",
+          "ex": "Eu gosto de café.",
+          "exEn": "I like coffee.",
+          "blank": "gosto de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gostar-de.2",
+          "fr": "Você gosta de ler?",
+          "en": "Do you like reading?",
+          "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject.",
+          "ex": "Você gosta de ler?",
+          "exEn": "Do you like reading?",
+          "blank": "gosta de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gostar-de.3",
+          "fr": "Gostamos do filme.",
+          "en": "We like the movie.",
+          "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject.",
+          "ex": "Gostamos do filme.",
+          "exEn": "We like the movie.",
+          "blank": "do",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gostar-de.4",
+          "fr": "Ela gosta da escola.",
+          "en": "She likes the school.",
+          "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject.",
+          "ex": "Ela gosta da escola.",
+          "exEn": "She likes the school.",
+          "blank": "da",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gostar-de.5",
+          "fr": "Eles gostam das músicas.",
+          "en": "They like the songs.",
+          "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject.",
+          "ex": "Eles gostam das músicas.",
+          "exEn": "They like the songs.",
+          "blank": "das",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gostar-de.6",
+          "fr": "A gente gosta de conversar.",
+          "en": "We like talking.",
+          "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject.",
+          "ex": "A gente gosta de conversar.",
+          "exEn": "We like talking.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gostar-de.7",
+          "fr": "Não gosto desse chá.",
+          "en": "I don't like that tea.",
+          "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject.",
+          "ex": "Não gosto desse chá.",
+          "exEn": "I don't like that tea.",
+          "blank": "desse",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gostar-de.8",
+          "fr": "Nós gostamos daqui.",
+          "en": "We like it here.",
+          "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject.",
+          "ex": "Nós gostamos daqui.",
+          "exEn": "We like it here.",
+          "blank": "gostamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gostar-de.9",
+          "fr": "Vocês gostam dos livros?",
+          "en": "Do you all like the books?",
+          "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject.",
+          "ex": "Vocês gostam dos livros?",
+          "exEn": "Do you all like the books?",
+          "blank": "dos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gostar-de.10",
+          "fr": "Gosto muito de você.",
+          "en": "I like you a lot.",
+          "note": "Gostar normally introduces the thing you like with de. Say gosto de café or gosto de ler. If a definite article follows, it combines with de: gosto do livro, gosto das músicas. The person who likes something is the grammatical subject.",
+          "ex": "Gosto muito de você.",
+          "exEn": "I like you a lot.",
+          "blank": "muito",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "gostar-de.p1",
+          "fr": "Eu gosto ___ nadar.",
+          "ask": "Which preposition introduces the action? «Eu gosto ___ nadar.»",
+          "en": "de",
+          "options": [
+            "a",
+            "em",
+            "por"
+          ],
+          "ex": "Eu gosto de nadar.",
+          "exEn": "I like swimming."
+        },
+        {
+          "id": "gostar-de.p2",
+          "fr": "Ela gosta ___ festa.",
+          "ask": "Combine de and a. «Ela gosta ___ festa.»",
+          "en": "da",
+          "options": [
+            "na",
+            "do",
+            "das"
+          ],
+          "ex": "Ela gosta da festa.",
+          "exEn": "She likes the party."
+        },
+        {
+          "id": "gostar-de.p3",
+          "fr": "Nós ___ de música.",
+          "ask": "Complete for nós. «Nós ___ de música.»",
+          "en": "gostamos",
+          "options": [
+            "gosto",
+            "gosta",
+            "gostam"
+          ],
+          "ex": "Nós gostamos de música.",
+          "exEn": "We like music."
+        }
+      ]
+    },
+    {
+      "id": "ir-infinitive-future",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use a present form of ir followed directly by the infinitive to describe a plan or expected event: vou sair, a gente vai comer, vocês vão chegar. The subject changes the first verb.",
+        "examples": [
+          {
+            "fr": "Eu vou estudar hoje.",
+            "en": "I'm going to study today.",
+            "note": "Use a present form of ir followed directly by the infinitive to describe a plan or expected event: vou sair, a gente vai comer, vocês vão chegar. The subject changes the first verb."
+          },
+          {
+            "fr": "A gente vai jantar cedo.",
+            "en": "We're going to have dinner early.",
+            "note": "Use a present form of ir followed directly by the infinitive to describe a plan or expected event: vou sair, a gente vai comer, vocês vão chegar. The subject changes the first verb."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Eu vou à escola.",
+            "en": "I'm going to school.",
+            "note": "Here ir introduces a destination rather than a planned action."
+          }
+        ],
+        "commonMistake": "Brazilian Portuguese does not insert the Spanish a in this pattern. Say vou estudar, with nothing between vou and estudar."
+      },
+      "items": [
+        {
+          "id": "ir-infinitive-future.1",
+          "fr": "Eu vou estudar hoje.",
+          "en": "I'm going to study today.",
+          "note": "Use a present form of ir followed directly by the infinitive to describe a plan or expected event: vou sair, a gente vai comer, vocês vão chegar. The subject changes the first verb.",
+          "ex": "Eu vou estudar hoje.",
+          "exEn": "I'm going to study today.",
+          "blank": "vou estudar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-infinitive-future.2",
+          "fr": "A gente vai jantar cedo.",
+          "en": "We're going to have dinner early.",
+          "note": "Use a present form of ir followed directly by the infinitive to describe a plan or expected event: vou sair, a gente vai comer, vocês vão chegar. The subject changes the first verb.",
+          "ex": "A gente vai jantar cedo.",
+          "exEn": "We're going to have dinner early.",
+          "blank": "vai jantar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-infinitive-future.3",
+          "fr": "Eu vou à escola.",
+          "en": "I'm going to school.",
+          "note": "Here ir introduces a destination rather than a planned action.",
+          "ex": "Eu vou à escola.",
+          "exEn": "I'm going to school.",
+          "blank": "vou à escola",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-infinitive-future.4",
+          "fr": "Eles vão chegar amanhã.",
+          "en": "They're going to arrive tomorrow.",
+          "note": "Use a present form of ir followed directly by the infinitive to describe a plan or expected event: vou sair, a gente vai comer, vocês vão chegar. The subject changes the first verb.",
+          "ex": "Eles vão chegar amanhã.",
+          "exEn": "They're going to arrive tomorrow.",
+          "blank": "vão chegar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-infinitive-future.5",
+          "fr": "Nós vamos sair juntos.",
+          "en": "We're going to go out together.",
+          "note": "Use a present form of ir followed directly by the infinitive to describe a plan or expected event: vou sair, a gente vai comer, vocês vão chegar. The subject changes the first verb.",
+          "ex": "Nós vamos sair juntos.",
+          "exEn": "We're going to go out together.",
+          "blank": "vamos sair",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-infinitive-future.6",
+          "fr": "Vai chover à tarde.",
+          "en": "It's going to rain in the afternoon.",
+          "note": "Use a present form of ir followed directly by the infinitive to describe a plan or expected event: vou sair, a gente vai comer, vocês vão chegar. The subject changes the first verb.",
+          "ex": "Vai chover à tarde.",
+          "exEn": "It's going to rain in the afternoon.",
+          "blank": "chover",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-infinitive-future.7",
+          "fr": "Você vai ler agora?",
+          "en": "Are you going to read now?",
+          "note": "Use a present form of ir followed directly by the infinitive to describe a plan or expected event: vou sair, a gente vai comer, vocês vão chegar. The subject changes the first verb.",
+          "ex": "Você vai ler agora?",
+          "exEn": "Are you going to read now?",
+          "blank": "ler",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-infinitive-future.8",
+          "fr": "Ela não vai comprar isso.",
+          "en": "She's not going to buy that.",
+          "note": "Use a present form of ir followed directly by the infinitive to describe a plan or expected event: vou sair, a gente vai comer, vocês vão chegar. The subject changes the first verb.",
+          "ex": "Ela não vai comprar isso.",
+          "exEn": "She's not going to buy that.",
+          "blank": "comprar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-infinitive-future.9",
+          "fr": "Vou ligar depois.",
+          "en": "I'm going to call later.",
+          "note": "Use a present form of ir followed directly by the infinitive to describe a plan or expected event: vou sair, a gente vai comer, vocês vão chegar. The subject changes the first verb.",
+          "ex": "Vou ligar depois.",
+          "exEn": "I'm going to call later.",
+          "blank": "ligar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-infinitive-future.10",
+          "fr": "Vocês vão viajar no sábado?",
+          "en": "Are you all going to travel on Saturday?",
+          "note": "Use a present form of ir followed directly by the infinitive to describe a plan or expected event: vou sair, a gente vai comer, vocês vão chegar. The subject changes the first verb.",
+          "ex": "Vocês vão viajar no sábado?",
+          "exEn": "Are you all going to travel on Saturday?",
+          "blank": "viajar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "ir-infinitive-future.p1",
+          "fr": "Eu vou ___ o jantar.",
+          "ask": "Choose the planned action. «Eu vou ___ o jantar.»",
+          "en": "preparar",
+          "options": [
+            "preparo",
+            "prepara",
+            "preparamos"
+          ],
+          "ex": "Eu vou preparar o jantar.",
+          "exEn": "I'm going to make dinner."
+        },
+        {
+          "id": "ir-infinitive-future.p2",
+          "fr": "Eles ___ estudar.",
+          "ask": "Complete the plan for a group. «Eles ___ estudar.»",
+          "en": "vão",
+          "options": [
+            "vai",
+            "vou",
+            "vamos"
+          ],
+          "ex": "Eles vão estudar amanhã.",
+          "exEn": "They're going to study tomorrow."
+        },
+        {
+          "id": "ir-infinitive-future.p3",
+          "fr": "Amanhã…",
+          "ask": "Which sentence directly expresses a plan? «Amanhã…»",
+          "en": "vou trabalhar.",
+          "options": [
+            "trabalhei.",
+            "estou trabalhando agora.",
+            "trabalhava antes."
+          ],
+          "ex": "Amanhã vou trabalhar.",
+          "exEn": "Tomorrow I'm going to work."
+        }
+      ]
+    },
+    {
+      "id": "estar-gerund-progressive",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "To describe an action in progress, use estar plus the gerund in -ndo. Falar gives falando, comer gives comendo and abrir gives abrindo. Conjugate estar for the person, and leave the gerund unchanged.",
+        "examples": [
+          {
+            "fr": "Estou lendo agora.",
+            "en": "I'm reading now.",
+            "note": "To describe an action in progress, use estar plus the gerund in -ndo. Falar gives falando, comer gives comendo and abrir gives abrindo. Conjugate estar for the person, and leave the gerund unchanged."
+          },
+          {
+            "fr": "As crianças estão comendo.",
+            "en": "The children are eating.",
+            "note": "To describe an action in progress, use estar plus the gerund in -ndo. Falar gives falando, comer gives comendo and abrir gives abrindo. Conjugate estar for the person, and leave the gerund unchanged."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Leio todos os dias.",
+            "en": "I read every day.",
+            "note": "The simple present expresses a routine here."
+          }
+        ],
+        "commonMistake": "Estou lendo is everyday Brazilian Portuguese. You may recognize estou a ler in European Portuguese; this course practices the Brazilian form."
+      },
+      "items": [
+        {
+          "id": "estar-gerund-progressive.1",
+          "fr": "Estou lendo agora.",
+          "en": "I'm reading now.",
+          "note": "To describe an action in progress, use estar plus the gerund in -ndo. Falar gives falando, comer gives comendo and abrir gives abrindo. Conjugate estar for the person, and leave the gerund unchanged.",
+          "ex": "Estou lendo agora.",
+          "exEn": "I'm reading now.",
+          "blank": "lendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.2",
+          "fr": "As crianças estão comendo.",
+          "en": "The children are eating.",
+          "note": "To describe an action in progress, use estar plus the gerund in -ndo. Falar gives falando, comer gives comendo and abrir gives abrindo. Conjugate estar for the person, and leave the gerund unchanged.",
+          "ex": "As crianças estão comendo.",
+          "exEn": "The children are eating.",
+          "blank": "comendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.3",
+          "fr": "Leio todos os dias.",
+          "en": "I read every day.",
+          "note": "The simple present expresses a routine here.",
+          "ex": "Leio todos os dias.",
+          "exEn": "I read every day.",
+          "blank": "todos os dias",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.4",
+          "fr": "Ela está falando com Ana.",
+          "en": "She's speaking with Ana.",
+          "note": "To describe an action in progress, use estar plus the gerund in -ndo. Falar gives falando, comer gives comendo and abrir gives abrindo. Conjugate estar for the person, and leave the gerund unchanged.",
+          "ex": "Ela está falando com Ana.",
+          "exEn": "She's speaking with Ana.",
+          "blank": "falando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.5",
+          "fr": "Estamos abrindo a loja.",
+          "en": "We're opening the shop.",
+          "note": "To describe an action in progress, use estar plus the gerund in -ndo. Falar gives falando, comer gives comendo and abrir gives abrindo. Conjugate estar for the person, and leave the gerund unchanged.",
+          "ex": "Estamos abrindo a loja.",
+          "exEn": "We're opening the shop.",
+          "blank": "abrindo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.6",
+          "fr": "Estou fazendo a comida.",
+          "en": "I'm making the meal.",
+          "note": "To describe an action in progress, use estar plus the gerund in -ndo. Falar gives falando, comer gives comendo and abrir gives abrindo. Conjugate estar for the person, and leave the gerund unchanged.",
+          "ex": "Estou fazendo a comida.",
+          "exEn": "I'm making the meal.",
+          "blank": "fazendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.7",
+          "fr": "Você está ouvindo música?",
+          "en": "Are you listening to music?",
+          "note": "To describe an action in progress, use estar plus the gerund in -ndo. Falar gives falando, comer gives comendo and abrir gives abrindo. Conjugate estar for the person, and leave the gerund unchanged.",
+          "ex": "Você está ouvindo música?",
+          "exEn": "Are you listening to music?",
+          "blank": "ouvindo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.8",
+          "fr": "Eles estão dormindo.",
+          "en": "They're sleeping.",
+          "note": "To describe an action in progress, use estar plus the gerund in -ndo. Falar gives falando, comer gives comendo and abrir gives abrindo. Conjugate estar for the person, and leave the gerund unchanged.",
+          "ex": "Eles estão dormindo.",
+          "exEn": "They're sleeping.",
+          "blank": "dormindo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.9",
+          "fr": "A gente está esperando aqui.",
+          "en": "We're waiting here.",
+          "note": "To describe an action in progress, use estar plus the gerund in -ndo. Falar gives falando, comer gives comendo and abrir gives abrindo. Conjugate estar for the person, and leave the gerund unchanged.",
+          "ex": "A gente está esperando aqui.",
+          "exEn": "We're waiting here.",
+          "blank": "esperando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.10",
+          "fr": "Minha mãe está saindo.",
+          "en": "My mother is leaving.",
+          "note": "To describe an action in progress, use estar plus the gerund in -ndo. Falar gives falando, comer gives comendo and abrir gives abrindo. Conjugate estar for the person, and leave the gerund unchanged.",
+          "ex": "Minha mãe está saindo.",
+          "exEn": "My mother is leaving.",
+          "blank": "saindo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "estar-gerund-progressive.p1",
+          "fr": "Eu estou ___ água. (beber)",
+          "ask": "Complete the action in progress. «Eu estou ___ água. (beber)»",
+          "en": "bebendo",
+          "options": [
+            "bebido",
+            "bebo",
+            "beber"
+          ],
+          "ex": "Eu estou bebendo água.",
+          "exEn": "I'm drinking water."
+        },
+        {
+          "id": "estar-gerund-progressive.p2",
+          "fr": "Elas ___ sorrindo.",
+          "ask": "Choose the correct estar for elas. «Elas ___ sorrindo.»",
+          "en": "estão",
+          "options": [
+            "está",
+            "estou",
+            "estamos"
+          ],
+          "ex": "Elas estão sorrindo.",
+          "exEn": "They are smiling."
+        },
+        {
+          "id": "estar-gerund-progressive.p3",
+          "fr": "Você está ___ café?",
+          "ask": "Give the Brazilian progressive of fazer. «Você está ___ café?»",
+          "en": "fazendo",
+          "options": [
+            "feito",
+            "faz",
+            "fazer"
+          ],
+          "ex": "Você está fazendo café?",
+          "exEn": "Are you making coffee?"
+        }
+      ]
+    },
+    {
+      "id": "modal-verbs-pt",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Querer and poder can be followed directly by an infinitive. In everyday Brazilian Portuguese, precisar usually takes an infinitive directly for an action and de before a noun. Compare preciso sair with preciso de água.",
+        "examples": [
+          {
+            "fr": "Quero sair cedo.",
+            "en": "I want to leave early.",
+            "note": "Querer and poder can be followed directly by an infinitive. In everyday Brazilian Portuguese, precisar usually takes an infinitive directly for an action and de before a noun. Compare preciso sair with preciso de água."
+          },
+          {
+            "fr": "Posso entrar agora?",
+            "en": "May I come in now?",
+            "note": "Querer and poder can be followed directly by an infinitive. In everyday Brazilian Portuguese, precisar usually takes an infinitive directly for an action and de before a noun. Compare preciso sair with preciso de água."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Preciso de água.",
+            "en": "I need water.",
+            "note": "Água is a noun, so precisar takes de."
+          }
+        ],
+        "commonMistake": "Do not conjugate both verbs in quero falar. Quero marks the person; falar stays in the infinitive."
+      },
+      "items": [
+        {
+          "id": "modal-verbs-pt.1",
+          "fr": "Quero sair cedo.",
+          "en": "I want to leave early.",
+          "note": "Querer and poder can be followed directly by an infinitive. In everyday Brazilian Portuguese, precisar usually takes an infinitive directly for an action and de before a noun. Compare preciso sair with preciso de água.",
+          "ex": "Quero sair cedo.",
+          "exEn": "I want to leave early.",
+          "blank": "sair",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs-pt.2",
+          "fr": "Posso entrar agora?",
+          "en": "May I come in now?",
+          "note": "Querer and poder can be followed directly by an infinitive. In everyday Brazilian Portuguese, precisar usually takes an infinitive directly for an action and de before a noun. Compare preciso sair with preciso de água.",
+          "ex": "Posso entrar agora?",
+          "exEn": "May I come in now?",
+          "blank": "entrar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs-pt.3",
+          "fr": "Preciso de água.",
+          "en": "I need water.",
+          "note": "Água is a noun, so precisar takes de.",
+          "ex": "Preciso de água.",
+          "exEn": "I need water.",
+          "blank": "de água",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs-pt.4",
+          "fr": "Preciso dormir.",
+          "en": "I need to sleep.",
+          "note": "Querer and poder can be followed directly by an infinitive. In everyday Brazilian Portuguese, precisar usually takes an infinitive directly for an action and de before a noun. Compare preciso sair with preciso de água.",
+          "ex": "Preciso dormir.",
+          "exEn": "I need to sleep.",
+          "blank": "dormir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs-pt.5",
+          "fr": "Ela quer conversar.",
+          "en": "She wants to talk.",
+          "note": "Querer and poder can be followed directly by an infinitive. In everyday Brazilian Portuguese, precisar usually takes an infinitive directly for an action and de before a noun. Compare preciso sair with preciso de água.",
+          "ex": "Ela quer conversar.",
+          "exEn": "She wants to talk.",
+          "blank": "conversar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs-pt.6",
+          "fr": "Não podemos esperar.",
+          "en": "We can't wait.",
+          "note": "Querer and poder can be followed directly by an infinitive. In everyday Brazilian Portuguese, precisar usually takes an infinitive directly for an action and de before a noun. Compare preciso sair with preciso de água.",
+          "ex": "Não podemos esperar.",
+          "exEn": "We can't wait.",
+          "blank": "esperar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs-pt.7",
+          "fr": "Eles precisam trabalhar.",
+          "en": "They need to work.",
+          "note": "Querer and poder can be followed directly by an infinitive. In everyday Brazilian Portuguese, precisar usually takes an infinitive directly for an action and de before a noun. Compare preciso sair with preciso de água.",
+          "ex": "Eles precisam trabalhar.",
+          "exEn": "They need to work.",
+          "blank": "trabalhar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs-pt.8",
+          "fr": "Quero comprar pão.",
+          "en": "I want to buy bread.",
+          "note": "Querer and poder can be followed directly by an infinitive. In everyday Brazilian Portuguese, precisar usually takes an infinitive directly for an action and de before a noun. Compare preciso sair with preciso de água.",
+          "ex": "Quero comprar pão.",
+          "exEn": "I want to buy bread.",
+          "blank": "comprar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs-pt.9",
+          "fr": "Você pode ajudar?",
+          "en": "Can you help?",
+          "note": "Querer and poder can be followed directly by an infinitive. In everyday Brazilian Portuguese, precisar usually takes an infinitive directly for an action and de before a noun. Compare preciso sair with preciso de água.",
+          "ex": "Você pode ajudar?",
+          "exEn": "Can you help?",
+          "blank": "ajudar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "modal-verbs-pt.10",
+          "fr": "A gente precisa de tempo.",
+          "en": "We need time.",
+          "note": "Querer and poder can be followed directly by an infinitive. In everyday Brazilian Portuguese, precisar usually takes an infinitive directly for an action and de before a noun. Compare preciso sair with preciso de água.",
+          "ex": "A gente precisa de tempo.",
+          "exEn": "We need time.",
+          "blank": "de tempo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "modal-verbs-pt.p1",
+          "fr": "Eu quero ___ português.",
+          "ask": "Choose the second verb. «Eu quero ___ português.»",
+          "en": "falar",
+          "options": [
+            "falo",
+            "fala",
+            "falamos"
+          ],
+          "ex": "Eu quero falar português.",
+          "exEn": "I want to speak Portuguese."
+        },
+        {
+          "id": "modal-verbs-pt.p2",
+          "fr": "Preciso ___ dinheiro.",
+          "ask": "Complete before a noun. «Preciso ___ dinheiro.»",
+          "en": "de",
+          "options": [
+            "a",
+            "em",
+            "por"
+          ],
+          "ex": "Preciso de dinheiro.",
+          "exEn": "I need money."
+        },
+        {
+          "id": "modal-verbs-pt.p3",
+          "fr": "Eu ___ entrar? (may)",
+          "ask": "Choose the form for permission. «Eu ___ entrar? (may)»",
+          "en": "posso",
+          "options": [
+            "queremos",
+            "precisa",
+            "sabem"
+          ],
+          "ex": "Eu posso entrar?",
+          "exEn": "May I come in?"
         }
       ]
     }

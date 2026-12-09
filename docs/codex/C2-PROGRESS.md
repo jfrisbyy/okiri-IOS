@@ -40,12 +40,12 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 
 | es | 55/55 | 48/48 | 1030 | 309 |
 | de | 55/55 | 47/47 | 1020 | 306 |
-| it | 52/52 | 15/45 | 670 | 201 |
-| pt-BR | 10/51 | 0/49 | 100 | 30 |
-| nl | 40/56 | 0/47 | 400 | 120 |
+| it | 52/52 | 25/45 | 770 | 231 |
+| pt-BR | 20/51 | 0/49 | 200 | 60 |
+| nl | 56/56 | 4/47 | 600 | 180 |
 | sv | 0/58 | 0/47 | 0 | 0 |
-| pl | 40/61 | 0/46 | 400 | 120 |
-| tr | 0/65 | 0/47 | 0 | 0 |
+| pl | 50/61 | 0/46 | 500 | 150 |
+| tr | 10/65 | 0/47 | 100 | 30 |
 | id | 0/55 | 0/46 | 0 | 0 |
 
 The report and individual review files identify the exact stage reached.

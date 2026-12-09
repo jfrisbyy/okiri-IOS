@@ -5875,7 +5875,7 @@
           "ex": "Deze handschoenen zijn klein.",
           "exEn": "These gloves are small.",
           "options": [
-            "mittens with one finger opening",
+            "boots",
             "scarves",
             "socks"
           ],
@@ -7353,6 +7353,3671 @@
           ],
           "mode": "recognition",
           "ask": "Which statement describes the first vowel of bomen?"
+        }
+      ]
+    },
+    {
+      "id": "g-and-ch-sounds",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "The g and ch in many Dutch words are friction sounds. Their place and strength differ across northern and southern standard accents. Keep these apart from the initial h of hand and the single nasal sound written ng in lang.",
+        "examples": [
+          {
+            "fr": "Het geld is op.",
+            "en": "The money is gone.",
+            "note": "Geld starts with a friction sound in the reference pronunciation."
+          },
+          {
+            "fr": "Mijn hand is koud.",
+            "en": "My hand is cold.",
+            "note": "H is different from the g of geld."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mijn jas is te lang.",
+            "en": "My coat is too long.",
+            "note": "Ng represents one nasal sound here."
+          }
+        ],
+        "commonMistake": "A softer southern g is an accepted pronunciation. Do not interpret it as a missing consonant or require every speaker to produce the same rough sound."
+      },
+      "items": [
+        {
+          "id": "g-and-ch-sounds.1",
+          "fr": "Het geld is op.",
+          "en": "The money is gone.",
+          "note": "Geld starts with a friction sound in the reference pronunciation.",
+          "ex": "Het geld is op.",
+          "exEn": "The money is gone.",
+          "blank": "geld",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "g-and-ch-sounds.2",
+          "fr": "Mijn hand is koud.",
+          "en": "My hand is cold.",
+          "note": "H is different from the g of geld.",
+          "ex": "Mijn hand is koud.",
+          "exEn": "My hand is cold.",
+          "blank": "hand",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "g-and-ch-sounds.3",
+          "fr": "Mijn jas is te lang.",
+          "en": "My coat is too long.",
+          "note": "Ng represents one nasal sound here.",
+          "ex": "Mijn jas is te lang.",
+          "exEn": "My coat is too long.",
+          "blank": "lang",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "g-and-ch-sounds.4",
+          "fr": "Het licht blijft aan.",
+          "en": "The light stays on.",
+          "note": "The g and ch in many Dutch words are friction sounds. Their place and strength differ across northern and southern standard accents. Keep these apart from the initial h of hand and the single nasal sound written ng in lang.",
+          "ex": "Het licht blijft aan.",
+          "exEn": "The light stays on.",
+          "blank": "licht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "g-and-ch-sounds.5",
+          "fr": "Ik ga straks naar het werk.",
+          "en": "I am going to work soon.",
+          "note": "The g and ch in many Dutch words are friction sounds. Their place and strength differ across northern and southern standard accents. Keep these apart from the initial h of hand and the single nasal sound written ng in lang.",
+          "ex": "Ik ga straks naar het werk.",
+          "exEn": "I am going to work soon.",
+          "blank": "ga",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "g-and-ch-sounds.6",
+          "fr": "De lach klinkt hard.",
+          "en": "The laugh sounds loud.",
+          "note": "The g and ch in many Dutch words are friction sounds. Their place and strength differ across northern and southern standard accents. Keep these apart from the initial h of hand and the single nasal sound written ng in lang.",
+          "ex": "De lach klinkt hard.",
+          "exEn": "The laugh sounds loud.",
+          "blank": "lach",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "g-and-ch-sounds.7",
+          "fr": "Hij loopt graag.",
+          "en": "He enjoys walking.",
+          "note": "The g and ch in many Dutch words are friction sounds. Their place and strength differ across northern and southern standard accents. Keep these apart from the initial h of hand and the single nasal sound written ng in lang.",
+          "ex": "Hij loopt graag.",
+          "exEn": "He enjoys walking.",
+          "blank": "graag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "g-and-ch-sounds.8",
+          "fr": "De gang is donker.",
+          "en": "The hallway is dark.",
+          "note": "The g and ch in many Dutch words are friction sounds. Their place and strength differ across northern and southern standard accents. Keep these apart from the initial h of hand and the single nasal sound written ng in lang.",
+          "ex": "De gang is donker.",
+          "exEn": "The hallway is dark.",
+          "blank": "gang",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "g-and-ch-sounds.9",
+          "fr": "Ik hoor de regen.",
+          "en": "I hear the rain.",
+          "note": "The g and ch in many Dutch words are friction sounds. Their place and strength differ across northern and southern standard accents. Keep these apart from the initial h of hand and the single nasal sound written ng in lang.",
+          "ex": "Ik hoor de regen.",
+          "exEn": "I hear the rain.",
+          "blank": "hoor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "g-and-ch-sounds.10",
+          "fr": "Ze koopt groen papier.",
+          "en": "She buys green paper.",
+          "note": "The g and ch in many Dutch words are friction sounds. Their place and strength differ across northern and southern standard accents. Keep these apart from the initial h of hand and the single nasal sound written ng in lang.",
+          "ex": "Ze koopt groen papier.",
+          "exEn": "She buys green paper.",
+          "blank": "groen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "g-and-ch-sounds.p1",
+          "fr": "hand • geld",
+          "en": "hand",
+          "ex": "Mijn hand is koud.",
+          "exEn": "My hand is cold.",
+          "options": [
+            "geld",
+            "both words",
+            "neither word"
+          ],
+          "mode": "recognition",
+          "ask": "Which word begins with h rather than the g-like friction sound?"
+        },
+        {
+          "id": "g-and-ch-sounds.p2",
+          "fr": "lang",
+          "en": "a single nasal sound",
+          "ex": "Mijn jas is te lang.",
+          "exEn": "My coat is too long.",
+          "options": [
+            "a separate n followed by a fully released hard g",
+            "a long vowel",
+            "an h sound"
+          ],
+          "mode": "recognition",
+          "ask": "What does final ng represent in this word?"
+        },
+        {
+          "id": "g-and-ch-sounds.p3",
+          "fr": "geld",
+          "en": "an accepted regional pronunciation of the same word",
+          "ex": "Het geld ligt nog op tafel.",
+          "exEn": "The money is still on the table.",
+          "options": [
+            "a different word meaning hero",
+            "an obligatory spelling change to h",
+            "a missing first consonant"
+          ],
+          "mode": "recognition",
+          "ask": "A Belgian standard speaker uses a softer g at the beginning. How should you interpret it?"
+        }
+      ]
+    },
+    {
+      "id": "diphthongs-ui-eu-ij",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Dutch ui has a rounded gliding sound, and eu commonly represents a single rounded vowel. IJ and ei usually represent the same diphthong, as do ou and au. Dutch oe and ie represent single vowels in many everyday words.",
+        "examples": [
+          {
+            "fr": "Het huis is leeg.",
+            "en": "The house is empty.",
+            "note": "Ui is pronounced in one syllable."
+          },
+          {
+            "fr": "Mijn neus is koud.",
+            "en": "My nose is cold.",
+            "note": "Eu is a rounded vowel here."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Het ei is vers.",
+            "en": "The egg is fresh.",
+            "note": "Ei has the same standard vowel sound as ij in ijs."
+          }
+        ],
+        "commonMistake": "Do not pronounce ui as two separate syllables. The difference between ui and eu helps distinguish words such as huis and neus."
+      },
+      "items": [
+        {
+          "id": "diphthongs-ui-eu-ij.1",
+          "fr": "Het huis is leeg.",
+          "en": "The house is empty.",
+          "note": "Ui is pronounced in one syllable.",
+          "ex": "Het huis is leeg.",
+          "exEn": "The house is empty.",
+          "blank": "huis",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diphthongs-ui-eu-ij.2",
+          "fr": "Mijn neus is koud.",
+          "en": "My nose is cold.",
+          "note": "Eu is a rounded vowel here.",
+          "ex": "Mijn neus is koud.",
+          "exEn": "My nose is cold.",
+          "blank": "neus",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diphthongs-ui-eu-ij.3",
+          "fr": "Het ei is vers.",
+          "en": "The egg is fresh.",
+          "note": "Ei has the same standard vowel sound as ij in ijs.",
+          "ex": "Het ei is vers.",
+          "exEn": "The egg is fresh.",
+          "blank": "ei",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diphthongs-ui-eu-ij.4",
+          "fr": "Het ijs smelt.",
+          "en": "The ice is melting.",
+          "note": "Dutch ui has a rounded gliding sound, and eu commonly represents a single rounded vowel. IJ and ei usually represent the same diphthong, as do ou and au. Dutch oe and ie represent single vowels in many everyday words.",
+          "ex": "Het ijs smelt.",
+          "exEn": "The ice is melting.",
+          "blank": "ijs",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diphthongs-ui-eu-ij.5",
+          "fr": "Ik koop een boek.",
+          "en": "I buy a book.",
+          "note": "Dutch ui has a rounded gliding sound, and eu commonly represents a single rounded vowel. IJ and ei usually represent the same diphthong, as do ou and au. Dutch oe and ie represent single vowels in many everyday words.",
+          "ex": "Ik koop een boek.",
+          "exEn": "I buy a book.",
+          "blank": "boek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diphthongs-ui-eu-ij.6",
+          "fr": "De fiets staat klaar.",
+          "en": "The bike is ready.",
+          "note": "Dutch ui has a rounded gliding sound, and eu commonly represents a single rounded vowel. IJ and ei usually represent the same diphthong, as do ou and au. Dutch oe and ie represent single vowels in many everyday words.",
+          "ex": "De fiets staat klaar.",
+          "exEn": "The bike is ready.",
+          "blank": "fiets",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diphthongs-ui-eu-ij.7",
+          "fr": "Mijn jas is blauw.",
+          "en": "My coat is blue.",
+          "note": "Dutch ui has a rounded gliding sound, and eu commonly represents a single rounded vowel. IJ and ei usually represent the same diphthong, as do ou and au. Dutch oe and ie represent single vowels in many everyday words.",
+          "ex": "Mijn jas is blauw.",
+          "exEn": "My coat is blue.",
+          "blank": "blauw",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diphthongs-ui-eu-ij.8",
+          "fr": "Het hout is droog.",
+          "en": "The wood is dry.",
+          "note": "Dutch ui has a rounded gliding sound, and eu commonly represents a single rounded vowel. IJ and ei usually represent the same diphthong, as do ou and au. Dutch oe and ie represent single vowels in many everyday words.",
+          "ex": "Het hout is droog.",
+          "exEn": "The wood is dry.",
+          "blank": "hout",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diphthongs-ui-eu-ij.9",
+          "fr": "Dit tuig past goed.",
+          "en": "This harness fits well.",
+          "note": "Dutch ui has a rounded gliding sound, and eu commonly represents a single rounded vowel. IJ and ei usually represent the same diphthong, as do ou and au. Dutch oe and ie represent single vowels in many everyday words.",
+          "ex": "Dit tuig past goed.",
+          "exEn": "This harness fits well.",
+          "blank": "tuig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diphthongs-ui-eu-ij.10",
+          "fr": "De deur valt dicht.",
+          "en": "The door swings shut.",
+          "note": "Dutch ui has a rounded gliding sound, and eu commonly represents a single rounded vowel. IJ and ei usually represent the same diphthong, as do ou and au. Dutch oe and ie represent single vowels in many everyday words.",
+          "ex": "De deur valt dicht.",
+          "exEn": "The door swings shut.",
+          "blank": "deur",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "diphthongs-ui-eu-ij.p1",
+          "fr": "ijs • ei",
+          "en": "They have the same diphthong.",
+          "ex": "Het ijs smelt.",
+          "exEn": "The ice is melting.",
+          "options": [
+            "Both have the vowel of voet.",
+            "IJs always has two syllables.",
+            "Ei ends in a spoken consonant."
+          ],
+          "mode": "recognition",
+          "ask": "Which statement about the vowels of ijs and ei fits the usual standard pronunciation?"
+        },
+        {
+          "id": "diphthongs-ui-eu-ij.p2",
+          "fr": "fiets",
+          "en": "ie",
+          "ex": "De fiets staat klaar.",
+          "exEn": "The bike is ready.",
+          "options": [
+            "fi",
+            "ts",
+            "et"
+          ],
+          "mode": "recognition",
+          "ask": "Which letters in fiets write a single vowel?"
+        },
+        {
+          "id": "diphthongs-ui-eu-ij.p3",
+          "fr": "trein • fijn",
+          "en": "ei",
+          "ex": "De trein rijdt snel.",
+          "exEn": "The train moves fast.",
+          "options": [
+            "tr",
+            "en",
+            "re"
+          ],
+          "mode": "recognition",
+          "ask": "Which spelling in trein normally sounds like ij in fijn?"
+        }
+      ]
+    },
+    {
+      "id": "schwa-and-final-n",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Unstressed e often has a weak central sound called schwa. The article een is normally unstressed too. At the end of -en, many Netherlands speakers omit n after schwa; many Belgian speakers pronounce it. Keep the written ending either way.",
+        "examples": [
+          {
+            "fr": "We lopen samen.",
+            "en": "We walk together.",
+            "note": "The final syllable is unstressed."
+          },
+          {
+            "fr": "Ik koop een appel.",
+            "en": "I buy an apple.",
+            "note": "The unstressed article has a schwa."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Één kaart is genoeg.",
+            "en": "One ticket is enough.",
+            "note": "Stressed één contrasts with unstressed een."
+          }
+        ],
+        "commonMistake": "A reduced pronunciation of lopen does not change the spelling of the infinitive. Final n can be heard or left unpronounced in ordinary standard speech."
+      },
+      "items": [
+        {
+          "id": "schwa-and-final-n.1",
+          "fr": "We lopen samen.",
+          "en": "We walk together.",
+          "note": "The final syllable is unstressed.",
+          "ex": "We lopen samen.",
+          "exEn": "We walk together.",
+          "blank": "lopen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "schwa-and-final-n.2",
+          "fr": "Ik koop een appel.",
+          "en": "I buy an apple.",
+          "note": "The unstressed article has a schwa.",
+          "ex": "Ik koop een appel.",
+          "exEn": "I buy an apple.",
+          "blank": "een",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "schwa-and-final-n.3",
+          "fr": "Één kaart is genoeg.",
+          "en": "One ticket is enough.",
+          "note": "Stressed één contrasts with unstressed een.",
+          "ex": "Één kaart is genoeg.",
+          "exEn": "One ticket is enough.",
+          "blank": "Één",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "schwa-and-final-n.4",
+          "fr": "De tafel is vrij.",
+          "en": "The table is free.",
+          "note": "Unstressed e often has a weak central sound called schwa. The article een is normally unstressed too. At the end of -en, many Netherlands speakers omit n after schwa; many Belgian speakers pronounce it. Keep the written ending either way.",
+          "ex": "De tafel is vrij.",
+          "exEn": "The table is free.",
+          "blank": "tafel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "schwa-and-final-n.5",
+          "fr": "We werken vandaag.",
+          "en": "We're working today.",
+          "note": "Unstressed e often has a weak central sound called schwa. The article een is normally unstressed too. At the end of -en, many Netherlands speakers omit n after schwa; many Belgian speakers pronounce it. Keep the written ending either way.",
+          "ex": "We werken vandaag.",
+          "exEn": "We're working today.",
+          "blank": "werken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "schwa-and-final-n.6",
+          "fr": "Die bomen groeien snel.",
+          "en": "Those trees grow fast.",
+          "note": "Unstressed e often has a weak central sound called schwa. The article een is normally unstressed too. At the end of -en, many Netherlands speakers omit n after schwa; many Belgian speakers pronounce it. Keep the written ending either way.",
+          "ex": "Die bomen groeien snel.",
+          "exEn": "Those trees grow fast.",
+          "blank": "bomen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "schwa-and-final-n.7",
+          "fr": "Het is mogelijk.",
+          "en": "It is possible.",
+          "note": "The ending -lijk has an unstressed vowel.",
+          "ex": "Het is mogelijk.",
+          "exEn": "It is possible.",
+          "blank": "mogelijk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "schwa-and-final-n.8",
+          "fr": "We wonen dichtbij.",
+          "en": "We live nearby.",
+          "note": "Unstressed e often has a weak central sound called schwa. The article een is normally unstressed too. At the end of -en, many Netherlands speakers omit n after schwa; many Belgian speakers pronounce it. Keep the written ending either way.",
+          "ex": "We wonen dichtbij.",
+          "exEn": "We live nearby.",
+          "blank": "wonen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "schwa-and-final-n.9",
+          "fr": "Het water is koud.",
+          "en": "The water is cold.",
+          "note": "Unstressed e often has a weak central sound called schwa. The article een is normally unstressed too. At the end of -en, many Netherlands speakers omit n after schwa; many Belgian speakers pronounce it. Keep the written ending either way.",
+          "ex": "Het water is koud.",
+          "exEn": "The water is cold.",
+          "blank": "water",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "schwa-and-final-n.10",
+          "fr": "Haar sleutel is weg.",
+          "en": "Her key is gone.",
+          "note": "Unstressed e often has a weak central sound called schwa. The article een is normally unstressed too. At the end of -en, many Netherlands speakers omit n after schwa; many Belgian speakers pronounce it. Keep the written ending either way.",
+          "ex": "Haar sleutel is weg.",
+          "exEn": "Her key is gone.",
+          "blank": "sleutel",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "schwa-and-final-n.p1",
+          "fr": "een kaart • één kaart",
+          "en": "één kaart",
+          "ex": "Één kaart is genoeg.",
+          "exEn": "One ticket is enough.",
+          "options": [
+            "both spellings always have equal stress",
+            "een kaart must be stressed",
+            "neither can mean one"
+          ],
+          "mode": "recognition",
+          "ask": "Which form explicitly emphasizes the number one?"
+        },
+        {
+          "id": "schwa-and-final-n.p2",
+          "fr": "mogelijk",
+          "en": "a weak central vowel",
+          "ex": "Het is mogelijk.",
+          "exEn": "It is possible.",
+          "options": [
+            "the fully stressed vowel sound of ijs",
+            "no syllable at all",
+            "the sound written oe"
+          ],
+          "mode": "recognition",
+          "ask": "What is usual for the vowel of unstressed -lijk here?"
+        },
+        {
+          "id": "schwa-and-final-n.p3",
+          "fr": "tekenen",
+          "en": "Some speakers pronounce final n and others reduce it.",
+          "ex": "De kinderen tekenen vaak.",
+          "exEn": "The children draw often.",
+          "options": [
+            "Every speaker must stress the final syllable.",
+            "A speaker who reduces n must also drop it in writing.",
+            "The final n always becomes ng."
+          ],
+          "mode": "recognition",
+          "ask": "Which is consistent with standard regional variation in the final -en?"
+        }
+      ]
+    },
+    {
+      "id": "r-variants",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Standard Dutch has several pronunciations of r. An r before a vowel may be tapped, rolled or made farther back in the mouth. After a vowel it can sound different again. The variation does not change the word's spelling or meaning.",
+        "examples": [
+          {
+            "fr": "De reis duurt lang.",
+            "en": "The trip takes a long time.",
+            "note": "R begins the word."
+          },
+          {
+            "fr": "Deze peer is rijp.",
+            "en": "This pear is ripe.",
+            "note": "R is at the end after a vowel."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Het raam is vies.",
+            "en": "The window is dirty.",
+            "note": "Initial r can be pronounced in more than one standard way."
+          }
+        ],
+        "commonMistake": "Do not judge an r as wrong just because it differs from one recorded model. Keep the words, position and surrounding sounds in mind."
+      },
+      "items": [
+        {
+          "id": "r-variants.1",
+          "fr": "De reis duurt lang.",
+          "en": "The trip takes a long time.",
+          "note": "R begins the word.",
+          "ex": "De reis duurt lang.",
+          "exEn": "The trip takes a long time.",
+          "blank": "reis",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "r-variants.2",
+          "fr": "Deze peer is rijp.",
+          "en": "This pear is ripe.",
+          "note": "R is at the end after a vowel.",
+          "ex": "Deze peer is rijp.",
+          "exEn": "This pear is ripe.",
+          "blank": "peer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "r-variants.3",
+          "fr": "Het raam is vies.",
+          "en": "The window is dirty.",
+          "note": "Initial r can be pronounced in more than one standard way.",
+          "ex": "Het raam is vies.",
+          "exEn": "The window is dirty.",
+          "blank": "raam",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "r-variants.4",
+          "fr": "Het roer is stuk.",
+          "en": "The rudder is broken.",
+          "note": "Standard Dutch has several pronunciations of r. An r before a vowel may be tapped, rolled or made farther back in the mouth. After a vowel it can sound different again. The variation does not change the word's spelling or meaning.",
+          "ex": "Het roer is stuk.",
+          "exEn": "The rudder is broken.",
+          "blank": "roer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "r-variants.5",
+          "fr": "De jas is roze.",
+          "en": "The coat is pink.",
+          "note": "Standard Dutch has several pronunciations of r. An r before a vowel may be tapped, rolled or made farther back in the mouth. After a vowel it can sound different again. The variation does not change the word's spelling or meaning.",
+          "ex": "De jas is roze.",
+          "exEn": "The coat is pink.",
+          "blank": "roze",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "r-variants.6",
+          "fr": "We gaan naar buiten.",
+          "en": "We are going outside.",
+          "note": "The word naar contains r after a vowel.",
+          "ex": "We gaan naar buiten.",
+          "exEn": "We are going outside.",
+          "blank": "buiten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "r-variants.7",
+          "fr": "Ik ruik brood.",
+          "en": "I smell bread.",
+          "note": "Standard Dutch has several pronunciations of r. An r before a vowel may be tapped, rolled or made farther back in the mouth. After a vowel it can sound different again. The variation does not change the word's spelling or meaning.",
+          "ex": "Ik ruik brood.",
+          "exEn": "I smell bread.",
+          "blank": "ruik",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "r-variants.8",
+          "fr": "Het dorp ligt aan zee.",
+          "en": "The village is by the sea.",
+          "note": "Standard Dutch has several pronunciations of r. An r before a vowel may be tapped, rolled or made farther back in the mouth. After a vowel it can sound different again. The variation does not change the word's spelling or meaning.",
+          "ex": "Het dorp ligt aan zee.",
+          "exEn": "The village is by the sea.",
+          "blank": "dorp",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "r-variants.9",
+          "fr": "Hij neemt de trap.",
+          "en": "He takes the stairs.",
+          "note": "Standard Dutch has several pronunciations of r. An r before a vowel may be tapped, rolled or made farther back in the mouth. After a vowel it can sound different again. The variation does not change the word's spelling or meaning.",
+          "ex": "Hij neemt de trap.",
+          "exEn": "He takes the stairs.",
+          "blank": "trap",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "r-variants.10",
+          "fr": "De deur is zwaar.",
+          "en": "The door is heavy.",
+          "note": "Standard Dutch has several pronunciations of r. An r before a vowel may be tapped, rolled or made farther back in the mouth. After a vowel it can sound different again. The variation does not change the word's spelling or meaning.",
+          "ex": "De deur is zwaar.",
+          "exEn": "The door is heavy.",
+          "blank": "deur",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "r-variants.p1",
+          "fr": "peer",
+          "en": "after the vowel at the end",
+          "ex": "Deze peer is rijp.",
+          "exEn": "This pear is ripe.",
+          "options": [
+            "before the vowel at the beginning",
+            "between two syllables",
+            "there is no r in this word"
+          ],
+          "mode": "recognition",
+          "ask": "Where is the r in peer?"
+        },
+        {
+          "id": "r-variants.p2",
+          "fr": "raam",
+          "en": "Both can be saying the same word.",
+          "ex": "Het raam is vies.",
+          "exEn": "The window is dirty.",
+          "options": [
+            "Only a strongly rolled r can mean window.",
+            "A shorter r changes singular to plural.",
+            "The written word needs two r letters."
+          ],
+          "mode": "recognition",
+          "ask": "Two standard speakers use different types of initial r in raam. What follows?"
+        },
+        {
+          "id": "r-variants.p3",
+          "fr": "ring",
+          "en": "raam",
+          "ex": "De ring past goed.",
+          "exEn": "The ring fits well.",
+          "options": [
+            "peer",
+            "deur",
+            "vuur"
+          ],
+          "mode": "recognition",
+          "ask": "Which word has its r in the same initial position as ring?"
+        }
+      ]
+    },
+    {
+      "id": "w-v-f-z-s-sounds",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "The initial sounds of w, v and z vary by region. In much Netherlands Dutch, v and z may sound partly or fully voiceless. Many Belgian speakers maintain a sharper contrast between v/f and z/s. Standard accents can differ while spelling stays the same.",
+        "examples": [
+          {
+            "fr": "De vis zwemt weg.",
+            "en": "The fish swims away.",
+            "note": "Vis is written with v even when it sounds close to f."
+          },
+          {
+            "fr": "De fles is leeg.",
+            "en": "The bottle is empty.",
+            "note": "Fles begins with written f."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De zon is fel.",
+            "en": "The sun is bright.",
+            "note": "Initial z can vary in voicing."
+          }
+        ],
+        "commonMistake": "Do not automatically replace written v with f or z with s because one speaker's voicing is weak. Learn the standard spelling with the word."
+      },
+      "items": [
+        {
+          "id": "w-v-f-z-s-sounds.1",
+          "fr": "De vis zwemt weg.",
+          "en": "The fish swims away.",
+          "note": "Vis is written with v even when it sounds close to f.",
+          "ex": "De vis zwemt weg.",
+          "exEn": "The fish swims away.",
+          "blank": "vis",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "w-v-f-z-s-sounds.2",
+          "fr": "De fles is leeg.",
+          "en": "The bottle is empty.",
+          "note": "Fles begins with written f.",
+          "ex": "De fles is leeg.",
+          "exEn": "The bottle is empty.",
+          "blank": "fles",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "w-v-f-z-s-sounds.3",
+          "fr": "De zon is fel.",
+          "en": "The sun is bright.",
+          "note": "Initial z can vary in voicing.",
+          "ex": "De zon is fel.",
+          "exEn": "The sun is bright.",
+          "blank": "zon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "w-v-f-z-s-sounds.4",
+          "fr": "Ik weet het antwoord.",
+          "en": "I know the answer.",
+          "note": "The initial sounds of w, v and z vary by region. In much Netherlands Dutch, v and z may sound partly or fully voiceless. Many Belgian speakers maintain a sharper contrast between v/f and z/s. Standard accents can differ while spelling stays the same.",
+          "ex": "Ik weet het antwoord.",
+          "exEn": "I know the answer.",
+          "blank": "weet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "w-v-f-z-s-sounds.5",
+          "fr": "De soep kookt.",
+          "en": "The soup is boiling.",
+          "note": "The initial sounds of w, v and z vary by region. In much Netherlands Dutch, v and z may sound partly or fully voiceless. Many Belgian speakers maintain a sharper contrast between v/f and z/s. Standard accents can differ while spelling stays the same.",
+          "ex": "De soep kookt.",
+          "exEn": "The soup is boiling.",
+          "blank": "soep",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "w-v-f-z-s-sounds.6",
+          "fr": "Het water stroomt.",
+          "en": "The water flows.",
+          "note": "The initial sounds of w, v and z vary by region. In much Netherlands Dutch, v and z may sound partly or fully voiceless. Many Belgian speakers maintain a sharper contrast between v/f and z/s. Standard accents can differ while spelling stays the same.",
+          "ex": "Het water stroomt.",
+          "exEn": "The water flows.",
+          "blank": "water",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "w-v-f-z-s-sounds.7",
+          "fr": "De vogel zingt.",
+          "en": "The bird is singing.",
+          "note": "The initial sounds of w, v and z vary by region. In much Netherlands Dutch, v and z may sound partly or fully voiceless. Many Belgian speakers maintain a sharper contrast between v/f and z/s. Standard accents can differ while spelling stays the same.",
+          "ex": "De vogel zingt.",
+          "exEn": "The bird is singing.",
+          "blank": "vogel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "w-v-f-z-s-sounds.8",
+          "fr": "Het zand is heet.",
+          "en": "The sand is hot.",
+          "note": "The initial sounds of w, v and z vary by region. In much Netherlands Dutch, v and z may sound partly or fully voiceless. Many Belgian speakers maintain a sharper contrast between v/f and z/s. Standard accents can differ while spelling stays the same.",
+          "ex": "Het zand is heet.",
+          "exEn": "The sand is hot.",
+          "blank": "zand",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "w-v-f-z-s-sounds.9",
+          "fr": "Het feest begint.",
+          "en": "The party is starting.",
+          "note": "The initial sounds of w, v and z vary by region. In much Netherlands Dutch, v and z may sound partly or fully voiceless. Many Belgian speakers maintain a sharper contrast between v/f and z/s. Standard accents can differ while spelling stays the same.",
+          "ex": "Het feest begint.",
+          "exEn": "The party is starting.",
+          "blank": "feest",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "w-v-f-z-s-sounds.10",
+          "fr": "We wachten buiten.",
+          "en": "We wait outside.",
+          "note": "The initial sounds of w, v and z vary by region. In much Netherlands Dutch, v and z may sound partly or fully voiceless. Many Belgian speakers maintain a sharper contrast between v/f and z/s. Standard accents can differ while spelling stays the same.",
+          "ex": "We wachten buiten.",
+          "exEn": "We wait outside.",
+          "blank": "wachten",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "w-v-f-z-s-sounds.p1",
+          "fr": "zon",
+          "en": "It is still written zon.",
+          "ex": "De zon is fel.",
+          "exEn": "The sun is bright.",
+          "options": [
+            "It must be spelled son.",
+            "It must be written zoen.",
+            "It loses its first letter."
+          ],
+          "mode": "recognition",
+          "ask": "A speaker pronounces the initial z with little voicing. What happens to the spelling of this word?"
+        },
+        {
+          "id": "w-v-f-z-s-sounds.p2",
+          "fr": "weet",
+          "en": "W may be formed differently in the Netherlands and Belgium.",
+          "ex": "Ik weet het antwoord.",
+          "exEn": "I know the answer.",
+          "options": [
+            "W is always silent.",
+            "W must always have two syllables.",
+            "W changes the number of the verb."
+          ],
+          "mode": "recognition",
+          "ask": "Which describes standard regional w variation?"
+        },
+        {
+          "id": "w-v-f-z-s-sounds.p3",
+          "fr": "vos",
+          "en": "vos and fles",
+          "ex": "Ik zie een vos.",
+          "exEn": "I see a fox.",
+          "options": [
+            "zon and zand",
+            "water and weer",
+            "soep and sap"
+          ],
+          "mode": "recognition",
+          "ask": "Which pair contrasts the written initial letters v and f?"
+        }
+      ]
+    },
+    {
+      "id": "sch-and-clusters",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "At the beginning of many Dutch words, sch is an s followed by the friction sound written ch. Do not read it as the English sh sound. In final -isch, as in praktisch, the consonant at the end sounds like s.",
+        "examples": [
+          {
+            "fr": "De school is dicht.",
+            "en": "The school is closed.",
+            "note": "Initial sch starts with s followed by friction."
+          },
+          {
+            "fr": "Hij schrijft een brief.",
+            "en": "He writes a letter.",
+            "note": "Several consonants begin schrijft."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dat is praktisch.",
+            "en": "That is practical.",
+            "note": "Final -isch ends with an s sound."
+          }
+        ],
+        "commonMistake": "Avoid adding a full vowel between the consonants of clusters such as str-. That would add a syllable the word does not have."
+      },
+      "items": [
+        {
+          "id": "sch-and-clusters.1",
+          "fr": "De school is dicht.",
+          "en": "The school is closed.",
+          "note": "Initial sch starts with s followed by friction.",
+          "ex": "De school is dicht.",
+          "exEn": "The school is closed.",
+          "blank": "school",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sch-and-clusters.2",
+          "fr": "Hij schrijft een brief.",
+          "en": "He writes a letter.",
+          "note": "Several consonants begin schrijft.",
+          "ex": "Hij schrijft een brief.",
+          "exEn": "He writes a letter.",
+          "blank": "schrijft",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sch-and-clusters.3",
+          "fr": "Dat is praktisch.",
+          "en": "That is practical.",
+          "note": "Final -isch ends with an s sound.",
+          "ex": "Dat is praktisch.",
+          "exEn": "That is practical.",
+          "blank": "praktisch",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sch-and-clusters.4",
+          "fr": "De straat is smal.",
+          "en": "The street is narrow.",
+          "note": "At the beginning of many Dutch words, sch is an s followed by the friction sound written ch. Do not read it as the English sh sound. In final -isch, as in praktisch, the consonant at the end sounds like s.",
+          "ex": "De straat is smal.",
+          "exEn": "The street is narrow.",
+          "blank": "straat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sch-and-clusters.5",
+          "fr": "Mijn schoen is nat.",
+          "en": "My shoe is wet.",
+          "note": "At the beginning of many Dutch words, sch is an s followed by the friction sound written ch. Do not read it as the English sh sound. In final -isch, as in praktisch, the consonant at the end sounds like s.",
+          "ex": "Mijn schoen is nat.",
+          "exEn": "My shoe is wet.",
+          "blank": "schoen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sch-and-clusters.6",
+          "fr": "Wij spelen op het strand.",
+          "en": "We play on the beach.",
+          "note": "At the beginning of many Dutch words, sch is an s followed by the friction sound written ch. Do not read it as the English sh sound. In final -isch, as in praktisch, the consonant at the end sounds like s.",
+          "ex": "Wij spelen op het strand.",
+          "exEn": "We play on the beach.",
+          "blank": "strand",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sch-and-clusters.7",
+          "fr": "Het is logisch.",
+          "en": "It makes sense.",
+          "note": "At the beginning of many Dutch words, sch is an s followed by the friction sound written ch. Do not read it as the English sh sound. In final -isch, as in praktisch, the consonant at the end sounds like s.",
+          "ex": "Het is logisch.",
+          "exEn": "It makes sense.",
+          "blank": "logisch",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sch-and-clusters.8",
+          "fr": "De schaar ligt hier.",
+          "en": "The scissors are here.",
+          "note": "At the beginning of many Dutch words, sch is an s followed by the friction sound written ch. Do not read it as the English sh sound. In final -isch, as in praktisch, the consonant at the end sounds like s.",
+          "ex": "De schaar ligt hier.",
+          "exEn": "The scissors are here.",
+          "blank": "schaar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sch-and-clusters.9",
+          "fr": "Het schrift is dun.",
+          "en": "The notebook is thin.",
+          "note": "At the beginning of many Dutch words, sch is an s followed by the friction sound written ch. Do not read it as the English sh sound. In final -isch, as in praktisch, the consonant at the end sounds like s.",
+          "ex": "Het schrift is dun.",
+          "exEn": "The notebook is thin.",
+          "blank": "schrift",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sch-and-clusters.10",
+          "fr": "De lijn is strak.",
+          "en": "The line is taut.",
+          "note": "At the beginning of many Dutch words, sch is an s followed by the friction sound written ch. Do not read it as the English sh sound. In final -isch, as in praktisch, the consonant at the end sounds like s.",
+          "ex": "De lijn is strak.",
+          "exEn": "The line is taut.",
+          "blank": "strak",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "sch-and-clusters.p1",
+          "fr": "school",
+          "en": "s followed by a ch-like friction sound",
+          "ex": "De school is dicht.",
+          "exEn": "The school is closed.",
+          "options": [
+            "the English sh sound alone",
+            "k followed by s",
+            "a separate vowel followed by sh"
+          ],
+          "mode": "recognition",
+          "ask": "How does initial sch normally begin in school?"
+        },
+        {
+          "id": "sch-and-clusters.p2",
+          "fr": "praktisch",
+          "en": "s",
+          "ex": "Dat is praktisch.",
+          "exEn": "That is practical.",
+          "options": [
+            "the initial sch cluster of school",
+            "k",
+            "an English sh sound"
+          ],
+          "mode": "recognition",
+          "ask": "What is the last consonant sound in this ending?"
+        },
+        {
+          "id": "sch-and-clusters.p3",
+          "fr": "schuur • straat",
+          "en": "inserting a new vowel between the consonants",
+          "ex": "De schuur staat open.",
+          "exEn": "The shed is open.",
+          "options": [
+            "keeping the sounds in the same syllable",
+            "pronouncing the first s",
+            "starting with a consonant"
+          ],
+          "mode": "recognition",
+          "ask": "What should you avoid when pronouncing these initial clusters?"
+        }
+      ]
+    },
+    {
+      "id": "final-devoicing",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Dutch written b and d normally sound like p and t at the end of a word. Compare hond and honden: the plural can make the d audible again. Use the related form as a spelling clue.",
+        "examples": [
+          {
+            "fr": "De hond slaapt.",
+            "en": "The dog is sleeping.",
+            "note": "Final d sounds like t."
+          },
+          {
+            "fr": "De honden blaffen.",
+            "en": "The dogs bark.",
+            "note": "The d before the vowel helps explain the singular spelling."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mijn hart klopt snel.",
+            "en": "My heart is beating fast.",
+            "note": "Compare hart with hard."
+          }
+        ],
+        "commonMistake": "The final sounds of hard and hart may coincide. Use the meaning and word family to choose the right spelling when writing."
+      },
+      "items": [
+        {
+          "id": "final-devoicing.1",
+          "fr": "De hond slaapt.",
+          "en": "The dog is sleeping.",
+          "note": "Final d sounds like t.",
+          "ex": "De hond slaapt.",
+          "exEn": "The dog is sleeping.",
+          "blank": "hond",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "final-devoicing.2",
+          "fr": "De honden blaffen.",
+          "en": "The dogs bark.",
+          "note": "The d before the vowel helps explain the singular spelling.",
+          "ex": "De honden blaffen.",
+          "exEn": "The dogs bark.",
+          "blank": "honden",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "final-devoicing.3",
+          "fr": "Mijn hart klopt snel.",
+          "en": "My heart is beating fast.",
+          "note": "Compare hart with hard.",
+          "ex": "Mijn hart klopt snel.",
+          "exEn": "My heart is beating fast.",
+          "blank": "hart",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "final-devoicing.4",
+          "fr": "De steen is hard.",
+          "en": "The stone is hard.",
+          "note": "Dutch written b and d normally sound like p and t at the end of a word. Compare hond and honden: the plural can make the d audible again. Use the related form as a spelling clue.",
+          "ex": "De steen is hard.",
+          "exEn": "The stone is hard.",
+          "blank": "hard",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "final-devoicing.5",
+          "fr": "Ik lees een woord.",
+          "en": "I read a word.",
+          "note": "Dutch written b and d normally sound like p and t at the end of a word. Compare hond and honden: the plural can make the d audible again. Use the related form as a spelling clue.",
+          "ex": "Ik lees een woord.",
+          "exEn": "I read a word.",
+          "blank": "woord",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "final-devoicing.6",
+          "fr": "De woorden staan hier.",
+          "en": "The words are written here.",
+          "note": "Dutch written b and d normally sound like p and t at the end of a word. Compare hond and honden: the plural can make the d audible again. Use the related form as a spelling clue.",
+          "ex": "De woorden staan hier.",
+          "exEn": "The words are written here.",
+          "blank": "woorden",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "final-devoicing.7",
+          "fr": "De krab loopt weg.",
+          "en": "The crab walks away.",
+          "note": "Dutch written b and d normally sound like p and t at the end of a word. Compare hond and honden: the plural can make the d audible again. Use the related form as a spelling clue.",
+          "ex": "De krab loopt weg.",
+          "exEn": "The crab walks away.",
+          "blank": "krab",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "final-devoicing.8",
+          "fr": "De krabben zitten in het zand.",
+          "en": "The crabs are in the sand.",
+          "note": "Dutch written b and d normally sound like p and t at the end of a word. Compare hond and honden: the plural can make the d audible again. Use the related form as a spelling clue.",
+          "ex": "De krabben zitten in het zand.",
+          "exEn": "The crabs are in the sand.",
+          "blank": "krabben",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "final-devoicing.9",
+          "fr": "De stad is druk.",
+          "en": "The city is busy.",
+          "note": "Dutch written b and d normally sound like p and t at the end of a word. Compare hond and honden: the plural can make the d audible again. Use the related form as a spelling clue.",
+          "ex": "De stad is druk.",
+          "exEn": "The city is busy.",
+          "blank": "stad",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "final-devoicing.10",
+          "fr": "De steden zijn groot.",
+          "en": "The cities are large.",
+          "note": "Dutch written b and d normally sound like p and t at the end of a word. Compare hond and honden: the plural can make the d audible again. Use the related form as a spelling clue.",
+          "ex": "De steden zijn groot.",
+          "exEn": "The cities are large.",
+          "blank": "steden",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "final-devoicing.p1",
+          "fr": "hond • honden",
+          "en": "honden",
+          "ex": "De honden blaffen.",
+          "exEn": "The dogs bark.",
+          "options": [
+            "hond",
+            "both have word-final d",
+            "neither contains d"
+          ],
+          "mode": "recognition",
+          "ask": "Which form lets you hear the d before a vowel?"
+        },
+        {
+          "id": "final-devoicing.p2",
+          "fr": "krab",
+          "en": "p",
+          "ex": "De krab loopt weg.",
+          "exEn": "The crab walks away.",
+          "options": [
+            "a fully voiced b",
+            "t",
+            "f"
+          ],
+          "mode": "recognition",
+          "ask": "Which sound normally ends krab?"
+        },
+        {
+          "id": "final-devoicing.p3",
+          "fr": "bed",
+          "en": "t",
+          "ex": "Het bed is zacht.",
+          "exEn": "The bed is soft.",
+          "options": [
+            "a fully voiced d",
+            "p",
+            "s"
+          ],
+          "mode": "recognition",
+          "ask": "Which final sound normally closes bed?"
+        }
+      ]
+    },
+    {
+      "id": "alphabet-and-spelling-aloud",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "When spelling a name, use Dutch letter names and distinguish the lange ij from the letter y. In an address, punt means a dot and streepje can mean a hyphen. A trema signals that adjacent vowel letters begin separate syllables.",
+        "examples": [
+          {
+            "fr": "Mijn naam begint met een bee.",
+            "en": "My name starts with a B.",
+            "note": "Bee is the Dutch letter name for b."
+          },
+          {
+            "fr": "De straatnaam bevat een zet.",
+            "en": "The street name contains a Z.",
+            "note": "Zet names z."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik bedoel de lange ij.",
+            "en": "I mean the long ij.",
+            "note": "Ask whether the spelling is ij or ei when necessary."
+          }
+        ],
+        "commonMistake": "Do not substitute y for ij in an ordinary Dutch word simply because certain names use y. Ask exactly which spelling is intended."
+      },
+      "items": [
+        {
+          "id": "alphabet-and-spelling-aloud.1",
+          "fr": "Mijn naam begint met een bee.",
+          "en": "My name starts with a B.",
+          "note": "Bee is the Dutch letter name for b.",
+          "ex": "Mijn naam begint met een bee.",
+          "exEn": "My name starts with a B.",
+          "blank": "bee",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.2",
+          "fr": "De straatnaam bevat een zet.",
+          "en": "The street name contains a Z.",
+          "note": "Zet names z.",
+          "ex": "De straatnaam bevat een zet.",
+          "exEn": "The street name contains a Z.",
+          "blank": "zet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.3",
+          "fr": "Ik bedoel de lange ij.",
+          "en": "I mean the long ij.",
+          "note": "Ask whether the spelling is ij or ei when necessary.",
+          "ex": "Ik bedoel de lange ij.",
+          "exEn": "I mean the long ij.",
+          "blank": "ij",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.4",
+          "fr": "Na de naam komt een punt.",
+          "en": "After the name comes a dot.",
+          "note": "When spelling a name, use Dutch letter names and distinguish the lange ij from the letter y. In an address, punt means a dot and streepje can mean a hyphen. A trema signals that adjacent vowel letters begin separate syllables.",
+          "ex": "Na de naam komt een punt.",
+          "exEn": "After the name comes a dot.",
+          "blank": "punt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.5",
+          "fr": "Schrijf een streepje tussen de namen.",
+          "en": "Put a hyphen between the names.",
+          "note": "When spelling a name, use Dutch letter names and distinguish the lange ij from the letter y. In an address, punt means a dot and streepje can mean a hyphen. A trema signals that adjacent vowel letters begin separate syllables.",
+          "ex": "Schrijf een streepje tussen de namen.",
+          "exEn": "Put a hyphen between the names.",
+          "blank": "streepje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.6",
+          "fr": "In mijn adres staat een apenstaartje.",
+          "en": "My address contains an at sign.",
+          "note": "When spelling a name, use Dutch letter names and distinguish the lange ij from the letter y. In an address, punt means a dot and streepje can mean a hyphen. A trema signals that adjacent vowel letters begin separate syllables.",
+          "ex": "In mijn adres staat een apenstaartje.",
+          "exEn": "My address contains an at sign.",
+          "blank": "apenstaartje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.7",
+          "fr": "Dat schrijf je met een trema.",
+          "en": "You write that with a diaeresis.",
+          "note": "When spelling a name, use Dutch letter names and distinguish the lange ij from the letter y. In an address, punt means a dot and streepje can mean a hyphen. A trema signals that adjacent vowel letters begin separate syllables.",
+          "ex": "Dat schrijf je met een trema.",
+          "exEn": "You write that with a diaeresis.",
+          "blank": "trema",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.8",
+          "fr": "Mag ik uw naam spellen?",
+          "en": "May I spell your name?",
+          "note": "When spelling a name, use Dutch letter names and distinguish the lange ij from the letter y. In an address, punt means a dot and streepje can mean a hyphen. A trema signals that adjacent vowel letters begin separate syllables.",
+          "ex": "Mag ik uw naam spellen?",
+          "exEn": "May I spell your name?",
+          "blank": "spellen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.9",
+          "fr": "Zegt u de letters langzaam?",
+          "en": "Could you say the letters slowly?",
+          "note": "When spelling a name, use Dutch letter names and distinguish the lange ij from the letter y. In an address, punt means a dot and streepje can mean a hyphen. A trema signals that adjacent vowel letters begin separate syllables.",
+          "ex": "Zegt u de letters langzaam?",
+          "exEn": "Could you say the letters slowly?",
+          "blank": "langzaam",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.10",
+          "fr": "Er staan twee essen in de naam.",
+          "en": "There are two s letters in the name.",
+          "note": "When spelling a name, use Dutch letter names and distinguish the lange ij from the letter y. In an address, punt means a dot and streepje can mean a hyphen. A trema signals that adjacent vowel letters begin separate syllables.",
+          "ex": "Er staan twee essen in de naam.",
+          "exEn": "There are two s letters in the name.",
+          "blank": "essen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "alphabet-and-spelling-aloud.p1",
+          "fr": "punt",
+          "en": "a dot",
+          "ex": "Na de naam komt een punt.",
+          "exEn": "After the name comes a dot.",
+          "options": [
+            "a hyphen",
+            "an at sign",
+            "an underscore"
+          ],
+          "mode": "recognition",
+          "ask": "Which sign do you write when someone says punt in an email address?"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p2",
+          "fr": "trema",
+          "en": "a new syllable beginning at the marked vowel",
+          "ex": "Dat schrijf je met een trema.",
+          "exEn": "You write that with a diaeresis.",
+          "options": [
+            "an extra consonant sound",
+            "a compulsory stress on the first vowel",
+            "a silent final n"
+          ],
+          "mode": "recognition",
+          "ask": "What does a trema mark in a word like tweeën?"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p3",
+          "fr": "korte ei",
+          "en": "e and i",
+          "ex": "Zij bedoelt de korte ei.",
+          "exEn": "She means the short ei spelling.",
+          "options": [
+            "i and j",
+            "e and j",
+            "the single letter y"
+          ],
+          "mode": "recognition",
+          "ask": "Which two letters should you write when asked for korte ei?"
+        }
+      ]
+    },
+    {
+      "id": "question-intonation",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Many neutral yes/no questions rise toward the end, while an open question can fall. A speaker can also use statement word order to ask for confirmation. Melody and context matter; punctuation alone does not measure listening.",
+        "examples": [
+          {
+            "fr": "Kom je straks?",
+            "en": "Are you coming later?",
+            "note": "A yes/no question can end with a rise."
+          },
+          {
+            "fr": "Wanneer kom je precies?",
+            "en": "Exactly when are you coming?",
+            "note": "This information question can have a fall."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Je komt straks?",
+            "en": "You're coming later?",
+            "note": "Statement order can serve as a check."
+          }
+        ],
+        "commonMistake": "The same words can make a statement or a check. Listen for how the speaker finishes rather than treating every higher pitch as a question."
+      },
+      "items": [
+        {
+          "id": "question-intonation.1",
+          "fr": "Kom je straks?",
+          "en": "Are you coming later?",
+          "note": "A yes/no question can end with a rise.",
+          "ex": "Kom je straks?",
+          "exEn": "Are you coming later?",
+          "blank": "Kom",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.2",
+          "fr": "Wanneer kom je precies?",
+          "en": "Exactly when are you coming?",
+          "note": "This information question can have a fall.",
+          "ex": "Wanneer kom je precies?",
+          "exEn": "Exactly when are you coming?",
+          "blank": "Wanneer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.3",
+          "fr": "Je komt straks?",
+          "en": "You're coming later?",
+          "note": "Statement order can serve as a check.",
+          "ex": "Je komt straks?",
+          "exEn": "You're coming later?",
+          "blank": "straks",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.4",
+          "fr": "Heb je nog melk?",
+          "en": "Do you still have milk?",
+          "note": "Many neutral yes/no questions rise toward the end, while an open question can fall. A speaker can also use statement word order to ask for confirmation. Melody and context matter; punctuation alone does not measure listening.",
+          "ex": "Heb je nog melk?",
+          "exEn": "Do you still have milk?",
+          "blank": "Heb",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.5",
+          "fr": "Waar werkt Sara?",
+          "en": "Where does Sara work?",
+          "note": "Many neutral yes/no questions rise toward the end, while an open question can fall. A speaker can also use statement word order to ask for confirmation. Melody and context matter; punctuation alone does not measure listening.",
+          "ex": "Waar werkt Sara?",
+          "exEn": "Where does Sara work?",
+          "blank": "Waar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.6",
+          "fr": "De trein is laat?",
+          "en": "The train is late?",
+          "note": "Many neutral yes/no questions rise toward the end, while an open question can fall. A speaker can also use statement word order to ask for confirmation. Melody and context matter; punctuation alone does not measure listening.",
+          "ex": "De trein is laat?",
+          "exEn": "The train is late?",
+          "blank": "laat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.7",
+          "fr": "Is de stoel vrij?",
+          "en": "Is the chair free?",
+          "note": "Many neutral yes/no questions rise toward the end, while an open question can fall. A speaker can also use statement word order to ask for confirmation. Melody and context matter; punctuation alone does not measure listening.",
+          "ex": "Is de stoel vrij?",
+          "exEn": "Is the chair free?",
+          "blank": "Is",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.8",
+          "fr": "Wie komt je halen?",
+          "en": "Who is coming to pick you up?",
+          "note": "Many neutral yes/no questions rise toward the end, while an open question can fall. A speaker can also use statement word order to ask for confirmation. Melody and context matter; punctuation alone does not measure listening.",
+          "ex": "Wie komt je halen?",
+          "exEn": "Who is coming to pick you up?",
+          "blank": "Wie",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.9",
+          "fr": "Dat is jouw fiets?",
+          "en": "That's your bike?",
+          "note": "Many neutral yes/no questions rise toward the end, while an open question can fall. A speaker can also use statement word order to ask for confirmation. Melody and context matter; punctuation alone does not measure listening.",
+          "ex": "Dat is jouw fiets?",
+          "exEn": "That's your bike?",
+          "blank": "fiets",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-intonation.10",
+          "fr": "Hoe gaat het nu?",
+          "en": "How are things now?",
+          "note": "Many neutral yes/no questions rise toward the end, while an open question can fall. A speaker can also use statement word order to ask for confirmation. Melody and context matter; punctuation alone does not measure listening.",
+          "ex": "Hoe gaat het nu?",
+          "exEn": "How are things now?",
+          "blank": "Hoe",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "question-intonation.p1",
+          "fr": "Kom je straks?",
+          "en": "a rise",
+          "ex": "Kom je straks?",
+          "exEn": "Are you coming later?",
+          "options": [
+            "mandatory stress on every word",
+            "complete loss of the final syllable",
+            "no pitch movement is possible"
+          ],
+          "mode": "recognition",
+          "ask": "What is a common final melody for this neutral yes/no question?"
+        },
+        {
+          "id": "question-intonation.p2",
+          "fr": "Wanneer kom je precies?",
+          "en": "a fall toward the end",
+          "ex": "Wanneer kom je precies?",
+          "exEn": "Exactly when are you coming?",
+          "options": [
+            "three obligatory rises on each word",
+            "no stressed syllable anywhere",
+            "a forced final rise in every context"
+          ],
+          "mode": "recognition",
+          "ask": "Which melody can be ordinary in this neutral open question?"
+        },
+        {
+          "id": "question-intonation.p3",
+          "fr": "Jij woont hier. / Jij woont hier?",
+          "en": "intonation and conversational context",
+          "ex": "Jij woont hier?",
+          "exEn": "You live here?",
+          "options": [
+            "an audible question mark",
+            "an obligatory extra adjective",
+            "a different spelling of woont"
+          ],
+          "mode": "recognition",
+          "ask": "Which can distinguish these when heard rather than read?"
+        }
+      ]
+    },
+    {
+      "id": "introducing-yourself",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "Give your name with Ik heet or Mijn naam is, and your home with Ik woon in. Ask Hoe heet je? when addressing someone informally. Ik kom uit tells a listener about your origin, which can differ from where you live now.",
+        "examples": [
+          {
+            "fr": "Ik heet Evi.",
+            "en": "My name is Evi.",
+            "note": "Give your name with Ik heet or Mijn naam is, and your home with Ik woon in. Ask Hoe heet je? when addressing someone informally. Ik kom uit tells a listener about your origin, which can differ from where you live now."
+          },
+          {
+            "fr": "Ik kom uit Gent.",
+            "en": "I am from Ghent.",
+            "note": "Give your name with Ik heet or Mijn naam is, and your home with Ik woon in. Ask Hoe heet je? when addressing someone informally. Ik kom uit tells a listener about your origin, which can differ from where you live now."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nu woon ik in Leiden.",
+            "en": "I now live in Leiden.",
+            "note": "In introduces your current home city."
+          }
+        ],
+        "commonMistake": "For age, Dutch uses zijn, as in Ik ben twintig. For a name use Ik heet Noor or Ik ben Noor."
+      },
+      "items": [
+        {
+          "id": "introducing-yourself.1",
+          "fr": "Ik heet Evi.",
+          "en": "My name is Evi.",
+          "note": "Give your name with Ik heet or Mijn naam is, and your home with Ik woon in. Ask Hoe heet je? when addressing someone informally. Ik kom uit tells a listener about your origin, which can differ from where you live now.",
+          "ex": "Ik heet Evi.",
+          "exEn": "My name is Evi.",
+          "blank": "heet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.2",
+          "fr": "Ik kom uit Gent.",
+          "en": "I am from Ghent.",
+          "note": "Give your name with Ik heet or Mijn naam is, and your home with Ik woon in. Ask Hoe heet je? when addressing someone informally. Ik kom uit tells a listener about your origin, which can differ from where you live now.",
+          "ex": "Ik kom uit Gent.",
+          "exEn": "I am from Ghent.",
+          "blank": "uit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.3",
+          "fr": "Nu woon ik in Leiden.",
+          "en": "I now live in Leiden.",
+          "note": "In introduces your current home city.",
+          "ex": "Nu woon ik in Leiden.",
+          "exEn": "I now live in Leiden.",
+          "blank": "in",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.4",
+          "fr": "En hoe heet jij?",
+          "en": "And what is your name? (informal)",
+          "note": "Give your name with Ik heet or Mijn naam is, and your home with Ik woon in. Ask Hoe heet je? when addressing someone informally. Ik kom uit tells a listener about your origin, which can differ from where you live now.",
+          "ex": "En hoe heet jij?",
+          "exEn": "And what is your name? (informal)",
+          "blank": "jij",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.5",
+          "fr": "Mijn naam is Bas.",
+          "en": "My name is Bas.",
+          "note": "Give your name with Ik heet or Mijn naam is, and your home with Ik woon in. Ask Hoe heet je? when addressing someone informally. Ik kom uit tells a listener about your origin, which can differ from where you live now.",
+          "ex": "Mijn naam is Bas.",
+          "exEn": "My name is Bas.",
+          "blank": "naam",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.6",
+          "fr": "Ik ben twintig jaar.",
+          "en": "I'm twenty.",
+          "note": "Give your name with Ik heet or Mijn naam is, and your home with Ik woon in. Ask Hoe heet je? when addressing someone informally. Ik kom uit tells a listener about your origin, which can differ from where you live now.",
+          "ex": "Ik ben twintig jaar.",
+          "exEn": "I'm twenty.",
+          "blank": "twintig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.7",
+          "fr": "Ik spreek Nederlands en Frans.",
+          "en": "I speak Dutch and French.",
+          "note": "Give your name with Ik heet or Mijn naam is, and your home with Ik woon in. Ask Hoe heet je? when addressing someone informally. Ik kom uit tells a listener about your origin, which can differ from where you live now.",
+          "ex": "Ik spreek Nederlands en Frans.",
+          "exEn": "I speak Dutch and French.",
+          "blank": "Nederlands",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.8",
+          "fr": "Dit is mijn vriend Joost.",
+          "en": "This is my friend Joost.",
+          "note": "Give your name with Ik heet or Mijn naam is, and your home with Ik woon in. Ask Hoe heet je? when addressing someone informally. Ik kom uit tells a listener about your origin, which can differ from where you live now.",
+          "ex": "Dit is mijn vriend Joost.",
+          "exEn": "This is my friend Joost.",
+          "blank": "vriend",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.9",
+          "fr": "Ik werk als kok.",
+          "en": "I work as a cook.",
+          "note": "Give your name with Ik heet or Mijn naam is, and your home with Ik woon in. Ask Hoe heet je? when addressing someone informally. Ik kom uit tells a listener about your origin, which can differ from where you live now.",
+          "ex": "Ik werk als kok.",
+          "exEn": "I work as a cook.",
+          "blank": "kok",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "introducing-yourself.10",
+          "fr": "Aangenaam, ik ben Noor.",
+          "en": "Pleased to meet you, I'm Noor.",
+          "note": "Give your name with Ik heet or Mijn naam is, and your home with Ik woon in. Ask Hoe heet je? when addressing someone informally. Ik kom uit tells a listener about your origin, which can differ from where you live now.",
+          "ex": "Aangenaam, ik ben Noor.",
+          "exEn": "Pleased to meet you, I'm Noor.",
+          "blank": "Aangenaam",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "introducing-yourself.p1",
+          "fr": "Ik kom ___ Gent.",
+          "en": "uit",
+          "ex": "Ik kom uit Gent.",
+          "exEn": "I am from Ghent.",
+          "options": [
+            "om",
+            "aan",
+            "naar"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I am from Ghent.”: Ik kom ___ Gent."
+        },
+        {
+          "id": "introducing-yourself.p2",
+          "fr": "Ik ben twintig jaar.",
+          "en": "I'm twenty.",
+          "ex": "Ik ben twintig jaar.",
+          "exEn": "I'm twenty.",
+          "options": [
+            "I am twelve.",
+            "I am two.",
+            "I am thirty."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "introducing-yourself.p3",
+          "fr": "Waar kom je vandaan?",
+          "en": "Where are you from?",
+          "ex": "Waar kom je vandaan?",
+          "exEn": "Where are you from?",
+          "options": [
+            "Where do you live now?",
+            "What is your name?",
+            "What do you do for work?"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "likes-and-dislikes",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option.",
+        "examples": [
+          {
+            "fr": "Ik fiets graag langs de rivier.",
+            "en": "I like cycling along the river.",
+            "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option."
+          },
+          {
+            "fr": "Ik hou niet van regen.",
+            "en": "I don't like rain.",
+            "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik vind dit spel leuk.",
+            "en": "I like this game.",
+            "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option."
+          }
+        ],
+        "commonMistake": "Ik vind appels lekker describes their taste. Ik wil een appel is a wish for one now."
+      },
+      "items": [
+        {
+          "id": "likes-and-dislikes.1",
+          "fr": "Ik fiets graag langs de rivier.",
+          "en": "I like cycling along the river.",
+          "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option.",
+          "ex": "Ik fiets graag langs de rivier.",
+          "exEn": "I like cycling along the river.",
+          "blank": "graag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.2",
+          "fr": "Ik hou niet van regen.",
+          "en": "I don't like rain.",
+          "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option.",
+          "ex": "Ik hou niet van regen.",
+          "exEn": "I don't like rain.",
+          "blank": "van",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.3",
+          "fr": "Ik vind dit spel leuk.",
+          "en": "I like this game.",
+          "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option.",
+          "ex": "Ik vind dit spel leuk.",
+          "exEn": "I like this game.",
+          "blank": "leuk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.4",
+          "fr": "Mijn zus leest liever thuis.",
+          "en": "My sister would rather read at home.",
+          "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option.",
+          "ex": "Mijn zus leest liever thuis.",
+          "exEn": "My sister would rather read at home.",
+          "blank": "liever",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.5",
+          "fr": "Hij loopt niet graag alleen.",
+          "en": "He doesn't like walking alone.",
+          "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option.",
+          "ex": "Hij loopt niet graag alleen.",
+          "exEn": "He doesn't like walking alone.",
+          "blank": "graag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.6",
+          "fr": "We eten het liefst soep.",
+          "en": "We like soup best.",
+          "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option.",
+          "ex": "We eten het liefst soep.",
+          "exEn": "We like soup best.",
+          "blank": "liefst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.7",
+          "fr": "Ik vind de taart lekker.",
+          "en": "I think the cake tastes good.",
+          "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option.",
+          "ex": "Ik vind de taart lekker.",
+          "exEn": "I think the cake tastes good.",
+          "blank": "lekker",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.8",
+          "fr": "Houd je van voetbal?",
+          "en": "Do you like soccer?",
+          "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option.",
+          "ex": "Houd je van voetbal?",
+          "exEn": "Do you like soccer?",
+          "blank": "Houd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.9",
+          "fr": "Ze vindt zwemmen niet leuk.",
+          "en": "She doesn't like swimming.",
+          "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option.",
+          "ex": "Ze vindt zwemmen niet leuk.",
+          "exEn": "She doesn't like swimming.",
+          "blank": "leuk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "likes-and-dislikes.10",
+          "fr": "Ik luister liever naar jazz.",
+          "en": "I'd rather listen to jazz.",
+          "note": "Graag says that you enjoy an activity; niet graag expresses dislike. With a noun you can use houden van or leuk vinden. A comparison may use liever for a preference and het liefst for the favorite option.",
+          "ex": "Ik luister liever naar jazz.",
+          "exEn": "I'd rather listen to jazz.",
+          "blank": "liever",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "likes-and-dislikes.p1",
+          "fr": "Ik vind dit spel ___.",
+          "en": "leuk",
+          "ex": "Ik vind dit spel leuk.",
+          "exEn": "I like this game.",
+          "options": [
+            "van",
+            "voor",
+            "naar"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I like this game.”: Ik vind dit spel ___."
+        },
+        {
+          "id": "likes-and-dislikes.p2",
+          "fr": "We eten het liefst soep.",
+          "en": "We like soup best.",
+          "ex": "We eten het liefst soep.",
+          "exEn": "We like soup best.",
+          "options": [
+            "We dislike soup.",
+            "We never eat soup.",
+            "We have just ordered soup."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "likes-and-dislikes.p3",
+          "fr": "We dansen graag samen.",
+          "en": "We enjoy dancing together.",
+          "ex": "We dansen graag samen.",
+          "exEn": "We enjoy dancing together.",
+          "options": [
+            "We have to dance together.",
+            "We never dance together.",
+            "We are dancing alone."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "everyday-transactions",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card.",
+        "examples": [
+          {
+            "fr": "Mag ik een broodje kaas?",
+            "en": "May I have a cheese roll?",
+            "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card."
+          },
+          {
+            "fr": "Ik wil graag een kop thee.",
+            "en": "I'd like a cup of tea.",
+            "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hoeveel kost deze sjaal?",
+            "en": "How much does this scarf cost?",
+            "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card."
+          }
+        ],
+        "commonMistake": "De rekening is what you ask to pay. Een bon or bonnetje is proof of what you bought."
+      },
+      "items": [
+        {
+          "id": "everyday-transactions.1",
+          "fr": "Mag ik een broodje kaas?",
+          "en": "May I have a cheese roll?",
+          "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card.",
+          "ex": "Mag ik een broodje kaas?",
+          "exEn": "May I have a cheese roll?",
+          "blank": "broodje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.2",
+          "fr": "Ik wil graag een kop thee.",
+          "en": "I'd like a cup of tea.",
+          "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card.",
+          "ex": "Ik wil graag een kop thee.",
+          "exEn": "I'd like a cup of tea.",
+          "blank": "thee",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.3",
+          "fr": "Hoeveel kost deze sjaal?",
+          "en": "How much does this scarf cost?",
+          "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card.",
+          "ex": "Hoeveel kost deze sjaal?",
+          "exEn": "How much does this scarf cost?",
+          "blank": "kost",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.4",
+          "fr": "Kan ik hier pinnen?",
+          "en": "Can I pay by debit card here?",
+          "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card.",
+          "ex": "Kan ik hier pinnen?",
+          "exEn": "Can I pay by debit card here?",
+          "blank": "pinnen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.5",
+          "fr": "Ik betaal contant.",
+          "en": "I'll pay cash.",
+          "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card.",
+          "ex": "Ik betaal contant.",
+          "exEn": "I'll pay cash.",
+          "blank": "contant",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.6",
+          "fr": "Mag ik de bon mee?",
+          "en": "May I have the receipt?",
+          "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card.",
+          "ex": "Mag ik de bon mee?",
+          "exEn": "May I have the receipt?",
+          "blank": "bon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.7",
+          "fr": "Voor hier of om mee te nemen?",
+          "en": "For here or to go?",
+          "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card.",
+          "ex": "Voor hier of om mee te nemen?",
+          "exEn": "For here or to go?",
+          "blank": "nemen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.8",
+          "fr": "Heeft u nog een tas nodig?",
+          "en": "Do you need a bag?",
+          "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card.",
+          "ex": "Heeft u nog een tas nodig?",
+          "exEn": "Do you need a bag?",
+          "blank": "tas",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.9",
+          "fr": "Anders nog iets?",
+          "en": "Anything else?",
+          "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card.",
+          "ex": "Anders nog iets?",
+          "exEn": "Anything else?",
+          "blank": "iets",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-transactions.10",
+          "fr": "Dat is alles, bedankt.",
+          "en": "That's all, thanks.",
+          "note": "Use Mag ik ...? or Ik wil graag ... to ask for food and other things in a shop. Ask Hoeveel kost ...? for the price. In the Netherlands, pinnen is a common way to say paying by debit card.",
+          "ex": "Dat is alles, bedankt.",
+          "exEn": "That's all, thanks.",
+          "blank": "alles",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-transactions.p1",
+          "fr": "Kan ik hier pinnen?",
+          "en": "Can I pay by debit card here?",
+          "ex": "Kan ik hier pinnen?",
+          "exEn": "Can I pay by debit card here?",
+          "options": [
+            "Can I pay in cash here?",
+            "Can I exchange this here?",
+            "Can I borrow this here?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "everyday-transactions.p2",
+          "fr": "Ik betaal contant.",
+          "en": "I'll pay cash.",
+          "ex": "Ik betaal contant.",
+          "exEn": "I'll pay cash.",
+          "options": [
+            "I'll pay by card.",
+            "I'll pay by bank transfer.",
+            "I already paid online."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "everyday-transactions.p3",
+          "fr": "Mogen we de rekening, alstublieft?",
+          "en": "May we have the bill, please?",
+          "ex": "Mogen we de rekening, alstublieft?",
+          "exEn": "May we have the bill, please?",
+          "options": [
+            "May we have the menu, please?",
+            "May we have the change, please?",
+            "May we have a bag, please?"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "simple-online-posts",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth.",
+        "examples": [
+          {
+            "fr": "Mijn voornaam is Sara.",
+            "en": "My first name is Sara.",
+            "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth."
+          },
+          {
+            "fr": "Mijn achternaam is De Wit.",
+            "en": "My last name is De Wit.",
+            "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wat is je postcode?",
+            "en": "What is your postal code?",
+            "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth."
+          }
+        ],
+        "commonMistake": "Do not enter the town name in the postcode box. Plaats, when used as an address field, asks for the town or city."
+      },
+      "items": [
+        {
+          "id": "simple-online-posts.1",
+          "fr": "Mijn voornaam is Sara.",
+          "en": "My first name is Sara.",
+          "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth.",
+          "ex": "Mijn voornaam is Sara.",
+          "exEn": "My first name is Sara.",
+          "blank": "voornaam",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.2",
+          "fr": "Mijn achternaam is De Wit.",
+          "en": "My last name is De Wit.",
+          "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth.",
+          "ex": "Mijn achternaam is De Wit.",
+          "exEn": "My last name is De Wit.",
+          "blank": "achternaam",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.3",
+          "fr": "Wat is je postcode?",
+          "en": "What is your postal code?",
+          "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth.",
+          "ex": "Wat is je postcode?",
+          "exEn": "What is your postal code?",
+          "blank": "postcode",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.4",
+          "fr": "Hier staat mijn geboortedatum.",
+          "en": "My date of birth is shown here.",
+          "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth.",
+          "ex": "Hier staat mijn geboortedatum.",
+          "exEn": "My date of birth is shown here.",
+          "blank": "geboortedatum",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.5",
+          "fr": "Wat een mooie foto!",
+          "en": "What a beautiful photo!",
+          "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth.",
+          "ex": "Wat een mooie foto!",
+          "exEn": "What a beautiful photo!",
+          "blank": "foto",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.6",
+          "fr": "Ik was gisteren op een feest.",
+          "en": "I was at a party yesterday.",
+          "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth.",
+          "ex": "Ik was gisteren op een feest.",
+          "exEn": "I was at a party yesterday.",
+          "blank": "feest",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.7",
+          "fr": "Dat was een leuke dag.",
+          "en": "That was a fun day.",
+          "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth.",
+          "ex": "Dat was een leuke dag.",
+          "exEn": "That was a fun day.",
+          "blank": "dag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.8",
+          "fr": "Bedankt voor je bericht!",
+          "en": "Thanks for your message!",
+          "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth.",
+          "ex": "Bedankt voor je bericht!",
+          "exEn": "Thanks for your message!",
+          "blank": "bericht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.9",
+          "fr": "Ik vond de film leuk.",
+          "en": "I liked the movie.",
+          "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth.",
+          "ex": "Ik vond de film leuk.",
+          "exEn": "I liked the movie.",
+          "blank": "leuk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "simple-online-posts.10",
+          "fr": "Tot straks in de chat!",
+          "en": "See you in the chat later!",
+          "note": "In a short post, state what you did or what you liked. When entering details on a form, voornaam means given name, achternaam means family name and geboortedatum is your date of birth.",
+          "ex": "Tot straks in de chat!",
+          "exEn": "See you in the chat later!",
+          "blank": "chat",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "simple-online-posts.p1",
+          "fr": "Wat is je postcode?",
+          "en": "What is your postal code?",
+          "ex": "Wat is je postcode?",
+          "exEn": "What is your postal code?",
+          "options": [
+            "What is your date of birth?",
+            "What is your first name?",
+            "What is your house number?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "simple-online-posts.p2",
+          "fr": "Hier staat mijn geboortedatum.",
+          "en": "My date of birth is shown here.",
+          "ex": "Hier staat mijn geboortedatum.",
+          "exEn": "My date of birth is shown here.",
+          "options": [
+            "My address is shown here.",
+            "My family name is shown here.",
+            "My phone number is shown here."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "simple-online-posts.p3",
+          "fr": "Vul je woonplaats in.",
+          "en": "Enter your town of residence.",
+          "ex": "Vul je woonplaats in.",
+          "exEn": "Enter your town of residence.",
+          "options": [
+            "Enter your date of birth.",
+            "Enter your street number.",
+            "Enter your name."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "relaying-simple-information",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting.",
+        "examples": [
+          {
+            "fr": "Op het bord staat: dicht.",
+            "en": "The sign says closed.",
+            "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting."
+          },
+          {
+            "fr": "Lina zegt: om acht uur.",
+            "en": "Lina says at eight o'clock.",
+            "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De kaart kost zes euro.",
+            "en": "The ticket costs six euros.",
+            "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting."
+          }
+        ],
+        "commonMistake": "Do not read half negen as 9:30 when relaying an appointment. It is 8:30."
+      },
+      "items": [
+        {
+          "id": "relaying-simple-information.1",
+          "fr": "Op het bord staat: dicht.",
+          "en": "The sign says closed.",
+          "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting.",
+          "ex": "Op het bord staat: dicht.",
+          "exEn": "The sign says closed.",
+          "blank": "dicht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.2",
+          "fr": "Lina zegt: om acht uur.",
+          "en": "Lina says at eight o'clock.",
+          "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting.",
+          "ex": "Lina zegt: om acht uur.",
+          "exEn": "Lina says at eight o'clock.",
+          "blank": "acht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.3",
+          "fr": "De kaart kost zes euro.",
+          "en": "The ticket costs six euros.",
+          "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting.",
+          "ex": "De kaart kost zes euro.",
+          "exEn": "The ticket costs six euros.",
+          "blank": "zes",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.4",
+          "fr": "We moeten naar kamer twaalf.",
+          "en": "We need to go to room twelve.",
+          "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting.",
+          "ex": "We moeten naar kamer twaalf.",
+          "exEn": "We need to go to room twelve.",
+          "blank": "twaalf",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.5",
+          "fr": "De bus gaat vanaf halte drie.",
+          "en": "The bus leaves from stop three.",
+          "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting.",
+          "ex": "De bus gaat vanaf halte drie.",
+          "exEn": "The bus leaves from stop three.",
+          "blank": "drie",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.6",
+          "fr": "Hij komt op vrijdag, zegt Noor.",
+          "en": "Noor says he is coming on Friday.",
+          "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting.",
+          "ex": "Hij komt op vrijdag, zegt Noor.",
+          "exEn": "Noor says he is coming on Friday.",
+          "blank": "vrijdag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.7",
+          "fr": "De trein gaat om half negen.",
+          "en": "The train leaves at half past eight.",
+          "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting.",
+          "ex": "De trein gaat om half negen.",
+          "exEn": "The train leaves at half past eight.",
+          "blank": "half negen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.8",
+          "fr": "Het adres is Markt tien.",
+          "en": "The address is 10 Markt.",
+          "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting.",
+          "ex": "Het adres is Markt tien.",
+          "exEn": "The address is 10 Markt.",
+          "blank": "tien",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.9",
+          "fr": "Er staat: ingang aan de zijkant.",
+          "en": "It says the entrance is on the side.",
+          "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting.",
+          "ex": "Er staat: ingang aan de zijkant.",
+          "exEn": "It says the entrance is on the side.",
+          "blank": "zijkant",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.10",
+          "fr": "De winkel is open tot vijf.",
+          "en": "The shop is open until five.",
+          "note": "Pass on exactly the time, place or price shown in a notice. Er staat ... introduces what is written. When someone gives you a number, check both the number and what it is counting.",
+          "ex": "De winkel is open tot vijf.",
+          "exEn": "The shop is open until five.",
+          "blank": "vijf",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-simple-information.p1",
+          "fr": "De kaart kost zes euro.",
+          "en": "The ticket costs six euros.",
+          "ex": "De kaart kost zes euro.",
+          "exEn": "The ticket costs six euros.",
+          "options": [
+            "The ticket costs seven euros.",
+            "The ticket costs sixteen euros.",
+            "The ticket costs sixty euros."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "relaying-simple-information.p2",
+          "fr": "De trein gaat om half negen.",
+          "en": "The train leaves at half past eight.",
+          "ex": "De trein gaat om half negen.",
+          "exEn": "The train leaves at half past eight.",
+          "options": [
+            "The train leaves at half past nine.",
+            "The train leaves at a quarter past eight.",
+            "The train leaves at nine precisely."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "relaying-simple-information.p3",
+          "fr": "Het briefje zegt: zaal twee.",
+          "en": "The note says hall two.",
+          "ex": "Het briefje zegt: zaal twee.",
+          "exEn": "The note says hall two.",
+          "options": [
+            "The note says hall three.",
+            "The note says hall twelve.",
+            "The note says hall ten."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "greetings-politeness",
+      "category": "register",
+      "level": "A1",
+      "teaching": {
+        "rule": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address.",
+        "examples": [
+          {
+            "fr": "Goedemorgen, mevrouw Bakker.",
+            "en": "Good morning, Ms. Bakker.",
+            "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address."
+          },
+          {
+            "fr": "Hoi, hoe gaat het?",
+            "en": "Hi, how are you?",
+            "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Welterusten, slaap lekker.",
+            "en": "Good night, sleep well.",
+            "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address."
+          }
+        ],
+        "commonMistake": "Welterusten is normally a wish before sleeping. When greeting someone in the evening, goedenavond is appropriate."
+      },
+      "items": [
+        {
+          "id": "greetings-politeness.1",
+          "fr": "Goedemorgen, mevrouw Bakker.",
+          "en": "Good morning, Ms. Bakker.",
+          "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address.",
+          "ex": "Goedemorgen, mevrouw Bakker.",
+          "exEn": "Good morning, Ms. Bakker.",
+          "blank": "Goedemorgen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.2",
+          "fr": "Hoi, hoe gaat het?",
+          "en": "Hi, how are you?",
+          "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address.",
+          "ex": "Hoi, hoe gaat het?",
+          "exEn": "Hi, how are you?",
+          "blank": "Hoi",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.3",
+          "fr": "Welterusten, slaap lekker.",
+          "en": "Good night, sleep well.",
+          "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address.",
+          "ex": "Welterusten, slaap lekker.",
+          "exEn": "Good night, sleep well.",
+          "blank": "Welterusten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.4",
+          "fr": "Goedenavond, meneer De Jong.",
+          "en": "Good evening, Mr. De Jong.",
+          "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address.",
+          "ex": "Goedenavond, meneer De Jong.",
+          "exEn": "Good evening, Mr. De Jong.",
+          "blank": "Goedenavond",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.5",
+          "fr": "Dank u voor uw hulp.",
+          "en": "Thank you for your help (formal).",
+          "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address.",
+          "ex": "Dank u voor uw hulp.",
+          "exEn": "Thank you for your help (formal).",
+          "blank": "u",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.6",
+          "fr": "Hier is je boek, alsjeblieft.",
+          "en": "Here is your book, here you go (informal).",
+          "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address.",
+          "ex": "Hier is je boek, alsjeblieft.",
+          "exEn": "Here is your book, here you go (informal).",
+          "blank": "alsjeblieft",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.7",
+          "fr": "Sorry, ik ben laat.",
+          "en": "Sorry, I'm late.",
+          "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address.",
+          "ex": "Sorry, ik ben laat.",
+          "exEn": "Sorry, I'm late.",
+          "blank": "Sorry",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.8",
+          "fr": "Doei, tot morgen!",
+          "en": "Bye, see you tomorrow!",
+          "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address.",
+          "ex": "Doei, tot morgen!",
+          "exEn": "Bye, see you tomorrow!",
+          "blank": "Doei",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.9",
+          "fr": "Goeiendag, mevrouw.",
+          "en": "Good day, ma'am.",
+          "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address.",
+          "ex": "Goeiendag, mevrouw.",
+          "exEn": "Good day, ma'am.",
+          "blank": "Goeiendag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.10",
+          "fr": "Tot ziens, meneer.",
+          "en": "Goodbye, sir.",
+          "note": "Say goedemorgen in the morning and goedenavond in the evening. Hoi is common with familiar people. Alstublieft or alsjeblieft can accompany a request or a handover; the form depends on whom you address.",
+          "ex": "Tot ziens, meneer.",
+          "exEn": "Goodbye, sir.",
+          "blank": "ziens",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "greetings-politeness.p1",
+          "fr": "Het is laat en je vriend gaat slapen.",
+          "en": "Welterusten!",
+          "ex": "Welterusten, slaap lekker.",
+          "exEn": "Good night, sleep well.",
+          "options": [
+            "Goedemorgen!",
+            "Tot gisteren!",
+            "Smakelijk eten!"
+          ],
+          "mode": "recognition",
+          "ask": "What do you say to a friend going to bed?"
+        },
+        {
+          "id": "greetings-politeness.p2",
+          "fr": "Doei, tot morgen!",
+          "en": "Bye, see you tomorrow!",
+          "ex": "Doei, tot morgen!",
+          "exEn": "Bye, see you tomorrow!",
+          "options": [
+            "Hello, welcome!",
+            "Thank you very much!",
+            "Sorry, can you help?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "greetings-politeness.p3",
+          "fr": "Alstublieft, uw kaartje.",
+          "en": "Here you are, your ticket (formal).",
+          "ex": "Alstublieft, uw kaartje.",
+          "exEn": "Here you are, your ticket (formal).",
+          "options": [
+            "Here you are, my ticket.",
+            "Please give me change.",
+            "Please show your passport."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "u-vs-jij",
+      "category": "register",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too.",
+        "examples": [
+          {
+            "fr": "Hoe heet u, mevrouw?",
+            "en": "What's your name, ma'am?",
+            "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too."
+          },
+          {
+            "fr": "Hoe heet jij, Tom?",
+            "en": "What is your name, Tom?",
+            "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Is dit uw tas, meneer?",
+            "en": "Is this your bag, sir?",
+            "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too."
+          }
+        ],
+        "commonMistake": "Pay attention to the forms the people involved choose. Do not mix uw with an otherwise informal request unless the referents actually differ."
+      },
+      "items": [
+        {
+          "id": "u-vs-jij.1",
+          "fr": "Hoe heet u, mevrouw?",
+          "en": "What's your name, ma'am?",
+          "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too.",
+          "ex": "Hoe heet u, mevrouw?",
+          "exEn": "What's your name, ma'am?",
+          "blank": "u",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "u-vs-jij.2",
+          "fr": "Hoe heet jij, Tom?",
+          "en": "What is your name, Tom?",
+          "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too.",
+          "ex": "Hoe heet jij, Tom?",
+          "exEn": "What is your name, Tom?",
+          "blank": "jij",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "u-vs-jij.3",
+          "fr": "Is dit uw tas, meneer?",
+          "en": "Is this your bag, sir?",
+          "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too.",
+          "ex": "Is dit uw tas, meneer?",
+          "exEn": "Is this your bag, sir?",
+          "blank": "uw",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "u-vs-jij.4",
+          "fr": "Heb je straks tijd, Noor?",
+          "en": "Do you have time later, Noor?",
+          "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too.",
+          "ex": "Heb je straks tijd, Noor?",
+          "exEn": "Do you have time later, Noor?",
+          "blank": "je",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "u-vs-jij.5",
+          "fr": "Wilt u hier tekenen, meneer?",
+          "en": "Would you sign here, sir?",
+          "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too.",
+          "ex": "Wilt u hier tekenen, meneer?",
+          "exEn": "Would you sign here, sir?",
+          "blank": "u",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "u-vs-jij.6",
+          "fr": "Dank je wel, Sara.",
+          "en": "Thank you, Sara.",
+          "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too.",
+          "ex": "Dank je wel, Sara.",
+          "exEn": "Thank you, Sara.",
+          "blank": "je",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "u-vs-jij.7",
+          "fr": "Waar woont u, mevrouw Vos?",
+          "en": "Where do you live, Ms. Vos?",
+          "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too.",
+          "ex": "Waar woont u, mevrouw Vos?",
+          "exEn": "Where do you live, Ms. Vos?",
+          "blank": "u",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "u-vs-jij.8",
+          "fr": "Is dit jouw fiets, Ben?",
+          "en": "Is this your bike, Ben?",
+          "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too.",
+          "ex": "Is dit jouw fiets, Ben?",
+          "exEn": "Is this your bike, Ben?",
+          "blank": "jouw",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "u-vs-jij.9",
+          "fr": "Heeft u nog vragen, mevrouw?",
+          "en": "Do you have any more questions, ma'am?",
+          "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too.",
+          "ex": "Heeft u nog vragen, mevrouw?",
+          "exEn": "Do you have any more questions, ma'am?",
+          "blank": "u",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "u-vs-jij.10",
+          "fr": "Ik stuur je straks een bericht, Tim.",
+          "en": "I'll send you a message later, Tim.",
+          "note": "Use jij or its unstressed form je with someone you address informally. U suits many encounters with unfamiliar adults or in formal correspondence. Usage varies by relationship and region; Belgian speakers may use u in more everyday settings too.",
+          "ex": "Ik stuur je straks een bericht, Tim.",
+          "exEn": "I'll send you a message later, Tim.",
+          "blank": "je",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "u-vs-jij.p1",
+          "fr": "Is dit ___ tas, meneer?",
+          "en": "uw",
+          "ex": "Is dit uw tas, meneer?",
+          "exEn": "Is this your bag, sir?",
+          "options": [
+            "jouw",
+            "zijn",
+            "mijn"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Is this your bag, sir?”: Is dit ___ tas, meneer?"
+        },
+        {
+          "id": "u-vs-jij.p2",
+          "fr": "Is dit ___ fiets, Ben?",
+          "en": "jouw",
+          "ex": "Is dit jouw fiets, Ben?",
+          "exEn": "Is this your bike, Ben?",
+          "options": [
+            "uw",
+            "ons",
+            "haar"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Is this your bike, Ben?”: Is dit ___ fiets, Ben?"
+        },
+        {
+          "id": "u-vs-jij.p3",
+          "fr": "Meneer, is dit ___ kaart?",
+          "en": "uw",
+          "ex": "Meneer, is dit uw kaart?",
+          "exEn": "Sir, is this your card?",
+          "options": [
+            "jouw",
+            "haar",
+            "mijn"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Sir, is this your card?”: Meneer, is dit ___ kaart?"
+        }
+      ]
+    },
+    {
+      "id": "verb-final-subordinate-clauses",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it.",
+        "examples": [
+          {
+            "fr": "Ik blijf thuis omdat ik ziek ben.",
+            "en": "I'm staying home because I'm ill.",
+            "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it."
+          },
+          {
+            "fr": "Ik weet dat de winkel open is.",
+            "en": "I know the shop is open.",
+            "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Als het regent, blijven we binnen.",
+            "en": "If it rains, we stay inside.",
+            "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it."
+          }
+        ],
+        "commonMistake": "Distinguish want ik ben moe from omdat ik moe ben. Both can give a reason but their word order differs."
+      },
+      "items": [
+        {
+          "id": "verb-final-subordinate-clauses.1",
+          "fr": "Ik blijf thuis omdat ik ziek ben.",
+          "en": "I'm staying home because I'm ill.",
+          "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it.",
+          "ex": "Ik blijf thuis omdat ik ziek ben.",
+          "exEn": "I'm staying home because I'm ill.",
+          "blank": "ben",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-final-subordinate-clauses.2",
+          "fr": "Ik weet dat de winkel open is.",
+          "en": "I know the shop is open.",
+          "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it.",
+          "ex": "Ik weet dat de winkel open is.",
+          "exEn": "I know the shop is open.",
+          "blank": "is",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-final-subordinate-clauses.3",
+          "fr": "Als het regent, blijven we binnen.",
+          "en": "If it rains, we stay inside.",
+          "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it.",
+          "ex": "Als het regent, blijven we binnen.",
+          "exEn": "If it rains, we stay inside.",
+          "blank": "blijven",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-final-subordinate-clauses.4",
+          "fr": "Ze vraagt of de bus komt.",
+          "en": "She asks whether the bus is coming.",
+          "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it.",
+          "ex": "Ze vraagt of de bus komt.",
+          "exEn": "She asks whether the bus is coming.",
+          "blank": "komt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-final-subordinate-clauses.5",
+          "fr": "Ik wacht omdat Bas mij ophaalt.",
+          "en": "I wait because Bas is picking me up.",
+          "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it.",
+          "ex": "Ik wacht omdat Bas mij ophaalt.",
+          "exEn": "I wait because Bas is picking me up.",
+          "blank": "ophaalt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-final-subordinate-clauses.6",
+          "fr": "We horen dat ze morgen vertrekt.",
+          "en": "We hear that she leaves tomorrow.",
+          "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it.",
+          "ex": "We horen dat ze morgen vertrekt.",
+          "exEn": "We hear that she leaves tomorrow.",
+          "blank": "vertrekt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-final-subordinate-clauses.7",
+          "fr": "Als ik tijd heb, help ik jou.",
+          "en": "If I have time, I will help you.",
+          "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it.",
+          "ex": "Als ik tijd heb, help ik jou.",
+          "exEn": "If I have time, I will help you.",
+          "blank": "heb",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-final-subordinate-clauses.8",
+          "fr": "Hij zegt dat hij hier woont.",
+          "en": "He says he lives here.",
+          "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it.",
+          "ex": "Hij zegt dat hij hier woont.",
+          "exEn": "He says he lives here.",
+          "blank": "woont",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-final-subordinate-clauses.9",
+          "fr": "Ik weet niet of Sam slaapt.",
+          "en": "I don't know whether Sam is asleep.",
+          "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it.",
+          "ex": "Ik weet niet of Sam slaapt.",
+          "exEn": "I don't know whether Sam is asleep.",
+          "blank": "slaapt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-final-subordinate-clauses.10",
+          "fr": "Ik bel omdat ik iets zoek.",
+          "en": "I'm calling because I'm looking for something.",
+          "note": "Omdat, dat, als and of can introduce a subordinate clause. In a simple clause the finite verb comes at the end. An initial subordinate clause occupies position one, so the verb of the main clause follows it.",
+          "ex": "Ik bel omdat ik iets zoek.",
+          "exEn": "I'm calling because I'm looking for something.",
+          "blank": "zoek",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "verb-final-subordinate-clauses.p1",
+          "fr": "Als het regent, ___ .",
+          "en": "blijven we binnen",
+          "ex": "Als het regent, blijven we binnen.",
+          "exEn": "If it rains, we stay inside.",
+          "options": [
+            "we binnen blijven",
+            "we blijven binnen",
+            "binnen we blijven"
+          ],
+          "mode": "recognition",
+          "ask": "Which order starts the following main clause?"
+        },
+        {
+          "id": "verb-final-subordinate-clauses.p2",
+          "fr": "Ik wacht omdat Bas mij ___ .",
+          "en": "ophaalt",
+          "ex": "Ik wacht omdat Bas mij ophaalt.",
+          "exEn": "I wait because Bas is picking me up.",
+          "options": [
+            "haalt op",
+            "ophaal",
+            "haal op"
+          ],
+          "mode": "recognition",
+          "ask": "Choose the verb form that closes this clause."
+        },
+        {
+          "id": "verb-final-subordinate-clauses.p3",
+          "fr": "Ze denkt dat ___ .",
+          "en": "de les vroeg begint",
+          "ex": "Ze denkt dat de les vroeg begint.",
+          "exEn": "She thinks class starts early.",
+          "options": [
+            "begint de les vroeg",
+            "de les begint vroeg",
+            "vroeg begint de les"
+          ],
+          "mode": "recognition",
+          "ask": "Which clause tells you that class starts early?"
+        }
+      ]
+    },
+    {
+      "id": "imperfect-weak-verbs",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde.",
+        "examples": [
+          {
+            "fr": "Gisteren werkte ik thuis.",
+            "en": "I worked at home yesterday.",
+            "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde."
+          },
+          {
+            "fr": "Vroeger woonde ik daar.",
+            "en": "I lived there in the past.",
+            "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Zij leefde lang alleen.",
+            "en": "She lived alone for a long time.",
+            "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde."
+          }
+        ],
+        "commonMistake": "Do not decide only from a final f or s in the written ik form; the consonant in the infinitive can be v or z, as in leven → leefde."
+      },
+      "items": [
+        {
+          "id": "imperfect-weak-verbs.1",
+          "fr": "Gisteren werkte ik thuis.",
+          "en": "I worked at home yesterday.",
+          "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde.",
+          "ex": "Gisteren werkte ik thuis.",
+          "exEn": "I worked at home yesterday.",
+          "blank": "werkte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-weak-verbs.2",
+          "fr": "Vroeger woonde ik daar.",
+          "en": "I lived there in the past.",
+          "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde.",
+          "ex": "Vroeger woonde ik daar.",
+          "exEn": "I lived there in the past.",
+          "blank": "woonde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-weak-verbs.3",
+          "fr": "Zij leefde lang alleen.",
+          "en": "She lived alone for a long time.",
+          "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde.",
+          "ex": "Zij leefde lang alleen.",
+          "exEn": "She lived alone for a long time.",
+          "blank": "leefde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-weak-verbs.4",
+          "fr": "De buren fietsten naar zee.",
+          "en": "The neighbors cycled to the sea.",
+          "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde.",
+          "ex": "De buren fietsten naar zee.",
+          "exEn": "The neighbors cycled to the sea.",
+          "blank": "fietsten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-weak-verbs.5",
+          "fr": "Mia speelde met Tom.",
+          "en": "Mia played with Tom.",
+          "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde.",
+          "ex": "Mia speelde met Tom.",
+          "exEn": "Mia played with Tom.",
+          "blank": "speelde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-weak-verbs.6",
+          "fr": "Ik wachtte tot vijf uur.",
+          "en": "I waited until five.",
+          "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde.",
+          "ex": "Ik wachtte tot vijf uur.",
+          "exEn": "I waited until five.",
+          "blank": "wachtte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-weak-verbs.7",
+          "fr": "We belden onze tante.",
+          "en": "We called our aunt.",
+          "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde.",
+          "ex": "We belden onze tante.",
+          "exEn": "We called our aunt.",
+          "blank": "belden",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-weak-verbs.8",
+          "fr": "Hij reisde met de trein.",
+          "en": "He traveled by train.",
+          "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde.",
+          "ex": "Hij reisde met de trein.",
+          "exEn": "He traveled by train.",
+          "blank": "reisde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-weak-verbs.9",
+          "fr": "De jongen maakte soep.",
+          "en": "The boy made soup.",
+          "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde.",
+          "ex": "De jongen maakte soep.",
+          "exEn": "The boy made soup.",
+          "blank": "maakte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-weak-verbs.10",
+          "fr": "Jullie pakten de tassen.",
+          "en": "You all took the bags.",
+          "note": "In the regular simple past choose -te or -de for one person and -ten or -den for a plural. The final consonant before the infinitive ending helps you choose. Compare werken → werkte and wonen → woonde.",
+          "ex": "Jullie pakten de tassen.",
+          "exEn": "You all took the bags.",
+          "blank": "pakten",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperfect-weak-verbs.p1",
+          "fr": "De buren ___ naar zee.",
+          "en": "fietsten",
+          "ex": "De buren fietsten naar zee.",
+          "exEn": "The neighbors cycled to the sea.",
+          "options": [
+            "fietsden",
+            "fietste",
+            "fietst"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The neighbors cycled to the sea.”: De buren ___ naar zee."
+        },
+        {
+          "id": "imperfect-weak-verbs.p2",
+          "fr": "Hij ___ met de trein.",
+          "en": "reisde",
+          "ex": "Hij reisde met de trein.",
+          "exEn": "He traveled by train.",
+          "options": [
+            "reiste",
+            "reisden",
+            "reist"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “He traveled by train.”: Hij ___ met de trein."
+        },
+        {
+          "id": "imperfect-weak-verbs.p3",
+          "fr": "Wij ___ toen in Assen.",
+          "en": "woonden",
+          "ex": "Wij woonden toen in Assen.",
+          "exEn": "We lived in Assen then.",
+          "options": [
+            "woont",
+            "woonde",
+            "woon"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “We lived in Assen then.”: Wij ___ toen in Assen."
+        }
+      ]
+    },
+    {
+      "id": "imperfect-strong-verbs",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several.",
+        "examples": [
+          {
+            "fr": "Ik ging gisteren naar huis.",
+            "en": "I went home yesterday.",
+            "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several."
+          },
+          {
+            "fr": "De gasten kwamen laat.",
+            "en": "The guests came late.",
+            "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Noor zag een hond.",
+            "en": "Noor saw a dog.",
+            "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several."
+          }
+        ],
+        "commonMistake": "Do not regularize every familiar verb. For a past trip say Ik ging, rather than building a past form with -de on gaan."
+      },
+      "items": [
+        {
+          "id": "imperfect-strong-verbs.1",
+          "fr": "Ik ging gisteren naar huis.",
+          "en": "I went home yesterday.",
+          "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several.",
+          "ex": "Ik ging gisteren naar huis.",
+          "exEn": "I went home yesterday.",
+          "blank": "ging",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-strong-verbs.2",
+          "fr": "De gasten kwamen laat.",
+          "en": "The guests came late.",
+          "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several.",
+          "ex": "De gasten kwamen laat.",
+          "exEn": "The guests came late.",
+          "blank": "kwamen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-strong-verbs.3",
+          "fr": "Noor zag een hond.",
+          "en": "Noor saw a dog.",
+          "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several.",
+          "ex": "Noor zag een hond.",
+          "exEn": "Noor saw a dog.",
+          "blank": "zag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-strong-verbs.4",
+          "fr": "Wij zaten bij het raam.",
+          "en": "We sat by the window.",
+          "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several.",
+          "ex": "Wij zaten bij het raam.",
+          "exEn": "We sat by the window.",
+          "blank": "zaten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-strong-verbs.5",
+          "fr": "Hij nam de laatste trein.",
+          "en": "He took the last train.",
+          "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several.",
+          "ex": "Hij nam de laatste trein.",
+          "exEn": "He took the last train.",
+          "blank": "nam",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-strong-verbs.6",
+          "fr": "De kinderen liepen naar buiten.",
+          "en": "The children walked outside.",
+          "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several.",
+          "ex": "De kinderen liepen naar buiten.",
+          "exEn": "The children walked outside.",
+          "blank": "liepen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-strong-verbs.7",
+          "fr": "Ik kon toen al lezen.",
+          "en": "I could already read then.",
+          "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several.",
+          "ex": "Ik kon toen al lezen.",
+          "exEn": "I could already read then.",
+          "blank": "kon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-strong-verbs.8",
+          "fr": "Mia moest vroeg op.",
+          "en": "Mia had to get up early.",
+          "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several.",
+          "ex": "Mia moest vroeg op.",
+          "exEn": "Mia had to get up early.",
+          "blank": "moest",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-strong-verbs.9",
+          "fr": "Het boek lag op de grond.",
+          "en": "The book was lying on the floor.",
+          "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several.",
+          "ex": "Het boek lag op de grond.",
+          "exEn": "The book was lying on the floor.",
+          "blank": "lag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperfect-strong-verbs.10",
+          "fr": "We deden de deur open.",
+          "en": "We opened the door.",
+          "note": "Many common verbs have a past stem that differs from the infinitive. Learn gaan with ging and gingen, and zien with zag and zagen. Use the singular form for one person and the plural form for several.",
+          "ex": "We deden de deur open.",
+          "exEn": "We opened the door.",
+          "blank": "deden",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperfect-strong-verbs.p1",
+          "fr": "Noor ___ een hond.",
+          "en": "zag",
+          "ex": "Noor zag een hond.",
+          "exEn": "Noor saw a dog.",
+          "options": [
+            "zagen",
+            "ziet",
+            "gezien"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Noor saw a dog.”: Noor ___ een hond."
+        },
+        {
+          "id": "imperfect-strong-verbs.p2",
+          "fr": "Hij ___ de laatste trein.",
+          "en": "nam",
+          "ex": "Hij nam de laatste trein.",
+          "exEn": "He took the last train.",
+          "options": [
+            "namen",
+            "neemt",
+            "genomen"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “He took the last train.”: Hij ___ de laatste trein."
+        },
+        {
+          "id": "imperfect-strong-verbs.p3",
+          "fr": "Mijn ouders ___ naar de markt.",
+          "en": "gingen",
+          "ex": "Mijn ouders gingen naar de markt.",
+          "exEn": "My parents went to the market.",
+          "options": [
+            "ging",
+            "gaan",
+            "gaat"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “My parents went to the market.”: Mijn ouders ___ naar de markt."
+        }
+      ]
+    },
+    {
+      "id": "participle-types",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en.",
+        "examples": [
+          {
+            "fr": "Ik heb haar opgebeld.",
+            "en": "I called her.",
+            "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en."
+          },
+          {
+            "fr": "We hebben het eten besteld.",
+            "en": "We ordered the food.",
+            "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Zij heeft een foto gemaakt.",
+            "en": "She took a photo.",
+            "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en."
+          }
+        ],
+        "commonMistake": "Do not add ge- twice or automatically put it before every prefix. Compare besteld, gemaakt and meegemaakt."
+      },
+      "items": [
+        {
+          "id": "participle-types.1",
+          "fr": "Ik heb haar opgebeld.",
+          "en": "I called her.",
+          "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en.",
+          "ex": "Ik heb haar opgebeld.",
+          "exEn": "I called her.",
+          "blank": "opgebeld",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "participle-types.2",
+          "fr": "We hebben het eten besteld.",
+          "en": "We ordered the food.",
+          "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en.",
+          "ex": "We hebben het eten besteld.",
+          "exEn": "We ordered the food.",
+          "blank": "besteld",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "participle-types.3",
+          "fr": "Zij heeft een foto gemaakt.",
+          "en": "She took a photo.",
+          "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en.",
+          "ex": "Zij heeft een foto gemaakt.",
+          "exEn": "She took a photo.",
+          "blank": "gemaakt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "participle-types.4",
+          "fr": "Hij is gisteren vertrokken.",
+          "en": "He left yesterday.",
+          "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en.",
+          "ex": "Hij is gisteren vertrokken.",
+          "exEn": "He left yesterday.",
+          "blank": "vertrokken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "participle-types.5",
+          "fr": "Ik heb de tas meegenomen.",
+          "en": "I brought the bag along.",
+          "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en.",
+          "ex": "Ik heb de tas meegenomen.",
+          "exEn": "I brought the bag along.",
+          "blank": "meegenomen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "participle-types.6",
+          "fr": "We zijn laat aangekomen.",
+          "en": "We arrived late.",
+          "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en.",
+          "ex": "We zijn laat aangekomen.",
+          "exEn": "We arrived late.",
+          "blank": "aangekomen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "participle-types.7",
+          "fr": "Jij hebt goed geluisterd.",
+          "en": "You listened carefully.",
+          "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en.",
+          "ex": "Jij hebt goed geluisterd.",
+          "exEn": "You listened carefully.",
+          "blank": "geluisterd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "participle-types.8",
+          "fr": "Ze heeft dit eerder gezien.",
+          "en": "She has seen this before.",
+          "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en.",
+          "ex": "Ze heeft dit eerder gezien.",
+          "exEn": "She has seen this before.",
+          "blank": "gezien",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "participle-types.9",
+          "fr": "Hij heeft niets betaald.",
+          "en": "He paid nothing.",
+          "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en.",
+          "ex": "Hij heeft niets betaald.",
+          "exEn": "He paid nothing.",
+          "blank": "betaald",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "participle-types.10",
+          "fr": "Ik heb je brief gelezen.",
+          "en": "I read your letter.",
+          "note": "Many past participles start with ge-. In a separable verb it appears after the particle, as in opbellen → opgebeld. Unstressed prefixes such as be- and ver- normally exclude that extra ge-. Strong verbs often have a participle ending in -en.",
+          "ex": "Ik heb je brief gelezen.",
+          "exEn": "I read your letter.",
+          "blank": "gelezen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "participle-types.p1",
+          "fr": "Hij is gisteren ___.",
+          "en": "vertrokken",
+          "ex": "Hij is gisteren vertrokken.",
+          "exEn": "He left yesterday.",
+          "options": [
+            "gevertrokken",
+            "vertrekt",
+            "vertrek"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “He left yesterday.”: Hij is gisteren ___."
+        },
+        {
+          "id": "participle-types.p2",
+          "fr": "We zijn laat ___.",
+          "en": "aangekomen",
+          "ex": "We zijn laat aangekomen.",
+          "exEn": "We arrived late.",
+          "options": [
+            "geaankomen",
+            "aankomt",
+            "kwamen"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “We arrived late.”: We zijn laat ___."
+        },
+        {
+          "id": "participle-types.p3",
+          "fr": "Hij heeft mij dat ___.",
+          "en": "verteld",
+          "ex": "Hij heeft mij dat verteld.",
+          "exEn": "He told me that.",
+          "options": [
+            "geverteld",
+            "vertellen",
+            "vertelt"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “He told me that.”: Hij heeft mij dat ___."
         }
       ]
     }

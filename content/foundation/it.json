@@ -12289,6 +12289,1846 @@
           "ask": "For “May I ask a few questions?” choose the missing Italian: Posso fare ___ domanda?"
         }
       ]
+    },
+    {
+      "id": "demonstratives-questo-quello",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use questo for something close and quello for something farther away. Before a noun, the forms of quello follow the pattern of the definite article. When it stands alone, use quello, quella, quelli or quelle.",
+        "examples": [
+          {
+            "fr": "Mi passi questo piatto qui?",
+            "en": "Will you pass me this plate here?",
+            "note": "The plate is nearby and masculine."
+          },
+          {
+            "fr": "Vedi quel ponte laggiù?",
+            "en": "Can you see that bridge over there?",
+            "note": "Quel precedes an ordinary masculine consonant."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Preferisco quello vicino al muro.",
+            "en": "I prefer the one by the wall.",
+            "note": "Quello stands alone."
+          }
+        ],
+        "commonMistake": "Before a masculine plural noun starting with s plus a consonant, say quegli, as in quegli studenti. The standalone plural is quelli."
+      },
+      "items": [
+        {
+          "id": "demonstratives-questo-quello.1",
+          "fr": "Mi passi questo piatto qui?",
+          "en": "Will you pass me this plate here?",
+          "note": "The plate is nearby and masculine.",
+          "ex": "Mi passi questo piatto qui?",
+          "exEn": "Will you pass me this plate here?",
+          "blank": "questo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-questo-quello.2",
+          "fr": "Vedi quel ponte laggiù?",
+          "en": "Can you see that bridge over there?",
+          "note": "Quel precedes an ordinary masculine consonant.",
+          "ex": "Vedi quel ponte laggiù?",
+          "exEn": "Can you see that bridge over there?",
+          "blank": "quel",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-questo-quello.3",
+          "fr": "Preferisco quello vicino al muro.",
+          "en": "I prefer the one by the wall.",
+          "note": "Quello stands alone.",
+          "ex": "Preferisco quello vicino al muro.",
+          "exEn": "I prefer the one by the wall.",
+          "blank": "quello",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-questo-quello.4",
+          "fr": "Di chi sono quegli zaini laggiù?",
+          "en": "Whose are those backpacks over there?",
+          "note": "Zaini takes the same initial pattern as gli zaini.",
+          "ex": "Di chi sono quegli zaini laggiù?",
+          "exEn": "Whose are those backpacks over there?",
+          "blank": "quegli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-questo-quello.5",
+          "fr": "Vorrei quella gonna in vetrina.",
+          "en": "I'd like that skirt in the window.",
+          "note": "Gonna is feminine singular.",
+          "ex": "Vorrei quella gonna in vetrina.",
+          "exEn": "I'd like that skirt in the window.",
+          "blank": "quella",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-questo-quello.6",
+          "fr": "Sono liberi quei posti in fondo?",
+          "en": "Are those seats at the back free?",
+          "note": "Posti takes quei before the noun.",
+          "ex": "Sono liberi quei posti in fondo?",
+          "exEn": "Are those seats at the back free?",
+          "blank": "quei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-questo-quello.7",
+          "fr": "Mi piacciono quelle scarpe laggiù.",
+          "en": "I like those shoes over there.",
+          "note": "Scarpe is feminine plural.",
+          "ex": "Mi piacciono quelle scarpe laggiù.",
+          "exEn": "I like those shoes over there.",
+          "blank": "quelle",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-questo-quello.8",
+          "fr": "Quanto costa quell’ombrello rosso?",
+          "en": "How much does that red umbrella cost?",
+          "note": "Quello elides before a vowel.",
+          "ex": "Quanto costa quell’ombrello rosso?",
+          "exEn": "How much does that red umbrella cost?",
+          "blank": "quell’ombrello",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-questo-quello.9",
+          "fr": "Questi sono i miei appunti.",
+          "en": "These are my notes.",
+          "note": "Questi stands alone for a masculine plural.",
+          "ex": "Questi sono i miei appunti.",
+          "exEn": "These are my notes.",
+          "blank": "Questi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-questo-quello.10",
+          "fr": "Dammi questa qui, per favore.",
+          "en": "Give me this one here, please.",
+          "note": "Questa refers back to a feminine singular object.",
+          "ex": "Dammi questa qui, per favore.",
+          "exEn": "Give me this one here, please.",
+          "blank": "questa",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "demonstratives-questo-quello.p1",
+          "fr": "Vedi ___ ponte laggiù?",
+          "en": "quel",
+          "ex": "Vedi quel ponte laggiù?",
+          "exEn": "Can you see that bridge over there?",
+          "options": [
+            "quello",
+            "quella",
+            "quegli"
+          ],
+          "mode": "recognition",
+          "ask": "For “Can you see that bridge over there?” choose the missing Italian: Vedi ___ ponte laggiù?"
+        },
+        {
+          "id": "demonstratives-questo-quello.p2",
+          "fr": "Di chi sono ___ zaini laggiù?",
+          "en": "quegli",
+          "ex": "Di chi sono quegli zaini laggiù?",
+          "exEn": "Whose are those backpacks over there?",
+          "options": [
+            "quei",
+            "quello",
+            "quelle"
+          ],
+          "mode": "recognition",
+          "ask": "For “Whose are those backpacks over there?” choose the missing Italian: Di chi sono ___ zaini laggiù?"
+        },
+        {
+          "id": "demonstratives-questo-quello.p3",
+          "fr": "Sono liberi ___ posti in fondo?",
+          "en": "quei",
+          "ex": "Sono liberi quei posti in fondo?",
+          "exEn": "Are those seats at the back free?",
+          "options": [
+            "quegli",
+            "quella",
+            "quel"
+          ],
+          "mode": "recognition",
+          "ask": "For “Are those seats at the back free?” choose the missing Italian: Sono liberi ___ posti in fondo?"
+        }
+      ]
+    },
+    {
+      "id": "comparatives-superlatives",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Compare two people or things with più or meno and di. Use che between contrasted qualities or actions. Add -issimo for a very high degree. Distinguish migliore, describing a thing, from meglio, describing how an action goes.",
+        "examples": [
+          {
+            "fr": "Marta è più alta di suo fratello.",
+            "en": "Marta is taller than her brother.",
+            "note": "Di introduces the second person in the comparison."
+          },
+          {
+            "fr": "È più facile ascoltare che parlare.",
+            "en": "It's easier to listen than to speak.",
+            "note": "Che joins two infinitives."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Oggi leggo meglio di ieri.",
+            "en": "I read better today than yesterday.",
+            "note": "Meglio describes how I read."
+          }
+        ],
+        "commonMistake": "Choose the form that fits the job. Questo pane è migliore describes bread, while oggi scrivo meglio describes writing."
+      },
+      "items": [
+        {
+          "id": "comparatives-superlatives.1",
+          "fr": "Marta è più alta di suo fratello.",
+          "en": "Marta is taller than her brother.",
+          "note": "Di introduces the second person in the comparison.",
+          "ex": "Marta è più alta di suo fratello.",
+          "exEn": "Marta is taller than her brother.",
+          "blank": "di",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.2",
+          "fr": "È più facile ascoltare che parlare.",
+          "en": "It's easier to listen than to speak.",
+          "note": "Che joins two infinitives.",
+          "ex": "È più facile ascoltare che parlare.",
+          "exEn": "It's easier to listen than to speak.",
+          "blank": "che",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.3",
+          "fr": "Oggi leggo meglio di ieri.",
+          "en": "I read better today than yesterday.",
+          "note": "Meglio describes how I read.",
+          "ex": "Oggi leggo meglio di ieri.",
+          "exEn": "I read better today than yesterday.",
+          "blank": "meglio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.4",
+          "fr": "Questo è il vestito meno caro del negozio.",
+          "en": "This is the least expensive dress in the shop.",
+          "note": "Il ... meno compares it to the whole group.",
+          "ex": "Questo è il vestito meno caro del negozio.",
+          "exEn": "This is the least expensive dress in the shop.",
+          "blank": "meno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.5",
+          "fr": "Il film è stato lunghissimo.",
+          "en": "The film was extremely long.",
+          "note": "-issimo intensifies lungo.",
+          "ex": "Il film è stato lunghissimo.",
+          "exEn": "The film was extremely long.",
+          "blank": "lunghissimo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.6",
+          "fr": "Il tuo pane è migliore del mio.",
+          "en": "Your bread is better than mine.",
+          "note": "Migliore is an adjective here.",
+          "ex": "Il tuo pane è migliore del mio.",
+          "exEn": "Your bread is better than mine.",
+          "blank": "migliore",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.7",
+          "fr": "La seconda prova è andata peggio.",
+          "en": "The second test went worse.",
+          "note": "Peggio describes how it went.",
+          "ex": "La seconda prova è andata peggio.",
+          "exEn": "The second test went worse.",
+          "blank": "peggio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.8",
+          "fr": "Sara è alta quanto Anna.",
+          "en": "Sara is as tall as Anna.",
+          "note": "Quanto can introduce an equal comparison.",
+          "ex": "Sara è alta quanto Anna.",
+          "exEn": "Sara is as tall as Anna.",
+          "blank": "quanto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.9",
+          "fr": "Questa è la stanza più luminosa della casa.",
+          "en": "This is the brightest room in the house.",
+          "note": "La ... più compares one room with all the others.",
+          "ex": "Questa è la stanza più luminosa della casa.",
+          "exEn": "This is the brightest room in the house.",
+          "blank": "più",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "comparatives-superlatives.10",
+          "fr": "Il tempo oggi è peggiore di ieri.",
+          "en": "The weather today is worse than yesterday.",
+          "note": "Peggiore describes il tempo.",
+          "ex": "Il tempo oggi è peggiore di ieri.",
+          "exEn": "The weather today is worse than yesterday.",
+          "blank": "peggiore",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "comparatives-superlatives.p1",
+          "fr": "È più facile ascoltare ___ parlare.",
+          "en": "che",
+          "ex": "È più facile ascoltare che parlare.",
+          "exEn": "It's easier to listen than to speak.",
+          "options": [
+            "di",
+            "del",
+            "da"
+          ],
+          "mode": "recognition",
+          "ask": "For “It's easier to listen than to speak.” choose the missing Italian: È più facile ascoltare ___ parlare."
+        },
+        {
+          "id": "comparatives-superlatives.p2",
+          "fr": "Oggi leggo ___ di ieri.",
+          "en": "meglio",
+          "ex": "Oggi leggo meglio di ieri.",
+          "exEn": "I read better today than yesterday.",
+          "options": [
+            "migliore",
+            "migliori",
+            "miglior"
+          ],
+          "mode": "recognition",
+          "ask": "For “I read better today than yesterday.” choose the missing Italian: Oggi leggo ___ di ieri."
+        },
+        {
+          "id": "comparatives-superlatives.p3",
+          "fr": "Il tuo pane è ___ del mio.",
+          "en": "migliore",
+          "ex": "Il tuo pane è migliore del mio.",
+          "exEn": "Your bread is better than mine.",
+          "options": [
+            "meglio",
+            "bene",
+            "benissimo"
+          ],
+          "mode": "recognition",
+          "ask": "For “Your bread is better than mine.” choose the missing Italian: Il tuo pane è ___ del mio."
+        }
+      ]
+    },
+    {
+      "id": "ci-locative",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use ci to refer to a place already mentioned. Put it before the finite verb or attach it to an infinitive, as in andarci. When it means there, ci is independent of who performs the action.",
+        "examples": [
+          {
+            "fr": "Vai al mercato? Sì, ci vado a piedi.",
+            "en": "Are you going to the market? Yes, I'm walking there.",
+            "note": "Ci refers to al mercato."
+          },
+          {
+            "fr": "Conosci Padova? Ci abito da poco.",
+            "en": "Do you know Padua? I've been living there a short time.",
+            "note": "Ci refers to Padova."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Paola ci invita a pranzo.",
+            "en": "Paola invites us to lunch.",
+            "note": "Here ci means us."
+          }
+        ],
+        "commonMistake": "Ci can also mean us. Use the question or the earlier place name to tell whether a sentence is about people or a place."
+      },
+      "items": [
+        {
+          "id": "ci-locative.1",
+          "fr": "Vai al mercato? Sì, ci vado a piedi.",
+          "en": "Are you going to the market? Yes, I'm walking there.",
+          "note": "Ci refers to al mercato.",
+          "ex": "Vai al mercato? Sì, ci vado a piedi.",
+          "exEn": "Are you going to the market? Yes, I'm walking there.",
+          "blank": "ci vado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ci-locative.2",
+          "fr": "Conosci Padova? Ci abito da poco.",
+          "en": "Do you know Padua? I've been living there a short time.",
+          "note": "Ci refers to Padova.",
+          "ex": "Conosci Padova? Ci abito da poco.",
+          "exEn": "Do you know Padua? I've been living there a short time.",
+          "blank": "Ci abito",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ci-locative.3",
+          "fr": "Paola ci invita a pranzo.",
+          "en": "Paola invites us to lunch.",
+          "note": "Here ci means us.",
+          "ex": "Paola ci invita a pranzo.",
+          "exEn": "Paola invites us to lunch.",
+          "blank": "ci invita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ci-locative.4",
+          "fr": "Andate in biblioteca? Ci andiamo dopo pranzo.",
+          "en": "Are you all going to the library? We're going there after lunch.",
+          "note": "The speakers keep ci when the verb is plural.",
+          "ex": "Andate in biblioteca? Ci andiamo dopo pranzo.",
+          "exEn": "Are you all going to the library? We're going there after lunch.",
+          "blank": "Ci andiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ci-locative.5",
+          "fr": "A Roma voglio tornarci presto.",
+          "en": "I want to go back to Rome soon.",
+          "note": "Ci attaches to tornare.",
+          "ex": "A Roma voglio tornarci presto.",
+          "exEn": "I want to go back to Rome soon.",
+          "blank": "tornarci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ci-locative.6",
+          "fr": "Quella città è bella. Non ci sono mai stato.",
+          "en": "That city is beautiful. I've never been there.",
+          "note": "Ci comes before the auxiliary.",
+          "ex": "Quella città è bella. Non ci sono mai stato.",
+          "exEn": "That city is beautiful. I've never been there.",
+          "blank": "ci sono mai stato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ci-locative.7",
+          "fr": "Il parco è vicino. Possiamo andarci ora.",
+          "en": "The park is nearby. We can go there now.",
+          "note": "Attach ci to andare.",
+          "ex": "Il parco è vicino. Possiamo andarci ora.",
+          "exEn": "The park is nearby. We can go there now.",
+          "blank": "andarci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ci-locative.8",
+          "fr": "A teatro ci vanno anche i miei amici.",
+          "en": "My friends go to the theatre too.",
+          "note": "Ci picks up the place at the start.",
+          "ex": "A teatro ci vanno anche i miei amici.",
+          "exEn": "My friends go to the theatre too.",
+          "blank": "ci vanno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ci-locative.9",
+          "fr": "Il corso è in centro. Come ci arrivo?",
+          "en": "The class is downtown. How do I get there?",
+          "note": "Ci refers to the destination.",
+          "ex": "Il corso è in centro. Come ci arrivo?",
+          "exEn": "The class is downtown. How do I get there?",
+          "blank": "ci arrivo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ci-locative.10",
+          "fr": "A casa sua ci siamo rimasti due giorni.",
+          "en": "We stayed at his place for two days.",
+          "note": "Ci locates the stay.",
+          "ex": "A casa sua ci siamo rimasti due giorni.",
+          "exEn": "We stayed at his place for two days.",
+          "blank": "ci siamo rimasti",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "ci-locative.p1",
+          "fr": "Conosci Bari? Ci lavoro.",
+          "en": "in Bari",
+          "ex": "Conosci Bari? Ci lavoro.",
+          "exEn": "Do you know Bari? I work there.",
+          "options": [
+            "with my colleagues",
+            "us",
+            "today"
+          ],
+          "mode": "recognition",
+          "ask": "In Conosci Bari? Ci lavoro, what does ci refer to?"
+        },
+        {
+          "id": "ci-locative.p2",
+          "fr": "Il medico ci ascolta.",
+          "en": "us",
+          "ex": "Il medico ci ascolta.",
+          "exEn": "The doctor listens to us.",
+          "options": [
+            "at the clinic",
+            "there",
+            "to the clinic"
+          ],
+          "mode": "recognition",
+          "ask": "In Il medico ci ascolta, what does ci mean?"
+        },
+        {
+          "id": "ci-locative.p3",
+          "fr": "Il parco è vicino. Possiamo ___ ora.",
+          "en": "andarci",
+          "ex": "Il parco è vicino. Possiamo andarci ora.",
+          "exEn": "The park is nearby. We can go there now.",
+          "options": [
+            "andarli",
+            "andarla",
+            "andarne"
+          ],
+          "mode": "recognition",
+          "ask": "For “The park is nearby. We can go there now.” choose the missing Italian: Il parco è vicino. Possiamo ___ ora."
+        }
+      ]
+    },
+    {
+      "id": "ne-partitive",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "When the noun is already clear, ne can stand for some of it or a counted number of them. Keep the amount if it matters. In a past example such as ne ho comprate due, the participle agrees with the counted feminine items.",
+        "examples": [
+          {
+            "fr": "Vuoi del tè? Ne prendo poco.",
+            "en": "Would you like some tea? I'll have a little.",
+            "note": "Ne stands for some tea."
+          },
+          {
+            "fr": "Quante pere hai? Ne ho tre.",
+            "en": "How many pears do you have? I have three of them.",
+            "note": "Tre gives the number."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "I tuoi guanti? Li prendo tutti.",
+            "en": "Your gloves? I'll take all of them.",
+            "note": "Li refers directly to the whole set."
+          }
+        ],
+        "commonMistake": "In the answer to Quante mele?, say Ne prendo due. The quantity due stays even though you are leaving out the noun mele."
+      },
+      "items": [
+        {
+          "id": "ne-partitive.1",
+          "fr": "Vuoi del tè? Ne prendo poco.",
+          "en": "Would you like some tea? I'll have a little.",
+          "note": "Ne stands for some tea.",
+          "ex": "Vuoi del tè? Ne prendo poco.",
+          "exEn": "Would you like some tea? I'll have a little.",
+          "blank": "Ne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ne-partitive.2",
+          "fr": "Quante pere hai? Ne ho tre.",
+          "en": "How many pears do you have? I have three of them.",
+          "note": "Tre gives the number.",
+          "ex": "Quante pere hai? Ne ho tre.",
+          "exEn": "How many pears do you have? I have three of them.",
+          "blank": "Ne ho tre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ne-partitive.3",
+          "fr": "I tuoi guanti? Li prendo tutti.",
+          "en": "Your gloves? I'll take all of them.",
+          "note": "Li refers directly to the whole set.",
+          "ex": "I tuoi guanti? Li prendo tutti.",
+          "exEn": "Your gloves? I'll take all of them.",
+          "blank": "Li prendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ne-partitive.4",
+          "fr": "Hai delle penne? Ne vorrei una blu.",
+          "en": "Do you have any pens? I'd like a blue one.",
+          "note": "Una preserves the number after ne.",
+          "ex": "Hai delle penne? Ne vorrei una blu.",
+          "exEn": "Do you have any pens? I'd like a blue one.",
+          "blank": "Ne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ne-partitive.5",
+          "fr": "Le pesche? Ne ho comprate quattro.",
+          "en": "The peaches? I bought four of them.",
+          "note": "The counted peaches are feminine plural.",
+          "ex": "Le pesche? Ne ho comprate quattro.",
+          "exEn": "The peaches? I bought four of them.",
+          "blank": "comprate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ne-partitive.6",
+          "fr": "Di biscotti ne ho mangiati due.",
+          "en": "Speaking of biscuits, I ate two of them.",
+          "note": "The counted biscuits are masculine plural.",
+          "ex": "Di biscotti ne ho mangiati due.",
+          "exEn": "Speaking of biscuits, I ate two of them.",
+          "blank": "mangiati",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ne-partitive.7",
+          "fr": "Quanto latte usi? Ne uso un litro.",
+          "en": "How much milk do you use? I use a litre of it.",
+          "note": "A measured amount follows the verb.",
+          "ex": "Quanto latte usi? Ne uso un litro.",
+          "exEn": "How much milk do you use? I use a litre of it.",
+          "blank": "Ne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ne-partitive.8",
+          "fr": "Ci sono posti liberi? Ne vedo due.",
+          "en": "Are there free seats? I can see two of them.",
+          "note": "Two seats are part of a larger set.",
+          "ex": "Ci sono posti liberi? Ne vedo due.",
+          "exEn": "Are there free seats? I can see two of them.",
+          "blank": "Ne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ne-partitive.9",
+          "fr": "Vuoi altre olive? Non ne voglio più.",
+          "en": "Do you want more olives? I don't want any more.",
+          "note": "Ne refers back to the olives.",
+          "ex": "Vuoi altre olive? Non ne voglio più.",
+          "exEn": "Do you want more olives? I don't want any more.",
+          "blank": "ne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ne-partitive.10",
+          "fr": "Quanti biglietti servono? Dobbiamo prenderne tre.",
+          "en": "How many tickets are needed? We have to get three.",
+          "note": "Ne attaches to an infinitive.",
+          "ex": "Quanti biglietti servono? Dobbiamo prenderne tre.",
+          "exEn": "How many tickets are needed? We have to get three.",
+          "blank": "prenderne",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "ne-partitive.p1",
+          "fr": "Vuoi del tè? ___ prendo poco.",
+          "en": "Ne",
+          "ex": "Vuoi del tè? Ne prendo poco.",
+          "exEn": "Would you like some tea? I'll have a little.",
+          "options": [
+            "Lo",
+            "Li",
+            "Le"
+          ],
+          "mode": "recognition",
+          "ask": "For “Would you like some tea? I'll have a little.” choose the missing Italian: Vuoi del tè? ___ prendo poco."
+        },
+        {
+          "id": "ne-partitive.p2",
+          "fr": "Le pesche? Ne ho ___ quattro.",
+          "en": "comprate",
+          "ex": "Le pesche? Ne ho comprate quattro.",
+          "exEn": "The peaches? I bought four of them.",
+          "options": [
+            "comprato",
+            "comprati",
+            "comprata"
+          ],
+          "mode": "recognition",
+          "ask": "For “The peaches? I bought four of them.” choose the missing Italian: Le pesche? Ne ho ___ quattro."
+        },
+        {
+          "id": "ne-partitive.p3",
+          "fr": "Di biscotti ne ho ___ due.",
+          "en": "mangiati",
+          "ex": "Di biscotti ne ho mangiati due.",
+          "exEn": "Speaking of biscuits, I ate two of them.",
+          "options": [
+            "mangiate",
+            "mangiata",
+            "mangiato"
+          ],
+          "mode": "recognition",
+          "ask": "For “Speaking of biscuits, I ate two of them.” choose the missing Italian: Di biscotti ne ho ___ due."
+        }
+      ]
+    },
+    {
+      "id": "time-duration-da-fa-per",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use the present with da for an activity that started earlier and continues now. Put fa after a length of time for “ago”. Use per with a duration, including the length of a completed stay.",
+        "examples": [
+          {
+            "fr": "Studio qui da due mesi.",
+            "en": "I've been studying here for two months.",
+            "note": "The studying continues."
+          },
+          {
+            "fr": "Ho cominciato due mesi fa.",
+            "en": "I began two months ago.",
+            "note": "Fa follows the length of time."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sono rimasta lì per una notte.",
+            "en": "I stayed there for one night.",
+            "note": "Per measures a completed stay."
+          }
+        ],
+        "commonMistake": "Vivo qui da un anno describes your current home. Ho vissuto lì per un anno can describe a stay that ended."
+      },
+      "items": [
+        {
+          "id": "time-duration-da-fa-per.1",
+          "fr": "Studio qui da due mesi.",
+          "en": "I've been studying here for two months.",
+          "note": "The studying continues.",
+          "ex": "Studio qui da due mesi.",
+          "exEn": "I've been studying here for two months.",
+          "blank": "da",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-duration-da-fa-per.2",
+          "fr": "Ho cominciato due mesi fa.",
+          "en": "I began two months ago.",
+          "note": "Fa follows the length of time.",
+          "ex": "Ho cominciato due mesi fa.",
+          "exEn": "I began two months ago.",
+          "blank": "fa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-duration-da-fa-per.3",
+          "fr": "Sono rimasta lì per una notte.",
+          "en": "I stayed there for one night.",
+          "note": "Per measures a completed stay.",
+          "ex": "Sono rimasta lì per una notte.",
+          "exEn": "I stayed there for one night.",
+          "blank": "per",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-duration-da-fa-per.4",
+          "fr": "Lavori qui da gennaio?",
+          "en": "Have you been working here since January?",
+          "note": "Da can introduce a starting date.",
+          "ex": "Lavori qui da gennaio?",
+          "exEn": "Have you been working here since January?",
+          "blank": "da",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-duration-da-fa-per.5",
+          "fr": "Ho visto Luca cinque minuti fa.",
+          "en": "I saw Luca five minutes ago.",
+          "note": "The meeting was before now.",
+          "ex": "Ho visto Luca cinque minuti fa.",
+          "exEn": "I saw Luca five minutes ago.",
+          "blank": "fa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-duration-da-fa-per.6",
+          "fr": "Abbiamo parlato per un’ora intera.",
+          "en": "We spoke for a whole hour.",
+          "note": "The duration was a whole hour.",
+          "ex": "Abbiamo parlato per un’ora intera.",
+          "exEn": "We spoke for a whole hour.",
+          "blank": "per",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-duration-da-fa-per.7",
+          "fr": "Non piove da tre settimane.",
+          "en": "It hasn't rained for three weeks.",
+          "note": "A continuing absence also takes da.",
+          "ex": "Non piove da tre settimane.",
+          "exEn": "It hasn't rained for three weeks.",
+          "blank": "da",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-duration-da-fa-per.8",
+          "fr": "Il treno è passato poco fa.",
+          "en": "The train went by a little while ago.",
+          "note": "Poco fa places an event in the recent past.",
+          "ex": "Il treno è passato poco fa.",
+          "exEn": "The train went by a little while ago.",
+          "blank": "fa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-duration-da-fa-per.9",
+          "fr": "Aspetto l’autobus da mezz’ora.",
+          "en": "I've been waiting for the bus for half an hour.",
+          "note": "Use a present verb for an ongoing wait.",
+          "ex": "Aspetto l’autobus da mezz’ora.",
+          "exEn": "I've been waiting for the bus for half an hour.",
+          "blank": "da",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-duration-da-fa-per.10",
+          "fr": "È stata in Italia per sei mesi e poi è tornata.",
+          "en": "She was in Italy for six months and then went back.",
+          "note": "The final return closes the stay.",
+          "ex": "È stata in Italia per sei mesi e poi è tornata.",
+          "exEn": "She was in Italy for six months and then went back.",
+          "blank": "per",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "time-duration-da-fa-per.p1",
+          "fr": "Studio qui ___ due mesi.",
+          "en": "da",
+          "ex": "Studio qui da due mesi.",
+          "exEn": "I've been studying here for two months.",
+          "options": [
+            "fa",
+            "fra",
+            "su"
+          ],
+          "mode": "recognition",
+          "ask": "For “I've been studying here for two months.” choose the missing Italian: Studio qui ___ due mesi."
+        },
+        {
+          "id": "time-duration-da-fa-per.p2",
+          "fr": "Ho visto Luca cinque minuti ___.",
+          "en": "fa",
+          "ex": "Ho visto Luca cinque minuti fa.",
+          "exEn": "I saw Luca five minutes ago.",
+          "options": [
+            "da",
+            "per",
+            "fra"
+          ],
+          "mode": "recognition",
+          "ask": "For “I saw Luca five minutes ago.” choose the missing Italian: Ho visto Luca cinque minuti ___."
+        },
+        {
+          "id": "time-duration-da-fa-per.p3",
+          "fr": "Non piove ___ tre settimane.",
+          "en": "da",
+          "ex": "Non piove da tre settimane.",
+          "exEn": "It hasn't rained for three weeks.",
+          "options": [
+            "fa",
+            "a",
+            "di"
+          ],
+          "mode": "recognition",
+          "ask": "For “It hasn't rained for three weeks.” choose the missing Italian: Non piove ___ tre settimane."
+        }
+      ]
+    },
+    {
+      "id": "irregular-noun-gender-and-plural",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Learn some common nouns with their articles and plural forms. A final -a can be masculine, as in il problema. La mano becomes le mani. Some masculine singular nouns have feminine plurals in -a.",
+        "examples": [
+          {
+            "fr": "Abbiamo un problema serio.",
+            "en": "We have a serious problem.",
+            "note": "Problema is masculine despite ending in -a."
+          },
+          {
+            "fr": "Alza le mani lentamente.",
+            "en": "Raise your hands slowly.",
+            "note": "Mano is feminine and has the plural mani."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vorrei due uova sode.",
+            "en": "I'd like two hard-boiled eggs.",
+            "note": "Un uovo has the feminine plural le uova."
+          }
+        ],
+        "commonMistake": "Do not rely on the last letter of a noun alone. Say un problema serio and due problemi seri."
+      },
+      "items": [
+        {
+          "id": "irregular-noun-gender-and-plural.1",
+          "fr": "Abbiamo un problema serio.",
+          "en": "We have a serious problem.",
+          "note": "Problema is masculine despite ending in -a.",
+          "ex": "Abbiamo un problema serio.",
+          "exEn": "We have a serious problem.",
+          "blank": "problema",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-noun-gender-and-plural.2",
+          "fr": "Alza le mani lentamente.",
+          "en": "Raise your hands slowly.",
+          "note": "Mano is feminine and has the plural mani.",
+          "ex": "Alza le mani lentamente.",
+          "exEn": "Raise your hands slowly.",
+          "blank": "le mani",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-noun-gender-and-plural.3",
+          "fr": "Vorrei due uova sode.",
+          "en": "I'd like two hard-boiled eggs.",
+          "note": "Un uovo has the feminine plural le uova.",
+          "ex": "Vorrei due uova sode.",
+          "exEn": "I'd like two hard-boiled eggs.",
+          "blank": "uova",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-noun-gender-and-plural.4",
+          "fr": "In questa foto ci sono tre uomini.",
+          "en": "There are three men in this photo.",
+          "note": "Uomo has an irregular plural.",
+          "ex": "In questa foto ci sono tre uomini.",
+          "exEn": "There are three men in this photo.",
+          "blank": "uomini",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-noun-gender-and-plural.5",
+          "fr": "La foto mostra due braccia aperte.",
+          "en": "The photo shows two outstretched arms.",
+          "note": "Use braccia for human arms.",
+          "ex": "La foto mostra due braccia aperte.",
+          "exEn": "The photo shows two outstretched arms.",
+          "blank": "braccia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-noun-gender-and-plural.6",
+          "fr": "Tiene le dita sul libro.",
+          "en": "She keeps her fingers on the book.",
+          "note": "Dito has the feminine plural dita.",
+          "ex": "Tiene le dita sul libro.",
+          "exEn": "She keeps her fingers on the book.",
+          "blank": "dita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-noun-gender-and-plural.7",
+          "fr": "Mi fanno male le ginocchia.",
+          "en": "My knees hurt.",
+          "note": "Ginocchia is a common plural for human knees.",
+          "ex": "Mi fanno male le ginocchia.",
+          "exEn": "My knees hurt.",
+          "blank": "ginocchia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-noun-gender-and-plural.8",
+          "fr": "Sono vecchie radio di famiglia.",
+          "en": "They are old family radios.",
+          "note": "Feminine radio stays the same in the plural.",
+          "ex": "Sono vecchie radio di famiglia.",
+          "exEn": "They are old family radios.",
+          "blank": "radio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-noun-gender-and-plural.9",
+          "fr": "Le farmacie sono già chiuse.",
+          "en": "The pharmacies are already closed.",
+          "note": "Here -cia keeps the i in the plural.",
+          "ex": "Le farmacie sono già chiuse.",
+          "exEn": "The pharmacies are already closed.",
+          "blank": "farmacie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-noun-gender-and-plural.10",
+          "fr": "I viaggi in treno mi piacciono.",
+          "en": "I like train journeys.",
+          "note": "Viaggio has a plural with one final i.",
+          "ex": "I viaggi in treno mi piacciono.",
+          "exEn": "I like train journeys.",
+          "blank": "viaggi",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "irregular-noun-gender-and-plural.p1",
+          "fr": "Vorrei due ___ sode.",
+          "en": "uova",
+          "ex": "Vorrei due uova sode.",
+          "exEn": "I'd like two hard-boiled eggs.",
+          "options": [
+            "uovi",
+            "uovo",
+            "uove"
+          ],
+          "mode": "recognition",
+          "ask": "For “I'd like two hard-boiled eggs.” choose the missing Italian: Vorrei due ___ sode."
+        },
+        {
+          "id": "irregular-noun-gender-and-plural.p2",
+          "fr": "In questa foto ci sono tre ___.",
+          "en": "uomini",
+          "ex": "In questa foto ci sono tre uomini.",
+          "exEn": "There are three men in this photo.",
+          "options": [
+            "uomos",
+            "uomo",
+            "uomine"
+          ],
+          "mode": "recognition",
+          "ask": "For “There are three men in this photo.” choose the missing Italian: In questa foto ci sono tre ___."
+        },
+        {
+          "id": "irregular-noun-gender-and-plural.p3",
+          "fr": "Tiene le ___ sul libro.",
+          "en": "dita",
+          "ex": "Tiene le dita sul libro.",
+          "exEn": "She keeps her fingers on the book.",
+          "options": [
+            "dito",
+            "ditas",
+            "ditì"
+          ],
+          "mode": "recognition",
+          "ask": "For “She keeps her fingers on the book.” choose the missing Italian: Tiene le ___ sul libro."
+        }
+      ]
+    },
+    {
+      "id": "necessity-bisogna-ci-vuole",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use bisogna or è necessario before an infinitive for a general necessity. With ci vuole or ci vogliono, the thing or time needed determines the number. For a person's own need, use avere bisogno di.",
+        "examples": [
+          {
+            "fr": "Per entrare bisogna suonare.",
+            "en": "To enter, you need to ring the bell.",
+            "note": "Bisogna introduces the action."
+          },
+          {
+            "fr": "Per la torta ci vuole un uovo.",
+            "en": "The cake needs one egg.",
+            "note": "One egg takes vuole."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Per la crema ci vogliono tre uova.",
+            "en": "The cream needs three eggs.",
+            "note": "Three eggs take vogliono."
+          }
+        ],
+        "commonMistake": "Two hours is plural even though it is one stretch of time. Say ci vogliono due ore but ci vuole un minuto."
+      },
+      "items": [
+        {
+          "id": "necessity-bisogna-ci-vuole.1",
+          "fr": "Per entrare bisogna suonare.",
+          "en": "To enter, you need to ring the bell.",
+          "note": "Bisogna introduces the action.",
+          "ex": "Per entrare bisogna suonare.",
+          "exEn": "To enter, you need to ring the bell.",
+          "blank": "bisogna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "necessity-bisogna-ci-vuole.2",
+          "fr": "Per la torta ci vuole un uovo.",
+          "en": "The cake needs one egg.",
+          "note": "One egg takes vuole.",
+          "ex": "Per la torta ci vuole un uovo.",
+          "exEn": "The cake needs one egg.",
+          "blank": "ci vuole",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "necessity-bisogna-ci-vuole.3",
+          "fr": "Per la crema ci vogliono tre uova.",
+          "en": "The cream needs three eggs.",
+          "note": "Three eggs take vogliono.",
+          "ex": "Per la crema ci vogliono tre uova.",
+          "exEn": "The cream needs three eggs.",
+          "blank": "ci vogliono",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "necessity-bisogna-ci-vuole.4",
+          "fr": "Ho bisogno di una sedia.",
+          "en": "I need a chair.",
+          "note": "Avere bisogno takes di.",
+          "ex": "Ho bisogno di una sedia.",
+          "exEn": "I need a chair.",
+          "blank": "bisogno di",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "necessity-bisogna-ci-vuole.5",
+          "fr": "Per arrivare in centro ci vogliono venti minuti.",
+          "en": "It takes twenty minutes to get downtown.",
+          "note": "The unit of time is plural.",
+          "ex": "Per arrivare in centro ci vogliono venti minuti.",
+          "exEn": "It takes twenty minutes to get downtown.",
+          "blank": "ci vogliono",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "necessity-bisogna-ci-vuole.6",
+          "fr": "Qui è necessario aspettare fuori.",
+          "en": "Here it is necessary to wait outside.",
+          "note": "The infinitive tells you what is necessary.",
+          "ex": "Qui è necessario aspettare fuori.",
+          "exEn": "Here it is necessary to wait outside.",
+          "blank": "è necessario",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "necessity-bisogna-ci-vuole.7",
+          "fr": "Per questa foto ci vuole più luce.",
+          "en": "This photo needs more light.",
+          "note": "Luce is singular.",
+          "ex": "Per questa foto ci vuole più luce.",
+          "exEn": "This photo needs more light.",
+          "blank": "ci vuole",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "necessity-bisogna-ci-vuole.8",
+          "fr": "Domani devo parlare con il medico.",
+          "en": "I have to speak to the doctor tomorrow.",
+          "note": "Dovere names who must act.",
+          "ex": "Domani devo parlare con il medico.",
+          "exEn": "I have to speak to the doctor tomorrow.",
+          "blank": "devo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "necessity-bisogna-ci-vuole.9",
+          "fr": "Avete bisogno di aiuto con le borse?",
+          "en": "Do you all need help with the bags?",
+          "note": "The people needing help are the subject.",
+          "ex": "Avete bisogno di aiuto con le borse?",
+          "exEn": "Do you all need help with the bags?",
+          "blank": "bisogno di",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "necessity-bisogna-ci-vuole.10",
+          "fr": "Per fare la tessera bisogna portare una foto.",
+          "en": "To get the card you need to bring a photo.",
+          "note": "The instruction applies generally.",
+          "ex": "Per fare la tessera bisogna portare una foto.",
+          "exEn": "To get the card you need to bring a photo.",
+          "blank": "bisogna",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "necessity-bisogna-ci-vuole.p1",
+          "fr": "Per la torta ___ un uovo.",
+          "en": "ci vuole",
+          "ex": "Per la torta ci vuole un uovo.",
+          "exEn": "The cake needs one egg.",
+          "options": [
+            "ci vogliono",
+            "bisognano",
+            "ci volere"
+          ],
+          "mode": "recognition",
+          "ask": "For “The cake needs one egg.” choose the missing Italian: Per la torta ___ un uovo."
+        },
+        {
+          "id": "necessity-bisogna-ci-vuole.p2",
+          "fr": "Per la crema ___ tre uova.",
+          "en": "ci vogliono",
+          "ex": "Per la crema ci vogliono tre uova.",
+          "exEn": "The cream needs three eggs.",
+          "options": [
+            "ci vuole",
+            "bisogna che",
+            "è necessario che"
+          ],
+          "mode": "recognition",
+          "ask": "For “The cream needs three eggs.” choose the missing Italian: Per la crema ___ tre uova."
+        },
+        {
+          "id": "necessity-bisogna-ci-vuole.p3",
+          "fr": "Ho ___ una sedia.",
+          "en": "bisogno di",
+          "ex": "Ho bisogno di una sedia.",
+          "exEn": "I need a chair.",
+          "options": [
+            "bisogno a",
+            "bisogniamo",
+            "bisogno per"
+          ],
+          "mode": "recognition",
+          "ask": "For “I need a chair.” choose the missing Italian: Ho ___ una sedia."
+        }
+      ]
+    },
+    {
+      "id": "subject-position-and-word-order",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "A neutral Italian clause often follows subject, verb, object. A newly introduced subject can follow a verb, especially when someone arrives or something happens. Yes-or-no questions can keep the statement's order.",
+        "examples": [
+          {
+            "fr": "È arrivato il postino.",
+            "en": "The postman has arrived.",
+            "note": "The new arrival follows the verb."
+          },
+          {
+            "fr": "Marta legge il giornale ogni mattina.",
+            "en": "Marta reads the newspaper every morning.",
+            "note": "Marta acts on the newspaper."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "È arrivata mia sorella, non mio padre.",
+            "en": "My sister arrived, not my father.",
+            "note": "The subject comes last to identify which person."
+          }
+        ],
+        "commonMistake": "A noun after a verb is not automatically its object. In È arrivato il medico, il medico is the person who arrived."
+      },
+      "items": [
+        {
+          "id": "subject-position-and-word-order.1",
+          "fr": "È arrivato il postino.",
+          "en": "The postman has arrived.",
+          "note": "The new arrival follows the verb.",
+          "ex": "È arrivato il postino.",
+          "exEn": "The postman has arrived.",
+          "blank": "È arrivato il postino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-position-and-word-order.2",
+          "fr": "Marta legge il giornale ogni mattina.",
+          "en": "Marta reads the newspaper every morning.",
+          "note": "Marta acts on the newspaper.",
+          "ex": "Marta legge il giornale ogni mattina.",
+          "exEn": "Marta reads the newspaper every morning.",
+          "blank": "Marta legge il giornale",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-position-and-word-order.3",
+          "fr": "È arrivata mia sorella, non mio padre.",
+          "en": "My sister arrived, not my father.",
+          "note": "The subject comes last to identify which person.",
+          "ex": "È arrivata mia sorella, non mio padre.",
+          "exEn": "My sister arrived, not my father.",
+          "blank": "mia sorella",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-position-and-word-order.4",
+          "fr": "Alla fine è successo qualcosa.",
+          "en": "In the end something happened.",
+          "note": "Qualcosa is what happened.",
+          "ex": "Alla fine è successo qualcosa.",
+          "exEn": "In the end something happened.",
+          "blank": "è successo qualcosa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-position-and-word-order.5",
+          "fr": "Paolo chiama Anna tutte le sere.",
+          "en": "Paolo calls Anna every evening.",
+          "note": "Word order distinguishes the caller and the person called.",
+          "ex": "Paolo chiama Anna tutte le sere.",
+          "exEn": "Paolo calls Anna every evening.",
+          "blank": "Paolo chiama Anna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-position-and-word-order.6",
+          "fr": "Sai che Anna chiama Paolo?",
+          "en": "Do you know that Anna calls Paolo?",
+          "note": "The subordinate clause keeps the usual order.",
+          "ex": "Sai che Anna chiama Paolo?",
+          "exEn": "Do you know that Anna calls Paolo?",
+          "blank": "Anna chiama Paolo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-position-and-word-order.7",
+          "fr": "Il treno parte tra poco?",
+          "en": "Does the train leave soon?",
+          "note": "A question does not need a separate auxiliary like English do.",
+          "ex": "Il treno parte tra poco?",
+          "exEn": "Does the train leave soon?",
+          "blank": "Il treno parte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-position-and-word-order.8",
+          "fr": "Sul tavolo manca un piatto.",
+          "en": "One plate is missing from the table.",
+          "note": "The missing plate is the subject.",
+          "ex": "Sul tavolo manca un piatto.",
+          "exEn": "One plate is missing from the table.",
+          "blank": "manca un piatto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-position-and-word-order.9",
+          "fr": "Ha telefonato la maestra poco fa.",
+          "en": "The teacher called a little while ago.",
+          "note": "The caller follows the verb.",
+          "ex": "Ha telefonato la maestra poco fa.",
+          "exEn": "The teacher called a little while ago.",
+          "blank": "la maestra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-position-and-word-order.10",
+          "fr": "Chi paga? Pago io.",
+          "en": "Who's paying? I am.",
+          "note": "The expressed pronoun puts focus on the payer.",
+          "ex": "Chi paga? Pago io.",
+          "exEn": "Who's paying? I am.",
+          "blank": "Pago io",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "subject-position-and-word-order.p1",
+          "fr": "Scegli la risposta.",
+          "en": "la guida",
+          "ex": "È arrivata la guida.",
+          "exEn": "The guide has arrived.",
+          "options": [
+            "a visitor",
+            "no one",
+            "an unnamed object"
+          ],
+          "mode": "recognition",
+          "ask": "In È arrivata la guida, who or what arrived?"
+        },
+        {
+          "id": "subject-position-and-word-order.p2",
+          "fr": "Dico che Paolo saluta Anna.",
+          "en": "Paolo greets Anna.",
+          "ex": "Dico che Paolo saluta Anna.",
+          "exEn": "I say that Paolo greets Anna.",
+          "options": [
+            "Anna greets Paolo.",
+            "They greet me.",
+            "I greet Paolo."
+          ],
+          "mode": "recognition",
+          "ask": "In Dico che Paolo saluta Anna, who greets whom?"
+        },
+        {
+          "id": "subject-position-and-word-order.p3",
+          "fr": "Scegli la risposta.",
+          "en": "Pago io.",
+          "ex": "Pago io.",
+          "exEn": "I'll pay.",
+          "options": [
+            "Paga lui.",
+            "Pagano loro.",
+            "Paghi tu."
+          ],
+          "mode": "recognition",
+          "ask": "Which answer puts focus on the speaker as the person who will pay?"
+        }
+      ]
+    },
+    {
+      "id": "relative-che",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Che can introduce a relative clause describing a noun. It can act as the subject or the direct object of that clause. Italian keeps che even where English can leave “that” out.",
+        "examples": [
+          {
+            "fr": "Ecco il treno che va a Pisa.",
+            "en": "Here's the train that goes to Pisa.",
+            "note": "Che stands for the train as subject of va."
+          },
+          {
+            "fr": "La penna che cerchi è qui.",
+            "en": "The pen you're looking for is here.",
+            "note": "Che stands for the pen as object of cerchi."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Chi è la ragazza che parla con Anna?",
+            "en": "Who is the girl speaking to Anna?",
+            "note": "The girl is doing the speaking."
+          }
+        ],
+        "commonMistake": "In il libro che cerco, libro is the object of cerco. Do not add lo again or omit che."
+      },
+      "items": [
+        {
+          "id": "relative-che.1",
+          "fr": "Ecco il treno che va a Pisa.",
+          "en": "Here's the train that goes to Pisa.",
+          "note": "Che stands for the train as subject of va.",
+          "ex": "Ecco il treno che va a Pisa.",
+          "exEn": "Here's the train that goes to Pisa.",
+          "blank": "che",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-che.2",
+          "fr": "La penna che cerchi è qui.",
+          "en": "The pen you're looking for is here.",
+          "note": "Che stands for the pen as object of cerchi.",
+          "ex": "La penna che cerchi è qui.",
+          "exEn": "The pen you're looking for is here.",
+          "blank": "che",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-che.3",
+          "fr": "Chi è la ragazza che parla con Anna?",
+          "en": "Who is the girl speaking to Anna?",
+          "note": "The girl is doing the speaking.",
+          "ex": "Chi è la ragazza che parla con Anna?",
+          "exEn": "Who is the girl speaking to Anna?",
+          "blank": "che parla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-che.4",
+          "fr": "Mi piace il pane che fa tuo padre.",
+          "en": "I like the bread your father makes.",
+          "note": "Your father makes the bread.",
+          "ex": "Mi piace il pane che fa tuo padre.",
+          "exEn": "I like the bread your father makes.",
+          "blank": "che fa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-che.5",
+          "fr": "Il muro che vedi è nuovo.",
+          "en": "The wall you see is new.",
+          "note": "Keep che before the subject's verb.",
+          "ex": "Il muro che vedi è nuovo.",
+          "exEn": "The wall you see is new.",
+          "blank": "che vedi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-che.6",
+          "fr": "È un gioco che piace ai bambini.",
+          "en": "It's a game the children like.",
+          "note": "With piacere the game is the grammatical subject.",
+          "ex": "È un gioco che piace ai bambini.",
+          "exEn": "It's a game the children like.",
+          "blank": "che piace",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-che.7",
+          "fr": "La mail che ho scritto è breve.",
+          "en": "The email I wrote is short.",
+          "note": "The speaker wrote the email.",
+          "ex": "La mail che ho scritto è breve.",
+          "exEn": "The email I wrote is short.",
+          "blank": "che ho scritto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-che.8",
+          "fr": "Il cane che dorme qui è mio.",
+          "en": "The dog sleeping here is mine.",
+          "note": "Che is the sleeping subject.",
+          "ex": "Il cane che dorme qui è mio.",
+          "exEn": "The dog sleeping here is mine.",
+          "blank": "che dorme",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-che.9",
+          "fr": "Dov’è la borsa che usi per il lavoro?",
+          "en": "Where is the bag you use for work?",
+          "note": "The bag is the object of usi.",
+          "ex": "Dov’è la borsa che usi per il lavoro?",
+          "exEn": "Where is the bag you use for work?",
+          "blank": "che usi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-che.10",
+          "fr": "Ti presento Leo, che vive vicino a noi.",
+          "en": "Let me introduce Leo, who lives near us.",
+          "note": "Che can refer to a person.",
+          "ex": "Ti presento Leo, che vive vicino a noi.",
+          "exEn": "Let me introduce Leo, who lives near us.",
+          "blank": "che vive",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relative-che.p1",
+          "fr": "Vedo il cane che corre.",
+          "en": "running",
+          "ex": "Vedo il cane che corre.",
+          "exEn": "I see the dog that is running.",
+          "options": [
+            "being chased",
+            "being fed",
+            "feeding someone"
+          ],
+          "mode": "recognition",
+          "ask": "In il cane che corre, what is the dog doing?"
+        },
+        {
+          "id": "relative-che.p2",
+          "fr": "Ecco il cane che chiami.",
+          "en": "you",
+          "ex": "Ecco il cane che chiami.",
+          "exEn": "Here's the dog you are calling.",
+          "options": [
+            "the dog",
+            "we",
+            "I"
+          ],
+          "mode": "recognition",
+          "ask": "In il cane che chiami, who is calling?"
+        },
+        {
+          "id": "relative-che.p3",
+          "fr": "La penna ___ cerchi è qui.",
+          "en": "che",
+          "ex": "La penna che cerchi è qui.",
+          "exEn": "The pen you're looking for is here.",
+          "options": [
+            "chi",
+            "come",
+            "dove"
+          ],
+          "mode": "recognition",
+          "ask": "For “The pen you're looking for is here.” choose the missing Italian: La penna ___ cerchi è qui."
+        }
+      ]
+    },
+    {
+      "id": "adverbs-mente-position",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Many adverbs are formed with -mente added to a feminine adjective, as in lenta to lentamente. Common adverbs such as bene have a separate form. In a compound tense, già, ancora, sempre and mai often sit between auxiliary and participle.",
+        "examples": [
+          {
+            "fr": "La guida parla lentamente.",
+            "en": "The guide speaks slowly.",
+            "note": "Add -mente to lenta."
+          },
+          {
+            "fr": "Luca canta bene oggi.",
+            "en": "Luca sings well today.",
+            "note": "Use bene to describe singing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "È una cantante brava.",
+            "en": "She's a good singer.",
+            "note": "Brava is an adjective describing the singer."
+          }
+        ],
+        "commonMistake": "Use bene to describe how someone works. Buono or buona describes a person or thing instead."
+      },
+      "items": [
+        {
+          "id": "adverbs-mente-position.1",
+          "fr": "La guida parla lentamente.",
+          "en": "The guide speaks slowly.",
+          "note": "Add -mente to lenta.",
+          "ex": "La guida parla lentamente.",
+          "exEn": "The guide speaks slowly.",
+          "blank": "lentamente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente-position.2",
+          "fr": "Luca canta bene oggi.",
+          "en": "Luca sings well today.",
+          "note": "Use bene to describe singing.",
+          "ex": "Luca canta bene oggi.",
+          "exEn": "Luca sings well today.",
+          "blank": "bene",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente-position.3",
+          "fr": "È una cantante brava.",
+          "en": "She's a good singer.",
+          "note": "Brava is an adjective describing the singer.",
+          "ex": "È una cantante brava.",
+          "exEn": "She's a good singer.",
+          "blank": "brava",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente-position.4",
+          "fr": "Ho già pagato il conto.",
+          "en": "I've already paid the bill.",
+          "note": "Già sits between ho and pagato.",
+          "ex": "Ho già pagato il conto.",
+          "exEn": "I've already paid the bill.",
+          "blank": "già",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente-position.5",
+          "fr": "Non ho ancora letto la mail.",
+          "en": "I haven't read the email yet.",
+          "note": "Non ... ancora means not yet.",
+          "ex": "Non ho ancora letto la mail.",
+          "exEn": "I haven't read the email yet.",
+          "blank": "ancora",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente-position.6",
+          "fr": "Abbiamo sempre lavorato insieme.",
+          "en": "We've always worked together.",
+          "note": "Sempre appears between the auxiliary and participle.",
+          "ex": "Abbiamo sempre lavorato insieme.",
+          "exEn": "We've always worked together.",
+          "blank": "sempre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente-position.7",
+          "fr": "Non è mai salita su un aereo.",
+          "en": "She has never been on a plane.",
+          "note": "Mai pairs with non here.",
+          "ex": "Non è mai salita su un aereo.",
+          "exEn": "She has never been on a plane.",
+          "blank": "mai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente-position.8",
+          "fr": "Parla chiaramente, per favore.",
+          "en": "Speak clearly, please.",
+          "note": "Chiara becomes chiaramente.",
+          "ex": "Parla chiaramente, per favore.",
+          "exEn": "Speak clearly, please.",
+          "blank": "chiaramente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente-position.9",
+          "fr": "Ho risposto facilmente alla domanda.",
+          "en": "I answered the question easily.",
+          "note": "Facile drops its final e before -mente.",
+          "ex": "Ho risposto facilmente alla domanda.",
+          "exEn": "I answered the question easily.",
+          "blank": "facilmente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente-position.10",
+          "fr": "È andata male la prima volta.",
+          "en": "It went badly the first time.",
+          "note": "Male is an adverb in its own right.",
+          "ex": "È andata male la prima volta.",
+          "exEn": "It went badly the first time.",
+          "blank": "male",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "adverbs-mente-position.p1",
+          "fr": "La guida parla ___.",
+          "en": "lentamente",
+          "ex": "La guida parla lentamente.",
+          "exEn": "The guide speaks slowly.",
+          "options": [
+            "lenta",
+            "lenti",
+            "lente"
+          ],
+          "mode": "recognition",
+          "ask": "For “The guide speaks slowly.” choose the missing Italian: La guida parla ___."
+        },
+        {
+          "id": "adverbs-mente-position.p2",
+          "fr": "Luca canta ___ oggi.",
+          "en": "bene",
+          "ex": "Luca canta bene oggi.",
+          "exEn": "Luca sings well today.",
+          "options": [
+            "buono",
+            "buona",
+            "buone"
+          ],
+          "mode": "recognition",
+          "ask": "For “Luca sings well today.” choose the missing Italian: Luca canta ___ oggi."
+        },
+        {
+          "id": "adverbs-mente-position.p3",
+          "fr": "Non ho ___ letto la mail.",
+          "en": "ancora",
+          "ex": "Non ho ancora letto la mail.",
+          "exEn": "I haven't read the email yet.",
+          "options": [
+            "già ieri",
+            "bene ancora mai",
+            "sempre da ora"
+          ],
+          "mode": "recognition",
+          "ask": "For “I haven't read the email yet.” choose the missing Italian: Non ho ___ letto la mail."
+        }
+      ]
     }
   ]
 }

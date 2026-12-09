@@ -228,3 +228,12 @@ store mode stays off live, caption pulls continue; this session changes neither)
     view files. Lints clean: import, foundation, language, kids safety, privacy manifest; `sync_feed_fixtures --check`
     and `union_registries --check` clean. **Not yet proven:** the views in an Xcode build (macOS run 48391195329 on
     `3bf5355` is queued) and the "Sign in" button on a device. No handover line until the macOS build is green.
+- 2026-12-09 20:30 — **Xcode compile errors in hub code, also on `main` (efee6db). Session 1, please carry these.**
+  The Linux harness does not compile views, so only the macOS screenshot workflow on this branch caught them:
+  1. `NativeClassroomStaffVerification.swift:67,84` (already fixed on integrate as `afb67e9`; cherry-picked here).
+  2. `ContextualCaptureText.swift:56`: "unable to type-check this expression in reasonable time". Fixed in `4c2fed7`
+     by splitting the token flow into typed helpers.
+  3. `ContextualCaptureText.swift:66`: `.gesture(_:including:)` needs a SwiftUI `Gesture`, but `ReaderPhrasePress` is
+     a `UIGestureRecognizerRepresentable`. Fixed in `ca9a426` with a modifier that attaches it only to plain text
+     (the old mask). The compile check of this fix is waiting for a macOS runner (two runs not picked up).
+  `.github/workflows/ios-screenshots.yml` now runs on any `ios/Okiri/**` change on this branch as a compile check.

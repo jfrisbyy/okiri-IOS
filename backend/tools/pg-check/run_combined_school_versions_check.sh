@@ -22,7 +22,7 @@ for migration in 0002_clip_pool_schema 0003_clip_pool_rls 0004_measurement_event
 done
 apply_pair() {
   apply 0058_classroom_join_enrollment
-  apply 0058_native_classroom_directory
+  apply 0059_native_classroom_directory
 }
 enrollment() { sql < "$root/tools/school-services-check/enrollment_regression.sql"; }
 digest() {

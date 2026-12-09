@@ -9,7 +9,7 @@ The Live Class candidate uses school-services
 | Filename | Source | Operation |
 | --- | --- | --- |
 | `0058_classroom_join_enrollment.sql` | school-services | Bind a verified redemption to its original enrollment grant |
-| `0058_native_classroom_directory.sql` | native-ui | List only the signed-in learner's eligible active class grants |
+| `0059_native_classroom_directory.sql` | native-ui | List only the signed-in learner's eligible active class grants |
 | `0061_live_class.sql` | Live Class | Live session, display pairing and round state |
 
 The two pinned 0058 files are unchanged. The disposable stack applies them

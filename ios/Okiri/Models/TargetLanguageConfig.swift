@@ -403,15 +403,15 @@ nonisolated extension TargetLanguageConfig {
     static let spanishPackProfile = TargetLanguageProfile(
         code: "es",
         displayName: "Spanish",
-        configVersion: "1-01caea2ad27c48b5e1b0496ae68a66ea2405027ccdad1e2e35bcc3328b7e3c3f",
-        packVersion: "1",
+        configVersion: "1-80aa6d7528622eeacf857eada03d0962b9f67865298b171666908242ece927cc",
+        packVersion: "2",
         provenance: .reviewed,
         textLanguageTag: "es-419",
         rightToLeft: false,
         analyzerID: nil,
         capabilities: [.conceptMap],
         surfaces: [
-            "content": SurfaceEvidence(status: .limited, reason: "A1 and A2 Foundation skills are authored and AI-reviewed. No starter media yet"),
+            "content": SurfaceEvidence(status: .limited, reason: "A1, A2 and B1 Foundation skills are authored and AI-reviewed. No starter media yet"),
             "grading": SurfaceEvidence(status: .unverified, reason: "Typed-answer grading rules for this language are not measured yet"),
             "imeTiles": SurfaceEvidence(status: .unverified, reason: "System keyboard for this language. Accented input not checked on a device yet"),
             "layout": SurfaceEvidence(status: .unverified, reason: "Latin script, left to right. Not checked on a device yet"),

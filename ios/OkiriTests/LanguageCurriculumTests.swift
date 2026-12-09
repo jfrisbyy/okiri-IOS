@@ -109,16 +109,41 @@ struct LanguageCurriculumTests {
         #expect(pack.languageCode == "es")
         #expect(pack.variety == "latin-american-general")
         #expect(TargetLanguageConfig.spanish.allowedVarieties == [pack.variety])
-        #expect(pack.concepts.count == 103)
-        #expect(pack.concepts.allSatisfy { $0.cefrLevel == .A1 || $0.cefrLevel == .A2 })
+        #expect(pack.concepts.count == 152)
+        #expect(pack.concepts.allSatisfy { $0.cefrLevel == .A1 || $0.cefrLevel == .A2 || $0.cefrLevel == .B1 })
         let ids = Set(pack.conceptOrder)
         #expect(ids.count == pack.concepts.count)
         #expect(pack.concepts.allSatisfy { ids.isSuperset(of: $0.prerequisites) })
         #expect(!pack.baseConceptIds.isEmpty)
-        #expect(pack.gaps(now: now).count == 1030)
+        #expect(pack.gaps(now: now).count == 1520)
         #expect(pack.gaps(now: now).allSatisfy { $0.language == "es" })
         #expect(pack.concepts.allSatisfy { pack.probes(for: $0.id).count == 3 && pack.teaching(for: $0.id) != nil })
-        #expect(Set(pack.gaps(now: now).map(\.id)).count == 1030)
+        #expect(Set(pack.gaps(now: now).map(\.id)).count == 1520)
+    }
+
+    @Test func spanishB1FollowsA2AndRestsOnAuthoredFoundations() throws {
+        let pack = try spanishPack()
+        #expect(pack.revision == "2")
+        #expect(pack.placementIdentity.revision == "pack-2")
+        let b1 = pack.concepts.filter { $0.cefrLevel == .B1 }
+        #expect(b1.count == 49)
+        // B1 is loaded after A2: no A1 or A2 concept sits behind the first B1 concept.
+        let firstB1 = try #require(pack.concepts.firstIndex { $0.cefrLevel == .B1 })
+        #expect(firstB1 == 103)
+        #expect(pack.concepts[firstB1...].allSatisfy { $0.cefrLevel == .B1 })
+        // Every B1 prerequisite is an authored skill of this pack, at B1 or below, and
+        // every B1 skill reaches an A1 or A2 foundation or has none in the map.
+        let levels = Dictionary(uniqueKeysWithValues: pack.concepts.map { ($0.id, $0.cefrLevel) })
+        #expect(b1.allSatisfy { $0.prerequisites.allSatisfy { levels[$0] != nil } })
+        #expect(b1.contains { $0.prerequisites.contains { levels[$0] == .A1 || levels[$0] == .A2 } })
+        #expect(b1.contains { $0.id == "presente-subjuntivo-forms" && Set($0.prerequisites) == ["irregular-yo-forms", "stem-changing-verbs"] })
+        // B1 is neither the first-run spine nor the bridge seeded when reading opens.
+        #expect(pack.baseConceptIds.isDisjoint(with: b1.map(\.id)))
+        #expect(Set(pack.bridgeOrder).isDisjoint(with: b1.map(\.id)))
+        #expect(pack.baseOrder.count + pack.bridgeOrder.count == 103)
+        // B1 content is complete: ten items, three probes and a skill card each.
+        #expect(b1.allSatisfy { pack.items(for: $0.id).count == 10 && pack.probes(for: $0.id).count == 3 })
+        #expect(pack.placementInput.concepts.count == 152)
     }
 
     // MARK: The store

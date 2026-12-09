@@ -39,17 +39,17 @@ def main():
     parser.add_argument("code")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--profile", action="store_true")
-    parser.add_argument("--content-version", type=int, default=1)
+    parser.add_argument("--content-version", type=int, help="default: 1, or 2 for a pack that carries B1")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as scratch:
         scratch = Path(scratch)
-        report = json.loads(run(TOOLS / "build_target_pack.py", args.code, scratch / "pack",
-                                "--content-version", args.content_version))
-        code, variety = report["appCode"], report["variety"]
+        version = ["--content-version", args.content_version] if args.content_version else []
+        report = json.loads(run(TOOLS / "build_target_pack.py", args.code, scratch / "pack", *version))
+        code, variety, content_version = report["appCode"], report["variety"], report["contentVersion"]
         store = scratch / "packs.sqlite"
         run(IMPORT_PACK, "dry-run", scratch / "pack")
         run(IMPORT_PACK, "stage", store, scratch / "pack")
-        run(IMPORT_PACK, "activate", store, code, args.content_version)
+        run(IMPORT_PACK, "activate", store, code, content_version)
         run(IMPORT_PACK, "export", store, scratch / "active.json")
         run(IMPORT_PACK, "admission-profile", store, code, scratch / "profile.json")
         (scratch / "ios").mkdir()

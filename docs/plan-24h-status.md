@@ -82,4 +82,4 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   - **Checks:** node shim 824/824. Deno is not installed in this container: `deno task check` and `deno test` NOT re-run
     on this hand-over (the new test imports `backend/tools/lesson_eval` and `lesson_import`; session 1, please run them).
   - **Production:** SELECT only (`lesson_rejections`, `lemmas`, schema). Nothing written, nothing deployed.
-- HANDOVER claude/p24-lessons @ (this commit) (third): roadmap item 6 as above; node shim 824/824; deno checks not run here.
+- HANDOVER claude/p24-lessons @ 1def533 (third): roadmap item 6 as above; node shim 824/824; deno checks not run here.

@@ -28,6 +28,11 @@ verify_jwt = false
 [functions.search]
 verify_jwt = false
 
+# The iOS catalogue query, preview and open routes serve public Personal discovery.
+# The typed-search handler verifies the requested scope before reading catalogue data.
+[functions.typed-search]
+verify_jwt = false
+
 [functions.events]
 verify_jwt = false
 
@@ -152,4 +157,17 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.pack_pregen]
+verify_jwt = false
+
+[functions.speak-assist]
+verify_jwt = false
+
+[functions.speak-analyze]
+verify_jwt = false
+
+# Signed-in endpoints verify the caller before resolving a classroom grant or returning audited progress.
+[functions.school-scope]
+verify_jwt = false
+
+[functions.classroom-progress]
 verify_jwt = false

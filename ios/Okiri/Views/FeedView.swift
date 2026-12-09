@@ -2,50 +2,35 @@
 //  FeedView.swift
 //  Okiri
 //
-//  For you (docs/redesign-spec.md, pass 2): a vertical paging feed of YouTube
-//  Shorts, clips from long videos, news snaps, quick checks, speaking prompts,
-//  micro lessons and progress cards, one full-bleed card per page. Pass 2 makes
-//  it the whole home screen (`AppHomeView`): the Today card is the first page
-//  (`TodayCard.swift`), and the top bar holds the level ring (opens Learn),
-//  "For you" and the avatar (opens Profile). On its own (`FeedView()`) the top
-//  bar keeps feed settings and the language pill. Each page carries its own
-//  calm chrome (`FeedCards.swift`).
-//
-//  This screen owns the players: only the card on screen plays, the next one
-//  is preloaded, and players further away are torn down (`FeedPlayerPolicy`).
-//  It reports what happens — a card came or went, playback started or
-//  stopped, a like, a save, a lookup — to `FeedModel`, which decides and
-//  records everything. Watching time is credited when the feed goes away or
-//  the app leaves the foreground.
-//
+//  Vertical feed, with one settled page owning playback and learning evidence.
 
 import Foundation
 import SwiftUI
 
-/// What the feed-first home (`AppHomeView`) hands the feed: the two top buttons,
-/// the Today card's starts, and whether one of its own covers is up. The feed
-/// only reports taps; the home decides and presents.
+/// In-flight results belong to the Home selection that started them.
+final class FeedHomeActivation {
+    var epoch = UUID()
+}
+
 struct FeedHomeActions {
     /// Bumped by the home when something the Today card shows may have changed
     /// (a lesson or Learn closed), so the card re-reads the store.
     var refreshToken: Int = 0
     /// One of the home's covers (Learn, Profile, a lesson) is over the feed.
     var isCovered: Bool = false
-    /// Top-left level ring.
     var openLearn: () -> Void
-    /// Top-right avatar: "Open profile" in its language drop-down (task #36).
-    var openProfile: () -> Void
-    /// The avatar drop-down's "Learn a new language" (task #36).
-    var addLanguage: () -> Void = {}
+    var selection = FeedSelection()
+    var scope: FeedSelectionScope? = nil
+    var activation: FeedHomeActivation? = nil
+    var openPicker: () -> Void = {}
+    var resetFormats: () -> Void = {}
     /// A Today card start: continue the lesson, mix it up, review.
     var start: (LearnStart) -> Void
     /// The feed's own sheets and covers came or went (for `AppStore.setHomePresenting`).
     var overlayChanged: (Bool) -> Void = { _ in }
 }
 
-/// The For You feed. Reads the store from the environment. As the whole home
-/// screen (`AppHomeView`) it carries the level ring and avatar buttons and the
-/// Today card's actions; on its own (`init()`) it keeps its original chrome.
+/// The Personal feed. Home owns navigation when it mounts the feed.
 struct FeedView: View {
     @Environment(AppStore.self) private var store
     private let home: FeedHomeActions?
@@ -66,9 +51,6 @@ private enum Layout {
     static let pillRow: CGFloat = 58
     static let statusIcon: CGFloat = 72
     static let noticeRadius: CGFloat = 18
-    /// The level ring button (top left) and its stroke.
-    static let ringButton: CGFloat = 46
-    static let ringButtonLine: CGFloat = 4
 }
 
 // MARK: - Presentation values
@@ -93,9 +75,25 @@ private struct FeedWatchRequest: Identifiable {
 }
 
 /// What the details sheet asked for, run once it has closed.
+private struct FeedDragStart {
+    let itemID: String
+    let offset: CGFloat
+}
+
+private struct ImpressionActivation: Equatable {
+    var cardID: String?
+    var isActive: Bool
+}
+
 private enum FeedPendingAction {
-    case watchFull(FeedItem)
-    case readArticle(FeedItem)
+    case watchFull(String)
+    case readArticle(String)
+
+    var itemID: String {
+        switch self {
+        case .watchFull(let id), .readArticle(let id): return id
+        }
+    }
 }
 
 // MARK: - Player cache
@@ -152,6 +150,7 @@ private struct FeedScreen: View {
     @Environment(AppStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.openURL) private var openURL
 
     @State private var model: FeedModel
@@ -160,6 +159,16 @@ private struct FeedScreen: View {
     @State private var firstFrame = FeedFirstFrameClock()
     /// The page the scroll view is on.
     @State private var currentId: String?
+    @State private var scrollId: String?
+    @State private var scrollIsIdle = true
+    @State private var dragStart: FeedDragStart?
+    @State private var dragReturnID: String?
+    @State private var restoredPosition: FeedSelectionPosition?
+    @State private var pendingSeek: FeedResumePlayback?
+    @State private var refreshTask: Task<Void, Never>?
+    @State private var dwell: ActivitySession?
+    @State private var positionTask: Task<Void, Never>?
+    @State private var articleTask: Task<Void, Never>?
     /// The card last reported as on screen (kept even if the feed drops it).
     @State private var shownItem: FeedItem?
     @State private var isVisible = false
@@ -177,6 +186,7 @@ private struct FeedScreen: View {
     /// FE-8: opens a summary as the shared level version, or a paid learner's own.
     @State private var rewrites = NewsRewriteClient()
     @State private var speakPrompt: SpeakingPrompt?
+    @State private var talkItem: FeedItem?
     /// The subtitle line handed to "Say it" (copy the subtitle).
     @State private var shadowingRequest: FeedShadowingRequest?
     /// The Today card as last re-read from the store (the feed builds it once per
@@ -188,14 +198,18 @@ private struct FeedScreen: View {
     @State private var sourcePage: SourcePageRequest?
 
     private let home: FeedHomeActions?
+    private let activation: LearnerActivation
 
     private static let footerId = "feed.footer"
 
     init(store: AppStore, home: FeedHomeActions? = nil) {
-        let model = FeedModel(store: store)
+        let homeEpoch = home?.activation?.epoch
+        let model = FeedModel(store: store, selection: home?.selection ?? .init(), scope: home?.scope,
+                              scopeIsCurrent: { home?.activation?.epoch == homeEpoch })
         model.microPacks = MicroPackService.live(store: store).source()   // FE-13: the core-words track's packs
         _model = State(initialValue: model)
         self.home = home
+        activation = store.learnerActivation
     }
 
     private var screenState: FeedScreenState {
@@ -207,12 +221,17 @@ private struct FeedScreen: View {
     private var isOverlayPresented: Bool {
         detailsItem != nil || showSettings || wordSelection != nil || watchRequest != nil
             || articleToRead != nil || speakPrompt != nil || shadowingRequest != nil || searchOpen
-            || sourcePage != nil
+            || sourcePage != nil || talkItem != nil
     }
 
     /// The card on screen may play: the feed is visible, the app is active and
     /// no home cover (Learn, Profile, a lesson) is over it.
-    private var screenActive: Bool { isVisible && scenePhase == .active && !(home?.isCovered ?? false) }
+    private var screenActive: Bool {
+        isVisible && model.acceptsResults && scenePhase == .active
+            && !(home?.isCovered ?? false)
+    }
+
+    private var cardIsActive: Bool { screenActive && !isOverlayPresented && scrollIsIdle }
 
     var body: some View {
         GeometryReader { geo in
@@ -227,9 +246,40 @@ private struct FeedScreen: View {
         .onAppear { isVisible = true }
         .onDisappear {
             isVisible = false
+            positionTask?.cancel()
+            refreshTask?.cancel()
+            articleTask?.cancel()
             stopWatching()
+            if store.isCurrentActivation(activation) { savePosition() }
+            home?.overlayChanged(false)
         }
         .onChange(of: currentId) { old, new in pageChanged(from: old, to: new) }
+        .onChange(of: cardIsActive) { _, active in
+            guard let item = shownItem, store.isCurrentActivation(activation) else { return }
+            if active {
+                if dwell == nil {
+                    model.cardDidAppear(item)
+                    dwell = ActivitySession(modality: .watching, startedAt: Date())
+                } else {
+                    dwell?.resume(at: Date())
+                }
+            } else {
+                dwell?.pause(at: Date())
+                stopWatching()
+                savePosition()
+            }
+            model.cardVisibilityChanged(item, visibleShare: active ? 1 : 0)
+        }
+        .onChange(of: visiblePlayerReady) { _, _ in resumePlayerPosition() }
+        .onChange(of: Set(model.followList.active.map(\.key))) { _, _ in
+            if model.selection.stream == .following { refresh() }
+        }
+        .task(id: ImpressionActivation(cardID: currentId, isActive: cardIsActive)) {
+            guard cardIsActive, let id = currentId else { return }
+            try? await Task.sleep(for: .milliseconds(Int(Tuning.feedImpressionMinMs) + 1))
+            guard !Task.isCancelled, cardIsActive, currentId == id, let item = model.item(id: id) else { return }
+            model.cardVisibilityChanged(item, visibleShare: 1)
+        }
         .onChange(of: currentId.flatMap { model.item(id: $0) }.map { model.needsPlayerCaptions($0) }) { _, _ in
             preloadRetained()
         }
@@ -246,6 +296,10 @@ private struct FeedScreen: View {
             if covered { stopWatching() }
         }
         .onChange(of: home?.refreshToken ?? 0) { _, _ in refreshToday() }
+        .fullScreenCover(item: $talkItem) { item in
+            FeedTalkCallView(item: item, onClose: { talkItem = nil })
+                .environment(store)
+        }
         .modifier(sheets)
         .modifier(SourcePagePresentation(request: $sourcePage, model: model, store: store))   // wave 5: source pages
     }
@@ -258,17 +312,18 @@ private struct FeedScreen: View {
         case .feed:
             pager(safe: safe)
         case .loading:
-            FeedStatusView(systemImage: "sparkles", title: "Finding French for you",
-                           message: "Shorts, clips and news, picked for your level.", isLoading: true)
+            FeedStatusView(systemImage: "sparkles", title: "Finding material in \(model.language.displayName)",
+                           message: "Checking what’s available for this feed.", isLoading: true)
         case .offline:
             FeedStatusView(systemImage: "wifi.slash", title: VideoFeedCopy.title(.offline),
                            message: VideoFeedCopy.message(.offline),
                            primary: ("Try again", { refresh() }))
         case .empty:
             FeedStatusView(systemImage: "rectangle.stack", title: "Nothing to show right now",
-                           message: "Turn more card types on in feed settings, or try again in a moment.",
-                           primary: ("Try again", { refresh() }),
-                           secondary: ("Feed settings", { showSettings = true }))
+                           message: emptyMessage,
+                           primary: model.canContinueFilteredLoad ? ("Look for more", { continueFilteredLoad() })
+                               : ("Try again", { refresh() }),
+                           secondary: emptySecondaryAction)
         case .locked:
             FeedStatusView(systemImage: "lock.fill", title: "Your feed opens soon",
                            message: "Keep going with your lessons and it unlocks.")
@@ -284,10 +339,14 @@ private struct FeedScreen: View {
             LazyVStack(spacing: 0) {
                 ForEach(model.items) { item in
                     page(item, insets: insets, savedKeys: keys)
-                        .containerRelativeFrame([.horizontal, .vertical])
+                        .containerRelativeFrame(.horizontal)
+                        .containerRelativeFrame(.vertical) { height, _ in
+                            height * (item.kind == .clip && !typeSize.isAccessibilitySize ? 0.9 : 1)
+                        }
+                        .accessibilityHidden(item.id != currentId)
                         .id(item.id)
                 }
-                if model.isLoading || model.isExhausted {
+                if model.isLoading || model.isExhausted || model.canContinueFilteredLoad {
                     footer
                         .containerRelativeFrame([.horizontal, .vertical])
                         .id(Self.footerId)
@@ -295,10 +354,41 @@ private struct FeedScreen: View {
             }
             .scrollTargetLayout()
         }
-        .scrollTargetBehavior(.paging)
-        .scrollPosition(id: $currentId)
+        .scrollTargetBehavior(.viewAligned(limitBehavior: .alwaysByOne))
+        .scrollPosition(id: $scrollId, anchor: .top)
+        .onChange(of: scrollId) { _, id in
+            if scrollIsIdle, dragReturnID == nil { currentId = id }
+        }
+        .onScrollPhaseChange { oldPhase, phase, context in
+            updateScrollPhase(from: oldPhase, to: phase, geometry: context.geometry)
+        }
         .scrollIndicators(.hidden)
         .ignoresSafeArea()
+    }
+
+    private func updateScrollPhase(from oldPhase: ScrollPhase, to phase: ScrollPhase, geometry: ScrollGeometry) {
+        if phase == .tracking || (phase == .interacting && dragStart == nil) {
+            dragStart = currentId.map { FeedDragStart(itemID: $0, offset: geometry.contentOffset.y) }
+            dragReturnID = nil
+        }
+        if oldPhase == .interacting, let start = dragStart {
+            let distance = abs(geometry.contentOffset.y - start.offset)
+            if distance < geometry.containerSize.height * 0.12 {
+                dragReturnID = start.itemID
+            }
+        }
+        scrollIsIdle = phase == .idle
+        guard scrollIsIdle else { return }
+        if let returnID = dragReturnID, model.item(id: returnID) != nil {
+            currentId = returnID
+            if scrollId != returnID {
+                withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) { scrollId = returnID }
+            }
+        } else {
+            currentId = scrollId
+        }
+        dragStart = nil
+        dragReturnID = nil
     }
 
     /// One page: the Today card (pinned first, drawn here as the home's card), or
@@ -314,7 +404,7 @@ private struct FeedScreen: View {
     }
 
     private func cardPage(_ item: FeedItem, insets: FeedChromeInsets, savedKeys: Set<String>) -> some View {
-        let isCurrent = item.id == currentId
+        let isCurrent = item.id == currentId && scrollIsIdle
         return FeedCardPage(
             item: item,
             model: model,
@@ -324,7 +414,8 @@ private struct FeedScreen: View {
             isUserPaused: isCurrent && userPaused && item.kind.isVideo,
             savedKeys: savedKeys,
             insets: insets,
-            actions: cardActions
+            actions: cardActions(for: item),
+            canProgress: isCurrent && cardIsActive
         )
     }
 
@@ -337,8 +428,9 @@ private struct FeedScreen: View {
             } else {
                 FeedStatusView(systemImage: "checkmark.seal", title: "You're all caught up",
                                message: "Refresh for a new batch, or change what the feed shows.",
-                               primary: ("Refresh", { refresh() }),
-                               secondary: ("Feed settings", { showSettings = true }))
+                               primary: model.canContinueFilteredLoad ? ("Look for more", { continueFilteredLoad() })
+                                   : ("Refresh", { refresh() }),
+                               secondary: feedSettingsAction)
             }
         }
     }
@@ -355,17 +447,49 @@ private struct FeedScreen: View {
 
     // MARK: Top chrome
 
+    private var emptyMessage: String {
+        model.emptyInventoryMessage ?? "Choose All formats or refresh to check for more posts."
+    }
+
+    private var feedSettingsAction: (String, () -> Void) {
+        if let home { return ("Change feed", home.openPicker) }
+        return ("Feed settings", { showSettings = true })
+    }
+
+    private var emptySecondaryAction: (String, () -> Void) {
+        if let home, !home.selection.formats.isEmpty { return ("All formats", home.resetFormats) }
+        return feedSettingsAction
+    }
+
+    private var visiblePlayerReady: Bool {
+        guard let id = currentId, let item = model.item(id: id) else { return false }
+        return players.controller(for: item)?.isReady == true
+    }
+
+    private func resumePlayerPosition() {
+        guard let pendingSeek, let id = currentId, let item = model.item(id: id),
+              pendingSeek.matches(item), let player = players.controller(for: item), player.isReady else { return }
+        player.seek(to: pendingSeek.seconds)
+        self.pendingSeek = nil
+        if userPaused { player.pause() }
+    }
+
     private var topChrome: some View {
         VStack(spacing: Space.sm) {
-            ZStack {
-                if RemoteConfigStore.shared.isOn(.smartSearch) {   // FE-19 kill switch
-                    SmartSearchTopButton(isOpen: $searchOpen)
+            if home == nil {
+                HStack {
+                    GlassCircleButton(systemImage: "slider.horizontal.3", accessibilityLabel: "Feed settings") {
+                        Haptics.tap()
+                        showSettings = true
+                    }
+                    Spacer(minLength: 0)
+                    if RemoteConfigStore.shared.isOn(.smartSearch) {
+                        SmartSearchTopButton(isOpen: $searchOpen)
+                    }
                 }
-                if let home {
-                    homeButtons(home)
-                } else {
-                    feedButtons
-                }
+            } else {
+                Color.clear.frame(height: Layout.topBar - Space.xs)
+                    .allowsHitTesting(false)
             }
             if let notice = model.fallbackNotice, !noticeDismissed, screenState == .feed {
                 fallbackNotice(notice)
@@ -373,61 +497,6 @@ private struct FeedScreen: View {
         }
         .padding(.horizontal, Space.lg)
         .padding(.top, Space.xs)
-    }
-
-    /// The feed on its own: feed settings (left) and the language pill (right).
-    private var feedButtons: some View {
-        HStack {
-            GlassCircleButton(systemImage: "slider.horizontal.3", accessibilityLabel: "Feed settings") {
-                Haptics.tap()
-                showSettings = true
-            }
-            Spacer(minLength: 0)
-            GlassPill {
-                Image(systemName: "globe")
-                Text(model.language.displayName)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("Language: \(model.language.displayName)")
-        }
-    }
-
-    /// The feed as the home screen: the level ring (left) opens Learn, the avatar
-    /// (right) opens Profile. Feed settings live in Profile and in the feed's
-    /// own empty and end states.
-    private func homeButtons(_ home: FeedHomeActions) -> some View {
-        HStack {
-            levelRingButton(home)
-            Spacer(minLength: 0)
-            // Task #36: the avatar opens the language switcher (languages, "Learn a new
-            // language", "Open profile"); a switch rebuilds this screen (`AppHomeView`).
-            LanguageSwitcherButton(store: store, size: Layout.ringButton,
-                                   onLearnNewLanguage: home.addLanguage, onOpenProfile: home.openProfile)
-        }
-    }
-
-    private func levelRingButton(_ home: FeedHomeActions) -> some View {
-        let ring = store.levelRingBadge
-        return Button {
-            Haptics.tap()
-            home.openLearn()
-        } label: {
-            ProgressRing(fraction: ring.fraction, lineWidth: Layout.ringButtonLine, color: Theme.primary) {
-                Text(ring.badge)
-                    .scaledFont(13, weight: .heavy)
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-            }
-            .padding(Layout.ringButtonLine)
-            .frame(width: Layout.ringButton, height: Layout.ringButton)
-            .glassSurface(in: Circle(), interactive: true)
-            .contentShape(Circle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Learn")
-        .accessibilityValue(ring.spoken)
-        .accessibilityHint("Opens your path, full lessons and practice")
     }
 
     private func fallbackNotice(_ text: String) -> some View {
@@ -469,11 +538,11 @@ private struct FeedScreen: View {
             shadowingRequest: $shadowingRequest,
             onDetailsDismissed: runPendingAction,
             onWatchFull: { item in
-                pendingAction = .watchFull(item)
+                pendingAction = .watchFull(item.id)
                 detailsItem = nil
             },
             onReadArticle: { item in
-                pendingAction = .readArticle(item)
+                pendingAction = .readArticle(item.id)
                 detailsItem = nil
             },
             onOpenOriginal: { item, url in
@@ -488,41 +557,52 @@ private struct FeedScreen: View {
 
     // MARK: Card actions
 
-    private var cardActions: FeedCardActions {
+    private func cardActions(for page: FeedItem) -> FeedCardActions {
         FeedCardActions(
             togglePause: { togglePause() },
             doubleTapLike: { item in
+                guard isActionable(item) else { return }
                 if FeedChromeRules.doubleTapLikes(isLiked: model.isLiked(item)) {
                     Haptics.select()
                     model.toggleLike(item)
                 }
             },
             toggleLike: { item in
+                guard isActionable(item) else { return }
                 Haptics.select()
                 model.toggleLike(item)
             },
             toggleSave: { item in
+                guard isActionable(item) else { return }
                 Haptics.select()
                 model.toggleSave(item)
             },
             showDetails: { item in
+                guard isActionable(item) else { return }
                 Haptics.tap()
                 detailsItem = model.item(id: item.id) ?? item
             },
-            lookUpWord: { item, raw, line in lookUp(raw, line: line, on: item) },
-            openFullVideo: { item in openFullVideo(item) },
-            readArticle: { item in readArticle(item) },
+            lookUpWord: { item, raw, line in
+                if isActionable(item) { lookUp(raw, line: line, on: item) }
+            },
+            openFullVideo: { item in
+                if isActionable(item) { openFullVideo(item) }
+            },
+            readArticle: { item in
+                if isActionable(item) { readArticle(item) }
+            },
             speak: { item in
-                guard let prompt = item.speakPrompt else { return }
+                guard isActionable(item), let prompt = item.speakPrompt else { return }
                 Haptics.tap()
                 speakPrompt = prompt
             },
             answer: { item, index in
-                guard let correct = model.answerQuickCheck(item, optionIndex: index) else { return }
+                guard isActionable(item), let correct = model.answerQuickCheck(item, optionIndex: index) else { return }
                 if correct { Haptics.success() } else { Haptics.error() }
             },
             playbackChanged: { playing in
-                if playing {
+                guard currentId == page.id else { return }
+                if playing, cardIsActive, !userPaused {
                     model.playbackDidStart()
                     firstFrameShown()
                 } else {
@@ -530,19 +610,21 @@ private struct FeedScreen: View {
                 }
             },
             timeSample: { id, time, playing in
-                players.observe(id: id, time: time, isPlaying: playing)
+                guard currentId == id, cardIsActive else { return }
+                players.observe(id: id, time: time, isPlaying: playing && !userPaused)
             },
             answerMicro: { item, itemIndex, option in
-                guard let correct = model.answerMicroLesson(item, itemIndex: itemIndex, optionIndex: option) else { return }
+                guard isActionable(item), let correct = model.answerMicroLesson(item, itemIndex: itemIndex, optionIndex: option) else { return }
                 if correct { Haptics.success() } else { Haptics.error() }
             },
             sayLine: { item, line in
-                guard FeedShadowing.canSay(line) else { return }
+                guard isActionable(item), FeedShadowing.canSay(line) else { return }
                 Haptics.tap()
                 shadowingRequest = FeedShadowingRequest(line: line.text, title: item.title)
             },
             openLearn: openLearnAction,
             answerTyped: { item, itemIndex, text in
+                guard isActionable(item) else { return }
                 let verdict: AnswerVerdict?
                 if let itemIndex {
                     verdict = model.answerMicroLessonTyped(item, itemIndex: itemIndex, typed: text)
@@ -553,23 +635,36 @@ private struct FeedScreen: View {
                 if verdict.countsAsCorrect { Haptics.success() } else { Haptics.error() }
             },
             sayIt: { item in
-                guard let sayIt = item.sayIt else { return }
+                guard isActionable(item), let sayIt = item.sayIt else { return }
                 Haptics.tap()
                 let hidden = !model.isSayItRevealed(item)
                 shadowingRequest = FeedShadowingRequest(
                     line: sayIt.line, title: sayIt.conceptName,
                     englishPrompt: hidden ? sayIt.english : nil,
-                    onReveal: { model.revealSayIt(item) },
-                    onHeard: { transcript in model.recordSayItAttempt(item, transcript: transcript) })
+                    onReveal: {
+                        if store.isCurrentActivation(activation) { model.revealSayIt(item) }
+                    },
+                    onHeard: { transcript in
+                        if store.isCurrentActivation(activation) { model.recordSayItAttempt(item, transcript: transcript) }
+                    })
             },
-            revealSayIt: { item in model.revealSayIt(item) },
-            onOpenSource: { ref in openSource(ref) }
+            revealSayIt: { item in
+                if isActionable(item) { model.revealSayIt(item) }
+            },
+            onOpenSource: { ref in openSource(ref) },
+            openTalk: { item in
+                guard isActionable(item), FeedTalkCallView.scenario(for: item) != nil else { return }
+                stopWatching()
+                talkItem = item
+            },
+            advanceAfterPractice: { item in advanceAfterPractice(item) }
         )
     }
 
     /// Wave 5 (source pages): a card's creator, channel or outlet name opens its page; the card on
     /// screen is the one tapped (its clip offers "Keep watching from here").
     private func openSource(_ ref: SourceRef) {
+        guard cardIsActive else { return }
         let current = currentId.flatMap { model.item(id: $0) }
         let opening = current.flatMap { SourceRef.of($0)?.key == ref.key ? $0 : nil }
         sourcePage = SourcePageRequest(ref: ref, opening: opening, origin: .card)
@@ -606,29 +701,77 @@ private struct FeedScreen: View {
             videoUnavailable(cardId: cardId, failure: failure, preloaded: preloaded)
         }
         await model.load()
-        if currentId == nil, let first = model.items.first {
-            currentId = first.id
+        guard !Task.isCancelled, store.isCurrentActivation(activation) else { return }
+        let position = home.flatMap { $0.scope?.loadPosition(for: $0.selection) }
+        if let position {
+            await model.restorePosition(itemID: position.itemID)
+        }
+        guard !Task.isCancelled, model.acceptsResults else { return }
+        if let position, model.item(id: position.itemID) != nil {
+            restoredPosition = position
+            setPage(position.itemID)
+        } else {
+            setPage(model.items.first?.id)
         }
         await model.prepareAhead(currentIndex: currentIndex)
+        guard !Task.isCancelled, isVisible, store.isCurrentActivation(activation) else { return }
         preloadRetained()
     }
 
-    /// The learner paged: the card that left reports its dwell and watched
-    /// time, the new one counts as seen, far players go, and the model fetches
-    /// and prepares ahead.
+    private func setPage(_ id: String?) {
+        scrollId = id
+        if scrollIsIdle { currentId = id }
+    }
+
+    private func currentPosition() -> FeedSelectionPosition? {
+        guard model.acceptsResults, let item = shownItem, currentId == item.id else { return nil }
+        let playback: FeedResumePlayback?
+        if let pendingSeek, pendingSeek.matches(item) {
+            playback = pendingSeek
+        } else if let asset = item.video?.videoId, let window = item.playWindow,
+                  let player = players.controller(for: item), player.isReady {
+            let saved = FeedResumePlayback(assetID: asset, window: window, seconds: player.currentTime)
+            playback = saved.matches(item) ? saved : nil
+        } else {
+            playback = nil
+        }
+        return FeedSelectionPosition(itemID: item.id, userPaused: userPaused, playback: playback)
+    }
+
+    private func savePosition() {
+        guard let home, let scope = home.scope, let position = currentPosition() else { return }
+        scope.savePosition(position, for: home.selection)
+    }
+
+    private func isActionable(_ item: FeedItem) -> Bool {
+        cardIsActive && currentId == item.id && model.item(id: item.id) != nil
+    }
+
+    private func advanceAfterPractice(_ item: FeedItem) {
+        guard isActionable(item),
+              let next = FeedPlayerPolicy.nextId(after: item.id, in: model.items) else { return }
+        withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) { setPage(next) }
+    }
+
+    /// Only a settled page owns playback, card lifecycle and the return position.
     private func pageChanged(from old: String?, to new: String?) {
+        guard store.isCurrentActivation(activation) else { return }
         model.playbackDidStop()
-        userPaused = false
+        userPaused = restoredPosition?.itemID == new ? restoredPosition?.userPaused ?? false : false
+        pendingSeek = restoredPosition?.itemID == new ? restoredPosition?.playback : nil
+        restoredPosition = nil
+        articleTask?.cancel()
         if let old {
             players.pool.controller(for: old)?.pause()
-            let leaving = model.item(id: old) ?? (shownItem?.id == old ? shownItem : nil)
-            if let leaving {
-                model.cardDidDisappear(leaving, watchedSeconds: players.takeWatched(id: old))
+            if let leaving = shownItem, leaving.id == old {
+                model.cardDidDisappear(leaving, watchedSeconds: players.takeWatched(id: old),
+                                       visibleSeconds: dwell?.activeSeconds(at: Date()))
             }
         }
         shownItem = nil
+        dwell = nil
         firstFrame.cancel()
-        guard let new, let item = model.item(id: new) else {
+        guard let new, let item = model.item(id: new), isVisible else {
             preloadRetained()
             return
         }
@@ -636,19 +779,26 @@ private struct FeedScreen: View {
         if item.kind.isVideo {
             firstFrame.cardShown(item.id, at: Date(), preloaded: players.pool.isPrimed(item.id))
         }
-        model.cardDidAppear(item)
+        if cardIsActive {
+            model.cardDidAppear(item)
+            dwell = ActivitySession(modality: .watching, startedAt: Date())
+        }
         preloadRetained()
+        resumePlayerPosition()
+        savePosition()
         let index = currentIndex
-        Task {
+        positionTask?.cancel()
+        positionTask = Task {
             await model.loadMoreIfNeeded(currentIndex: index)
+            guard !Task.isCancelled, currentId == new else { return }
             await model.prepareAhead(currentIndex: index)
+            guard !Task.isCancelled, currentId == new else { return }
             preloadRetained()
         }
     }
 
-    /// Hand the pool's players to the cards around the one on screen (the next one is
-    /// primed), before the lazy stack draws their pages.
     private func preloadRetained() {
+        guard isVisible, model.acceptsResults else { return }
         players.sync(model, currentIndex: currentIndex)
     }
 
@@ -665,14 +815,14 @@ private struct FeedScreen: View {
     /// error page was never visible: the embed only shows from its first real frame);
     /// ahead, the card is dropped before the learner reaches it.
     private func videoUnavailable(cardId: String, failure: PlaybackFailure, preloaded: Bool) {
-        guard let item = model.item(id: cardId) else { return }
+        guard isVisible, model.acceptsResults, let item = model.item(id: cardId) else { return }
         players.forget(id: cardId)
         if cardId == currentId {
             firstFrame.cancel()
             shownItem = nil   // no exit report for a card that never played
             let next = FeedPlayerPolicy.nextId(after: cardId, in: model.items)
             model.playbackUnavailable(item, code: failure.code, preloaded: false)
-            currentId = next
+            setPage(next)
             if next == nil {
                 let index = max(0, model.items.count - 1)
                 Task { await model.loadMoreIfNeeded(currentIndex: index) }
@@ -684,9 +834,10 @@ private struct FeedScreen: View {
     }
 
     private func togglePause() {
-        guard let id = currentId, let item = model.item(id: id), item.kind.isVideo else { return }
+        guard cardIsActive, let id = currentId, let item = model.item(id: id), item.kind.isVideo else { return }
         Haptics.tap()
         userPaused.toggle()
+        savePosition()
         if userPaused { model.playbackDidStop() }
     }
 
@@ -694,20 +845,42 @@ private struct FeedScreen: View {
     private func stopWatching() {
         if let currentId { players.pool.controller(for: currentId)?.pause() }
         model.playbackDidStop()
-        model.flushWatchCredit()
+        if store.isCurrentActivation(activation) { model.flushWatchCredit() }
     }
 
     private func refresh() {
-        Haptics.tap()
-        Task {
+        refreshTask?.cancel()
+        refreshTask = Task {
+            while model.isLoading && !Task.isCancelled { try? await Task.sleep(for: .milliseconds(100)) }
+            guard !Task.isCancelled, model.acceptsResults else { return }
+            let position = currentPosition()
             stopWatching()
-            currentId = nil
+            setPage(nil)
             liveToday = nil
             players.removeAll()
             await model.refresh()
-            currentId = model.items.first?.id
-            await model.prepareAhead(currentIndex: 0)
+            if let position { await model.restorePosition(itemID: position.itemID) }
+            guard !Task.isCancelled, model.acceptsResults else { return }
+            if let position, model.item(id: position.itemID) != nil {
+                restoredPosition = position
+                setPage(position.itemID)
+            } else {
+                setPage(model.items.first?.id)
+            }
+            await model.prepareAhead(currentIndex: currentIndex)
+            guard !Task.isCancelled, model.acceptsResults else { return }
             preloadRetained()
+        }
+    }
+
+    private func continueFilteredLoad() {
+        refreshTask?.cancel()
+        refreshTask = Task {
+            await model.continueFilteredLoad()
+            guard !Task.isCancelled, model.acceptsResults else { return }
+            if currentId == nil || currentId == Self.footerId {
+                setPage(model.items.first?.id)
+            }
         }
     }
 
@@ -724,8 +897,8 @@ private struct FeedScreen: View {
     }
 
     private func openFullVideo(_ item: FeedItem) {
-        let current = model.item(id: item.id) ?? item
-        guard let video = current.fullVideo else { return }
+        guard model.acceptsResults, currentId == item.id,
+              let current = model.item(id: item.id), let video = current.fullVideo else { return }
         Haptics.tap()
         model.openedFull(current)
         watchRequest = FeedWatchRequest(video: video, startAt: FeedPlayerPolicy.fullVideoStart(for: current),
@@ -738,17 +911,22 @@ private struct FeedScreen: View {
         model.openedFull(item)
         // FE-8: a paid learner's personal version when the server gives one in time;
         // otherwise (and for everyone else) the shared level version on the card.
-        Task {
-            articleToRead = await rewrites.readableArticle(for: item, store: store, language: model.language)
+        articleTask?.cancel()
+        articleTask = Task {
+            let article = await rewrites.readableArticle(for: item, store: store, language: model.language)
+            guard !Task.isCancelled, isActionable(item) else { return }
+            articleToRead = article
         }
     }
 
     private func runPendingAction() {
         guard let action = pendingAction else { return }
         pendingAction = nil
+        guard model.acceptsResults, currentId == action.itemID,
+              let item = model.item(id: action.itemID) else { return }
         switch action {
-        case .watchFull(let item): openFullVideo(item)
-        case .readArticle(let item): readArticle(item)
+        case .watchFull: openFullVideo(item)
+        case .readArticle: readArticle(item)
         }
     }
 
@@ -759,7 +937,7 @@ private struct FeedScreen: View {
         detailsItem = nil
         model.notInterested(item)
         if let next = FeedPlayerPolicy.nextId(after: item.id, in: model.items) {
-            withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) { currentId = next }
+            withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) { setPage(next) }
         }
     }
 
@@ -768,7 +946,7 @@ private struct FeedScreen: View {
     private func watchNext(after cardId: String?) {
         watchRequest = nil
         if let next = FeedPlayerPolicy.nextId(after: cardId ?? currentId, in: model.items) {
-            withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) { currentId = next }
+            withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) { setPage(next) }
         }
     }
 

@@ -217,6 +217,26 @@ actor ElevenLabsTTS {
 
     // MARK: - Network
 
+    /// Keep call responses out of the shared voice cache and let the reply task own cancellation.
+    /// The existing proxy returns one complete MP3 via the authorized voice allow-list.
+    @MainActor
+    static func talkReplyProviders(voice: NaturalVoiceID = .female) -> ConverseReplyProviders {
+        ConverseReplyProviders(dialogue: ConverseService.approvedDialogue) { text, _ in
+            try Task.checkCancellation()
+            let result = await download(text: text, voice: voice)
+            try Task.checkCancellation()
+            switch result {
+            case .audio(let data):
+                return AsyncThrowingStream { stream in
+                    stream.yield(data)
+                    stream.finish()
+                }
+            case .unavailable(let failure):
+                throw failure
+            }
+        }
+    }
+
     private static func download(text: String, voice: NaturalVoiceID) async -> NaturalVoiceFetch {
         let payload: [String: Any] = [
             "text": text,
@@ -233,6 +253,7 @@ actor ElevenLabsTTS {
         guard let request = await ProxyClient.post(Tuning.proxyTTSFunction, json: payload, accept: "audio/mpeg",
                                                    timeout: Tuning.ttsFetchTimeout) else { return .unavailable(.noKey) }
         do {
+            try Task.checkCancellation()
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse else { return .unavailable(.serviceError) }
             if let failure = MediaServiceFailure.classify(statusCode: http.statusCode) { return .unavailable(failure) }

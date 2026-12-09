@@ -12,6 +12,34 @@
 import Foundation
 
 nonisolated enum CaptureBuilder {
+    /// Builds a private draft from the original selected text. A reviewed
+    /// response must attest this exact selection before its meaning or examples
+    /// can be used as reviewed material.
+    static func contextualDraft(selection: ContextualCaptureSelection, access: LibraryAccess,
+                                sourceType: SourceType, sourceTab: String,
+                                lookup: GlossLookup, reviewed: ReviewedCaptureGloss? = nil,
+                                sourceLevel: CEFRLevel? = nil, note: String = "") -> CaptureDraft? {
+        guard selection.isValid, reviewed.map({ $0.attests(selection) }) ?? true else { return nil }
+        let context = selection.spans.map(\.sourceText).joined(separator: "\n")
+        var draft: CaptureDraft
+        if let gloss = reviewed?.gloss ?? lookup.gloss {
+            draft = CaptureDraft(gloss: gloss, sourceType: sourceType, sourceTab: sourceTab,
+                                 contextSentence: context, sourceLevel: sourceLevel, note: note)
+        } else {
+            draft = CaptureDraft(untranslated: selection.surfaceForm, sourceType: sourceType, sourceTab: sourceTab,
+                                 contextSentence: context, sourceLevel: sourceLevel, note: note)
+        }
+        draft.frenchWord = selection.surfaceForm
+        if let reviewed {
+            draft.exampleSentence = reviewed.sense.examples.first?.text ?? ""
+            draft.exampleTranslation = reviewed.sense.examples.first?.translation ?? ""
+        }
+        draft.contextualSelection = selection
+        draft.captureAccess = access
+        draft.reviewedGloss = reviewed
+        return draft
+    }
+
     /// Registers that make a word a matter of tone rather than meaning.
     private static let registerMarkers: Set<String> = [
         "formal", "informal", "casual", "slang", "vulgar", "familiar", "familier",

@@ -251,7 +251,57 @@ nonisolated struct ProfileSummary: Hashable, Sendable {
     let learningLine: String
 }
 
+/// What the active Personal target's local record can report. A missing day or
+/// proof ledger is kept distinct from a recorded zero.
+nonisolated struct PersonalLearningSummary: Equatable {
+    struct Day: Equatable, Identifiable {
+        let date: Date
+        let minutes: [LearningModality: Int]
+        let lessons: Int?
+        let lessonMinutes: Int?
+
+        var id: Date { date }
+        var practiceMinutes: Int { minutes.values.reduce(0, +) + (lessonMinutes ?? 0) }
+        var hasRecordedMinutes: Bool { !minutes.isEmpty || lessonMinutes != nil }
+        var hasRecord: Bool { hasRecordedMinutes || lessons != nil }
+    }
+
+    let days: [Day]
+    let reviewsDue: Int
+    let recalledSkills: Int?
+    let productiveSkills: Int?
+
+    var practiceMix: [LearningModality: Int] {
+        days.reduce(into: [:]) { mix, day in
+            for (modality, minutes) in day.minutes { mix[modality, default: 0] += minutes }
+        }
+    }
+}
+
 extension AppStore {
+    /// The active target owns these collections. AppStore parks and restores them
+    /// together when the learner switches languages. Class views use class reports.
+    func personalLearningSummary(now: Date = Date()) -> PersonalLearningSummary? {
+        guard loadError == nil else { return nil }
+        let today = calendar.startOfDay(for: now)
+        let days = (-6...0).compactMap { offset -> PersonalLearningSummary.Day? in
+            guard let date = calendar.date(byAdding: .day, value: offset, to: today) else { return nil }
+            let key = dayKey(date)
+            var minutes: [LearningModality: Int] = [:]
+            for modality in LearningModality.allCases {
+                if let recorded = activityProgress["\(key)|\(modality.rawValue)"] {
+                    minutes[modality] = max(0, recorded)
+                }
+            }
+            return PersonalLearningSummary.Day(date: date, minutes: minutes, lessons: lessonsCompletedByDay[key],
+                                               lessonMinutes: lessonMinutes[key].map { max(0, $0) })
+        }
+        let proofs = concepts.map(\.proof).filter { !$0.isEmpty }
+        return PersonalLearningSummary(days: days, reviewsDue: dueNowCount(at: now),
+                                       recalledSkills: proofs.isEmpty ? nil : proofs.count { $0.has(.recall) },
+                                       productiveSkills: proofs.isEmpty ? nil : proofs.count { $0.has(.productive) })
+    }
+
     /// The Profile tab's summary, read once per render.
     var profileSummary: ProfileSummary {
         let placed = hasCompletedAssessment

@@ -17,7 +17,7 @@ import Testing
 /// and fails the sends of some seqs.
 nonisolated final class FakeTranscribeTransport: SpeakTranscribeTransport, @unchecked Sendable {
     private let lock = NSLock()
-    private var stored: [Int: Int] = [:]          // seq → audio bytes
+    private var stored: [Int: Data] = [:]
     private var lastSeq: Int?
     private(set) var sends: [Int: Int] = [:]
     private(set) var statusCalls: [SpeakTranscribeStatusRequest] = []
@@ -38,9 +38,11 @@ nonisolated final class FakeTranscribeTransport: SpeakTranscribeTransport, @unch
     private func sendLocked(_ chunk: SpeakTranscribeChunkUpload, audio: Data) -> SpeakTranscribeSendResult {
         sends[chunk.seq, default: 0] += 1
         if failing.contains(chunk.seq) { return .failed }
-        let duplicate = stored[chunk.seq] != nil
-        stored[chunk.seq] = audio.count
-        return .accepted(duplicate: duplicate)
+        if let existing = stored[chunk.seq] {
+            return existing == audio ? .accepted(duplicate: true) : .refused(status: 409)
+        }
+        stored[chunk.seq] = audio
+        return .accepted(duplicate: false)
     }
 
     func status(_ request: SpeakTranscribeStatusRequest) async -> SpeakTranscribeStatus? {
@@ -235,6 +237,81 @@ struct SpeakTranscribeTests {
         #expect(!other.merger.isResolved(0))
         other.noteSent(seq: 0, result: .refused(status: 413))
         #expect(other.merger.isResolved(0) && other.toSend.isEmpty)
+    }
+
+    @Test func revisedPartialsEmitTheFirstSettledSentenceOnlyOnce() throws {
+        func word(_ index: Int, _ text: String, state: SpokenWordState = .volatile) -> SpokenWord {
+            SpokenWord(index: index, text: text, start: Double(index), end: Double(index) + 0.5,
+                       confidence: 0.9, lang: .target, state: state)
+        }
+        let words = [word(0, "Hier", state: .final), word(1, "je", state: .final),
+                     word(2, "marchais.", state: .final)]
+        var timeline = SpeakTranscriptTimeline()
+        let partial = SpeakTimelineEvent(sequence: 0, revision: 1, words: [word(0, "Hier"), word(1, "j’ai")],
+                                         sentences: [], isFinal: false)
+        let openResult = timeline.apply(partial)
+        let open = try #require(openResult)
+        #expect(open.sentences.isEmpty)
+        let revised = SpeakTimelineEvent(sequence: 0, revision: 2, words: words + [word(3, "Après")],
+                                         sentences: [SpeakWordRange(0, 2)], isFinal: false)
+        let settledResult = timeline.apply(revised)
+        let settled = try #require(settledResult)
+        #expect(settled.words.map(\.text) == ["Hier", "je", "marchais.", "Après"])
+        #expect(settled.completedSpans == [SpeakTimelineCompletedSpan(sequence: 0, revision: 2,
+                                                                     range: SpeakWordRange(0, 2), end: 2.5)])
+        #expect(settled.words.last?.state == .volatile)
+        let final = SpeakTimelineEvent(sequence: 0, revision: 3, words: words + [word(3, "Ensuite.")],
+                                        sentences: [SpeakWordRange(0, 2), SpeakWordRange(3, 3)], isFinal: true)
+        let finalResult = timeline.apply(final)
+        let finalized = try #require(finalResult)
+        #expect(finalized.words.prefix(3) == settled.words.prefix(3))
+        #expect(finalized.completedSpans.first == settled.completedSpans.first)
+        let duplicate = timeline.apply(final)
+        let stale = timeline.apply(revised)
+        #expect(duplicate == nil && stale == nil)
+
+        let outOfOrder = SpeakTimelineEvent(sequence: 2, revision: 1, words: [word(12, "Voilà.")],
+                                            sentences: [], isFinal: true)
+        let buffered = timeline.apply(outOfOrder)
+        #expect(buffered == nil, "later words wait for a contiguous prefix")
+        let closed = timeline.finish()
+        #expect(closed.gaps == [1])
+        #expect(closed.words.map(\.index) == [0, 1, 2, 3, 4])
+        #expect(closed.words.last?.start == 12)
+        let afterClose = timeline.apply(SpeakTimelineEvent(sequence: 1, revision: 1, words: [], sentences: [],
+                                                         isFinal: true, gap: true))
+        #expect(afterClose == nil)
+    }
+
+    @Test func changedBytesCannotReplaceAStagedRetry() async throws {
+        let f = try fixture()
+        let transport = FakeTranscribeTransport(sessionId: f.sessionId, results: [:], failing: [0])
+        let uploader = SpeakTranscribeUploader(sessionId: f.sessionId, language: f.language, consent: "none", transport: transport)
+        let chunk = SpeakChunkPlanner.Chunk(seq: 0, start: 0, end: 8)
+        let original = Data([1, 2])
+        #expect(await uploader.add(chunk, audio: original))
+        #expect(!(await uploader.add(chunk, audio: Data([3, 4]))))
+        #expect(transport.sends[0] == 1)
+        #expect(await uploader.add(chunk, audio: original))
+        #expect(transport.sends[0] == 2)
+    }
+
+    @Test func aClosingGapUnlocksAlreadyResolvedLaterWords() async throws {
+        let f = try fixture()
+        let later = try #require(f.chunks.first { $0.seq == 1 })
+        let transport = FakeTranscribeTransport(sessionId: f.sessionId, results: [1: later.result])
+        let uploader = SpeakTranscribeUploader(sessionId: f.sessionId, language: f.language, consent: "none", transport: transport)
+        for c in f.chunks where c.seq <= later.seq {
+            await uploader.add(SpeakChunkPlanner.Chunk(seq: c.seq, start: c.start, end: c.end), audio: Data([1]))
+        }
+        _ = await uploader.refresh()
+        #expect(await uploader.result.words.isEmpty, "later words wait for an unresolved sequence")
+        let closed = await uploader.finishAndWait(maxWait: 2, sleep: { _ in })
+        #expect(!closed.complete)
+        #expect(closed.gaps == [0])
+        #expect(closed.words.map(\.text) == later.result.words?.map(\.text))
+        #expect(closed.completedSpans?.first?.sequence == 1)
+        #expect(await uploader.ledger.gaps.isEmpty, "a closing snapshot leaves retries possible")
     }
 
     @Test func theUploadCarriesTheContractFields() throws {

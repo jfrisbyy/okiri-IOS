@@ -32,6 +32,8 @@ import Foundation
 nonisolated struct SpeakTranscriptResult: Hashable, Sendable {
     let words: [SpokenWord]
     let sentences: [SpeakWordRange]
+    /// Sentence provenance for results merged from the chunk stream.
+    let completedSpans: [SpeakTimelineCompletedSpan]?
     /// Every chunk is resolved (words or a gap): the transcript will not change.
     let complete: Bool
     /// Seqs that became gaps (never received, refused, or failed past their attempts).
@@ -44,9 +46,10 @@ nonisolated struct SpeakTranscriptResult: Hashable, Sendable {
     let refusedStatus: Int?
 
     init(words: [SpokenWord], sentences: [SpeakWordRange], complete: Bool, gaps: [Int] = [], chunks: Int = 0,
-         offline: Bool = false, refusedStatus: Int? = nil) {
+         offline: Bool = false, refusedStatus: Int? = nil, completedSpans: [SpeakTimelineCompletedSpan]? = nil) {
         self.words = words
         self.sentences = sentences
+        self.completedSpans = completedSpans
         self.complete = complete
         self.gaps = gaps
         self.chunks = chunks

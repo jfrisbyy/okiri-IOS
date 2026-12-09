@@ -387,3 +387,132 @@ nonisolated struct SmartSearchOriginalsWire: Decodable, Sendable {
         return out
     }
 }
+
+// MARK: - Typed catalogue discovery
+
+nonisolated enum SmartSearchCatalogueScope: Codable, Hashable, Sendable {
+    case personal
+    case `class`(id: String)
+
+    private enum CodingKeys: String, CodingKey { case kind, id }
+    private enum Kind: String, Codable { case personal, `class` }
+
+    init(from decoder: Decoder) throws {
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        switch try fields.decode(Kind.self, forKey: .kind) {
+        case .personal: self = .personal
+        case .class: self = .class(id: try fields.decode(String.self, forKey: .id))
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var fields = encoder.container(keyedBy: CodingKeys.self)
+        switch self {
+        case .personal:
+            try fields.encode(Kind.personal, forKey: .kind)
+        case let .class(id):
+            try fields.encode(Kind.class, forKey: .kind)
+            try fields.encode(id, forKey: .id)
+        }
+    }
+}
+
+nonisolated enum SmartSearchCatalogueTarget: Codable, Hashable, Sendable {
+    case topic(id: Int)
+    case video(id: String)
+    case publisherItem(id: String)
+    case story(id: String)
+    case source(kind: String, id: String)
+
+    private enum CodingKeys: String, CodingKey { case kind, id, source }
+    private enum Kind: String, Codable { case topic, video, publisherItem, story, source }
+    private struct SourceIdentity: Codable {
+        enum Kind: String, Codable { case video, news, story, official }
+        let kind: Kind
+        let id: String
+    }
+
+    init(from decoder: Decoder) throws {
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        switch try fields.decode(Kind.self, forKey: .kind) {
+        case .topic:
+            let id = try fields.decode(Int.self, forKey: .id)
+            guard (1...999_999_999).contains(id) else {
+                throw DecodingError.dataCorruptedError(forKey: .id, in: fields, debugDescription: "Invalid topic ID")
+            }
+            self = .topic(id: id)
+        case .video: self = .video(id: try fields.decode(String.self, forKey: .id))
+        case .publisherItem: self = .publisherItem(id: try fields.decode(String.self, forKey: .id))
+        case .story: self = .story(id: try fields.decode(String.self, forKey: .id))
+        case .source:
+            let source = try fields.decode(SourceIdentity.self, forKey: .source)
+            self = .source(kind: source.kind.rawValue, id: source.id)
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var fields = encoder.container(keyedBy: CodingKeys.self)
+        switch self {
+        case let .topic(id):
+            try fields.encode(Kind.topic, forKey: .kind)
+            try fields.encode(id, forKey: .id)
+        case let .video(id):
+            try fields.encode(Kind.video, forKey: .kind)
+            try fields.encode(id, forKey: .id)
+        case let .publisherItem(id):
+            try fields.encode(Kind.publisherItem, forKey: .kind)
+            try fields.encode(id, forKey: .id)
+        case let .story(id):
+            try fields.encode(Kind.story, forKey: .kind)
+            try fields.encode(id, forKey: .id)
+        case let .source(kind, id):
+            guard let sourceKind = SourceIdentity.Kind(rawValue: kind) else {
+                throw EncodingError.invalidValue(kind, .init(codingPath: encoder.codingPath, debugDescription: "Invalid source kind"))
+            }
+            try fields.encode(Kind.source, forKey: .kind)
+            try fields.encode(SourceIdentity(kind: sourceKind, id: id), forKey: .source)
+        }
+    }
+}
+
+nonisolated enum SmartSearchCataloguePurpose: String, Encodable, Sendable { case preview, open }
+
+nonisolated struct SmartSearchCatalogueHit: Decodable, Hashable, Sendable {
+    enum Kind: String, Decodable, Sendable { case tag, video, publisherItem, story, source }
+    let kind: Kind
+    let title: String
+    let target: SmartSearchCatalogueTarget
+    let follow: FeedFollowHandle?
+
+    func isValid(in scope: SmartSearchCatalogueScope) -> Bool {
+        switch (kind, target) {
+        case let (.tag, .topic(id)):
+            guard let follow else { return true }
+            return scope == .personal && follow.kind == .topic && follow.ref == String(id)
+        case (.video, .video), (.publisherItem, .publisherItem), (.story, .story), (.source, .source):
+            return follow == nil
+        default:
+            return false
+        }
+    }
+}
+
+nonisolated struct SmartSearchCatalogueResponse: Decodable, Sendable {
+    enum Status: String, Decodable, Sendable { case matched, empty, unsupported, unavailable, forbidden }
+    let v: Int
+    let language: String
+    let scope: SmartSearchCatalogueScope
+    let queryKind: SmartSearchTypedQuery.Kind?
+    let status: Status
+    let hits: [SmartSearchCatalogueHit]
+
+    static func decode(_ data: Data, languageCode: String, scope: SmartSearchCatalogueScope,
+                       queryKind: SmartSearchTypedQuery.Kind?, target: SmartSearchCatalogueTarget? = nil) -> Self? {
+        guard let wire = try? JSONDecoder().decode(Self.self, from: data), wire.v == 1,
+              wire.language == languageCode, wire.scope == scope, wire.queryKind == queryKind,
+              wire.hits.allSatisfy({ $0.isValid(in: scope) }),
+              (wire.status == .matched) == !wire.hits.isEmpty else { return nil }
+        if let target, wire.status == .matched, !wire.hits.contains(where: { $0.target == target }) { return nil }
+        return wire
+    }
+}

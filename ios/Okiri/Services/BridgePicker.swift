@@ -87,9 +87,10 @@ nonisolated struct BridgeContext: Hashable, Sendable {
     let span: String
 
     static func make(words: [SpokenWord], sentences: [SpeakWordRange], span: SpeakWordRange) -> BridgeContext? {
-        guard span.last < words.count else { return nil }
+        guard span.first >= 0, span.last < words.count else { return nil }
         let own = sentences.first { $0.contains(span.first) } ?? SpeakWordRange(0, words.count - 1)
-        let previous = sentences.last { $0.last < own.first }
+        guard own.first >= 0, own.last < words.count, own.contains(span.last) else { return nil }
+        let previous = sentences.last { $0.first >= 0 && $0.last < own.first }
         let lowest = previous?.first ?? own.first
         let earlier = words[lowest..<span.first].filter { $0.lang == .target }
         let before = Array(earlier.suffix(max(0, Tuning.speakBridgeBeforeWords)))

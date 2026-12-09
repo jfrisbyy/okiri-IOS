@@ -26,6 +26,7 @@ import type { CefrBand } from "./config.ts";
 import { CEFR_BANDS, CONFIG } from "./config.ts";
 import { isLanguageCode } from "./feed_v2_contract.ts";
 import { isTrackBand, parseCorePackId } from "./core_packs.ts";
+import { packedStarterConcepts } from "./target_pack.ts";
 
 export const LESSON_CONTRACT_VERSION = 1;
 
@@ -414,18 +415,24 @@ export function comprehensionInNative(level: CefrBand, from: string = CONFIG.les
 /** Most concepts one starter-set request may list. */
 export const MAX_STARTER_CONCEPTS = 400;
 
-/** The starter-set job's body: a language and its concept list (the server holds no concept map). */
+/** The starter-set job's body. An active pack can supply and scope its concept list. */
 export function parseStarterPlan(
   raw: unknown, isTarget: (code: string) => boolean, isNative: (code: string) => boolean,
 ): { ok: true; value: { language: string; concepts: { id: string; level: CefrBand }[]; natives?: string[]; types?: LibraryItemType[] } } | { ok: false; error: string } {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { ok: false, error: "body must be an object" };
   const b = raw as Record<string, unknown>;
-  if (typeof b.language !== "string" || !isLanguageCode(b.language) || !isTarget(b.language)) return { ok: false, error: "language is not a target language" };
-  if (!Array.isArray(b.concepts) || b.concepts.length === 0 || b.concepts.length > MAX_STARTER_CONCEPTS) return { ok: false, error: "concepts must be a non-empty list" };
+  if (!isLanguageCode(b.language)) return { ok: false, error: "language is not a target language" };
+  const packed = packedStarterConcepts(b.language);
+  if (packed === null) return { ok: false, error: "lesson starter is disabled for this target pack" };
+  if (packed === undefined && !isTarget(b.language)) return { ok: false, error: "language is not a target language" };
+  const requested = b.concepts === undefined ? packed : b.concepts;
+  if (!Array.isArray(requested) || requested.length === 0 || requested.length > MAX_STARTER_CONCEPTS) return { ok: false, error: "concepts must be a non-empty list" };
+  const approved = new Map(packed?.map(({ id, level }) => [id, level]));
   const concepts: { id: string; level: CefrBand }[] = [];
-  for (const c of b.concepts) {
+  for (const c of requested) {
     const r = c as Record<string, unknown>;
     if (!r || !isSlug(r.id) || !isCefrBand(r.level)) return { ok: false, error: "each concept needs a slug id and a CEFR level" };
+    if (packed && approved.get(r.id) !== r.level) return { ok: false, error: "concept is outside the active target pack" };
     concepts.push({ id: r.id, level: r.level });
   }
   let natives: string[] | undefined;

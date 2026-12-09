@@ -72,10 +72,20 @@ struct AssessmentView: View {
     var body: some View {
         ZStack {
             AuraBackground()
-            switch stage {
-            case .intro: introStage
-            case .quiz: quizStage
-            case .results: resultsStage
+            if store.canTakePlacementTest {
+                switch stage {
+                case .intro: introStage
+                case .quiz: quizStage
+                case .results: resultsStage
+                }
+            } else {
+                VStack(spacing: Space.lg) {
+                    Text("The level check is unavailable for this language.")
+                        .foregroundStyle(Theme.text)
+                        .multilineTextAlignment(.center)
+                    primaryButton("Close") { leave() }
+                }
+                .padding(Space.xl)
             }
         }
     }
@@ -513,9 +523,7 @@ struct AssessmentView: View {
 
     private func beginQuiz() {
         Haptics.select()
-        // The bank is the content probes (three real items per concept, D6/B9);
-        // hand-written items only fill in where content is missing.
-        engine = PlacementEngine(bank: AssessmentService.placementBank(concepts: store.concepts, probes: store.probeContent))
+        engine = store.makePlacementTest()
         result = nil
         loadNext()
         withAnimation(Theme.motion(.spring(response: 0.4, dampingFraction: 0.85), reduceMotion: reduceMotion)) { stage = .quiz }
@@ -523,6 +531,7 @@ struct AssessmentView: View {
 
     private func declareBeginner() {
         Haptics.select()
+        engine = store.makePlacementTest()
         engine.declareBeginner()
         let r = engine.result()
         result = r
@@ -538,7 +547,7 @@ struct AssessmentView: View {
     private func check(_ q: AssessmentQuestion) {
         guard let selected else { return }
         let correct = selected == q.correctAnswer
-        engine.record(q, correct: correct)
+        guard store.recordPlacementAnswer(q, correct: correct, in: &engine) else { leave(); return }
         if correct { Haptics.success() }
         else { Haptics.error() }
         withAnimation(Theme.motion(.spring(response: 0.35, dampingFraction: 0.8), reduceMotion: reduceMotion)) { revealed = true }
@@ -559,7 +568,7 @@ struct AssessmentView: View {
 
     private func finish(_ result: PlacementResult) {
         Haptics.success()
-        store.applyPlacement(result, isFirstRun: isFirstRun)
+        store.applyPlacementTest(result)
         dismiss()
     }
 

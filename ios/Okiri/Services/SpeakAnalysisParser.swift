@@ -23,14 +23,18 @@ nonisolated enum SpeakAnalysisParser {
     static func parse(_ data: Data, session: SpeakSession, knownConceptIds: Set<String>,
                       sentMatchIds: Set<String>) -> SpeakAnalysis? {
         guard let raw = try? JSONDecoder().decode(SpeakAnalysis.self, from: data),
-              raw.sessionId == session.id else { return nil }
+              raw.sessionId == session.id, raw.v == SpeakSession.contractVersion else { return nil }
         return validated(raw, session: session, knownConceptIds: knownConceptIds, sentMatchIds: sentMatchIds)
     }
 
     static func validated(_ raw: SpeakAnalysis, session: SpeakSession, knownConceptIds: Set<String>,
                           sentMatchIds: Set<String>) -> SpeakAnalysis {
+        func final(_ range: SpeakWordRange) -> Bool {
+            range.first >= 0 && range.last < session.words.count && SpeechEvidenceGuard.isFinal(range, in: session)
+        }
+
         func echoes(_ said: String, _ range: SpeakWordRange) -> Bool {
-            guard range.last < session.words.count else { return false }
+            guard final(range) else { return false }
             let heard = ShadowingScorer.parts(of: session.text(in: range))
             return !heard.isEmpty && heard == ShadowingScorer.parts(of: said)
         }
@@ -54,13 +58,14 @@ nonisolated enum SpeakAnalysisParser {
             return SpeakSwitch(range: item.range, said: item.said, target: item.target, kind: item.kind,
                                conceptId: conceptId, asked: item.asked, lex: item.lex)
         }
-        var seenUses: Set<String> = []
-        let uses = raw.uses.filter { sentMatchIds.contains($0.m) && seenUses.insert($0.m).inserted }
+        // Retain contradictory grades so the evidence planner can reject the match.
+        var seenUses: Set<SpeakUse> = []
+        let uses = raw.uses.filter { sentMatchIds.contains($0.m) && seenUses.insert($0).inserted }
         let wentWell = raw.wentWell.compactMap { item -> SpeakWentWell? in
-            guard item.range.last < session.words.count else { return nil }
+            guard final(item.range) else { return nil }
             return SpeakWentWell(range: item.range, conceptId: concept(item.conceptId))
         }
-        let notes = raw.pronunciationNotes.filter { $0.range.last < session.words.count }
+        let notes = raw.pronunciationNotes.filter { final($0.range) }
 
         var out = SpeakAnalysis(sessionId: raw.sessionId)
         out.issues = Array(issues.prefix(max(0, Tuning.speakAnalysisMaxIssues)))

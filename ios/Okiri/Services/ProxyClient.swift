@@ -57,8 +57,9 @@ nonisolated enum ProxyClient {
 
     /// The request with the signed-in learner's session token (and the public
     /// project key the gateway expects) attached, or nil when nobody is signed in.
-    static func authorized(_ request: URLRequest) async -> URLRequest? {
+    static func authorized(_ request: URLRequest, expectedUserID: String? = nil) async -> URLRequest? {
         guard let token = await SupabaseManager.accessToken() else { return nil }
+        if let expectedUserID, AIConsentPolicy.userId(fromAccessToken: token) != expectedUserID.lowercased() { return nil }
         // AS-2 (App Store 5.1.2(i)): nothing the learner wrote or said leaves before they allow the AI services.
         guard await AIConsentGate.admit(request, token: token) else { return nil }
         var signed = request

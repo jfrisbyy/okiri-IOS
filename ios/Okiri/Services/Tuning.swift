@@ -1617,6 +1617,8 @@ nonisolated extension Tuning {
     // the chunked tier; docs/speaking-engine-design.md §11). The server's caps are backend CONFIG.speak.transcribe.
     /// The Edge Function the phone uploads chunks to.
     static let speakTranscribeFunction: String = "speak-transcribe"
+    /// The consent-gated Edge Function that receives contextual text for bridge and segment requests.
+    static let speakAssistFunction: String = "speak-assist"
     /// Audio level frames the chunk planner reads (seconds per frame).
     static let speakTranscribeFrameSeconds: Double = 0.1
     /// A chunk is cut at the first pause once it holds this many seconds of audio…

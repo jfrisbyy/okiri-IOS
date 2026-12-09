@@ -99,13 +99,19 @@ nonisolated struct MasteryProof: Codable, Hashable, Sendable {
 
     /// Book one correct answer showing `kinds` on `dayKey`.
     mutating func record(_ kinds: Set<MasteryEvidenceKind>, dayKey: String) {
-        guard !dayKey.isEmpty else { return }
         for kind in kinds { append(dayKey, to: kind) }
+    }
+
+    /// Merge proof from another snapshot of the same concept.
+    mutating func formUnion(_ other: MasteryProof) {
+        for kind in MasteryEvidenceKind.allCases {
+            for day in other.days(kind) { append(day, to: kind) }
+        }
     }
 
     private mutating func append(_ day: String, to kind: MasteryEvidenceKind) {
         var list = days(kind)
-        guard !list.contains(day) else { return }
+        guard !day.isEmpty, !list.contains(day) else { return }
         list.append(day)
         list.sort()
         let keep = max(Tuning.masteryProofMinDays, Tuning.masteryProofDaysKept)
@@ -130,7 +136,8 @@ nonisolated enum MasteryRule {
         if !proof.has(.recognition) { missing.append(.recognition) }
         if productive && !proof.has(.recall) { missing.append(.recall) }
         if productive && Tuning.masteryRequiresProductiveUse(category) && !proof.has(.productive) { missing.append(.productive) }
-        if proof.correctDays.count < max(1, Tuning.masteryProofMinDays) { missing.append(.anotherDay) }
+        let qualifyingDays = productive ? proof.correctDays : Set(proof.recognitionDays)
+        if qualifyingDays.count < max(1, Tuning.masteryProofMinDays) { missing.append(.anotherDay) }
         return missing
     }
 

@@ -73,7 +73,7 @@ past the core wait for the pool transcripts.
 | MADLAD-400 `zu` | Web text | Common Crawl | — | ODC-By | [V-doc `docs/languages/zu.md`] | cross-check internal (lexicon attestation) |
 | isiZulu Wikipedia | Encyclopaedic text | Wikipedia | — | CC BY-SA | [V-doc] | rejected for the shipped table (would make it CC BY-SA) |
 | Leipzig Corpora Collection (Zulu) | Web and news counts | — | — | **not cleared**: anti-bot challenge page on 9 Dec 2026 | [V] | rejected until a human reads the licence (owner O5) |
-| FrequencyWords | OpenSubtitles counts | — | — | not checked: `zu_50k.txt` HTTP 429 on 9 Dec 2026; OpenSubtitles has no en–zu pair [V-doc] | [V] | rejected (a list, if any, would be tiny) |
+| FrequencyWords | OpenSubtitles counts | — | — | not checked: `zu_50k.txt` HTTP 429 on 9 Dec 2026, and HTTP 404 when the same raw URL was fetched again in the evidence pass (2026-12-09), so whether a Zulu list exists is unresolved; OpenSubtitles has no en–zu pair [V-doc] | [V] | rejected (a list, if any, would be tiny) |
 | wordfreq | — | — | — | no Zulu in the README language table | [V] by the author 9 Dec 2026 | rejected |
 
 **Why FLEURS is primary:** it is the only isiZulu frequency source found whose licence is in the

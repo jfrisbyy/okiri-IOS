@@ -64,11 +64,13 @@ licences are in the allowed set.
 
 ## Sources
 
+URLs read on 2026-12-09 for the tags in this file: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en, https://creativecommons.org/licenses/by/4.0/legalcode.en, https://huggingface.co/datasets/google/fleurs (README at `raw/main/README.md`), https://github.com/facebookresearch/flores, https://opendatacommons.org/licenses/by/1-0/, https://github.com/rspeer/wordfreq, https://github.com/hermitdave/FrequencyWords. Re-read today: the CC BY-SA 4.0 §1(7) and §2(a)(1) and §3(a)/(b) wording, the CC BY 4.0 §2(a)(1) and §3(a), the FLEURS YAML `license: cc-by-4.0`, the card sentence "All datasets are licensed under the Creative Commons license (CC-BY)", the `fil_ph` config (1,884 train, 418 validation, 964 test rows = 3,266 [V computed matches]), the FLoRes derivation sentence, FLORES-200 "CC-BY-SA 4.0", and ODC-By §3.1 commercial use.
+
 **The situation** (interim notes §4, checked 9 December 2026). No published, lemmatised Tagalog
 frequency list with a commercial-clear licence and a usable size was found. FrequencyWords has
 only a 2016 Tagalog list of 6,033 lines totalling 47,566 tokens [V computed by the author];
 `content/2018/tl/tl_50k.txt` returned HTTP 404 [V]. wordfreq lists Tagalog (`fil`) but its data
-are forms only and "unlikely to be updated again" [V, README, author]. The Leipzig Corpora
+are forms only and "unlikely to be updated again" [V wordfreq README, github.com/rspeer/wordfreq, read 2026-12-09]; the README gives the code as Apache-licensed and the data files as CC BY-SA 4.0, and lists `fil` with three sources (Wikipedia, subtitles, web). The Leipzig Corpora
 Collection served an anti-bot page, so its Tagalog holdings and terms were **not verified**.
 So Okiri builds its own list.
 
@@ -80,8 +82,8 @@ So Okiri builds its own list.
 | kaikki.org Tagalog (English Wiktionary extract) | 34,331 distinct words, extracted 2026-10-30 [V, author] | Wiktionary | — | Not stated on the page; Wiktionary is CC BY-SA and GFDL [I] | [V] page read; licence [I] | **cross-check internal**: analyser lexicon, server-side validation only |
 | UD Tagalog-TRG | 55 annotated sentences from Schachter & Otanes 1972 and De Vos 2010 [V, README] | Treebank | small | CC BY-SA 4.0 [V] | [V] | **cross-check internal**: analyser test set, never shipped or quoted |
 | calamanCy `tl_calamancy_md` 0.2.0 and its training data (UD Tagalog-NewsCrawl, TLUnified-NER) | Lemma and POS proposals | News (Leipzig-derived) and web | 12,495 train sentences, 286,891 tokens [V, card] | Model MIT [V]; TLUnified-NER GPL-3.0 [V]; UD-NewsCrawl no licence field [V computed] | [V] | **cross-check internal**: server-side tool only; nothing of it ships |
-| FrequencyWords 2016 `tl` | Subtitle word list | OpenSubtitles | 47,566 tokens [V computed, author] | CC BY-SA 4.0 [V] | [V] | **cross-check internal** (too small to rank) |
-| wordfreq `fil` | Word frequencies, forms only | Wikipedia, subtitles, web | not measured | CC BY-SA 4.0 data [V, author] | [V] | **cross-check internal** (forms only, frozen) |
+| FrequencyWords 2016 `tl` | Subtitle word list | OpenSubtitles | 47,566 tokens [V computed, author] | CC BY-SA 4.0 [V FrequencyWords README, github.com/hermitdave/FrequencyWords, read 2026-12-09] ("MIT License for code. CC-by-sa-4.0 for content"; lists generated from OpenSubtitles) | [V] | **cross-check internal** (too small to rank) |
+| wordfreq `fil` | Word frequencies, forms only | Wikipedia, subtitles, web | not measured | CC BY-SA 4.0 data [V wordfreq README, github.com/rspeer/wordfreq, read 2026-12-09] | [V] | **cross-check internal** (forms only, frozen) |
 | OpenSubtitles en–tl (OPUS) | Subtitle dialogue | Subtitles, much of it translated | 1.07M pairs [V-doc: brief] | OPUS terms; subtitle rights unclear [I] | [V-doc] | **cross-check internal** only |
 | Tagalog Wikipedia | Encyclopaedia text | Wikipedia | 50,915 articles [V-doc: brief] | CC BY-SA | [V-doc] | rejected for ranking (formal, often deep Tagalog) |
 | Leipzig Corpora Collection Tagalog | Possibly news and web corpora | — | unknown | unknown (anti-bot page) | not verified | rejected for now (retry, map call 19) |

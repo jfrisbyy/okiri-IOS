@@ -944,7 +944,7 @@ Notes on concepts, keyed by id, not new concepts. All are [I].
 
 **Identified, not opened [I]:**
 - **KWF library catalogue** entry for the *Manwal sa Masinop na Pagsulat* (2014, ed. V. S.
-  Almario), https://library.kwf.gov.ph/bib/1571, seen only in search results.
+  Almario), https://library.kwf.gov.ph/bib/1571, seen only in search results; a fetch on 2026-12-09 of https://library.kwf.gov.ph/bib/1571 returned only a bot-protection page (Anubis), so the record stays unread [I].
 
 **From knowledge, not checked in this session [I]:**
 - Kroeger, P. (1993). *Phrase Structure and Grammatical Relations in Tagalog.* Stanford: CSLI.

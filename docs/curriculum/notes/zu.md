@@ -379,28 +379,28 @@ from clip band shares uses the same lemma table.
 - **Use:** Stress and lengthening on the second-to-last syllable of the word or phrase, which shifts when suffixes are added. Full notes: `phonology/zu.md`, Concept notes.
 - **Pitfalls:** fr: final stress; en: stress kept on the stem's syllable; all: not moving the stress when a suffix is added.
 - **Teach and prove:** clap-the-stress; imitation as practice only (no evidence). Mastery: 80% on 'which syllable is long' listening discrimination. Scoring today: not scored at launch; modelled in audio.
-- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; teaching notes AI-written, unchecked [I].
+- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; penultimate stress with phrase-final lengthening checked against Wikipedia "Zulu language" (Stress) [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09]; the shift with suffixes is I; teaching notes AI-written, unchecked [I].
 
 ### `clicks-c-q-x`
-- **Form:** dental c, (post)alveolar q, lateral x; and click vs k/t substitution. Pairs and families: c vs q vs x in otherwise similar stems; click vs no click.
-- **Use:** Dental c, alveolar q and lateral x: how each is made, heard and told apart; the feature learners fear most and the one that makes isiZulu recognisable. Full notes: `phonology/zu.md`, Concept notes.
+- **Form:** dental c, postalveolar q, lateral x; and click vs k/t substitution. Pairs and families: c vs q vs x in otherwise similar stems; click vs no click.
+- **Use:** Dental c, postalveolar q and lateral x: how each is made, heard and told apart; the feature learners fear most and the one that makes isiZulu recognisable. Full notes: `phonology/zu.md`, Concept notes.
 - **Pitfalls:** all six: replacing clicks with k or t; zh-Hans: pinyin c, q, x; en: using the tut-tut noise only in isolation, not inside words.
 - **Teach and prove:** articulation videos, then three-way discrimination, then imitation. Mastery: 80% three-way discrimination. Production is reported ('recogniser heard the target word') but not required. Scoring today: transcript-only: the recogniser decides whether the click word was heard; generous at A1 (right click place). Phoneme scoring later (§3).
-- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; teaching notes AI-written, unchecked [I].
+- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; places of articulation checked against Wikipedia "Zulu language" (Phonology, Orthography), read 2026-12-09 [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09]; teaching notes AI-written, unchecked [I].
 
 ### `lateral-fricatives-hl-dl`
 - **Form:** voiceless hl vs voiced dl vs l, sh, s. Pairs and families: hl vs sh; dl vs l.
 - **Use:** The voiceless and voiced lateral fricatives, frequent in core words (hlala, hlanu, -dla). Full notes: `phonology/zu.md`, Concept notes.
 - **Pitfalls:** all: hl as sh, s or 'thl'/'kl'; dl as l or as d + l.
 - **Teach and prove:** contrast listening; production in core words (-hlala, -dla). Mastery: recogniser accepts the taught words. Scoring today: transcript-only.
-- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; forms attested in the map's example cell: *ukudla* [V-att: FLEURS] (map reading of 8 Dec 2026) [V-doc `zu.md`]; teaching notes AI-written, unchecked [I].
+- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; hl and dl as lateral fricatives checked against Wikipedia "Zulu language" (consonant table, Orthography) [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09]; forms attested in the map's example cell: *ukudla* [V-att: FLEURS] (map reading of 8 Dec 2026) [V-doc `zu.md`]; teaching notes AI-written, unchecked [I].
 
 ### `aspiration-p-ph-t-th-k-kh`
 - **Form:** plain (often ejective) p, t, k vs aspirated ph, th, kh. Pairs and families: p/ph, t/th, k/kh minimal pairs (to collect from the frequency list, not invented).
 - **Use:** Plain (ejective-like) p, t, k against aspirated ph, th, kh; English speakers aspirate everything, French and Spanish speakers nothing. Full notes: `phonology/zu.md`, Concept notes.
 - **Pitfalls:** en: aspirating plain p, t, k; es, fr, pt-BR: no aspiration on ph, th, kh; en, es, fr, pt-BR: th as English th or plain t; zh-Hans, hi: an advantage (native contrast).
 - **Teach and prove:** en: suppress aspiration on plain stops; es, fr, pt-BR: add it on ph/th/kh; zh-Hans, hi: map from native contrast. Mastery: discrimination 80%. Scoring today: transcript-only.
-- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; teaching notes AI-written, unchecked [I].
+- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; plain (ejective) versus aspirated stops checked against Wikipedia "Zulu language" (consonant table notes) [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09]; learner-language remarks I; teaching notes AI-written, unchecked [I].
 
 ### `introducing-yourself`
 - **Form:** name frame (igama + possessive -mi + copulative ngu-), origin (-vela + locative), residence (-hlala + locative), job.
@@ -711,28 +711,28 @@ from clip band shares uses the same lemma table.
 - **Use:** Implosive b against depressor bh (a slack or breathy-voiced stop that also lowers the following tone); the contrast separates words. Full notes: `phonology/zu.md`, Concept notes.
 - **Pitfalls:** en: English b for both; hi: Hindi bh as a starting point, not identical (verify with learner-corpus audio); all: not hearing the lowered tone after bh.
 - **Teach and prove:** hi: Hindi bh is a closer start than English b but not identical (verify with learner-corpus audio); en: English b is neither; discrimination then imitation. Mastery: 75% discrimination. Scoring today: transcript-only.
-- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; teaching notes AI-written, unchecked [I].
+- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; b implosive, bh slack-voiced depressor checked against Wikipedia "Zulu language" (consonant table, Depressor consonants) [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09]; teaching notes AI-written, unchecked [I].
 
 ### `click-variants-zu`
 - **Form:** plain (c, q, x), aspirated (ch, qh, xh), voiced (gc, gq, gx), nasal (nc, nq, nx), and the voiced nasal series (ngc, ngq, ngx). Pairs and families: place-by-manner grid.
 - **Use:** Each click in voiced (gc, gq, gx), nasal (nc, nq, nx), voiced nasal (ngc, ngq, ngx) and aspirated (ch, qh, xh) form; recognised at A2, produced as well as possible. Full notes: `phonology/zu.md`, Concept notes.
 - **Pitfalls:** all: dropping the nasal of nc, nq, nx or the voicing of gc, gq, gx; inserting a vowel between n and the click.
 - **Teach and prove:** grid listening, then production of the nasal series. Mastery: recognises variants in core words. Scoring today: transcript-only; generous until B1.
-- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; teaching notes AI-written, unchecked [I].
+- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; the click series and spellings checked against Wikipedia "Zulu language" (Orthography table) [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09]; teaching notes AI-written, unchecked [I].
 
 ### `tone-awareness-zu`
 - **Form:** high vs low tone, unwritten; depressor consonants lower following tones. Pairs and families: the two u- subject concords; tone-only pairs (to be collected with audio).
 - **Use:** isiZulu is tonal but writes no tone; some word pairs differ only in tone, and depressor consonants lower tone; heard in reference audio, not scored. Full notes: `phonology/zu.md`, Concept notes.
 - **Pitfalls:** zh-Hans: expecting fixed lexical tones per syllable; en, es, fr, pt-BR, hi: hearing pitch as stress or emotion only.
 - **Teach and prove:** zh-Hans: reassure but warn tone is grammatical too and shifts in context (high-tone shift, depressors, §3.1); listening discrimination. Mastery: hears the 2sg/class 1 contrast in context (80%). Scoring today: listening only, outside level-up (D8).
-- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; teaching notes AI-written, unchecked [I].
+- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; tonal, tone unwritten, depressors lower pitch checked against Wikipedia "Zulu language" (Tone, Depressor consonants) [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09]; teaching notes AI-written, unchecked [I].
 
 ### `syllabic-nasals-and-prenasalised-zu`
 - **Form:** syllabic m in um- before polysyllabic stems; prenasalised mb, nd, ng, nk, nj, ny word-initially. Pairs and families: um- + consonant vs umu- + consonant.
 - **Use:** The syllabic nasal of um- before consonant-initial stems (counted as a syllable, so it can carry the penultimate stress), the prenasalised clusters mb, nd, ng, nk, nj, ny at the start of words and syllables, and the velar nasal; English speakers insert a vowel or drop the nasal. Full notes: `phonology/zu.md`, Concept notes.
 - **Pitfalls:** en, es, fr, pt-BR: an epenthetic vowel before the nasal, or the nasal dropped.
 - **Teach and prove:** en, es, fr, pt-BR: epenthetic vowel or dropped nasal; count syllables, imitate (practice). Mastery: 80% on 'how many syllables' listening items; production reported, not required. Scoring today: transcript-only.
-- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; teaching notes AI-written, unchecked [I].
+- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; syllabic m as a syllable and prenasalisation checked against Wikipedia "Zulu language" (Phonotactics) [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09]; the learner errors are I; teaching notes AI-written, unchecked [I].
 
 ### `everyday-connectors`
 - **Form:** ngoba, ngakho, bese (+ subjunctive), ngemva kwalokho, kodwa, futhi.

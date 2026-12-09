@@ -10,6 +10,11 @@ applied: 22
 rejected: 0
 owner: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 16
+evidence_sources_unreachable: 1
+evidence_tags_upgraded: 20
+evidence_claims_corrected: 3
 ```
 
 # Slovak (sk): reviews and disagreement log
@@ -298,3 +303,45 @@ judgement only, and owner decisions remain.
 8. **Migration** to `docs/languages/STANDARD.md`: done (this file, "Post-review changes").
 
 Both reviewers and the resolver are AI. No native speaker checked this work.
+
+---
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 (session 8, languages B): every source named with a URL in the four content files was fetched and read for the claims it covers. Tags were changed only where a passage supports the claim. The Hanulíková & Hamann PDF (JIPA 40/3) was fetched from the Cambridge URL, its text layer extracted locally and read in full (consonant chart and text, vowel section, diphthongs, devoicing and assimilation, stress and rhythmic law, dialect remarks, the passage). Tags added or reformatted use the form `[V <source>, <host>, read 2026-12-09]`. Existing bare `[V]` tags in the phonology file that this source supports were left as they are, except at section headings and the Sources lines, which now carry the full form.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Hanulíková & Hamann 2010, Slovak (JIPA 40/3) | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0025100310000162 | fetched 2026-12-09 (PDF; text extracted with pdftotext) | 34: consonant and vowel inventory, diphthongs, syllabic liquids, final devoicing, assimilation, v allophony, stress, rhythmic law, ä, ľ, dialect remarks, Czech intelligibility | 13 (notes: 10 Sources lines, 3 Form tags) | 1 (Czech wording) and 1 downgrade (no tone) |
+| 2 | Crossref record of the same article | https://api.crossref.org/works/10.1017/S0025100310000162 | fetched 2026-12-09 | 1: title, authors, volume, issue, pages, year | 0 (existing tag re-formatted) | 0 |
+| 3 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | 2: "MIT License for code. CC-by-sa-4.0 for content."; OpenSubtitles 2018 provenance | 0 (re-formatted) | 0 |
+| 4 | FrequencyWords `sk_full.txt` (curl, recomputed) | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/sk/sk_full.txt | fetched 2026-12-09 | 17: sha256, 750,446 lines, 50,858,874 tokens, ranks of 14 listed forms (hej 48, no 45, teda 204, proste 348, veď 328, akože 1,287, čau 706, jj 10,001, dolárov 626, eur 10,176, fbi 1,163, pane 123, meniny 56,697, halušky 80,506) all match | 0 (already [V computed]) | 0 |
+| 5 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt | fetched 2026-12-09 (WebFetch and curl) | 3: §2(a)(1) grant, §3(b) ShareAlike, no non-commercial limit | 0 (re-formatted) | 0 |
+| 6 | Stanza on PyPI | https://pypi.org/pypi/stanza/json | fetched 2026-12-09 | 2: version 1.15.1, "Apache License 2.0" | 0 (re-formatted) | 0 |
+| 7 | UD_Slovak-SNK | https://universaldependencies.org/treebanks/sk_snk/index.html | fetched 2026-12-09 | 1: CC BY-SA 4.0 | 0 (re-formatted) | 0 |
+| 8 | SNK corpora page | https://korpus.sk/korpusy-a-databazy/korpusy-snk/ | fetched 2026-12-09 (WebFetch and curl, Slovak text read) | 5: prim-11.0 dates and size, frequency lists, spoken corpus, ERRKORP, research-use terms | 3 (map rows, frequency rows: tags now name the page) | 1 (research use free; registration gives search access) |
+| 9 | JÚĽŠ SAV home page | https://www.juls.savba.sk | fetched 2026-12-09 | 2: reachable; no licence or terms page listed | 0 (re-formatted) | 0 |
+| 10 | JÚĽŠ dictionary portal | https://slovnik.juls.savba.sk | fetched 2026-12-09 (opens with a verification screen, list visible) | 2: Krátky slovník (2003) and Pravidlá slovenského pravopisu (2013) listed; the "4th edition" label is not on the page and stays [I] | 1 | 0 |
+| 11 | Mozilla Common Voice statistics | https://commonvoice.mozilla.org/api/v1/stats/languages | fetched 2026-12-09 (first 100,000 characters, `sk` entry found) | 3: 57 validated hours, 62 recorded hours, 274 speakers; the licence is not on that page | 1 (frequency row, from [V-doc]) | 0 |
+| 12 | Slovak Wikipedia statistics API | https://sk.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics | fetched 2026-12-09 | 1: 262,837 articles today (262,801 on 8 December) | 0 | 1 (count) |
+| 13 | Slovake.eu | https://slovake.eu | fetched 2026-12-09 | 1: reachable, "entirely free", courses A1 to B2 | 0 (re-formatted) | 0 |
+| 14 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 | 3: Slovak from Wikipedia, subtitles, web; CC BY-SA 4.0 data; "unlikely to be updated again" | 0 (re-formatted) | 0 |
+| 15 | English Wikipedia, Slovak orthography | https://en.wikipedia.org/wiki/Slovak_orthography | fetched 2026-12-09; not cited by the files, consulted only | 3: 46-letter alphabet, softness exceptions (it lists *ten*, *jeden*, *vtedy*, *teraz*, not *tento* or *teda*) | 0 (secondary; nothing tagged) | 0 |
+| 16 | English Wikipedia, Slovak phonology | https://en.wikipedia.org/wiki/Slovak_phonology | fetched 2026-12-09; not cited by the files, consulted only | 3: inventory, stress, ä status (consistent with HH 2010) | 0 (secondary; nothing tagged) | 0 |
+| 17 | Leipzig Corpora Collection, Slovak | https://wortschatz.uni-leipzig.de/en/download/Slovak | unreachable: anti-bot check (Anubis proof-of-work) returned instead of the page | 0 | 0 | 0 |
+
+Not opened (no URL in the files, or paywalled print works), left [I]: *Pravidlá slovenského pravopisu* (the text itself), Kráľ, Pauliny, Štolc, Short, *Krátky slovník*, MSJ. The FrequencyWords `LICENSE` file and the UD `LICENSE.txt` quotation were not re-fetched; their existing tags stand on the README and the UD page.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | `sk.md`, `notes/sk.md`, `frequency/sk.md` | map §3 SNK row, §6 item 9, §7; notes "What was verified today"; frequency Sources table | "free for research after registration" | research use is free; registration gives access to searching (corpora page wording: use for scientific-research purposes is free, search access after registration). Same fact, but registration is not a condition of research use | SNK corpora page, korpus.sk |
+| 2 | `sk.md` | §3 Wikipedia row, §7 | 262,801 articles | 262,837 (today's API value; the count moves daily); licence CC BY-SA 4.0 downgraded to [I] because the API page does not state it | sk.wikipedia.org API |
+| 3 | `phonology/sk.md` | Varieties | "Czech is understood by most Slovaks" [V] | Czech and Slovak are mutually intelligible depending on exposure; Czech reaches Slovak speakers through Slovak media (the quantifier "most" is not in the source) | HH 2010, introduction |
+| 4 | `phonology/sk.md` | Inventory | "No tone, no pitch accent" [V] | [I]: HH 2010 describes stress and quantity but does not state the absence of tone | HH 2010 |
+| 5 | `sk.md` | §3 Common Voice row | licence CC0 [V] | [I] (hours and speakers [V]; the statistics API does not give the licence) | Common Voice stats API |
+
+No finding of reviewers A or B, and no row of the disagreement log, is contradicted by a fetched source. Row 7 (eastern and western features) is confirmed by HH 2010: eastern penultimate stress and no phonemic quantity; western neutralisation of *l*/*ľ* before all vowels and breaking of the rhythmic law.
+
+Observations for the owner, not applied (no primary source read): the softness exception list (*ten*, *tento*, *jeden*, *teda*, *vtedy*) stays [I]; the secondary page consulted lists *teraz* as well, so Kráľ or PSP should settle it (judgement call 18 area, log row 7).

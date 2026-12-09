@@ -3,7 +3,7 @@
 ```gate
 language: zu
 variety: standard isiZulu (school CAPS standard, Isolezwe, Ilanga, SABC Izindaba, Ukhozi FM; KwaZulu-Natal base), with urban Durban and Gauteng speech accepted and labelled
-inventory_source: Wikipedia, "Zulu language", section Phonology (vowel chart credited there to Wade 1996; the Consonants, Phonotactics and Prosody sections, including Stress and Tone, are uncited on the page; only the vowel and depressor paragraphs carry citations), read 2026-12-09 [V, secondary]; Poulos and Msimang 1998 and Doke, Textbook of Zulu Grammar, not opened [I]
+inventory_source: Wikipedia, "Zulu language", section Phonology (vowel chart credited there to Wade 1996; the Consonants, Phonotactics and Prosody sections, including Stress and Tone, are uncited on the page; only the vowel paragraph carries a citation (PHOIBLE 2.0, inventory 147); the Depressor consonants paragraph is under Prosody and uncited, and the Phonological processes section cites Rycroft and Ngcobo 1979, Doke and Vilakazi and Doke 1958 [V, secondary; corrected in the evidence pass 2026-12-09]), read 2026-12-09 [V, secondary]; Poulos and Msimang 1998 and Doke, Textbook of Zulu Grammar, not opened [I]
 pronunciation_concepts: 18
 written_by: Claude (AI), session 8 (languages B), 2026-12-09; migrated from the interim notes/zu.md §3 and the pronunciation blocks
 ```
@@ -28,8 +28,8 @@ or reference audio before content (owner row O1 in `reviews/zu.md`).
 
 ## Inventory
 
-**Vowels.** Five vowels, no reduction [V, secondary: Wikipedia "Zulu language", vowel chart
-credited to Wade 1996, read 2026-12-09]:
+**Vowels.** Five vowels [V, secondary: Wikipedia "Zulu language", vowel chart
+credited to Wade 1996, read 2026-12-09]; no vowel reduction [I, not stated on the page]:
 
 | | Front | Back |
 |---|---|---|
@@ -47,7 +47,7 @@ credited to Wade 1996, read 2026-12-09]:
 **Consonants** [V, secondary: Wikipedia "Zulu language", table "Zulu phonemes", read
 2026-12-09; **the page marks this section as uncited**, so the table is checked against the
 interim notes (PM98 [I]) and every difference is listed below the table]. Spelling in brackets
-from the interim notes [I].
+checked against the page's Orthography table [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09].
 
 | Manner | Labial | Dental/alveolar | Lateral | Palatal(-alveolar) | Velar | Glottal |
 |---|---|---|---|---|---|---|
@@ -75,8 +75,9 @@ What the table adds to, or changes in, the interim notes (migration; not seen by
   described as "k may be voiced in some words" [V, secondary];
 - [ŋ] is a dialect reduction of ng, not a separate letter;
 - the interim notes call q "(post)alveolar" and the map "alveolar"; the page labels it
-  palatal(-alveolar) in the table and "postalveolar" in the text. Teaching keeps
-  **postalveolar** *(judgement)*.
+  palatal(-alveolar) in the table and "postalveolar" in the text. Teaching uses
+  **postalveolar**, and the map and notes were corrected to match in the evidence pass
+  2026-12-09 (the page's text: "Postalveolar /!/") [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09].
 
 **Tone** [V, secondary: same page, section Tone]: three tonemes, high, low and falling; low is
 the default (absence of high); falling occurs only on long vowels. Tone is not written. Tone is
@@ -96,10 +97,9 @@ x 1.1%, hl 5.3%, dl 2.9%. Clicks and laterals matter from A1.
 
 ## Sound and spelling
 
-- Near-phonemic Latin orthography, **no diacritics**; tone and length are not written [I;
-  PanSALB rules not read, map header].
+- Near-phonemic Latin orthography, **no diacritics**; tone and length are not written [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09] (26 basic Latin letters; tone, stress and vowel length not indicated); "near-phonemic" and the PanSALB rules [I; PanSALB rules not read, map header].
 - Digraphs and trigraphs are single sounds: hl, dl, ph, th, kh, bh, sh, ny, hh, ch, qh, xh, gc,
-  gq, gx, nc, nq, nx, ngc, ngq, ngx, tsh [I].
+  gq, gx, nc, nq, nx, ngc, ngq, ngx, tsh [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09] (each sequence is a row of the Orthography table).
 - **Click letters:** c dental, q postalveolar, x lateral. Pinyin and Romance letter values
   mislead (map contrast notes, zh-Hans and hi) [V-doc `zu.md`].
 - **Conjunctive writing** makes long words (concords, tense markers, locatives and possessives
@@ -158,13 +158,12 @@ x 1.1%, hl 5.3%, dl 2.9%. Clicks and laterals matter from A1.
 
 - **Taught:** standard isiZulu on a KwaZulu-Natal base, the school and broadcast standard [I;
   map header].
-- **Accepted and labelled:** urban Durban and Gauteng speech with English mixing; Gauteng speech
+- **Accepted and labelled:** urban Durban and Gauteng speech with English mixing [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09] (Standard vs Urban Zulu: urban speakers use English loanwords abundantly; the page names no city); Gauteng speech
   shows contact with other South African languages [I]. Click weakening and English insertions
   are features learners hear (`kzn-and-gauteng-accent-recognition`, B2, recognition only) [I].
 - **Recognition only:** northern and southern KZN accents and Gauteng isiZulu (C2
   `regional-accents`); Zimbabwean (Northern) Ndebele is recognised as a closely related,
-  largely mutually intelligible separate language, not an isiZulu accent [I; reviewer A16
-  applied].
+  largely mutually intelligible separate language, not an isiZulu accent [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09] (Geographical distribution: closely related, "often considered mutually intelligible"; the page's own references are a blog and a conference paper) [reviewer A16 applied].
 - **Not taught:** isiXhosa and South African isiNdebele (separate languages, close words) [I].
 - The [ŋ] reduction of ng is dialectal [V, secondary: Wikipedia "Zulu language"].
 
@@ -204,7 +203,7 @@ content is written [I unless tagged].
 - **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; interim notes §3 and block [V-doc `notes/zu.md`, interim]; Wikipedia "Zulu language", Stress, read 2026-12-09 [V, secondary].
 
 ### `clicks-c-q-x`
-- **Target:** dental c, (post)alveolar q, lateral x; and click vs k/t substitution. Dental c, alveolar q and lateral x: how each is made, heard and told apart; the feature learners fear most and the one that makes isiZulu recognisable.
+- **Target:** dental c, postalveolar q, lateral x; and click vs k/t substitution. Dental c, postalveolar q and lateral x: how each is made, heard and told apart; the feature learners fear most and the one that makes isiZulu recognisable.
 - **Common errors:** all six: replacing clicks with k or t; zh-Hans: pinyin c, q, x; en: using the tut-tut noise only in isolation, not inside words.
 - **Minimal pairs:** c vs q vs x in otherwise similar stems; click vs no click. Otherwise labels only [I].
 - **Scoring:** transcript-only: the recogniser decides whether the click word was heard; generous at A1 (right click place). Phoneme scoring later (§3). Pronunciation is outside level-up (D8). Practice and evidence: articulation videos, then three-way discrimination, then imitation. Mastery: 80% three-way discrimination. Production is reported ('recogniser heard the target word') but not required.
@@ -215,14 +214,14 @@ content is written [I unless tagged].
 - **Common errors:** all: hl as sh, s or 'thl'/'kl'; dl as l or as d + l.
 - **Minimal pairs:** hl vs sh; dl vs l. Otherwise labels only [I].
 - **Scoring:** transcript-only. Pronunciation is outside level-up (D8). Practice and evidence: contrast listening; production in core words (-hlala, -dla). Mastery: recogniser accepts the taught words.
-- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; interim notes §3 and block [V-doc `notes/zu.md`, interim].
+- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; interim notes §3 and block [V-doc `notes/zu.md`, interim]; hl and dl as lateral fricatives, Wikipedia "Zulu language", consonant table and Orthography [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09].
 
 ### `aspiration-p-ph-t-th-k-kh`
 - **Target:** plain (often ejective) p, t, k vs aspirated ph, th, kh. Plain (ejective-like) p, t, k against aspirated ph, th, kh; English speakers aspirate everything, French and Spanish speakers nothing.
 - **Common errors:** en: aspirating plain p, t, k; es, fr, pt-BR: no aspiration on ph, th, kh; en, es, fr, pt-BR: th as English th or plain t; zh-Hans, hi: an advantage (native contrast).
 - **Minimal pairs:** p/ph, t/th, k/kh minimal pairs (to collect from the frequency list, not invented). Otherwise labels only [I].
 - **Scoring:** transcript-only. Pronunciation is outside level-up (D8). Practice and evidence: en: suppress aspiration on plain stops; es, fr, pt-BR: add it on ph/th/kh; zh-Hans, hi: map from native contrast. Mastery: discrimination 80%.
-- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; interim notes §3 and block [V-doc `notes/zu.md`, interim].
+- **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; interim notes §3 and block [V-doc `notes/zu.md`, interim]; plain stops realised as ejectives, aspirated ph th kh, Wikipedia "Zulu language", consonant table notes [V Wikipedia "Zulu language", en.wikipedia.org/wiki/Zulu_language, read 2026-12-09]; learner-language remarks [I].
 
 ### `implosive-b-vs-bh`
 - **Target:** implosive b vs depressor bh (slack or breathy-voiced stop that lowers the following tone). Implosive b against depressor bh (a slack or breathy-voiced stop that also lowers the following tone); the contrast separates words.

@@ -554,9 +554,18 @@ nonisolated struct LessonSession {
         // remedial, which is the same reason a missed remedial costs no heart
         // (`remedialCostsHeart`) and why the in-session "Mastered!" counter below
         // excludes remedials. So a remedial sends no evidence at all (lesson-7-2).
+        //
+        // Engine audit B4: an accent-only match on a GRAMMAR gap can be the wrong form
+        // ("parle" for "parlé": present for participle), so it is shown as accepted but
+        // booked as ASSISTED (`firstTry: false`): it moves the estimate, writes no recall or
+        // productive proof, no vocabulary sample and no passed check-in. The learner's own
+        // `outcome.firstTry` (feedback, release tracking) is untouched.
+        var accentOnly = false
+        if case .closeAccents = verdict { accentOnly = true }
+        let independent = firstTry && !(accentOnly && q.gap.category == .grammar)
         outcome.evidence = q.isRemedial ? [] : [
             evidence(for: q.gap, role: role(for: q.gap, in: q), correct: correct,
-                     format: q.answerFormat, firstTry: firstTry, grade: grade,
+                     format: q.answerFormat, firstTry: independent, grade: grade,
                      loggedAnswer: logsError ? logged.given : nil,
                      correctAnswer: logged.correct,
                      confusedWith: confusedWith)

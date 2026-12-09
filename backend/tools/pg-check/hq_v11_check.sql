@@ -350,8 +350,8 @@ select pg_temp.expect('reliability: message masked',
 select pg_temp.expect('reliability: message cut to 300',
   (select length(e ->> 'message') from jsonb_array_elements(:'rel'::jsonb -> 'alerts_open') e where (e ->> 'id')::int = 101), 300);
 select pg_temp.expect('reliability: message start kept',
-  (select left(e ->> 'message', 60) from jsonb_array_elements(:'rel'::jsonb -> 'alerts_open') e where (e ->> 'id')::int = 101),
-  'OpenRouter 402 for [email] at https://api.example.test/v1?[qu');
+  (select left(e ->> 'message', 81) from jsonb_array_elements(:'rel'::jsonb -> 'alerts_open') e where (e ->> 'id')::int = 101),
+  'OpenRouter 402 for [email] at https://api.example.test/v1?[query] key [key] xxxxx');
 select pg_temp.expect('reliability: recent alerts in the window', jsonb_array_length(:'rel'::jsonb -> 'alerts_recent'), 1);
 select pg_temp.expect('reliability: two checks', jsonb_array_length(:'rel'::jsonb -> 'checks'), 2);
 select pg_temp.expect('reliability: feed pass rate',

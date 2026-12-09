@@ -173,6 +173,7 @@ try {
     problems.push(`console: ${msg.text()}`);
   });
   page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
+  page.on("response", (r) => { if (r.status() === 403) console.log("DEBUG403", r.url(), r.request().postData(), results.length); });
   page.on("dialog", (d) => { problems.push(`unexpected dialog: ${d.message()}`); d.dismiss(); });
   await context.route(`${SUPABASE}/**`, supabaseRoute);
   // Anything else off-site would be a CSP violation anyway; make it loud.
@@ -476,6 +477,8 @@ try {
     await withKey(pushCtx);
     await pushCtx.addInitScript(() => {
       window.__push = [];
+      // Headless Chromium answers "denied" even with the permission granted; a real browser asks the owner here.
+      Object.defineProperty(Notification, "permission", { configurable: true, get: () => "granted" });
       PushManager.prototype.getSubscription = async function () { return null; };
       PushManager.prototype.subscribe = async function (opts) {
         window.__push.push({ userVisibleOnly: opts.userVisibleOnly, keyLen: new Uint8Array(opts.applicationServerKey).length });
@@ -493,7 +496,8 @@ try {
     await pp2.waitForSelector("#push-enable");
     await pp2.fill("#push-label", "Test laptop");
     await pp2.click("#push-enable");
-    await pp2.waitForFunction(() => /Push is on for this device/.test(document.getElementById("push-msg")?.textContent || "") || /Push enabled/.test(document.getElementById("banners").textContent));
+    await pp2.waitForFunction(() => /Push is on|Couldn't|blocked/.test(document.getElementById("push-msg")?.textContent || "") || /Push enabled/.test(document.getElementById("banners").textContent));
+    assert(/Push enabled/.test(await pp2.textContent("#banners")), `push: ${await pp2.textContent("#push-msg")}`);
     assert(same(lastWrite("hq_push_subscribe")?.body, { p_endpoint: "https://fcm.googleapis.com/fcm/send/fake-endpoint", p_p256dh: "BFakeP256dh", p_auth: "fakeAuth", p_label: "Test laptop" }),
       `hq_push_subscribe args ${JSON.stringify(lastWrite("hq_push_subscribe"))}`);
     const sub = await pp2.evaluate(() => window.__push);
@@ -519,6 +523,9 @@ try {
     await iosCtx.close();
   }
   pass("push: sw.js registered at /hq/ under the CSP, subscribe with the 65-byte VAPID key, hq_push_subscribe args; iOS Safari says Add to Home Screen");
+
+  await page.click("#tabs button[data-tab=health]"); // check 7 refreshes Health
+  await page.waitForSelector("#panel-health .panel");
 
   // 7. 42501 (lost MFA/admin) → back to the access check (here: the MFA code screen).
   fake.failJobs = true;

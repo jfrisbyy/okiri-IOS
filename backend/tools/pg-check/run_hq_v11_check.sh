@@ -68,9 +68,10 @@ run_mode() {
   local out
   if ! out=$(psql_run -v with0037="$with0037" -f /check/hq_v11_check.sql 2>&1); then
     echo "$out" | grep -vE '^psql:.*NOTICE:  ok   ' | tail -20
-    echo "[$mode 0037] FAILED after $(echo "$out" | grep -c 'NOTICE:  ok   ') passing assertions"; exit 1
+    echo "[$mode 0037] FAILED after $(echo "$out" | grep -o 'NOTICE:  ok   ' | wc -l) passing assertions"; exit 1
   fi
-  echo "[$mode 0037] $(echo "$out" | grep -c 'NOTICE:  ok   ') assertions passed"
+  [ -n "${VERBOSE:-}" ] && echo "$out"
+  echo "[$mode 0037] $(echo "$out" | grep -o 'NOTICE:  ok   ' | wc -l) assertions passed"
   docker rm -f "$NAME" >/dev/null 2>&1 || true
   NAME=""
 }

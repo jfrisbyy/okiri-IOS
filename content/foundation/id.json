@@ -11961,6 +11961,1846 @@
           "mode": "recognition"
         }
       ]
+    },
+    {
+      "id": "kalau-and-waktu",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use kalau or the more formal jika to introduce a condition. Waktu, ketika and conversational pas can introduce the time at which something happens. Ordinary verbs keep the same form in both clauses.",
+        "commonMistake": "A condition can refer to something that might never happen. Waktu hujan mulai turun looks back to the time rain actually started in this story.",
+        "examples": [
+          {
+            "fr": "Kalau hujan malam ini, saya tidak berangkat.",
+            "en": "If it rains tonight, I won't leave.",
+            "note": "Departure is conditional."
+          },
+          {
+            "fr": "Aku sedang tidur waktu kamu menelepon.",
+            "en": "I was asleep when you called.",
+            "note": "The call identifies a time."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jika kursi masih tersedia, silakan duduk.",
+            "en": "If a seat is still available, please sit down.",
+            "note": "Jika fits a formal notice."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "kalau-and-waktu.1",
+          "fr": "Kalau hujan malam ini, saya tidak berangkat.",
+          "en": "If it rains tonight, I won't leave.",
+          "note": "Departure is conditional.",
+          "ex": "Kalau hujan malam ini, saya tidak berangkat.",
+          "exEn": "If it rains tonight, I won't leave.",
+          "blank": "Kalau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "kalau-and-waktu.2",
+          "fr": "Aku sedang tidur waktu kamu menelepon.",
+          "en": "I was asleep when you called.",
+          "note": "The call identifies a time.",
+          "ex": "Aku sedang tidur waktu kamu menelepon.",
+          "exEn": "I was asleep when you called.",
+          "blank": "waktu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "kalau-and-waktu.3",
+          "fr": "Jika kursi masih tersedia, silakan duduk.",
+          "en": "If a seat is still available, please sit down.",
+          "note": "Jika fits a formal notice.",
+          "ex": "Jika kursi masih tersedia, silakan duduk.",
+          "exEn": "If a seat is still available, please sit down.",
+          "blank": "Jika",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "kalau-and-waktu.4",
+          "fr": "Dia datang ketika kami sedang makan.",
+          "en": "She arrived while we were eating.",
+          "note": "Ketika sets the scene.",
+          "ex": "Dia datang ketika kami sedang makan.",
+          "exEn": "She arrived while we were eating.",
+          "blank": "ketika",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "kalau-and-waktu.5",
+          "fr": "Pas aku keluar, busnya datang.",
+          "en": "Just as I went out, the bus arrived.",
+          "note": "Pas is conversational.",
+          "ex": "Pas aku keluar, busnya datang.",
+          "exEn": "Just as I went out, the bus arrived.",
+          "blank": "Pas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "kalau-and-waktu.6",
+          "fr": "Telepon saya kalau butuh bantuan.",
+          "en": "Call me if you need help.",
+          "note": "The need for help is a condition.",
+          "ex": "Telepon saya kalau butuh bantuan.",
+          "exEn": "Call me if you need help.",
+          "blank": "kalau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "kalau-and-waktu.7",
+          "fr": "Waktu kecil, saya tinggal di sini.",
+          "en": "When I was little I lived here.",
+          "note": "Waktu kecil describes a period.",
+          "ex": "Waktu kecil, saya tinggal di sini.",
+          "exEn": "When I was little I lived here.",
+          "blank": "Waktu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "kalau-and-waktu.8",
+          "fr": "Kalau kamu punya waktu, ayo mampir.",
+          "en": "If you have time, stop by.",
+          "note": "The visit depends on free time.",
+          "ex": "Kalau kamu punya waktu, ayo mampir.",
+          "exEn": "If you have time, stop by.",
+          "blank": "Kalau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "kalau-and-waktu.9",
+          "fr": "Ibu tersenyum ketika melihat kami.",
+          "en": "Mum smiled when she saw us.",
+          "note": "The two events are linked by time.",
+          "ex": "Ibu tersenyum ketika melihat kami.",
+          "exEn": "Mum smiled when she saw us.",
+          "blank": "ketika",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "kalau-and-waktu.10",
+          "fr": "Kita naik bus kalau tiket kereta habis.",
+          "en": "We'll take the bus if the train tickets sell out.",
+          "note": "A condition changes the choice.",
+          "ex": "Kita naik bus kalau tiket kereta habis.",
+          "exEn": "We'll take the bus if the train tickets sell out.",
+          "blank": "kalau",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "kalau-and-waktu.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Kalau tidak hujan, kami keluar.",
+          "ask": "Which sentence makes going out conditional on dry weather?",
+          "ex": "Kalau tidak hujan, kami keluar.",
+          "exEn": "If it doesn't rain, we go out.",
+          "options": [
+            "Waktu kami keluar, hujan turun.",
+            "Kami keluar karena hujan.",
+            "Kami sudah keluar tadi."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "kalau-and-waktu.p2",
+          "fr": "Aku sedang tidur waktu kamu menelepon.",
+          "en": "I was asleep when you called.",
+          "ask": "What does this Indonesian sentence mean? “Aku sedang tidur waktu kamu menelepon.”",
+          "ex": "Aku sedang tidur waktu kamu menelepon.",
+          "exEn": "I was asleep when you called.",
+          "options": [
+            "I was going to call if you fell asleep.",
+            "I called you after you woke up.",
+            "You were asleep when I called."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "kalau-and-waktu.p3",
+          "fr": "___ kursi masih tersedia, silakan duduk.",
+          "en": "Jika",
+          "ask": "Complete the Indonesian for “If a seat is still available, please sit down.”: ___ kursi masih tersedia, silakan duduk.",
+          "ex": "Jika kursi masih tersedia, silakan duduk.",
+          "exEn": "If a seat is still available, please sit down.",
+          "options": [
+            "Karena sebenarnya",
+            "Meskipun tidak ada",
+            "Setelah semua"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "nya-functions",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Attached -nya can refer to an owner, an understood object or an identifiable thing. In some frequent words such as katanya and sepertinya it contributes to a fixed expression. Use the previous sentence to decide its role.",
+        "commonMistake": "Do not automatically translate every -nya as his. In Saya sudah membacanya, the ending is the thing read.",
+        "examples": [
+          {
+            "fr": "Mana buku Rini? Saya sudah membacanya.",
+            "en": "Where is Rini's book? I've already read it.",
+            "note": "The object of reading is the book."
+          },
+          {
+            "fr": "Adi datang membawa sepedanya.",
+            "en": "Adi came bringing his bicycle.",
+            "note": "Adi is the bicycle’s owner."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ada rumah kosong. Pintunya terbuka.",
+            "en": "There's an empty house. The door is open.",
+            "note": "The door belongs to the house already mentioned."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "nya-functions.1",
+          "fr": "Mana buku Rini? Saya sudah membacanya.",
+          "en": "Where is Rini's book? I've already read it.",
+          "note": "The object of reading is the book.",
+          "ex": "Mana buku Rini? Saya sudah membacanya.",
+          "exEn": "Where is Rini's book? I've already read it.",
+          "blank": "membacanya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nya-functions.2",
+          "fr": "Adi datang membawa sepedanya.",
+          "en": "Adi came bringing his bicycle.",
+          "note": "Adi is the bicycle’s owner.",
+          "ex": "Adi datang membawa sepedanya.",
+          "exEn": "Adi came bringing his bicycle.",
+          "blank": "sepedanya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nya-functions.3",
+          "fr": "Ada rumah kosong. Pintunya terbuka.",
+          "en": "There's an empty house. The door is open.",
+          "note": "The door belongs to the house already mentioned.",
+          "ex": "Ada rumah kosong. Pintunya terbuka.",
+          "exEn": "There's an empty house. The door is open.",
+          "blank": "Pintunya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nya-functions.4",
+          "fr": "Katanya kelas mulai siang.",
+          "en": "They say class starts at midday.",
+          "note": "Katanya introduces reported information.",
+          "ex": "Katanya kelas mulai siang.",
+          "exEn": "They say class starts at midday.",
+          "blank": "Katanya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nya-functions.5",
+          "fr": "Sepertinya kita salah jalan.",
+          "en": "It seems we've taken the wrong road.",
+          "note": "Sepertinya expresses an impression.",
+          "ex": "Sepertinya kita salah jalan.",
+          "exEn": "It seems we've taken the wrong road.",
+          "blank": "Sepertinya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nya-functions.6",
+          "fr": "Kuenya sudah habis, Bu.",
+          "en": "The cake is all gone, ma'am.",
+          "note": "The group knows which cake is meant.",
+          "ex": "Kuenya sudah habis, Bu.",
+          "exEn": "The cake is all gone, ma'am.",
+          "blank": "Kuenya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nya-functions.7",
+          "fr": "Ini foto lama. Saya masih menyimpannya.",
+          "en": "This is an old photo. I still keep it.",
+          "note": "The ending supplies the object.",
+          "ex": "Ini foto lama. Saya masih menyimpannya.",
+          "exEn": "This is an old photo. I still keep it.",
+          "blank": "menyimpannya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nya-functions.8",
+          "fr": "Budi memeriksa tangannya.",
+          "en": "Budi checks his hand.",
+          "note": "The ending marks the owner.",
+          "ex": "Budi memeriksa tangannya.",
+          "exEn": "Budi checks his hand.",
+          "blank": "tangannya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nya-functions.9",
+          "fr": "Kayaknya dia belum tahu.",
+          "en": "It seems she doesn't know yet.",
+          "note": "Kayaknya is conversational.",
+          "ex": "Kayaknya dia belum tahu.",
+          "exEn": "It seems she doesn't know yet.",
+          "blank": "Kayaknya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nya-functions.10",
+          "fr": "Sudah lihat tas itu? Warnanya bagus.",
+          "en": "Have you seen that bag? Its colour is nice.",
+          "note": "The bag is the colour's referent.",
+          "ex": "Sudah lihat tas itu? Warnanya bagus.",
+          "exEn": "Have you seen that bag? Its colour is nice.",
+          "blank": "Warnanya",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "nya-functions.p1",
+          "fr": "Pilih jawaban.",
+          "en": "the message being read",
+          "ask": "In Ada pesan baru. Saya membacanya, what does -nya stand for?",
+          "ex": "Ada pesan baru. Saya membacanya.",
+          "exEn": "There's a new message. I read it.",
+          "options": [
+            "the reader’s house",
+            "the person hearing the story",
+            "a plural verb ending"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "nya-functions.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Sepertinya",
+          "ask": "Which opening signals an impression rather than ownership?",
+          "ex": "Sepertinya dia lelah.",
+          "exEn": "She seems tired.",
+          "options": [
+            "Bukunya",
+            "Tasnya",
+            "Tangannya"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "nya-functions.p3",
+          "fr": "Adi datang membawa sepedanya.",
+          "en": "Adi came bringing his bicycle.",
+          "ask": "What does this Indonesian sentence mean? “Adi datang membawa sepedanya.”",
+          "ex": "Adi datang membawa sepedanya.",
+          "exEn": "Adi came bringing his bicycle.",
+          "options": [
+            "Adi bought someone else's bicycle.",
+            "Adi came to borrow a bicycle.",
+            "Adi arrived on foot without a bicycle."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "doubling-for-meaning",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "A repeated form can express manner, a distributed meaning or a lexical word whose meaning you learn as a whole. Pelan-pelan means slowly, each in masing-masing distributes, and kupu-kupu names a butterfly. Notice the hyphen in standard writing.",
+        "commonMistake": "Do not interpret every doubled form as a plural. One butterfly is still seekor kupu-kupu.",
+        "examples": [
+          {
+            "fr": "Jalan pelan-pelan di sini.",
+            "en": "Walk slowly here.",
+            "note": "The repeat describes manner."
+          },
+          {
+            "fr": "Kami jalan-jalan sore ini.",
+            "en": "We are going for a stroll this afternoon.",
+            "note": "The activity is leisurely."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ambil masing-masing satu buku.",
+            "en": "Take one book each.",
+            "note": "Each person has a share."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "doubling-for-meaning.1",
+          "fr": "Jalan pelan-pelan di sini.",
+          "en": "Walk slowly here.",
+          "note": "The repeat describes manner.",
+          "ex": "Jalan pelan-pelan di sini.",
+          "exEn": "Walk slowly here.",
+          "blank": "pelan-pelan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "doubling-for-meaning.2",
+          "fr": "Kami jalan-jalan sore ini.",
+          "en": "We are going for a stroll this afternoon.",
+          "note": "The activity is leisurely.",
+          "ex": "Kami jalan-jalan sore ini.",
+          "exEn": "We are going for a stroll this afternoon.",
+          "blank": "jalan-jalan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "doubling-for-meaning.3",
+          "fr": "Ambil masing-masing satu buku.",
+          "en": "Take one book each.",
+          "note": "Each person has a share.",
+          "ex": "Ambil masing-masing satu buku.",
+          "exEn": "Take one book each.",
+          "blank": "masing-masing",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "doubling-for-meaning.4",
+          "fr": "Seekor kupu-kupu hinggap di daun.",
+          "en": "A butterfly lands on a leaf.",
+          "note": "Kupu-kupu names a single animal.",
+          "ex": "Seekor kupu-kupu hinggap di daun.",
+          "exEn": "A butterfly lands on a leaf.",
+          "blank": "kupu-kupu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "doubling-for-meaning.5",
+          "fr": "Dia datang tiba-tiba.",
+          "en": "He arrived suddenly.",
+          "note": "The whole form is an adverb.",
+          "ex": "Dia datang tiba-tiba.",
+          "exEn": "He arrived suddenly.",
+          "blank": "tiba-tiba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "doubling-for-meaning.6",
+          "fr": "Kami bekerja bersama-sama.",
+          "en": "We work together.",
+          "note": "The form emphasises sharing the action.",
+          "ex": "Kami bekerja bersama-sama.",
+          "exEn": "We work together.",
+          "blank": "bersama-sama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "doubling-for-meaning.7",
+          "fr": "Adik melihat laba-laba besar.",
+          "en": "My younger sibling sees a big spider.",
+          "note": "This is the animal's ordinary name.",
+          "ex": "Adik melihat laba-laba besar.",
+          "exEn": "My younger sibling sees a big spider.",
+          "blank": "laba-laba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "doubling-for-meaning.8",
+          "fr": "Tolong jelaskan baik-baik.",
+          "en": "Please explain it carefully.",
+          "note": "The doubling describes care in the action.",
+          "ex": "Tolong jelaskan baik-baik.",
+          "exEn": "Please explain it carefully.",
+          "blank": "baik-baik",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "doubling-for-meaning.9",
+          "fr": "Dia benar-benar senang.",
+          "en": "She is really happy.",
+          "note": "The doubling intensifies benar.",
+          "ex": "Dia benar-benar senang.",
+          "exEn": "She is really happy.",
+          "blank": "benar-benar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "doubling-for-meaning.10",
+          "fr": "Mereka masuk satu-satu.",
+          "en": "They enter one by one.",
+          "note": "The action is distributed across people.",
+          "ex": "Mereka masuk satu-satu.",
+          "exEn": "They enter one by one.",
+          "blank": "satu-satu",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "doubling-for-meaning.p1",
+          "fr": "Pilih jawaban.",
+          "en": "one",
+          "ask": "In seekor kupu-kupu, how many butterflies are specifically named?",
+          "ex": "Seekor kupu-kupu masuk.",
+          "exEn": "One butterfly came in.",
+          "options": [
+            "two",
+            "an unknown group",
+            "one of each colour"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "doubling-for-meaning.p2",
+          "fr": "Mereka masuk satu-satu.",
+          "en": "They enter one by one.",
+          "ask": "What does this Indonesian sentence mean? “Mereka masuk satu-satu.”",
+          "ex": "Mereka masuk satu-satu.",
+          "exEn": "They enter one by one.",
+          "options": [
+            "They enter all at once.",
+            "They stand outside together.",
+            "Only one person may enter in total."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "doubling-for-meaning.p3",
+          "fr": "Jalan ___ di sini.",
+          "en": "pelan-pelan",
+          "ask": "Complete the Indonesian for “Walk slowly here.”: Jalan ___ di sini.",
+          "ex": "Jalan pelan-pelan di sini.",
+          "exEn": "Walk slowly here.",
+          "options": [
+            "tiba-tiba",
+            "bersama-sama",
+            "jauh-jauh"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "juga-and-pun",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Juga commonly adds another person or thing. Pun can mean even or also, and after a question word it can give an unrestricted choice. Write the particle separately in siapa pun, while established conjunctions such as walaupun are single words.",
+        "commonMistake": "Distinguish apa pun, whatever or anything, from walaupun, although. Check the expression rather than joining every pun to the previous word.",
+        "examples": [
+          {
+            "fr": "Saya juga mau ikut.",
+            "en": "I want to come along too.",
+            "note": "Juga includes another participant."
+          },
+          {
+            "fr": "Siapa pun boleh mendaftar.",
+            "en": "Anyone may register.",
+            "note": "The person is unrestricted."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pilih apa pun yang kamu suka.",
+            "en": "Choose anything you like.",
+            "note": "Apa pun is written separately."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "juga-and-pun.1",
+          "fr": "Saya juga mau ikut.",
+          "en": "I want to come along too.",
+          "note": "Juga includes another participant.",
+          "ex": "Saya juga mau ikut.",
+          "exEn": "I want to come along too.",
+          "blank": "juga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "juga-and-pun.2",
+          "fr": "Siapa pun boleh mendaftar.",
+          "en": "Anyone may register.",
+          "note": "The person is unrestricted.",
+          "ex": "Siapa pun boleh mendaftar.",
+          "exEn": "Anyone may register.",
+          "blank": "Siapa pun",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "juga-and-pun.3",
+          "fr": "Pilih apa pun yang kamu suka.",
+          "en": "Choose anything you like.",
+          "note": "Apa pun is written separately.",
+          "ex": "Pilih apa pun yang kamu suka.",
+          "exEn": "Choose anything you like.",
+          "blank": "apa pun",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "juga-and-pun.4",
+          "fr": "Walaupun hujan, kami tetap pergi.",
+          "en": "Although it's raining, we're still going.",
+          "note": "This conjunction is one word.",
+          "ex": "Walaupun hujan, kami tetap pergi.",
+          "exEn": "Although it's raining, we're still going.",
+          "blank": "Walaupun",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "juga-and-pun.5",
+          "fr": "Satu kursi pun tidak tersisa.",
+          "en": "Not even one chair is left.",
+          "note": "Pun adds emphasis.",
+          "ex": "Satu kursi pun tidak tersisa.",
+          "exEn": "Not even one chair is left.",
+          "blank": "pun",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "juga-and-pun.6",
+          "fr": "Di mana pun kamu tinggal, tulislah alamatnya.",
+          "en": "Wherever you live, write the address.",
+          "note": "Pun is separate from mana.",
+          "ex": "Di mana pun kamu tinggal, tulislah alamatnya.",
+          "exEn": "Wherever you live, write the address.",
+          "blank": "mana pun",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "juga-and-pun.7",
+          "fr": "Adik juga belajar bahasa Jawa.",
+          "en": "My younger sibling studies Javanese too.",
+          "note": "The statement adds the sibling.",
+          "ex": "Adik juga belajar bahasa Jawa.",
+          "exEn": "My younger sibling studies Javanese too.",
+          "blank": "juga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "juga-and-pun.8",
+          "fr": "Buku maupun majalah bisa dipinjam.",
+          "en": "Both books and magazines can be borrowed.",
+          "note": "Maupun is an established joined form.",
+          "ex": "Buku maupun majalah bisa dipinjam.",
+          "exEn": "Both books and magazines can be borrowed.",
+          "blank": "maupun",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "juga-and-pun.9",
+          "fr": "Bagaimanapun, kita harus pulang.",
+          "en": "In any case, we must go home.",
+          "note": "Bagaimanapun is written together.",
+          "ex": "Bagaimanapun, kita harus pulang.",
+          "exEn": "In any case, we must go home.",
+          "blank": "Bagaimanapun",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "juga-and-pun.10",
+          "fr": "Saya tidak membawa satu tas pun.",
+          "en": "I didn't bring even one bag.",
+          "note": "Pun follows the emphasised item.",
+          "ex": "Saya tidak membawa satu tas pun.",
+          "exEn": "I didn't bring even one bag.",
+          "blank": "pun",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "juga-and-pun.p1",
+          "fr": "Pilih jawaban.",
+          "en": "siapa pun",
+          "ask": "Which spelling means anyone in standard writing?",
+          "ex": "Siapa pun bisa mencoba.",
+          "exEn": "Anyone can try.",
+          "options": [
+            "siapapun",
+            "siapa-pun",
+            "siap apun"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "juga-and-pun.p2",
+          "fr": "Pilih jawaban.",
+          "en": "walaupun",
+          "ask": "Which established conjunction meaning although is normally written as one word?",
+          "ex": "Walaupun lelah, ia tersenyum.",
+          "exEn": "Although tired, she smiled.",
+          "options": [
+            "siapa pun",
+            "apa pun",
+            "satu pun"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "juga-and-pun.p3",
+          "fr": "Satu kursi pun tidak tersisa.",
+          "en": "Not even one chair is left.",
+          "ask": "What does this Indonesian sentence mean? “Satu kursi pun tidak tersisa.”",
+          "ex": "Satu kursi pun tidak tersisa.",
+          "exEn": "Not even one chair is left.",
+          "options": [
+            "One chair is still available.",
+            "Each person gets a chair.",
+            "Even the chair is comfortable."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "purpose-untuk-and-biar",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Untuk can introduce a purpose or a recipient. Supaya, agar or conversational biar can introduce an intended result, often followed by a person and a verb. Ask whether the speaker is saying who receives something or what they hope will happen.",
+        "commonMistake": "Compare air untuk Rani, water for Rani, with bicara pelan supaya Rani bisa dengar, speak slowly so Rani can hear.",
+        "examples": [
+          {
+            "fr": "Saya ke pasar untuk membeli beras.",
+            "en": "I go to the market to buy rice.",
+            "note": "Untuk introduces the purpose of the journey."
+          },
+          {
+            "fr": "Tas kecil ini untuk Rina.",
+            "en": "This little bag is for Rina.",
+            "note": "The following name gives the recipient."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kami berangkat pagi supaya tidak terlambat.",
+            "en": "We leave early so that we won't be late.",
+            "note": "Supaya introduces the intended result."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "purpose-untuk-and-biar.1",
+          "fr": "Saya ke pasar untuk membeli beras.",
+          "en": "I go to the market to buy rice.",
+          "note": "Untuk introduces the purpose of the journey.",
+          "ex": "Saya ke pasar untuk membeli beras.",
+          "exEn": "I go to the market to buy rice.",
+          "blank": "untuk",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "purpose-untuk-and-biar.2",
+          "fr": "Tas kecil ini untuk Rina.",
+          "en": "This little bag is for Rina.",
+          "note": "The following name gives the recipient.",
+          "ex": "Tas kecil ini untuk Rina.",
+          "exEn": "This little bag is for Rina.",
+          "blank": "untuk",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "purpose-untuk-and-biar.3",
+          "fr": "Kami berangkat pagi supaya tidak terlambat.",
+          "en": "We leave early so that we won't be late.",
+          "note": "Supaya introduces the intended result.",
+          "ex": "Kami berangkat pagi supaya tidak terlambat.",
+          "exEn": "We leave early so that we won't be late.",
+          "blank": "supaya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "purpose-untuk-and-biar.4",
+          "fr": "Tolong ulangi biar aku paham.",
+          "en": "Please repeat it so I understand.",
+          "note": "Biar is conversational.",
+          "ex": "Tolong ulangi biar aku paham.",
+          "exEn": "Please repeat it so I understand.",
+          "blank": "biar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "purpose-untuk-and-biar.5",
+          "fr": "Peserta diminta diam agar semua bisa mendengar.",
+          "en": "Participants are asked to be quiet so everyone can hear.",
+          "note": "Agar suits a formal request.",
+          "ex": "Peserta diminta diam agar semua bisa mendengar.",
+          "exEn": "Participants are asked to be quiet so everyone can hear.",
+          "blank": "agar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "purpose-untuk-and-biar.6",
+          "fr": "Saya menabung untuk membeli sepeda.",
+          "en": "I'm saving to buy a bicycle.",
+          "note": "The bicycle is the savings goal.",
+          "ex": "Saya menabung untuk membeli sepeda.",
+          "exEn": "I'm saving to buy a bicycle.",
+          "blank": "untuk",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "purpose-untuk-and-biar.7",
+          "fr": "Bawa payung supaya tidak kehujanan.",
+          "en": "Take an umbrella so you won't get caught in the rain.",
+          "note": "The goal is protection from rain.",
+          "ex": "Bawa payung supaya tidak kehujanan.",
+          "exEn": "Take an umbrella so you won't get caught in the rain.",
+          "blank": "supaya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "purpose-untuk-and-biar.8",
+          "fr": "Kue itu untuk tamu kita.",
+          "en": "That cake is for our guests.",
+          "note": "The guests receive it.",
+          "ex": "Kue itu untuk tamu kita.",
+          "exEn": "That cake is for our guests.",
+          "blank": "untuk",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "purpose-untuk-and-biar.9",
+          "fr": "Duduk di sini biar lebih nyaman.",
+          "en": "Sit here so you'll be more comfortable.",
+          "note": "The casual clause gives the goal.",
+          "ex": "Duduk di sini biar lebih nyaman.",
+          "exEn": "Sit here so you'll be more comfortable.",
+          "blank": "biar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "purpose-untuk-and-biar.10",
+          "fr": "Dia menulis besar-besar agar pesannya jelas.",
+          "en": "She writes in large letters so her message is clear.",
+          "note": "The intention is clarity.",
+          "ex": "Dia menulis besar-besar agar pesannya jelas.",
+          "exEn": "She writes in large letters so her message is clear.",
+          "blank": "agar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "purpose-untuk-and-biar.p1",
+          "fr": "Pilih jawaban.",
+          "en": "the recipient",
+          "ask": "In Hadiah ini untuk Rudi, what does untuk introduce?",
+          "ex": "Hadiah ini untuk Rudi.",
+          "exEn": "This gift is for Rudi.",
+          "options": [
+            "the cause of a delay",
+            "the time of arrival",
+            "the seller’s price"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "purpose-untuk-and-biar.p2",
+          "fr": "Pilih jawaban.",
+          "en": "supaya",
+          "ask": "Which connector gives a purpose in Bicara pelan ___ kami mengerti?",
+          "ex": "Bicara pelan supaya kami mengerti.",
+          "exEn": "Speak slowly so that we understand.",
+          "options": [
+            "karena ternyata",
+            "padahal",
+            "tetapi"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "purpose-untuk-and-biar.p3",
+          "fr": "Saya menabung untuk membeli sepeda.",
+          "en": "I'm saving to buy a bicycle.",
+          "ask": "What does this Indonesian sentence mean? “Saya menabung untuk membeli sepeda.”",
+          "ex": "Saya menabung untuk membeli sepeda.",
+          "exEn": "I'm saving to buy a bicycle.",
+          "options": [
+            "I have sold a bicycle to save space.",
+            "I borrow money after buying the bike.",
+            "I'm saving because my bike is already new."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "pe-and-an-nouns",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Some nouns name a person or tool associated with an action, and -an can name a result or thing. Compare tulis, penulis and tulisan, or baca and bacaan. Learn each established word and its meaning together.",
+        "commonMistake": "A penulis is the writer. A tulisan is something written. The shared root does not make the two nouns interchangeable.",
+        "examples": [
+          {
+            "fr": "Penulis buku itu tinggal di Solo.",
+            "en": "The author of that book lives in Solo.",
+            "note": "The writer is a person."
+          },
+          {
+            "fr": "Tulisan di papan sulit dibaca.",
+            "en": "The writing on the board is hard to read.",
+            "note": "It is the result of writing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dia mencari bacaan ringan.",
+            "en": "She's looking for light reading.",
+            "note": "Bacaan is material to read."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "pe-and-an-nouns.1",
+          "fr": "Penulis buku itu tinggal di Solo.",
+          "en": "The author of that book lives in Solo.",
+          "note": "The writer is a person.",
+          "ex": "Penulis buku itu tinggal di Solo.",
+          "exEn": "The author of that book lives in Solo.",
+          "blank": "Penulis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pe-and-an-nouns.2",
+          "fr": "Tulisan di papan sulit dibaca.",
+          "en": "The writing on the board is hard to read.",
+          "note": "It is the result of writing.",
+          "ex": "Tulisan di papan sulit dibaca.",
+          "exEn": "The writing on the board is hard to read.",
+          "blank": "Tulisan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pe-and-an-nouns.3",
+          "fr": "Dia mencari bacaan ringan.",
+          "en": "She's looking for light reading.",
+          "note": "Bacaan is material to read.",
+          "ex": "Dia mencari bacaan ringan.",
+          "exEn": "She's looking for light reading.",
+          "blank": "bacaan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pe-and-an-nouns.4",
+          "fr": "Penjual buah sedang sibuk.",
+          "en": "The fruit seller is busy.",
+          "note": "Jual gives the seller.",
+          "ex": "Penjual buah sedang sibuk.",
+          "exEn": "The fruit seller is busy.",
+          "blank": "Penjual",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pe-and-an-nouns.5",
+          "fr": "Kami mencicipi masakan ibu.",
+          "en": "We taste Mum's cooking.",
+          "note": "Masakan is prepared food.",
+          "ex": "Kami mencicipi masakan ibu.",
+          "exEn": "We taste Mum's cooking.",
+          "blank": "masakan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pe-and-an-nouns.6",
+          "fr": "Pembeli itu menunggu uang kembali.",
+          "en": "The buyer is waiting for change.",
+          "note": "Beli gives pembeli.",
+          "ex": "Pembeli itu menunggu uang kembali.",
+          "exEn": "The buyer is waiting for change.",
+          "blank": "Pembeli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pe-and-an-nouns.7",
+          "fr": "Saya perlu penghapus untuk pensil.",
+          "en": "I need an eraser for my pencil.",
+          "note": "The tool erases.",
+          "ex": "Saya perlu penghapus untuk pensil.",
+          "exEn": "I need an eraser for my pencil.",
+          "blank": "penghapus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pe-and-an-nouns.8",
+          "fr": "Minuman dingin ada di kulkas.",
+          "en": "Cold drinks are in the fridge.",
+          "note": "The word names something to drink.",
+          "ex": "Minuman dingin ada di kulkas.",
+          "exEn": "Cold drinks are in the fridge.",
+          "blank": "Minuman",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pe-and-an-nouns.9",
+          "fr": "Rini seorang pelukis muda.",
+          "en": "Rini is a young painter.",
+          "note": "A pelukis paints.",
+          "ex": "Rini seorang pelukis muda.",
+          "exEn": "Rini is a young painter.",
+          "blank": "pelukis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pe-and-an-nouns.10",
+          "fr": "Kami melihat lukisan Rini.",
+          "en": "We see Rini's painting.",
+          "note": "The artwork is the result.",
+          "ex": "Kami melihat lukisan Rini.",
+          "exEn": "We see Rini's painting.",
+          "blank": "lukisan",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "pe-and-an-nouns.p1",
+          "fr": "Pilih jawaban.",
+          "en": "penulis",
+          "ask": "Which word names the person who writes rather than their written work?",
+          "ex": "Penulisnya datang ke kelas.",
+          "exEn": "The writer came to class.",
+          "options": [
+            "tulisan",
+            "bacaan",
+            "lukisan"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "pe-and-an-nouns.p2",
+          "fr": "Kami melihat ___ Rini.",
+          "en": "lukisan",
+          "ask": "Complete the Indonesian for “We see Rini's painting.”: Kami melihat ___ Rini.",
+          "ex": "Kami melihat lukisan Rini.",
+          "exEn": "We see Rini's painting.",
+          "options": [
+            "pelukis",
+            "penulis",
+            "pembeli"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "pe-and-an-nouns.p3",
+          "fr": "Saya perlu penghapus untuk pensil.",
+          "en": "I need an eraser for my pencil.",
+          "ask": "What does this Indonesian sentence mean? “Saya perlu penghapus untuk pensil.”",
+          "ex": "Saya perlu penghapus untuk pensil.",
+          "exEn": "I need an eraser for my pencil.",
+          "options": [
+            "I need a sharp pencil to sign.",
+            "I want a drink while writing.",
+            "My drawing is already finished."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "nasal-prefix-colloquial",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Casual speech often has a shorter nasal form where formal writing uses a full active verb. Compare nulis with menulis, nyari with mencari, and ngirim with mengirim. Understand common pairs first. Neutral and formal answers can use the full form.",
+        "commonMistake": "Match an attested everyday word to its intended root and setting. Dropping letters from an unfamiliar written verb is unreliable.",
+        "examples": [
+          {
+            "fr": "Aku lagi nulis alamat.",
+            "en": "I'm writing down the address.",
+            "note": "Casual nulis corresponds to menulis."
+          },
+          {
+            "fr": "Dia nyari kunci motornya.",
+            "en": "She's looking for her motorcycle key.",
+            "note": "Nyari pairs with mencari."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Aku udah ngirim fotonya.",
+            "en": "I've already sent the photo.",
+            "note": "Ngirim pairs with mengirim."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "nasal-prefix-colloquial.1",
+          "fr": "Aku lagi nulis alamat.",
+          "en": "I'm writing down the address.",
+          "note": "Casual nulis corresponds to menulis.",
+          "ex": "Aku lagi nulis alamat.",
+          "exEn": "I'm writing down the address.",
+          "blank": "nulis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-prefix-colloquial.2",
+          "fr": "Dia nyari kunci motornya.",
+          "en": "She's looking for her motorcycle key.",
+          "note": "Nyari pairs with mencari.",
+          "ex": "Dia nyari kunci motornya.",
+          "exEn": "She's looking for her motorcycle key.",
+          "blank": "nyari",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-prefix-colloquial.3",
+          "fr": "Aku udah ngirim fotonya.",
+          "en": "I've already sent the photo.",
+          "note": "Ngirim pairs with mengirim.",
+          "ex": "Aku udah ngirim fotonya.",
+          "exEn": "I've already sent the photo.",
+          "blank": "ngirim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-prefix-colloquial.4",
+          "fr": "Kami lagi ngobrol di luar.",
+          "en": "We're chatting outside.",
+          "note": "Ngobrol is a familiar conversational word.",
+          "ex": "Kami lagi ngobrol di luar.",
+          "exEn": "We're chatting outside.",
+          "blank": "ngobrol",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-prefix-colloquial.5",
+          "fr": "Aku mau nyapu dulu.",
+          "en": "I want to sweep first.",
+          "note": "Nyapu pairs with menyapu.",
+          "ex": "Aku mau nyapu dulu.",
+          "exEn": "I want to sweep first.",
+          "blank": "nyapu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-prefix-colloquial.6",
+          "fr": "Rani masak buat teman-teman.",
+          "en": "Rani is cooking for friends.",
+          "note": "Masak is a common everyday form.",
+          "ex": "Rani masak buat teman-teman.",
+          "exEn": "Rani is cooking for friends.",
+          "blank": "masak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-prefix-colloquial.7",
+          "fr": "Mereka lagi nonton berita.",
+          "en": "They're watching the news.",
+          "note": "Nonton pairs with menonton.",
+          "ex": "Mereka lagi nonton berita.",
+          "exEn": "They're watching the news.",
+          "blank": "nonton",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-prefix-colloquial.8",
+          "fr": "Dalam laporan, dia menulis nama lengkapnya.",
+          "en": "In the report he writes his full name.",
+          "note": "The fuller form suits the written setting.",
+          "ex": "Dalam laporan, dia menulis nama lengkapnya.",
+          "exEn": "In the report he writes his full name.",
+          "blank": "menulis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-prefix-colloquial.9",
+          "fr": "Petugas mengirim pemberitahuan resmi.",
+          "en": "The official sends a formal notice.",
+          "note": "A formal setting favours mengirim.",
+          "ex": "Petugas mengirim pemberitahuan resmi.",
+          "exEn": "The official sends a formal notice.",
+          "blank": "mengirim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nasal-prefix-colloquial.10",
+          "fr": "Aku ngambil payung dulu.",
+          "en": "I'll grab the umbrella first.",
+          "note": "Ngambil corresponds to mengambil.",
+          "ex": "Aku ngambil payung dulu.",
+          "exEn": "I'll grab the umbrella first.",
+          "blank": "ngambil",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "nasal-prefix-colloquial.p1",
+          "fr": "Pilih jawaban.",
+          "en": "menulis",
+          "ask": "In a casual message Aku lagi nulis, which formal dictionary verb describes the same action?",
+          "ex": "Saya sedang menulis.",
+          "exEn": "I'm writing.",
+          "options": [
+            "menunggu",
+            "menonton",
+            "menyapu"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "nasal-prefix-colloquial.p2",
+          "fr": "Pilih jawaban.",
+          "en": "kirim",
+          "ask": "Which root is behind casual ngirim and formal mengirim?",
+          "ex": "Mereka mengirim foto.",
+          "exEn": "They send a photo.",
+          "options": [
+            "tulis",
+            "sapu",
+            "cari"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "nasal-prefix-colloquial.p3",
+          "fr": "Dia nyari kunci motornya.",
+          "en": "She's looking for her motorcycle key.",
+          "ask": "What does this Indonesian sentence mean? “Dia nyari kunci motornya.”",
+          "ex": "Dia nyari kunci motornya.",
+          "exEn": "She's looking for her motorcycle key.",
+          "options": [
+            "She has found a motorcycle to buy.",
+            "She's sending a motorcycle key.",
+            "She has sold her motorcycle."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "shopping-money-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Recognise the price, discount and payment method before confirming a purchase. Tunai means cash, struk is a receipt, and a dompet digital is a digital wallet. Everyday forms such as kebesaran can say an item is too big.",
+        "commonMistake": "A discount reduces the price. Uang kembalian is money returned after paying, even when there is no discount.",
+        "examples": [
+          {
+            "fr": "Sepatu ini dapat diskon sepuluh persen.",
+            "en": "These shoes have a ten percent discount.",
+            "note": "Diskon reduces the price."
+          },
+          {
+            "fr": "Saya bayar tunai saja.",
+            "en": "I'll just pay cash.",
+            "note": "Tunai is the payment method."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Boleh minta struk belanja?",
+            "en": "May I have the shopping receipt?",
+            "note": "A struk records the purchase."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "shopping-money-vocab.1",
+          "fr": "Sepatu ini dapat diskon sepuluh persen.",
+          "en": "These shoes have a ten percent discount.",
+          "note": "Diskon reduces the price.",
+          "ex": "Sepatu ini dapat diskon sepuluh persen.",
+          "exEn": "These shoes have a ten percent discount.",
+          "blank": "diskon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.2",
+          "fr": "Saya bayar tunai saja.",
+          "en": "I'll just pay cash.",
+          "note": "Tunai is the payment method.",
+          "ex": "Saya bayar tunai saja.",
+          "exEn": "I'll just pay cash.",
+          "blank": "tunai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.3",
+          "fr": "Boleh minta struk belanja?",
+          "en": "May I have the shopping receipt?",
+          "note": "A struk records the purchase.",
+          "ex": "Boleh minta struk belanja?",
+          "exEn": "May I have the shopping receipt?",
+          "blank": "struk",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.4",
+          "fr": "Silakan pindai kode QR ini.",
+          "en": "Please scan this QR code.",
+          "note": "The code can be used for payment.",
+          "ex": "Silakan pindai kode QR ini.",
+          "exEn": "Please scan this QR code.",
+          "blank": "kode QR",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.5",
+          "fr": "Saldo dompet digital saya cukup.",
+          "en": "My digital wallet has enough balance.",
+          "note": "The money is held electronically.",
+          "ex": "Saldo dompet digital saya cukup.",
+          "exEn": "My digital wallet has enough balance.",
+          "blank": "dompet digital",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.6",
+          "fr": "Boleh cek harga sebelum bayar?",
+          "en": "May I check the price before paying?",
+          "note": "Harga means “price” here.",
+          "ex": "Boleh cek harga sebelum bayar?",
+          "exEn": "May I check the price before paying?",
+          "blank": "harga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.7",
+          "fr": "Celananya kebesaran untuk saya.",
+          "en": "The trousers are too big for me.",
+          "note": "Recognition only: this whole word says too big.",
+          "ex": "Celananya kebesaran untuk saya.",
+          "exEn": "The trousers are too big for me.",
+          "blank": "kebesaran",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "shopping-money-vocab.8",
+          "fr": "Sepatu itu kekecilan.",
+          "en": "Those shoes are too small.",
+          "note": "Recognition only: this whole word says too small.",
+          "ex": "Sepatu itu kekecilan.",
+          "exEn": "Those shoes are too small.",
+          "blank": "kekecilan",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "shopping-money-vocab.9",
+          "fr": "Yang merah kemahalan buat saya.",
+          "en": "The red one is too expensive for me.",
+          "note": "Recognition only: this word comments on excessive price.",
+          "ex": "Yang merah kemahalan buat saya.",
+          "exEn": "The red one is too expensive for me.",
+          "blank": "kemahalan",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "shopping-money-vocab.10",
+          "fr": "Uang kembalian saya kurang seribu.",
+          "en": "My change is short by one thousand rupiah.",
+          "note": "This is the money returned by the seller.",
+          "ex": "Uang kembalian saya kurang seribu.",
+          "exEn": "My change is short by one thousand rupiah.",
+          "blank": "Uang kembalian",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "shopping-money-vocab.p1",
+          "fr": "Sepatu ini dapat ___ sepuluh persen.",
+          "en": "diskon",
+          "ask": "Complete the Indonesian for “These shoes have a ten percent discount.”: Sepatu ini dapat ___ sepuluh persen.",
+          "ex": "Sepatu ini dapat diskon sepuluh persen.",
+          "exEn": "These shoes have a ten percent discount.",
+          "options": [
+            "struk",
+            "kembalian",
+            "kode QR"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "shopping-money-vocab.p2",
+          "fr": "Pilih jawaban.",
+          "en": "the shoes are too small",
+          "ask": "A customer says kekecilan about shoes. What is the problem?",
+          "ex": "Sepatu ini kekecilan.",
+          "exEn": "These shoes are too small.",
+          "options": [
+            "the price is too low",
+            "the shoes are too wide",
+            "the payment failed"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "shopping-money-vocab.p3",
+          "fr": "Uang kembalian saya kurang seribu.",
+          "en": "My change is short by one thousand rupiah.",
+          "ask": "What does this Indonesian sentence mean? “Uang kembalian saya kurang seribu.”",
+          "ex": "Uang kembalian saya kurang seribu.",
+          "exEn": "My change is short by one thousand rupiah.",
+          "options": [
+            "I owe the shop exactly a thousand.",
+            "The item is on sale for a thousand.",
+            "I have saved a thousand this week."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "travel-transport-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Match a vehicle to its usual boarding place. A train leaves a stasiun, a flight uses a bandara, and an ojek is a motorcycle taxi. Check the departure time, platform or gate as well as the destination.",
+        "commonMistake": "Keberangkatan lists departures. Kedatangan lists arrivals. The two boards can show different times for the same route.",
+        "examples": [
+          {
+            "fr": "Kami menunggu kereta di peron dua.",
+            "en": "We're waiting for the train on platform two.",
+            "note": "Peron is the railway platform."
+          },
+          {
+            "fr": "Saya pesan ojek lewat aplikasi.",
+            "en": "I book a motorcycle taxi through an app.",
+            "note": "The vehicle is a motorcycle."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pesawat tiba di bandara malam ini.",
+            "en": "The plane arrives at the airport tonight.",
+            "note": "Bandara names the airport."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "travel-transport-vocab.1",
+          "fr": "Kami menunggu kereta di peron dua.",
+          "en": "We're waiting for the train on platform two.",
+          "note": "Peron is the railway platform.",
+          "ex": "Kami menunggu kereta di peron dua.",
+          "exEn": "We're waiting for the train on platform two.",
+          "blank": "kereta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.2",
+          "fr": "Saya pesan ojek lewat aplikasi.",
+          "en": "I book a motorcycle taxi through an app.",
+          "note": "The vehicle is a motorcycle.",
+          "ex": "Saya pesan ojek lewat aplikasi.",
+          "exEn": "I book a motorcycle taxi through an app.",
+          "blank": "ojek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.3",
+          "fr": "Pesawat tiba di bandara malam ini.",
+          "en": "The plane arrives at the airport tonight.",
+          "note": "Bandara names the airport.",
+          "ex": "Pesawat tiba di bandara malam ini.",
+          "exEn": "The plane arrives at the airport tonight.",
+          "blank": "bandara",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.4",
+          "fr": "Bus antarkota berangkat dari terminal.",
+          "en": "The intercity bus leaves from the terminal.",
+          "note": "This is a bus terminal.",
+          "ex": "Bus antarkota berangkat dari terminal.",
+          "exEn": "The intercity bus leaves from the terminal.",
+          "blank": "terminal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.5",
+          "fr": "Kami menyeberang dengan kapal feri.",
+          "en": "We cross by ferry.",
+          "note": "Feri transports people across water.",
+          "ex": "Kami menyeberang dengan kapal feri.",
+          "exEn": "We cross by ferry.",
+          "blank": "kapal feri",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.6",
+          "fr": "Tolong tunjukkan tiket sebelum masuk.",
+          "en": "Please show your ticket before entering.",
+          "note": "The ticket allows entry.",
+          "ex": "Tolong tunjukkan tiket sebelum masuk.",
+          "exEn": "Please show your ticket before entering.",
+          "blank": "tiket",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.7",
+          "fr": "Pengemudi menunggu di titik jemput.",
+          "en": "The driver is waiting at the pickup point.",
+          "note": "This is where to meet the ride.",
+          "ex": "Pengemudi menunggu di titik jemput.",
+          "exEn": "The driver is waiting at the pickup point.",
+          "blank": "titik jemput",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.8",
+          "fr": "Lihat papan keberangkatan dulu.",
+          "en": "Look at the departures board first.",
+          "note": "It lists vehicles leaving.",
+          "ex": "Lihat papan keberangkatan dulu.",
+          "exEn": "Look at the departures board first.",
+          "blank": "keberangkatan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.9",
+          "fr": "Jam kedatangan bisa berubah.",
+          "en": "The arrival time may change.",
+          "note": "This is the expected arrival.",
+          "ex": "Jam kedatangan bisa berubah.",
+          "exEn": "The arrival time may change.",
+          "blank": "kedatangan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.10",
+          "fr": "Kami turun di halte berikutnya.",
+          "en": "We get off at the next bus stop.",
+          "note": "Halte is a bus stop.",
+          "ex": "Kami turun di halte berikutnya.",
+          "exEn": "We get off at the next bus stop.",
+          "blank": "halte",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "travel-transport-vocab.p1",
+          "fr": "Saya pesan ___ lewat aplikasi.",
+          "en": "ojek",
+          "ask": "Complete the Indonesian for “I book a motorcycle taxi through an app.”: Saya pesan ___ lewat aplikasi.",
+          "ex": "Saya pesan ojek lewat aplikasi.",
+          "exEn": "I book a motorcycle taxi through an app.",
+          "options": [
+            "kapal feri",
+            "kereta",
+            "pesawat"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "travel-transport-vocab.p2",
+          "fr": "Pilih jawaban.",
+          "en": "platform four",
+          "ask": "An announcement says Kereta ke Solo berangkat dari peron empat. Where should you board?",
+          "ex": "Kereta berangkat dari peron empat.",
+          "exEn": "The train leaves from platform four.",
+          "options": [
+            "gate two",
+            "the arrivals hall",
+            "bus stop five"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "travel-transport-vocab.p3",
+          "fr": "Pengemudi menunggu di titik jemput.",
+          "en": "The driver is waiting at the pickup point.",
+          "ask": "What does this Indonesian sentence mean? “Pengemudi menunggu di titik jemput.”",
+          "ex": "Pengemudi menunggu di titik jemput.",
+          "exEn": "The driver is waiting at the pickup point.",
+          "options": [
+            "The driver has cancelled the ride.",
+            "The rider must go to the airport.",
+            "The driver has finished the trip."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "health-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Describe what hurts and where, then say what sort of help you need. Sakit kepala is a headache, batuk a cough and demam a fever. A puskesmas is a community health centre and apotek a pharmacy.",
+        "commonMistake": "Sakit can describe feeling ill or pain in a named body part. Include the body part when its location matters.",
+        "examples": [
+          {
+            "fr": "Saya sakit kepala sejak kemarin.",
+            "en": "I've had a headache since yesterday.",
+            "note": "Kepala identifies the location."
+          },
+          {
+            "fr": "Anak saya demam malam ini.",
+            "en": "My child has a fever tonight.",
+            "note": "Demam is a fever."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dia batuk setiap malam.",
+            "en": "He coughs every night.",
+            "note": "Batuk is the symptom."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "health-vocab.1",
+          "fr": "Saya sakit kepala sejak kemarin.",
+          "en": "I've had a headache since yesterday.",
+          "note": "Kepala identifies the location.",
+          "ex": "Saya sakit kepala sejak kemarin.",
+          "exEn": "I've had a headache since yesterday.",
+          "blank": "sakit kepala",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.2",
+          "fr": "Anak saya demam malam ini.",
+          "en": "My child has a fever tonight.",
+          "note": "Demam is a fever.",
+          "ex": "Anak saya demam malam ini.",
+          "exEn": "My child has a fever tonight.",
+          "blank": "demam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.3",
+          "fr": "Dia batuk setiap malam.",
+          "en": "He coughs every night.",
+          "note": "Batuk is the symptom.",
+          "ex": "Dia batuk setiap malam.",
+          "exEn": "He coughs every night.",
+          "blank": "batuk",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.4",
+          "fr": "Tenggorokan saya sakit kalau menelan.",
+          "en": "My throat hurts when I swallow.",
+          "note": "The body part comes first.",
+          "ex": "Tenggorokan saya sakit kalau menelan.",
+          "exEn": "My throat hurts when I swallow.",
+          "blank": "sakit",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.5",
+          "fr": "Kami berobat ke puskesmas terdekat.",
+          "en": "We seek care at the nearest community health centre.",
+          "note": "The place provides health services.",
+          "ex": "Kami berobat ke puskesmas terdekat.",
+          "exEn": "We seek care at the nearest community health centre.",
+          "blank": "puskesmas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.6",
+          "fr": "Saya mengambil obat di apotek dekat klinik.",
+          "en": "I pick up medicine at the pharmacy near the clinic.",
+          "note": "The pharmacy supplies medicine.",
+          "ex": "Saya mengambil obat di apotek dekat klinik.",
+          "exEn": "I pick up medicine at the pharmacy near the clinic.",
+          "blank": "apotek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.7",
+          "fr": "Saya mau membuat janji dengan dokter.",
+          "en": "I want to make an appointment with the doctor.",
+          "note": "Janji means an appointment in this setting.",
+          "ex": "Saya mau membuat janji dengan dokter.",
+          "exEn": "I want to make an appointment with the doctor.",
+          "blank": "janji",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.8",
+          "fr": "Tolong baca aturan pakai pada label.",
+          "en": "Please read the directions for use on the label.",
+          "note": "The instruction refers to the label.",
+          "ex": "Tolong baca aturan pakai pada label.",
+          "exEn": "Please read the directions for use on the label.",
+          "blank": "aturan pakai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.9",
+          "fr": "Adik merasa mual di bus.",
+          "en": "My younger sibling feels nauseous on the bus.",
+          "note": "Mual names the feeling.",
+          "ex": "Adik merasa mual di bus.",
+          "exEn": "My younger sibling feels nauseous on the bus.",
+          "blank": "mual",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.10",
+          "fr": "Saya harus istirahat di rumah hari ini.",
+          "en": "I need to rest at home today.",
+          "note": "Istirahat means rest.",
+          "ex": "Saya harus istirahat di rumah hari ini.",
+          "exEn": "I need to rest at home today.",
+          "blank": "istirahat",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "health-vocab.p1",
+          "fr": "Saya ___ sejak kemarin.",
+          "en": "sakit kepala",
+          "ask": "Complete the Indonesian for “I've had a headache since yesterday.”: Saya ___ sejak kemarin.",
+          "ex": "Saya sakit kepala sejak kemarin.",
+          "exEn": "I've had a headache since yesterday.",
+          "options": [
+            "sakit gigi",
+            "sakit perut",
+            "sakit kaki"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "health-vocab.p2",
+          "fr": "Pilih jawaban.",
+          "en": "a pharmacy",
+          "ask": "Which place is named when someone says Saya mau ambil obat di apotek?",
+          "ex": "Obatnya ada di apotek.",
+          "exEn": "The medicine is at the pharmacy.",
+          "options": [
+            "a train station",
+            "a lecture hall",
+            "a food stall"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "health-vocab.p3",
+          "fr": "Saya mau membuat janji dengan dokter.",
+          "en": "I want to make an appointment with the doctor.",
+          "ask": "What does this Indonesian sentence mean? “Saya mau membuat janji dengan dokter.”",
+          "ex": "Saya mau membuat janji dengan dokter.",
+          "exEn": "I want to make an appointment with the doctor.",
+          "options": [
+            "I want to visit the doctor without telling them.",
+            "The doctor already cancelled tomorrow.",
+            "I need to pay for a bus ticket."
+          ],
+          "mode": "recognition"
+        }
+      ]
     }
   ]
 }

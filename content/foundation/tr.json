@@ -11961,6 +11961,926 @@
           "ask": "Which farewell is written with the Turkish letters ö, ş and ü? görüşürüz"
         }
       ]
+    },
+    {
+      "id": "future-acak",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use -(y)acak or -(y)ecek for plans and predictions. Add the person ending afterwards. Final k in the future ending changes to ğ before a vowel, as in geleceğim, I will come.",
+        "examples": [
+          {
+            "fr": "Yarın geleceğim.",
+            "en": "I will come tomorrow.",
+            "note": "Gelecek becomes geleceğ- before -im."
+          },
+          {
+            "fr": "Ece bizi arayacak.",
+            "en": "Ece will call us.",
+            "note": "Ara- takes linking y."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Biz evde kalacağız.",
+            "en": "We will stay at home.",
+            "note": "The ending -ız identifies us."
+          }
+        ],
+        "commonMistake": "Compare gelecek, will come, and geleceğim, I will come. Use full standard spelling even when casual speech sounds shorter."
+      },
+      "items": [
+        {
+          "id": "future-acak.1",
+          "fr": "Yarın geleceğim.",
+          "en": "I will come tomorrow.",
+          "ex": "Yarın geleceğim.",
+          "exEn": "I will come tomorrow.",
+          "blank": "geleceğim",
+          "note": "Gelecek becomes geleceğ- before -im.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-acak.2",
+          "fr": "Ece bizi arayacak.",
+          "en": "Ece will call us.",
+          "ex": "Ece bizi arayacak.",
+          "exEn": "Ece will call us.",
+          "blank": "arayacak",
+          "note": "Ara- takes linking y.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-acak.3",
+          "fr": "Biz evde kalacağız.",
+          "en": "We will stay at home.",
+          "ex": "Biz evde kalacağız.",
+          "exEn": "We will stay at home.",
+          "blank": "kalacağız",
+          "note": "The ending -ız identifies us.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-acak.4",
+          "fr": "Sen ne yiyeceksin?",
+          "en": "What will you eat?",
+          "ex": "Sen ne yiyeceksin?",
+          "exEn": "What will you eat?",
+          "blank": "yiyeceksin",
+          "note": "Ye- gives yiyecek.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-acak.5",
+          "fr": "Ali ne diyecek?",
+          "en": "What will Ali say?",
+          "ex": "Ali ne diyecek?",
+          "exEn": "What will Ali say?",
+          "blank": "diyecek",
+          "note": "De- gives diyecek.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-acak.6",
+          "fr": "Akşam kitap okuyacağım.",
+          "en": "I will read a book this evening.",
+          "ex": "Akşam kitap okuyacağım.",
+          "exEn": "I will read a book this evening.",
+          "blank": "okuyacağım",
+          "note": "Oku- takes linking y.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-acak.7",
+          "fr": "Birazdan ders başlayacak.",
+          "en": "Class will start soon.",
+          "ex": "Birazdan ders başlayacak.",
+          "exEn": "Class will start soon.",
+          "blank": "başlayacak",
+          "note": "Başla- takes -yacak.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-acak.8",
+          "fr": "Annem çorba yapacak.",
+          "en": "My mother will make soup.",
+          "ex": "Annem çorba yapacak.",
+          "exEn": "My mother will make soup.",
+          "blank": "yapacak",
+          "note": "Yap- takes -acak.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-acak.9",
+          "fr": "Ne zaman döneceksiniz?",
+          "en": "When will you return?",
+          "ex": "Ne zaman döneceksiniz?",
+          "exEn": "When will you return?",
+          "blank": "döneceksiniz",
+          "note": "The ending addresses someone politely or a group.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-acak.10",
+          "fr": "Burada buluşacağız.",
+          "en": "We will meet here.",
+          "ex": "Burada buluşacağız.",
+          "exEn": "We will meet here.",
+          "blank": "buluşacağız",
+          "note": "The future form ends in -acağız for we.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "future-acak.p1",
+          "fr": "Ben yarın ___. (gitmek)",
+          "en": "gideceğim",
+          "options": [
+            "gideceksin",
+            "gidecek",
+            "gideceğiz"
+          ],
+          "ex": "Ben yarın gideceğim.",
+          "exEn": "I will go tomorrow.",
+          "mode": "recognition",
+          "ask": "Choose first-person singular future. Ben yarın ___. (gitmek)"
+        },
+        {
+          "id": "future-acak.p2",
+          "fr": "Biz sonra ___. (konuşmak)",
+          "en": "konuşacağız",
+          "options": [
+            "konuştuk",
+            "konuşacağım",
+            "konuşacaklar"
+          ],
+          "ex": "Biz sonra konuşacağız.",
+          "exEn": "We will talk later.",
+          "mode": "recognition",
+          "ask": "Choose the future for we. Biz sonra ___. (konuşmak)"
+        },
+        {
+          "id": "future-acak.p3",
+          "fr": "Ece ne ___? (yemek, gelecek)",
+          "en": "yiyecek",
+          "options": [
+            "yedi",
+            "yiyor",
+            "yemiş"
+          ],
+          "ex": "Ece ne yiyecek?",
+          "exEn": "What will Ece eat?",
+          "mode": "recognition",
+          "ask": "Choose the future form. Ece ne ___? (yemek, gelecek)"
+        }
+      ]
+    },
+    {
+      "id": "aorist-ir-ar",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "The aorist describes habits and general truths. Vowel-final stems take -r. Other stems may take -ar/-er or a high-vowel form such as -ir. Learn the form with the verb. Negative gelmem means I don't come.",
+        "examples": [
+          {
+            "fr": "Her sabah çay içerim.",
+            "en": "I drink tea every morning.",
+            "note": "İç- takes -er for a habit."
+          },
+          {
+            "fr": "Sık sık kitap okurum.",
+            "en": "I read books often.",
+            "note": "Oku- takes -r."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ali erken gelir.",
+            "en": "Ali comes early.",
+            "note": "Gelir is a common one-syllable exception."
+          }
+        ],
+        "commonMistake": "Know frequent exceptions such as gelir and alır. A familiar one-syllable stem does not always take -ar or -er."
+      },
+      "items": [
+        {
+          "id": "aorist-ir-ar.1",
+          "fr": "Her sabah çay içerim.",
+          "en": "I drink tea every morning.",
+          "ex": "Her sabah çay içerim.",
+          "exEn": "I drink tea every morning.",
+          "blank": "içerim",
+          "note": "İç- takes -er for a habit.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aorist-ir-ar.2",
+          "fr": "Sık sık kitap okurum.",
+          "en": "I read books often.",
+          "ex": "Sık sık kitap okurum.",
+          "exEn": "I read books often.",
+          "blank": "okurum",
+          "note": "Oku- takes -r.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aorist-ir-ar.3",
+          "fr": "Ali erken gelir.",
+          "en": "Ali comes early.",
+          "ex": "Ali erken gelir.",
+          "exEn": "Ali comes early.",
+          "blank": "gelir",
+          "note": "Gelir is a common one-syllable exception.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aorist-ir-ar.4",
+          "fr": "Kardeşim hızlı koşar.",
+          "en": "My sibling runs fast.",
+          "ex": "Kardeşim hızlı koşar.",
+          "exEn": "My sibling runs fast.",
+          "blank": "koşar",
+          "note": "Koş- takes -ar.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aorist-ir-ar.5",
+          "fr": "Her gün biraz çalışırız.",
+          "en": "We study a little every day.",
+          "ex": "Her gün biraz çalışırız.",
+          "exEn": "We study a little every day.",
+          "blank": "çalışırız",
+          "note": "Çalış- has -ır.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aorist-ir-ar.6",
+          "fr": "Ben kahve içmem.",
+          "en": "I do not drink coffee.",
+          "ex": "Ben kahve içmem.",
+          "exEn": "I do not drink coffee.",
+          "blank": "içmem",
+          "note": "First-person negative has -mem.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aorist-ir-ar.7",
+          "fr": "Biz geç kalmayız.",
+          "en": "We do not arrive late.",
+          "ex": "Biz geç kalmayız.",
+          "exEn": "We do not arrive late.",
+          "blank": "kalmayız",
+          "note": "First-person plural negative ends in -mayız.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aorist-ir-ar.8",
+          "fr": "Ece balık yemez.",
+          "en": "Ece does not eat fish.",
+          "ex": "Ece balık yemez.",
+          "exEn": "Ece does not eat fish.",
+          "blank": "yemez",
+          "note": "Third-person negative has -mez.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aorist-ir-ar.9",
+          "fr": "Kapıyı açar mısın?",
+          "en": "Would you open the door?",
+          "ex": "Kapıyı açar mısın?",
+          "exEn": "Would you open the door?",
+          "blank": "açar mısın",
+          "note": "An aorist question can make a request.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "aorist-ir-ar.10",
+          "fr": "Her cuma ekmek alır.",
+          "en": "This person buys bread every Friday.",
+          "ex": "Her cuma ekmek alır.",
+          "exEn": "This person buys bread every Friday.",
+          "blank": "alır",
+          "note": "Al- has the aorist alır.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "aorist-ir-ar.p1",
+          "fr": "Ben hiç et ___. (yemek)",
+          "en": "yemem",
+          "options": [
+            "yerim",
+            "yemez",
+            "yemeyiz"
+          ],
+          "ex": "Ben hiç et yemem.",
+          "exEn": "I never eat meat.",
+          "mode": "recognition",
+          "ask": "Choose first-person singular negative habit. Ben hiç et ___. (yemek)"
+        },
+        {
+          "id": "aorist-ir-ar.p2",
+          "fr": "Deniz her gün ___. (gelmek)",
+          "en": "gelir",
+          "options": [
+            "gelar",
+            "geler",
+            "gelur"
+          ],
+          "ex": "Deniz her gün gelir.",
+          "exEn": "Deniz comes every day.",
+          "mode": "recognition",
+          "ask": "Choose the familiar aorist form. Deniz her gün ___. (gelmek)"
+        },
+        {
+          "id": "aorist-ir-ar.p3",
+          "fr": "Her sabah yürürüz.",
+          "en": "We walk every morning.",
+          "options": [
+            "We walked yesterday.",
+            "I am walking now.",
+            "They never walk."
+          ],
+          "ex": "Her sabah yürürüz.",
+          "exEn": "We walk every morning.",
+          "mode": "recognition",
+          "ask": "Which meaning fits this habit? Her sabah yürürüz."
+        }
+      ]
+    },
+    {
+      "id": "ability-abil",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Add -(y)abil or -(y)ebil to express ability or possibility. The ordinary negative of ability changes to -(y)ama or -(y)eme. A polite question such as Girebilir miyim? asks for permission.",
+        "examples": [
+          {
+            "fr": "Türkçe okuyabiliyorum.",
+            "en": "I can read Turkish.",
+            "note": "Oku- takes linking y before -abil."
+          },
+          {
+            "fr": "Şimdi gelebilirim.",
+            "en": "I can come now.",
+            "note": "Gel- takes -ebil."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bugün gelemem.",
+            "en": "I cannot come today.",
+            "note": "Negative ability uses -eme."
+          }
+        ],
+        "commonMistake": "Compare yazabilirim, I can write, and yazamam, I cannot write. The negative form does not keep the positive bil element in this everyday pattern."
+      },
+      "items": [
+        {
+          "id": "ability-abil.1",
+          "fr": "Türkçe okuyabiliyorum.",
+          "en": "I can read Turkish.",
+          "ex": "Türkçe okuyabiliyorum.",
+          "exEn": "I can read Turkish.",
+          "blank": "okuyabiliyorum",
+          "note": "Oku- takes linking y before -abil.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ability-abil.2",
+          "fr": "Şimdi gelebilirim.",
+          "en": "I can come now.",
+          "ex": "Şimdi gelebilirim.",
+          "exEn": "I can come now.",
+          "blank": "gelebilirim",
+          "note": "Gel- takes -ebil.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ability-abil.3",
+          "fr": "Bugün gelemem.",
+          "en": "I cannot come today.",
+          "ex": "Bugün gelemem.",
+          "exEn": "I cannot come today.",
+          "blank": "gelemem",
+          "note": "Negative ability uses -eme.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ability-abil.4",
+          "fr": "Buraya oturabilir miyim?",
+          "en": "May I sit here?",
+          "ex": "Buraya oturabilir miyim?",
+          "exEn": "May I sit here?",
+          "blank": "oturabilir miyim",
+          "note": "A first-person question asks permission.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ability-abil.5",
+          "fr": "Seni duyamıyorum.",
+          "en": "I cannot hear you.",
+          "ex": "Seni duyamıyorum.",
+          "exEn": "I cannot hear you.",
+          "blank": "duyamıyorum",
+          "note": "Duy- takes the negative ability form.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ability-abil.6",
+          "fr": "Kapıyı açabildik.",
+          "en": "We managed to open the door.",
+          "ex": "Kapıyı açabildik.",
+          "exEn": "We managed to open the door.",
+          "blank": "açabildik",
+          "note": "Past ability shows success.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ability-abil.7",
+          "fr": "Can yüzebilir.",
+          "en": "Can can swim.",
+          "ex": "Can yüzebilir.",
+          "exEn": "Can can swim.",
+          "blank": "yüzebilir",
+          "note": "The person named Can has this ability.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ability-abil.8",
+          "fr": "Yarın buluşabiliriz.",
+          "en": "We can meet tomorrow.",
+          "ex": "Yarın buluşabiliriz.",
+          "exEn": "We can meet tomorrow.",
+          "blank": "buluşabiliriz",
+          "note": "-iz marks the speaker's group.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ability-abil.9",
+          "fr": "Bu yazıyı okuyamadım.",
+          "en": "I could not read this text.",
+          "ex": "Bu yazıyı okuyamadım.",
+          "exEn": "I could not read this text.",
+          "blank": "okuyamadım",
+          "note": "The negative ability form is in the past.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ability-abil.10",
+          "fr": "Bana yardım edebilir misiniz?",
+          "en": "Could you help me?",
+          "ex": "Bana yardım edebilir misiniz?",
+          "exEn": "Could you help me?",
+          "blank": "yardım edebilir misiniz",
+          "note": "This is a polite request.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "ability-abil.p1",
+          "fr": "Ben şu anda ___. (unable to speak)",
+          "en": "konuşamam",
+          "options": [
+            "konuşabilirim",
+            "konuşabilirsin",
+            "konuşamazsın"
+          ],
+          "ex": "Ben şu anda konuşamam.",
+          "exEn": "I cannot speak right now.",
+          "mode": "recognition",
+          "ask": "Choose the negative ability for I. Ben şu anda ___. (unable to speak)"
+        },
+        {
+          "id": "ability-abil.p2",
+          "fr": "İçeri girebilir miyim?",
+          "en": "May I come in?",
+          "options": [
+            "Will you go outside?",
+            "I cannot come in.",
+            "Did you close the door?"
+          ],
+          "ex": "İçeri girebilir miyim?",
+          "exEn": "May I come in?",
+          "mode": "recognition",
+          "ask": "What permission is requested? İçeri girebilir miyim?"
+        },
+        {
+          "id": "ability-abil.p3",
+          "fr": "Biz bunu ___. (able to do)",
+          "en": "yapabiliriz",
+          "options": [
+            "yapamayız",
+            "yapabilirim",
+            "yapabilirsin"
+          ],
+          "ex": "Biz bunu yapabiliriz.",
+          "exEn": "We can do this.",
+          "mode": "recognition",
+          "ask": "Choose affirmative ability for we. Biz bunu ___. (able to do)"
+        }
+      ]
+    },
+    {
+      "id": "necessity-mali-lazim",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Attach -malı or -meli and a person ending for should or must. Everyday need can use a verb noun with a possessive ending and lazım. Olmak zorunda expresses being obliged to do something.",
+        "examples": [
+          {
+            "fr": "Biraz dinlenmelisin.",
+            "en": "You should rest a little.",
+            "note": "-melisin gives advice to one listener."
+          },
+          {
+            "fr": "Şimdi gitmem lazım.",
+            "en": "I need to go now.",
+            "note": "Gitmem identifies my going."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bugün çalışmak zorundayım.",
+            "en": "I have to work today.",
+            "note": "Zorundayım expresses an obligation."
+          }
+        ],
+        "commonMistake": "Distinguish advice from an outside requirement. Dinlenmelisin advises rest. Gitmek zorundayım says that I have to go."
+      },
+      "items": [
+        {
+          "id": "necessity-mali-lazim.1",
+          "fr": "Biraz dinlenmelisin.",
+          "en": "You should rest a little.",
+          "ex": "Biraz dinlenmelisin.",
+          "exEn": "You should rest a little.",
+          "blank": "dinlenmelisin",
+          "note": "-melisin gives advice to one listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "necessity-mali-lazim.2",
+          "fr": "Şimdi gitmem lazım.",
+          "en": "I need to go now.",
+          "ex": "Şimdi gitmem lazım.",
+          "exEn": "I need to go now.",
+          "blank": "gitmem lazım",
+          "note": "Gitmem identifies my going.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "necessity-mali-lazim.3",
+          "fr": "Bugün çalışmak zorundayım.",
+          "en": "I have to work today.",
+          "ex": "Bugün çalışmak zorundayım.",
+          "exEn": "I have to work today.",
+          "blank": "çalışmak zorundayım",
+          "note": "Zorundayım expresses an obligation.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "necessity-mali-lazim.4",
+          "fr": "Daha çok su içmeliyim.",
+          "en": "I should drink more water.",
+          "ex": "Daha çok su içmeliyim.",
+          "exEn": "I should drink more water.",
+          "blank": "içmeliyim",
+          "note": "-meliyim identifies the speaker.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "necessity-mali-lazim.5",
+          "fr": "Erken kalkmamız gerek.",
+          "en": "We need to get up early.",
+          "ex": "Erken kalkmamız gerek.",
+          "exEn": "We need to get up early.",
+          "blank": "kalkmamız gerek",
+          "note": "Kalkmamız names our action.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "necessity-mali-lazim.6",
+          "fr": "Önce seni dinlemeliyiz.",
+          "en": "We should listen to you first.",
+          "ex": "Önce seni dinlemeliyiz.",
+          "exEn": "We should listen to you first.",
+          "blank": "dinlemeliyiz",
+          "note": "-yiz marks we.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "necessity-mali-lazim.7",
+          "fr": "Bilet almanız lazım.",
+          "en": "You need to buy a ticket.",
+          "ex": "Bilet almanız lazım.",
+          "exEn": "You need to buy a ticket.",
+          "blank": "almanız lazım",
+          "note": "Almanız addresses someone politely or several people.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "necessity-mali-lazim.8",
+          "fr": "Bu formu doldurmak zorundasınız.",
+          "en": "You are required to fill out this form.",
+          "ex": "Bu formu doldurmak zorundasınız.",
+          "exEn": "You are required to fill out this form.",
+          "blank": "doldurmak zorundasınız",
+          "note": "The obligation applies to the listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "necessity-mali-lazim.9",
+          "fr": "Geç kalmamalıyız.",
+          "en": "We should not be late.",
+          "ex": "Geç kalmamalıyız.",
+          "exEn": "We should not be late.",
+          "blank": "kalmamalıyız",
+          "note": "Negative -ma appears before -malı.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "necessity-mali-lazim.10",
+          "fr": "Ece beklemeli.",
+          "en": "Ece should wait.",
+          "ex": "Ece beklemeli.",
+          "exEn": "Ece should wait.",
+          "blank": "beklemeli",
+          "note": "Third-person -meli needs no personal suffix.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "necessity-mali-lazim.p1",
+          "fr": "Ben erken ___. (should leave)",
+          "en": "çıkmalıyım",
+          "options": [
+            "çıkmalısın",
+            "çıkmalıyız",
+            "çıkmalısınız"
+          ],
+          "ex": "Ben erken çıkmalıyım.",
+          "exEn": "I should leave early.",
+          "mode": "recognition",
+          "ask": "Choose the form for I. Ben erken ___. (should leave)"
+        },
+        {
+          "id": "necessity-mali-lazim.p2",
+          "fr": "Gitmek zorundayız.",
+          "en": "We have to go.",
+          "options": [
+            "We want to go.",
+            "We can go.",
+            "They may go."
+          ],
+          "ex": "Gitmek zorundayız.",
+          "exEn": "We have to go.",
+          "mode": "recognition",
+          "ask": "What does zorundayız express? Gitmek zorundayız."
+        },
+        {
+          "id": "necessity-mali-lazim.p3",
+          "fr": "Bizim bilet ___ lazım.",
+          "en": "almamız",
+          "options": [
+            "almam",
+            "alman",
+            "almanız"
+          ],
+          "ex": "Bizim bilet almamız lazım.",
+          "exEn": "We need to buy tickets.",
+          "mode": "recognition",
+          "ask": "Choose the form agreeing with bizim. Bizim bilet ___ lazım."
+        }
+      ]
+    },
+    {
+      "id": "optative-alim",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Make a shared suggestion with -(y)alım or -(y)elim. Add mı or mi to ask whether the other person agrees. Use -(y)ayım or -(y)eyim for an offer by the speaker alone.",
+        "examples": [
+          {
+            "fr": "Biraz yürüyelim.",
+            "en": "Let's walk a little.",
+            "note": "-elim suggests doing it together."
+          },
+          {
+            "fr": "Çay yapayım mı?",
+            "en": "Shall I make tea?",
+            "note": "The speaker offers to act."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Burada oturalım mı?",
+            "en": "Shall we sit here?",
+            "note": "The question invites agreement."
+          }
+        ],
+        "commonMistake": "Compare Gidelim mi?, Shall we go?, with Gideyim mi?, Shall I go? The endings identify who will act."
+      },
+      "items": [
+        {
+          "id": "optative-alim.1",
+          "fr": "Biraz yürüyelim.",
+          "en": "Let's walk a little.",
+          "ex": "Biraz yürüyelim.",
+          "exEn": "Let's walk a little.",
+          "blank": "yürüyelim",
+          "note": "-elim suggests doing it together.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "optative-alim.2",
+          "fr": "Çay yapayım mı?",
+          "en": "Shall I make tea?",
+          "ex": "Çay yapayım mı?",
+          "exEn": "Shall I make tea?",
+          "blank": "yapayım mı",
+          "note": "The speaker offers to act.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "optative-alim.3",
+          "fr": "Burada oturalım mı?",
+          "en": "Shall we sit here?",
+          "ex": "Burada oturalım mı?",
+          "exEn": "Shall we sit here?",
+          "blank": "oturalım mı",
+          "note": "The question invites agreement.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "optative-alim.4",
+          "fr": "Yarın buluşalım.",
+          "en": "Let's meet tomorrow.",
+          "ex": "Yarın buluşalım.",
+          "exEn": "Let's meet tomorrow.",
+          "blank": "buluşalım",
+          "note": "-alım includes the listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "optative-alim.5",
+          "fr": "Sana yardım edeyim.",
+          "en": "Let me help you.",
+          "ex": "Sana yardım edeyim.",
+          "exEn": "Let me help you.",
+          "blank": "yardım edeyim",
+          "note": "The offer comes from one person.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "optative-alim.6",
+          "fr": "Kapıyı açayım mı?",
+          "en": "Shall I open the door?",
+          "ex": "Kapıyı açayım mı?",
+          "exEn": "Shall I open the door?",
+          "blank": "açayım mı",
+          "note": "Single-speaker offer.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "optative-alim.7",
+          "fr": "Eve dönelim.",
+          "en": "Let's go back home.",
+          "ex": "Eve dönelim.",
+          "exEn": "Let's go back home.",
+          "blank": "dönelim",
+          "note": "Dön- selects -elim.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "optative-alim.8",
+          "fr": "Birlikte bakalım.",
+          "en": "Let's look together.",
+          "ex": "Birlikte bakalım.",
+          "exEn": "Let's look together.",
+          "blank": "bakalım",
+          "note": "Birlikte reinforces the shared suggestion.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "optative-alim.9",
+          "fr": "Bunu ben taşıyayım.",
+          "en": "Let me carry this.",
+          "ex": "Bunu ben taşıyayım.",
+          "exEn": "Let me carry this.",
+          "blank": "taşıyayım",
+          "note": "Y links taşı- to the ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "optative-alim.10",
+          "fr": "Biraz daha bekleyelim.",
+          "en": "Let's wait a little longer.",
+          "ex": "Biraz daha bekleyelim.",
+          "exEn": "Let's wait a little longer.",
+          "blank": "bekleyelim",
+          "note": "Bekle- needs linking y.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "optative-alim.p1",
+          "fr": "Biz de ___ mı? (katılmak)",
+          "en": "katılalım",
+          "options": [
+            "katılayım",
+            "katılsın",
+            "katıldım"
+          ],
+          "ex": "Biz de katılalım mı?",
+          "exEn": "Shall we join too?",
+          "mode": "recognition",
+          "ask": "Choose the shared suggestion. Biz de ___ mı? (katılmak)"
+        },
+        {
+          "id": "optative-alim.p2",
+          "fr": "Ben size su ___ mi? (getirmek)",
+          "en": "getireyim",
+          "options": [
+            "getirelim",
+            "getirsin",
+            "getirdim"
+          ],
+          "ex": "Ben size su getireyim mi?",
+          "exEn": "Shall I bring you water?",
+          "mode": "recognition",
+          "ask": "Choose the offer by one person. Ben size su ___ mi? (getirmek)"
+        },
+        {
+          "id": "optative-alim.p3",
+          "fr": "Gidelim mi?",
+          "en": "Shall we go?",
+          "options": [
+            "Should I go alone?",
+            "Did they go?",
+            "Where were you?"
+          ],
+          "ex": "Gidelim mi?",
+          "exEn": "Shall we go?",
+          "mode": "recognition",
+          "ask": "Who is invited to act? Gidelim mi?"
+        }
+      ]
     }
   ]
 }

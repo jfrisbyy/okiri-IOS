@@ -10861,6 +10861,1816 @@
           "exEn": "The coffee here is better than the coffee there."
         }
       ]
+    },
+    {
+      "id": "noun-plurals-ao-and-l",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural.",
+        "examples": [
+          {
+            "fr": "Os limões estão verdes.",
+            "en": "The lemons are green.",
+            "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural."
+          },
+          {
+            "fr": "Quero três pães.",
+            "en": "I'd like three bread rolls.",
+            "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Lave as mãos antes de comer.",
+            "en": "Wash your hands before eating.",
+            "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural."
+          }
+        ],
+        "commonMistake": "Do not use -ões for every noun ending in -ão. Mão gives mãos and pão gives pães, even though both have the same written ending in the singular."
+      },
+      "items": [
+        {
+          "id": "noun-plurals-ao-and-l.1",
+          "fr": "Os limões estão verdes.",
+          "en": "The lemons are green.",
+          "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural.",
+          "ex": "Os limões estão verdes.",
+          "exEn": "The lemons are green.",
+          "blank": "limões",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-ao-and-l.2",
+          "fr": "Quero três pães.",
+          "en": "I'd like three bread rolls.",
+          "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural.",
+          "ex": "Quero três pães.",
+          "exEn": "I'd like three bread rolls.",
+          "blank": "pães",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-ao-and-l.3",
+          "fr": "Lave as mãos antes de comer.",
+          "en": "Wash your hands before eating.",
+          "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural.",
+          "ex": "Lave as mãos antes de comer.",
+          "exEn": "Wash your hands before eating.",
+          "blank": "mãos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-ao-and-l.4",
+          "fr": "Guarde os papéis.",
+          "en": "Put the papers away.",
+          "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural.",
+          "ex": "Guarde os papéis.",
+          "exEn": "Put the papers away.",
+          "blank": "papéis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-ao-and-l.5",
+          "fr": "Soltei os balões.",
+          "en": "I let the balloons go.",
+          "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural.",
+          "ex": "Soltei os balões.",
+          "exEn": "I let the balloons go.",
+          "blank": "balões",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-ao-and-l.6",
+          "fr": "Os animais estão lá fora.",
+          "en": "The animals are outside.",
+          "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural.",
+          "ex": "Os animais estão lá fora.",
+          "exEn": "The animals are outside.",
+          "blank": "animais",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-ao-and-l.7",
+          "fr": "As canções são antigas.",
+          "en": "The songs are old.",
+          "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural.",
+          "ex": "As canções são antigas.",
+          "exEn": "The songs are old.",
+          "blank": "canções",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-ao-and-l.8",
+          "fr": "As irmãs chegaram.",
+          "en": "The sisters arrived.",
+          "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural.",
+          "ex": "As irmãs chegaram.",
+          "exEn": "The sisters arrived.",
+          "blank": "irmãs",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-ao-and-l.9",
+          "fr": "Comprei seis ovos.",
+          "en": "I bought six eggs.",
+          "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural.",
+          "ex": "Comprei seis ovos.",
+          "exEn": "I bought six eggs.",
+          "blank": "ovos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-ao-and-l.10",
+          "fr": "Os irmãos moram juntos.",
+          "en": "The brothers live together.",
+          "note": "Learn the plural with each noun in -ão: compare limões, pães and mãos. Many nouns ending in -l replace it with -is, as in papel → papéis. Some nouns such as ovo change the stressed vowel quality when plural.",
+          "ex": "Os irmãos moram juntos.",
+          "exEn": "The brothers live together.",
+          "blank": "irmãos",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "noun-plurals-ao-and-l.p1",
+          "fr": "Dois ___ de queijo.",
+          "ask": "Choose the plural of pão. «Dois ___ de queijo.»",
+          "en": "pães",
+          "options": [
+            "pãos",
+            "pões",
+            "pãosões"
+          ],
+          "ex": "Pedi mais dois pães.",
+          "exEn": "I asked for two more bread rolls."
+        },
+        {
+          "id": "noun-plurals-ao-and-l.p2",
+          "fr": "Separei os ___.",
+          "ask": "Choose the plural of papel. «Separei os ___.»",
+          "en": "papéis",
+          "options": [
+            "papels",
+            "papeles",
+            "papelões"
+          ],
+          "ex": "Os papéis ficaram na pasta.",
+          "exEn": "The papers stayed in the folder."
+        },
+        {
+          "id": "noun-plurals-ao-and-l.p3",
+          "fr": "Ela abriu as ___.",
+          "ask": "Choose the plural of mão. «Ela abriu as ___.»",
+          "en": "mãos",
+          "options": [
+            "mões",
+            "mães",
+            "mãoses"
+          ],
+          "ex": "As mãos da criança estavam limpas.",
+          "exEn": "The child's hands were clean."
+        }
+      ]
+    },
+    {
+      "id": "contractions-pelo-num-neste",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition.",
+        "examples": [
+          {
+            "fr": "Passamos pelo centro.",
+            "en": "We went through downtown.",
+            "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition."
+          },
+          {
+            "fr": "Atravessamos pela ponte.",
+            "en": "We crossed by way of the bridge.",
+            "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Moro num bairro calmo.",
+            "en": "I live in a quiet neighborhood.",
+            "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition."
+          }
+        ],
+        "commonMistake": "Pela ponte gives a route through or across the bridge. Da ponte gives an origin or possession. Do not choose from the article alone."
+      },
+      "items": [
+        {
+          "id": "contractions-pelo-num-neste.1",
+          "fr": "Passamos pelo centro.",
+          "en": "We went through downtown.",
+          "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition.",
+          "ex": "Passamos pelo centro.",
+          "exEn": "We went through downtown.",
+          "blank": "pelo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-pelo-num-neste.2",
+          "fr": "Atravessamos pela ponte.",
+          "en": "We crossed by way of the bridge.",
+          "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition.",
+          "ex": "Atravessamos pela ponte.",
+          "exEn": "We crossed by way of the bridge.",
+          "blank": "pela",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-pelo-num-neste.3",
+          "fr": "Moro num bairro calmo.",
+          "en": "I live in a quiet neighborhood.",
+          "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition.",
+          "ex": "Moro num bairro calmo.",
+          "exEn": "I live in a quiet neighborhood.",
+          "blank": "num",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-pelo-num-neste.4",
+          "fr": "Estou nesta casa faz um mês.",
+          "en": "I've been in this house for a month.",
+          "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition.",
+          "ex": "Estou nesta casa faz um mês.",
+          "exEn": "I've been in this house for a month.",
+          "blank": "nesta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-pelo-num-neste.5",
+          "fr": "Gosto daquele livro antigo.",
+          "en": "I like that old book.",
+          "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition.",
+          "ex": "Gosto daquele livro antigo.",
+          "exEn": "I like that old book.",
+          "blank": "daquele",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-pelo-num-neste.6",
+          "fr": "Cheguei ao teatro cedo.",
+          "en": "I arrived at the theater early.",
+          "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition.",
+          "ex": "Cheguei ao teatro cedo.",
+          "exEn": "I arrived at the theater early.",
+          "blank": "ao",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-pelo-num-neste.7",
+          "fr": "Estamos numa rua sem saída.",
+          "en": "We're on a dead-end street.",
+          "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition.",
+          "ex": "Estamos numa rua sem saída.",
+          "exEn": "We're on a dead-end street.",
+          "blank": "numa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-pelo-num-neste.8",
+          "fr": "Preciso dessa chave agora.",
+          "en": "I need that key now.",
+          "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition.",
+          "ex": "Preciso dessa chave agora.",
+          "exEn": "I need that key now.",
+          "blank": "dessa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-pelo-num-neste.9",
+          "fr": "Falei daquela foto ontem.",
+          "en": "I talked about that photo yesterday.",
+          "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition.",
+          "ex": "Falei daquela foto ontem.",
+          "exEn": "I talked about that photo yesterday.",
+          "blank": "daquela",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-pelo-num-neste.10",
+          "fr": "Voltei à sala para buscar a bolsa.",
+          "en": "I went back to the room to get the bag.",
+          "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition.",
+          "ex": "Voltei à sala para buscar a bolsa.",
+          "exEn": "I went back to the room to get the bag.",
+          "blank": "à",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "contractions-pelo-num-neste.p1",
+          "fr": "Caminhamos ___ ruas do bairro.",
+          "ask": "Combine por with as. «Caminhamos ___ ruas do bairro.»",
+          "en": "pelas",
+          "options": [
+            "das",
+            "nas",
+            "às"
+          ],
+          "ex": "Andamos pelas ruas do centro.",
+          "exEn": "We walked through the downtown streets."
+        },
+        {
+          "id": "contractions-pelo-num-neste.p2",
+          "fr": "naquele banco",
+          "ask": "Which two words make naquele? «naquele banco»",
+          "en": "em + aquele",
+          "options": [
+            "de + aquele",
+            "por + aquele",
+            "com + aquele"
+          ],
+          "ex": "Encontramos a Bia naquele banco.",
+          "exEn": "We found Bia at that bank."
+        },
+        {
+          "id": "contractions-pelo-num-neste.p3",
+          "fr": "Preciso ___ informação.",
+          "ask": "Combine de and esta. «Preciso ___ informação.»",
+          "en": "desta",
+          "options": [
+            "nesta",
+            "pela",
+            "nessa"
+          ],
+          "ex": "Preciso desta informação hoje.",
+          "exEn": "I need this information today."
+        }
+      ]
+    },
+    {
+      "id": "acabar-de-recent-past",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+        "examples": [
+          {
+            "fr": "Acabo de chegar.",
+            "en": "I've just arrived.",
+            "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running."
+          },
+          {
+            "fr": "Ela acabou de sair.",
+            "en": "She's just left.",
+            "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O filme acabou há pouco.",
+            "en": "The film ended a little while ago.",
+            "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running."
+          }
+        ],
+        "commonMistake": "Do not interpret every instance of acabar as a recent past. O jogo acabou means the game ended; acabou de jogar means somebody just played."
+      },
+      "items": [
+        {
+          "id": "acabar-de-recent-past.1",
+          "fr": "Acabo de chegar.",
+          "en": "I've just arrived.",
+          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "ex": "Acabo de chegar.",
+          "exEn": "I've just arrived.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.2",
+          "fr": "Ela acabou de sair.",
+          "en": "She's just left.",
+          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "ex": "Ela acabou de sair.",
+          "exEn": "She's just left.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.3",
+          "fr": "O filme acabou há pouco.",
+          "en": "The film ended a little while ago.",
+          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "ex": "O filme acabou há pouco.",
+          "exEn": "The film ended a little while ago.",
+          "blank": "acabou",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.4",
+          "fr": "A gente acabou de comer.",
+          "en": "We've just eaten.",
+          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "ex": "A gente acabou de comer.",
+          "exEn": "We've just eaten.",
+          "blank": "comer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.5",
+          "fr": "O bebê começou a andar.",
+          "en": "The baby started walking.",
+          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "ex": "O bebê começou a andar.",
+          "exEn": "The baby started walking.",
+          "blank": "a",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.6",
+          "fr": "Ele parou de falar.",
+          "en": "He stopped talking.",
+          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "ex": "Ele parou de falar.",
+          "exEn": "He stopped talking.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.7",
+          "fr": "Acabamos de receber a carta.",
+          "en": "We've just received the letter.",
+          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "ex": "Acabamos de receber a carta.",
+          "exEn": "We've just received the letter.",
+          "blank": "receber",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.8",
+          "fr": "Elas acabaram de ligar.",
+          "en": "They've just called.",
+          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "ex": "Elas acabaram de ligar.",
+          "exEn": "They've just called.",
+          "blank": "ligar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.9",
+          "fr": "Comecei a trabalhar cedo.",
+          "en": "I started working early.",
+          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "ex": "Comecei a trabalhar cedo.",
+          "exEn": "I started working early.",
+          "blank": "trabalhar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "acabar-de-recent-past.10",
+          "fr": "Ela parou de correr na esquina.",
+          "en": "She stopped running at the corner.",
+          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "ex": "Ela parou de correr na esquina.",
+          "exEn": "She stopped running at the corner.",
+          "blank": "correr",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "acabar-de-recent-past.p1",
+          "fr": "a chegada aconteceu há pouco",
+          "ask": "Which phrase says the visitor has just arrived? «a chegada aconteceu há pouco»",
+          "en": "Acabou de chegar.",
+          "options": [
+            "Vai chegar.",
+            "Quer chegar.",
+            "Pode chegar."
+          ],
+          "ex": "O médico acabou de chegar.",
+          "exEn": "The doctor has just arrived."
+        },
+        {
+          "id": "acabar-de-recent-past.p2",
+          "fr": "Eles acabaram ___ pagar.",
+          "ask": "Choose the preposition in the recent-past expression. «Eles acabaram ___ pagar.»",
+          "en": "de",
+          "options": [
+            "a",
+            "com",
+            "por"
+          ],
+          "ex": "Eles acabaram de pagar a conta.",
+          "exEn": "They have just paid the bill."
+        },
+        {
+          "id": "acabar-de-recent-past.p3",
+          "fr": "Ele parou de ler.",
+          "ask": "What does the action do here? «Ele parou de ler.»",
+          "en": "it stops",
+          "options": [
+            "it begins",
+            "it is planned for tomorrow",
+            "it will repeat every week"
+          ],
+          "ex": "Ele parou de ler e olhou para mim.",
+          "exEn": "He stopped reading and looked at me."
+        }
+      ]
+    },
+    {
+      "id": "time-expressions-faz-ha-desde",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.",
+        "examples": [
+          {
+            "fr": "Moro aqui desde março.",
+            "en": "I've lived here since March.",
+            "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."
+          },
+          {
+            "fr": "Cheguei há uma hora.",
+            "en": "I arrived an hour ago.",
+            "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Faz dois meses que estudo aqui.",
+            "en": "I've been studying here for two months.",
+            "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."
+          }
+        ],
+        "commonMistake": "Distinguish há dois anos, two years ago or for two years depending on context, from desde 2020, since 2020."
+      },
+      "items": [
+        {
+          "id": "time-expressions-faz-ha-desde.1",
+          "fr": "Moro aqui desde março.",
+          "en": "I've lived here since March.",
+          "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.",
+          "ex": "Moro aqui desde março.",
+          "exEn": "I've lived here since March.",
+          "blank": "desde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions-faz-ha-desde.2",
+          "fr": "Cheguei há uma hora.",
+          "en": "I arrived an hour ago.",
+          "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.",
+          "ex": "Cheguei há uma hora.",
+          "exEn": "I arrived an hour ago.",
+          "blank": "há",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions-faz-ha-desde.3",
+          "fr": "Faz dois meses que estudo aqui.",
+          "en": "I've been studying here for two months.",
+          "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.",
+          "ex": "Faz dois meses que estudo aqui.",
+          "exEn": "I've been studying here for two months.",
+          "blank": "Faz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions-faz-ha-desde.4",
+          "fr": "Trabalho lá desde 2020.",
+          "en": "I've worked there since 2020.",
+          "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.",
+          "ex": "Trabalho lá desde 2020.",
+          "exEn": "I've worked there since 2020.",
+          "blank": "desde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions-faz-ha-desde.5",
+          "fr": "Esperei por meia hora.",
+          "en": "I waited for half an hour.",
+          "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.",
+          "ex": "Esperei por meia hora.",
+          "exEn": "I waited for half an hour.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions-faz-ha-desde.6",
+          "fr": "Ela saiu há pouco.",
+          "en": "She left a little while ago.",
+          "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.",
+          "ex": "Ela saiu há pouco.",
+          "exEn": "She left a little while ago.",
+          "blank": "há",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions-faz-ha-desde.7",
+          "fr": "Não o vejo desde domingo.",
+          "en": "I haven't seen him since Sunday.",
+          "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.",
+          "ex": "Não o vejo desde domingo.",
+          "exEn": "I haven't seen him since Sunday.",
+          "blank": "desde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions-faz-ha-desde.8",
+          "fr": "Há três dias, recebi uma carta.",
+          "en": "Three days ago I received a letter.",
+          "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.",
+          "ex": "Há três dias, recebi uma carta.",
+          "exEn": "Three days ago I received a letter.",
+          "blank": "Há",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions-faz-ha-desde.9",
+          "fr": "Faz muito tempo que espero.",
+          "en": "I've been waiting a long time.",
+          "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.",
+          "ex": "Faz muito tempo que espero.",
+          "exEn": "I've been waiting a long time.",
+          "blank": "Faz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "time-expressions-faz-ha-desde.10",
+          "fr": "Estamos aqui desde cedo.",
+          "en": "We've been here since early this morning.",
+          "note": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.",
+          "ex": "Estamos aqui desde cedo.",
+          "exEn": "We've been here since early this morning.",
+          "blank": "desde",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "time-expressions-faz-ha-desde.p1",
+          "fr": "Estudo aqui ___ janeiro.",
+          "ask": "Choose the expression that introduces a starting date. «Estudo aqui ___ janeiro.»",
+          "en": "desde",
+          "options": [
+            "durante",
+            "faz",
+            "por"
+          ],
+          "ex": "Estudo português desde janeiro.",
+          "exEn": "I've studied Portuguese since January."
+        },
+        {
+          "id": "time-expressions-faz-ha-desde.p2",
+          "fr": "___ três anos que trabalho aqui.",
+          "ask": "Choose the singular elapsed-time form. «___ três anos que trabalho aqui.»",
+          "en": "Faz",
+          "options": [
+            "Fazem",
+            "Faço",
+            "Fazemos"
+          ],
+          "ex": "Faz três anos que moro aqui.",
+          "exEn": "I've lived here for three years."
+        },
+        {
+          "id": "time-expressions-faz-ha-desde.p3",
+          "fr": "Ela saiu há duas horas.",
+          "ask": "When did she leave? «Ela saiu há duas horas.»",
+          "en": "two hours ago",
+          "options": [
+            "in two hours",
+            "two days ago",
+            "for two days"
+          ],
+          "ex": "Ela saiu daqui há duas horas.",
+          "exEn": "She left here two hours ago."
+        }
+      ]
+    },
+    {
+      "id": "por-vs-para",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient.",
+        "examples": [
+          {
+            "fr": "Paguei dez reais por isso.",
+            "en": "I paid ten reais for this.",
+            "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient."
+          },
+          {
+            "fr": "Comprei flores para você.",
+            "en": "I bought flowers for you.",
+            "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Andei pelo bairro.",
+            "en": "I walked through the neighborhood.",
+            "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient."
+          }
+        ],
+        "commonMistake": "The English for can correspond to either word. A price paid and a purpose answer different questions, so look at the intended relationship."
+      },
+      "items": [
+        {
+          "id": "por-vs-para.1",
+          "fr": "Paguei dez reais por isso.",
+          "en": "I paid ten reais for this.",
+          "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient.",
+          "ex": "Paguei dez reais por isso.",
+          "exEn": "I paid ten reais for this.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.2",
+          "fr": "Comprei flores para você.",
+          "en": "I bought flowers for you.",
+          "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient.",
+          "ex": "Comprei flores para você.",
+          "exEn": "I bought flowers for you.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.3",
+          "fr": "Andei pelo bairro.",
+          "en": "I walked through the neighborhood.",
+          "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient.",
+          "ex": "Andei pelo bairro.",
+          "exEn": "I walked through the neighborhood.",
+          "blank": "pelo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.4",
+          "fr": "Trabalho para aprender.",
+          "en": "I work in order to learn.",
+          "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient.",
+          "ex": "Trabalho para aprender.",
+          "exEn": "I work in order to learn.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.5",
+          "fr": "Troquei meu chá por café.",
+          "en": "I exchanged my tea for coffee.",
+          "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient.",
+          "ex": "Troquei meu chá por café.",
+          "exEn": "I exchanged my tea for coffee.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.6",
+          "fr": "Saí cedo por medo da chuva.",
+          "en": "I left early for fear of rain.",
+          "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient.",
+          "ex": "Saí cedo por medo da chuva.",
+          "exEn": "I left early for fear of rain.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.7",
+          "fr": "O trem vai para Recife.",
+          "en": "The train goes to Recife.",
+          "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient.",
+          "ex": "O trem vai para Recife.",
+          "exEn": "The train goes to Recife.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.8",
+          "fr": "Obrigado por esperar.",
+          "en": "Thank you for waiting.",
+          "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient.",
+          "ex": "Obrigado por esperar.",
+          "exEn": "Thank you for waiting.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.9",
+          "fr": "Preciso disso para amanhã.",
+          "en": "I need this for tomorrow.",
+          "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient.",
+          "ex": "Preciso disso para amanhã.",
+          "exEn": "I need this for tomorrow.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.10",
+          "fr": "Fiz sopa para o jantar.",
+          "en": "I made soup for dinner.",
+          "note": "Por often gives a cause, route or exchange. Para often gives a destination, recipient or purpose. Compare comprei por dez reais, the price, and comprei para Lia, the intended recipient.",
+          "ex": "Fiz sopa para o jantar.",
+          "exEn": "I made soup for dinner.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "por-vs-para.p1",
+          "fr": "Vendi a mesa ___ cem reais.",
+          "ask": "Choose the preposition for the exchange price. «Vendi a mesa ___ cem reais.»",
+          "en": "por",
+          "options": [
+            "para",
+            "até",
+            "sem"
+          ],
+          "ex": "Vendi meu livro por dez reais.",
+          "exEn": "I sold my book for ten reais."
+        },
+        {
+          "id": "por-vs-para.p2",
+          "fr": "Estudo português ___ conversar com meus amigos.",
+          "ask": "Choose the preposition for a purpose. «Estudo português ___ conversar com meus amigos.»",
+          "en": "para",
+          "options": [
+            "por",
+            "sem",
+            "desde"
+          ],
+          "ex": "Estudo para falar com minha avó.",
+          "exEn": "I study so I can speak with my grandmother."
+        },
+        {
+          "id": "por-vs-para.p3",
+          "fr": "Guardei um pedaço para você.",
+          "ask": "Who is the intended recipient? «Guardei um pedaço para você.»",
+          "en": "you",
+          "options": [
+            "the speaker",
+            "the shop",
+            "no one"
+          ],
+          "ex": "Guardei uma fruta para você.",
+          "exEn": "I saved a piece of fruit for you."
+        }
+      ]
+    },
+    {
+      "id": "obligation-ter-que-precisar",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave.",
+        "examples": [
+          {
+            "fr": "Tenho que ir agora.",
+            "en": "I have to go now.",
+            "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave."
+          },
+          {
+            "fr": "Ela precisa trabalhar.",
+            "en": "She needs to work.",
+            "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Preciso de um minuto.",
+            "en": "I need a minute.",
+            "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave."
+          }
+        ],
+        "commonMistake": "Distinguish a lack of obligation, não preciso, from a prohibition, não posso. A person may be allowed to do something without having to do it."
+      },
+      "items": [
+        {
+          "id": "obligation-ter-que-precisar.1",
+          "fr": "Tenho que ir agora.",
+          "en": "I have to go now.",
+          "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave.",
+          "ex": "Tenho que ir agora.",
+          "exEn": "I have to go now.",
+          "blank": "que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "obligation-ter-que-precisar.2",
+          "fr": "Ela precisa trabalhar.",
+          "en": "She needs to work.",
+          "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave.",
+          "ex": "Ela precisa trabalhar.",
+          "exEn": "She needs to work.",
+          "blank": "trabalhar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "obligation-ter-que-precisar.3",
+          "fr": "Preciso de um minuto.",
+          "en": "I need a minute.",
+          "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave.",
+          "ex": "Preciso de um minuto.",
+          "exEn": "I need a minute.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "obligation-ter-que-precisar.4",
+          "fr": "Nós temos de estudar hoje.",
+          "en": "We have to study today.",
+          "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave.",
+          "ex": "Nós temos de estudar hoje.",
+          "exEn": "We have to study today.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "obligation-ter-que-precisar.5",
+          "fr": "Você tem que voltar cedo.",
+          "en": "You have to come back early.",
+          "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave.",
+          "ex": "Você tem que voltar cedo.",
+          "exEn": "You have to come back early.",
+          "blank": "tem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "obligation-ter-que-precisar.6",
+          "fr": "Não preciso comprar leite.",
+          "en": "I don't need to buy milk.",
+          "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave.",
+          "ex": "Não preciso comprar leite.",
+          "exEn": "I don't need to buy milk.",
+          "blank": "preciso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "obligation-ter-que-precisar.7",
+          "fr": "Eles precisam sair já.",
+          "en": "They need to leave right away.",
+          "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave.",
+          "ex": "Eles precisam sair já.",
+          "exEn": "They need to leave right away.",
+          "blank": "sair",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "obligation-ter-que-precisar.8",
+          "fr": "A gente tem que pagar a conta.",
+          "en": "We have to pay the bill.",
+          "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave.",
+          "ex": "A gente tem que pagar a conta.",
+          "exEn": "We have to pay the bill.",
+          "blank": "pagar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "obligation-ter-que-precisar.9",
+          "fr": "Precisa de ajuda agora?",
+          "en": "Do you need help right now?",
+          "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave.",
+          "ex": "Precisa de ajuda agora?",
+          "exEn": "Do you need help right now?",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "obligation-ter-que-precisar.10",
+          "fr": "Ela teve que esperar lá fora.",
+          "en": "She had to wait outside.",
+          "note": "Ter que or ter de plus an infinitive expresses an obligation. Precisar plus an infinitive expresses a need, while precisar de precedes a noun. Não preciso sair means I do not need to leave.",
+          "ex": "Ela teve que esperar lá fora.",
+          "exEn": "She had to wait outside.",
+          "blank": "esperar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "obligation-ter-que-precisar.p1",
+          "fr": "Não é uma obrigação.",
+          "ask": "Which sentence means coming is optional? «Não é uma obrigação.»",
+          "en": "Você não precisa vir.",
+          "options": [
+            "Você não pode vir.",
+            "Você tem que vir.",
+            "Você deve vir."
+          ],
+          "ex": "Você não precisa vir cedo.",
+          "exEn": "You don't need to come early."
+        },
+        {
+          "id": "obligation-ter-que-precisar.p2",
+          "fr": "Eu tenho que ___ ao banco.",
+          "ask": "Choose the infinitive after tenho que. «Eu tenho que ___ ao banco.»",
+          "en": "ir",
+          "options": [
+            "vou",
+            "fui",
+            "indo"
+          ],
+          "ex": "Tenho que ir ao banco amanhã.",
+          "exEn": "I have to go to the bank tomorrow."
+        },
+        {
+          "id": "obligation-ter-que-precisar.p3",
+          "fr": "Ela precisa ___ dinheiro.",
+          "ask": "Complete the need for a noun. «Ela precisa ___ dinheiro.»",
+          "en": "de",
+          "options": [
+            "a",
+            "em",
+            "sem"
+          ],
+          "ex": "Ela precisa de dinheiro para a viagem.",
+          "exEn": "She needs money for the trip."
+        }
+      ]
+    },
+    {
+      "id": "indefinites-todo-tudo",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage.",
+        "examples": [
+          {
+            "fr": "Eu vi tudo.",
+            "en": "I saw everything.",
+            "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage."
+          },
+          {
+            "fr": "Limpei toda a cozinha.",
+            "en": "I cleaned the whole kitchen.",
+            "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ele corre todo dia.",
+            "en": "He runs every day.",
+            "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage."
+          }
+        ],
+        "commonMistake": "Do not put tudo directly before a noun to mean the whole. Use toda a casa with casa and leave tudo on its own in vi tudo."
+      },
+      "items": [
+        {
+          "id": "indefinites-todo-tudo.1",
+          "fr": "Eu vi tudo.",
+          "en": "I saw everything.",
+          "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage.",
+          "ex": "Eu vi tudo.",
+          "exEn": "I saw everything.",
+          "blank": "tudo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinites-todo-tudo.2",
+          "fr": "Limpei toda a cozinha.",
+          "en": "I cleaned the whole kitchen.",
+          "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage.",
+          "ex": "Limpei toda a cozinha.",
+          "exEn": "I cleaned the whole kitchen.",
+          "blank": "toda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinites-todo-tudo.3",
+          "fr": "Ele corre todo dia.",
+          "en": "He runs every day.",
+          "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage.",
+          "ex": "Ele corre todo dia.",
+          "exEn": "He runs every day.",
+          "blank": "todo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinites-todo-tudo.4",
+          "fr": "Todos os alunos chegaram.",
+          "en": "All the students arrived.",
+          "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage.",
+          "ex": "Todos os alunos chegaram.",
+          "exEn": "All the students arrived.",
+          "blank": "Todos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinites-todo-tudo.5",
+          "fr": "Todas as mesas estão cheias.",
+          "en": "All the tables are full.",
+          "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage.",
+          "ex": "Todas as mesas estão cheias.",
+          "exEn": "All the tables are full.",
+          "blank": "Todas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinites-todo-tudo.6",
+          "fr": "Está tudo pronto.",
+          "en": "Everything is ready.",
+          "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage.",
+          "ex": "Está tudo pronto.",
+          "exEn": "Everything is ready.",
+          "blank": "tudo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinites-todo-tudo.7",
+          "fr": "Li todo o livro.",
+          "en": "I read the whole book.",
+          "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage.",
+          "ex": "Li todo o livro.",
+          "exEn": "I read the whole book.",
+          "blank": "todo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinites-todo-tudo.8",
+          "fr": "A rua ficou vazia toda a manhã.",
+          "en": "The street was empty all morning.",
+          "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage.",
+          "ex": "A rua ficou vazia toda a manhã.",
+          "exEn": "The street was empty all morning.",
+          "blank": "toda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinites-todo-tudo.9",
+          "fr": "Quero saber tudo.",
+          "en": "I want to know everything.",
+          "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage.",
+          "ex": "Quero saber tudo.",
+          "exEn": "I want to know everything.",
+          "blank": "tudo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinites-todo-tudo.10",
+          "fr": "Ela trabalha todos os sábados.",
+          "en": "She works every Saturday.",
+          "note": "Tudo stands alone for everything, while todo, toda, todos and todas can modify a noun. Toda a cidade means the whole city. Todo dia often means every day in Brazilian usage.",
+          "ex": "Ela trabalha todos os sábados.",
+          "exEn": "She works every Saturday.",
+          "blank": "todos",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "indefinites-todo-tudo.p1",
+          "fr": "Ele explicou ___.",
+          "ask": "Choose the standalone word for everything. «Ele explicou ___.»",
+          "en": "tudo",
+          "options": [
+            "todos",
+            "todas",
+            "toda"
+          ],
+          "ex": "A professora explicou tudo outra vez.",
+          "exEn": "The teacher explained everything again."
+        },
+        {
+          "id": "indefinites-todo-tudo.p2",
+          "fr": "___ a rua ficou sem luz.",
+          "ask": "Choose the form for the whole street. «___ a rua ficou sem luz.»",
+          "en": "Toda",
+          "options": [
+            "Tudo",
+            "Todos",
+            "Todo"
+          ],
+          "ex": "Toda a rua ouviu a festa.",
+          "exEn": "The whole street heard the party."
+        },
+        {
+          "id": "indefinites-todo-tudo.p3",
+          "fr": "Leio um pouco todo dia.",
+          "ask": "What frequency does the speaker report? «Leio um pouco todo dia.»",
+          "en": "every day",
+          "options": [
+            "all day without stopping",
+            "only on Sundays",
+            "once a month"
+          ],
+          "ex": "Todo dia leio uma página.",
+          "exEn": "Every day I read a page."
+        }
+      ]
+    },
+    {
+      "id": "double-negation",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio.",
+        "examples": [
+          {
+            "fr": "Não vi ninguém na sala.",
+            "en": "I didn't see anyone in the room.",
+            "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio."
+          },
+          {
+            "fr": "Ninguém veio buscar a caixa.",
+            "en": "Nobody came to get the box.",
+            "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Não achei nada aqui.",
+            "en": "I didn't find anything here.",
+            "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio."
+          }
+        ],
+        "commonMistake": "Não vi nada means I saw nothing. The two negative words support one negative meaning in this construction."
+      },
+      "items": [
+        {
+          "id": "double-negation.1",
+          "fr": "Não vi ninguém na sala.",
+          "en": "I didn't see anyone in the room.",
+          "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio.",
+          "ex": "Não vi ninguém na sala.",
+          "exEn": "I didn't see anyone in the room.",
+          "blank": "ninguém",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-negation.2",
+          "fr": "Ninguém veio buscar a caixa.",
+          "en": "Nobody came to get the box.",
+          "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio.",
+          "ex": "Ninguém veio buscar a caixa.",
+          "exEn": "Nobody came to get the box.",
+          "blank": "Ninguém",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-negation.3",
+          "fr": "Não achei nada aqui.",
+          "en": "I didn't find anything here.",
+          "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio.",
+          "ex": "Não achei nada aqui.",
+          "exEn": "I didn't find anything here.",
+          "blank": "nada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-negation.4",
+          "fr": "Nada mudou na escola.",
+          "en": "Nothing changed at the school.",
+          "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio.",
+          "ex": "Nada mudou na escola.",
+          "exEn": "Nothing changed at the school.",
+          "blank": "Nada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-negation.5",
+          "fr": "Ela não vai nunca lá.",
+          "en": "She never goes there.",
+          "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio.",
+          "ex": "Ela não vai nunca lá.",
+          "exEn": "She never goes there.",
+          "blank": "nunca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-negation.6",
+          "fr": "Nunca bebi café.",
+          "en": "I've never drunk coffee.",
+          "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio.",
+          "ex": "Nunca bebi café.",
+          "exEn": "I've never drunk coffee.",
+          "blank": "Nunca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-negation.7",
+          "fr": "Não comprei nenhum livro.",
+          "en": "I didn't buy any book.",
+          "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio.",
+          "ex": "Não comprei nenhum livro.",
+          "exEn": "I didn't buy any book.",
+          "blank": "nenhum",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-negation.8",
+          "fr": "Nenhuma cadeira ficou livre.",
+          "en": "No chair remained free.",
+          "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio.",
+          "ex": "Nenhuma cadeira ficou livre.",
+          "exEn": "No chair remained free.",
+          "blank": "Nenhuma",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-negation.9",
+          "fr": "Não trouxe pão nem leite.",
+          "en": "I brought neither bread nor milk.",
+          "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio.",
+          "ex": "Não trouxe pão nem leite.",
+          "exEn": "I brought neither bread nor milk.",
+          "blank": "nem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-negation.10",
+          "fr": "Ninguém me ligou ontem.",
+          "en": "Nobody called me yesterday.",
+          "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio.",
+          "ex": "Ninguém me ligou ontem.",
+          "exEn": "Nobody called me yesterday.",
+          "blank": "Ninguém",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "double-negation.p1",
+          "fr": "Não ouvi nada.",
+          "ask": "What does this sentence say? «Não ouvi nada.»",
+          "en": "I heard nothing.",
+          "options": [
+            "I heard everything.",
+            "I heard someone.",
+            "I said nothing."
+          ],
+          "ex": "Não ouvi nada de tarde.",
+          "exEn": "I didn't hear anything in the afternoon."
+        },
+        {
+          "id": "double-negation.p2",
+          "fr": "___ chegou a tempo.",
+          "ask": "Choose the word for no person as the subject. «___ chegou a tempo.»",
+          "en": "Ninguém",
+          "options": [
+            "Nada",
+            "Alguma",
+            "Todas"
+          ],
+          "ex": "Ninguém chegou antes da Bia.",
+          "exEn": "Nobody arrived before Bia."
+        },
+        {
+          "id": "double-negation.p3",
+          "fr": "Não temos leite ___ açúcar.",
+          "ask": "Choose the word that continues the negative list. «Não temos leite ___ açúcar.»",
+          "en": "nem",
+          "options": [
+            "porque",
+            "porém",
+            "então"
+          ],
+          "ex": "Não quero chá nem café.",
+          "exEn": "I want neither tea nor coffee."
+        }
+      ]
+    },
+    {
+      "id": "adverbs-mente",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number.",
+        "examples": [
+          {
+            "fr": "Ela respondeu rapidamente.",
+            "en": "She replied quickly.",
+            "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number."
+          },
+          {
+            "fr": "Falamos claramente.",
+            "en": "We spoke clearly.",
+            "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ele cantou bem ontem.",
+            "en": "He sang well yesterday.",
+            "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number."
+          }
+        ],
+        "commonMistake": "An adverb describes how an action happens; it does not agree with the people doing it. Elas falaram claramente keeps the same form as ela falou claramente."
+      },
+      "items": [
+        {
+          "id": "adverbs-mente.1",
+          "fr": "Ela respondeu rapidamente.",
+          "en": "She replied quickly.",
+          "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number.",
+          "ex": "Ela respondeu rapidamente.",
+          "exEn": "She replied quickly.",
+          "blank": "rapidamente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.2",
+          "fr": "Falamos claramente.",
+          "en": "We spoke clearly.",
+          "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number.",
+          "ex": "Falamos claramente.",
+          "exEn": "We spoke clearly.",
+          "blank": "claramente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.3",
+          "fr": "Ele cantou bem ontem.",
+          "en": "He sang well yesterday.",
+          "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number.",
+          "ex": "Ele cantou bem ontem.",
+          "exEn": "He sang well yesterday.",
+          "blank": "bem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.4",
+          "fr": "A menina leu lentamente.",
+          "en": "The girl read slowly.",
+          "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number.",
+          "ex": "A menina leu lentamente.",
+          "exEn": "The girl read slowly.",
+          "blank": "lentamente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.5",
+          "fr": "Hoje dormi mal.",
+          "en": "I slept badly today.",
+          "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number.",
+          "ex": "Hoje dormi mal.",
+          "exEn": "I slept badly today.",
+          "blank": "mal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.6",
+          "fr": "Ela já chegou ao trabalho.",
+          "en": "She has already arrived at work.",
+          "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number.",
+          "ex": "Ela já chegou ao trabalho.",
+          "exEn": "She has already arrived at work.",
+          "blank": "já",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.7",
+          "fr": "Eles ainda estão aqui.",
+          "en": "They are still here.",
+          "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number.",
+          "ex": "Eles ainda estão aqui.",
+          "exEn": "They are still here.",
+          "blank": "ainda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.8",
+          "fr": "Eu sempre pego esse trem.",
+          "en": "I always take this train.",
+          "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number.",
+          "ex": "Eu sempre pego esse trem.",
+          "exEn": "I always take this train.",
+          "blank": "sempre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.9",
+          "fr": "Voltamos logo depois.",
+          "en": "We came back shortly afterward.",
+          "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number.",
+          "ex": "Voltamos logo depois.",
+          "exEn": "We came back shortly afterward.",
+          "blank": "logo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adverbs-mente.10",
+          "fr": "Fechou a porta calmamente.",
+          "en": "She closed the door calmly.",
+          "note": "Many manner adverbs use the feminine singular adjective plus -mente: rápida gives rapidamente. A one-form adjective such as feliz can take -mente without a gender change. Short adverbs such as bem and mal do not vary for person or number.",
+          "ex": "Fechou a porta calmamente.",
+          "exEn": "She closed the door calmly.",
+          "blank": "calmamente",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "adverbs-mente.p1",
+          "fr": "Ele respondeu ___.",
+          "ask": "Choose the normal -mente adverb from rápido. «Ele respondeu ___.»",
+          "en": "rapidamente",
+          "options": [
+            "rápidomente",
+            "rápidomentes",
+            "rápidas"
+          ],
+          "ex": "O rapaz respondeu rapidamente.",
+          "exEn": "The young man answered quickly."
+        },
+        {
+          "id": "adverbs-mente.p2",
+          "fr": "Ela ainda trabalha aqui.",
+          "ask": "Which word means still in this sentence? «Ela ainda trabalha aqui.»",
+          "en": "ainda",
+          "options": [
+            "ela",
+            "trabalha",
+            "aqui"
+          ],
+          "ex": "Ainda moro na mesma casa.",
+          "exEn": "I still live in the same house."
+        },
+        {
+          "id": "adverbs-mente.p3",
+          "fr": "Elas cantam muito ___.",
+          "ask": "Choose the adverb that means well. «Elas cantam muito ___.»",
+          "en": "bem",
+          "options": [
+            "boas",
+            "boa",
+            "bons"
+          ],
+          "ex": "Elas cantam bem juntas.",
+          "exEn": "They sing well together."
+        }
+      ]
+    },
+    {
+      "id": "relative-que-onde",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto.",
+        "examples": [
+          {
+            "fr": "O livro que eu li é curto.",
+            "en": "The book I read is short.",
+            "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto."
+          },
+          {
+            "fr": "A rua onde moro é tranquila.",
+            "en": "The street where I live is quiet.",
+            "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A mulher que chegou é minha tia.",
+            "en": "The woman who arrived is my aunt.",
+            "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto."
+          }
+        ],
+        "commonMistake": "Onde needs a place as its antecedent in this use. A pessoa que chegou describes a person, so the connector is que."
+      },
+      "items": [
+        {
+          "id": "relative-que-onde.1",
+          "fr": "O livro que eu li é curto.",
+          "en": "The book I read is short.",
+          "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto.",
+          "ex": "O livro que eu li é curto.",
+          "exEn": "The book I read is short.",
+          "blank": "que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-onde.2",
+          "fr": "A rua onde moro é tranquila.",
+          "en": "The street where I live is quiet.",
+          "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto.",
+          "ex": "A rua onde moro é tranquila.",
+          "exEn": "The street where I live is quiet.",
+          "blank": "onde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-onde.3",
+          "fr": "A mulher que chegou é minha tia.",
+          "en": "The woman who arrived is my aunt.",
+          "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto.",
+          "ex": "A mulher que chegou é minha tia.",
+          "exEn": "The woman who arrived is my aunt.",
+          "blank": "que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-onde.4",
+          "fr": "Este é o café onde trabalho.",
+          "en": "This is the café where I work.",
+          "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto.",
+          "ex": "Este é o café onde trabalho.",
+          "exEn": "This is the café where I work.",
+          "blank": "onde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-onde.5",
+          "fr": "A chave que perdi era nova.",
+          "en": "The key I lost was new.",
+          "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto.",
+          "ex": "A chave que perdi era nova.",
+          "exEn": "The key I lost was new.",
+          "blank": "que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-onde.6",
+          "fr": "A cidade onde nasci é pequena.",
+          "en": "The city where I was born is small.",
+          "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto.",
+          "ex": "A cidade onde nasci é pequena.",
+          "exEn": "The city where I was born is small.",
+          "blank": "onde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-onde.7",
+          "fr": "A camisa que você escolheu é azul.",
+          "en": "The shirt you chose is blue.",
+          "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto.",
+          "ex": "A camisa que você escolheu é azul.",
+          "exEn": "The shirt you chose is blue.",
+          "blank": "que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-onde.8",
+          "fr": "Esta é a praça onde jogamos bola.",
+          "en": "This is the square where we play ball.",
+          "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto.",
+          "ex": "Esta é a praça onde jogamos bola.",
+          "exEn": "This is the square where we play ball.",
+          "blank": "onde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-onde.9",
+          "fr": "A foto que mandei é antiga.",
+          "en": "The photo I sent is old.",
+          "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto.",
+          "ex": "A foto que mandei é antiga.",
+          "exEn": "The photo I sent is old.",
+          "blank": "que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-que-onde.10",
+          "fr": "O livro de que gosto acabou.",
+          "en": "The book I'm fond of ended.",
+          "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto.",
+          "ex": "O livro de que gosto acabou.",
+          "exEn": "The book I'm fond of ended.",
+          "blank": "de que",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relative-que-onde.p1",
+          "fr": "O aluno ___ falou saiu cedo.",
+          "ask": "Choose the connector for a person who acts. «O aluno ___ falou saiu cedo.»",
+          "en": "que",
+          "options": [
+            "onde",
+            "aonde",
+            "cujo"
+          ],
+          "ex": "O aluno que falou é o João.",
+          "exEn": "The student who spoke is João."
+        },
+        {
+          "id": "relative-que-onde.p2",
+          "fr": "Esta é a loja ___ comprei meu casaco.",
+          "ask": "Choose the connector meaning where. «Esta é a loja ___ comprei meu casaco.»",
+          "en": "onde",
+          "options": [
+            "quem",
+            "cujo",
+            "cuja"
+          ],
+          "ex": "A loja onde comprei o casaco fechou.",
+          "exEn": "The shop where I bought my coat closed."
+        },
+        {
+          "id": "relative-que-onde.p3",
+          "fr": "o filme + gosto dele",
+          "ask": "Which formal phrase keeps the preposition of gostar de? «o filme + gosto dele»",
+          "en": "o filme de que gosto",
+          "options": [
+            "o filme onde gosto",
+            "o filme com quem gosto",
+            "o filme cujo gosto"
+          ],
+          "ex": "O filme de que gosto começa às nove.",
+          "exEn": "The movie I like starts at nine."
+        }
+      ]
     }
   ]
 }

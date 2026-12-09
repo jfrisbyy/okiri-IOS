@@ -1,11 +1,14 @@
 import { availabilityParams, headerCountry } from "./availability.ts";
-import type { Config } from "./config.ts";
-import { CHANNEL_REF } from "./follows.ts";
+import { type Config, NEWS_QUALITY_CONFIG, OFFICIAL_CONFIG } from "./config.ts";
+import { CHANNEL_REF, OUTLET_REF } from "./follows.ts";
 import { languageConfig } from "./languages.ts";
-import { adminClient } from "./runtime.ts";
+import { adminClient, type Db } from "./runtime.ts";
 import type { CatalogueRecord, CatalogueSelector, CatalogueSnapshot } from "./typed_search.ts";
 
-/** The pinned public pool can serve eligible videos and the channels they explicitly name. */
+const OFFICIAL_REFS = new Set(Object.values(OFFICIAL_CONFIG.accounts).map(({ followRef }) => followRef));
+const ORIGINAL_ID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+
+/** Read public, current pool videos and approved publishers' eligible news metadata. */
 export async function publicTypedCatalogue(
   request: Request,
   language: string,
@@ -16,15 +19,45 @@ export async function publicTypedCatalogue(
 ): Promise<CatalogueSnapshot | null> {
   const targetLanguage = languageConfig(cfg, language);
   if (!targetLanguage) return null;
-  if ("query" in selector && selector.query.kind !== "text") return null;
-  if (
-    "target" in selector && selector.target.kind !== "video" &&
-    !(selector.target.kind === "source" && selector.target.source.kind === "video")
-  ) return null;
+  const limit = Math.min(50, cfg.search.poolLimit);
+  const video = (db: Db) => publicVideoRecords(db, request, language, selector, targetLanguage, cfg, limit, signal);
+  const publisher = (db: Db) => publicPublisherRecords(db, language, selector, cfg, limit, signal);
+  if ("query" in selector) {
+    if (selector.query.kind !== "text") return null;
+    const db = connect();
+    const results = await Promise.allSettled([video(db), publisher(db)]);
+    const records = results.flatMap((result) => result.status === "fulfilled" ? result.value : []);
+    if (records.length === 0 && results.some((result) => result.status === "rejected")) {
+      throw new Error("Public catalogue lookup incomplete");
+    }
+    return { tags: [], records };
+  }
+  const { target } = selector;
+  if (target.kind === "video" || (target.kind === "source" && target.source.kind === "video")) {
+    return { tags: [], records: await video(connect()) };
+  }
+  if (target.kind === "publisherItem" || (target.kind === "source" && target.source.kind === "news")) {
+    return { tags: [], records: await publisher(connect()) };
+  }
+  return null;
+}
 
+function publicRecord(language: string, title: string, target: CatalogueRecord["target"]): CatalogueRecord {
+  return { language, title, target, visibility: { kind: "personal" }, rights: "allowed", availability: "available", topicIds: [] };
+}
+
+async function publicVideoRecords(
+  db: Db,
+  request: Request,
+  language: string,
+  selector: CatalogueSelector,
+  targetLanguage: NonNullable<ReturnType<typeof languageConfig>>,
+  cfg: Config,
+  limit: number,
+  signal: AbortSignal,
+): Promise<CatalogueRecord[]> {
   const country = headerCountry(request.headers, cfg.availability);
   // Without a country, only unrestricted videos can be considered available here.
-  const db = connect();
   let eligible = db.rpc("feed_v2_eligible", {
     p: {
       language,
@@ -50,9 +83,9 @@ export async function publicTypedCatalogue(
   const { data, error } = await eligible.select(
     "id,title,channel_id,channel_title,visibility,privacy_status,made_for_kids,region_allowed,region_blocked,published_at",
   ).order("published_at", { ascending: false, nullsFirst: false })
-    .order("id").limit(Math.min(50, cfg.search.poolLimit)).abortSignal(signal);
+    .order("id").limit(limit).abortSignal(signal);
   if (error) throw new Error("Public catalogue lookup failed");
-  if (!data?.length) return { tags: [], records: [] };
+  if (!data?.length) return [];
 
   const channelIds = [...new Set(data.map((row) => row.channel_id).filter((id): id is string => typeof id === "string"))];
   // These reads are limited to the returned pool rows. The pool availability RPC checks
@@ -69,15 +102,74 @@ export async function publicTypedCatalogue(
   const records: CatalogueRecord[] = [];
   for (const row of data) {
     if (blockedVideos.has(row.id) || blockedChannels.has(row.channel_id)) continue;
-    const eligibility = { language, visibility: { kind: "personal" }, rights: "allowed", availability: "available", topicIds: [] } as const;
-    records.push({ ...eligibility, title: row.title, target: { kind: "video", id: row.id } });
+    records.push(publicRecord(language, row.title, { kind: "video", id: row.id }));
     if (row.channel_id && row.channel_title && CHANNEL_REF.test(row.channel_id)) {
-      records.push({
-        ...eligibility,
-        title: row.channel_title,
-        target: { kind: "source", source: { kind: "video", id: row.channel_id } },
-      });
+      records.push(publicRecord(language, row.channel_title, { kind: "source", source: { kind: "video", id: row.channel_id } }));
     }
   }
-  return { tags: [], records };
+  return records;
+}
+
+function publisherDomain(id: string): boolean {
+  return OUTLET_REF.test(id) && id.includes(".") && !OFFICIAL_REFS.has(id);
+}
+
+async function publicPublisherRecords(
+  db: Db,
+  language: string,
+  selector: CatalogueSelector,
+  cfg: Config,
+  limit: number,
+  signal: AbortSignal,
+): Promise<CatalogueRecord[]> {
+  // Only shared news metadata is selected. The existing publisher approval and block switches
+  // and the news quality verdict apply at search, preview and open.
+  const configuredApprovals = [...new Set(cfg.security.newsOutlets.allowedDomains)].filter(publisherDomain);
+  const configuredBlocks = NEWS_QUALITY_CONFIG.outlets.blockedDomains.filter(publisherDomain);
+  const approvedSources = () => {
+    let sources = db.from("news_sources").select("id,name").eq("blocked", false);
+    sources = configuredApprovals.length
+      ? sources.or(`approved.is.true,id.in.(${configuredApprovals.join(",")})`)
+      : sources.eq("approved", true);
+    if (configuredBlocks.length) sources = sources.not("id", "in", `(${configuredBlocks.join(",")})`);
+    return sources;
+  };
+  // The original headline is authored in the target language. Reader-level versions are
+  // resolved by the source page at the learner's CEFR, separately from discovery eligibility.
+  let news = db.from("originals").select("id,headline,outlet_id,outlet_name:provenance->>outletName")
+    .eq("kind", "news").eq("language", language).eq("quality_ok", true).not("outlet_id", "is", null)
+    .neq("provenance->>outletName", "").like("provenance->>url", "https://%")
+    .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`);
+  if ("query" in selector) {
+    const pattern = `*${selector.query.value}*`;
+    const { data, error } = await approvedSources().ilike("name", pattern).order("id").limit(limit).abortSignal(signal);
+    if (error) throw new Error("Publisher name lookup failed");
+    const ids = (data ?? []).map(({ id }) => id).filter(publisherDomain);
+    news = ids.length ? news.or(`headline.ilike.${pattern},outlet_id.in.(${ids.join(",")})`) : news.ilike("headline", pattern);
+  } else if (selector.target.kind === "publisherItem") {
+    if (!ORIGINAL_ID.test(selector.target.id)) return [];
+    news = news.eq("id", selector.target.id);
+  } else if (selector.target.kind === "source" && selector.target.source.kind === "news") {
+    const { id } = selector.target.source;
+    if (!publisherDomain(id)) return [];
+    news = news.eq("outlet_id", id);
+  }
+
+  const { data, error } = await news.order("published_at", { ascending: false, nullsFirst: false }).order("id").limit(limit).abortSignal(
+    signal,
+  );
+  if (error) throw new Error("Publisher item lookup failed");
+  if (!data?.length) return [];
+  const { data: sources, error: sourceError } = await approvedSources().in("id", [...new Set(data.map(({ outlet_id }) => outlet_id))])
+    .abortSignal(signal);
+  if (sourceError) throw new Error("Publisher approval lookup failed");
+  const names = new Map((sources ?? []).map(({ id, name }) => [id, name]));
+  const records: CatalogueRecord[] = [];
+  for (const { id, headline, outlet_id: outlet, outlet_name: credit } of data) {
+    const name = names.get(outlet);
+    if (!name || !credit?.trim() || !publisherDomain(outlet)) continue;
+    records.push(publicRecord(language, headline, { kind: "publisherItem", id }));
+    records.push(publicRecord(language, name, { kind: "source", source: { kind: "news", id: outlet } }));
+  }
+  return records;
 }

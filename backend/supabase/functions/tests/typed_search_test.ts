@@ -160,33 +160,35 @@ Deno.test("typed catalogue: malformed intent and missing adapters are distinct f
   assertEquals((await run({ ...base, query: { kind: "text", value: "C#" } })).status, "unsupported");
 });
 
+type QueryResult = { data: { id: string }[]; error: null };
+function catalogueStoreQuery(result: (filters: Map<string, unknown[]>) => QueryResult) {
+  const filters = new Map<string, unknown[]>();
+  const builder = { then: (resolve: (result: QueryResult) => void) => resolve(result(filters)) };
+  for (const name of ["eq", "neq", "not", "is", "or", "like", "ilike", "in", "select", "order", "limit", "abortSignal"]) {
+    Object.assign(builder, {
+      [name]: (...args: unknown[]) => {
+        filters.set(name, args);
+        return builder;
+      },
+    });
+  }
+  return builder;
+}
+
 Deno.test("typed public pool: current video and channel rejection also gate target open", async () => {
   const channel = "UCaaaaaaaaaaaaaaaaaaaaaa";
   const video = "aaaaaaaaaaa";
   let rejectedVideo = false;
   let rejectedChannel = false;
   const poolRow = { id: video, title: "C# catalogue", channel_id: channel, channel_title: "C# channel" };
-  type QueryResult = { data: { id: string }[]; error: null };
-  const query = (result: (filters: Map<string, unknown[]>) => QueryResult) => {
-    const filters = new Map<string, unknown[]>();
-    const builder = { then: (resolve: (result: QueryResult) => void) => resolve(result(filters)) };
-    for (const name of ["eq", "not", "is", "or", "in", "select", "order", "limit", "abortSignal"]) {
-      Object.assign(builder, {
-        [name]: (...args: unknown[]) => {
-          filters.set(name, args);
-          return builder;
-        },
-      });
-    }
-    return builder;
-  };
   const db = {
     rpc(name: string) {
       assertEquals(name, "feed_v2_eligible");
-      return query(() => ({ data: [poolRow], error: null }));
+      return catalogueStoreQuery(() => ({ data: [poolRow], error: null }));
     },
     from(table: string) {
-      return query((filters) => {
+      return catalogueStoreQuery((filters) => {
+        if (table === "news_sources" || table === "originals") return { data: [], error: null };
         if (table === "rejected_videos") {
           assertEquals(filters.get("in"), ["id", [video]]);
           return { data: rejectedVideo ? [{ id: video }] : [], error: null };
@@ -214,4 +216,47 @@ Deno.test("typed public pool: current video and channel rejection also gate targ
   assertEquals((await run(search)).status, "empty");
   assertEquals((await run(videoOpen)).status, "empty");
   assertEquals((await run(sourceOpen)).status, "empty");
+});
+
+Deno.test("typed public publishers: canonical source and original require current eligible news and owner approval", async () => {
+  const outlet = "demo.example";
+  const id = "10000000-0000-4000-8000-000000000001";
+  const publisher = { id: outlet, name: "Journal Démo" };
+  const article = { id, outlet_id: outlet, outlet_name: publisher.name, headline: "Cité en pratique" };
+  let canServePublisher = true;
+  let canServeArticle = true;
+  const db = {
+    rpc(name: string) {
+      assertEquals(name, "feed_v2_eligible");
+      return catalogueStoreQuery(() => ({ data: [], error: null }));
+    },
+    from(table: string) {
+      return catalogueStoreQuery((filters) => {
+        if (table === "originals") {
+          assertEquals(filters.get("select"), ["id,headline,outlet_id,outlet_name:provenance->>outletName"]);
+          assertEquals(filters.get("like"), ["provenance->>url", "https://%"]);
+          return { data: canServeArticle ? [article] : [], error: null };
+        }
+        assertEquals(table, "news_sources");
+        assertEquals(filters.get("eq"), ["approved", true]);
+        return { data: canServePublisher ? [publisher] : [], error: null };
+      });
+    },
+  } as unknown as Db;
+  const scope = { kind: "personal" } as const;
+  const { deps, run } = runner({ scope, language: "fr", principalId: null });
+  deps.personal = (access, selector, signal) => publicTypedCatalogue(httpRequest, access.language, selector, CONFIG, signal, () => db);
+  const base = { v: 1, language: "fr", scope } as const;
+  const source = { kind: "source", source: { kind: "news", id: outlet } } as const;
+  const item = { kind: "publisherItem", id } as const;
+  const targets = (response: CatalogueResponse) => response.hits.map(({ target }) => target);
+  assertEquals(targets(await run({ ...base, query: { kind: "text", value: "journal démo" } })), [source]);
+  assertEquals(targets(await run({ ...base, query: { kind: "text", value: "cité en pratique" } })), [item]);
+  assertEquals(targets(await run({ ...base, target: source, purpose: "open" })), [source]);
+  assertEquals(targets(await run({ ...base, target: item, purpose: "preview" })), [item]);
+  canServePublisher = false;
+  assertEquals((await run({ ...base, target: item, purpose: "open" })).status, "empty");
+  canServePublisher = true;
+  canServeArticle = false;
+  assertEquals((await run({ ...base, target: source, purpose: "open" })).status, "empty");
 });

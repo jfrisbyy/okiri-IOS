@@ -26,10 +26,10 @@ Counts are reviewer observations by recorded severity, including repaired observ
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | es | 0 | 5 | 8 | 9 | 6 | 7 | 10 | [C2-es-resolution.md](C2-es-resolution.md) |
 | de | 0 | 7 | 14 | 5 | 9 | 2 | 7 | [C2-de-resolution.md](C2-de-resolution.md) |
-| it | 0 | 2 | 10 | 4 | 10 | 5 | 7 | [C2-it-resolution.md](C2-it-resolution.md) |
+| it | 0 | 2 | 10 | 4 | 10 | 5 | 8 | [C2-it-resolution.md](C2-it-resolution.md) |
 | pt-BR | 0 | 1 | 13 | 25 | 5 | 6 | 16 | [C2-pt-BR-resolution.md](C2-pt-BR-resolution.md) |
 | nl | 0 | 1 | 9 | 10 | 0 | 4 | 5 | [C2-nl-resolution.md](C2-nl-resolution.md) |
-| sv | 0 | 3 | 13 | 20 | 3 | 10 | 16 | [C2-sv-resolution.md](C2-sv-resolution.md) |
+| sv | 0 | 3 | 13 | 21 | 3 | 12 | 17 | [C2-sv-resolution.md](C2-sv-resolution.md) |
 | pl | 0 | 0 | 6 | 10 | 8 | 2 | 8 | [C2-pl-resolution.md](C2-pl-resolution.md) |
 | tr | 0 | 0 | 11 | 14 | 7 | 6 | 12 | [C2-tr-resolution.md](C2-tr-resolution.md) |
 | id | 0 | 1 | 13 | 25 | 12 | 3 | 14 | [C2-id-resolution.md](C2-id-resolution.md) |

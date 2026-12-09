@@ -98,3 +98,18 @@ The B review used a written tag and frequency bridge, not recorded playback. Hea
 |---|---|
 | group-task-language.p1 | The question asks what the speaker offers to do. The keyed reply translates that offer. |
 | third-person-imperative-sin.p2–3 | Added a meaning question distinguishing a direction about another group from instructions about the speaker or listener. Marked the formal sign explicitly as a register comparison. |
+
+## Written practice and evidence for pronunciation
+
+[V-doc] Checked all 14 pronunciation concepts against the Turkish notes at cd099a1da3b7ae549aa89448cc62e19ea8acbbcd. [Teach and prove](https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/notes/tr.md)
+
+| Concept IDs | Decision for all ten practice items per concept |
+|---|---|
+| eight-vowels, front-rounded-vowels, soft-g, c-c-s-letters | Set testable to false. Typing a correctly spelled example cannot establish listening discrimination, letter-to-sound matching, articulation or the required spoken transcript. The written knowledge probes remain recognition exercises. |
+| alphabet-and-spelling-aloud | Set testable to false. The reference task asks the learner to hear a name or email spelled out. Naming a letter from a printed cue cannot establish successful dictation. |
+| circumflex-and-loan-vowel-length | Set testable to false. The reference allows omission of the circumflex in typing and treats vowel length as feedback. Do not make an accentless spelling a failure or infer length from a written answer. |
+| word-stress-and-exceptions, spoken-turkish-reductions, question-intonation, stress-shifting-suffixes, focus-stress | Retained testable false. These require listening, shadowing or audible prominence. |
+| dotless-i, typing-turkish-letters | Retained typed practice for dotted/dotless spelling, casing and the actual Turkish letters. These distinguish written answers and cannot certify that the learner heard or pronounced a contrast. |
+| double-consonants | Retained written practice of actual spellings, including hakkı, elli, eli and hissi. Timed articulation, consonant duration or spelling from an audio dictation requires separate audio evidence. |
+
+60 additional written clozes are excluded from productive scoring. 110 of the 140 pronunciation practice items now have testable false; the remaining 30 exercise orthography. Recognition probes remain available for every concept. Turkish-specific strict spelling and case handling are runtime checks.

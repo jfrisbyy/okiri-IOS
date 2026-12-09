@@ -405,10 +405,10 @@
         },
         {
           "id": "personal-pronouns-and-drop.2",
-          "fr": "Ty pracujesz, a ja odpoczywam.",
-          "en": "You are working and I am resting.",
-          "ex": "Ty pracujesz, a ja odpoczywam.",
-          "exEn": "You are working and I am resting.",
+          "fr": "Ty pracujesz, a ja czytam.",
+          "en": "You are working and I am reading.",
+          "ex": "Ty pracujesz, a ja czytam.",
+          "exEn": "You are working and I am reading.",
           "note": "Ty makes the contrast explicit.",
           "blank": "Ty",
           "alts": [],
@@ -663,11 +663,11 @@
         },
         {
           "id": "byc-present.9",
-          "fr": "W domu nie ma sera.",
-          "en": "There is no cheese at home.",
-          "ex": "W domu nie ma sera.",
-          "exEn": "There is no cheese at home.",
-          "note": "Nie ma expresses the absence of cheese.",
+          "fr": "W domu nie ma wody.",
+          "en": "There is no water at home.",
+          "ex": "W domu nie ma wody.",
+          "exEn": "There is no water at home.",
+          "note": "Nie ma expresses the absence of water.",
           "blank": "nie ma",
           "alts": [],
           "testable": true
@@ -2473,11 +2473,11 @@
         },
         {
           "id": "demonstratives-ten-ta-to.9",
-          "fr": "Czy ten zegar działa?",
-          "en": "Does this clock work?",
-          "ex": "Czy ten zegar działa?",
-          "exEn": "Does this clock work?",
-          "note": "Zegar takes ten.",
+          "fr": "Czy ten telefon działa?",
+          "en": "Does this phone work?",
+          "ex": "Czy ten telefon działa?",
+          "exEn": "Does this phone work?",
+          "note": "Telefon takes ten.",
           "blank": "ten",
           "alts": [],
           "testable": true
@@ -12710,8 +12710,8 @@
         "rule": "Learn frequent plural case phrases as units. W sklepach answers where, z kolegami names companions, and dla kolegów names the people something is for. Some common nouns have special forms such as dziećmi and ludźmi.",
         "examples": [
           {
-            "fr": "W tych sklepach jest tanio.",
-            "en": "It is cheap in these shops.",
+            "fr": "W tych sklepach kupujemy wodę.",
+            "en": "We buy water in these shops.",
             "note": "Location uses sklepach."
           },
           {
@@ -12732,10 +12732,10 @@
       "items": [
         {
           "id": "plural-cases-basic.1",
-          "fr": "W tych sklepach jest tanio.",
-          "en": "It is cheap in these shops.",
-          "ex": "W tych sklepach jest tanio.",
-          "exEn": "It is cheap in these shops.",
+          "fr": "W tych sklepach kupujemy wodę.",
+          "en": "We buy water in these shops.",
+          "ex": "W tych sklepach kupujemy wodę.",
+          "exEn": "We buy water in these shops.",
           "note": "Location uses sklepach.",
           "blank": "sklepach",
           "alts": [],
@@ -13703,10 +13703,10 @@
         },
         {
           "id": "subordinators-basic.7",
-          "fr": "Idę do sklepu, żeby kupić ryż.",
-          "en": "I am going to the shop to buy rice.",
-          "ex": "Idę do sklepu, żeby kupić ryż.",
-          "exEn": "I am going to the shop to buy rice.",
+          "fr": "Idę do sklepu, żeby kupić jedzenie.",
+          "en": "I am going to the shop to buy food.",
+          "ex": "Idę do sklepu, żeby kupić jedzenie.",
+          "exEn": "I am going to the shop to buy food.",
           "note": "Żeby plus an infinitive gives purpose.",
           "blank": "żeby",
           "alts": [],
@@ -14701,8 +14701,8 @@
         "rule": "Direct one friend with singular forms such as napisz. Add -my for a proposal that includes you and -cie for several people: napiszmy and napiszcie. In third-person requests and wishes, niech is followed by a finite verb.",
         "examples": [
           {
-            "fr": "Otwórz zeszyt.",
-            "en": "Open your notebook.",
+            "fr": "Otwórz książkę.",
+            "en": "Open the book.",
             "note": "Otwórz addresses one familiar person."
           },
           {
@@ -14723,10 +14723,10 @@
       "items": [
         {
           "id": "imperative-full-and-niech.1",
-          "fr": "Otwórz zeszyt.",
-          "en": "Open your notebook.",
-          "ex": "Otwórz zeszyt.",
-          "exEn": "Open your notebook.",
+          "fr": "Otwórz książkę.",
+          "en": "Open the book.",
+          "ex": "Otwórz książkę.",
+          "exEn": "Open the book.",
           "note": "Otwórz addresses one familiar person.",
           "blank": "Otwórz",
           "alts": [],

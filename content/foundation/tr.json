@@ -8686,7 +8686,7 @@
           "exEn": "The horse is running.",
           "blank": "At",
           "note": "At contains back unrounded a.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8697,7 +8697,7 @@
           "exEn": "The house is warm.",
           "blank": "Ev",
           "note": "Ev contains front unrounded e.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8708,7 +8708,7 @@
           "exEn": "The girl is smiling.",
           "blank": "Kız",
           "note": "Kız contains back unrounded ı.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8719,7 +8719,7 @@
           "exEn": "There are two apples.",
           "blank": "İki",
           "note": "İki uses dotted i, including its capital.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8730,7 +8730,7 @@
           "exEn": "Ten people came.",
           "blank": "On",
           "note": "On has back rounded o.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8741,7 +8741,7 @@
           "exEn": "The lake is deep.",
           "blank": "Göl",
           "note": "Göl has front rounded ö.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8752,7 +8752,7 @@
           "exEn": "Is there any flour left?",
           "blank": "Un",
           "note": "Un has back rounded u.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8763,7 +8763,7 @@
           "exEn": "I want three tickets.",
           "blank": "Üç",
           "note": "Üç has front rounded ü.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8774,7 +8774,7 @@
           "exEn": "The grapes are sweet.",
           "blank": "Üzüm",
           "note": "Üzüm uses ü twice.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -8785,7 +8785,7 @@
           "exEn": "The box is here.",
           "blank": "Kutu",
           "note": "Both vowels in kutu are u.",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -9054,7 +9054,7 @@
           "exEn": "We saw the lake.",
           "blank": "Gölü",
           "note": "The dictionary word göl contains ö.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9065,7 +9065,7 @@
           "exEn": "I smelled the rose.",
           "blank": "Gülü",
           "note": "Gül uses ü instead.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9076,7 +9076,7 @@
           "exEn": "A goal was scored.",
           "blank": "Gol",
           "note": "Gol uses the back vowel o.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9087,7 +9087,7 @@
           "exEn": "The day started early.",
           "blank": "Gün",
           "note": "Gün contains front rounded ü.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9098,7 +9098,7 @@
           "exEn": "The front door is open.",
           "blank": "Ön",
           "note": "Ön starts with ö.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9109,7 +9109,7 @@
           "exEn": "The upper floor is empty.",
           "blank": "Üst",
           "note": "Üst starts with ü.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9120,7 +9120,7 @@
           "exEn": "The milk is fresh.",
           "blank": "Süt",
           "note": "Süt contains ü.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9131,7 +9131,7 @@
           "exEn": "Four people are waiting.",
           "blank": "Dört",
           "note": "Dört contains ö.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9142,7 +9142,7 @@
           "exEn": "The village is very small.",
           "blank": "Köy",
           "note": "Köy uses ö and küçük uses ü.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9153,7 +9153,7 @@
           "exEn": "I bought glasses.",
           "blank": "Gözlük",
           "note": "Gözlük includes both front rounded vowels.",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -9238,7 +9238,7 @@
           "exEn": "The mountain is visible.",
           "blank": "Dağ",
           "note": "Final ğ follows a back vowel.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9249,7 +9249,7 @@
           "exEn": "Add oil.",
           "blank": "Yağ",
           "note": "Yağ also ends in ğ.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9260,7 +9260,7 @@
           "exEn": "This is not correct.",
           "blank": "değil",
           "note": "Listen for a smooth transition between the front vowels of değil.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9271,7 +9271,7 @@
           "exEn": "I use my right hand.",
           "blank": "Sağ",
           "note": "Sağ ends in ğ.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9282,7 +9282,7 @@
           "exEn": "The weather is cold today.",
           "blank": "soğuk",
           "note": "Ğ appears between vowels in soğuk.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9293,7 +9293,7 @@
           "exEn": "I watered the tree.",
           "blank": "Ağacı",
           "note": "Ağacı retains its written ğ.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9304,7 +9304,7 @@
           "exEn": "We found the right road.",
           "blank": "Doğru",
           "note": "Doğru has ğ before r.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9315,7 +9315,7 @@
           "exEn": "We bought yogurt.",
           "blank": "Yoğurt",
           "note": "Keep the ğ in the spelling.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9326,7 +9326,7 @@
           "exEn": "Lunch is ready.",
           "blank": "Öğle",
           "note": "Öğle starts with ö followed by ğ.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9337,7 +9337,7 @@
           "exEn": "This is very heavy.",
           "blank": "ağır",
           "note": "Ağır has ğ between its written vowels.",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -9422,7 +9422,7 @@
           "exEn": "The glass broke.",
           "blank": "Cam",
           "note": "Cam begins with the jam sound.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9433,7 +9433,7 @@
           "exEn": "The pine tree is tall.",
           "blank": "Çam",
           "note": "Çam begins with the chat sound.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9444,7 +9444,7 @@
           "exEn": "Where is the hat?",
           "blank": "Şapka",
           "note": "Şapka begins with the ship sound.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9455,7 +9455,7 @@
           "exEn": "The jacket is new.",
           "blank": "Ceket",
           "note": "Ceket starts with c.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9466,7 +9466,7 @@
           "exEn": "I put on a sock.",
           "blank": "Çorap",
           "note": "Çorap starts with ç.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9477,7 +9477,7 @@
           "exEn": "The razor blade is sharp.",
           "blank": "Jilet",
           "note": "J sounds like the middle consonant in measure.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9488,7 +9488,7 @@
           "exEn": "Let's get some sugar.",
           "blank": "Şeker",
           "note": "Şeker starts with ş.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9499,7 +9499,7 @@
           "exEn": "The tea smells good.",
           "blank": "Çay",
           "note": "Çay starts with ç.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9510,7 +9510,7 @@
           "exEn": "The night is quiet.",
           "blank": "Gece",
           "note": "The c in gece has the jam sound.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9521,7 +9521,7 @@
           "exEn": "The stone is very heavy.",
           "blank": "Taş",
           "note": "Taş ends with ş.",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -9974,7 +9974,7 @@
           "exEn": "Let me spell my name letter by letter.",
           "blank": "Adımı",
           "note": "Harf harf introduces spelling.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9985,7 +9985,7 @@
           "exEn": "The letter B is called be.",
           "blank": "be",
           "note": "Be is the Turkish spoken name of the letter b.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -9996,7 +9996,7 @@
           "exEn": "It starts with the letter c.",
           "blank": "Ce",
           "note": "Ce differs from çe.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -10007,7 +10007,7 @@
           "exEn": "I said the letter ç.",
           "blank": "Çe",
           "note": "Çe names ç.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -10018,7 +10018,7 @@
           "exEn": "It ends with the letter d.",
           "blank": "De",
           "note": "De is d.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -10029,7 +10029,7 @@
           "exEn": "Did you say the letter ş?",
           "blank": "Şe",
           "note": "Şe names ş.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -10040,7 +10040,7 @@
           "exEn": "Put in a period.",
           "blank": "Nokta",
           "note": "Nokta names a dot.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -10051,7 +10051,7 @@
           "exEn": "There is an underscore in the address.",
           "blank": "alt çizgi",
           "note": "Alt çizgi names the symbol.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -10062,7 +10062,7 @@
           "exEn": "Use a lowercase letter here.",
           "blank": "küçük",
           "note": "Küçük harf means lowercase letter.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -10073,7 +10073,7 @@
           "exEn": "It starts with a capital letter.",
           "blank": "Büyük",
           "note": "Büyük harf means capital letter.",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],
@@ -17150,7 +17150,7 @@
           "exEn": "The company made a profit.",
           "blank": "kâr",
           "note": "Kâr is profit.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17161,7 +17161,7 @@
           "exEn": "It snowed yesterday.",
           "blank": "kar",
           "note": "Unmarked kar is snow.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17172,7 +17172,7 @@
           "exEn": "Are you still here?",
           "blank": "Hâlâ",
           "note": "Hâlâ is the adverb still.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17183,7 +17183,7 @@
           "exEn": "My paternal aunt invited us over.",
           "blank": "Halam",
           "note": "Hala is a family word without a circumflex.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17194,7 +17194,7 @@
           "exEn": "This paper is thin.",
           "blank": "kâğıt",
           "note": "The standard spelling of kâğıt has â.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17205,7 +17205,7 @@
           "exEn": "The story ends here.",
           "blank": "Hikâye",
           "note": "Hikâye carries â in standard spelling.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17216,7 +17216,7 @@
           "exEn": "The room is still empty.",
           "blank": "hâlâ",
           "note": "Hâlâ says the situation continues.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17227,7 +17227,7 @@
           "exEn": "They expect a profit from this work.",
           "blank": "kâr",
           "note": "The context selects the financial word.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17238,7 +17238,7 @@
           "exEn": "It appears it snowed all night.",
           "blank": "kar",
           "note": "The weather context selects kar.",
-          "testable": true,
+          "testable": false,
           "alts": []
         },
         {
@@ -17249,7 +17249,7 @@
           "exEn": "The shop opens early.",
           "blank": "Dükkân",
           "note": "Dükkân is a familiar word with â.",
-          "testable": true,
+          "testable": false,
           "alts": []
         }
       ],

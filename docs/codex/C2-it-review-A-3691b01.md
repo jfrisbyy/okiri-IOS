@@ -1,0 +1,5 @@
+# Independent Italian accuracy follow-up
+
+[V-doc] Compared the seven vocabulary substitutions against b39fe3d on the frozen candidate 3691b01f423c62f430f16acb3619193e63228e4e. Its Italian JSON has SHA-256 6f3596f1da3654beee20688cfaaf729df9e7ac39f940b78e9560eb7e7f891631. I reread each affected English and Italian sentence, blank, visible question, options, example and explanatory note where present.
+
+[I] No further correction in these seven contexts. Le case sono bianche agrees in gender and number. Questo libro è di Lea expresses possession. Ti piacciono i film matches the plural subject of piacere. State aspettando il treno uses the second-person plural progressive. Ho appena finito il libro locates the completion in the recent past. Prendiamo delle cose buone per cena is an ordinary spoken suggestion and retains feminine plural partitive agreement. Vorrei due uova, per favore uses the irregular plural in a natural request. Repeated examples and changed probe contexts agree with their respective keys. This review assesses the substitutions and their dependent material.

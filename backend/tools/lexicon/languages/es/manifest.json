@@ -1,0 +1,97 @@
+{
+  "language": "es",
+  "status": "ready",
+  "plan_source": "FrequencyWords 2018 (Hermit Dave; OpenSubtitles 2018), content/2018/es/es_full.txt",
+  "resources": [
+    {
+      "id": "frequencies",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/es/es_full.txt",
+      "kind": "data",
+      "sha256": "b4794c425f3500c21a0ff9367175e36795a978c928a36670e9ad6ae206fb7728"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "kind": "evidence",
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish-AnCora/r2.15/README.md",
+      "kind": "evidence",
+      "sha256": "94041e7d42b86a189fc7866799e1119eea1d32ce02444c26b251d518548a7c1c"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish-AnCora/r2.15/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "653702c7fdee69f7d7a439c9ba4c178c26e745479f6e6d2943bed1a9b9c7bf67"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish-AnCora/r2.15/es_ancora-ud-dev.conllu",
+      "kind": "data",
+      "sha256": "e257745f4c339be53d5158867a28a2bfbcb98d890db86faa324e5f45f0284afc"
+    },
+    {
+      "id": "morph1",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish-AnCora/r2.15/es_ancora-ud-test.conllu",
+      "kind": "data",
+      "sha256": "2a24316503a56e171f07b38cf2ec13c22e3b62a337c6dbf2d9d1a54ada2b012b"
+    },
+    {
+      "id": "morph2",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish-AnCora/r2.15/es_ancora-ud-train.conllu",
+      "kind": "data",
+      "sha256": "e0d6b9d48da565000f774ce013ddd93db59a615e96a281853248f009f111a01e"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018).",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "quote": "CC-by-sa-4.0 for content.",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "frequencies"
+      ],
+      "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-4.0",
+      "attribution": "Universal Dependencies Spanish-AnCora r2.15; original treebank authors and contributors credited in the linked README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish-AnCora/r2.15/README.md",
+      "quote": "License: CC BY 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0",
+        "morph1",
+        "morph2"
+      ],
+      "obligations": "Retain attribution and change notice; redistribute adaptation under CC BY-SA 4.0 when required."
+    }
+  ],
+  "frequency_file": "es_full.txt",
+  "treebank": "Spanish-AnCora",
+  "version": "2018 / UD r2.15",
+  "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
+  "format": "observed",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/es.md",
+  "planned_mapping": "Lemmatization lists, Spanish (Michal Měchura, lemmatization-es.txt, ODbL-1.0, licence file read 2026-12-09 [V]) plus Okiri's hand-pinned rules (§Build); simplemma (MIT code [V]; mixed-licence data) as a build-time fallback only",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ]
+}

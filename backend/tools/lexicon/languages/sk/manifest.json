@@ -1,0 +1,97 @@
+{
+  "language": "sk",
+  "status": "ready",
+  "plan_source": "FrequencyWords 2018 (OpenSubtitles 2018, via OPUS), content/2018/sk/sk_full.txt; interim primary, lemmatised by Okiri with Stanza",
+  "resources": [
+    {
+      "id": "frequencies",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/sk/sk_full.txt",
+      "kind": "data",
+      "sha256": "83e57bd891ba644afee82cddcb8cdc209df2b69bdb6c6771a83907f490348632"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "kind": "evidence",
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Slovak-SNK/r2.15/README.md",
+      "kind": "evidence",
+      "sha256": "bab9451a3cab7108ca4d4d6b41a8abd9e4e0290f0883aae6ed0faebcb3048982"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Slovak-SNK/r2.15/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Slovak-SNK/r2.15/sk_snk-ud-dev.conllu",
+      "kind": "data",
+      "sha256": "f3b4d37ac0c4baf08758aaa590f914c9dfbe3afbaa55b1a46c20caf52e11c2d4"
+    },
+    {
+      "id": "morph1",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Slovak-SNK/r2.15/sk_snk-ud-test.conllu",
+      "kind": "data",
+      "sha256": "ed843ed9dd26b22586fd7b550a807cf020320bb426c7225f4355195bc00caf3a"
+    },
+    {
+      "id": "morph2",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Slovak-SNK/r2.15/sk_snk-ud-train.conllu",
+      "kind": "data",
+      "sha256": "886953abbb9eab9d807af619a6a138903bac6a2892c92e611ed33289e6e7c91f"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018).",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "quote": "CC-by-sa-4.0 for content.",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "frequencies"
+      ],
+      "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Slovak-SNK r2.15; original treebank authors and contributors credited in the linked README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Slovak-SNK/r2.15/README.md",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0",
+        "morph1",
+        "morph2"
+      ],
+      "obligations": "Retain attribution and change notice; redistribute adaptation under CC BY-SA 4.0 when required."
+    }
+  ],
+  "frequency_file": "sk_full.txt",
+  "treebank": "Slovak-SNK",
+  "version": "2018 / UD r2.15",
+  "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
+  "format": "observed",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/sk.md",
+  "planned_mapping": "Stanza 1.15.1 (Stanford NLP, Apache License 2.0 [V, https://pypi.org/pypi/stanza/json read 2026-12-09]) with its Slovak model trained on UD_Slovak-SNK (CC BY-SA 4.0 [V]); model-weight terms not read, treated as CC BY-SA-derived",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ]
+}

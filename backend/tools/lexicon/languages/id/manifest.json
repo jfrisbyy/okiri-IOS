@@ -1,0 +1,88 @@
+{
+  "language": "id",
+  "status": "ready",
+  "plan_source": "FrequencyWords 2018 (OpenSubtitles 2018), content/2018/id/id_50k.txt (Hermit Dave)",
+  "resources": [
+    {
+      "id": "frequencies",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/id/id_50k.txt",
+      "kind": "data",
+      "sha256": "f2eea0da9735b7040efbfa813f5f875ec931de5a0ec70a6f28213ea60a87bb38"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "kind": "evidence",
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-GSD/r2.15/README.md",
+      "kind": "evidence",
+      "sha256": "8afe0bb5936fde659f94bf074b9aa6ab87f87b2e380b085ac270990d5f25ca35"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-GSD/r2.15/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-GSD/r2.15/id_gsd-ud-dev.conllu",
+      "kind": "data",
+      "sha256": "2a4483aeb6fd1376ca4ae49d17fc97d65776643e5c68dda54e7de537bf9710d9"
+    },
+    {
+      "id": "morph1",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-GSD/r2.15/id_gsd-ud-test.conllu",
+      "kind": "data",
+      "sha256": "5b061c7912c59af2bd8cb07e744c3e1ac6ee5fd5fe0549154cb3cb55dc3bd1ed"
+    },
+    {
+      "id": "morph2",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-GSD/r2.15/id_gsd-ud-train.conllu",
+      "kind": "data",
+      "sha256": "9dfb9103a24f9f64f5a2a49759032d2d944d78c3c1a6f0779536078d88a919e4"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018).",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "quote": "CC-by-sa-4.0 for content.",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "frequencies"
+      ],
+      "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Indonesian-GSD r2.15; original treebank authors and contributors credited in the linked README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-GSD/r2.15/README.md",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0",
+        "morph1",
+        "morph2"
+      ],
+      "obligations": "Retain attribution and change notice; redistribute adaptation under CC BY-SA 4.0 when required."
+    }
+  ],
+  "frequency_file": "id_50k.txt",
+  "treebank": "Indonesian-GSD",
+  "version": "2018 / UD r2.15",
+  "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
+  "format": "observed",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/id.md",
+  "planned_mapping": "nlp-id 0.1.24.0 (MIT, PyPI licence field read 2026-12-09 [V]) as lemmatiser of record, plus Okiri's own clitic splitter and pair-merge table; Stanza (Apache-2.0 code, models trained on CC BY-SA treebanks) only if the model-licence question is settled"
+}

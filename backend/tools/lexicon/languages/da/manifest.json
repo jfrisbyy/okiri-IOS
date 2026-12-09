@@ -1,0 +1,97 @@
+{
+  "language": "da",
+  "status": "ready",
+  "plan_source": "FrequencyWords 2018 (OpenSubtitles 2018), da_full.txt",
+  "resources": [
+    {
+      "id": "frequencies",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/da/da_full.txt",
+      "kind": "data",
+      "sha256": "4a935f9edcb610082f71d5961e30fa8e147fd980c2dbfdf8c8d985c10ebe8115"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "kind": "evidence",
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Danish-DDT/r2.15/README.md",
+      "kind": "evidence",
+      "sha256": "9ffd03ed504ec6d499ae3d08aba7d86f0bd95c14c6d0f15b924fd9546db5bd59"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Danish-DDT/r2.15/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "df653272772ee86b0098bfc640b0ab583f6ecf59bb6254b82feaba3aed3ed93c"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Danish-DDT/r2.15/da_ddt-ud-dev.conllu",
+      "kind": "data",
+      "sha256": "d714b22776ad60fbdb6e4ffc15a5c3ffc162705617567d3cf2b09cc6b51e800a"
+    },
+    {
+      "id": "morph1",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Danish-DDT/r2.15/da_ddt-ud-test.conllu",
+      "kind": "data",
+      "sha256": "2232ee43dcd35dba32b476534d230edf1aa26d4bd830813f452fd829c276f737"
+    },
+    {
+      "id": "morph2",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Danish-DDT/r2.15/da_ddt-ud-train.conllu",
+      "kind": "data",
+      "sha256": "65730e35b07d1e944ee9ae1d344b5c84746cf0aeadf5faf0550059b4ded86fb6"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018).",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "quote": "CC-by-sa-4.0 for content.",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "frequencies"
+      ],
+      "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Danish-DDT r2.15; original treebank authors and contributors credited in the linked README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Danish-DDT/r2.15/README.md",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0",
+        "morph1",
+        "morph2"
+      ],
+      "obligations": "Retain attribution and change notice; redistribute adaptation under CC BY-SA 4.0 when required."
+    }
+  ],
+  "frequency_file": "da_full.txt",
+  "treebank": "Danish-DDT",
+  "version": "2018 / UD r2.15",
+  "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
+  "format": "observed",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/da.md",
+  "planned_mapping": "COR1 1.5.1.0 full-form lexicon (Dansk Sprognævn; CC0 [I, inferred from the old-versions page, where \"Licens: CC0\" stands under the historical downloads [V] https://ordregister.dk/doc/Gamle-udgaver.html; the main page states no licence for COR1 1.5.1.0 [V] https://ordregister.dk, read 2026-12-09; to confirm with Dansk Sprognævn]) for lookup, with Stanza 1.15.1 (code Apache-2.0 [V] https://pypi.org/pypi/stanza/json) and its Danish model, trained on UD Danish-DDT [I] (treebank \"License: CC BY-SA 4.0\" [V] https://universaldependencies.org/treebanks/da_ddt/index.html; model-weights terms [I]) for unknown forms and homographs in running text; plus Okiri's own rules for spoken forms, ASCII spellings and compounds (okiri-own)",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ]
+}

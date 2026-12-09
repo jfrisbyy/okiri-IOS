@@ -1,0 +1,97 @@
+{
+  "language": "ro",
+  "status": "ready",
+  "plan_source": "FrequencyWords 2018 (hermitdave; OpenSubtitles 2018), content/2018/ro/ro_full.txt",
+  "resources": [
+    {
+      "id": "frequencies",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/ro/ro_full.txt",
+      "kind": "data",
+      "sha256": "a0d0993701e251e91b9047753b6032be751217a5aaba36ed879163e020e33ded"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "kind": "evidence",
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Romanian-RRT/r2.15/README.md",
+      "kind": "evidence",
+      "sha256": "d8b3e0b1a657b65ca3de92af69e95b6a542396e795b5d6caacbe70a56e5fccd8"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Romanian-RRT/r2.15/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "d1bbbb997e7e0e5980b52f394d261fb8b1b367acb74d124adceaec3d57925f6a"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Romanian-RRT/r2.15/ro_rrt-ud-dev.conllu",
+      "kind": "data",
+      "sha256": "6e940a2dfd3c1ded9859f2fa5c9b1edb687cd0b4b9d99c6496f7cc729b8742d9"
+    },
+    {
+      "id": "morph1",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Romanian-RRT/r2.15/ro_rrt-ud-test.conllu",
+      "kind": "data",
+      "sha256": "9084ce9ae5f43d25ff39e66f42f3d2e41e85030891beccb1eb70fed444fbe3f4"
+    },
+    {
+      "id": "morph2",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Romanian-RRT/r2.15/ro_rrt-ud-train.conllu",
+      "kind": "data",
+      "sha256": "a4d1b848cc813ebb1a75b8c51b6b85f41e08e8ca179785802028f311bb4d0a4b"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018).",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "quote": "CC-by-sa-4.0 for content.",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "frequencies"
+      ],
+      "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Romanian-RRT r2.15; original treebank authors and contributors credited in the linked README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Romanian-RRT/r2.15/README.md",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0",
+        "morph1",
+        "morph2"
+      ],
+      "obligations": "Retain attribution and change notice; redistribute adaptation under CC BY-SA 4.0 when required."
+    }
+  ],
+  "frequency_file": "ro_full.txt",
+  "treebank": "Romanian-RRT",
+  "version": "2018 / UD r2.15",
+  "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
+  "format": "observed",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/ro.md",
+  "planned_mapping": "Stanza 1.10 (Stanford NLP), code Apache-2.0 [V: https://raw.githubusercontent.com/stanfordnlp/stanza/main/LICENSE read 2026-12-09], Romanian \"rrt\" models trained on UD_Romanian-RRT, treebank CC BY-SA 4.0 [V: https://raw.githubusercontent.com/UniversalDependencies/UD_Romanian-RRT/master/LICENSE.txt read 2026-12-09]; the model-weight licence is assumed to follow the treebank [I]; run server-side only. Fallback: spaCy ro_core_news_sm 3.8.0, CC BY-SA 4.0, trained on UD Romanian RRT v2.8 and RONEC (MIT) [V: spacy-models meta/ro_core_news_sm-3.8.0.json read 2026-12-09]",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ]
+}

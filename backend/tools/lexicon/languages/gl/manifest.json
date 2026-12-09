@@ -1,0 +1,51 @@
+{
+  "language": "gl",
+  "status": "blocked",
+  "plan_source": "FrequencyWords 2018 (hermitdave; OpenSubtitles 2018), content/2018/gl/gl_full.txt",
+  "resources": [
+    {
+      "id": "frequencies",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/gl/gl_full.txt",
+      "kind": "data",
+      "sha256": "9626900dafea823ac52cd6ee70159afc54486f732d3d1be0c4674d5c007a245a"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "kind": "evidence",
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018).",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "quote": "CC-by-sa-4.0 for content.",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "frequencies"
+      ],
+      "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    }
+  ],
+  "reason": "Galician-TreeGal: no explicit allowed v4 licence in README metadata; Galician-CTG: no explicit allowed v4 licence in README metadata",
+  "frequency_file": "gl_full.txt",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/gl.md",
+  "planned_mapping": "Linguakit (CiTIUS, Universidade de Santiago de Compostela), GPL-3.0 [V: https://raw.githubusercontent.com/citiususc/Linguakit/master/LICENSE read 2026-12-09], run server-side only; Galician contraction splitting and lemmatisation [V: its README lists Galician for the tagger and lemmatiser]",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ]
+}

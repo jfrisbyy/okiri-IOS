@@ -1,0 +1,42 @@
+{
+  "language": "ms",
+  "status": "blocked",
+  "plan_source": "FrequencyWords 2018 (Hermit Dave; OpenSubtitles 2018 via OPUS), content/2018/ms/ms_full.txt (with ms_50k.txt); interim primary until Okiri pool captions reach 2M running words",
+  "resources": [
+    {
+      "id": "frequencies",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/ms/ms_full.txt",
+      "kind": "data",
+      "sha256": "35e1840ab6d69bc7e1674261cf4250d6e30bed720b77a4fe9b957b4fa27554d0"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "kind": "evidence",
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018).",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "quote": "CC-by-sa-4.0 for content.",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "frequencies"
+      ],
+      "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    }
+  ],
+  "reason": "Malay-MABBIM: https://raw.githubusercontent.com/UniversalDependencies/UD_Malay-MABBIM/r2.15/README.md HTTP Error 404: Not Found; Malay-Flow: https://raw.githubusercontent.com/UniversalDependencies/UD_Malay-Flow/r2.15/README.md HTTP Error 404: Not Found",
+  "frequency_file": "ms_full.txt",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ms.md",
+  "planned_mapping": "Malaya stemmer (MIT, https://github.com/huseinzol05/malaya, LICENSE read 2026-12-09 by the author [V]) plus Okiri clitic splitting and root-plus-affix rules; MALINDO Morph for evaluation only until its licence is confirmed"
+}

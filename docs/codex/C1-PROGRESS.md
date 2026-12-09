@@ -1,9 +1,9 @@
 # C1 lexicon builders
 
 - [x] Create this tracker.
-- [ ] Implement pinned, licence-checked, reproducible driver.
-- [ ] Document manifest and adaptation contract.
-- [ ] Prove loader headers, normalization, duplicate handling, bands and digest refusal.
+- [x] Implement pinned, licence-checked, reproducible driver.
+- [x] Document manifest and adaptation contract.
+- [x] Prove loader headers, normalization, duplicate handling, bands and digest refusal.
 - [ ] es source, grant, mapping, measurement.
 - [ ] de source, grant, mapping, measurement.
 - [ ] it source, grant, mapping, measurement.
@@ -57,8 +57,10 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Inspect each pinned frequency plan and prove source access and terms.
+Extend source-native formats and check outstanding editions.
 
 ## Commits
+
+First checklist 3be970c. First measured increment includes 16 source builds with shape and integrity tests.
 
 Starting main efee6dba8c60aa9cf6b05e11511801ed14cb69db.

@@ -997,9 +997,18 @@ struct SpeakView: View {
         runFeedback(for: lastRequest.response, prompt: lastRequest.prompt, context: lastRequest.context)
     }
 
+    /// A guest's speech and feedback requests are never sent (no session); a replay needs neither.
+    private var guestAccess: GuestAccess { usesRecognitionReplay ? .open : store.guestAccess() }
+
     @ViewBuilder
     private var feedbackResults: some View {
-        if let failure = feedbackFailure { failureCard(failure) }
+        if let failure = feedbackFailure {
+            if failure == .noKey, guestAccess.asksToSignIn {
+                GuestSignInCard(feature: .speaking)
+            } else {
+                failureCard(failure)
+            }
+        }
         if let feedback { feedbackCard(feedback) }
         if let outcome = feedbackOutcome { outcomeCard(outcome) }
     }
@@ -1260,6 +1269,8 @@ struct SpeakView: View {
                 if !usesRecognitionReplay, journalRecap == nil, store.activeLanguageHasAuthoredContent {
                     runFeedback(for: text, prompt: scope.prompt?.text ?? "", context: scope.context)
                 }
+            } else if case .failed(.noKey) = outcome, guestAccess.asksToSignIn {
+                micNotice = GuestAccessCopy.hint(.speaking)
             } else {
                 micNotice = outcome.message
             }

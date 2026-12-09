@@ -70,6 +70,9 @@ struct ConverseView: View {
         return nil
     }
 
+    /// A guest cannot reach the tutor (no session): the sign-in call to action stands in for the failure banner.
+    private var guestAccess: GuestAccess { audio?.isReplay == true ? .open : store.guestAccess() }
+
     var body: some View {
         ZStack {
             AuraBackground()
@@ -79,6 +82,8 @@ struct ConverseView: View {
                     if store.activeLanguageCode != TargetLanguageConfig.french.code {
                         Text("These Talk scenarios are available in French.")
                             .scaledFont(16).foregroundStyle(Theme.textSecondary)
+                    } else if guestAccess.asksToSignIn {
+                        GuestSignInCard(feature: .kiri)
                     } else if let failure = serviceFailure {
                         serviceBanner(failure)
                     } else if !speakingReadiness.isOpen, audio?.isReplay != true {
@@ -172,7 +177,7 @@ struct ConverseView: View {
         let lockReason = audio?.isReplay == true ? nil : ConverseScenarioGate.lockReason(
             required: scenario.requiredLevel, learner: userLevel, readiness: speakingReadiness
         )
-        let unavailable = serviceFailure != nil || store.activeLanguageCode != TargetLanguageConfig.french.code
+        let unavailable = serviceFailure != nil || guestAccess.asksToSignIn || store.activeLanguageCode != TargetLanguageConfig.french.code
         let locked = lockReason != nil || unavailable
         return Button {
             guard !locked else { Haptics.tap(); return }
@@ -242,6 +247,7 @@ struct FeedTalkCallView: View {
             return "This Talk scenario is unavailable for your current language."
         }
         if audio?.isReplay == true { return nil }
+        if store.guestAccess(on: .card).asksToSignIn { return GuestAccessCopy.hint(.kiri) }
         guard RemoteConfigStore.shared.isOn(.kiriChat), ConverseService.hasKey || audio != nil else {
             return "Talk is unavailable in this build."
         }
@@ -791,9 +797,18 @@ private struct ConverseCallView: View {
         return nil
     }
 
+    /// A guest's call cannot reach the tutor or the recogniser (no session); a replay needs neither.
+    private var guestAccess: GuestAccess { opening.audio?.isReplay == true ? .open : store.guestAccess() }
+
     private var inputBar: some View {
         VStack(spacing: Space.sm) {
-            if let failure = turnFailure { turnFailureBanner(failure) }
+            if let failure = turnFailure {
+                if failure == .noKey, guestAccess.asksToSignIn {
+                    GuestSignInCard(feature: .kiri)
+                } else {
+                    turnFailureBanner(failure)
+                }
+            }
             if let correction = lastCorrection { correctionBanner(correction) }
             hintRow
             liveRouteStatus
@@ -1369,7 +1384,11 @@ private struct ConverseCallView: View {
                     pendingInterruptionNotice = nil
                 }
             case .nothingHeard, .failed:
-                micNotice = outcome.message
+                if case .failed(.noKey) = outcome, guestAccess.asksToSignIn {
+                    micNotice = GuestAccessCopy.hint(.speaking)
+                } else {
+                    micNotice = outcome.message
+                }
                 pendingInterruptionNotice = nil
             }
         }
@@ -1489,8 +1508,9 @@ private struct ConverseCallView: View {
             case .success(let hint):
                 offer(suggestion: hint.french, notice: nil)
             case .failure(let failure):
+                let reason = failure == .noKey && guestAccess.asksToSignIn ? GuestAccessCopy.hint(.kiri) : failure.message
                 offer(suggestion: scenario.starterPhraseFrench,
-                      notice: "\(failure.message) Here's a starter phrase for this scene instead.")
+                      notice: "\(reason) Here's a starter phrase for this scene instead.")
             }
         }
     }

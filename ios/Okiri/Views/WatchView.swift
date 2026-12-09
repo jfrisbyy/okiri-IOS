@@ -283,8 +283,13 @@ struct WatchView: View {
                     .padding(.horizontal, 20)
                 }
             case .unavailable(let failure):
-                notice(title: VideoFeedCopy.searchTitle(failure), message: VideoFeedCopy.searchMessage(failure),
-                       icon: icon(for: failure), retry: searchRetry(for: failure))
+                if failure == .noKey, store.guestAccess(on: .video).asksToSignIn {
+                    notice(title: VideoFeedCopy.signedOutTitle, message: VideoFeedCopy.signedOutMessage,
+                           icon: "person.crop.circle.badge.plus", retry: nil)
+                } else {
+                    notice(title: VideoFeedCopy.searchTitle(failure), message: VideoFeedCopy.searchMessage(failure),
+                           icon: icon(for: failure), retry: searchRetry(for: failure))
+                }
                 if failure == .noKey { suggestedGrid.opacity(0.5).disabled(true) }
             }
         }
@@ -319,8 +324,13 @@ struct WatchView: View {
                 feedSkeleton
             } else {
                 if let failure = model.feedFailure {
-                    notice(title: VideoFeedCopy.title(failure), message: VideoFeedCopy.message(failure),
-                           icon: icon(for: failure), retry: feedRetry(for: failure))
+                    if failure == .noKey, store.guestAccess(on: .video).asksToSignIn {
+                        notice(title: VideoFeedCopy.signedOutTitle, message: VideoFeedCopy.signedOutMessage,
+                               icon: "person.crop.circle.badge.plus", retry: nil)
+                    } else {
+                        notice(title: VideoFeedCopy.title(failure), message: VideoFeedCopy.message(failure),
+                               icon: icon(for: failure), retry: feedRetry(for: failure))
+                    }
                 }
                 ForEach(model.sections) { section in
                     sectionView(section)

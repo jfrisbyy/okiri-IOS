@@ -2978,3 +2978,11 @@ nonisolated extension Tuning {
     static let feedPostCaptionLargeMaxCharacters: Int = 34
     static let feedPostCaptionMediumMaxCharacters: Int = 64
 }
+
+// MARK: - Store readiness (guest feed fallback; PoolFeedService, GuestFeedFallback)
+nonisolated extension Tuning {
+    /// Extra asks a guest's feed request makes after a passing pool failure (timeout, network, 5xx) before the bundled starter set answers.
+    static let feedPoolGuestRetries: Int = 1
+    /// Seconds the pool rests after failing a guest; shorter than `feedPoolRetryAfterSeconds` because a guest has no direct path.
+    static let feedPoolGuestRetryAfterSeconds: Double = 30
+}

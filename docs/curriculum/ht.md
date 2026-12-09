@@ -738,6 +738,10 @@ owner rows there too.
 24. **Frequency primary changed at the migration** from FineWeb-2 (ODC-By 1.0, not in STANDARD
     §2.4's allowed set) to VOA Kreyòl (public domain, licence read 2026-12-09); the owner may add
     ODC-By to the allowed set and restore the interim choice (`frequency/ht.md`).
+25. **Quality of the nasal vowel *on*** (reviewer C, post-migration check, row C9 of
+    `reviews/ht.md`): the Wikipedia orthography table gives [ɔ̃], its "Articles" section writes
+    *on*/*yon* as /õ/, /jõ/; the phonology file uses /ɔ̃/ and marks it (verify). To be settled with
+    the other V15 checks of call 13.
 
 ---
 

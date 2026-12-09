@@ -3,7 +3,7 @@
 ```gate
 language: so
 variety: Standard Somali, the Northern-based standard of national radio and TV, BBC Somali and VOA Somali, in the official Latin alphabet of October 1972; Benaadir (Mogadishu) forms and the dh/r spellings accepted and labelled; Maay recognised at C2 only
-inventory_source: Saeed, J. I. (1999), Somali, pp. 7-10 (consonants) and Orwin (1994), Aspects of Somali Phonology (vowels), as tabulated in Wikipedia "Somali language", Phonology, read 9 December 2026 [V, secondary]; Saeed (1999) itself cited from memory [I]
+inventory_source: Saeed, J. I. (1999), Somali, pp. 7-10 (consonants) and Orwin (1994), Aspects of Somali Phonology (vowel analysis; the article's monophthong table itself is uncited), as tabulated in Wikipedia "Somali language", Phonology, read 9 December 2026 [V, secondary]; Saeed (1999) itself cited from memory [I]
 pronunciation_concepts: 19
 written_by: session 8 migration agent, 9 December 2026, from the reviewed interim notes (old `notes/so.md` §3 and the 19 pronunciation blocks) and the map's pronunciation inventory notes
 ```
@@ -41,13 +41,17 @@ alphabet" [V-doc: so.md].
 | Approximant | | l ⟨l⟩ | j ⟨y⟩ | w ⟨w⟩ | | | |
 
 Main allophones [V, secondary, same source]: /b d̪ ɡ/ often lenite to [β̞ ð ɣ] between vowels
-(Saeed 1999 p. 8); /ɖ/ is [ɽ] between vowels; /q/ is [χ] in syllable coda. The interim notes
+(Saeed 1999 p. 8); /ɖ/ is [ɽ] between vowels; /q/ is [χ] in syllable coda. The same article says
+⟨kh⟩ (Arabic loans) is rarely a velar fricative in practice and is more often merged with /q/
+[V, secondary], so the [x] in the table is the spelling's value, not the usual pronunciation. The interim notes
 also had /q/ as a voiced fricative between vowels in speech [I]. No native /p v z/; loans adapt
 *p* → *b* and *v* → *f* [I].
 
 **Vowels.** Five qualities, each short or long (long written double), with a front/back
-(tongue-root) harmonic counterpart for each that the spelling does not show. Source: Orwin
-(1994) as tabulated in Wikipedia "Somali language", Vowels, read 9 December 2026 [V, secondary];
+(tongue-root) harmonic counterpart for each that the spelling does not show. Source: Wikipedia
+"Somali language", Vowels, read 9 December 2026 [V, secondary]: the five-vowel table there is
+cited to Orwin (1994), who adds an advanced-tongue-root (fronted) variant of each vowel; the
+"Somali monophthongs" table below carries no citation of its own in the article;
 other analyses differ (Saeed 1982: five vowels without the tongue-root distinction; Gabbard
 2010: six) [V, secondary, same section].
 
@@ -59,8 +63,10 @@ other analyses differ (Saeed 1982: five vowels without the tongue-root distincti
 | ⟨o⟩ ⟨oo⟩ | ɞ / ɞː | ɔ / ɔː |
 | ⟨u⟩ ⟨uu⟩ | ʉ / ʉː | u / uː |
 
-The column labels and symbols are the source's "Somali monophthongs" table; the phonetic
-detail of each series is not re-checked here [I].
+The column labels and symbols are the source's uncited "Somali monophthongs" table (front
+series = Orwin's advanced variants); the phonetic detail of each series is not re-checked here,
+and the article itself says the phonetic difference between the two series is unclear [V,
+secondary].
 Diphthongs: *ay, aw, ey, ow, oy* [V-doc: so.md].
 
 **Pitch.** Pitch is phonemic; whether Somali is a tone or a pitch-accent language is debated
@@ -88,7 +94,7 @@ vowel-initial word starts with an unwritten glottal onset [I] (review finding A4
 | *x* | [ħ] voiceless pharyngeal | read as ks (en) or h |
 | *q* | [q], [χ] in coda | read as k or as pinyin q |
 | *dh* | [ɖ], [ɽ] between vowels; r in much of the South | read as English th |
-| *kh* | [x] | merged with *x* or *h* |
+| *kh* | [x] by spelling; in speech often merged with *q* [V, secondary] | merged with *x* or *h* |
 | *sh* | [ʃ] | — |
 | *'* | [ʔ] | ignored; often missing in text (0.54% of FineWeb-2 tokens carry it [V computed]) |
 | *aa ee ii oo uu* | long vowels | written single in chat (*aya* for *ayaa* [V-att: FLEURS]) |
@@ -374,9 +380,10 @@ launch).
   *odhan*/*oran* (224 vs 175) in FineWeb-2 [V computed]. Map row: Between vowels the North keeps dh
   and much of the South says and writes r (yidhi or yiri, odhan or oran); both are understood and
   both spellings are accepted.
-- **Common errors:** No error specific to this concept was recorded by the author or the reviewers
-  (migration default): learners whose languages lack the feature hear it as noise and do not
-  reproduce it; the per-language hard contrasts are in `docs/curriculum/phonology/so.md` [I].
+- **Common errors:** No error specific to this concept was recorded by the author or the reviewers.
+  Likely traps (reviewer C, replacing a production-oriented migration default): treating *r*
+  spellings such as *yiri* as misspellings, although both are accepted; reading *dh* as English
+  *th* (`retroflex-dh`) [I].
 - **Minimal pairs:** Variant pairs, not minimal pairs: *yidhi*/*yiri* (1,550 / 2,765) and
   *odhan*/*oran* (224 / 175) in the FineWeb-2 test split [V computed].
 - **Scoring:** both accepted in speech and spelling at every level. Today only the transcript can be

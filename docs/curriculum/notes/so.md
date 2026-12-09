@@ -173,7 +173,9 @@ or [V-doc].
 - **Use:** the near-obligatory subject marker; the independent pronoun is extra.
 - **Pitfalls:** es, pt-BR, fr: treat the clitic as optional (pro-drop transfer the wrong way); en:
   write clitic and marker apart. Map contrast notes: es: pro-drop transfers well; the clitics are
-  like a second set of pronouns.
+  like a second set of pronouns. (Reviewer C: the map note concerns leaving out the independent
+  pronoun, which Somali also allows; the subject clitic itself stays near-obligatory, so the
+  error above still applies [I].)
 - **Teach and prove:** one slot at a time on a colour-coded "marker + clitic" tile; test fused forms
   by recall; mastery = right fused form in a free sentence frame. Word division below B1: a split
   form (*waa aan* for *waan*) is accepted and flagged, never failed (map grading note 2).
@@ -595,10 +597,11 @@ or [V-doc].
 - **Form:** the ~60 most frequent adjectives (big, small, good, new, long, hot). Each entry carries:
   plural reduplicated form where it exists; adjectival-verb negative.
 - **Use:** As the map describes it: The most frequent adjectives (big, small, good, new, long, hot).
-- **Pitfalls:** No word-specific error was recorded by the author or the reviewers; the category
-  traps apply (migration default): learning the noun without its article and so without its gender
-  (`noun-gender-so`), plurals that switch gender (`plural-gender-polarity`), single for double
-  vowels in spelling, and c/x/h confusions that change the word (`pharyngeals-c-x`) [I].
+- **Pitfalls:** No word-specific error was recorded by the author or the reviewers. Category traps for
+  adjectives (reviewer C, replacing a noun-only migration default): putting the adjective before
+  the noun (`adjective-after-noun`); using it as a predicate without the copula form
+  (`adjectival-verbs-yahay`); single for double vowels; c/x/h confusions that change the word
+  (`pharyngeals-c-x`) [I].
 - **Teach and prove:** opposites pairs; picture description. Mastery: vocabulary default (preamble):
   80% recall with the article on a review set plus 8/10 clip taps answered.
 - **Sources:** Map row source: CEFR; frequency list [V-doc: `docs/curriculum/so.md`, map row]. Saeed
@@ -610,10 +613,11 @@ or [V-doc].
   Each entry carries: root, past 3rd person, usual preverbal preposition, derivation family.
 - **Use:** As the map describes it: The most frequent verbs, learnt as the root (the singular
   command form).
-- **Pitfalls:** No word-specific error was recorded by the author or the reviewers; the category
-  traps apply (migration default): learning the noun without its article and so without its gender
-  (`noun-gender-so`), plurals that switch gender (`plural-gender-polarity`), single for double
-  vowels in spelling, and c/x/h confusions that change the word (`pharyngeals-c-x`) [I].
+- **Pitfalls:** No word-specific error was recorded by the author or the reviewers. Category traps for verbs
+  (reviewer C, replacing a noun-only migration default): citing a conjugated or infinitive form
+  instead of the root (the singular command form) as the word; learning the verb without its
+  usual preverbal preposition (`preverbal-prepositions`); single for double vowels in roots and
+  endings; c/x/h confusions that change the word (`pharyngeals-c-x`) [I].
 - **Teach and prove:** picture-action recall; mastery = present and past of 20 verbs.
 - **Sources:** Map row source: CEFR; frequency list [V-doc: `docs/curriculum/so.md`, map row]. Saeed
   (1999, 1993) and Orwin (1995) are cited from memory [I]; Somali forms in this entry are [I] unless
@@ -1099,7 +1103,7 @@ or [V-doc].
 - **Pitfalls:** en: stress instead of marker; focus on the verb (not possible with these). Map
   contrast notes: en: English marks focus with stress; Somali marks it with a word. Heritage
   speakers often overuse *waa* or drop markers; zh-Hans: Mandarin *shì … de* gives a useful parallel
-  for focus; fr: *c'est … qui* gives a useful parallel.  ---.
+  for focus; fr: *c'est … qui* gives a useful parallel.
 - **Teach and prove:** question-answer pairs; choose what is focused; mastery = right marker
   placement in free answers.
 - **Sources:** Map row source: Sae99 [I]; Somali language [V, secondary] [V-doc:
@@ -1342,7 +1346,7 @@ or [V-doc].
 ### `vowel-harmony-so`
 - **Form:** front vs back vowel quality across a word, unwritten. **Recognition only.**
 - **Use:** As the map describes it: Each vowel has a front and a back quality that harmonise across
-  a word, not shown in spelling; recognition only, never scored **Recognition only.**.
+  a word, not shown in spelling; recognition only, never scored.
 - **Pitfalls:** No error specific to this concept was recorded by the author or the reviewers
   (migration default): learners whose languages lack the feature hear it as noise and do not
   reproduce it; the per-language hard contrasts are in `docs/curriculum/phonology/so.md` [I].
@@ -1358,9 +1362,10 @@ or [V-doc].
   *odhan*/*oran* (224 vs 175) in FineWeb-2 [V computed].
 - **Use:** As the map describes it: Between vowels the North keeps dh and much of the South says and
   writes r (yidhi or yiri, odhan or oran); both are understood and both spellings are accepted.
-- **Pitfalls:** No error specific to this concept was recorded by the author or the reviewers
-  (migration default): learners whose languages lack the feature hear it as noise and do not
-  reproduce it; the per-language hard contrasts are in `docs/curriculum/phonology/so.md` [I].
+- **Pitfalls:** No error specific to this concept was recorded by the author or the reviewers. Likely traps
+  (reviewer C, replacing a production-oriented migration default): treating *r* spellings such as
+  *yiri* as misspellings, although both are accepted; reading *dh* as English *th*
+  (`retroflex-dh`) [I].
 - **Teach and prove:** recognition of both; Okiri's text uses *dh* (map policy). Scored how: both
   accepted in speech and spelling at every level. Mastery: pronunciation default (preamble): 8/10
   listen-and-choose plus the transcript-only check where scored.
@@ -1880,8 +1885,7 @@ or [V-doc].
 - **Form:** Northern (Hargeisa, Djibouti) vs Benaadir; Kenyan and Ethiopian Somali. **Recognition
   only.**
 - **Use:** As the map describes it: Recognising Northern (Hargeisa and Djibouti) and Benaadir
-  (Mogadishu) accents in the feed, and Somali spoken in Kenya and Ethiopia's Somali Region;
-  recognition only **Recognition only.**.
+  (Mogadishu) accents in the feed, and Somali spoken in Kenya and Ethiopia's Somali Region; recognition only.
 - **Pitfalls:** No error specific to this concept was recorded by the author or the reviewers
   (migration default): learners whose languages lack the feature hear it as noise and do not
   reproduce it; the per-language hard contrasts are in `docs/curriculum/phonology/so.md` [I].
@@ -2539,8 +2543,7 @@ or [V-doc].
 
 ### `clan-and-lineage-awareness`
 - **Form:** Scope as in the map row: Recognising lineage and clan references in news and
-  conversation, why asking someone's clan is sensitive, and why Okiri never asks; recognition only
-  **Recognition only.**.
+  conversation, why asking someone's clan is sensitive, and why Okiri never asks; recognition only.
 - **Use:** lineage references in news and talk. **Recognition only.** Register boundary: asking clan
   is sensitive; Kiri never asks; never produced.
 - **Pitfalls:** No form-specific error was recorded by the author or the reviewers; the category
@@ -2856,7 +2859,7 @@ or [V-doc].
 
 ### `strong-language-awareness`
 - **Form:** Scope as in the map row: Recognising insults, curses and taboo words and how strong they
-  are, and why learners should not use them; recognition only **Recognition only.**.
+  are, and why learners should not use them. **Recognition only.**
 - **Use:** insults, curses, taboo words and their force. **Recognition only.** Register boundary:
   learners are told not to use them; items never quote them as models.
 - **Pitfalls:** No form-specific error was recorded by the author or the reviewers; the category
@@ -2885,7 +2888,7 @@ or [V-doc].
 
 ### `religious-register-recognition`
 - **Form:** Scope as in the map row: Recognising the register of sermons, religious programmes and
-  quoted Arabic in news and speech, treated with respect; recognition only **Recognition only.**.
+  quoted Arabic in news and speech, treated with respect. **Recognition only.**
 - **Use:** sermons, religious programmes, quoted Arabic. **Recognition only.** Register boundary:
   treated with respect; never parodied.
 - **Pitfalls:** No form-specific error was recorded by the author or the reviewers; the category
@@ -2905,9 +2908,11 @@ or [V-doc].
 - **Form:** one alliterating sound through a whole poem, metre, poetic licence. **Recognition only**
   (needs the FE-21 recognition-only grammar exemption, map grading note 1).
 - **Use:** classical verse analysis.
-- **Pitfalls:** No concept-specific error was recorded by the author or the reviewers; the general
-  traps apply (migration default): leaving out the sentence marker or the subject clitic, the k/t
-  gender choice in suffixes, and single for double vowels in endings [I].
+- **Pitfalls:** No concept-specific error was recorded by the author or the reviewers. Likely traps for this
+  recognition concept (reviewer C, replacing a production-oriented migration default): looking
+  for end rhyme instead of alliteration on the first sound of words; not treating vowel-initial
+  words as alliterating with one another [I, from knowledge of Andrzejewski's descriptions;
+  verify].
 - **Teach and prove:** identify the alliterating sound and genre in cited public-domain or licensed
   texts. Mastery: recognition-only default (preamble): 7/10 comprehension or listen-and-choose,
   lesson or feed (FE-21 exemption).
@@ -2919,9 +2924,10 @@ or [V-doc].
 - **Form:** Benaadir grammar and vocabulary; Maay forms as a separate language. **Recognition only**
   (FE-21 exemption).
 - **Use:** understanding Southern speech.
-- **Pitfalls:** No concept-specific error was recorded by the author or the reviewers; the general
-  traps apply (migration default): leaving out the sentence marker or the subject clitic, the k/t
-  gender choice in suffixes, and single for double vowels in endings [I].
+- **Pitfalls:** No concept-specific error was recorded by the author or the reviewers. Likely traps for this
+  recognition concept (reviewer C, replacing a production-oriented migration default): taking
+  Maay forms for errors in Standard Somali or for a Southern accent (the map treats Maay as a
+  separate language); confusing Benaadir variants with Maay [I].
 - **Teach and prove:** recognition from labelled clips; never graded as error. Mastery:
   recognition-only default (preamble): 7/10 comprehension or listen-and-choose, lesson or feed
   (FE-21 exemption).
@@ -2987,8 +2993,7 @@ or [V-doc].
 - **Form:** Northern, Benaadir, Djibouti, Ethiopian Somali Region, Kenyan Somali, Somali of Maay
   speakers. **Recognition only.**
 - **Use:** As the map describes it: Following Northern, Benaadir, Djibouti, Ethiopian Somali Region
-  and Kenyan Somali accents, and Somali spoken by Maay speakers; recognition only **Recognition
-  only.**.
+  and Kenyan Somali accents, and Somali spoken by Maay speakers; recognition only.
 - **Pitfalls:** No error specific to this concept was recorded by the author or the reviewers
   (migration default): learners whose languages lack the feature hear it as noise and do not
   reproduce it; the per-language hard contrasts are in `docs/curriculum/phonology/so.md` [I].

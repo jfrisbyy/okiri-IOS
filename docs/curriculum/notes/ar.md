@@ -418,14 +418,14 @@ Say it before typing is proved.
 ### `script-dot-families`
 - **Form:** same base shape, different dots (ب ت ث ن ي; ج ح خ; د ذ; ر ز; س ش; ص ض; ط ظ; ع غ; ف ق).
 - **Use:** the map row: One base shape carries different letters by the number and place of dots (ب ت ث ن ي, ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ, ف ق); the main look-alike set for reading.
-- **Pitfalls:** miscounting dots (two against three) in ت/ث and ش/س (all); forgetting that ي loses its dots in some fonts at word end as ى (all); ف and ق confused in final form (all).
+- **Pitfalls:** miscounting dots (two against three) in ت/ث and ش/س (all); not knowing that Egyptian print often writes final ي without dots as ى, so a final ى can be -ii as well as -aa (all); ف and ق confused in final form (all).
 - **Teach and prove:** `confusable` cards; mastery = 90% across 30 mixed items. Mastery profile: S. Scoring: tap-to-place dots; pick the letter. Minimal-pair families: the nine families listed. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
 - **Sources:** Confusability sets (judgement) [V-doc `docs/curriculum/ar.md`, level table]; placement *(judgement)*; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
 ### `script-positional-forms`
 - **Form:** isolated, initial, medial, final shapes; large changes for ه ع غ ك ي.
 - **Use:** the map row: Each letter has isolated, initial, medial and final shapes; a few change a lot (ه ع غ ك ي), most only gain or lose a tail.
-- **Pitfalls:** not recognising medial ه and ع as the same letters (all); reading the final ي and ى as two letters (all); expecting space between letters of one word (all).
+- **Pitfalls:** not recognising medial ه and ع as the same letters (all); not recognising final ـي as the same letter as initial يـ (all); expecting space between letters of one word (all).
 - **Teach and prove:** build words from tiles that re-render joined [V-doc `languages/ar.md` §E.4]; mastery = 90% shape identification. Mastery profile: S. Scoring: match-the-shape and `build` items. Minimal-pair families: one letter across four positions in real words. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
 - **Sources:** Unicode Arabic shaping [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
@@ -439,14 +439,14 @@ Say it before typing is proved.
 ### `script-long-vowels`
 - **Form:** ا و ي as aa uu ii and as consonants w y; ى at word end; long aa is usually written with ا, and the dagger-alif words are the exception (`script-dagger-alif-and-wasla`).
 - **Use:** the map row: ا و ي as the long vowels aa, uu, ii, the same و and ي as the consonants w and y, and alif maqsura ى at the end of words; long aa is usually written with ا, and the frequent exceptions are taught in `script-dagger-alif-and-wasla`.
-- **Pitfalls:** reading و and ي as vowels when they are consonants w and y, or the reverse (all); reading ى as ii instead of aa at word end (all); treating every long aa as written with ا (all).
+- **Pitfalls:** reading و and ي as vowels when they are consonants w and y, or the reverse (all); reading MSA final ى as ii instead of aa (all; in Egyptian print a final ى often stands for -ii); treating every long aa as written with ا (all).
 - **Teach and prove:** sound-to-spelling items; mastery = long vowels written in dictation of 10 words. Mastery profile: S. Scoring: read-aloud transcript can catch wrong vowel quality only when it changes the word. Minimal-pair families: short/long pairs (`vowel-length`). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
 - **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
 ### `script-harakat`
 - **Form:** fatha, kasra, damma, sukun.
 - **Use:** the map row: Fatha, kasra and damma for short a, i and u, and sukun for no vowel; shown as a reading aid during the script track and faded with mastery.
-- **Pitfalls:** pronouncing sukun as a vowel (all); confusing kasra under a letter with a dot (all); stressing the word where the haraka sits (es, pt-BR, fr).
+- **Pitfalls:** pronouncing sukun as a vowel (all); confusing kasra under a letter with a dot (all); taking a haraka for a stress mark (es, pt-BR, whose written accents mark stress).
 - **Teach and prove:** full vocalisation in the script track, fading (map § Reading aids); mastery = 90% mark placement on 20 words. Mastery profile: S. Scoring: tap-to-place marks; reading vowelled words aloud. Minimal-pair families: one consonant skeleton read with different harakat. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
 - **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
@@ -474,7 +474,7 @@ Say it before typing is proved.
 ### `script-special-shapes`
 - **Form:** ة (-a, -it/-at in construct), ى (final alif), the obligatory لا ligature.
 - **Use:** the map row: ة (the feminine ending said -a, or -it before a following noun or suffix), ى at the end of a word, and the required ligature لا.
-- **Pitfalls:** reading ة as h or t everywhere instead of -a and -it/-at in construct (all); reading ى as ii (all); writing ل + ا without the لا ligature by hand (all).
+- **Pitfalls:** reading ة as h or t everywhere instead of -a and -it/-at in construct (all); reading MSA final ى as ii (all; Egyptian print often writes final -ii as ى); writing ل + ا without the لا ligature by hand (all).
 - **Teach and prove:** reading items; mastery = ة read correctly in isolation and construct in 9 of 10. Mastery profile: S. Scoring: recognition and reading of construct forms. Minimal-pair families: ة words alone and in idafa. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
 - **Sources:** Unicode Arabic shaping [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
@@ -488,7 +488,7 @@ Say it before typing is proved.
 ### `script-eastern-digits`
 - **Form:** ٠–٩ against 0–9; look-alikes ٥ (5) vs 0, ٠ (0) as a dot, ٦ vs 7 shapes.
 - **Use:** the map row: The digits ٠١٢٣٤٥٦٧٨٩, used in Egypt on prices, number plates, buses and forms alongside 0 to 9; numbers are read left to right.
-- **Pitfalls:** confusing ٥ (5) with 0 and ٠ (0) with a dot (all); confusing ٦ (6) and ٧ (7) and ٢ (2) and ٣ (3) by shape (all); reading multi-digit numbers right to left (all).
+- **Pitfalls:** confusing ٥ (5) with 0 and ٠ (0) with a dot (all); confusing the mirror shapes ٧ (7) and ٨ (8), and ٢ (2) with ٣ (3) (all); reading ٦ (6) as a Western 7 (all); reading multi-digit numbers right to left (all).
 - **Teach and prove:** match and dictation; mastery = 20 multi-digit numbers read. Mastery profile: S. Scoring: recognition and typing. Minimal-pair families: prices, plates, phone numbers. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
 - **Sources:** Unicode Arabic-Indic digits [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
@@ -537,7 +537,7 @@ Say it before typing is proved.
 ### `khaa-and-ghayn`
 - **Form:** خ vs ك, ح; غ vs ر, ق.
 - **Use:** the map row: The back fricatives خ (as in Scottish loch) and غ (a gargled r), against ك, ق and ر.
-- **Pitfalls:** خ said as k or h (en, zh-Hans); غ said as g or as the learner's r (en, es, pt-BR); fr learners use their uvular r for غ and then use غ for ر (positive transfer with a trap).
+- **Pitfalls:** خ said as k or h (en; zh-Hans pinyin h and es j, both [x], are close to خ: positive transfer); غ said as g or as the learner's r (en, pt-BR; es learners can start from the [ɣ] of g between vowels); fr learners use their uvular r for غ and then use غ for ر (positive transfer with a trap).
 - **Teach and prove:** es (j) and fr (r) speakers get positive-transfer hints; mastery = 85% discrimination. Mastery profile: P. Scoring: transcript, weak. Minimal-pair families: pairs by contrast. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
 - **Sources:** Watson 2002 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
@@ -819,7 +819,7 @@ Say it before typing is proved.
 ### `manner-adverbs-egy`
 - **Form:** bi- + noun for manner (bi-sur3a, bi-raa7a by label); a masculine singular adjective after the verb used as an adverb (kwayyis, gamiil); kida (like this) and izzaay (how); degree words awi (after the word it modifies) and giddan (more formal); MSA -an adverbs recognised in print only (produced at B2 in `msa-adverbial-accusatives`).
 - **Use:** saying how something is done and how much; awi is the everyday intensifier, giddan sounds more formal or written [I].
-- **Pitfalls:** awi placed before the adjective (en, es, fr, pt-BR put "very" first); the adverbial adjective made to agree with the subject (all); MSA -an forms used in speech (learners from MSA courses); hi and zh-Hans learners look for a dedicated adverb suffix.
+- **Pitfalls:** awi placed before the adjective (en, es, fr, pt-BR put "very" first); the adverbial adjective made to agree with the subject (all); MSA -an forms used in speech (learners from MSA courses); zh-Hans learners look for an equivalent of the adverb marker 地; hi learners can map bi- + noun onto noun + से (positive transfer) [I].
 - **Teach and prove:** choose-the-form (bi- + noun against adjective), transform an adjective into bi- + noun where both exist, Say it describing how someone does something; mastery = recognition and recall on two different days plus one productive use with awi after the word. Mastery profile: G.
 - **Sources:** Abdel-Massih et al. (adverbials) [I]; Ryding 2005 (MSA adverbial accusative) [I]; written in the migration (9 Dec 2026), not seen by the two reviewers [V-doc `docs/curriculum/reviews/ar.md`, Post-review changes].
 
@@ -1120,9 +1120,9 @@ Say it before typing is proved.
 - **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
 ### `past-perfect-kaan-egy`
-- **Form:** كان (inflected) + perfect verb (had done); كان (inflected) + active participle (had gone, had already eaten: a state resulting from an earlier event); often with lissa (had just) or khalaaS (had already); MSA kaana qad + perfect recognised in print.
+- **Form:** كان (inflected) + perfect verb (had done); كان (inflected) + active participle (had already eaten: a state resulting from an earlier event; with motion verbs such as raayi7 the participle after kaan usually means was going, not had gone); often with lissa (had just) or khalaaS (had already); MSA kaana qad + perfect recognised in print.
 - **Use:** an event before a past reference point in stories and explanations; kaan + participle is the usual Cairene way to state a resulting state in the past [I].
-- **Pitfalls:** a plain perfect where the order of events matters (all; accepted in speech when context makes the order clear, so graded only in order-of-events items); kaan left uninflected (all); en, es, fr, pt-BR learners look for an auxiliary have; kaan + bi- imperfect (used to) taken for the past perfect (all).
+- **Pitfalls:** a plain perfect where the order of events matters (all; accepted in speech when context makes the order clear, so graded only in order-of-events items); kaan left uninflected (all); en, es, fr, pt-BR learners look for an auxiliary have; kaan + bi- imperfect (used to) taken for the past perfect (all); kaan + a motion-verb participle (kaan raayi7) read as had gone (all).
 - **Teach and prove:** timeline items (which happened first), choose kaan + perfect against kaan + bi- imperfect, transform in a story frame by label, Say it retelling; mastery = recognition and recall on two different days, order-of-events items 8 of 10, plus one productive use. Mastery profile: G.
 - **Sources:** Abdel-Massih et al. [I]; Woidich 2006 [I]; Ryding 2005 (kaana qad) [I]; written in the migration (9 Dec 2026), not seen by the two reviewers [V-doc `docs/curriculum/reviews/ar.md`, Post-review changes].
 
@@ -1169,7 +1169,7 @@ Say it before typing is proved.
 - **Sources:** Frequency list on news text (docs/languages/ar.md §2) [V-doc `docs/curriculum/ar.md`, level table]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
 ### `confusable-verbs-egy`
-- **Form:** about 15 verbs in four sets, by label: gaab / khad / wadda (bring, take, take someone or something somewhere); saab / mishi / khalla (leave something, leave a place, let or leave behind); 2aal / itkallim / 7aka (say, speak, tell); shaaf / baSS (see, look); each with both stems and the MSA pair on tap; frequency band: Egyptian list ranks 1–2,500 (`docs/curriculum/frequency/ar.md`, Targets and bands).
+- **Form:** eleven verbs in four sets, by label: gaab / khad / wadda (bring, take, take someone or something somewhere); saab / mishi / khalla (leave something, leave a place, let or leave behind); 2aal / itkallim / 7aka (say, speak, tell); shaaf / baSS (see, look); each with both stems and the MSA pair on tap; frequency band: Egyptian list ranks 1–2,500 (`docs/curriculum/frequency/ar.md`, Targets and bands).
 - **Use:** errands, directions and telling what happened; the verb depends on direction (towards or away from the speaker) and on what is left behind [I].
 - **Pitfalls:** one verb for bring and take (en, es, fr, pt-BR split bring and take but have no wadda; zh-Hans 带 covers several); khalla read only as "let" (all); mishi used for leaving a thing (all); MSA verbs used in Egyptian speech (learners from MSA courses).
 - **Teach and prove:** choose-the-verb in a scene by direction; picture items; typed fill-blank once `script-keyboard-input` is proved; Say it in errand scenes; mastery = the four sets recalled correctly on two different days and one productive use per set. Mastery profile: V.
@@ -1355,7 +1355,7 @@ Say it before typing is proved.
 ### `future-perfect-yikuun`
 - **Form:** ha- + yikuun (inflected) + perfect verb or active participle; MSA sa-yakuunu (inflected) + qad + perfect, recognised in print and produced in formal writing.
 - **Use:** will have done by a future point, and confident inference about the past (must have done), which is the more frequent use in speech [I]; the MSA form in news and formal writing.
-- **Pitfalls:** a plain ha- + imperfect where anteriority matters (all); yikuun left uninflected (all); the inference use read as a future (en, zh-Hans); es and pt-BR use their future perfect the same double way, so positive transfer is possible.
+- **Pitfalls:** a plain ha- + imperfect where anteriority matters (all); yikuun left uninflected (all); the inference use read as a future (en, zh-Hans); es, fr and pt use their future perfect the same double way (will have done; must have done), so positive transfer is possible, though the conjectural use is rarer in spoken pt-BR [I].
 - **Teach and prove:** choose between ha- + imperfect and ha-yikuun + perfect in timeline items; recognise MSA sa-yakuunu qad in news; Say it guessing why someone is late; mastery = recognition and recall on two different days plus one productive use. Mastery profile: G.
 - **Sources:** Abdel-Massih et al. [I]; Ryding 2005 [I]; written in the migration (9 Dec 2026), not seen by the two reviewers [V-doc `docs/curriculum/reviews/ar.md`, Post-review changes].
 

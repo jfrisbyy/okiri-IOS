@@ -155,7 +155,7 @@ asks them for recall and they cannot be mastered.
 *A1 · vocabulary*
 - **Form:** Scope: 一 to 十, 百, 千, 万 and a handful of pictographic characters (人, 口, 大, 小, 中), each met inside a real word or price. Size and band: about 20 characters; all in the top 300 of the character list (`frequency/zh.md`, Targets and bands). Each entry carries: character, pinyin with tone, stroke count and order data, the word(s) it appears in, traditional form (identical for these).
 - **Use:** The numbers one to ten, hundred, thousand and ten thousand as they appear on prices and signs, plus a handful of picture-like characters met in real words (map description; can-dos ['cando.a1.reading', 'cando.a1.writing', 'cando.a1.mediation']).
-- **Pitfalls:** 二 against 两 when a number is read before a measure word or price; 千 and 干 and 十 and 千 confused in fast reading; financial numerals on receipts (壹, 贰) are a separate set, recognised only; heritage learners may know 萬 rather than 万. [I]
+- **Pitfalls:** 二 against 两 when a number is read before a measure word or price; 千/干 and 十/千 confused in fast reading; financial numerals on receipts (壹, 贰) are a separate set, recognised only; heritage learners may know 萬 rather than 万. [I]
 - **Teach and prove:** tracing then free writing as practice (map § Finger tracing [V-doc]), never as proof (review B2); recognition on prices and signs. Mastery: reads prices in characters and digits (recognition) and types or picks the pinyin of each character (recall), on two days. Profile: C.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: HSK3 C-L1 [V]; frequency (§ Character plan) [M]; changed at review: `docs/curriculum/reviews/zh.md` [V-doc]; bands from `docs/curriculum/frequency/zh.md` [V-doc]; word choices and traps are the writer's knowledge [I].
 
@@ -475,7 +475,7 @@ asks them for recall and they cannot be mastered.
 *A1 · vocabulary*
 - **Form:** Scope: the high-frequency core for people, objects and daily life, taken from the word list (`frequency/zh.md`) after closed classes (particles, pronouns, numbers, MWs) are pinned to grammar. Size and band: part of the ~600-word A1 target; word ranks 1–600 (`frequency/zh.md`, Targets and bands). Each entry carries: characters, pinyin, tone, MW for nouns, traditional form, gloss, HSK level, frequency band.
 - **Use:** Core high-frequency words for people, objects and daily life, from the spoken frequency list (map description; can-dos ['cando.a1.vocabulary']).
-- **Pitfalls:** Tone learned loosely, so 买 mǎi and 卖 mài merge; nouns learned without their measure word; 知道 (a fact) against 认识 (a person or place): en speakers use one verb, es, fr and pt-BR transfer saber/savoir against conocer/connaître positively; 东西 'thing' with its neutral second syllable. [I]
+- **Pitfalls:** Tone learned loosely, so 买 mǎi and 卖 mài merge; nouns learned without their measure word; 知道 (a fact) against 认识 (a person or place): en speakers use one verb, es, fr and pt-BR transfer saber/savoir/saber against conocer/connaître/conhecer positively; 东西 'thing' with its neutral second syllable. [I]
 - **Teach and prove:** tap-to-learn in captions plus review; recognition then recall in context. Mastery: per-word spaced-review state. Profile: V.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: CEFR (shared id); frequency list (§ Vocabulary targets); bands from `docs/curriculum/frequency/zh.md` [V-doc]; word choices and traps are the writer's knowledge [I].
 
@@ -499,7 +499,7 @@ asks them for recall and they cannot be mastered.
 *A1 · vocabulary*
 - **Form:** Scope: staples, common dishes, drinks, restaurant and delivery words. Size and band: ~50 words; mostly top 2,000. Each entry carries: MW (碗, 杯, 份, 个), whether it is a menu (written) or spoken word.
 - **Use:** Common dishes, drinks, staple foods and restaurant words (map description; can-dos ['cando.a1.vocabulary']).
-- **Pitfalls:** 喝 for soup (喝汤) where en and Romance speakers expect 'eat'; 饭 is both cooked rice and a meal; measure words 碗, 杯, 瓶, 份 swapped; 吃 used for medicine where 吃药 is in fact right (a reverse over-correction). [I]
+- **Pitfalls:** 喝 for soup (喝汤) where en and fr speakers expect 'eat' (es and pt-BR tomar is closer); 饭 is both cooked rice and a meal; measure words 碗, 杯, 瓶, 份 swapped; 吃药 (take medicine) avoided as odd and replaced by a translated 'take' verb, though 吃药 is the everyday form. [I]
 - **Teach and prove:** menu reading with pinyin fading; ordering tasks. Mastery: orders a meal with the right MWs. Profile: V.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: HSK3 W-L1 [V]; bands from `docs/curriculum/frequency/zh.md` [V-doc]; word choices and traps are the writer's knowledge [I].
 
@@ -515,7 +515,7 @@ asks them for recall and they cannot be mastered.
 *A1 · vocabulary*
 - **Form:** Scope: 红, 黄, 蓝, 绿, 白, 黑 and others, with and without 色; 的 when modifying (红色的). Size and band: ~12 words. Each entry carries: form with 色 and without; cultural note on red and white (festive and funeral) for `festivals-and-zodiac-vocab`.
 - **Use:** Colour words with 色, and as plain adjectives (map description; can-dos ['cando.a1.vocabulary']).
-- **Pitfalls:** 的 left out after a colour used as a modifier (红色的); 青 spanning green, blue and black in set words; 黄色 can mean 'smutty' in some contexts (recognised only, never taught as the main sense); 红 has positive, festive connotations unlike some other languages' 'red'. [I]
+- **Pitfalls:** 的 left out when a colour word is the predicate after 是 (是 + 红色的); 青 spanning green, blue and black in set words; 黄色 can mean 'smutty' in some contexts (recognised only, never taught as the main sense); 红 has positive, festive connotations unlike some other languages' 'red'. [I]
 - **Teach and prove:** picture matching; description. Mastery: colour as predicate (很红) and as modifier (红色的). Profile: V.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: HSK3 W-L2 [I]; bands from `docs/curriculum/frequency/zh.md` [V-doc]; word choices and traps are the writer's knowledge [I].
 
@@ -539,7 +539,7 @@ asks them for recall and they cannot be mastered.
 *A1 · vocabulary*
 - **Form:** Scope: 冷, 热, 下雨, 下雪, 刮风, 晴, 阴, temperatures in 度. Size and band: ~20 words. Each entry carries: whether it is an adjective or verb-object word (下雨 takes 了 for "it started").
 - **Use:** Weather, seasons and temperature (map description; can-dos ['cando.a1.vocabulary']).
-- **Pitfalls:** 下雨 and 下雪 are verb-object, with no bare 'rain' verb; 零下 for below zero; temperatures in 度 with the number first; 天气 against 天 (day, sky); 晴 and 阴 read as adjectives needing 很 in description. [I]
+- **Pitfalls:** 下雨 and 下雪 are verb-object, with no bare 'rain' verb; 零下 for below zero; temperatures in 度 with the number first; 天气 against 天 (day, sky); 晴 and 阴 used like ordinary adjectives with 很, where 晴天/阴天 and 天晴了 are the usual forms. [I]
 - **Teach and prove:** forecast cards (written 晴/阴, spoken equivalents). Mastery: reads an app forecast. Profile: V.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: HSK3 W-L1 [I]; bands from `docs/curriculum/frequency/zh.md` [V-doc]; word choices and traps are the writer's knowledge [I].
 
@@ -547,7 +547,7 @@ asks them for recall and they cannot be mastered.
 *A1 · vocabulary*
 - **Form:** Scope: shops, supermarket, metro, hospital, bank, toilet and their signs. Size and band: ~35 words. Each entry carries: sign form (often written-style: 出口, 入口, 洗手间), spoken form.
 - **Use:** Shops, the supermarket, the metro, the hospital and their signs (map description; can-dos ['cando.a1.vocabulary', 'cando.a1.reading']).
-- **Pitfalls:** Common nouns after 在 need a localizer, proper place names do not (`localizers-shang-li`); 厕所 against 洗手间 register; 出口 and 入口 confused on signs; 银行 háng (not xíng) as a polyphone. [I]
+- **Pitfalls:** Most common nouns after 在 need a localizer, while proper place names and place-type nouns (学校, 银行) do not (`localizers-shang-li`); 厕所 against 洗手间 register; 出口 and 入口 confused on signs; 银行 háng (not xíng) as a polyphone. [I]
 - **Teach and prove:** sign reading without pinyin from the gate; asking where with 在哪儿. Mastery: reads ten common signs. Profile: V.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: HSK3 W-L1/L2 [I]; bands from `docs/curriculum/frequency/zh.md` [V-doc]; word choices and traps are the writer's knowledge [I].
 
@@ -563,7 +563,7 @@ asks them for recall and they cannot be mastered.
 *A1 · vocabulary*
 - **Form:** Scope: common jobs and workplaces. Size and band: ~25 words. Each entry carries: MW (位 polite, 个 neutral), title use (王老师, 李医生).
 - **Use:** Common jobs and workplaces (map description; can-dos ['cando.a1.vocabulary']).
-- **Pitfalls:** An article-like 一个 added in 是 + job; 当 and 做 (work as) confused; job titles used as address terms (老师, 医生) not recognised as polite. [I]
+- **Pitfalls:** en speakers add 一个 in 是 + job by analogy with 'a' (grammatical and common in speech, but bare 是 + job is the neutral form; es, fr and pt-BR use no article here either); 当 and 做 (work as) confused; job titles used as address terms (老师, 医生) not recognised as polite. [I]
 - **Teach and prove:** self-introduction; 做什么工作 frame recognised. Mastery: states own job and asks another's. Profile: V.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: HSK3 W-L1 [I]; bands from `docs/curriculum/frequency/zh.md` [V-doc]; word choices and traps are the writer's knowledge [I].
 
@@ -595,7 +595,7 @@ asks them for recall and they cannot be mastered.
 *A1 · phrasing*
 - **Form:** Frames by label: 叫 + name; 是 + nationality/job; 住在 + place; 认识 + 你/您 + 很高兴 or 很高兴认识 + 你/您 as a set greeting frame (ruled a formula in the review, A15/B10).
 - **Use:** first meeting: name (family name first), nationality, job, city; nice-to-meet-you formulas. Register boundary: 您 and 贵姓 for formal contexts (B1 `formal-register`); casual among peers.
-- **Pitfalls:** Given name said first (Chinese order is family name first); 是 + nationality with an article-like 一个; the greeting frame 认识 + 你/您 + 很高兴 reordered; 您 not used with an older person. [I]
+- **Pitfalls:** Given name said first (Chinese order is family name first); 是 + nationality with an article-like 一个 from en (grammatical, but bare 是 + nationality is the neutral self-introduction); the greeting frame 认识 + 你/您 + 很高兴 reordered; 您 not used with an older person. [I]
 - **Teach and prove:** guided self-introduction recorded; recognition of others' introductions. Mastery: name, nationality or job, and city given with the right frames in a typed or spoken introduction (all 4 parts) on two days, and the greeting frame chosen in recognition (review B3). Profile: F.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: CEFR (shared id); changed at review: `docs/curriculum/reviews/zh.md` [V-doc]; situations and frames are the writer's knowledge, not checked against a corpus [I].
 
@@ -603,7 +603,7 @@ asks them for recall and they cannot be mastered.
 *A1 · phrasing*
 - **Form:** Frames by label: 喜欢 + V-O; 好 + V (good to V) compounds.
 - **Use:** saying what one likes; 喜欢 + N/V, 不喜欢, 爱, 好吃/好看/好玩. Register boundary: 爱 is strong in some contexts; 讨厌 strong dislike, use with care.
-- **Pitfalls:** 喜欢 + V-O verb left without its object (喜欢吃 needs 饭 or a food); 很 left off before 喜欢 in description; 好吃 and 好看 split into two words. [I]
+- **Pitfalls:** a verb-object word cut to its verb after 喜欢 (喜欢唱 for 喜欢唱歌, 喜欢跳 for 喜欢跳舞); 好吃 and 好看 split into two words. [I]
 - **Teach and prove:** preference surveys; reactions to feed items. Mastery: states three likes and dislikes with reasons at A2. Profile: F.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: CEFR (shared id); situations and frames are the writer's knowledge, not checked against a corpus [I].
 
@@ -903,7 +903,7 @@ asks them for recall and they cannot be mastered.
 *A2 · vocabulary*
 - **Form:** Scope: hobbies, sports (打/踢 verbs), karaoke, games, films, streaming. Size and band: ~60 words. Each entry carries: the verb that goes with each sport or activity (打篮球, 踢足球, 唱K).
 - **Use:** Hobbies, sports, karaoke, games and films (map description; can-dos ['cando.a2.vocabulary']).
-- **Pitfalls:** 打 (ball games played by hand, cards), 踢 (football) and 玩 swapped; 弹 for keyboard and string instruments, 拉 for bowed ones; 看电影 against 看电视 measure words. [I]
+- **Pitfalls:** 打 (ball games played by hand, cards), 踢 (football) and 玩 swapped; 弹 for keyboard and string instruments, 拉 for bowed ones; measure words for films (部) and episodes (集) unknown. [I]
 - **Teach and prove:** verb–activity matching. Mastery: correct verb in 8 of 10. Profile: V.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: CEFR (shared id); bands from `docs/curriculum/frequency/zh.md` [V-doc]; word choices and traps are the writer's knowledge [I].
 
@@ -919,7 +919,7 @@ asks them for recall and they cannot be mastered.
 *A2 · vocabulary*
 - **Form:** Scope: emotion words; 觉得 for opinions. Size and band: ~40 words. Each entry carries: whether it is an adjective (高兴) or a verb (担心) and its degree adverb options.
 - **Use:** Emotion words and 觉得 for opinions (map description; can-dos ['cando.a2.vocabulary']).
-- **Pitfalls:** 觉得 (feel, think) against 认为 (more formal); 高兴 against 快乐 (快乐 in set greetings); 很 + psychological verbs (很喜欢) under-used; 生气 as a verb taking 对 + person. [I]
+- **Pitfalls:** 觉得 (feel, think) against 认为 (more formal); 高兴 against 快乐 (快乐 in set greetings); 很 + psychological verbs (很喜欢) under-used; 生气 given a direct object where 对 + person + 生气 or 生 + person + 的气 is used. [I]
 - **Teach and prove:** reaction tasks to clips. Mastery: names own feelings with degree. Profile: V.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: CEFR (shared id); bands from `docs/curriculum/frequency/zh.md` [V-doc]; word choices and traps are the writer's knowledge [I].
 
@@ -943,7 +943,7 @@ asks them for recall and they cannot be mastered.
 *A2 · vocabulary*
 - **Form:** Scope: 万 and 亿 counting; reading large numbers in prices, salaries, populations, view counts (1.2万 on screens). Size and band: ~10 items. Each entry carries: digit grouping by four (Chinese) against three (English); 零 for internal zeros (一百零五, 两千零一); 两百 or 二百, and 两 usual before 千 and 万 (review A12) [I].
 - **Use:** Counting in ten-thousands (万) and hundred-millions (亿), as in prices, salaries, populations and views; 零 for internal zeros, and 两 or 二 before 百, 两 before 千 and 万 (map description; can-dos ['cando.a2.vocabulary', 'cando.a2.mediation']).
-- **Pitfalls:** Grouping by four digits: en, es, fr, pt-BR and hi group by three, so 100,000 is said as 'hundred thousand' instead of 十万; 两万 against 二万; 1.2万 on screens misread; 亿 (10^8) confused with 'billion'. [I]
+- **Pitfalls:** Grouping by four digits: en, es, fr and pt-BR group by three, so 100,000 is said as 'hundred thousand' instead of 十万 (hi groups by lakh and crore, another mismatch); 两万 against 二万; 1.2万 on screens misread; 亿 (10^8) confused with 'billion'. [I]
 - **Teach and prove:** conversion items between digit strings and spoken forms. Mastery: 9 of 10 conversions. Profile: V.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: HSK3 G-L2 千, 万, 亿; G-L1 零 [V]; changed at review: `docs/curriculum/reviews/zh.md` [V-doc]; bands from `docs/curriculum/frequency/zh.md` [V-doc]; word choices and traps are the writer's knowledge [I].
 
@@ -1015,7 +1015,7 @@ asks them for recall and they cannot be mastered.
 *A2 · phrasing*
 - **Form:** Frames by label: 然后 (also a filler), 所以, 但是, 可是, 而且, 不过 at sentence start.
 - **Use:** linking sentences in speech and short writing. Register boundary: 而且 neutral; 并且 more written.
-- **Pitfalls:** 和 used to join clauses (it joins nouns); 但是 and 可是 doubled with 虽然 wrongly; 然后 over-used as a filler in writing. [I]
+- **Pitfalls:** 和 used to join clauses (it joins nouns); 但是/可是 left out after 虽然 (en speakers avoid 'although… but'; Chinese pairs them, `concession-and-opposition`); 然后 over-used as a filler in writing. [I]
 - **Teach and prove:** sentence-joining; spoken narration. Mastery: three different connectors in a short message. Profile: F.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: CEFR (shared id); situations and frames are the writer's knowledge, not checked against a corpus [I].
 
@@ -1379,7 +1379,7 @@ asks them for recall and they cannot be mastered.
 *B1 · vocabulary*
 - **Form:** Scope: traditional forms of known characters via regular simplification patterns (言/讠, 門/门, 貝/贝, 車/车) and the irregular ones. Size and band: the 1,200 known characters' traditional forms; recognition only. Each entry carries: pair, pattern, one-to-many mapping flags (發/髮 → 发).
 - **Use:** Recognising the traditional forms of known characters through the regular simplification patterns, for Taiwan and Hong Kong captions; recognition only (map description; can-dos ['cando.b1.reading']).
-- **Pitfalls:** One simplified character for several traditional ones (发: 發/髮; 后: 後/后; 干: 乾/幹/干), so conversion is not one-to-one; irregular simplifications (书/書, 门/門) not derivable by rule. [I]
+- **Pitfalls:** One simplified character for several traditional ones (发: 發/髮; 后: 後/后; 干: 乾/幹/干), so conversion is not one-to-one; irregular simplifications (书/書, 头/頭) not derivable by rule. [I]
 - **Teach and prove:** matching and reading Taiwan or Hong Kong captions slowly. Mastery: recognises 80% of known characters in traditional form. Profile: RO (recognition-only, productive = false).
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: OpenCC conversion tables [I]; bands from `docs/curriculum/frequency/zh.md` [V-doc]; word choices and traps are the writer's knowledge [I].
 
@@ -1443,7 +1443,7 @@ asks them for recall and they cannot be mastered.
 *B1 · phrasing*
 - **Form:** Frames by label: 有个问题; 麻烦你; 能不能; unmarked or 被 passives for what went wrong.
 - **Use:** delivery, landlord or service problems; firm but face-saving. Register boundary: escalating politely; anger is rarely shown directly.
-- **Pitfalls:** Too direct for the situation (face); 被 overused for every problem where an unmarked passive is natural; 麻烦你 not used to soften. [I]
+- **Pitfalls:** Too direct for the situation (face); 被 put on every passive meaning where a notional passive with no marker is natural (`bei-passive`); 麻烦你 not used to soften. [I]
 - **Teach and prove:** customer-service role-play. Mastery: problem, request, resolution. Profile: F.
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: CEFR (shared id); situations and frames are the writer's knowledge, not checked against a corpus [I].
 

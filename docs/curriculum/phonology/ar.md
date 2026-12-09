@@ -195,14 +195,14 @@ when it turns the word into another word. **Minimal pairs** are labels or single
 
 ### `script-dot-families`
 - **Target:** (A1, Script track) One base shape carries different letters by the number and place of dots (ب ت ث ن ي, ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ, ف ق); the main look-alike set for reading. Contrast to learn: same base shape, different dots (ب ت ث ن ي; ج ح خ; د ذ; ر ز; س ش; ص ض; ط ظ; ع غ; ف ق).
-- **Common errors:** miscounting dots (two against three) in ت/ث and ش/س (all); forgetting that ي loses its dots in some fonts at word end as ى (all); ف and ق confused in final form (all). [I]
+- **Common errors:** miscounting dots (two against three) in ت/ث and ش/س (all); not knowing that Egyptian print often writes final ي without dots as ى, so a final ى can be -ii as well as -aa (all); ف and ق confused in final form (all). [I]
 - **Minimal pairs:** the nine families listed. Example forms in the map row: ب ت ث ن ي [I]. All [I].
 - **Scoring:** tap-to-place dots; pick the letter. Teaching and mastery: `confusable` cards; mastery = 90% across 30 mixed items. Mastery profile: S.
 - **Sources:** Confusability sets (judgement) [V-doc `docs/curriculum/ar.md`, level table]; old notes §2 and §3 [V-doc `docs/curriculum/notes/ar.md`, interim version]; statements [I] unless tagged.
 
 ### `script-positional-forms`
 - **Target:** (A1, Script track) Each letter has isolated, initial, medial and final shapes; a few change a lot (ه ع غ ك ي), most only gain or lose a tail. Contrast to learn: isolated, initial, medial, final shapes; large changes for ه ع غ ك ي.
-- **Common errors:** not recognising medial ه and ع as the same letters (all); reading the final ي and ى as two letters (all); expecting space between letters of one word (all). [I]
+- **Common errors:** not recognising medial ه and ع as the same letters (all); not recognising final ـي as the same letter as initial يـ (all); expecting space between letters of one word (all). [I]
 - **Minimal pairs:** one letter across four positions in real words. Example forms in the map row: ع عـ ـعـ ـع [I]. All [I].
 - **Scoring:** match-the-shape and `build` items. Teaching and mastery: build words from tiles that re-render joined [V-doc `languages/ar.md` §E.4]; mastery = 90% shape identification. Mastery profile: S.
 - **Sources:** Unicode Arabic shaping [I]; old notes §2 and §3 [V-doc `docs/curriculum/notes/ar.md`, interim version]; statements [I] unless tagged.
@@ -216,14 +216,14 @@ when it turns the word into another word. **Minimal pairs** are labels or single
 
 ### `script-long-vowels`
 - **Target:** (A1, Script track) ا و ي as the long vowels aa, uu, ii, the same و and ي as the consonants w and y, and alif maqsura ى at the end of words; long aa is usually written with ا, and the frequent exceptions are taught in `script-dagger-alif-and-wasla`. Contrast to learn: ا و ي as aa uu ii and as consonants w y; ى at word end; long aa is usually written with ا, and the dagger-alif words are the exception (`script-dagger-alif-and-wasla`).
-- **Common errors:** reading و and ي as vowels when they are consonants w and y, or the reverse (all); reading ى as ii instead of aa at word end (all); treating every long aa as written with ا (all). [I]
+- **Common errors:** reading و and ي as vowels when they are consonants w and y, or the reverse (all); reading MSA final ى as ii instead of aa (all; in Egyptian print a final ى often stands for -ii); treating every long aa as written with ا (all). [I]
 - **Minimal pairs:** short/long pairs (`vowel-length`). Example forms in the map row: باب، نور، دين [I]. All [I].
 - **Scoring:** read-aloud transcript can catch wrong vowel quality only when it changes the word. Teaching and mastery: sound-to-spelling items; mastery = long vowels written in dictation of 10 words. Mastery profile: S.
 - **Sources:** Ryding 2005 [I]; old notes §2 and §3 [V-doc `docs/curriculum/notes/ar.md`, interim version]; statements [I] unless tagged.
 
 ### `script-harakat`
 - **Target:** (A1, Script track) Fatha, kasra and damma for short a, i and u, and sukun for no vowel; shown as a reading aid during the script track and faded with mastery. Contrast to learn: fatha, kasra, damma, sukun.
-- **Common errors:** pronouncing sukun as a vowel (all); confusing kasra under a letter with a dot (all); stressing the word where the haraka sits (es, pt-BR, fr). [I]
+- **Common errors:** pronouncing sukun as a vowel (all); confusing kasra under a letter with a dot (all); taking a haraka for a stress mark (es, pt-BR, whose written accents mark stress). [I]
 - **Minimal pairs:** one consonant skeleton read with different harakat. Example forms in the map row: كَتَب، كِتاب [I]. All [I].
 - **Scoring:** tap-to-place marks; reading vowelled words aloud. Teaching and mastery: full vocalisation in the script track, fading (map § Reading aids); mastery = 90% mark placement on 20 words. Mastery profile: S.
 - **Sources:** Ryding 2005 [I]; old notes §2 and §3 [V-doc `docs/curriculum/notes/ar.md`, interim version]; statements [I] unless tagged.
@@ -251,7 +251,7 @@ when it turns the word into another word. **Minimal pairs** are labels or single
 
 ### `script-special-shapes`
 - **Target:** (A1, Script track) ة (the feminine ending said -a, or -it before a following noun or suffix), ى at the end of a word, and the required ligature لا. Contrast to learn: ة (-a, -it/-at in construct), ى (final alif), the obligatory لا ligature.
-- **Common errors:** reading ة as h or t everywhere instead of -a and -it/-at in construct (all); reading ى as ii (all); writing ل + ا without the لا ligature by hand (all). [I]
+- **Common errors:** reading ة as h or t everywhere instead of -a and -it/-at in construct (all); reading MSA final ى as ii (all; Egyptian print often writes final -ii as ى); writing ل + ا without the لا ligature by hand (all). [I]
 - **Minimal pairs:** ة words alone and in idafa. Example forms in the map row: مدرسة، على، لا [I]. All [I].
 - **Scoring:** recognition and reading of construct forms. Teaching and mastery: reading items; mastery = ة read correctly in isolation and construct in 9 of 10. Mastery profile: S.
 - **Sources:** Unicode Arabic shaping [I]; old notes §2 and §3 [V-doc `docs/curriculum/notes/ar.md`, interim version]; statements [I] unless tagged.
@@ -265,7 +265,7 @@ when it turns the word into another word. **Minimal pairs** are labels or single
 
 ### `script-eastern-digits`
 - **Target:** (A1, Script track) The digits ٠١٢٣٤٥٦٧٨٩, used in Egypt on prices, number plates, buses and forms alongside 0 to 9; numbers are read left to right. Contrast to learn: ٠–٩ against 0–9; look-alikes ٥ (5) vs 0, ٠ (0) as a dot, ٦ vs 7 shapes.
-- **Common errors:** confusing ٥ (5) with 0 and ٠ (0) with a dot (all); confusing ٦ (6) and ٧ (7) and ٢ (2) and ٣ (3) by shape (all); reading multi-digit numbers right to left (all). [I]
+- **Common errors:** confusing ٥ (5) with 0 and ٠ (0) with a dot (all); confusing the mirror shapes ٧ (7) and ٨ (8), and ٢ (2) with ٣ (3) (all); reading ٦ (6) as a Western 7 (all); reading multi-digit numbers right to left (all). [I]
 - **Minimal pairs:** prices, plates, phone numbers. Example forms in the map row: ٢٥ = 25 [I]. All [I].
 - **Scoring:** recognition and typing. Teaching and mastery: match and dictation; mastery = 20 multi-digit numbers read. Mastery profile: S.
 - **Sources:** Unicode Arabic-Indic digits [I]; old notes §2 and §3 [V-doc `docs/curriculum/notes/ar.md`, interim version]; statements [I] unless tagged.
@@ -314,7 +314,7 @@ when it turns the word into another word. **Minimal pairs** are labels or single
 
 ### `khaa-and-ghayn`
 - **Target:** (A1, Both track) The back fricatives خ (as in Scottish loch) and غ (a gargled r), against ك, ق and ر. Contrast to learn: خ vs ك, ح; غ vs ر, ق.
-- **Common errors:** خ said as k or h (en, zh-Hans); غ said as g or as the learner's r (en, es, pt-BR); fr learners use their uvular r for غ and then use غ for ر (positive transfer with a trap). [I]
+- **Common errors:** خ said as k or h (en; zh-Hans pinyin h and es j, both [x], are close to خ: positive transfer); غ said as g or as the learner's r (en, pt-BR; es learners can start from the [ɣ] of g between vowels); fr learners use their uvular r for غ and then use غ for ر (positive transfer with a trap). [I]
 - **Minimal pairs:** pairs by contrast. Example forms in the map row: خمسة، غالي [I]. All [I].
 - **Scoring:** transcript, weak. Teaching and mastery: es (j) and fr (r) speakers get positive-transfer hints; mastery = 85% discrimination. Mastery profile: P.
 - **Sources:** Watson 2002 [I]; old notes §2 and §3 [V-doc `docs/curriculum/notes/ar.md`, interim version]; statements [I] unless tagged.

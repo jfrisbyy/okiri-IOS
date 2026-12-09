@@ -10,6 +10,10 @@ applied: 25
 rejected: 0
 owner: 17
 open: 0
+reviewer_c: workflow reviewerC:ht 2026-12-09 (AI, post-migration check: linguistic accuracy and evidence honesty)
+findings_c: 14
+applied_c: 13
+owner_c: 1
 ```
 
 # Haitian Creole (ht, Kreyòl ayisyen): reviews and disagreement log
@@ -234,8 +238,72 @@ reviewers did not see them; a later review pass should.
    questions became owner rows; the interim resolution table is kept unchanged below the reviewer
    tables.
 
+## Post-migration check (reviewer C)
+
+An independent third AI checker (Claude; lens: linguistic accuracy and evidence honesty), run on 9
+December 2026 in a separate session with no shared context, checked **only** the material listed
+under "Post-review changes (migration)". No native speaker took part. Re-read at the source in this
+session [V]: the English Wikipedia "Haitian Creole" raw wikitext (orthography tables, the
+grave-accent rule with its three pairs *en/èn*, *on/òn*, *an/àn*, the *ui* and *oun* notes, the
+"Articles" section, the Capois possessive); the APiCS CLDF `values.csv`, `parameters.csv` and
+`codes.csv` (language 49, feature 122 "Nasal vowels" = 122-2 "Present in a limited way"); the VOA
+Copyright Statement at https://www.voanews.com/p/5338.html (HTTP 200; §1 public domain for material
+"produced exclusively by the Voice of America", §2 AFP/AP/Reuters excluded) and the
+www.voanouvel.com front page (HTTP 200, items dated 2026-12-09; its footer links to the same
+statement); the Hugging Face paths-info for the FineWeb-2 pin (size 296,986,097 and LFS SHA-256
+`a20a800f…62f4` match the gate). Recounted the v0 preview from that parquet [V computed]: 17,969
+www.voanouvel.com documents, 3,576,907 tokens, 56,020 forms with this checker's tokeniser (the
+file's 3,576,217 / 56,035 differ by the tokeniser only); coverage 49.0 / 69.8 / 79.4 / 87.4 / 94.3 /
+97.1% at 100 / 500 / 1,000 / 2,000 / 5,000 / 10,000 forms; the 40-form head and the marker ranks
+(*te* 9, *ap* 14, *pral* 29, *ta* 52, *bezwen* 293, *va* 351, *fin* 402, *konn* 573, *sot* 598, *fò*
+786, *fèk* 1,226, *eske* 1,267, *èske* 1,897; *bonswa*, *monchè* 2 each) match within one rank.
+
+**What was checked.** (1) No concept was added at the migration (197 ids, levels and prerequisites
+unchanged), so there was no new concept to check; all 77 coverage rows were read for false claims
+about Kreyòl. (2) Migration-written **Form/Use/Pitfalls** text in 46 notes entries, grammar first:
+`invariant-verbs`, `pronouns-and-short-forms`, `bare-verb-reading`, `zero-copula`, `se-identity`,
+`postposed-determiner-la`, `determiner-allomorphs`, `plural-yo`, `progressive-ap`, `anterior-te`,
+`tma-combinations`, `ye-clause-final`, `object-pronoun-position`, `prepositions-nan-sou-ak`,
+`serial-verbs-motion`, `serial-verbs-arguments`, `completive-fin-sot`, `comparison-advanced`,
+`stylistic-syntax`, `complex-noun-phrases`, `agglutinated-article-nouns`, `numbers-time`,
+`family-vocab`, `word-building`, `false-friends`, `academic-lexicon`, `greetings-politeness`,
+`address-and-respect-terms`, `kreyol-french-diglossia`, `diglossia-in-practice`, `formal-register`,
+`standard-orthography-in-writing`, `polite-requests`, `introducing-yourself`, `spoken-fillers`,
+`idioms`, `literary-and-older-forms-recognition-ht`, `oral-vowels-ht`, `nasal-vowels-ht`,
+`final-stress-and-rhythm` and the nine pronunciation entries with the generic pronunciation note
+(`alphabet-and-spelling-aloud`, `question-intonation`, `typing-kreyol-accents`,
+`connected-speech-reductions`, `nasal-assimilation`, `focus-and-emphasis-prosody`,
+`expressive-intonation`, `prosody-for-precision`, `regional-accents`); plus all five generic [I]
+pitfall texts and, by script, every frequency-band line against its level (all 43 match the
+Targets and bands table). Every Kreyòl form in them is a single form, a marker or a frame label;
+**no invented sentence was found**. (3) The phonology inventory tables, the sound-and-spelling
+rules, the 16 concept notes and every **Minimal pairs** field (all are labels; no word pair is
+given, so none is a false pair). (4) The frequency gate, licence and commercial-use claim.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes, map | `invariant-verbs`, `bare-verb-reading`, `completive-fin-sot` (zh-Hans contrast fill); map contrast notes, zh-Hans | minor | "like Mandarin … the bare action verb reads as completed" is false for Mandarin: a bare action verb does not by itself read as completed (completion is marked with *le*). The migration copied the map note into three Pitfalls fields. | applied (map note and the three fills reworded: separate time words transfer, the completed reading does not [I]; the interim `bare-verb-reading` line "zh: positive transfer" narrowed the same way) |
+| C2 | phonology | `oral-vowels-ht`, Common errors | minor | "hi: *e/è* and *o/ò*" as a difficulty is doubtful: standard Hindi has ए/ऐ and ओ/औ (close and open mid vowels). | applied (hi: largely positive transfer [I]) |
+| C3 | phonology, notes | `question-intonation`, Common errors (and its copy in notes) | minor | "en, fr, es: adding inversion or *do*-style support": Spanish has no *do*-support, and spoken French and Spanish also mark yes/no questions by a rise, so for fr and es the rise is positive transfer. | applied (en: inversion/*do*; fr, es: largely positive transfer, residual inversion [I]) |
+| C4 | phonology, notes | `final-stress-and-rhythm`, Common errors / Native notes | minor | "en, es, pt-BR: penultimate habits and reduced vowels": Spanish does not reduce unstressed vowels. | applied (reduction limited to en, pt-BR; fr final prominence noted as positive transfer [I]) |
+| C5 | notes | the nine pronunciation entries listed above, Pitfalls | minor | The generic fill said "no concept-specific pitfall was recorded; French spelling and pronunciation habits are the main source of error", which is off-topic for intonation and accent concepts and contradicts `phonology/ht.md`, where the migration wrote concept-specific Common errors for each. | applied (each now carries the phonology file's Common errors line, after C2–C4) |
+| C6 | notes | `literary-and-older-forms-recognition-ht`, Pitfalls | minor | The generic "course-wide traps" fill (inflection, determiners before the noun, inserted copula) does not fit a recognition-only spelling concept. | applied (concept-specific [I]: reading pre-1979 etymological spellings with French values and imitating them; fr most exposed) |
+| C7 | phonology | Inventory, consonant table | minor | *y* /j/ and *ui* /ɥi/ sat in the "Post-alveolar" column; /j/ is palatal and /ɥ/ labial-palatal. | applied (Palatal column added; *w* and *ui* place labelled) |
+| C8 | phonology | Sound and spelling (grave accent rule); script table; `official-1979-spelling` minimal-pair labels | minor | The source lists three oral/nasal pairs, *en/èn*, *on/òn*, *an/àn*; the file gave only two, omitting *òn* /ɔn/. | applied (*òn* added in all three places) |
+| C9 | phonology, map | Inventory, consonant and nasal tables | minor | The tables are tagged [V, secondary], but "(a few words)" for *h*, "(loans)" for *ng* and the place labels are not in the source; and the source itself writes *on*/*yon* as /õ/, /jõ/ in its "Articles" section against [ɔ̃] in its table, which the file did not say. | applied (glosses tagged [I]; the source's inconsistency stated, *on* quality marked (verify)); owner: settle *on* against V15 (map judgement call 25, with call 13) |
+| C10 | map | coverage `g-adverbs` | minor | "No adverb-forming morphology [I]" overstates: French-derived *-man* adverbs exist (*vrèman*, *sèlman*). | applied (reworded: no productive morphology beyond French-derived *-man* words [I]) |
+| C11 | phonology | Inventory, nasal vowels; `nasal-vowels-ht` Sources | minor (no defect) | The APiCS value "present in a limited way" was tagged [V-doc] (read through the map). Re-read today in the APiCS CLDF data: value 49-122-2, correct. | applied (tag upgraded to [V] with the row id) |
+| C12 | frequency | gate, licence, Sources | minor (no defect) | The primary did change (FineWeb-2 ODC-By 1.0 → VOA Kreyòl, public domain). Licence URL re-fetched with curl: the quoted §1 and §2 wording is exact; public domain for VOA-produced material makes `commercial_use: yes` and `share_alike: no` accurate, with the AFP/AP/Reuters exclusion correctly carried into the build. The statement sits on voanews.com while the primary is www.voanouvel.com, which the file did not tie together; the voanouvel footer links to the same page. Version pin and preview counts reproduced (see above). | applied (one sentence added to "Reason for the choice" recording the footer link [V]) |
+| C13 | notes | Use and Form fills from map rows; map contrast-note fills; frequency-band lines; the other generic [I] texts | minor (no defect) | Use and Form fills are verbatim map rows the reviewers saw; the remaining contrast fills (hi SOV/postpositions, hi three-way pronoun politeness, es five vowels, Mandarin adjectives without a copula, pt-BR open/closed *e*/*o*) are accurate; the generic [I] texts are honestly tagged and fit their categories. In `greetings-politeness` the only Pitfalls content is the heritage-learner note, which names a strength, not an error (accurate, thin). | applied (verified; no edit) |
+| C14 | phonology | Minimal pairs (all 16 concept notes); Prosody; Varieties | minor (no defect) | Every Minimal pairs field is a label or "none"/"not applicable"; no word pair is offered, so none is false or invented. The Capois *a*/*an* before the possessive pronoun matches the source. | applied (verified; no edit) |
+
+No owner row asked for this check (the post-review section said "a later review pass should"), so
+none is removed; that request is now done. One new owner item: C9 (map judgement call 25, with call
+13). `validate.py` and the acceptance suite were re-run after these edits (C1–C6 pass).
+
 ## Verdict
 
 **PASS WITH OPEN ITEMS** (interim verdict, kept). Gate status after the migration: no open row,
-17 owner rows, no blocker, no pending concept. The map validates with 197 concepts; the
+17 owner rows, no blocker, no pending concept. After reviewer C's post-migration check: still no open row;
+18 owner items (the 17 log rows plus C9). The map validates with 197 concepts; the
 notes have 197 entries, one per id, in map order.

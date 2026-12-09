@@ -956,7 +956,7 @@ p-segmental-inventory | five-vowels-and-length, pharyngeals-c-x, uvular-q-and-kh
 p-sound-spelling | alphabet-and-spelling-aloud, glottal-stop-apostrophe, standard-spelling-and-word-division-so, dh-r-variation | 1972 Latin alphabet; doubled vowels; apostrophe; dh/r [V-doc: so.md, secondary reading]
 p-alphabet-script | alphabet-and-spelling-aloud | Latin script; no script-* track
 p-prosody-word | pitch-accent-so, vowel-harmony-so | Pitch accent (recognition only) and vowel harmony (recognition only) [I]
-p-intonation | focus-prosody-so, expressive-intonation, prosody-for-precision | late: yes/no questions are marked by ma, not intonation (shared:question-intonation is n/a); the map teaches intonation of focus and emphasis after pitch, at B2 and C1 (map judgement calls 6 and 18)
+p-intonation | focus-prosody-so, expressive-intonation, prosody-for-precision | late: yes/no questions are marked by ma, not intonation (shared:question-intonation is n/a); the map teaches intonation of focus and emphasis after pitch, from B2 to C2 (focus-prosody-so B2, expressive-intonation C1, prosody-for-precision C2; map judgement calls 6 and 18)
 p-connected-speech | connected-speech-so, fast-colloquial-speech-so, pitch-in-connected-speech | Clitic fusion, vowel merging, b/d/g lenition [I]
 p-varieties | dh-r-variation, north-south-accent-recognition, regional-accents, maay-and-benaadir-recognition | Northern standard taught; Benaadir accepted; Maay recognised at C2 [I]
 r-address-system | kin-and-address-terms, vocative-ow-ey-so, greetings-politeness | No T/V pronoun: respect by address terms and vocatives [I]

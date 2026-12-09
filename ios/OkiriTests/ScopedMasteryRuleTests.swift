@@ -63,7 +63,7 @@ struct ScopedMasteryRuleTests {
         #expect(afterRetry.proof.isEmpty)
         #expect(afterRetry.lastQualifyingEvidenceAt == nil)
         #expect(afterRetry.alpha > 9)
-        #expect(afterRetry.testedObservations == 8)
+        #expect(abs(afterRetry.testedObservations - 8) < 1e-9)
         #expect(store.vocabularyModel.trackedCount == 0)
         store.recordGradedAnswer(gapId: gap.id, grade: .hard, format: .translation,
                                  isCheckIn: false, now: now, firstTry: false)

@@ -26,6 +26,12 @@ struct SimRunConfig: Sendable {
     var days: Int = 3
     var cardsPerSession: Int = 40
     var seed: UInt64 = 1
+    /// Put the store on `language` first, as the app does whenever its feed is on screen. Feed taste,
+    /// asks and follows are scoped to the active target, so a gate about learning from signals
+    /// (G11b) must select it. Off by default: the other gates were calibrated with the store on its
+    /// default target, and a selected synthetic target also receives core-word packs and checks
+    /// (G12, G14 move). Recalibrating them is engine work (see the feed-line handover).
+    var selectsTarget: Bool = false
 }
 
 // MARK: - Records
@@ -150,8 +156,9 @@ final class FeedSimulation {
         dayZero = EngineFixtures.now
         viewer = SyntheticViewer(archetype: archetype, catalogue: catalogue, seed: config.seed)
         source = SimCandidateSource(catalogue: catalogue, mode: config.mode, dayZero: dayZero)
-        // The learner is on this target, as in the app: feed taste, asks and follows are scoped to it.
-        store = EngineFixtures.store(selecting: config.language, now: EngineFixtures.now)
+        store = config.selectsTarget
+            ? EngineFixtures.store(selecting: config.language, now: EngineFixtures.now)
+            : EngineFixtures.store()
         packs = SimCorePacks(store: store, language: config.language, catalogue: catalogue)
     }
 

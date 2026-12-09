@@ -32,15 +32,15 @@
   Same request for `KOGL-1` (Korea Open Government Licence type 1: commercial use with
   attribution): the NIKL Korean learner list moved from primary to companion for ko only because
   the set lacks it.
-- 9 Dec ~19:20: **curriculum gate C1–C6 passes for 24 of 28**: id, ms, vi, tl, ceb, sw, ln, ht,
+- 9 Dec ~18:45: **curriculum gate C1–C6 passes for 24 of 28**: id, ms, vi, tl, ceb, sw, ln, ht,
   ru, pl, cs, sk, hr, el, tr, hi, kea, ha, am, zu, jam, pcm, so, tw. ja, ko, zh, ar still migrating.
   Running: a third independent AI check (reviewer C) of the material the migration added that the
   two reviewers never saw (new concepts, new Pitfalls/Use text, IPA tables, changed frequency
   primaries), logged in each `reviews/<code>.md`.
-- 9 Dec ~19:30: **curriculum gate C1–C6 passes for all 28 languages B** (acceptance suite,
+- 9 Dec ~18:55: **curriculum gate C1–C6 passes for all 28 languages B** (acceptance suite,
   per-language rows). Reviewer C (post-migration check) running for all 28.
 
-## Session 8 handover (languages B), 9 Dec 2026 ~20:15 UTC
+## Session 8 handover (languages B), 9 Dec 2026 ~19:00 UTC
 
 **Done when (plan row 8):** every language in the three families has a complete A1–C2 concept
 map with language-specific concepts, grammar and usage notes, a frequency plan with a named,

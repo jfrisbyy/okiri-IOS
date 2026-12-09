@@ -177,6 +177,7 @@ and the KWF 2022 PDF. The corpus counts reproduced (2,017 docs, 1,135,183 tokens
 | D11 | Leipzig corpus and machine-translated web text (interim open item 3) | — | — | Not settled: Leipzig served an anti-bot page; the `ceb.*` subdomain sites are only inferred to be machine translation [I]. | Needs a retry from a normal browser and a classifier. Map judgement call 19. | owner |
 | D12 | FE-21 recognition-only exemption for four grammar concepts (interim open item 6) | — | (B4) `cando.c2.grammar` must not depend on it. | `voice-and-focus-for-style-ceb` added (B4); the exemption is still needed for `instrumental-ipang-ceb`, `deep-affixation-recognition-ceb`, `regional-cebuano-recognition`, `archaic-literary-forms-ceb`. | The FE-21 exemption is the owner's decision (map "Proving content" item 1, judgement call 4). | owner |
 | D13 | [I] forms behind the attestation rule (interim open item 5) | — | (B5) no gate that can never be met. | Map judgement call 3 is an attestation rule: a form not tagged [V] is used in content only once attested in a cited reference or Okiri's captions. | A rule, not a pending decision; it applies to the *ganahan*-type pronoun cases, *-ay*/*-anay*, *ania*/*anaa*/*atua*, the duration frames, *ipang-*/*ika-* and the forms of the added concepts. | resolved |
+| D14 | Upstream licence of the FLEURS transcript text (post-migration check C3) | — | — | Gate keeps the card's CC BY 4.0 (allowed); the plan treats a shipped FLEURS-derived rank file as CC BY-SA 4.0 (share-alike) until decided. | FLEURS text is FLoRes sentences; the FLoRes README lists FLORES-200 as CC BY-SA 4.0 [V]; FLoRes-101 terms not opened [I]. Whether word counts are an adaptation is an owner/lawyer question. Map judgement call 21. | owner |
 
 ## Verdict
 
@@ -211,3 +212,60 @@ resolution; **the reviewers did not see these**:
    10000]` and its "Lessons and feed" section.
 4. **Map:** a migration note in the header; judgement calls 14–20 added (every former open
    item); the two references to the interim notes' §1 and §4 repointed.
+
+## Post-migration check (reviewer C)
+
+**Who and what.** 9 December 2026, an independent third AI checker (workflow run, lens:
+linguistic accuracy and evidence honesty), given STANDARD §2, this file and the five ceb files,
+never the earlier reviewers' working. Scope: only the migration material listed under
+"Post-review changes" above. To find it, the migrated notes were compared field by field with
+the reviewed interim file (git `652f980`, `docs/curriculum/notes/ceb.md`). **AI only; no native
+speaker checked this pass either.**
+
+**What was checked.**
+- No concept was added, renamed, removed or re-levelled in the migration (the map's implementation
+  list and the notes headings are still 210 ids, one entry each), so there was no new concept to
+  check for level or prerequisites.
+- The coverage block: all 73 domain and `specific` rows read against the concepts they name.
+  No false claim found.
+- Notes text that is new or re-worded in the migration: all 16 pronunciation entries (Use and
+  Pitfalls), all 33 vocabulary Use lines, the 65 phrasing and register Use/Pitfalls fields (the
+  Pitfalls are the reviewed "Register boundary" text, relabelled), the two grammar Use lines that
+  changed tag form (`mao-identification-ceb`, `formal-connectors-ceb`; both were in the interim
+  file), and the 26 Sources fields that carry a [V] tag. The first 30 grammar Pitfalls were also
+  read, though they predate the migration. No invented target-language sentence was found; the
+  new text uses single forms and labels only.
+- Phonology: the IPA vowel and consonant tables, the hard-contrasts table, the 16 concept notes
+  and the speech-technology notes. The tables match the KWF guide and the secondary sources:
+  three native vowels with [e]/[o] variation and loan /e o/; /p b t d k g ʔ m n ŋ s h l ɾ w j/,
+  with loan /f v z/; no tone. The minimal-pair fields are all labels (families or "n/a"), with no
+  pair given as a word pair, so none is a non-pair or a non-word. The KWF 2022 PDF was re-read
+  with curl and `pdftotext` (85 pages): §1.1 (alphabet, 20 native letters plus Cc, Ff, Jj, Ññ,
+  Qq, Vv, Xx, Zz, letter names *ey, bi, key* …), §7.1 (*gún-ob*, *tulón*) and §9 (four marks:
+  acute, grave, circumflex, macron; *dápit* 'imbita' vs *dapìt* 'lugar') [V, 9 Dec 2026]. The
+  ElevenLabs claim matches `ios/tools/languages/acceptance.py` `TTS_LANGUAGES` [V-doc].
+- Frequency: the primary did change (FineWeb-2 to FLEURS `ceb_ph`). Re-checked with curl on
+  9 December 2026: the CC BY 4.0 legal code at `licence_url` (HTTP 200; §2(a)(1) grant and §3(a)
+  attribution quoted correctly, no NC or ND term) [V]; the FLEURS card (`license: cc-by-4.0`, "All
+  datasets are licensed under the Creative Commons license (CC-BY)", `ceb_ph` is label 11) and the
+  Hugging Face API (sha `70bb2e84b976b7e960aa89f1c648e09c59f894dd`, last modified
+  2026-05-15T09:35:34Z, `cardData.license` `cc-by-4.0`) [V]. `commercial_use: yes` is right.
+  The FLoRes upstream licence was not mentioned (C3).
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes | `youth-slang-recognition-ceb` | minor | The migrated Use line was garbled ("never graded as production recognition only"). | applied |
+| C2 | notes | `cause-and-consequence` | minor | The migrated Use line repeated the Form list and said nothing about use. It now gives the cause and consequence roles and glosses of *kay*, *tungod kay*, *mao nga* and *busa* (single forms, [I]), and notes that *busa* is the more formal. | applied |
+| C3 | frequency, map | gate block, Licence obligations, judgement calls | major | The FLEURS card states CC BY 4.0, but its transcripts are FLoRes sentences, and the FLoRes README lists CC BY-SA 4.0 (FLORES-200 [V]; FLoRes-101 [I]). The plan claimed attribution only, with no share-alike. Fixed: the upstream licence is recorded in the licence check and the `share_alike` line, and a shipped FLEURS-derived rank file is now treated as CC BY-SA 4.0 until the owner decides. The gate is unaffected, because both licences are in the allowed set and allow commercial use. | owner (log D14, map judgement call 21) |
+| C4 | notes | `inclusive-exclusive-we-ceb` | minor | "All six native languages lack the split" is false for zh-Hans: colloquial and northern Mandarin has inclusive *zánmen*. This is pre-migration text, found while sampling. Reworded per language. | applied |
+| C5 | notes, phonology | `alphabet-and-spelling-aloud` | minor | "Okiri teaches English-style letter names" was tagged [I], but the KWF 2022 §1.1 alphabet table prints those names. The tag is now [V] for the names; the learner-error claim stays [I]. | applied |
+| C6 | phonology | Inventory, Length/stress | minor | The four accent marks and the *dápit*/*dapìt* pair rested on the map only. Re-read at KWF §9 and the tag extended (the grave on a closed final syllable marks final stress, so the pair is a stress pair as stated). | applied |
+
+**Result.** Six findings: five applied, one owner (C3, log D14, map call 21). No blocker. The
+migration did not add an invented sentence, a wrong phoneme or a false minimal pair. The
+licence and commercial-use claims for the primary are accurate as far as the FLEURS card goes.
+The upstream share-alike question is now explicit. The gate block counts above are those of
+reviewers A and B; the suite does not count reviewer C rows, so they are left unchanged.
+`open` stays 0. No earlier owner row asked for this check, so none is closed here. Item 3 of
+"Post-review changes" has now been checked by this pass.
+

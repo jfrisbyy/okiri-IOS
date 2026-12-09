@@ -246,6 +246,65 @@ reviewer saw:
 
 ---
 
+## Post-migration check (reviewer C)
+
+A third independent AI pass (reviewer C, 9 December 2026; lens: linguistic accuracy and evidence
+honesty) over **only** the material the migration added, listed under "Post-review changes
+(migration)" above. Reviewer C saw `STANDARD.md` §2, the five sw files and this file; it did not
+open any reference grammar or dictionary (TUKI04, Mohamed 2001, Ashton 1944 were not available),
+so Swahili claims stay [I] as before. No native speaker or Swahili linguist was involved.
+
+**What was checked.**
+- New concept `confusable-verbs` (map row, implementation line, coverage row, notes entry): B1
+  level matches the §3.3 domain `v-confusable-verbs` (B1); prerequisite `common-verbs` is
+  sensible; the five pairs and glosses agree with reviewer C's own knowledge [I]; the notes
+  Pitfalls carried a false native-language claim (finding C1).
+- `compound-tenses-kuwa` future perfect (-ta-kuwa + -me-): correct as a form [I]; B1 placement
+  ahead of the B2 domain `g-future-anteriority` is fine.
+- Coverage block: all rows read; no false claim found about Swahili (n/a only for
+  `g-case-system`, which is right: no nominal case) [I].
+- Notes: every Form / Use / Pitfalls line whose text is not in the interim notes (git `652f980`)
+  was listed by script (255 lines: 47 Form, 136 Use, 72 Pitfalls) and at least 40 were read
+  closely, grammar first (`compound-tenses-kuwa`, `confusable-verbs`, `numbers-time`,
+  `swahili-time`, `days-months-seasons`, `colors-vocab`, `jobs-vocab`, `word-building`,
+  `common-verbs`, `family-vocab`, `body-vocab`, `large-numbers-and-fractions`,
+  `proverbs-and-references`, the 18 pronunciation Use lines, and the phrasing and register
+  Pitfalls). Almost all are the interim text moved field by field (vocabulary Scope became Form,
+  the map row became Use, the Register boundary became Pitfalls); no invented Swahili sentence
+  was found. The only new error claim that was wrong is C1.
+- Phonology: the IPA tables were re-compared today with the same secondary source (English
+  Wikipedia "Swahili", Phonology, raw wikitext) [V, secondary]: every phoneme, the implosive
+  variants, the bracketed loan fricatives and aspirates, and the no-tone statement match;
+  findings C2–C4 make the file say exactly what the source says. Every Minimal pairs field was
+  read: all are labels, none is a word pair; one label described a contrast that does not occur
+  (C5). The ten migrated Common errors lines were read (C6, C7).
+- Frequency: the primary did change (FineWeb-2 ODC-By 1.0 to Swahili Wikipedia CC BY-SA 4.0)
+  and the reason is honest. Re-checked today with curl [V]: the licence URL
+  https://creativecommons.org/licenses/by-sa/4.0/legalcode.en returns 200 and is the
+  Attribution-ShareAlike 4.0 International legal code, with no NonCommercial or NoDerivatives
+  term; the quoted §3(a) wording ("a notice that refers to this Public License") and §2(a)(5)(C)
+  heading ("No downstream restrictions") are present; the Wikimedia Terms of Use name CC BY-SA 4.0
+  and the unversioned GFDL; the dump URL answers 200 and its sha1 in `swwiki-20261201-sha1sums.txt`
+  is `08cf92f5cc6f570b21b43b070a4835722e5e3130`, as pinned. `commercial_use: yes` and
+  `share_alike: yes` are right. The word counts were not recomputed.
+- No owner row in the disagreement log asked for this check, so none was closed. Map §6 item 22
+  (check the `confusable-verbs` pairs against TUKI04 and a learner grammar) stays: reviewer C
+  could not open either source (row C9).
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes | `confusable-verbs` Pitfalls | major | Said es, fr, pt-BR, zh-Hans and hi each have one verb for bring/take, leave and hear/listen. False for es (traer/llevar, oír/escuchar, salir/dejar), fr (apporter/emporter, entendre/écouter, partir/laisser), pt-BR (trazer/levar, ouvir/escutar, sair/deixar) and zh-Hans (带来/带走, 听/听见, 离开/留下); hi distinguishes bring and take (lana / le jana) [I]. | applied: en kept for leave, hi kept for hear/listen (sunna), the others marked "no transfer error recorded"; -acha's stop and let uses added |
+| C2 | phonology | Inventory, consonant table | minor | Row header "Voiced stop (often implosive)": the cited source lists plosive and implosive as variants and gives no frequency; "often" was not sourced. | applied: "(plosive or implosive)" |
+| C3 | phonology | Inventory, aspiration note | minor | The source lists breathy voiced aspirates /bʱ dʱ dʒʱ ɡʱ/ as well as /pʰ tʰ tʃʰ kʰ/; the note gave only the voiceless set while claiming to follow the source. | applied: both sets named, the breathy set marked as not in the table |
+| C4 | phonology | Inventory, vowels | minor | "Agreeing with" the secondary source hid that the same article also reports Polomé 1967 on unstressed allophones and final [ə], and calls doubled vowels long. | applied: note added; teaching target unchanged |
+| C5 | phonology | `palatal-and-velar-nasals` Minimal pairs | minor | "ny versus n + y across a syllable boundary" is not a contrast the standard spelling or syllable structure produces (ny is always one consonant). | applied: replaced by the label "ny versus n before the same vowel" |
+| C6 | phonology | `palatal-and-velar-nasals` Common errors | minor | "en, zh-Hans have /ŋ/ only finally": English has medial /ŋ/ (the singer type); the point is that neither has it word-initially. | applied: "never word-initially" |
+| C7 | phonology | `vowel-sequences-and-glides` Common errors | minor | "merging two identical vowels into ... a diphthong": identical vowels cannot form a diphthong. | applied: long vowel for identical vowels, diphthong for different ones |
+| C8 | frequency | Sources, reason for the choice | minor | "the only Swahili text source in the allowed set" large enough was stated as fact; the search was not exhaustive. | applied: hedged to "found by this session (not an exhaustive search [I])" |
+| C9 | map, notes | `confusable-verbs` pair list | minor | The five pairs and glosses are still unchecked against a dictionary; reviewer C agrees with them from knowledge only [I]. | owner (map §6 item 22, already listed) |
+
+---
+
 ## Verdict
 
 **PASS (curriculum gate C1–C6 after the migration).** The interim verdict was PASS WITH OPEN

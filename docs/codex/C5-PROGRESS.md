@@ -19,10 +19,11 @@ The package-specific progress path and base take precedence over the repeated ge
 
 ## Next step
 
-Author Catalan skills 76–85 in ten distinct grammar and everyday vocabulary scenes.
+On restart, resolve Catalan A findings 56–65, author skill 86 quarts-time-system through skill 101 and resume independent reviews and frequency adjudication.
 
 ## Commit log
 
+- 1c5a506c Add Catalan comparisons, time spans and relative clauses
 - d7f9835f Teach Catalan past narration and weak pronouns
 - 0df189a0 Complete the Catalan A1 mapped teaching inventory
 - 79673902 Add Catalan pronunciation distinctions and transactional dialogue

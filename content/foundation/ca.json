@@ -13538,6 +13538,1793 @@
           "exEn": "I found the house easily."
         }
       ]
+    },
+    {
+      "id": "futur-simple",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Add future endings to the infinitive or a shortened stem. The endings are -é, -às, -à, -em, -eu, -an. Examples include parlaré and parlaran, and irregular tindré, faré, podré and vindré.",
+        "commonMistake": "Keep the future distinct from the spoken past: faré means I will do, whereas vaig fer means I did.",
+        "examples": [
+          {
+            "fr": "Demà parlaré amb tu.",
+            "en": "I'll speak with you tomorrow.",
+            "note": "-é marks the speaker's future action."
+          },
+          {
+            "fr": "Diumenge vindran els meus cosins.",
+            "en": "My cousins will come on Sunday.",
+            "note": "Venir uses the future stem vindr-."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ahir van venir els meus cosins.",
+            "en": "My cousins came yesterday.",
+            "note": "Contrast the completed past with vindran."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "futur-simple.1",
+          "fr": "Demà parlaré amb tu.",
+          "en": "I'll speak with you tomorrow.",
+          "ex": "Demà parlaré amb tu.",
+          "exEn": "I'll speak with you tomorrow.",
+          "blank": "parlaré",
+          "alts": [],
+          "testable": true,
+          "note": "-é marks the speaker's future action."
+        },
+        {
+          "id": "futur-simple.2",
+          "fr": "Diumenge vindran els meus cosins.",
+          "en": "My cousins will come on Sunday.",
+          "ex": "Diumenge vindran els meus cosins.",
+          "exEn": "My cousins will come on Sunday.",
+          "blank": "vindran",
+          "alts": [],
+          "testable": true,
+          "note": "Venir uses the future stem vindr-."
+        },
+        {
+          "id": "futur-simple.3",
+          "fr": "Ahir van venir els meus cosins.",
+          "en": "My cousins came yesterday.",
+          "ex": "Ahir van venir els meus cosins.",
+          "exEn": "My cousins came yesterday.",
+          "blank": "van venir",
+          "alts": [],
+          "testable": false,
+          "note": "Contrast the completed past with vindran."
+        },
+        {
+          "id": "futur-simple.4",
+          "fr": "Tindràs temps a la tarda?",
+          "en": "Will you have time in the afternoon?",
+          "ex": "Tindràs temps a la tarda?",
+          "exEn": "Will you have time in the afternoon?",
+          "blank": "Tindràs",
+          "alts": [],
+          "testable": true,
+          "note": "Add future endings to the infinitive or a shortened stem. The endings are -é, -às, -à, -em, -eu, -an. Examples include parlaré and parlaran, and irregular tindré, faré, podré and vindré."
+        },
+        {
+          "id": "futur-simple.5",
+          "fr": "Aviat podrem tornar a casa.",
+          "en": "Soon we will be able to go home.",
+          "ex": "Aviat podrem tornar a casa.",
+          "exEn": "Soon we will be able to go home.",
+          "blank": "podrem",
+          "alts": [],
+          "testable": true,
+          "note": "Add future endings to the infinitive or a shortened stem. The endings are -é, -às, -à, -em, -eu, -an. Examples include parlaré and parlaran, and irregular tindré, faré, podré and vindré."
+        },
+        {
+          "id": "futur-simple.6",
+          "fr": "Fareu un pastís per a la festa?",
+          "en": "Will you all make a cake for the party?",
+          "ex": "Fareu un pastís per a la festa?",
+          "exEn": "Will you all make a cake for the party?",
+          "blank": "Fareu",
+          "alts": [],
+          "testable": true,
+          "note": "Add future endings to the infinitive or a shortened stem. The endings are -é, -às, -à, -em, -eu, -an. Examples include parlaré and parlaran, and irregular tindré, faré, podré and vindré."
+        },
+        {
+          "id": "futur-simple.7",
+          "fr": "El pare escriurà la carta.",
+          "en": "Dad will write the letter.",
+          "ex": "El pare escriurà la carta.",
+          "exEn": "Dad will write the letter.",
+          "blank": "escriurà",
+          "alts": [],
+          "testable": true,
+          "note": "Add future endings to the infinitive or a shortened stem. The endings are -é, -às, -à, -em, -eu, -an. Examples include parlaré and parlaran, and irregular tindré, faré, podré and vindré."
+        },
+        {
+          "id": "futur-simple.8",
+          "fr": "Seré a la plaça a les vuit.",
+          "en": "I'll be in the square at eight.",
+          "ex": "Seré a la plaça a les vuit.",
+          "exEn": "I'll be in the square at eight.",
+          "blank": "Seré",
+          "alts": [],
+          "testable": true,
+          "note": "Add future endings to the infinitive or a shortened stem. The endings are -é, -às, -à, -em, -eu, -an. Examples include parlaré and parlaran, and irregular tindré, faré, podré and vindré."
+        },
+        {
+          "id": "futur-simple.9",
+          "fr": "Et diré el resultat demà.",
+          "en": "I'll tell you the result tomorrow.",
+          "ex": "Et diré el resultat demà.",
+          "exEn": "I'll tell you the result tomorrow.",
+          "blank": "diré",
+          "alts": [],
+          "testable": true,
+          "note": "Add future endings to the infinitive or a shortened stem. The endings are -é, -às, -à, -em, -eu, -an. Examples include parlaré and parlaran, and irregular tindré, faré, podré and vindré."
+        },
+        {
+          "id": "futur-simple.10",
+          "fr": "Els nens sortiran més tard.",
+          "en": "The children will leave later.",
+          "ex": "Els nens sortiran més tard.",
+          "exEn": "The children will leave later.",
+          "blank": "sortiran",
+          "alts": [],
+          "testable": true,
+          "note": "Add future endings to the infinitive or a shortened stem. The endings are -é, -às, -à, -em, -eu, -an. Examples include parlaré and parlaran, and irregular tindré, faré, podré and vindré."
+        }
+      ],
+      "probes": [
+        {
+          "id": "futur-simple.p1",
+          "fr": "Demà nosaltres ___ pa a casa. (fer, simple future)",
+          "en": "farem",
+          "options": [
+            "faran",
+            "feu",
+            "vam fer"
+          ],
+          "ex": "Demà farem pa junts a casa.",
+          "exEn": "Tomorrow we'll make bread together at home."
+        },
+        {
+          "id": "futur-simple.p2",
+          "fr": "«T’ho prometo: vindré.»",
+          "en": "I promise to come.",
+          "options": [
+            "I promise you came.",
+            "I promise you can stay.",
+            "I promise we've already arrived."
+          ],
+          "ex": "T’ho prometo: vindré a la festa.",
+          "exEn": "I promise you I'll come to the party."
+        },
+        {
+          "id": "futur-simple.p3",
+          "fr": "Aviat tu ___ llegir el llibre. (poder, simple future)",
+          "en": "podràs",
+          "options": [
+            "podrà",
+            "podrem",
+            "podies"
+          ],
+          "ex": "Aviat podràs llegir el llibre sencer.",
+          "exEn": "Soon you'll be able to read the whole book."
+        }
+      ]
+    },
+    {
+      "id": "velar-verbs",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Learn these first-person presents together: bec, visc, conec, prenc and dic. The consonant recurs as g or gu in forms such as begui and conegui. Some participles keep the velar (begut) while pres and dit have separate forms.",
+        "commonMistake": "Do not invent a participle by adding -ut to every velar stem. Prendre gives pres and dir gives dit.",
+        "examples": [
+          {
+            "fr": "Al matí bec aigua.",
+            "en": "In the morning I drink water.",
+            "note": "Beure has the first-person form bec."
+          },
+          {
+            "fr": "Ara visc a prop de l’estació.",
+            "en": "I now live near the station.",
+            "note": "Viure has the first-person form visc."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ja he pres el cafè.",
+            "en": "I've already had my coffee.",
+            "note": "Prendre has the irregular participle pres."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "velar-verbs.1",
+          "fr": "Al matí bec aigua.",
+          "en": "In the morning I drink water.",
+          "ex": "Al matí bec aigua.",
+          "exEn": "In the morning I drink water.",
+          "blank": "bec",
+          "alts": [],
+          "testable": true,
+          "note": "Beure has the first-person form bec."
+        },
+        {
+          "id": "velar-verbs.2",
+          "fr": "Ara visc a prop de l’estació.",
+          "en": "I now live near the station.",
+          "ex": "Ara visc a prop de l’estació.",
+          "exEn": "I now live near the station.",
+          "blank": "visc",
+          "alts": [],
+          "testable": true,
+          "note": "Viure has the first-person form visc."
+        },
+        {
+          "id": "velar-verbs.3",
+          "fr": "Ja he pres el cafè.",
+          "en": "I've already had my coffee.",
+          "ex": "Ja he pres el cafè.",
+          "exEn": "I've already had my coffee.",
+          "blank": "pres",
+          "alts": [],
+          "testable": true,
+          "note": "Prendre has the irregular participle pres."
+        },
+        {
+          "id": "velar-verbs.4",
+          "fr": "Conec bé aquesta família.",
+          "en": "I know this family well.",
+          "ex": "Conec bé aquesta família.",
+          "exEn": "I know this family well.",
+          "blank": "Conec",
+          "alts": [],
+          "testable": true,
+          "note": "Learn these first-person presents together: bec, visc, conec, prenc and dic. The consonant recurs as g or gu in forms such as begui and conegui. Some participles keep the velar (begut) while pres and dit have separate forms."
+        },
+        {
+          "id": "velar-verbs.5",
+          "fr": "Dic el meu nom a poc a poc.",
+          "en": "I say my name slowly.",
+          "ex": "Dic el meu nom a poc a poc.",
+          "exEn": "I say my name slowly.",
+          "blank": "Dic",
+          "alts": [],
+          "testable": true,
+          "note": "Learn these first-person presents together: bec, visc, conec, prenc and dic. The consonant recurs as g or gu in forms such as begui and conegui. Some participles keep the velar (begut) while pres and dit have separate forms."
+        },
+        {
+          "id": "velar-verbs.6",
+          "fr": "Prenc el tren de les set.",
+          "en": "I take the seven o'clock train.",
+          "ex": "Prenc el tren de les set.",
+          "exEn": "I take the seven o'clock train.",
+          "blank": "Prenc",
+          "alts": [],
+          "testable": true,
+          "note": "Learn these first-person presents together: bec, visc, conec, prenc and dic. The consonant recurs as g or gu in forms such as begui and conegui. Some participles keep the velar (begut) while pres and dit have separate forms."
+        },
+        {
+          "id": "velar-verbs.7",
+          "fr": "Avui he begut molta aigua.",
+          "en": "I've drunk a lot of water today.",
+          "ex": "Avui he begut molta aigua.",
+          "exEn": "I've drunk a lot of water today.",
+          "blank": "begut",
+          "alts": [],
+          "testable": true,
+          "note": "Learn these first-person presents together: bec, visc, conec, prenc and dic. The consonant recurs as g or gu in forms such as begui and conegui. Some participles keep the velar (begut) while pres and dit have separate forms."
+        },
+        {
+          "id": "velar-verbs.8",
+          "fr": "He viscut tres anys a Vic.",
+          "en": "I've lived in Vic for three years.",
+          "ex": "He viscut tres anys a Vic.",
+          "exEn": "I've lived in Vic for three years.",
+          "blank": "viscut",
+          "alts": [],
+          "testable": true,
+          "note": "Learn these first-person presents together: bec, visc, conec, prenc and dic. The consonant recurs as g or gu in forms such as begui and conegui. Some participles keep the velar (begut) while pres and dit have separate forms."
+        },
+        {
+          "id": "velar-verbs.9",
+          "fr": "No he dit el teu nom.",
+          "en": "I haven't said your name.",
+          "ex": "No he dit el teu nom.",
+          "exEn": "I haven't said your name.",
+          "blank": "dit",
+          "alts": [],
+          "testable": true,
+          "note": "Learn these first-person presents together: bec, visc, conec, prenc and dic. The consonant recurs as g or gu in forms such as begui and conegui. Some participles keep the velar (begut) while pres and dit have separate forms."
+        },
+        {
+          "id": "velar-verbs.10",
+          "fr": "Vol que begui una mica d’aigua.",
+          "en": "She wants me to drink a little water.",
+          "ex": "Vol que begui una mica d’aigua.",
+          "exEn": "She wants me to drink a little water.",
+          "blank": "begui",
+          "alts": [],
+          "testable": true,
+          "note": "Learn these first-person presents together: bec, visc, conec, prenc and dic. The consonant recurs as g or gu in forms such as begui and conegui. Some participles keep the velar (begut) while pres and dit have separate forms."
+        }
+      ],
+      "probes": [
+        {
+          "id": "velar-verbs.p1",
+          "fr": "Cada dia jo ___ el bus. (prendre)",
+          "en": "prenc",
+          "options": [
+            "pren",
+            "prens",
+            "prenen"
+          ],
+          "ex": "Cada dia prenc el bus per anar a treballar.",
+          "exEn": "Every day I take the bus to work."
+        },
+        {
+          "id": "velar-verbs.p2",
+          "fr": "«Dir»: ja t’ho he ___.",
+          "en": "dit",
+          "options": [
+            "digut",
+            "dic",
+            "diga"
+          ],
+          "ex": "Ja t’ho he dit dues vegades.",
+          "exEn": "I've told you twice already."
+        },
+        {
+          "id": "velar-verbs.p3",
+          "fr": "«Beure»: jo bec; vol que jo ___.",
+          "en": "begui",
+          "options": [
+            "bec",
+            "beus",
+            "begut"
+          ],
+          "ex": "No vol que begui més cafè.",
+          "exEn": "He doesn't want me to drink any more coffee."
+        }
+      ]
+    },
+    {
+      "id": "shopping-money-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "At the market ask Quant val ...? for a price and Quin preu té ...? when comparing items. A talla is a clothing size and canvi can be the change from a purchase. Pagar amb targeta and en efectiu name ways to pay.",
+        "commonMistake": "Select a talla for a piece of clothing and a quilo or mig quilo for food sold by weight.",
+        "examples": [
+          {
+            "fr": "Quina talla necessites?",
+            "en": "What size do you need?",
+            "note": "Talla here refers to clothing size."
+          },
+          {
+            "fr": "Voldria mig quilo de tomàquets.",
+            "en": "I'd like half a kilo of tomatoes.",
+            "note": "Use a weight at a market stall."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Em torna el canvi?",
+            "en": "Will you give me my change?",
+            "note": "The customer asks for the balance after paying."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "shopping-money-vocab.1",
+          "fr": "Quina talla necessites?",
+          "en": "What size do you need?",
+          "ex": "Quina talla necessites?",
+          "exEn": "What size do you need?",
+          "blank": "talla",
+          "alts": [],
+          "testable": true,
+          "note": "Talla here refers to clothing size."
+        },
+        {
+          "id": "shopping-money-vocab.2",
+          "fr": "Voldria mig quilo de tomàquets.",
+          "en": "I'd like half a kilo of tomatoes.",
+          "ex": "Voldria mig quilo de tomàquets.",
+          "exEn": "I'd like half a kilo of tomatoes.",
+          "blank": "mig quilo",
+          "alts": [],
+          "testable": true,
+          "note": "Use a weight at a market stall."
+        },
+        {
+          "id": "shopping-money-vocab.3",
+          "fr": "Em torna el canvi?",
+          "en": "Will you give me my change?",
+          "ex": "Em torna el canvi?",
+          "exEn": "Will you give me my change?",
+          "blank": "canvi",
+          "alts": [],
+          "testable": true,
+          "note": "The customer asks for the balance after paying."
+        },
+        {
+          "id": "shopping-money-vocab.4",
+          "fr": "Aquesta jaqueta està rebaixada.",
+          "en": "This jacket has been reduced in price.",
+          "ex": "Aquesta jaqueta està rebaixada.",
+          "exEn": "This jacket has been reduced in price.",
+          "blank": "rebaixada",
+          "alts": [],
+          "testable": true,
+          "note": "At the market ask Quant val ...? for a price and Quin preu té ...? when comparing items. A talla is a clothing size and canvi can be the change from a purchase. Pagar amb targeta and en efectiu name ways to pay."
+        },
+        {
+          "id": "shopping-money-vocab.5",
+          "fr": "A la caixa pago amb targeta.",
+          "en": "At the till I pay by card.",
+          "ex": "A la caixa pago amb targeta.",
+          "exEn": "At the till I pay by card.",
+          "blank": "amb targeta",
+          "alts": [],
+          "testable": true,
+          "note": "At the market ask Quant val ...? for a price and Quin preu té ...? when comparing items. A talla is a clothing size and canvi can be the change from a purchase. Pagar amb targeta and en efectiu name ways to pay."
+        },
+        {
+          "id": "shopping-money-vocab.6",
+          "fr": "No porto diners en efectiu.",
+          "en": "I don't have any cash on me.",
+          "ex": "No porto diners en efectiu.",
+          "exEn": "I don't have any cash on me.",
+          "blank": "en efectiu",
+          "alts": [],
+          "testable": true,
+          "note": "At the market ask Quant val ...? for a price and Quin preu té ...? when comparing items. A talla is a clothing size and canvi can be the change from a purchase. Pagar amb targeta and en efectiu name ways to pay."
+        },
+        {
+          "id": "shopping-money-vocab.7",
+          "fr": "Quin preu té la camisa blava?",
+          "en": "What's the price of the blue shirt?",
+          "ex": "Quin preu té la camisa blava?",
+          "exEn": "What's the price of the blue shirt?",
+          "blank": "preu",
+          "alts": [],
+          "testable": true,
+          "note": "At the market ask Quant val ...? for a price and Quin preu té ...? when comparing items. A talla is a clothing size and canvi can be the change from a purchase. Pagar amb targeta and en efectiu name ways to pay."
+        },
+        {
+          "id": "shopping-money-vocab.8",
+          "fr": "Puc provar-me aquests pantalons?",
+          "en": "May I try on these trousers?",
+          "ex": "Puc provar-me aquests pantalons?",
+          "exEn": "May I try on these trousers?",
+          "blank": "provar-me",
+          "alts": [],
+          "testable": true,
+          "note": "At the market ask Quant val ...? for a price and Quin preu té ...? when comparing items. A talla is a clothing size and canvi can be the change from a purchase. Pagar amb targeta and en efectiu name ways to pay."
+        },
+        {
+          "id": "shopping-money-vocab.9",
+          "fr": "Guarda el tiquet per tornar-ho.",
+          "en": "Keep the receipt to return it.",
+          "ex": "Guarda el tiquet per tornar-ho.",
+          "exEn": "Keep the receipt to return it.",
+          "blank": "tiquet",
+          "alts": [],
+          "testable": true,
+          "note": "At the market ask Quant val ...? for a price and Quin preu té ...? when comparing items. A talla is a clothing size and canvi can be the change from a purchase. Pagar amb targeta and en efectiu name ways to pay."
+        },
+        {
+          "id": "shopping-money-vocab.10",
+          "fr": "La botiguera pesa la fruita.",
+          "en": "The shopkeeper weighs the fruit.",
+          "ex": "La botiguera pesa la fruita.",
+          "exEn": "The shopkeeper weighs the fruit.",
+          "blank": "pesa",
+          "alts": [],
+          "testable": true,
+          "note": "At the market ask Quant val ...? for a price and Quin preu té ...? when comparing items. A talla is a clothing size and canvi can be the change from a purchase. Pagar amb targeta and en efectiu name ways to pay."
+        }
+      ],
+      "probes": [
+        {
+          "id": "shopping-money-vocab.p1",
+          "fr": "«No tinc monedes. Puc pagar amb ___?» (card)",
+          "en": "targeta",
+          "options": [
+            "talla",
+            "bossa",
+            "canvi"
+          ],
+          "ex": "No tinc monedes i voldria pagar amb targeta.",
+          "exEn": "I have no coins and would like to pay by card."
+        },
+        {
+          "id": "shopping-money-vocab.p2",
+          "fr": "La samarreta em queda petita.",
+          "en": "Vull una talla més gran.",
+          "options": [
+            "Vull mig quilo més.",
+            "Vull un rebut nou.",
+            "Vull comprar un bitllet."
+          ],
+          "ex": "Aquesta talla em queda petita. En teniu una de més gran?",
+          "exEn": "This size is too small for me. Do you have a larger one?",
+          "ask": "Which request solves «La samarreta em queda petita»?"
+        },
+        {
+          "id": "shopping-money-vocab.p3",
+          "fr": "«Costa vuit euros; en dono deu.»",
+          "en": "He de rebre dos euros de canvi.",
+          "options": [
+            "He de pagar deu euros més.",
+            "He de tornar vuit euros.",
+            "He de rebre divuit euros."
+          ],
+          "ex": "Pago deu euros i rebo dos euros de canvi.",
+          "exEn": "I pay ten euros and receive two euros in change.",
+          "ask": "Which statement about change follows from «Costa vuit euros; en dono deu»?"
+        }
+      ]
+    },
+    {
+      "id": "travel-transport-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "A bitllet is a travel ticket, an andana is the platform and a parada is a stop. Local announcements distinguish departures (sortides), arrivals (arribades) and delays (retards). Rodalies refers to the regional rail service around cities such as Barcelona.",
+        "commonMistake": "Sortida can be an exit on a sign or a departure on a timetable. Check whether the text names a door or a time.",
+        "examples": [
+          {
+            "fr": "El bitllet és d’anada i tornada.",
+            "en": "The ticket is a return ticket.",
+            "note": "Both outward and return journeys are included."
+          },
+          {
+            "fr": "Esperem a l’andana número dos.",
+            "en": "We're waiting on platform two.",
+            "note": "An andana is where passengers stand to board."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La sortida del tren és a les dotze.",
+            "en": "The train departs at twelve.",
+            "note": "With a train and a time, sortida names departure."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "travel-transport-vocab.1",
+          "fr": "El bitllet és d’anada i tornada.",
+          "en": "The ticket is a return ticket.",
+          "ex": "El bitllet és d’anada i tornada.",
+          "exEn": "The ticket is a return ticket.",
+          "blank": "d’anada i tornada",
+          "alts": [],
+          "testable": true,
+          "note": "Both outward and return journeys are included."
+        },
+        {
+          "id": "travel-transport-vocab.2",
+          "fr": "Esperem a l’andana número dos.",
+          "en": "We're waiting on platform two.",
+          "ex": "Esperem a l’andana número dos.",
+          "exEn": "We're waiting on platform two.",
+          "blank": "l’andana",
+          "alts": [],
+          "testable": true,
+          "note": "An andana is where passengers stand to board."
+        },
+        {
+          "id": "travel-transport-vocab.3",
+          "fr": "La sortida del tren és a les dotze.",
+          "en": "The train departs at twelve.",
+          "ex": "La sortida del tren és a les dotze.",
+          "exEn": "The train departs at twelve.",
+          "blank": "sortida",
+          "alts": [],
+          "testable": true,
+          "note": "With a train and a time, sortida names departure."
+        },
+        {
+          "id": "travel-transport-vocab.4",
+          "fr": "Baixem a la propera parada.",
+          "en": "We get off at the next stop.",
+          "ex": "Baixem a la propera parada.",
+          "exEn": "We get off at the next stop.",
+          "blank": "parada",
+          "alts": [],
+          "testable": true,
+          "note": "A bitllet is a travel ticket, an andana is the platform and a parada is a stop. Local announcements distinguish departures (sortides), arrivals (arribades) and delays (retards). Rodalies refers to the regional rail service around cities such as Barcelona."
+        },
+        {
+          "id": "travel-transport-vocab.5",
+          "fr": "El tren porta deu minuts de retard.",
+          "en": "The train is ten minutes late.",
+          "ex": "El tren porta deu minuts de retard.",
+          "exEn": "The train is ten minutes late.",
+          "blank": "retard",
+          "alts": [],
+          "testable": true,
+          "note": "A bitllet is a travel ticket, an andana is the platform and a parada is a stop. Local announcements distinguish departures (sortides), arrivals (arribades) and delays (retards). Rodalies refers to the regional rail service around cities such as Barcelona."
+        },
+        {
+          "id": "travel-transport-vocab.6",
+          "fr": "On puc fer transbord?",
+          "en": "Where can I change services?",
+          "ex": "On puc fer transbord?",
+          "exEn": "Where can I change services?",
+          "blank": "transbord",
+          "alts": [],
+          "testable": true,
+          "note": "A bitllet is a travel ticket, an andana is the platform and a parada is a stop. Local announcements distinguish departures (sortides), arrivals (arribades) and delays (retards). Rodalies refers to the regional rail service around cities such as Barcelona."
+        },
+        {
+          "id": "travel-transport-vocab.7",
+          "fr": "Hem perdut l’últim autobús.",
+          "en": "We've missed the last bus.",
+          "ex": "Hem perdut l’últim autobús.",
+          "exEn": "We've missed the last bus.",
+          "blank": "autobús",
+          "alts": [],
+          "testable": true,
+          "note": "A bitllet is a travel ticket, an andana is the platform and a parada is a stop. Local announcements distinguish departures (sortides), arrivals (arribades) and delays (retards). Rodalies refers to the regional rail service around cities such as Barcelona."
+        },
+        {
+          "id": "travel-transport-vocab.8",
+          "fr": "Agafarem el metro fins al centre.",
+          "en": "We'll take the underground to the centre.",
+          "ex": "Agafarem el metro fins al centre.",
+          "exEn": "We'll take the underground to the centre.",
+          "blank": "metro",
+          "alts": [],
+          "testable": true,
+          "note": "A bitllet is a travel ticket, an andana is the platform and a parada is a stop. Local announcements distinguish departures (sortides), arrivals (arribades) and delays (retards). Rodalies refers to the regional rail service around cities such as Barcelona."
+        },
+        {
+          "id": "travel-transport-vocab.9",
+          "fr": "Aquest tren de Rodalies para a Mataró.",
+          "en": "This Rodalies train stops in Mataró.",
+          "ex": "Aquest tren de Rodalies para a Mataró.",
+          "exEn": "This Rodalies train stops in Mataró.",
+          "blank": "Rodalies",
+          "alts": [],
+          "testable": true,
+          "note": "A bitllet is a travel ticket, an andana is the platform and a parada is a stop. Local announcements distinguish departures (sortides), arrivals (arribades) and delays (retards). Rodalies refers to the regional rail service around cities such as Barcelona."
+        },
+        {
+          "id": "travel-transport-vocab.10",
+          "fr": "Miro l’horari abans de sortir.",
+          "en": "I check the timetable before leaving.",
+          "ex": "Miro l’horari abans de sortir.",
+          "exEn": "I check the timetable before leaving.",
+          "blank": "l’horari",
+          "alts": [],
+          "testable": true,
+          "note": "A bitllet is a travel ticket, an andana is the platform and a parada is a stop. Local announcements distinguish departures (sortides), arrivals (arribades) and delays (retards). Rodalies refers to the regional rail service around cities such as Barcelona."
+        }
+      ],
+      "probes": [
+        {
+          "id": "travel-transport-vocab.p1",
+          "fr": "«Andana quatre.»",
+          "en": "Where to wait for the train.",
+          "options": [
+            "How much to pay.",
+            "When the shop closes.",
+            "How many stops to travel."
+          ],
+          "ex": "El tren de les set surt de l’andana quatre.",
+          "exEn": "The seven o'clock train leaves from platform four."
+        },
+        {
+          "id": "travel-transport-vocab.p2",
+          "fr": "«Només vull un bitllet d’anada.»",
+          "en": "I want a one-way ticket.",
+          "options": [
+            "I want a monthly pass.",
+            "I want to return today on the same ticket.",
+            "I want a ticket for two."
+          ],
+          "ex": "Un bitllet d’anada fins a Vic, si us plau.",
+          "exEn": "A one-way ticket to Vic, please."
+        },
+        {
+          "id": "travel-transport-vocab.p3",
+          "fr": "El bus havia d’arribar a les vuit. Arriba a les vuit i deu.",
+          "en": "Porta deu minuts de retard.",
+          "options": [
+            "Fa transbord a les vuit.",
+            "Arriba deu minuts abans.",
+            "Ha canviat d’andana."
+          ],
+          "ex": "Avui el bus porta deu minuts de retard.",
+          "exEn": "The bus is ten minutes late today.",
+          "ask": "Which description matches «El bus havia d’arribar a les vuit. Arriba a les vuit i deu»?"
+        }
+      ]
+    },
+    {
+      "id": "health-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Describe symptoms with tinc febre or tinc tos. In em fa mal el cap, the body part determines fa or fan. Use demanar hora to make an appointment and farmàcia to name a pharmacy.",
+        "commonMistake": "Say em fan mal els peus for two feet. The affected person's number does not determine whether the verb is singular.",
+        "examples": [
+          {
+            "fr": "Em fa mal el cap des d’ahir.",
+            "en": "I've had a headache since yesterday.",
+            "note": "El cap is singular."
+          },
+          {
+            "fr": "Em fan mal els peus quan camino.",
+            "en": "My feet hurt when I walk.",
+            "note": "Els peus is plural."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A la nena li fa mal la panxa.",
+            "en": "The girl's stomach hurts.",
+            "note": "Li identifies who feels the pain."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "health-vocab.1",
+          "fr": "Em fa mal el cap des d’ahir.",
+          "en": "I've had a headache since yesterday.",
+          "ex": "Em fa mal el cap des d’ahir.",
+          "exEn": "I've had a headache since yesterday.",
+          "blank": "fa mal",
+          "alts": [],
+          "testable": true,
+          "note": "El cap is singular."
+        },
+        {
+          "id": "health-vocab.2",
+          "fr": "Em fan mal els peus quan camino.",
+          "en": "My feet hurt when I walk.",
+          "ex": "Em fan mal els peus quan camino.",
+          "exEn": "My feet hurt when I walk.",
+          "blank": "fan mal",
+          "alts": [],
+          "testable": true,
+          "note": "Els peus is plural."
+        },
+        {
+          "id": "health-vocab.3",
+          "fr": "A la nena li fa mal la panxa.",
+          "en": "The girl's stomach hurts.",
+          "ex": "A la nena li fa mal la panxa.",
+          "exEn": "The girl's stomach hurts.",
+          "blank": "li fa mal",
+          "alts": [],
+          "testable": true,
+          "note": "Li identifies who feels the pain."
+        },
+        {
+          "id": "health-vocab.4",
+          "fr": "Avui tinc febre i em quedo a casa.",
+          "en": "I have a fever today and I'm staying home.",
+          "ex": "Avui tinc febre i em quedo a casa.",
+          "exEn": "I have a fever today and I'm staying home.",
+          "blank": "febre",
+          "alts": [],
+          "testable": true,
+          "note": "Describe symptoms with tinc febre or tinc tos. In em fa mal el cap, the body part determines fa or fan. Use demanar hora to make an appointment and farmàcia to name a pharmacy."
+        },
+        {
+          "id": "health-vocab.5",
+          "fr": "Puc demanar hora amb la metgessa?",
+          "en": "Can I book an appointment with the doctor?",
+          "ex": "Puc demanar hora amb la metgessa?",
+          "exEn": "Can I book an appointment with the doctor?",
+          "blank": "demanar hora",
+          "alts": [],
+          "testable": true,
+          "note": "Describe symptoms with tinc febre or tinc tos. In em fa mal el cap, the body part determines fa or fan. Use demanar hora to make an appointment and farmàcia to name a pharmacy."
+        },
+        {
+          "id": "health-vocab.6",
+          "fr": "Tinc tos des de dilluns.",
+          "en": "I've had a cough since Monday.",
+          "ex": "Tinc tos des de dilluns.",
+          "exEn": "I've had a cough since Monday.",
+          "blank": "tos",
+          "alts": [],
+          "testable": true,
+          "note": "Describe symptoms with tinc febre or tinc tos. In em fa mal el cap, the body part determines fa or fan. Use demanar hora to make an appointment and farmàcia to name a pharmacy."
+        },
+        {
+          "id": "health-vocab.7",
+          "fr": "La farmàcia obre a les nou.",
+          "en": "The pharmacy opens at nine.",
+          "ex": "La farmàcia obre a les nou.",
+          "exEn": "The pharmacy opens at nine.",
+          "blank": "farmàcia",
+          "alts": [],
+          "testable": true,
+          "note": "Describe symptoms with tinc febre or tinc tos. In em fa mal el cap, the body part determines fa or fan. Use demanar hora to make an appointment and farmàcia to name a pharmacy."
+        },
+        {
+          "id": "health-vocab.8",
+          "fr": "El metge em pregunta com em trobo.",
+          "en": "The doctor asks how I'm feeling.",
+          "ex": "El metge em pregunta com em trobo.",
+          "exEn": "The doctor asks how I'm feeling.",
+          "blank": "metge",
+          "alts": [],
+          "testable": true,
+          "note": "Describe symptoms with tinc febre or tinc tos. In em fa mal el cap, the body part determines fa or fan. Use demanar hora to make an appointment and farmàcia to name a pharmacy."
+        },
+        {
+          "id": "health-vocab.9",
+          "fr": "Ja em trobo més bé.",
+          "en": "I'm feeling better now.",
+          "ex": "Ja em trobo més bé.",
+          "exEn": "I'm feeling better now.",
+          "blank": "em trobo",
+          "alts": [],
+          "testable": true,
+          "note": "Describe symptoms with tinc febre or tinc tos. In em fa mal el cap, the body part determines fa or fan. Use demanar hora to make an appointment and farmàcia to name a pharmacy."
+        },
+        {
+          "id": "health-vocab.10",
+          "fr": "He de recollir el medicament.",
+          "en": "I need to collect the medicine.",
+          "ex": "He de recollir el medicament.",
+          "exEn": "I need to collect the medicine.",
+          "blank": "medicament",
+          "alts": [],
+          "testable": true,
+          "note": "Describe symptoms with tinc febre or tinc tos. In em fa mal el cap, the body part determines fa or fan. Use demanar hora to make an appointment and farmàcia to name a pharmacy."
+        }
+      ],
+      "probes": [
+        {
+          "id": "health-vocab.p1",
+          "fr": "Em ___ mal les cames.",
+          "en": "fan",
+          "options": [
+            "fa",
+            "fas",
+            "fem"
+          ],
+          "ex": "Després de caminar em fan mal les cames.",
+          "exEn": "My legs hurt after walking."
+        },
+        {
+          "id": "health-vocab.p2",
+          "fr": "«Tinc hora amb la metgessa a les onze.»",
+          "en": "I have an appointment at eleven.",
+          "options": [
+            "I work at the pharmacy until eleven.",
+            "I take a train at eleven.",
+            "I have been unwell for eleven hours."
+          ],
+          "ex": "Tinc hora amb la metgessa demà a les onze.",
+          "exEn": "I have a doctor's appointment tomorrow at eleven."
+        },
+        {
+          "id": "health-vocab.p3",
+          "fr": "«On puc recollir aquest medicament?»",
+          "en": "A la farmàcia.",
+          "options": [
+            "A l’andana.",
+            "A la peixateria.",
+            "Al cinema."
+          ],
+          "ex": "Recolliré el medicament a la farmàcia del barri.",
+          "exEn": "I'll collect the medicine at the local pharmacy.",
+          "ask": "Which place answers «On puc recollir aquest medicament?»?"
+        }
+      ]
+    },
+    {
+      "id": "daily-routine-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Describe a daily sequence with al matí, després and al vespre. Many personal routines use a pronoun, as in llevar-se, vestir-se or dutxar-se. Other actions such as esmorzar and sopar can be used on their own.",
+        "commonMistake": "Dress yourself with em vesteixo, but eat breakfast with esmorzo. Do not add a reflexive pronoun to every routine verb.",
+        "examples": [
+          {
+            "fr": "Al matí em llevo a les set.",
+            "en": "I get up at seven in the morning.",
+            "note": "Llevar-se refers to getting out of bed."
+          },
+          {
+            "fr": "Després em dutxo amb aigua calenta.",
+            "en": "Then I have a shower with warm water.",
+            "note": "The shower is part of the speaker's own routine."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Esmorzo abans d’anar a treballar.",
+            "en": "I have breakfast before going to work.",
+            "note": "Here esmorzar takes no reflexive pronoun."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "daily-routine-vocab.1",
+          "fr": "Al matí em llevo a les set.",
+          "en": "I get up at seven in the morning.",
+          "ex": "Al matí em llevo a les set.",
+          "exEn": "I get up at seven in the morning.",
+          "blank": "em llevo",
+          "alts": [],
+          "testable": true,
+          "note": "Llevar-se refers to getting out of bed."
+        },
+        {
+          "id": "daily-routine-vocab.2",
+          "fr": "Després em dutxo amb aigua calenta.",
+          "en": "Then I have a shower with warm water.",
+          "ex": "Després em dutxo amb aigua calenta.",
+          "exEn": "Then I have a shower with warm water.",
+          "blank": "em dutxo",
+          "alts": [],
+          "testable": true,
+          "note": "The shower is part of the speaker's own routine."
+        },
+        {
+          "id": "daily-routine-vocab.3",
+          "fr": "Esmorzo abans d’anar a treballar.",
+          "en": "I have breakfast before going to work.",
+          "ex": "Esmorzo abans d’anar a treballar.",
+          "exEn": "I have breakfast before going to work.",
+          "blank": "Esmorzo",
+          "alts": [],
+          "testable": true,
+          "note": "Here esmorzar takes no reflexive pronoun."
+        },
+        {
+          "id": "daily-routine-vocab.4",
+          "fr": "Em vesteixo després de la dutxa.",
+          "en": "I get dressed after my shower.",
+          "ex": "Em vesteixo després de la dutxa.",
+          "exEn": "I get dressed after my shower.",
+          "blank": "Em vesteixo",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a daily sequence with al matí, després and al vespre. Many personal routines use a pronoun, as in llevar-se, vestir-se or dutxar-se. Other actions such as esmorzar and sopar can be used on their own."
+        },
+        {
+          "id": "daily-routine-vocab.5",
+          "fr": "Ens rentem les dents al matí.",
+          "en": "We brush our teeth in the morning.",
+          "ex": "Ens rentem les dents al matí.",
+          "exEn": "We brush our teeth in the morning.",
+          "blank": "rentem les dents",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a daily sequence with al matí, després and al vespre. Many personal routines use a pronoun, as in llevar-se, vestir-se or dutxar-se. Other actions such as esmorzar and sopar can be used on their own."
+        },
+        {
+          "id": "daily-routine-vocab.6",
+          "fr": "Dino amb les companyes a la una.",
+          "en": "I have lunch with my colleagues at one.",
+          "ex": "Dino amb les companyes a la una.",
+          "exEn": "I have lunch with my colleagues at one.",
+          "blank": "Dino",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a daily sequence with al matí, després and al vespre. Many personal routines use a pronoun, as in llevar-se, vestir-se or dutxar-se. Other actions such as esmorzar and sopar can be used on their own."
+        },
+        {
+          "id": "daily-routine-vocab.7",
+          "fr": "A la tarda recullo els nens.",
+          "en": "In the afternoon I pick up the children.",
+          "ex": "A la tarda recullo els nens.",
+          "exEn": "In the afternoon I pick up the children.",
+          "blank": "A la tarda",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a daily sequence with al matí, després and al vespre. Many personal routines use a pronoun, as in llevar-se, vestir-se or dutxar-se. Other actions such as esmorzar and sopar can be used on their own."
+        },
+        {
+          "id": "daily-routine-vocab.8",
+          "fr": "Preparem el sopar abans de les vuit.",
+          "en": "We prepare dinner before eight.",
+          "ex": "Preparem el sopar abans de les vuit.",
+          "exEn": "We prepare dinner before eight.",
+          "blank": "sopar",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a daily sequence with al matí, després and al vespre. Many personal routines use a pronoun, as in llevar-se, vestir-se or dutxar-se. Other actions such as esmorzar and sopar can be used on their own."
+        },
+        {
+          "id": "daily-routine-vocab.9",
+          "fr": "Al vespre llegeixo una estona.",
+          "en": "In the evening I read for a little while.",
+          "ex": "Al vespre llegeixo una estona.",
+          "exEn": "In the evening I read for a little while.",
+          "blank": "Al vespre",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a daily sequence with al matí, després and al vespre. Many personal routines use a pronoun, as in llevar-se, vestir-se or dutxar-se. Other actions such as esmorzar and sopar can be used on their own."
+        },
+        {
+          "id": "daily-routine-vocab.10",
+          "fr": "Me’n vaig al llit a les deu.",
+          "en": "I go to bed at ten.",
+          "ex": "Me’n vaig al llit a les deu.",
+          "exEn": "I go to bed at ten.",
+          "blank": "al llit",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a daily sequence with al matí, després and al vespre. Many personal routines use a pronoun, as in llevar-se, vestir-se or dutxar-se. Other actions such as esmorzar and sopar can be used on their own."
+        }
+      ],
+      "probes": [
+        {
+          "id": "daily-routine-vocab.p1",
+          "fr": "«Primer em llevo; després em dutxo.»",
+          "en": "First I get up, then I shower.",
+          "options": [
+            "I shower before I get up.",
+            "I have dinner first.",
+            "I shower before I go to bed."
+          ],
+          "ex": "Em llevo i després em dutxo abans d’esmorzar.",
+          "exEn": "I get up and then shower before breakfast."
+        },
+        {
+          "id": "daily-routine-vocab.p2",
+          "fr": "A les vuit del matí prenc llet i pa. Estic ___.",
+          "en": "esmorzant",
+          "options": [
+            "sopant",
+            "dormint",
+            "tornant"
+          ],
+          "ex": "Estic esmorzant a la cuina.",
+          "exEn": "I'm having breakfast in the kitchen."
+        },
+        {
+          "id": "daily-routine-vocab.p3",
+          "fr": "Ja tinc la roba del carrer a la mà. Ara ___. (get dressed)",
+          "en": "em vesteixo",
+          "options": [
+            "em llevo",
+            "dino",
+            "em dutxo"
+          ],
+          "ex": "Ara em vesteixo per sortir al carrer.",
+          "exEn": "Now I'm getting dressed to go outside."
+        }
+      ]
+    },
+    {
+      "id": "leisure-sports-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use jugar a with a game or sport, tocar with a musical instrument and fer with activities such as cycling or swimming. An equip is a team and a partit can be a match.",
+        "commonMistake": "The English verb play has different equivalents. Play tennis is jugar a tennis; play the piano is tocar el piano.",
+        "examples": [
+          {
+            "fr": "El meu germà juga a futbol.",
+            "en": "My brother plays football.",
+            "note": "The sport follows jugar a."
+          },
+          {
+            "fr": "La Núria toca el piano a casa.",
+            "en": "Núria plays the piano at home.",
+            "note": "The instrument follows tocar."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Els dijous fem natació.",
+            "en": "We go swimming on Thursdays.",
+            "note": "Fer names the activity."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "leisure-sports-vocab.1",
+          "fr": "El meu germà juga a futbol.",
+          "en": "My brother plays football.",
+          "ex": "El meu germà juga a futbol.",
+          "exEn": "My brother plays football.",
+          "blank": "juga a",
+          "alts": [],
+          "testable": true,
+          "note": "The sport follows jugar a."
+        },
+        {
+          "id": "leisure-sports-vocab.2",
+          "fr": "La Núria toca el piano a casa.",
+          "en": "Núria plays the piano at home.",
+          "ex": "La Núria toca el piano a casa.",
+          "exEn": "Núria plays the piano at home.",
+          "blank": "toca",
+          "alts": [],
+          "testable": true,
+          "note": "The instrument follows tocar."
+        },
+        {
+          "id": "leisure-sports-vocab.3",
+          "fr": "Els dijous fem natació.",
+          "en": "We go swimming on Thursdays.",
+          "ex": "Els dijous fem natació.",
+          "exEn": "We go swimming on Thursdays.",
+          "blank": "natació",
+          "alts": [],
+          "testable": true,
+          "note": "Fer names the activity."
+        },
+        {
+          "id": "leisure-sports-vocab.4",
+          "fr": "Som de l’equip del barri.",
+          "en": "We're on the neighbourhood team.",
+          "ex": "Som de l’equip del barri.",
+          "exEn": "We're on the neighbourhood team.",
+          "blank": "l’equip",
+          "alts": [],
+          "testable": true,
+          "note": "Use jugar a with a game or sport, tocar with a musical instrument and fer with activities such as cycling or swimming. An equip is a team and a partit can be a match."
+        },
+        {
+          "id": "leisure-sports-vocab.5",
+          "fr": "Divendres anem a un concert.",
+          "en": "On Friday we're going to a concert.",
+          "ex": "Divendres anem a un concert.",
+          "exEn": "On Friday we're going to a concert.",
+          "blank": "concert",
+          "alts": [],
+          "testable": true,
+          "note": "Use jugar a with a game or sport, tocar with a musical instrument and fer with activities such as cycling or swimming. An equip is a team and a partit can be a match."
+        },
+        {
+          "id": "leisure-sports-vocab.6",
+          "fr": "El partit comença a les cinc.",
+          "en": "The match starts at five.",
+          "ex": "El partit comença a les cinc.",
+          "exEn": "The match starts at five.",
+          "blank": "partit",
+          "alts": [],
+          "testable": true,
+          "note": "Use jugar a with a game or sport, tocar with a musical instrument and fer with activities such as cycling or swimming. An equip is a team and a partit can be a match."
+        },
+        {
+          "id": "leisure-sports-vocab.7",
+          "fr": "Aprenc a tocar la guitarra.",
+          "en": "I'm learning to play the guitar.",
+          "ex": "Aprenc a tocar la guitarra.",
+          "exEn": "I'm learning to play the guitar.",
+          "blank": "tocar",
+          "alts": [],
+          "testable": true,
+          "note": "Use jugar a with a game or sport, tocar with a musical instrument and fer with activities such as cycling or swimming. An equip is a team and a partit can be a match."
+        },
+        {
+          "id": "leisure-sports-vocab.8",
+          "fr": "Vols jugar a cartes amb mi?",
+          "en": "Do you want to play cards with me?",
+          "ex": "Vols jugar a cartes amb mi?",
+          "exEn": "Do you want to play cards with me?",
+          "blank": "jugar a",
+          "alts": [],
+          "testable": true,
+          "note": "Use jugar a with a game or sport, tocar with a musical instrument and fer with activities such as cycling or swimming. An equip is a team and a partit can be a match."
+        },
+        {
+          "id": "leisure-sports-vocab.9",
+          "fr": "Anem amb bicicleta vora el riu.",
+          "en": "We ride our bikes along the river.",
+          "ex": "Anem amb bicicleta vora el riu.",
+          "exEn": "We ride our bikes along the river.",
+          "blank": "bicicleta",
+          "alts": [],
+          "testable": true,
+          "note": "Use jugar a with a game or sport, tocar with a musical instrument and fer with activities such as cycling or swimming. An equip is a team and a partit can be a match."
+        },
+        {
+          "id": "leisure-sports-vocab.10",
+          "fr": "Al meu temps lliure faig fotos.",
+          "en": "In my free time I take photos.",
+          "ex": "Al meu temps lliure faig fotos.",
+          "exEn": "In my free time I take photos.",
+          "blank": "temps lliure",
+          "alts": [],
+          "testable": true,
+          "note": "Use jugar a with a game or sport, tocar with a musical instrument and fer with activities such as cycling or swimming. An equip is a team and a partit can be a match."
+        }
+      ],
+      "probes": [
+        {
+          "id": "leisure-sports-vocab.p1",
+          "fr": "La Marta ___ el violí. (plays an instrument)",
+          "en": "toca",
+          "options": [
+            "juga a",
+            "fa de",
+            "encén"
+          ],
+          "ex": "La Marta toca el violí amb una amiga.",
+          "exEn": "Marta plays the violin with a friend."
+        },
+        {
+          "id": "leisure-sports-vocab.p2",
+          "fr": "«Hem guanyat el partit.»",
+          "en": "We won the match.",
+          "options": [
+            "We joined the concert.",
+            "We bought the cards.",
+            "We missed the practice."
+          ],
+          "ex": "Avui hem guanyat el partit de futbol.",
+          "exEn": "Today we won the football match."
+        },
+        {
+          "id": "leisure-sports-vocab.p3",
+          "fr": "A què juguen amb una pilota i dues porteries?",
+          "en": "A futbol.",
+          "options": [
+            "Al piano.",
+            "A cartes.",
+            "Als escacs."
+          ],
+          "ex": "Els nens juguen a futbol amb dues porteries petites.",
+          "exEn": "The children play football with two small goals.",
+          "ask": "Which activity uses «una pilota i dues porteries»?"
+        }
+      ]
+    },
+    {
+      "id": "describing-people",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use ser for traits such as patient or tall, tenir for features such as hair or eyes, and portar for something being worn such as glasses. Place ordinary descriptive adjectives with their noun and let the endings agree.",
+        "commonMistake": "Els cabells are plural in these examples. Use té els cabells llargs for has long hair.",
+        "examples": [
+          {
+            "fr": "La Joana és molt pacient.",
+            "en": "Joana is very patient.",
+            "note": "Ser describes a character trait."
+          },
+          {
+            "fr": "El noi té els ulls verds.",
+            "en": "The boy has green eyes.",
+            "note": "Tenir introduces a physical feature."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La mestra porta ulleres.",
+            "en": "The teacher wears glasses.",
+            "note": "Portar tells us what she wears."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "describing-people.1",
+          "fr": "La Joana és molt pacient.",
+          "en": "Joana is very patient.",
+          "ex": "La Joana és molt pacient.",
+          "exEn": "Joana is very patient.",
+          "blank": "és",
+          "alts": [],
+          "testable": true,
+          "note": "Ser describes a character trait."
+        },
+        {
+          "id": "describing-people.2",
+          "fr": "El noi té els ulls verds.",
+          "en": "The boy has green eyes.",
+          "ex": "El noi té els ulls verds.",
+          "exEn": "The boy has green eyes.",
+          "blank": "té",
+          "alts": [],
+          "testable": true,
+          "note": "Tenir introduces a physical feature."
+        },
+        {
+          "id": "describing-people.3",
+          "fr": "La mestra porta ulleres.",
+          "en": "The teacher wears glasses.",
+          "ex": "La mestra porta ulleres.",
+          "exEn": "The teacher wears glasses.",
+          "blank": "porta",
+          "alts": [],
+          "testable": true,
+          "note": "Portar tells us what she wears."
+        },
+        {
+          "id": "describing-people.4",
+          "fr": "El meu germà és força alt.",
+          "en": "My brother is rather tall.",
+          "ex": "El meu germà és força alt.",
+          "exEn": "My brother is rather tall.",
+          "blank": "alt",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for traits such as patient or tall, tenir for features such as hair or eyes, and portar for something being worn such as glasses. Place ordinary descriptive adjectives with their noun and let the endings agree."
+        },
+        {
+          "id": "describing-people.5",
+          "fr": "La Júlia té els cabells curts.",
+          "en": "Júlia has short hair.",
+          "ex": "La Júlia té els cabells curts.",
+          "exEn": "Júlia has short hair.",
+          "blank": "curts",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for traits such as patient or tall, tenir for features such as hair or eyes, and portar for something being worn such as glasses. Place ordinary descriptive adjectives with their noun and let the endings agree."
+        },
+        {
+          "id": "describing-people.6",
+          "fr": "Avui porto una camisa blanca.",
+          "en": "Today I'm wearing a white shirt.",
+          "ex": "Avui porto una camisa blanca.",
+          "exEn": "Today I'm wearing a white shirt.",
+          "blank": "porto",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for traits such as patient or tall, tenir for features such as hair or eyes, and portar for something being worn such as glasses. Place ordinary descriptive adjectives with their noun and let the endings agree."
+        },
+        {
+          "id": "describing-people.7",
+          "fr": "En Pau té barba.",
+          "en": "Pau has a beard.",
+          "ex": "En Pau té barba.",
+          "exEn": "Pau has a beard.",
+          "blank": "barba",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for traits such as patient or tall, tenir for features such as hair or eyes, and portar for something being worn such as glasses. Place ordinary descriptive adjectives with their noun and let the endings agree."
+        },
+        {
+          "id": "describing-people.8",
+          "fr": "Les germanes són molt amables.",
+          "en": "The sisters are very kind.",
+          "ex": "Les germanes són molt amables.",
+          "exEn": "The sisters are very kind.",
+          "blank": "amables",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for traits such as patient or tall, tenir for features such as hair or eyes, and portar for something being worn such as glasses. Place ordinary descriptive adjectives with their noun and let the endings agree."
+        },
+        {
+          "id": "describing-people.9",
+          "fr": "El noi del jersei blau és tímid.",
+          "en": "The boy in the blue jumper is shy.",
+          "ex": "El noi del jersei blau és tímid.",
+          "exEn": "The boy in the blue jumper is shy.",
+          "blank": "tímid",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for traits such as patient or tall, tenir for features such as hair or eyes, and portar for something being worn such as glasses. Place ordinary descriptive adjectives with their noun and let the endings agree."
+        },
+        {
+          "id": "describing-people.10",
+          "fr": "La veïna té els cabells arrissats.",
+          "en": "The neighbour has curly hair.",
+          "ex": "La veïna té els cabells arrissats.",
+          "exEn": "The neighbour has curly hair.",
+          "blank": "arrissats",
+          "alts": [],
+          "testable": true,
+          "note": "Use ser for traits such as patient or tall, tenir for features such as hair or eyes, and portar for something being worn such as glasses. Place ordinary descriptive adjectives with their noun and let the endings agree."
+        }
+      ],
+      "probes": [
+        {
+          "id": "describing-people.p1",
+          "fr": "«La Júlia porta ulleres.»",
+          "en": "Júlia wears glasses.",
+          "options": [
+            "Júlia has green eyes.",
+            "Júlia is patient.",
+            "Júlia has short hair."
+          ],
+          "ex": "La Júlia porta ulleres per llegir.",
+          "exEn": "Júlia wears glasses to read."
+        },
+        {
+          "id": "describing-people.p2",
+          "fr": "La meva amiga ___ els ulls blaus.",
+          "en": "té",
+          "options": [
+            "és",
+            "porta a",
+            "són"
+          ],
+          "ex": "La meva amiga té els ulls blaus i els cabells foscos.",
+          "exEn": "My friend has blue eyes and dark hair."
+        },
+        {
+          "id": "describing-people.p3",
+          "fr": "«Espera amb calma i no es queixa.»",
+          "en": "És pacient.",
+          "options": [
+            "És alta.",
+            "Porta ulleres.",
+            "Té barba."
+          ],
+          "ex": "La veïna és pacient quan espera el bus.",
+          "exEn": "The neighbour is patient when waiting for the bus.",
+          "ask": "Which character trait fits «Espera amb calma i no es queixa»?"
+        }
+      ]
+    },
+    {
+      "id": "feelings-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Say how someone feels with estar and an adjective, or with expressions such as tenir por. Use contenta for a woman and contents for a masculine or mixed plural group. Use em sento for I feel.",
+        "commonMistake": "Tinc por expresses fear. Estic cansat describes tiredness; keep the construction used for each emotion or state.",
+        "examples": [
+          {
+            "fr": "Estic contenta de veure’t.",
+            "en": "I'm happy to see you, said by a woman.",
+            "note": "The adjective agrees with the speaker."
+          },
+          {
+            "fr": "Els nens estan nerviosos.",
+            "en": "The children are nervous.",
+            "note": "A plural subject takes a plural adjective."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tinc por quan sento aquell soroll.",
+            "en": "I'm afraid when I hear that noise.",
+            "note": "Fear uses tenir in this expression."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "feelings-vocab.1",
+          "fr": "Estic contenta de veure’t.",
+          "en": "I'm happy to see you, said by a woman.",
+          "ex": "Estic contenta de veure’t.",
+          "exEn": "I'm happy to see you, said by a woman.",
+          "blank": "contenta",
+          "alts": [],
+          "testable": true,
+          "note": "The adjective agrees with the speaker."
+        },
+        {
+          "id": "feelings-vocab.2",
+          "fr": "Els nens estan nerviosos.",
+          "en": "The children are nervous.",
+          "ex": "Els nens estan nerviosos.",
+          "exEn": "The children are nervous.",
+          "blank": "nerviosos",
+          "alts": [],
+          "testable": true,
+          "note": "A plural subject takes a plural adjective."
+        },
+        {
+          "id": "feelings-vocab.3",
+          "fr": "Tinc por quan sento aquell soroll.",
+          "en": "I'm afraid when I hear that noise.",
+          "ex": "Tinc por quan sento aquell soroll.",
+          "exEn": "I'm afraid when I hear that noise.",
+          "blank": "Tinc por",
+          "alts": [],
+          "testable": true,
+          "note": "Fear uses tenir in this expression."
+        },
+        {
+          "id": "feelings-vocab.4",
+          "fr": "Avui em sento tranquil.",
+          "en": "I feel calm today, said by a man.",
+          "ex": "Avui em sento tranquil.",
+          "exEn": "I feel calm today, said by a man.",
+          "blank": "tranquil",
+          "alts": [],
+          "testable": true,
+          "note": "Say how someone feels with estar and an adjective, or with expressions such as tenir por. Use contenta for a woman and contents for a masculine or mixed plural group. Use em sento for I feel."
+        },
+        {
+          "id": "feelings-vocab.5",
+          "fr": "La mare està preocupada pel viatge.",
+          "en": "Mum is worried about the trip.",
+          "ex": "La mare està preocupada pel viatge.",
+          "exEn": "Mum is worried about the trip.",
+          "blank": "preocupada",
+          "alts": [],
+          "testable": true,
+          "note": "Say how someone feels with estar and an adjective, or with expressions such as tenir por. Use contenta for a woman and contents for a masculine or mixed plural group. Use em sento for I feel."
+        },
+        {
+          "id": "feelings-vocab.6",
+          "fr": "Després de córrer estic cansada.",
+          "en": "I'm tired after running, said by a woman.",
+          "ex": "Després de córrer estic cansada.",
+          "exEn": "I'm tired after running, said by a woman.",
+          "blank": "cansada",
+          "alts": [],
+          "testable": true,
+          "note": "Say how someone feels with estar and an adjective, or with expressions such as tenir por. Use contenta for a woman and contents for a masculine or mixed plural group. Use em sento for I feel."
+        },
+        {
+          "id": "feelings-vocab.7",
+          "fr": "Ens fa il·lusió tornar-vos a veure.",
+          "en": "We're looking forward to seeing you again.",
+          "ex": "Ens fa il·lusió tornar-vos a veure.",
+          "exEn": "We're looking forward to seeing you again.",
+          "blank": "fa il·lusió",
+          "alts": [],
+          "testable": true,
+          "note": "Say how someone feels with estar and an adjective, or with expressions such as tenir por. Use contenta for a woman and contents for a masculine or mixed plural group. Use em sento for I feel."
+        },
+        {
+          "id": "feelings-vocab.8",
+          "fr": "Les noies estan tristes.",
+          "en": "The girls are sad.",
+          "ex": "Les noies estan tristes.",
+          "exEn": "The girls are sad.",
+          "blank": "tristes",
+          "alts": [],
+          "testable": true,
+          "note": "Say how someone feels with estar and an adjective, or with expressions such as tenir por. Use contenta for a woman and contents for a masculine or mixed plural group. Use em sento for I feel."
+        },
+        {
+          "id": "feelings-vocab.9",
+          "fr": "Ara estic més animat.",
+          "en": "I feel more cheerful now, said by a man.",
+          "ex": "Ara estic més animat.",
+          "exEn": "I feel more cheerful now, said by a man.",
+          "blank": "animat",
+          "alts": [],
+          "testable": true,
+          "note": "Say how someone feels with estar and an adjective, or with expressions such as tenir por. Use contenta for a woman and contents for a masculine or mixed plural group. Use em sento for I feel."
+        },
+        {
+          "id": "feelings-vocab.10",
+          "fr": "Estàs enfadat amb mi?",
+          "en": "Are you angry with me, speaking to a man?",
+          "ex": "Estàs enfadat amb mi?",
+          "exEn": "Are you angry with me, speaking to a man?",
+          "blank": "enfadat",
+          "alts": [],
+          "testable": true,
+          "note": "Say how someone feels with estar and an adjective, or with expressions such as tenir por. Use contenta for a woman and contents for a masculine or mixed plural group. Use em sento for I feel."
+        }
+      ],
+      "probes": [
+        {
+          "id": "feelings-vocab.p1",
+          "fr": "«No sé si el pare ha arribat bé. Estic preocupada.»",
+          "en": "I'm worried.",
+          "options": [
+            "I'm offended.",
+            "I'm bored.",
+            "I'm sleepy."
+          ],
+          "ex": "Estic preocupada perquè el pare encara no ha trucat.",
+          "exEn": "I'm worried because Dad hasn't called yet."
+        },
+        {
+          "id": "feelings-vocab.p2",
+          "fr": "Demà ve una amiga que estimo molt. Em fa ___. (I'm looking forward to it)",
+          "en": "il·lusió",
+          "options": [
+            "mal",
+            "mandra",
+            "por"
+          ],
+          "ex": "Em fa il·lusió que vingui la meva amiga.",
+          "exEn": "I'm excited that my friend is coming."
+        },
+        {
+          "id": "feelings-vocab.p3",
+          "fr": "«Les germanes estan molt ___.» (happy)",
+          "en": "contentes",
+          "options": [
+            "contents",
+            "contenta",
+            "content"
+          ],
+          "ex": "Les germanes estan molt contentes amb la notícia.",
+          "exEn": "The sisters are very happy about the news."
+        }
+      ]
+    },
+    {
+      "id": "nature-and-animals-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "A landscape can include mar, costa, platja, bosc, riu and muntanya. Use specific animal words in a scene, such as un ocell in a tree or un peix in water. Distinguish the entire coast from one beach.",
+        "commonMistake": "Un bosc is a wood or forest. Un arbre refers to one tree. Likewise a platja is one stretch of beach, not the whole coast.",
+        "examples": [
+          {
+            "fr": "El riu passa pel poble.",
+            "en": "The river runs through the village.",
+            "note": "A river flows through the landscape."
+          },
+          {
+            "fr": "Fem una volta pel bosc.",
+            "en": "We're taking a walk through the woods.",
+            "note": "Bosc refers to the wooded area."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Un ocell descansa a l’arbre.",
+            "en": "A bird is resting in the tree.",
+            "note": "One tree is an arbre."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "nature-and-animals-vocab.1",
+          "fr": "El riu passa pel poble.",
+          "en": "The river runs through the village.",
+          "ex": "El riu passa pel poble.",
+          "exEn": "The river runs through the village.",
+          "blank": "riu",
+          "alts": [],
+          "testable": true,
+          "note": "A river flows through the landscape."
+        },
+        {
+          "id": "nature-and-animals-vocab.2",
+          "fr": "Fem una volta pel bosc.",
+          "en": "We're taking a walk through the woods.",
+          "ex": "Fem una volta pel bosc.",
+          "exEn": "We're taking a walk through the woods.",
+          "blank": "bosc",
+          "alts": [],
+          "testable": true,
+          "note": "Bosc refers to the wooded area."
+        },
+        {
+          "id": "nature-and-animals-vocab.3",
+          "fr": "Un ocell descansa a l’arbre.",
+          "en": "A bird is resting in the tree.",
+          "ex": "Un ocell descansa a l’arbre.",
+          "exEn": "A bird is resting in the tree.",
+          "blank": "l’arbre",
+          "alts": [],
+          "testable": true,
+          "note": "One tree is an arbre."
+        },
+        {
+          "id": "nature-and-animals-vocab.4",
+          "fr": "La platja és de sorra fina.",
+          "en": "The beach has fine sand.",
+          "ex": "La platja és de sorra fina.",
+          "exEn": "The beach has fine sand.",
+          "blank": "platja",
+          "alts": [],
+          "testable": true,
+          "note": "A landscape can include mar, costa, platja, bosc, riu and muntanya. Use specific animal words in a scene, such as un ocell in a tree or un peix in water. Distinguish the entire coast from one beach."
+        },
+        {
+          "id": "nature-and-animals-vocab.5",
+          "fr": "Pugem a la muntanya al matí.",
+          "en": "We go up the mountain in the morning.",
+          "ex": "Pugem a la muntanya al matí.",
+          "exEn": "We go up the mountain in the morning.",
+          "blank": "muntanya",
+          "alts": [],
+          "testable": true,
+          "note": "A landscape can include mar, costa, platja, bosc, riu and muntanya. Use specific animal words in a scene, such as un ocell in a tree or un peix in water. Distinguish the entire coast from one beach."
+        },
+        {
+          "id": "nature-and-animals-vocab.6",
+          "fr": "Veiem peixos a l’aigua clara.",
+          "en": "We can see fish in the clear water.",
+          "ex": "Veiem peixos a l’aigua clara.",
+          "exEn": "We can see fish in the clear water.",
+          "blank": "peixos",
+          "alts": [],
+          "testable": true,
+          "note": "A landscape can include mar, costa, platja, bosc, riu and muntanya. Use specific animal words in a scene, such as un ocell in a tree or un peix in water. Distinguish the entire coast from one beach."
+        },
+        {
+          "id": "nature-and-animals-vocab.7",
+          "fr": "La costa és plena de pobles petits.",
+          "en": "The coast is full of small villages.",
+          "ex": "La costa és plena de pobles petits.",
+          "exEn": "The coast is full of small villages.",
+          "blank": "costa",
+          "alts": [],
+          "testable": true,
+          "note": "A landscape can include mar, costa, platja, bosc, riu and muntanya. Use specific animal words in a scene, such as un ocell in a tree or un peix in water. Distinguish the entire coast from one beach."
+        },
+        {
+          "id": "nature-and-animals-vocab.8",
+          "fr": "Una vaca menja herba al camp.",
+          "en": "A cow is eating grass in the field.",
+          "ex": "Una vaca menja herba al camp.",
+          "exEn": "A cow is eating grass in the field.",
+          "blank": "vaca",
+          "alts": [],
+          "testable": true,
+          "note": "A landscape can include mar, costa, platja, bosc, riu and muntanya. Use specific animal words in a scene, such as un ocell in a tree or un peix in water. Distinguish the entire coast from one beach."
+        },
+        {
+          "id": "nature-and-animals-vocab.9",
+          "fr": "Aquest camí arriba fins al llac.",
+          "en": "This path goes as far as the lake.",
+          "ex": "Aquest camí arriba fins al llac.",
+          "exEn": "This path goes as far as the lake.",
+          "blank": "llac",
+          "alts": [],
+          "testable": true,
+          "note": "A landscape can include mar, costa, platja, bosc, riu and muntanya. Use specific animal words in a scene, such as un ocell in a tree or un peix in water. Distinguish the entire coast from one beach."
+        },
+        {
+          "id": "nature-and-animals-vocab.10",
+          "fr": "Un gos corre darrere la pilota.",
+          "en": "A dog runs after the ball.",
+          "ex": "Un gos corre darrere la pilota.",
+          "exEn": "A dog runs after the ball.",
+          "blank": "gos",
+          "alts": [],
+          "testable": true,
+          "note": "A landscape can include mar, costa, platja, bosc, riu and muntanya. Use specific animal words in a scene, such as un ocell in a tree or un peix in water. Distinguish the entire coast from one beach."
+        }
+      ],
+      "probes": [
+        {
+          "id": "nature-and-animals-vocab.p1",
+          "fr": "«Un ocell vola sobre el llac.»",
+          "en": "A bird is flying over the lake.",
+          "options": [
+            "A fish is swimming up a river.",
+            "A cow is standing by the sea.",
+            "A dog is running through the forest."
+          ],
+          "ex": "Un ocell vola sobre el llac al vespre.",
+          "exEn": "A bird flies over the lake in the evening."
+        },
+        {
+          "id": "nature-and-animals-vocab.p2",
+          "fr": "«Hi ha molts arbres junts en aquest ___.» (woodland)",
+          "en": "bosc",
+          "options": [
+            "port",
+            "riu",
+            "mar"
+          ],
+          "ex": "En aquest bosc hi ha molts arbres alts.",
+          "exEn": "There are many tall trees in this wood."
+        },
+        {
+          "id": "nature-and-animals-vocab.p3",
+          "fr": "«Vull caminar per la sorra, vora el mar.»",
+          "en": "Vaig a la platja.",
+          "options": [
+            "Vaig al cim.",
+            "Vaig al bosc.",
+            "Vaig al riu de muntanya."
+          ],
+          "ex": "Anem a la platja a caminar per la sorra.",
+          "exEn": "We're going to the beach to walk on the sand.",
+          "ask": "Which outing fits «Vull caminar per la sorra, vora el mar»?"
+        }
+      ]
     }
   ]
 }

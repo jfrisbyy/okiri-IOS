@@ -36,3 +36,11 @@
 - simple-online-posts.p3 “Correu electrònic” can mean email, an email message or an email address in a form. Add a visible form context, e.g. “En un formulari de contacte: Correu electrònic: ____”. The answer “email address” then follows.
 - everyday-transactions.9 “És per emportar” is heard; model a full natural form in the exchange, e.g. “M’ho emporto, si us plau” (I'm taking it away) or “És per emportar-se”, and align feedback. Keep other regional solutions available in free-response tasks when appropriate.
 - question-intonation.p1: “Ja hi som?” may ask for information (“Are we there yet?”), rather than implying the speaker expects a confirmation. Accept a neutral yes/no reading in the explanation.
+# Catalan A2 language check, first ten skills
+
+[I] dbb3e583. Checked the early A2 past forms, clitic positions, quantities, locatives and reflexive verbs. Agreement in the examples and keys is generally sound. The written feedback can teach verb formation while respecting variation in how speakers frame an event.
+
+- past-tense-choice.p2: “Avui ___ a casa” allows *vaig arribar* for some speakers and contexts. The English ask explicitly requests a present perfect; make the same request visible in the Catalan stem or swap the distractor if the host sometimes renders the target field alone. Standalone “I've arrived home at two today” is stiff in English. Use “I got home at two today” with brief information about how the Catalan form construes the current time period.
+- pronoun-en-partitive: teach the provided n' form in context (n’he), not a blanket rule of contraction before every vowel. Posa’n is written with a final attached weak form after the verb.
+- pronoun-hi-locative: A l’escola, hi ha un pati is existential. Use it as explicit contrast rather than as proof the locative pronoun refers back to a lieu previously introduced.
+- reflexive-verbs: En Pau es queda a casa uses quedar-se as a pronominal verb; bathing or dressing oneself are properly reflexive. Keep the explanatory distinction visible in the item’s note if it carries mastery credit.

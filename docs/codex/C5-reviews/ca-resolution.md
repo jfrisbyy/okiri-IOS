@@ -13,3 +13,7 @@ Accuracy 21–40 at bdbeb30b: elided forms now join the following word directly;
 ### Linguistic review of A1 skills 41–55
 
 [I] Marked the local glide variation in peix; distinguished ç from a separate alphabet letter and displayed ó with the acute mark. The form prompt now contextualizes an email address, Ja hi som? admits a neutral question about arrival, and the takeaway transaction uses M’ho emporto, si us plau.
+
+### Open at the requested stopping point
+
+The four independent A findings on A2 skills 56–65 are preserved in ca-A.md. Their dispositions are pending. The prior A findings on 1–55 and B findings on 1–20 have recorded dispositions. The remaining review queues and lexical scope are in C5-REPORT.md.

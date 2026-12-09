@@ -1,5 +1,5 @@
 -- 0036: source catalogue keyset reads, for review only.
--- Apply after 0031 with 0023 and 0029 installed. The source service uses
+-- Apply after 0034 with 0023, 0029 and 0031 installed. The source service uses
 -- these dedicated RPCs with an optional after key or exact entryId.
 -- The legacy source and feed RPCs keep their request and response contracts.
 --
@@ -115,10 +115,14 @@ as $$
          o.provenance ->> 'outletName', o.provenance ->> 'url', o.images,
          v.headline, v.paragraphs, v.lex
   from public.originals o
+  left join public.news_sources ns on ns.id = o.outlet_id
   left join public.original_level_versions v
     on v.original_id = o.id and v.language = p ->> 'language' and v.level = p ->> 'level' and v.status = 'ready'
   where o.kind = 'news'
     and o.outlet_id = p ->> 'outletId'
+    and coalesce(ns.blocked, false) = false
+    and o.quality_ok is not false
+    and not (o.outlet_id = any (array(select jsonb_array_elements_text(coalesce(p -> 'blockedOutlets', '[]'::jsonb)))))
     and (o.expires_at is null or o.expires_at > now())
     and (o.published_at is null or o.published_at <= now())
     and (p ->> 'entryId' is null or p ->> 'entryId' =

@@ -17,7 +17,7 @@
 // play — needs a well-formed install id and its own per-install, per-IP and global caps, and fails
 // closed. A refused fetch never blocks the page: it is served from the cache or the pool alone.
 
-import { CONFIG, OFFICIAL_CONFIG, SOURCE_PAGE_CONFIG } from "./config.ts";
+import { CONFIG, NEWS_QUALITY_CONFIG, OFFICIAL_CONFIG, SOURCE_PAGE_CONFIG } from "./config.ts";
 import type { CefrBand, Config } from "./config.ts";
 import type { FeedV2Item } from "./feed_v2_contract.ts";
 import { newsItemV2, toFeedItemV2 } from "./feed_v2_select.ts";
@@ -588,8 +588,9 @@ async function outletPage(
     const articles = rows.map(article).filter((item): item is FeedV2Item => item !== undefined);
     return buildPage(request, profile(name), [], articles, "none", false, cfg);
   }
+  const catalogueParams = { ...params, catalogue: true, blockedOutlets: NEWS_QUALITY_CONFIG.outlets.blockedDomains };
   if (entry) {
-    const [row] = await deps.newsItems({ ...params, catalogue: true, entryId: entry.id, limit: 1 });
+    const [row] = await deps.newsItems({ ...catalogueParams, entryId: entry.id, limit: 1 });
     const item = row && article(row);
     return item ? buildPage(request, profile(row.outlet_name ?? request.id), [], [item], "none", false, cfg) : null;
   }
@@ -597,8 +598,8 @@ async function outletPage(
   const size = Math.min(cfg.latestCount, cap);
   const key = (row: NewsCandidateRow) => articleKey(row, request);
   const [rows, pending] = await Promise.all([
-    readCatalogueWindow(deps.newsItems, { ...params, catalogue: true, after: catalogueAfter(paging) }, size, cap, key),
-    pendingVersions(deps.newsItems, params, request, deps, cap),
+    readCatalogueWindow(deps.newsItems, { ...catalogueParams, after: catalogueAfter(paging) }, size, cap, key),
+    pendingVersions(deps.newsItems, catalogueParams, request, deps, cap),
   ]);
   const name = (rows.find((row) => row.outlet_name) ?? pending.find((row) => row.outlet_name))?.outlet_name?.trim();
   if (!name && !paging.position) return null;

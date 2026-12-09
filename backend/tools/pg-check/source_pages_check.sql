@@ -174,6 +174,21 @@ select pg_temp.expect('keyset: publisher ready selection precedes the read cap',
 select pg_temp.expect('keyset: pending publisher version is queried separately',
   (select original_id from public.source_news_catalogue('{"catalogue":true,"pending":true,"outletId":"outlet.example","language":"fr","level":"B1","limit":1}')),
   '00000000-0000-4000-8000-000000000002');
+update public.originals set quality_ok = false where id = '00000000-0000-4000-8000-000000000001';
+select pg_temp.expect('keyset: exact original rechecks the current negative quality verdict',
+  (select count(*) from public.source_news_catalogue('{"outletId":"outlet.example","language":"fr","level":"B1","limit":1,
+    "entryId":"news:00000000-0000-4000-8000-000000000001:fr:B1"}')), 0::bigint);
+update public.originals set quality_ok = null where id = '00000000-0000-4000-8000-000000000001';
+insert into public.news_sources (id, name, blocked) values ('outlet.example', 'Outlet', true);
+select pg_temp.expect('keyset: a newly blocked publisher has no eligible ready or pending source entries',
+  (select count(*) from public.source_news_catalogue('{"outletId":"outlet.example","language":"fr","level":"B1","limit":1}')) +
+  (select count(*) from public.source_news_catalogue('{"pending":true,"outletId":"outlet.example","language":"fr","level":"B1","limit":1}')), 0::bigint);
+update public.news_sources set blocked = false where id = 'outlet.example';
+select pg_temp.expect('keyset: configured outlet blocks apply before the read cap',
+  (select count(*) from public.source_news_catalogue('{"outletId":"outlet.example","language":"fr","level":"B1","limit":1,
+    "blockedOutlets":["outlet.example"]}')), 0::bigint);
+select pg_temp.expect('legacy source contract retains its existing publisher eligibility',
+  (select count(*) from public.source_news_items('{"outletId":"outlet.example","language":"fr","level":"B1","limit":10}')), 2::bigint);
 select pg_temp.expect('keyset: earlier fractional-microsecond article sorts after a video',
   public.source_catalogue_after('2026-11-30T12:00:00.000001Z', 'article:news:a',
     '{"id":"episode:b","publishedAt":"2026-11-30T12:00:00.000002Z"}'), true);

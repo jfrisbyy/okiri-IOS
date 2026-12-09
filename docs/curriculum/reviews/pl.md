@@ -11,6 +11,11 @@ applied: 28
 rejected: 0
 owner: 1
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 14
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 81
+evidence_claims_corrected: 13
 ```
 
 # Polish (pl): reviews and disagreement log
@@ -131,6 +136,7 @@ as rows 10–14.
 | 12 | Unread licences: NKJP archive file, Leipzig, tagger models (interim verdict item 5) | not raised | licence re-check | not used until read | licences must be read before use | owner (map judgement call 19) |
 | 13 | Index `docs/curriculum/README.md` counts (interim verdict item 8) | not raised | not raised | left to the integrator; now 226 (61/46/45/33/24/17) | outside this session's files | owner (map judgement call 20) |
 | 14 | Category of typing concepts across languages (interim verdict item 9) | not raised | not raised | pronunciation here, as Amharic; Greek uses grammar | `docs/languages/STANDARD.md` does not settle it | owner (map judgement call 21) |
+| 15 | Okiri levels against the PSO annex (evidence pass, 9 Dec 2026) | not raised | not raised | PSO tags corrected to the level the regulation names; Okiri levels kept | the Okiri level is a can-do-driven, chunk-first placement *(judgement)*, not a claim about the state certificate; the tags and the map's reference note now say which is which | resolved |
 
 No finding was rejected. No blocker was raised by either reviewer, so no concept is pending.
 
@@ -307,3 +313,66 @@ not count reviewer C); `open` stays 0. **No owner row asked for this check** (th
 log has none naming it), so none is removed. `validate.py` and the acceptance suite (C1–C6) pass
 after the changes.
 
+---
+
+## Evidence pass (sources fetched)
+
+Date 2026-12-09. Reviewer role: evidence pass (sources read, tags upgraded only against a passage
+read). Only the five Polish files were edited.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Jassem (2003), Polish, JIPA 33(1), 103–107 | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0025100303001191 | fetched 2026-12-09 (PDF text extracted) | all existing [V: Jassem] items: consonant and vowel inventory, commutation series, minimal pairs, stress, initial clusters, no aspiration | 0 (all already [V]; URL added to phonology) | 1 |
+| 2 | Regulation of the Minister of Science and Higher Education, 26 Feb 2016, Dz.U. 2016 poz. 405, annex 1 | https://eli.gov.pl/eli/DU/2016/405/ogl/pol/pdf | fetched 2026-12-09 (PDF text extracted; adult grammar lists A1–C2 read) | 50 PSO placements (map and notes each) | 38 + 38 (map, notes) + 2 for the existence of the standards | 12 + 12 (map, notes) |
+| 3 | Pomeranian Voivodeship Office, RJP spelling changes from 1 Jan 2026 | https://www.gov.pl/web/uw-pomorski/od-1-stycznia-2026-r---ortografia-i-interpunkcja-po-nowemu | fetched 2026-12-09 | the 2026 rules in the map's orthography paragraph (capitals for inhabitants, nie- with participles and with adjectives and adverbs, pół-, -by apart, 27 Oct 2025 withdrawal) | 0 (existing [V RJP-2026] tags made full) | 0 |
+| 4 | Ministry of Science, new spelling rules | https://www.gov.pl/web/nauka/nowe-zasady-pisowni--prostsza-bardziej-spojna-ortografia | fetched 2026-12-09 | ministry summary named in the map's Sources | 1 | 0 |
+| 5 | Rada Języka Polskiego | https://rjp.pan.pl | fetched 2026-12-09 (site has a "Zmiany pisowni 2026" section; does not itself state the 1 Jan 2026 date or the 27 Oct 2025 withdrawal) | RJP named as the norm body | 0 (the date and withdrawal are from source 3) | 0 |
+| 6 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 (curl; the quoted grant, §3(b) and §4(b) strings found) | licence quotes in the frequency file; `licence_checked` | 0 (already [V]; kept) | 0 |
+| 7 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 ("MIT License for code. CC-by-sa-4.0 for content."; 2018 lists from OpenSubtitles2018) | content licence, source corpus | 0 (already [V]) | 0 |
+| 8 | National Corpus of Polish, IPI PAN | https://clip.ipipan.waw.pl/NationalCorpusOfPolish | fetched 2026-12-09 | "over fifteen hundred millions of words"; 1M subcorpus "available on CC-BY licence" | 0 (already [V]) | 0 |
+| 9 | NKJP resources page | http://nkjp.pl/index.php?page=14&lang=1 | fetched 2026-12-09 | "available on CC-BY 4.0" for the 1M subcorpus | 0 (already [V]) | 0 |
+| 10 | KWJP frequency lists | https://kwjp.pl/lists/doc/about/en | fetched 2026-12-09 | balanced corpus source; no licence stated (copyright notice only) | 0 (already [V]) | 0 |
+| 11 | Morfeusz 2 licence | http://morfeusz.sgjp.pl/doc/license/ | fetched 2026-12-09 | two-clause BSD; FAQ "Nie" on a separate commercial licence | 0 (already [V]) | 0 |
+| 12 | BIGOS dataset card (SpokesMix, SpokesBiz) | https://huggingface.co/datasets/pelcra/pl-asr-pelcra-for-bigos | fetched 2026-12-09 | CC BY-NC-ND 4.0 | 0 (already [V]) | 0 |
+| 13 | Azure Speech language support | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support | fetched 2026-12-09 (pronunciation-assessment tab) | "33 supported locales", `pl-PL` listed | 0 (already [V]) | 0 |
+| 14 | CLARIN-PL wiki, SpokesBiz | https://wiki.clarin-pl.eu/en/nlpapplications/list/spokesbiz | fetched 2026-12-09 (curl) | "over 650 hours of recordings" | 2 | 0 |
+| 15 | Certificate examinations, certyfikatpolski.pl | https://certyfikatpolski.pl/en/certification-scheme/ | unreachable: HTTP 403 (three tries, also the site root) | PSO levels (now covered by source 2) | 0 | 0 |
+| 16 | Leipzig Corpora Collection, Polish | https://wortschatz.uni-leipzig.de/en/download/Polish | unreachable: anti-bot challenge page, no licence text | licence terms | 0 | 0 |
+| 17 | PWN Poradnia językowa | https://sjp.pwn.pl/poradnia | HTTP 200 only, content not read; not counted as fetched | none | 0 | 0 |
+
+Not fetchable by URL, left as they were: PRG (Janowska et al.), Dukiewicz, Sawicka, Wierzchowska,
+Madelska and Witaszek-Samborska, Sadowska, Swan, SUBTLEX-PL, the Spokes figures of 1,024 h and
+8.5M words.
+
+Totals: 14 sources fetched, 2 unreachable. Tags upgraded: 81 ([I] to [V] edits: 76 PSO tags in
+the map and the notes, 2 for the PSO standard's existence, 1 ministry page, 2 SpokesBiz).
+Claims corrected: 13 distinct (12 PSO placements, shown in both the map and the notes, plus
+1 phonology label). Downgraded: 0. Where the regulation names a topic, the tag now reads
+"PSO <level> [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]"; the level is the
+first level at which the adult grammar list names the topic. Topics the annex does not name
+(modal verbs, motion verbs, *pan* and *pani* with the third person, *powinien*, two-way
+prepositions, verb government, connector adverbs, numerals and case, time expressions,
+pronoun case forms, plural cases, adjective declension, and others) stay [I].
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | map, notes | `future-tense` | PSO A2 [I] | PSO A1: simple and compound future are in the A1 list. Okiri level unchanged | source 2, A1 2.2.1 2) a) |
+| 2 | map, notes | `instrumental-z` | PSO A1 [I] | PSO A2: instrumental after *z* as noun modifier is first listed at A2 (A1 has predicate and verb uses only) | source 2, A2 2.2.3 e) |
+| 3 | map, notes | `vocative-in-address` | PSO A1 [I] | PSO A2: wołacz first listed at A2 | source 2, A2 2.2.3 g) |
+| 4 | map, notes | `lubic-and-podobac-sie` | PSO A1 [I] | dative with *podobać się* first listed at A2; *lubić* not listed | source 2, A2 2.2.3 c) |
+| 5 | map, notes | `imperative-basic` | PSO A1 [I] | PSO A2: tryb rozkazujący first listed at A2 | source 2, A2 2.2.1 2) a) |
+| 6 | map, notes | `relative-ktory` | PSO A2 [I] | PSO B1: *który* as a relative conjunction first in the B1 subordinate list (A1 and A2 have it only as an interrogative pronoun) | source 2, B1 2.2.3 3) b) |
+| 7 | map, notes | `adverbs-from-adjectives` | PSO A2 [I] | PSO B2: adverbs formed from adjectives are under word formation at B2; only the comparison of adverbs is at A2 | source 2, B2 2.2.2 |
+| 8 | map, notes | `passive-and-impersonal` | PSO B1 [I] | PSO B2: strona bierna and formy bezosobowe, both "w ograniczonym zakresie" | source 2, B2 2.2.1 |
+| 9 | map, notes | `passive-participles` | PSO B1 [I] | PSO B2: imiesłowy przymiotnikowe czynne i bierne | source 2, B2 2.2.1 |
+| 10 | map, notes | `indirect-speech-and-questions` | PSO B1 [I] | PSO B2: mowa niezależna i zależna (*czy* as a conjunction at A2) | source 2, B2 2.2.3 f) |
+| 11 | map, notes | `reflexive-swoj` | PSO B1 [I] | *swój* at A2; *siebie* and *się* at B1 | source 2, A2 and B1 2.2.1 1) c) |
+| 12 | map, notes | `time-clauses-zanim-dopoki` | PSO B1 [I] | *zanim* at B2; *dopóki*, *aż* at C1 | source 2, B2 and C1 2.2.3 3) b) |
+| 13 | phonology | Inventory, Main allophony | *a* "fronted" in the position between palatals | *a* is Cardinal 4 (open front) there | source 1, p. 106 |
+
+The Okiri levels of items 1 to 12 were not changed: they are can-do-driven and chunk-first
+placements *(judgement)*, not claims about the state certificate, and a re-levelling would move
+ids between levels. Items 1 to 12 are listed for the owner as candidates to review against the
+annex (disagreement log row 15).

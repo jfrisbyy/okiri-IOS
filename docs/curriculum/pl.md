@@ -112,12 +112,12 @@ constructions, so one grammar is taught and the spoken layer is added to it from
    content is not Polish-feed content below C1.
 
 **Orthography.** The norm of the Council for the Polish Language (Rada Języka Polskiego, RJP)
-and the PWN dictionaries. **New rules took effect on 1 January 2026** [V RJP-2026]: among them,
+and the PWN dictionaries. **New rules took effect on 1 January 2026** [V RJP-2026 list, gov.pl/web/uw-pomorski, read 2026-12-09]: among them,
 capitals for the inhabitants of towns and villages (*Warszawianin*), capitals for brand and
 model names, *nie* always written together with inflected participles, *nie* written together
 with adjectives and adverbs in every degree (*nielepiej*), *pół-* written together, and the
 particle *-by* written apart after conjunctions; one planned change was withdrawn by the RJP on
-27 October 2025 [V RJP-2026]. Content is written to the 2026 rules; the grader accepts the
+27 October 2025 [V RJP-2026 list, gov.pl/web/uw-pomorski, read 2026-12-09]. Content is written to the 2026 rules; the grader accepts the
 pre-2026 spellings for these points *(judgement)*, because most Polish text online predates them.
 Diacritics (*ą ć ę ł ń ó ś ź ż*) change words and are graded in formal tasks; much informal chat
 is typed without them [I], so informal chat answers without diacritics are accepted with a note
@@ -127,9 +127,14 @@ when the restoration is unambiguous *(judgement)* (`docs/languages/pl.md` §2.3)
 
 **Reference descriptions used.**
 - **PSO:** the state certificate examinations in Polish as a foreign language, levels A1–C2 for
-  adults [I: existence seen in a search snippet for certyfikatpolski.pl, not opened], whose
-  requirements are set in the annex to the regulation of 26 February 2016 (Dz.U. 2016 poz. 405)
-  [I: search snippet only]; contents not read. Placements attributed to PSO are from my knowledge of the certificate tradition [I].
+  adults (A1–B2 for children and young people), whose requirements are set in annex 1 to the
+  regulation of the Minister of Science and Higher Education of 26 February 2016 (Dz.U. 2016
+  poz. 405) [V Dz.U. 2016 poz. 405, eli.gov.pl, read 2026-12-09: the PDF text was read, including
+  the per-level "Lista zagadnień gramatycznych" of part II]. The certificate site
+  certyfikatpolski.pl returned HTTP 403, so it was not read. **Placements tagged "PSO" in the
+  concept tables are the level at which the regulation's grammar list first names the topic;**
+  where that differs from Okiri's level the tag says so (the Okiri level is unchanged:
+  chunk-first and can-do-driven placement, *(judgement)*). Topics the annex does not name stay [I].
 - **PRG:** Janowska, Lipińska, Rabiej, Seretny, Turek (eds.), *Programy nauczania języka
   polskiego jako obcego. Poziomy A1–C2* (Kraków; 2011 or 2016, sources disagree) [I: existence
   seen in search snippets; contents not read]. The first check for every placement.
@@ -141,7 +146,7 @@ when the restoration is unambiguous *(judgement)* (`docs/languages/pl.md` §2.3)
   dialectology handbooks for the regional notes [I].
 - **PWN, RJP:** the PWN dictionaries and *Poradnia językowa* (sjp.pwn.pl/poradnia) [V responds];
   the RJP (rjp.pan.pl) [V responds]; RJP-2026, the spelling changes in force from 1 January 2026
-  [V].
+  [V RJP-2026 list, gov.pl/web/uw-pomorski, read 2026-12-09].
 - **OpenSubtitles ranks:** FrequencyWords 2018 `pl_full` (CC BY-SA 4.0 content) [V]; ranks
   computed today [V computed].
 - **CEFR:** a communicative target from the shared can-do layer (`can-do.md`).
@@ -222,36 +227,36 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `noun-gender-and-endings` | grammar | Masculine (consonant), feminine (-a, and some soft consonants such as -ść) and neuter (-o, -e, -ę, -um) guessed from the ending, with exceptions such as mężczyzna and kolega learnt with each noun | — | PSO A1 [I]; SAD [I] |
+| `noun-gender-and-endings` | grammar | Masculine (consonant), feminine (-a, and some soft consonants such as -ść) and neuter (-o, -e, -ę, -um) guessed from the ending, with exceptions such as mężczyzna and kolega learnt with each noun | — | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I] |
 | `no-articles` | grammar | Polish has no articles; word order and ten, ta, to do some of the work of the | `noun-gender-and-endings` | SAD [I] |
-| `personal-pronouns-and-drop` | grammar | ja, ty, on, ona, ono, my, wy, oni, one; the verb ending already shows the person, so pronouns appear only for emphasis | `noun-gender-and-endings` | PSO A1 [I] |
-| `byc-present` | grammar | jestem, jesteś, jest, jesteśmy, jesteście, są; nie ma for there is not, as a chunk | `personal-pronouns-and-drop` | PSO A1 [I] |
-| `to-jest-and-instrumental-chunks` | grammar | to jest with the basic form for pointing, and być with the instrumental of a job or role noun (-em, -ą), learnt as chunks before the instrumental is taught | `byc-present` | PSO A1 [I]; chunk-first placement *(judgement)* |
-| `present-conjugation-types` | grammar | The -m, -sz type (mam, czytam), the -ę, -isz or -ysz type (mówię, robię) and the -ę, -esz type (piszę, idę, pracuję), each learnt from its first- and second-person forms | `byc-present` | PSO A1 [I]; SAD [I] |
-| `negation-nie-and-double` | grammar | nie before the verb, written apart from it, and double negation with nikt, nic, nigdy, nigdzie | `present-conjugation-types` | PSO A1 [I] |
+| `personal-pronouns-and-drop` | grammar | ja, ty, on, ona, ono, my, wy, oni, one; the verb ending already shows the person, so pronouns appear only for emphasis | `noun-gender-and-endings` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
+| `byc-present` | grammar | jestem, jesteś, jest, jesteśmy, jesteście, są; nie ma for there is not, as a chunk | `personal-pronouns-and-drop` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
+| `to-jest-and-instrumental-chunks` | grammar | to jest with the basic form for pointing, and być with the instrumental of a job or role noun (-em, -ą), learnt as chunks before the instrumental is taught | `byc-present` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; chunk-first placement *(judgement)* |
+| `present-conjugation-types` | grammar | The -m, -sz type (mam, czytam), the -ę, -isz or -ysz type (mówię, robię) and the -ę, -esz type (piszę, idę, pracuję), each learnt from its first- and second-person forms | `byc-present` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I] |
+| `negation-nie-and-double` | grammar | nie before the verb, written apart from it, and double negation with nikt, nic, nigdy, nigdzie | `present-conjugation-types` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: nie-negation at A1; "nigdy nie" first listed at A2] |
 | `case-system-intro` | grammar | Why endings change, which question each case answers (kto, co, kogo, czego, komu, z kim, o czym), and the promise that chunks come before tables | `noun-gender-and-endings` | launch-languages.md §3 (planning id) [V-doc]; *(judgement)* |
-| `nominative-plural-basic` | grammar | The frequent non-personal plural endings (-y, -i, -e, -a) and the irregular ludzie and dzieci; the plural for groups of men comes at A2 | `noun-gender-and-endings` | PSO A1 [I] |
-| `accusative-singular` | grammar | Direct objects: -a becomes -ę for feminines, masculine people and animals take -a (brat, brata), things and neuters do not change; after mieć, lubić, chcieć, kupić | `case-system-intro` | PSO A1 [I]; SAD [I] |
-| `genitive-of-negation` | grammar | A negated verb takes its object in the genitive, met first as chunks: nie with mieć, and nie ma for there is not, with a genitive noun or go | `negation-nie-and-double`, `accusative-singular` | PSO A1 [I]; chunk-first placement *(judgement)* |
-| `adjective-agreement-basic` | grammar | -y or -i, -a and -e in the basic and object forms of the singular (dobry, dobra, dobre; dobrą kawę) | `accusative-singular` | PSO A1 [I] |
-| `possessives-moj-twoj` | grammar | mój, twój, jego, jej, nasz, wasz, ich in the basic and object forms | `adjective-agreement-basic` | PSO A1 [I] |
+| `nominative-plural-basic` | grammar | The frequent non-personal plural endings (-y, -i, -e, -a) and the irregular ludzie and dzieci; the plural for groups of men comes at A2 | `noun-gender-and-endings` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
+| `accusative-singular` | grammar | Direct objects: -a becomes -ę for feminines, masculine people and animals take -a (brat, brata), things and neuters do not change; after mieć, lubić, chcieć, kupić | `case-system-intro` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I] |
+| `genitive-of-negation` | grammar | A negated verb takes its object in the genitive, met first as chunks: nie with mieć, and nie ma for there is not, with a genitive noun or go | `negation-nie-and-double`, `accusative-singular` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; chunk-first placement *(judgement)* |
+| `adjective-agreement-basic` | grammar | -y or -i, -a and -e in the basic and object forms of the singular (dobry, dobra, dobre; dobrą kawę) | `accusative-singular` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
+| `possessives-moj-twoj` | grammar | mój, twój, jego, jej, nasz, wasz, ich in the basic and object forms | `adjective-agreement-basic` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
 | `demonstratives-ten-ta-to` | grammar | ten, ta, to for this, that and often the; tamten for that one; to jest for this is | `no-articles` | SAD [I] |
-| `yes-no-questions-czy` | grammar | czy at the start of a written yes/no question; in speech often a statement with a rising melody; tak, and no as the everyday yes; the tag questions prawda? and nie? | `present-conjugation-types` | PSO A1 [I]; [I] |
-| `question-words` | grammar | co, kto, gdzie, skąd, dokąd (often gdzie in speech), kiedy, jak, ile, dlaczego and the spoken czemu, który, jaki, czyj | `yes-no-questions-czy` | PSO A1 [I] |
-| `locative-basic` | grammar | w or na with the locative for where something is, learnt as chunks (w domu, w pracy, w Polsce, na poczcie, na uczelni), and which places take na | `case-system-intro` | PSO A1 [I]; chunk-first placement *(judgement)* |
-| `motion-to-places` | grammar | do with the genitive and na with the object form for going somewhere, as chunks (do domu, do pracy, na pocztę) | `locative-basic` | PSO A1 [I]; chunk-first placement *(judgement)* |
-| `genitive-after-quantities` | grammar | ile, dużo, mało, trochę and numbers from five with the genitive, as chunks (pięć złotych, dużo ludzi); 22 to 24 and the like keep the plural (the złote type) before the genitive is taught | `nominative-plural-basic`, `case-system-intro` | PSO A1 [I] |
-| `instrumental-z` | grammar | z with the instrumental for with (z kolegą, z mlekiem) and the frequent ze mną and z tobą | `case-system-intro` | PSO A1 [I] |
-| `vocative-in-address` | grammar | The vocative in the address forms heard daily (panie Tomaszu, pani Aniu, mamo, Kasiu); the basic form of a first name in casual address accepted | `case-system-intro` | PSO A1 [I]; OpenSubtitles ranks [V computed] |
+| `yes-no-questions-czy` | grammar | czy at the start of a written yes/no question; in speech often a statement with a rising melody; tak, and no as the everyday yes; the tag questions prawda? and nie? | `present-conjugation-types` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; [I] |
+| `question-words` | grammar | co, kto, gdzie, skąd, dokąd (often gdzie in speech), kiedy, jak, ile, dlaczego and the spoken czemu, który, jaki, czyj | `yes-no-questions-czy` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
+| `locative-basic` | grammar | w or na with the locative for where something is, learnt as chunks (w domu, w pracy, w Polsce, na poczcie, na uczelni), and which places take na | `case-system-intro` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; chunk-first placement *(judgement)* |
+| `motion-to-places` | grammar | do with the genitive and na with the object form for going somewhere, as chunks (do domu, do pracy, na pocztę) | `locative-basic` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; chunk-first placement *(judgement)* |
+| `genitive-after-quantities` | grammar | ile, dużo, mało, trochę and numbers from five with the genitive, as chunks (pięć złotych, dużo ludzi); 22 to 24 and the like keep the plural (the złote type) before the genitive is taught | `nominative-plural-basic`, `case-system-intro` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
+| `instrumental-z` | grammar | z with the instrumental for with (z kolegą, z mlekiem) and the frequent ze mną and z tobą | `case-system-intro` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: instrumental after z as noun modifier first listed at A2; Okiri A1 is the chunk-first placement] |
+| `vocative-in-address` | grammar | The vocative in the address forms heard daily (panie Tomaszu, pani Aniu, mamo, Kasiu); the basic form of a first name in casual address accepted | `case-system-intro` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: wołacz first listed at A2; Okiri A1 is the chunk-first placement]; OpenSubtitles ranks [V computed] |
 | `modal-verbs` | grammar | chcieć, móc, musieć, mieć for be supposed to, and the impersonal trzeba and można, with the infinitive | `present-conjugation-types` | PSO A1 [I] |
-| `lubic-and-podobac-sie` | grammar | lubić for liking, podobać się with mi for liking how something looks, smakować for food | `modal-verbs` | PSO A1 [I] |
+| `lubic-and-podobac-sie` | grammar | lubić for liking, podobać się with mi for liking how something looks, smakować for food | `modal-verbs` | PSO [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: dative with podobać się first listed at A2; lubić not listed; Okiri A1 is the chunk-first placement] |
 | `reflexive-sie` | grammar | Verbs with się (nazywać się, uczyć się, podobać się) and where się sits: never first, usually next to its verb, before or after it; clause-final after the verb is normal | `present-conjugation-types` | SAD [I] |
-| `past-tense-gender` | grammar | -łem, -łam, -łeś, -łaś, -ł, -ła, -ło: the speaker's gender shows in the first and second person (byłem, byłam) | `byc-present` | launch-languages.md §3 (planning id) [V-doc]; PSO A1 [I] |
-| `imperative-basic` | grammar | The imperatives of service and instructions (chodź, zobacz, poczekaj), proszę with an infinitive, and niech pan or niech pani for polite commands | `present-conjugation-types` | PSO A1 [I] |
+| `past-tense-gender` | grammar | -łem, -łam, -łeś, -łaś, -ł, -ła, -ło: the speaker's gender shows in the first and second person (byłem, byłam) | `byc-present` | launch-languages.md §3 (planning id) [V-doc]; PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
+| `imperative-basic` | grammar | The imperatives of service and instructions (chodź, zobacz, poczekaj), proszę with an infinitive, and niech pan or niech pani for polite commands | `present-conjugation-types` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: tryb rozkazujący first listed at A2; Okiri A1 is the chunk-first placement] |
 | `motion-verbs-isc-jechac` | grammar | iść on foot and jechać by vehicle, with the future pójdę and pojadę | `present-conjugation-types` | PSO A1 [I]; SAD [I] |
-| `conjunctions-i-a-ale` | grammar | Joining with i, a, ale, albo and lub; a as the light contrast (a ty?); też and także for also | — | PSO A1 [I] |
+| `conjunctions-i-a-ale` | grammar | Joining with i, a, ale, albo and lub; a as the light contrast (a ty?); też and także for also | — | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
 | `everyday-vocab` | vocabulary | Core words for people, things and daily life, each with its gender | `noun-gender-and-endings` | Frequency list |
-| `numbers-time` | vocabulary | Numbers, dwa and dwie, złoty, złote and złotych, mieć ... lat for age, and clock times as chunks (o with the ordinal: o piątej), the ordinal taught at A2 | `genitive-after-quantities` | PSO A1 [I] |
+| `numbers-time` | vocabulary | Numbers, dwa and dwie, złoty, złote and złotych, mieć ... lat for age, and clock times as chunks (o with the ordinal: o piątej), the ordinal taught at A2 | `genitive-after-quantities` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
 | `family-vocab` | vocabulary | Family members, with the affectionate forms families use (mama, tata, babcia, dziadek) | `possessives-moj-twoj` | CEFR |
 | `food-drink-vocab` | vocabulary | Foods, drinks and meals as on menus and shopping lists | `accusative-singular` | CEFR |
 | `home-vocab` | vocabulary | Rooms, furniture and household objects | `locative-basic` | CEFR |
@@ -316,29 +321,29 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `aspect-pairs` | grammar | Imperfective for process and repetition, perfective for one completed result; pairs made with a prefix (robić, zrobić), a suffix change (kupować, kupić) or another stem (brać, wziąć; mówić, powiedzieć) | `past-tense-gender` | launch-languages.md §3 (planning id) [V-doc]; PSO A2 [I] |
-| `future-tense` | grammar | będę with an imperfective infinitive or -ł form (both standard), and the present forms of a perfective verb as its future (zrobię) | `aspect-pairs` | PSO A2 [I]; SAD [I] |
-| `genitive-case` | grammar | Singular genitive forms after do, z, od, u, bez, dla, obok and for possession, with the masculine -a or -u learnt with each noun | `motion-to-places`, `genitive-after-quantities`, `genitive-of-negation` | PSO A2 [I] |
-| `dative-case` | grammar | Singular dative forms after dzięki and wbrew, and with dać, pomagać, dziękować, wierzyć | `accusative-singular` | PSO A2 [I] |
-| `locative-case-full` | grammar | Singular locative endings (-e, -u, -i or -y) after w, na, o, przy and po | `locative-basic` | PSO A2 [I] |
+| `aspect-pairs` | grammar | Imperfective for process and repetition, perfective for one completed result; pairs made with a prefix (robić, zrobić), a suffix change (kupować, kupić) or another stem (brać, wziąć; mówić, powiedzieć) | `past-tense-gender` | launch-languages.md §3 (planning id) [V-doc]; PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: aspect as a category at A2, lexical at A1, formation rules at B1] |
+| `future-tense` | grammar | będę with an imperfective infinitive or -ł form (both standard), and the present forms of a perfective verb as its future (zrobię) | `aspect-pairs` | PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: simple and compound future listed at A1; Okiri A2 placement is its own]; SAD [I] |
+| `genitive-case` | grammar | Singular genitive forms after do, z, od, u, bez, dla, obok and for possession, with the masculine -a or -u learnt with each noun | `motion-to-places`, `genitive-after-quantities`, `genitive-of-negation` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: genitive functions already at A1, extended at A2] |
+| `dative-case` | grammar | Singular dative forms after dzięki and wbrew, and with dać, pomagać, dziękować, wierzyć | `accusative-singular` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
+| `locative-case-full` | grammar | Singular locative endings (-e, -u, -i or -y) after w, na, o, przy and po | `locative-basic` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
 | `consonant-alternations` | grammar | The stem changes that come with the -e ending and elsewhere: r and rz, t and ci, k and c, ł and l, a and e, o and ó (siostra and siostrze, ręka and ręce, Kraków and w Krakowie, miasto and w mieście) | `locative-case-full` | SAD [I]; DUN [I] |
-| `instrumental-case-full` | grammar | Singular instrumental -em and -ą after z, przed, za, nad, pod, między, for means (jechać autobusem) and after być | `instrumental-z`, `to-jest-and-instrumental-chunks` | PSO A2 [I] |
+| `instrumental-case-full` | grammar | Singular instrumental -em and -ą after z, przed, za, nad, pod, między, for means (jechać autobusem) and after być | `instrumental-z`, `to-jest-and-instrumental-chunks` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
 | `pronoun-case-forms` | grammar | Short and long forms (mi and mnie, cię and ciebie, go and jego, mu and jemu) and the n- after prepositions (z nim, do niej, dla niego) | `reflexive-sie`, `dative-case` | PSO A2 [I]; SAD [I] |
-| `virile-plural` | grammar | The masculine personal plural: oni and one, byli and były, adjectives in -i or -y with a stem change (mili, dobrzy, polscy), nouns in -i, -y or -owie (studenci, Polacy, panowie) | `nominative-plural-basic`, `past-tense-gender`, `adjective-agreement-basic` | PSO A2 [I]; SAD [I] |
+| `virile-plural` | grammar | The masculine personal plural: oni and one, byli and były, adjectives in -i or -y with a stem change (mili, dobrzy, polscy), nouns in -i, -y or -owie (studenci, Polacy, panowie) | `nominative-plural-basic`, `past-tense-gender`, `adjective-agreement-basic` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I] |
 | `plural-cases-basic` | grammar | Plural location, with and for forms in frequent chunks (w sklepach, z dziećmi, dla dzieci) | `nominative-plural-basic` | PSO A2 [I] |
 | `adjective-declension-singular` | grammar | Adjective endings in every singular case, including the surnames in -ski and -ska that decline like adjectives | `adjective-agreement-basic`, `genitive-case` | PSO A2 [I] |
 | `motion-verbs-determinate` | grammar | iść and chodzić, jechać and jeździć, lecieć and latać; prefixed motion verbs (przyjść, wyjść, wejść, pojechać) | `motion-verbs-isc-jechac`, `aspect-pairs` | PSO A2 [I]; SAD [I] |
-| `comparative-superlative` | grammar | -szy and -ejszy, naj- for the superlative, niż and od for than, bardziej and najbardziej, and lepszy, gorszy, większy, mniejszy | `adjective-declension-singular` | PSO A2 [I] |
-| `dative-experiencer` | grammar | Feelings and states with a dative person: a dative pronoun with a predicative adverb (mi with zimno or przykro), chcieć się, podobać się and smakować | `dative-case`, `pronoun-case-forms` | PSO A2 [I] |
-| `subordinators-basic` | grammar | że, bo, ponieważ, kiedy, gdy, jak, jeśli and jeżeli, with the comma before them, and żeby or aby with an infinitive for purpose with the same subject, as a chunk | `conjunctions-i-a-ale` | PSO A2 [I]; PWN [I] |
-| `conditional-polite` | grammar | chciałbym or chciałabym, mógłby pan, czy mogłaby pani as polite units before the full conditional at B1 | `modal-verbs`, `past-tense-gender` | PSO A2 [I]; OpenSubtitles ranks [V computed] |
+| `comparative-superlative` | grammar | -szy and -ejszy, naj- for the superlative, niż and od for than, bardziej and najbardziej, and lepszy, gorszy, większy, mniejszy | `adjective-declension-singular` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
+| `dative-experiencer` | grammar | Feelings and states with a dative person: a dative pronoun with a predicative adverb (mi with zimno or przykro), chcieć się, podobać się and smakować | `dative-case`, `pronoun-case-forms` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
+| `subordinators-basic` | grammar | że, bo, ponieważ, kiedy, gdy, jak, jeśli and jeżeli, with the comma before them, and żeby or aby with an infinitive for purpose with the same subject, as a chunk | `conjunctions-i-a-ale` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; PWN [I] |
+| `conditional-polite` | grammar | chciałbym or chciałabym, mógłby pan, czy mogłaby pani as polite units before the full conditional at B1 | `modal-verbs`, `past-tense-gender` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: tryb przypuszczający at A2]; OpenSubtitles ranks [V computed] |
 | `numerals-and-case` | grammar | One agrees; numbers ending in two to four, except 12 to 14, take the nominative plural; every other number from five up, including 12 to 14 and compounds ending in one, takes the genitive plural, with a neuter singular verb when the numeral is the subject; dwa, dwie and dwaj or dwóch for men; ages with lat; prices | `genitive-case`, `virile-plural` | PSO A2 [I] |
 | `time-expressions` | grammar | w poniedziałek, w weekend, o piątej, za godzinę, tydzień temu, od ... do, przez dwa dni, and the case behind each | `locative-case-full` | PSO A2 [I] |
-| `relative-ktory` | grammar | który agreeing with its noun in gender and number, with its case from its own clause; the spoken co as a relative recognised | `subordinators-basic` | PSO A2 [I]; [I] |
+| `relative-ktory` | grammar | który agreeing with its noun in gender and number, with its case from its own clause; the spoken co as a relative recognised | `subordinators-basic` | PSO B1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: który as relative conjunction first listed at B1]; [I] |
 | `diminutives` | grammar | -ek, -ka, -ko, -eczek and -eczka, frequent in speech for small things, affection and politeness (chwileczkę, kawka, piwko), and the everyday first names (Kasia, Tomek); recognised, and formed from known bases | `noun-gender-and-endings` | SAD [I] |
-| `imperative-full-and-niech` | grammar | Forming the imperative from the present stem (no ending, -j, -ij), the first-person plural for let's and the second-person plural; niech with the third person for polite commands and wishes; oby for wishes recognised | `imperative-basic`, `aspect-pairs` | PSO A2 [I]; SAD [I]; added 9 Dec 2026 |
+| `imperative-full-and-niech` | grammar | Forming the imperative from the present stem (no ending, -j, -ij), the first-person plural for let's and the second-person plural; niech with the third person for polite commands and wishes; oby for wishes recognised | `imperative-basic`, `aspect-pairs` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I]; added 9 Dec 2026 |
 | `powinien-should` | grammar | powinienem, powinnam, powinien, powinna, powinni: should, with gender endings like the past tense; the impersonal powinno się; the past with był recognised | `modal-verbs`, `past-tense-gender` | PSO A2 [I]; OpenSubtitles ranks [V computed 9 Dec 2026]; added 9 Dec 2026 |
-| `adverbs-from-adjectives` | grammar | Adverbs in -o and in -e or -ie from adjectives, with the stem changes (szybko, dobrze, źle), their comparatives in -ej and the irregular lepiej and gorzej, and the predicative adverbs of states | `adjective-agreement-basic` | PSO A2 [I]; SAD [I]; added 9 Dec 2026 |
+| `adverbs-from-adjectives` | grammar | Adverbs in -o and in -e or -ie from adjectives, with the stem changes (szybko, dobrze, źle), their comparatives in -ej and the irregular lepiej and gorzej, and the predicative adverbs of states | `adjective-agreement-basic` | PSO B2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: adverbs formed from adjectives listed under word formation at B2; only comparison of adverbs at A2]; SAD [I]; added 9 Dec 2026 |
 | `ordinals-and-dates` | grammar | Ordinals as a system and in dates (ósmego grudnia), który for asking the date, years read with ordinals (recognised), oba, obie and obaj, and the collective numerals with children and mixed groups (dwoje dzieci); re-levelled from B1 on 9 Dec 2026 | `numerals-and-case` | PSO A2 [I]; re-levelled from B1 on 9 Dec 2026 *(judgement)* |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, prices, offers and paying by card or phone | `everyday-transactions` | CEFR |
 | `travel-transport-vocab` | vocabulary | Tickets, apps, platforms, delays and announcements | `motion-verbs-determinate` | CEFR |
@@ -361,7 +366,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `telling-what-you-did` | phrasing | A short series of past events about the weekend, a trip or work, with the right aspect for each event | `past-tense-gender`, `aspect-pairs`, `everyday-connectors` | CEFR |
 | `polite-requests` | register | Requests with the conditional and pan or pani, czy mógłby pan, proszę pana or pani, and the softening chwileczkę | `conditional-polite`, `pan-pani-formal` | CEFR; [I] |
 | `informal-messages` | register | Short chats as Poles type them, often without diacritics, with frequent abbreviations (nwm, pzdr, xD) | `everyday-spoken-forms`, `simple-online-posts` | CEFR; [I] |
-| `titles-and-address` | register | pan and pani with a first name, surname or title (pani Aniu, panie doktorze, pani profesor), surnames that do or do not decline (pani Nowak, pana Nowaka), and when first names alone are fine | `vocative-in-address`, `pan-pani-formal` | PSO A2 [I]; [I] |
+| `titles-and-address` | register | pan and pani with a first name, surname or title (pani Aniu, panie doktorze, pani profesor), surnames that do or do not decline (pani Nowak, pana Nowaka), and when first names alone are fine | `vocative-in-address`, `pan-pani-formal` | PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: vocative at A2]; [I] |
 
 **Placement.** A2 is the case and aspect band: every singular case with the stem changes it
 triggers, aspect pairs and the future, motion verbs, numbers with case, and the plural for groups
@@ -385,25 +390,25 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `conditional-full` | grammar | -bym, -byś, -by, -byśmy, -byście with the -ł form in all persons, the by that can move to an earlier word in speech, and the past conditional recognised | `conditional-polite` | PSO B1 [I]; SAD [I] |
-| `if-clauses-jesli-gdyby` | grammar | jeśli, jeżeli and the spoken jak for real conditions; gdyby with its person forms (gdybym, gdybyś) for unreal ones | `conditional-full`, `subordinators-basic` | PSO B1 [I] |
-| `zeby-clauses` | grammar | żeby and aby with person forms for purpose, wishes and requests (żeby with the -ł form and a person ending, as żebyś, for a different subject) | `conditional-full` | PSO B1 [I]; OpenSubtitles ranks [V computed] |
+| `conditional-full` | grammar | -bym, -byś, -by, -byśmy, -byście with the -ł form in all persons, the by that can move to an earlier word in speech, and the past conditional recognised | `conditional-polite` | PSO B1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I] |
+| `if-clauses-jesli-gdyby` | grammar | jeśli, jeżeli and the spoken jak for real conditions; gdyby with its person forms (gdybym, gdybyś) for unreal ones | `conditional-full`, `subordinators-basic` | PSO B1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
+| `zeby-clauses` | grammar | żeby and aby with person forms for purpose, wishes and requests (żeby with the -ł form and a person ending, as żebyś, for a different subject) | `conditional-full` | PSO B1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: żeby already in the A2 conjunction list]; OpenSubtitles ranks [V computed] |
 | `plural-declension-full` | grammar | All plural case endings of nouns and adjectives in writing: the genitive plural in -ów, -i, -y or no ending, and the object form of men's plurals that looks like the genitive | `plural-cases-basic`, `virile-plural`, `adjective-declension-singular` | PSO B1 [I] |
-| `passive-and-impersonal` | grammar | The impersonal -no and -to forms (zrobiono, powiedziano) and the impersonal się with a 3sg verb, also on signs, produced; być or zostać with a passive participle recognised here and produced in passive-participles | `reflexive-sie`, `past-tense-gender` | PSO B1 [I]; SAD [I] |
-| `passive-participles` | grammar | -ny, -ony and -ty participles, the short forms of signs and notices (zamknięte, otwarte, zajęte), and the być or zostać passive built from them | `passive-and-impersonal` | PSO B1 [I] |
-| `aspect-in-narrative-and-commands` | grammar | Aspect choice in past narratives, the imperfective in negative commands (nie with an imperfective imperative) and the perfective in one-off requests | `aspect-pairs`, `imperative-basic` | PSO B1 [I]; SAD [I] |
+| `passive-and-impersonal` | grammar | The impersonal -no and -to forms (zrobiono, powiedziano) and the impersonal się with a 3sg verb, also on signs, produced; być or zostać with a passive participle recognised here and produced in passive-participles | `reflexive-sie`, `past-tense-gender` | PSO B2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: strona bierna and formy bezosobowe, both "w ograniczonym zakresie", first listed at B2]; SAD [I] |
+| `passive-participles` | grammar | -ny, -ony and -ty participles, the short forms of signs and notices (zamknięte, otwarte, zajęte), and the być or zostać passive built from them | `passive-and-impersonal` | PSO B2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: imiesłowy przymiotnikowe czynne i bierne first listed at B2] |
+| `aspect-in-narrative-and-commands` | grammar | Aspect choice in past narratives, the imperfective in negative commands (nie with an imperfective imperative) and the perfective in one-off requests | `aspect-pairs`, `imperative-basic` | PSO B1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: aspect use at B1]; SAD [I] |
 | `prefixed-verbs-meaning` | grammar | How prefixes change meaning as well as aspect (pisać, napisać, podpisać, przepisać, zapisać) | `aspect-pairs` | SAD [I] |
-| `indefinite-and-negative-pronouns` | grammar | ktoś, coś, gdzieś, kiedyś, jakiś, ktokolwiek, cokolwiek, byle, nikt, nic | `negation-nie-and-double` | PSO B1 [I] |
-| `indirect-speech-and-questions` | grammar | The original tense kept in reported speech, że for statements and czy for reported yes/no questions | `subordinators-basic` | PSO B1 [I] |
+| `indefinite-and-negative-pronouns` | grammar | ktoś, coś, gdzieś, kiedyś, jakiś, ktokolwiek, cokolwiek, byle, nikt, nic | `negation-nie-and-double` | PSO B1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
+| `indirect-speech-and-questions` | grammar | The original tense kept in reported speech, że for statements and czy for reported yes/no questions | `subordinators-basic` | PSO B2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: mowa niezależna i zależna first listed at B2; czy as conjunction at A2] |
 | `verbal-nouns-nie` | grammar | -nie and -cie nouns from verbs (czytanie, gotowanie, picie) | `passive-participles` | SAD [I] |
 | `connector-adverbs` | grammar | więc, dlatego, jednak, zatem, mimo to, and przecież for what both speakers already know | `subordinators-basic` | PSO B1 [I]; [I] |
 | `word-order-and-emphasis` | grammar | Known information first and new information last, and the marked orders of speech | `reflexive-sie` | SAD [I] |
-| `reflexive-swoj` | grammar | swój for the subject's own, where jego or jej would mean someone else's | `possessives-moj-twoj` | PSO B1 [I] |
+| `reflexive-swoj` | grammar | swój for the subject's own, where jego or jej would mean someone else's | `possessives-moj-twoj` | PSO A2 for swój, B1 for siebie and się [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
 | `verb-government` | grammar | Verbs with a fixed case or preposition (czekać na, pytać o, bać się, szukać, potrzebować, interesować się, zależeć na), learnt as units, and the partitive genitive after perfective verbs of taking and consuming (napić się, kupić with a mass noun) | `dative-case`, `genitive-case`, `instrumental-case-full` | PSO B1 [I] |
 | `mobile-person-endings-recognition` | grammar | The past-tense person ending moved onto an earlier word in casual speech (-ś or -śmy on gdzie, co or że, so that gdzieś can mean where you), recognition only | `past-tense-gender` | SAD [I]; [I] |
 | `spelling-o-u-rz-z-ch-h` | grammar | Choosing ó or u, rz or ż, ch or h from word families (stół and stoły, morze and morski) and the core lists | `letter-sound-correspondence`, `consonant-alternations` | PWN [I]; RJP [I] |
 | `two-way-prepositions` | grammar | Location, direction and source: w or na with the locative for where; do with the genitive (w-places) or na with the object form (na-places) for where to, w with the object form only in fixed chunks (w prawo, w góry); nad, pod, przed, za and między with the instrumental for where and the object form for where to; z, od, spod and zza with the genitive for where from; the posture and placement pairs stać and stawiać, leżeć and kłaść, wisieć and wieszać | `locative-case-full`, `instrumental-case-full`, `motion-verbs-determinate` | PSO B1 [I]; SAD [I]; added 9 Dec 2026 |
-| `time-clauses-zanim-dopoki` | grammar | zanim, dopóki with its nie, odkąd, aż, jak tylko and gdy, with the aspect each usually takes | `subordinators-basic`, `aspect-pairs` | PSO B1 [I]; SAD [I]; added 9 Dec 2026 |
+| `time-clauses-zanim-dopoki` | grammar | zanim, dopóki with its nie, odkąd, aż, jak tylko and gdy, with the aspect each usually takes | `subordinators-basic`, `aspect-pairs` | PSO B2 for zanim, C1 for dopóki and aż [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I]; added 9 Dec 2026 |
 | `reflexive-siebie-and-reciprocals` | grammar | The reflexive pronoun in every case (siebie, sobie, sobą), się for each other, and siebie nawzajem and jeden drugiego for an explicit reciprocal | `reflexive-sie`, `pronoun-case-forms` | SAD [I]; added 9 Dec 2026 |
 | `causation-kazac-pozwolic` | grammar | Getting someone to act: kazać and pozwolić with a dative person and an infinitive, dać with an infinitive for let, and zmusić with the object form and do | `dative-case`, `modal-verbs` | SAD [I]; added 9 Dec 2026 |
 | `work-and-study-vocab` | vocabulary | Workplaces, schooling, applications and meetings | `everyday-connectors` | CEFR |
@@ -452,7 +457,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
 | `passive-and-nominal-style` | grammar | The written passive, the -no and -to forms and nominalisations in news and reports | `passive-participles`, `verbal-nouns-nie` | SAD [I] |
-| `active-participles` | grammar | -ący adjectival participles (pracujący, rosnący), the -ąc adverbial participle (idąc, mówiąc), and the -wszy form recognised (zrobiwszy) | `passive-participles` | PSO B2 [I]; SAD [I] |
+| `active-participles` | grammar | -ący adjectival participles (pracujący, rosnący), the -ąc adverbial participle (idąc, mówiąc), and the -wszy form recognised (zrobiwszy) | `passive-participles` | PSO B2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I] |
 | `conditional-past-and-concession` | grammar | The conditional for past regret, and chociaż, choć, mimo że, nawet jeśli and aczkolwiek | `conditional-full` | PSO B2 [I] |
 | `prefix-figurative-meanings` | grammar | Prefixed verbs with figurative meanings, and the się combinations for doing enough (najeść się, wyspać się) and for bursting into an action (rozpłakać się) | `prefixed-verbs-meaning` | SAD [I] |
 | `word-formation` | grammar | Productive suffixes and prefixes (-ość, -anie, -ciel, -nik, -ski, -owy, nie-) and the augmentative -isko | `verbal-nouns-nie` | SAD [I] |
@@ -461,7 +466,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `iterative-verbs-and-aspect-nuance` | grammar | Habitual verbs (bywać, and the rarer czytywać recognised) and finer choices of aspect | `aspect-in-narrative-and-commands` | SAD [I] |
 | `reported-speech-podobno` | grammar | podobno and ponoć for it is said, rzekomo and jakoby for distance, and reporting verbs that show the speaker's stance | `indirect-speech-and-questions` | SAD [I]; [I] |
 | `sie-and-clitic-placement` | grammar | The placement of się and short pronouns in longer sentences and their order together (mi się, go nie); drifting far from the verb in a long sentence is a style point, not an error | `word-order-and-emphasis`, `pronoun-case-forms` | SAD [I] |
-| `numeral-declension` | grammar | Numbers in all cases (dwóch, trzem, pięcioma, stu, tysiąca), as written and read aloud, and the simplifications of speech | `ordinals-and-dates`, `plural-declension-full` | PSO B2 [I] |
+| `numeral-declension` | grammar | Numbers in all cases (dwóch, trzem, pięcioma, stu, tysiąca), as written and read aloud, and the simplifications of speech | `ordinals-and-dates`, `plural-declension-full` | PSO B2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09] |
 | `news-and-media-vocab` | vocabulary | The vocabulary of news, broadcasting and the press | `everyday-admin-vocab` | CEFR |
 | `society-politics-vocab` | vocabulary | Government, the Sejm and Senate, elections, regions and public debate | `news-and-media-vocab` | CEFR; [I] |
 | `business-and-economy-vocab` | vocabulary | Companies, markets, prices and the economy | `work-and-study-vocab` | CEFR |
@@ -579,7 +584,7 @@ look up, including the 2026 rules *(judgement)*.
 | Level | Source | Size | Status |
 |---|---|---|---|
 | A1–C2 | PRG programmes and the state certificate requirements | topic and word lists | [I: existence from search snippets]; contents not read |
-| spoken | SpokesBiz and the Spokes conversational corpora (PELCRA, University of Łódź) | over 650 h for SpokesBiz; the wider Spokes collection about 1,024 h and 8.5M words, as reported by CLARIN-PL | [I: search snippets]; the open Hugging Face release is **CC BY-NC-ND 4.0** [V] |
+| spoken | SpokesBiz and the Spokes conversational corpora (PELCRA, University of Łódź) | over 650 h for SpokesBiz [V wiki.clarin-pl.eu SpokesBiz page, read 2026-12-09]; the wider Spokes collection about 1,024 h and 8.5M words, as reported by CLARIN-PL | [I: search snippets for the Spokes figures]; the open Hugging Face release is **CC BY-NC-ND 4.0** [V] |
 | all | National Corpus of Polish (NKJP): about 1.5 billion words [V]; manually annotated 1M-word subcorpus **CC BY** [V] | written, spoken and web | counts from the 1M subcorpus usable commercially with attribution |
 | all | KWJP frequency lists (IPI PAN), from the balanced Corpus of Contemporary Polish; fiction, factual and news; by lemma and by word form [V] | not stated | licence not stated on the page [V]; ask |
 | subtitles | SUBTLEX-PL (Mandera et al., 2015): word and lemma frequencies, contextual diversity [I: search snippet] | not checked | "freely available for research purposes" per the paper [I: search snippet]; commercial terms unknown |
@@ -813,10 +818,10 @@ status `owner`) at the migration to the shared standard, 9 December 2026:
 - Council of Europe (2020). *Common European Framework of Reference for Languages: Companion
   volume*. (Via `can-do.md`.)
 - Certificate examinations in Polish as a foreign language, levels A1–C2 for adults:
-  https://certyfikatpolski.pl/en/certification-scheme/ (HTTP 403 to the script; levels seen in
-  search snippets only) [I]; requirements in the regulation of the Minister of Science and Higher
-  Education of 26 February 2016, Dz.U. 2016 poz. 405:
-  https://eli.gov.pl/eli/DU/2016/405/ogl/pol/pdf [I: search snippet only, not opened]
+  https://certyfikatpolski.pl/en/certification-scheme/ (HTTP 403 on 2026-12-09, unreachable) [I];
+  requirements in the regulation of the Minister of Science and Higher Education of 26 February
+  2016, Dz.U. 2016 poz. 405, annex 1: https://eli.gov.pl/eli/DU/2016/405/ogl/pol/pdf [V, PDF
+  text read 2026-12-09]
 - Janowska, I., Lipińska, E., Rabiej, A., Seretny, A., & Turek, P. (eds.). *Programy nauczania
   języka polskiego jako obcego. Poziomy A1–C2*. Kraków: Księgarnia Akademicka (2011, or 2016 per
   other bibliographies). [I: search snippets only, not opened]
@@ -827,27 +832,33 @@ status `owner`) at the migration to the shared standard, 9 December 2026:
 - Rada Języka Polskiego, spelling changes in force from 1 January 2026 (list as published by the
   Pomeranian Voivodeship Office):
   https://www.gov.pl/web/uw-pomorski/od-1-stycznia-2026-r---ortografia-i-interpunkcja-po-nowemu
-  [V, read 8 December 2026]; ministry summary
-  https://www.gov.pl/web/nauka/nowe-zasady-pisowni--prostsza-bardziej-spojna-ortografia [I: search
-  snippet only, not opened]; RJP https://rjp.pan.pl [V responds]
+  [V, read 8 and 9 December 2026; the 11 numbered changes include the capitals for inhabitants,
+  nie- with participles, nie- with adjectives and adverbs in every degree, pół- written together,
+  -by apart after conjunctions, and item 8b "wycofany" by decision of 27 October 2025]; ministry
+  summary
+  https://www.gov.pl/web/nauka/nowe-zasady-pisowni--prostsza-bardziej-spojna-ortografia [V, read
+  2026-12-09: capitals for inhabitants and brand names, clearer joint and separate writing,
+  "Zasady pisowni i interpunkcji polskiej" as the single source]; RJP https://rjp.pan.pl [V, read
+  2026-12-09: the Council's site, with a "Zmiany pisowni 2026" section]
 - PWN *Poradnia językowa*: https://sjp.pwn.pl/poradnia [V responds]
 - FrequencyWords (H. Dave), `content/2018/pl/pl_full.txt`, CC BY-SA 4.0 content, MIT code:
   https://github.com/hermitdave/FrequencyWords [V, downloaded and counted 8 December 2026]
 - National Corpus of Polish, IPI PAN (size; 1M subcorpus CC BY):
-  https://clip.ipipan.waw.pl/NationalCorpusOfPolish [V, read 8 December 2026]
-- KWJP frequency lists: https://kwjp.pl/lists/doc/about/en [V, read 8 December 2026]
+  https://clip.ipipan.waw.pl/NationalCorpusOfPolish [V, read 8 and 9 December 2026]
+- KWJP frequency lists: https://kwjp.pl/lists/doc/about/en [V, read 8 and 9 December 2026]
 - Mandera, P., Keuleers, E., Wodniecka, Z., & Brysbaert, M. (2015). SUBTLEX-PL: subtitle-based
   word frequency estimates for Polish. *Behavior Research Methods* 47(2), 471–483. [I: search snippet
   only, not opened]
 - SpokesBiz and Spokes (PELCRA): https://wiki.clarin-pl.eu/en/nlpapplications/list/spokesbiz
-  [I: sizes from search snippets]; open release
+  [V for "over 650 hours of recordings", read 2026-12-09; the Spokes sizes are [I: search snippets]]; open release
   https://huggingface.co/datasets/pelcra/pl-asr-pelcra-for-bigos (CC BY-NC-ND 4.0) [V, read
-  8 December 2026]
+  8 and 9 December 2026]
 - Morfeusz 2 licence (two-clause BSD, program and SGJP inflection data):
-  http://morfeusz.sgjp.pl/doc/license/ [V, read 8 December 2026]
+  http://morfeusz.sgjp.pl/doc/license/ [V, read 8 and 9 December 2026]
 - Azure Speech language support, pronunciation assessment locales (pl-PL listed):
   https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support [V, read
-  8 December 2026]
+  8 and 9 December 2026; the pronunciation-assessment tab says "33 supported locales" and lists
+  Polish (Poland) `pl-PL`]
 - Internal: `docs/curriculum/can-do.md`; `docs/curriculum/cs.md`, `docs/curriculum/de.md` and
   `docs/curriculum/es.md` (structure, chunk-first cases); `docs/launch-languages.md` §1–3
   (Wave C, planning ids); `docs/redesign-pass3-notes.md` (owner decisions of 8 December 2026);

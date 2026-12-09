@@ -76,7 +76,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** gender drives every adjective, past-tense and pronoun form; masculine further splits into personal, animate and inanimate later.
 - **Pitfalls:** en, zh-Hans: no gender, so agreement is skipped; fr, es, pt-BR: transfer their own gender (Polish *-a* nouns are not all feminine in meaning); hi: two genders only.
 - **Teach and prove:** every noun card carries its gender colour; recognition (sort by ending), then agreement with *ten*, *ta*, *to*. Mastery: correct gender on 90% of new A1 nouns in agreement items.
-- **Sources:** PSO A1 [I]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `no-articles`
 - **Form:** none; *ten*, *ta*, *to* and *jeden* are not articles.
@@ -90,35 +90,35 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** the verb ending carries person; the pronoun appears for contrast or emphasis. *oni* for groups with at least one man, *one* otherwise.
 - **Pitfalls:** en, fr, zh-Hans: always state the pronoun (sounds emphatic); es, pt-BR: drop correctly (positive transfer).
 - **Teach and prove:** listening for person from the ending; production without pronoun. Mastery: pronoun omitted where neutral in 4 of 5 productions.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `byc-present`
 - **Form:** *jestem*, *jesteś*, *jest*, *jesteśmy*, *jesteście*, *są*; negative existence *nie* with *ma* and the genitive.
 - **Use:** identity, description, location; existence uses *jest* or *są*, its negation never *nie jest*.
 - **Pitfalls:** all: *nie jest* for "there isn't"; zh-Hans: omitting the copula before adjectives.
 - **Teach and prove:** paradigm as a chant first (it is irregular and frequent); contrast card for existence versus negated existence. Mastery: all six forms in recall; correct negated existence in context.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `to-jest-and-instrumental-chunks`
 - **Form:** *to* with the nominative for pointing; *być* with the instrumental (*-em*, *-ą*) for roles and jobs.
 - **Use:** two "is" frames; *to* identifies, *być* with instrumental classifies.
 - **Pitfalls:** all: nominative after *jestem*; en: an article inserted.
 - **Teach and prove:** learnt as the learner's own job chunk at onboarding; the case is explained at A2 (`instrumental-case-full`). Mastery: the learner's own job and one other in correct form.
-- **Sources:** PSO A1 [I]; chunk-first placement *(judgement)*; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; chunk-first placement *(judgement)*; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `present-conjugation-types`
 - **Form:** *-m/-sz* type (*-am*, *-asz*); *-ę/-isz, -ysz* type; *-ę/-esz* type including *-uję* from *-ować*.
 - **Use:** the 1sg and 2sg forms predict the rest; *-ować* verbs are the largest productive class.
 - **Pitfalls:** en, zh-Hans: one form for all persons; all: *-ować* conjugated as *-owam*.
 - **Teach and prove:** verbs taught with 1sg and 2sg as their citation; ending tiles. Mastery: correct person ending across the three types in 20 items.
-- **Sources:** PSO A1 [I]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `negation-nie-and-double`
 - **Form:** *nie* before the verb (written apart from verbs); negative concord with *nikt*, *nic*, *nigdy*, *nigdzie*.
 - **Use:** each negative word plus *nie* on the verb; never a single negative.
 - **Pitfalls:** en, zh-Hans, hi: dropping *nie* when *nic* is present; es, pt-BR, fr: close transfer (positive).
 - **Teach and prove:** contrast with English single negation; production with two negatives. Mastery: concord kept in 5 of 5 items.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: nie-negation at A1; "nigdy nie" first listed at A2]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `case-system-intro`
 - **Form:** case names with their question words: nominative *kto/co*, genitive *kogo/czego*, dative *komu/czemu*, accusative *kogo/co*, instrumental *(z) kim/czym*, locative *o kim/o czym*, vocative.
@@ -132,35 +132,35 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** non-virile plurals for things, animals and mixed or female groups.
 - **Pitfalls:** all: *-s* or no ending; choosing *-y* after *k* or *g* (needs *-i*).
 - **Teach and prove:** spelling rule *k/g* + *-i*; recognition then recall. Mastery: 80% correct on unseen A1 nouns.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `accusative-singular`
 - **Form:** feminine *-a* → *-ę*; masculine animate gains *-a*; masculine inanimate and neuter unchanged; adjectives *-ą* (f).
 - **Use:** direct objects of *mieć*, *lubić*, *chcieć*, *kupić*, *widzieć*.
 - **Pitfalls:** en, zh-Hans, fr: no change; all: animate *-a* forgotten for people and pets.
 - **Teach and prove:** stem plus ending tiles; contrast pairs animate and inanimate. Mastery: per the rule, with recall and the productive use in tile or fill-blank items at A1 (free typing from A2).
-- **Sources:** PSO A1 [I]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `genitive-of-negation`
 - **Form:** negated verb + genitive object (*-a*, *-u*, *-y*, *-i*); *nie* with *ma* + genitive.
 - **Use:** obligatory in standard speech; met first in high-frequency chunks.
 - **Pitfalls:** all: the accusative kept under negation.
 - **Teach and prove:** chunks first, then transformation items (affirmative to negative). Mastery: genitive under negation in 4 of 5 transformations; native-like chunks in speech.
-- **Sources:** PSO A1 [I]; chunk-first placement *(judgement)*; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; chunk-first placement *(judgement)*; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `adjective-agreement-basic`
 - **Form:** *-y/-i* (m), *-a* (f), *-e* (n) in the nominative; *-ą* feminine and *-ego* animate masculine in the accusative.
 - **Use:** adjectives precede the noun in neutral order and agree in gender, number, case.
 - **Pitfalls:** fr, es, pt-BR: placing the adjective after the noun; all: *-y* after *k*, *g*.
 - **Teach and prove:** agreement tiles; colour words as first set. Mastery: agreement right in 85% of noun phrases.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `possessives-moj-twoj`
 - **Form:** *mój*, *twój*, *nasz*, *wasz* agree; *jego*, *jej*, *ich* invariable.
 - **Use:** the agreeing set behaves like adjectives; the invariable set like genitives.
 - **Pitfalls:** all: making *jego* or *jej* agree; fr, pt-BR: *jego*/*jej* chosen by the gender of the thing possessed (as *son*/*sa*, *seu*/*sua*), not of the possessor.
 - **Teach and prove:** contrast card agreeing vs invariable; family cards. Mastery: 4 of 5 correct in family descriptions.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `demonstratives-ten-ta-to`
 - **Form:** *ten*, *ta*, *to*; *tamten*, *tamta*, *tamto*; accusative *tę* (written norm) beside spoken *tą*.
@@ -174,49 +174,49 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** *czy* is standard in writing and careful speech; rising intonation dominates casual speech; tags seek agreement.
 - **Pitfalls:** en: inverting subject and verb; all: reading *no* as negative.
 - **Teach and prove:** listening item for *no* as "yes"; written questions with *czy*. Mastery: forms questions both ways; understands *no* in context.
-- **Sources:** PSO A1 [I]; [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `question-words`
 - **Form:** *co*, *kto*, *gdzie*, *skąd*, *dokąd*, *kiedy*, *jak*, *ile*, *dlaczego*, *czemu*, *który*, *jaki*, *czyj*.
 - **Use:** *dokąd* (where to) is often replaced by *gdzie* in speech; *czemu* is the casual why; *który* selects, *jaki* asks for a quality.
 - **Pitfalls:** en: *który* versus *jaki* confused; all: *ile* without the genitive.
 - **Teach and prove:** answer-matching items; *gdzie* for direction accepted. Mastery: comprehension of all; production of the first nine.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `locative-basic`
 - **Form:** *w*/*we*, *na* + locative (*-e* with stem change, *-u*, *-i*/*-y*), as chunks.
 - **Use:** static location; *na* for open spaces, events, institutions by convention (*poczta*, *uczelnia*, *dworzec*).
 - **Pitfalls:** all: *w* for every place; endings guessed.
 - **Teach and prove:** place cards list *w* or *na* with the location form; no paradigm yet. Mastery: 10 high-frequency place chunks recalled.
-- **Sources:** PSO A1 [I]; chunk-first placement *(judgement)*; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; chunk-first placement *(judgement)*; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `motion-to-places`
 - **Form:** *do* + genitive; *na* + accusative; for people, *u* + genitive for at someone's place and *do* + genitive for going to a person (contrast taught at A2).
 - **Use:** direction pairs with `locative-basic`: places that take *na* for location take *na* for direction.
 - **Pitfalls:** all: locative after motion verbs; en: *do* read as "do".
 - **Teach and prove:** paired cards (where / where to); listening for the difference. Mastery: correct pair for 8 of 10 places.
-- **Sources:** PSO A1 [I]; chunk-first placement *(judgement)*; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; chunk-first placement *(judgement)*; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `genitive-after-quantities`
 - **Form:** *ile*, *dużo*, *mało*, *trochę* + genitive; numbers: 1 agrees (*złoty*); a number whose last digit is 2–4, except 12–14, takes the nominative plural (*złote*: 2–4, 22–24, 32–34, 102…); every other number from 5 up, including 12–14 and compounds ending in 1 (21, 31), takes the genitive plural (*złotych*).
 - **Use:** prices, shopping, counting people.
 - **Pitfalls:** all: nominative plural after five; *złote* versus *złotych* confused; teens (12–14) treated like 2–4; 22–24 treated like 5+; 21 treated like 1.
 - **Teach and prove:** price chunks with *złoty* forms; listening at the checkout. Mastery: per the rule; items cover 1, 2–4, 5–21 (incl. 12–14) and 22–24.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `instrumental-z`
 - **Form:** *z*/*ze* + instrumental (*-em*, *-ą*); *ze* before some clusters and in *ze* with *mną*.
 - **Use:** accompaniment and food combinations; also "from" with genitive later, which learners must keep apart.
 - **Pitfalls:** all: genitive after *z* meaning "with".
 - **Teach and prove:** chunks (with a friend, with milk) as labels; minimal contrast with *z* + genitive at A2. Mastery: 4 of 5 accompaniment chunks.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: instrumental after z as noun modifier first listed at A2; Okiri A1 is the chunk-first placement]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `vocative-in-address`
 - **Form:** *-e* (with stem change), *-u*, *-o* (fem.), *-iu* or *-u* for soft and diminutive names; *panie* as the vocative of *pan*.
 - **Use:** direct address; obligatory with *pan* plus name or title; casual address with a nominative first name accepted.
 - **Pitfalls:** all: no vocative with *pan*; overgeneralising *-e* to feminine names.
 - **Teach and prove:** listening first (*panie* ranks 118 [V-doc: map, OpenSubtitles ranks]); production for the learner's contacts. Mastery: vocative with *pan*/*pani* in 4 of 5 address items.
-- **Sources:** PSO A1 [I]; OpenSubtitles ranks [V computed]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: wołacz first listed at A2; Okiri A1 is the chunk-first placement]; OpenSubtitles ranks [V computed]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `modal-verbs`
 - **Form:** *chcieć*, *móc*, *musieć*, *mieć* (be supposed to); impersonal *trzeba*, *można* + infinitive.
@@ -230,7 +230,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** general liking versus appeal on sight versus taste.
 - **Pitfalls:** es, pt-BR, fr: *gustar*-type transfer to *lubić*; en: subject and object of *podobać się* reversed.
 - **Teach and prove:** picture tasks splitting the three; recognition then production. Mastery: right verb for 4 of 5 situations.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: dative with podobać się first listed at A2; lubić not listed; Okiri A1 is the chunk-first placement]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `reflexive-sie`
 - **Form:** *się*, a clitic; never first in the clause; usually next to its verb, before or after it; clause-final after the verb is normal (the *nazywać się* type in short answers). It is not a strict second-position clitic.
@@ -244,14 +244,14 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** one past tense; the speaker's gender shows in the first person, the listener's in the second.
 - **Pitfalls:** all: the masculine as default for female learners; en: forgetting the person ending.
 - **Teach and prove:** the learner's own gender from onboarding; listening for the addressee's gender. Mastery: own-gender forms 90% right.
-- **Sources:** launch-languages.md §3 (planning id) [V-doc]; PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** launch-languages.md §3 (planning id) [V-doc]; PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `imperative-basic`
 - **Form:** frequent 2sg imperatives as chunks; *proszę* + infinitive; *niech* + *pan*/*pani* + 3sg.
 - **Use:** instructions, invitations and polite commands in service.
 - **Pitfalls:** en: bare infinitive as a command to friends (sounds officious); all: *ty* imperative to strangers.
 - **Teach and prove:** recognition in signs and instructions; chunk production. Mastery: understands 10 common commands; produces 3 polite ones.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: tryb rozkazujący first listed at A2; Okiri A1 is the chunk-first placement]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `motion-verbs-isc-jechac`
 - **Form:** *iść* (*idę*, *idziesz*), *jechać* (*jadę*, *jedziesz*); futures *pójdę*, *pojadę*.
@@ -265,7 +265,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** *a* is the light contrast or topic shift, *ale* a real "but"; *albo* everyday, *lub* written.
 - **Pitfalls:** all: *i* where *a* is needed in contrasts.
 - **Teach and prove:** choose-the-connector items in pairs of clauses. Mastery: *a*/*ale*/*i* right in 8 of 10.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `everyday-vocab`
 - **Form:** about 300 lemmas of people, objects and daily life from frequency bands 1–1,000 (`docs/curriculum/frequency/pl.md`). Entry data: lemma, gender (and animacy for masculine), nominative plural, the locative with *w*/*na* when a place, aspect partner for verbs, stress if exceptional.
@@ -279,7 +279,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** prices, ages, phone numbers, clock times and quantities in shops, tickets and appointments.
 - **Pitfalls:** cardinal for clock times; *lata* used for ages 5–21 and 25–31, which take *lat* (*lata* only after 2–4 and 22–24, 32–34 and so on).
 - **Teach and prove:** dictation of prices and times (typed recall); listening at speed (recognition). Mastery: per the rule; QA target 90% on dictation.
-- **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]; Use line added at the migration [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]; Use line added at the migration [I]
 
 ### `family-vocab`
 - **Form:** close and extended family (~30 lemmas) plus affectionate forms *mama*, *tata*, *babcia*, *dziadek*, *ciocia*, *wujek*. Entry data: gender, vocative, virile plural where relevant (*bracia*, *rodzice*).
@@ -506,35 +506,35 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** imperfective for process, repetition, background; perfective for a single completed result. Perfective has no present.
 - **Pitfalls:** en: perfective for "was doing"; es, pt-BR, fr: imperfect/preterite mapping over-trusted; zh-Hans: *le* equated with perfective.
 - **Teach and prove:** pairs as one card; timeline tasks; aspect-choice tiles. Mastery: correct aspect in 80% of narrative items.
-- **Sources:** launch-languages.md §3 (planning id) [V-doc]; PSO A2 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** launch-languages.md §3 (planning id) [V-doc]; PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: aspect as a category at A2, lexical at A1, formation rules at B1]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `future-tense`
 - **Form:** *będę* + imperfective infinitive or *-ł* form; perfective present form = future.
 - **Use:** both compound variants are standard; perfective future for one result.
 - **Pitfalls:** all: *będę* + perfective; en: present of perfective read as present; es, pt-BR, fr: a synthetic future sought for imperfectives.
 - **Teach and prove:** plan items with aspect choice. Mastery: 80% correct.
-- **Sources:** PSO A2 [I]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: simple and compound future listed at A1; Okiri A2 placement is its own]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `genitive-case`
 - **Form:** sg *-a*/*-u* (masc., lexical), *-y*/*-i* (fem.), *-a* (neut.).
 - **Use:** possession, after *do*, *z* (from), *od*, *u*, *bez*, *dla*, *obok*, after negation and quantities.
 - **Pitfalls:** all: *-a* vs *-u* for masculine inanimates (learn per noun); en, zh-Hans: possession by word order (*Anna dom*); es, pt-BR, fr: *de* calqued as *od*.
 - **Teach and prove:** endings with every new masculine noun; preposition sorting. Mastery: 80% correct endings.
-- **Sources:** PSO A2 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: genitive functions already at A1, extended at A2]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `dative-case`
 - **Form:** sg *-owi* (masc.; *-u* for a few: *bratu*, *ojcu*), *-e*/*-i*/*-y* (fem.) with alternation, *-u* (neut.).
 - **Use:** recipient, beneficiary, experiencer; after *dzięki*, *wbrew*, *ku*, *przeciw*.
 - **Pitfalls:** all: accusative for recipient; en: *to* calqued as *do*; hi: *ko* maps well to the dative (positive).
 - **Teach and prove:** give and help frames. Mastery: 75% correct.
-- **Sources:** PSO A2 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `locative-case-full`
 - **Form:** *-e* with alternation (hard stems), *-u* (soft, velar masc. and neut.), *-i*/*-y* (fem. soft).
 - **Use:** after *w*, *na*, *o*, *przy*, *po*.
 - **Pitfalls:** *-e* without the stem change.
 - **Teach and prove:** paired with `consonant-alternations`. Mastery: 80% correct.
-- **Sources:** PSO A2 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `consonant-alternations`
 - **Form:** *r*→*rz*, *t*→*ci*, *d*→*dzi*, *s*→*si*, *k*→*c*, *g*→*dz*, *ch*→*sz*, *ł*→*l*; vowel *a*→*e*, *o*→*e*, *o*→*ó*, *ę*→*ą*.
@@ -548,7 +548,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** with, means of transport, after *być*/*zostać*, after *przed*, *za*, *nad*, *pod*, *między* (location).
 - **Pitfalls:** nominative after *być* with nouns; en, es, fr, pt-BR: *by* or *en*/*em* calqued with *z* or *w* for transport (instead of bare instrumental).
 - **Teach and prove:** transport and job items. Mastery: 85%.
-- **Sources:** PSO A2 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `pronoun-case-forms`
 - **Form:** long and short forms (*mnie*/*mi*, *ciebie*/*cię*/*ci*, *jego*/*go*, *jemu*/*mu*); *n-* forms after prepositions (*niego*, *niej*, *nim*, *nich*).
@@ -562,7 +562,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** groups with at least one man take virile forms; everything else non-virile.
 - **Pitfalls:** all: non-virile for mixed groups; en: unaware of the split.
 - **Teach and prove:** picture groups sorted; past-tense agreement. Mastery: 85% on group descriptions.
-- **Sources:** PSO A2 [I]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `plural-cases-basic`
 - **Form:** locative *-ach*, instrumental *-ami* (*-mi* few), dative *-om*.
@@ -590,28 +590,28 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** synthetic for short adjectives, analytic for long or participial ones.
 - **Pitfalls:** double comparatives; *od* without the genitive; en: *more* + long adjective over-used with short ones; es, pt-BR, fr: analytic *bardziej* for everything.
 - **Teach and prove:** comparison of products and places. Mastery: 80%.
-- **Sources:** PSO A2 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `dative-experiencer`
 - **Form:** dative + predicative adverb or reflexive verb (*mi*, *ci*, *mu*, *jej*).
 - **Use:** feelings and states without a nominative subject.
 - **Pitfalls:** en, fr, es: nominative *ja* inserted.
 - **Teach and prove:** feelings cards. Mastery: 4 of 5 states expressed.
-- **Sources:** PSO A2 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `subordinators-basic`
 - **Form:** *że*, *bo*, *ponieważ*, *kiedy*, *gdy*, *jak*, *jeśli*, *jeżeli*; comma before them; *żeby*/*aby* + infinitive for purpose with the same subject, as a chunk (*żeby* ranks 77 in the subtitle list [V computed]).
 - **Use:** *bo* is casual and never first; *ponieważ* is written and may lead; *żeby* with a different subject waits for `zeby-clauses` (B1).
 - **Pitfalls:** *bo* at sentence start; missing comma.
 - **Teach and prove:** clause-joining items. Mastery: 80% with comma.
-- **Sources:** PSO A2 [I]; PWN [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; PWN [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `conditional-polite`
 - **Form:** *chciałbym*/*chciałabym*, *mógłby*/*mogłaby* (pan/pani) as chunks.
 - **Use:** politeness in requests.
 - **Pitfalls:** masculine form by female learners; *-bym* split wrongly.
 - **Teach and prove:** request role-plays. Mastery: 3 polite requests in own gender.
-- **Sources:** PSO A2 [I]; OpenSubtitles ranks [V computed]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: tryb przypuszczający at A2]; OpenSubtitles ranks [V computed]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `numerals-and-case`
 - **Form:** 1 agrees; a number whose last digit is 2–4, except 12–14, + nominative plural (2–4, 22–24, 32–34…); every other number from 5 up, including 12–14 and compounds ending in 1 (21, 31…), + genitive plural, with a neuter singular verb when the numeral is the subject; *dwa*/*dwie*/*dwaj*/*dwóch*.
@@ -632,7 +632,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** gender and number from the head noun, case from the relative clause.
 - **Pitfalls:** case copied from the head noun; en: relative left out (*the man I saw*); zh-Hans: relative clause placed before the noun.
 - **Teach and prove:** sentence-combining tiles (learner's own words). Mastery: 75%.
-- **Sources:** PSO A2 [I]; [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: który as relative conjunction first listed at B1]; [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `diminutives`
 - **Form:** *-ek*, *-ik*, *-ka*, *-ko*, *-eczek*, *-eczka*, *-uś*, *-unia*; name diminutives.
@@ -646,7 +646,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** commands, suggestions (*-my*), wishes and polite indirect commands (*niech*).
 - **Pitfalls:** imperative built from the infinitive; aspect ignored (see B1).
 - **Teach and prove:** derive from 3sg; instruction-writing tasks. Mastery: 75% formation.
-- **Sources:** PSO A2 [I]; SAD [I]; added 9 Dec 2026; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I]; added 9 Dec 2026; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `powinien-should`
 - **Form:** *powinienem*, *powinnam*, *powinieneś*, *powinnaś*, *powinien*, *powinna*, *powinno*, *powinni*, *powinny*; *powinno się*.
@@ -660,7 +660,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** manner; also predicative states (`dative-experiencer`).
 - **Pitfalls:** adjective used as adverb; *-o* vs *-ie* chosen wrongly.
 - **Teach and prove:** describe how things are done. Mastery: 75%.
-- **Sources:** PSO A2 [I]; SAD [I]; added 9 Dec 2026; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: adverbs formed from adjectives listed under word formation at B2; only comparison of adverbs at A2]; SAD [I]; added 9 Dec 2026; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `ordinals-and-dates`
 - **Form:** ordinals as adjectives (*pierwszy*, *drugi*, *trzeci*, *piąty* …); dates as day ordinal in the genitive + month in the genitive; clock times with *o* + ordinal locative; years read with ordinals (recognised at A2, produced from B1); collective numerals *dwoje*, *troje*; *oba*, *obie*, *obaj*.
@@ -821,7 +821,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** Work, university, medicine. Register: surname-only address is cold or official; first name alone needs a *ty* relationship.
 - **Pitfalls:** en: surname alone or first name alone to an adult stranger; the vocative forgotten after pan.
 - **Teach and prove:** address choice items. Mastery: 85%.
-- **Sources:** PSO A2 [I]; [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]; Pitfalls line added at the migration [I]
+- **Sources:** PSO A2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: vocative at A2]; [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]; Pitfalls line added at the migration [I]
 
 
 ## B1
@@ -831,21 +831,21 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** hypotheticals, wishes, politeness.
 - **Pitfalls:** stress put on *-by-* forms wrongly (careful norm in `stress-exceptions-and-variation`); gender omitted; *gdy by* or *że by* written for the conjunctions *gdyby* and *żeby*; *by* written attached after conjunctions such as *czy*, where the 2026 rules write it apart [V-doc: map, RJP-2026; the RJP rule number is not yet cited, open]; en, fr: *would* rendered by a future form.
 - **Teach and prove:** all persons in own gender; *by* placement tiles. Mastery: 80%.
-- **Sources:** PSO B1 [I]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `if-clauses-jesli-gdyby`
 - **Form:** *jeśli*/*jeżeli*/spoken *jak* + indicative; *gdyby* + person ending + *-ł* form, main clause conditional.
 - **Use:** real versus unreal; no tense backshift.
 - **Pitfalls:** en, fr, es: conditional inside the *gdyby* clause duplicated; *jeśli* with conditional.
 - **Teach and prove:** sort real/unreal; transform. Mastery: 75%.
-- **Sources:** PSO B1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `zeby-clauses`
 - **Form:** *żeby*/*aby* + *-ł* form with person ending (*żebym*, *żebyś*), or + infinitive with the same subject.
 - **Use:** purpose, wishes about others, indirect requests (*chcieć*, *prosić*, *powiedzieć* in request sense).
 - **Pitfalls:** es, fr, pt-BR: present tense after *żeby* (subjunctive transfer); en: infinitive with a different subject.
 - **Teach and prove:** same-subject vs different-subject contrast. Mastery: 75%.
-- **Sources:** PSO B1 [I]; OpenSubtitles ranks [V computed]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: żeby already in the A2 conjunction list]; OpenSubtitles ranks [V computed]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `plural-declension-full`
 - **Form:** genitive plural *-ów*, *-i*/*-y*, zero with vowel insertion (*-ek* type); virile accusative = genitive.
@@ -859,21 +859,21 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** *-no*/*-to* and *się* are far more frequent than *zostać* passives in everyday text [I].
 - **Pitfalls:** en: *zostać* passive everywhere; a subject added to *-no*/*-to*; plural verb with impersonal *się*.
 - **Teach and prove:** recognition of all three in notices (including *zostać* passives); recall and the productive use only on *-no*/*-to* and impersonal *się* (transformation items, a typed notice). Productive *być*/*zostać* passives are proven in `passive-participles`, which teaches the participle. Mastery: per the rule.
-- **Sources:** PSO B1 [I]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: strona bierna and formy bezosobowe, both "w ograniczonym zakresie", first listed at B2]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `passive-participles`
 - **Form:** *-ny*, *-ony*, *-ty* with alternations; short neuter forms on signs; *być*/*zostać* + participle as the passive, with agreement.
 - **Use:** passive voice, adjectives, notices.
 - **Pitfalls:** *-ony* vs *-ny* stem choice; participle not agreeing with the subject; en: *zostać* passive where *-no*/*-to* is idiomatic.
 - **Teach and prove:** sign reading (recognition); derivation (recall); a typed *zostać* passive in a report-style item (productive). Mastery: per the rule.
-- **Sources:** PSO B1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: imiesłowy przymiotnikowe czynne i bierne first listed at B2]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `aspect-in-narrative-and-commands`
 - **Form:** imperfective imperative under negation; perfective for one-off requests; imperfective for invitations.
 - **Use:** narrative background vs events; politeness of the imperfective imperative.
 - **Pitfalls:** negated perfective imperative (a warning, not a prohibition); en: aspect chosen by English tense; es, pt-BR, fr: imperfect/preterite mapping used for commands, where it does not apply.
 - **Teach and prove:** narrative tagging; command choice. Mastery: 80%.
-- **Sources:** PSO B1 [I]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: aspect use at B1]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `prefixed-verbs-meaning`
 - **Form:** *na-*, *pod-*, *prze-*, *za-*, *wy-*, *od-*, *do-*, *roz-*, *u-* with core meanings.
@@ -887,14 +887,14 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** some vs any vs none; *-kolwiek* free choice.
 - **Pitfalls:** en: "anything" rendered with *nic* without negation.
 - **Teach and prove:** choose by context. Mastery: 75%.
-- **Sources:** PSO B1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B1 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `indirect-speech-and-questions`
 - **Form:** *że* for statements, *czy* for yes/no, question word for open questions; tense unchanged.
 - **Use:** reporting.
 - **Pitfalls:** en: backshift; *że* + *czy* doubled.
 - **Teach and prove:** reporting items. Mastery: 80%.
-- **Sources:** PSO B1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09: mowa niezależna i zależna first listed at B2; czy as conjunction at A2]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `verbal-nouns-nie`
 - **Form:** *-nie*, *-cie* from the passive participle stem; aspect kept.
@@ -922,7 +922,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** subject-oriented possession, obligatory in standard speech in most contexts.
 - **Pitfalls:** *jego* where *swój* is needed (changes meaning); en, fr, es, pt-BR: no subject-oriented possessive in the native language, so *mój*/*jego* used throughout; hi: *apnā* is a close bridge (positive).
 - **Teach and prove:** ambiguity pictures. Mastery: 75%.
-- **Sources:** PSO B1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO A2 for swój, B1 for siebie and się [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `verb-government`
 - **Form:** verbs + case or preposition (*czekać na*, *pytać o*, *bać się* + genitive, *szukać* + genitive, *interesować się* + instrumental); the partitive genitive after perfective verbs of taking and consuming (*napić się* + genitive; *kupić*, *nalać* + genitive of a mass noun, some of).
@@ -957,7 +957,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** *dopóki nie* + perfective = until; *aż* also "until"; *zanim* usually perfective.
 - **Pitfalls:** en: omitting *nie* after *dopóki*; aspect mismatch. *zanim* ranks 249, *dopóki* 484 in the subtitle list [V computed].
 - **Teach and prove:** timeline pictures; clause joining. Mastery: 70%.
-- **Sources:** PSO B1 [I]; SAD [I]; added 9 Dec 2026; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B2 for zanim, C1 for dopóki and aż [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I]; added 9 Dec 2026; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `reflexive-siebie-and-reciprocals`
 - **Form:** *siebie* (gen./acc.), *sobie* (dat./loc.), *sobą* (instr.); *się*; *nawzajem*; *jeden drugiego*.
@@ -1156,7 +1156,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** written style; *-ąc* in speech for simultaneous action.
 - **Pitfalls:** *-ąc* from perfective verbs.
 - **Teach and prove:** derivation; *-wszy* recognition only. Mastery: 70%.
-- **Sources:** PSO B2 [I]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; SAD [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `conditional-past-and-concession`
 - **Form:** *byłby* + *-ł*; *chociaż*, *choć*, *mimo że*, *nawet jeśli*, *aczkolwiek*.
@@ -1219,7 +1219,7 @@ same ids and apply to the blocks below even where a block names no native langua
 - **Use:** written and read-aloud numbers in all cases; speech simplifies.
 - **Pitfalls:** nominative numerals after prepositions.
 - **Teach and prove:** reading statistics aloud. Mastery: 65%.
-- **Sources:** PSO B2 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
+- **Sources:** PSO B2 [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
 ### `news-and-media-vocab`
 - **Form:** ~150 lemmas. Entry data: register tag, collocations.

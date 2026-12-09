@@ -23,7 +23,7 @@ and three Common errors lines.
 choice. Polish forms are single words or letters used as labels; the only Polish words tagged [V]
 are the ones quoted from Jassem (2003).
 
-**Reference descriptions.** Jassem (2003), read today [V]. Named but not opened: Dukiewicz (1995)
+**Reference descriptions.** Jassem (2003), read today [V Jassem 2003 JIPA 33(1), cambridge.org, read 2026-12-09; PDF text extracted, URL https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0025100303001191]. Named but not opened: Dukiewicz (1995)
 and Sawicka, *Fonetyka i fonologia* (DUN); Wierzchowska; Madelska and Witaszek-Samborska (MAD)
 [I]; see the map's Sources.
 
@@ -42,7 +42,7 @@ Source: Jassem (2003), p. 106, commutation series *bity*, *byty*, *buty*, *bety*
 [V]; the symbols ɨ, ɛ, ɔ for *y*, *e*, *o* are the usual narrow choices [I] (Jassem's broad
 transcription uses the simplest characters). No length contrast and no reduction of unstressed
 vowels [I]. Main allophony: little contextual allophony; *e* is half-close between palatals, *a*
-fronted in the same position [V: Jassem 2003, p. 106].
+is Cardinal 4 (open front) in the same position [V: Jassem 2003, p. 106].
 
 **Nasal vowels** *ę* and *ą*: Jassem's table has no nasal vowels. He treats them as an oral vowel
 plus the nasal /ŋ/, which is [ŋ] before *k*, *g* and a nasalised non-syllabic vocoid elsewhere,

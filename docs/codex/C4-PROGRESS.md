@@ -23,7 +23,7 @@
 [x] 19. fi — 15 independently checked pieces.
 [ ] 20. af — verify 15–30 eligible pieces.
 [x] 21. hu — 16 independently checked pieces.
-[ ] 22. cs — verify 15–30 eligible pieces.
+[x] 22. cs — 20 independently checked pieces.
 [ ] 23. sk — verify 15–30 eligible pieces.
 [ ] 24. hr — verify 15–30 eligible pieces.
 [ ] 25. ru — verify 15–30 eligible pieces.

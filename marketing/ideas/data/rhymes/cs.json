@@ -1,0 +1,506 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "cs",
+ "items": [
+  {
+   "id": "a-cheerful-mind",
+   "kind": "proverb",
+   "title": "Veselá mysl půl zdraví",
+   "title_en": "A Cheerful Mind",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344170",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 125, scan leaf 131, section 65, “Česká přísloví o zdraví, střídmosti a správě života, o mladosti a starosti”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=131)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/a-cheerful-mind.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-crust-in-peace",
+   "kind": "proverb",
+   "title": "Lepší kůrka v pokoji, nežli bochník v rozbroji",
+   "title_en": "A Crust in Peace",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344169",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, scan leaf 156, section 84, “Česká přísloví o právě a svědomí”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=156)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/a-crust-in-peace.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-gallop",
+   "kind": "proverb",
+   "title": "Letům ani cvalem neutečeš",
+   "title_en": "A Gallop",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344170",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 126, scan leaf 132, section 65, “Česká přísloví o zdraví, střídmosti a správě života, o mladosti a starosti”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=132)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/a-gallop.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-good-conscience",
+   "kind": "proverb",
+   "title": "Dobré svědomí nade všecko jmění",
+   "title_en": "A Good Conscience",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344169",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, scan leaf 156, section 84, “Česká přísloví o právě a svědomí”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=156)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/a-good-conscience.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-window-to-the-heart",
+   "kind": "proverb",
+   "title": "Oko do srdce okno",
+   "title_en": "A Window to the Heart",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344135",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 142, scan leaf 148, section 78, “Pravidla opatrnosti v českých příslovích”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=148)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/a-window-to-the-heart.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "an-oar-at-sea",
+   "kind": "proverb",
+   "title": "Nepouštěj se bez vesla na moře",
+   "title_en": "An Oar at Sea",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344135",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 142, scan leaf 148, section 78, “Pravidla opatrnosti v českých příslovích”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=148)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/an-oar-at-sea.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "being-careful",
+   "kind": "proverb",
+   "title": "Opatrnosti nikdy nezbývá",
+   "title_en": "Being Careful",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344135",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 142, scan leaf 148, section 78, “Pravidla opatrnosti v českých příslovích”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=148)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/being-careful.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "best-at-home",
+   "kind": "proverb",
+   "title": "Všude dobře, doma nejlépe",
+   "title_en": "Best at Home",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344168",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 109, scan leaf 115, section 56, “Česká přísloví o domově a o vlasti”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=115)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/best-at-home.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "better-late",
+   "kind": "proverb",
+   "title": "Lépe pozdě, nežli nikdy",
+   "title_en": "Better Late",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344135",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 142, scan leaf 148, section 78, “Pravidla opatrnosti v českých příslovích”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=148)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/better-late.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "follow-the-thread",
+   "kind": "proverb",
+   "title": "Po niti klubka se doviješ",
+   "title_en": "Follow the Thread",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344169",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, scan leaf 156, section 84, “Česká přísloví o právě a svědomí”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=156)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/follow-the-thread.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hot-iron",
+   "kind": "proverb",
+   "title": "Horké železo nejlépe se kuje",
+   "title_en": "Hot Iron",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344135",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 142, scan leaf 148, section 78, “Pravidla opatrnosti v českých příslovích”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=148)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/hot-iron.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "lost-time",
+   "kind": "proverb",
+   "title": "Ztracený čas nikdy se nenavrátí",
+   "title_en": "Lost Time",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344135",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 142, scan leaf 148, section 78, “Pravidla opatrnosti v českých příslovích”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=148)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/lost-time.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "rushing-a-job",
+   "kind": "proverb",
+   "title": "Dílo kvapné není platné",
+   "title_en": "Rushing a Job",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344135",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 142, scan leaf 148, section 78, “Pravidla opatrnosti v českých příslovích”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=148)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/rushing-a-job.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "sweet-and-bitter",
+   "kind": "proverb",
+   "title": "Sladkosti se nedobírej až do hořkosti",
+   "title_en": "Sweet and Bitter",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344170",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 125, scan leaf 131, section 65, “Česká přísloví o zdraví, střídmosti a správě života, o mladosti a starosti”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=131)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/sweet-and-bitter.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-future",
+   "kind": "proverb",
+   "title": "Mladým náleží budoucnost",
+   "title_en": "The Future",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344170",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 126, scan leaf 132, section 65, “Česká přísloví o zdraví, střídmosti a správě života, o mladosti a starosti”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=132)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/the-future.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-little-mouse",
+   "kind": "proverb",
+   "title": "Myš jest malé zvíře, a nevěří jedné díře",
+   "title_en": "The Little Mouse",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344135",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 142, scan leaf 148, section 78, “Pravidla opatrnosti v českých příslovích”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=148)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/the-little-mouse.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-little-path",
+   "kind": "proverb",
+   "title": "Nespouštěj se silnice pro nejistou pěšinku",
+   "title_en": "The Little Path",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344135",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 142, scan leaf 148, section 78, “Pravidla opatrnosti v českých příslovích”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=148)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/the-little-path.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "think-of-the-ending",
+   "kind": "proverb",
+   "title": "V každé věci hleď konce",
+   "title_en": "Think of the Ending",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344135",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 142, scan leaf 148, section 78, “Pravidla opatrnosti v českých příslovích”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=148)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/think-of-the-ending.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "what-glitters",
+   "kind": "proverb",
+   "title": "Ne vše zlato, co se blyští",
+   "title_en": "What Glitters",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344135",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 142, scan leaf 148, section 78, “Pravidla opatrnosti v českých příslovích”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=148)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/what-glitters.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "when-evening-comes",
+   "kind": "proverb",
+   "title": "Večer ukáže, jaký den byl",
+   "title_en": "When Evening Comes",
+   "author": "Traditional; from František Ladislav Čelakovský, included in František Bartoš’s reader",
+   "source": {
+    "url": "https://cs.wikisource.org/w/index.php?oldid=344135",
+    "edition": "František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 142, scan leaf 148, section 78, “Pravidla opatrnosti v českých příslovích”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=148)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Czech spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/cs/when-evening-comes.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

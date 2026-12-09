@@ -24,7 +24,7 @@ Counts are reviewer observations by recorded severity, including repaired observ
 
 | Target | Critical | High | Medium | Low | Unrated | Notes and scope | Receipts | Disposition |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| es | 0 | 5 | 8 | 9 | 10 | 7 | 12 | [C2-es-resolution.md](C2-es-resolution.md) |
+| es | 0 | 5 | 8 | 9 | 16 | 7 | 14 | [C2-es-resolution.md](C2-es-resolution.md) |
 | de | 0 | 7 | 14 | 5 | 9 | 2 | 7 | [C2-de-resolution.md](C2-de-resolution.md) |
 | it | 0 | 2 | 10 | 4 | 10 | 5 | 9 | [C2-it-resolution.md](C2-it-resolution.md) |
 | pt-BR | 0 | 1 | 13 | 25 | 5 | 6 | 16 | [C2-pt-BR-resolution.md](C2-pt-BR-resolution.md) |
@@ -56,9 +56,9 @@ These assignments identify separate workers. Each primary A and B assessment was
 
 ## Open acceptance item
 
-The strict lexical-band gate is open in all nine packs. It requires every incidental word at A1 to have an eligible band 1–2 reading and every incidental word at A2 to be within band 3. The C1 screen supplies candidate readings; an author must distinguish lesson targets, proper names and contextually valid inflections. The source and pack digests, exact counts and per-language replay commands are preserved. [Final verification](C2-final-verification.md)
+The authored Spanish pack passed the contextual written-material review against the pinned C1 tables. The full incidental-vocabulary gate remains open for the eight other packs. It requires every incidental word at A1 to have an eligible band 1–2 reading and every incidental word at A2 to be within band 3. The C1 screen supplies candidate readings; an author must distinguish lesson targets, proper names and contextually valid inflections. The source and pack digests, exact counts and per-language replay commands are preserved. [Final verification](C2-final-verification.md)
 
-Spanish reviewers rechecked 35 simplified records. The final contextual register accounts for all 941 flagged skill/surface pairs. It identifies 75 supporting words to rewrite and 18 cases where source evidence or a simpler replacement is needed. Each entry lists the actual affected item or probe. [Spanish contextual review](C2-es-lexical-evidence.md)
+Following an initial 35-record revision, the Spanish writer reworked all 100 practice and probe records associated with the earlier 75 incidental words and 18 uncertain readings. The final positive-example register resolves every flagged pair in that scope. A separate audit of the questions, correct answers and distractors resolves 209 additional probe/word contexts. Both reviews document the limits of corpus frequency as a proxy for comprehension. [Spanish example review](C2-es-lexical-evidence.md) · [Spanish question and option review](C2-es-quiz-vocabulary.md)
 
 Indonesian reviewers rechecked eleven simplified A1 records. Its residual review lists 177 pairs across 70 skills that still need a reading decision, supporting evidence or simpler wording. [Indonesian contextual review](C2-id-lexical-evidence.md)
 
@@ -66,4 +66,4 @@ The seven other languages each received one additional simplified exercise, incl
 
 An expanded Italian and Polish morphology analysis earlier supplied in-band evidence for 1,590 previously unmapped occurrences counted once per skill. The cross-language candidate retains remaining source and editorial limitations. [Expanded morphology study](C2-pl-it-lexical-adjudication.md)
 
-At the final content hashes, 36,587 distinct skill/spelling pairs were measured. 27,863 had only in-band readings, 2,261 had mixed readings, 3,968 had only above-band readings and 2,495 were absent from the available input. Raw counts include explicitly taught material and names. [Independent final replay](C2-independent-frequency-final.md)
+At the final content hashes, 36,587 distinct skill/spelling pairs were measured. 27,965 had only in-band readings, 2,251 had mixed readings, 3,892 had only above-band readings and 2,479 were absent from the available input. Raw counts include explicitly taught material and names. [Independent final replay](C2-independent-frequency-final.md)

@@ -3,7 +3,7 @@
 - [x] 1. Establish scoped progress record.
 - [x] 2. Implement and exercise multilingual Foundation validator.
 - [x] 3. Document content, language scoping, validation and independent reviews.
-- [BLOCKED] 4. Spanish (es). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
+- [x] 4. Spanish (es). All 103 skills authored, reviewed and validated. The example register and separate quiz-vocabulary report resolve flagged incidental words in the written learner material against the pinned tables.
 - [BLOCKED] 5. German (de). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
 - [BLOCKED] 6. Italian (it). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
 - [BLOCKED] 7. Brazilian Portuguese (pt-BR). All concepts authored and reviewed; strict incidental-word band eligibility remains open. See the corresponding language row in C2-final-verification.md.
@@ -30,7 +30,7 @@ Use the per-language private frequency replay in C2-final-verification.md to qua
 
 ## Checklist reconciliation
 
-Items 1–3, 13 and 14 are done. Items 4–12 have complete authored material, resolved independent review findings and passing full A1/A2 validators. The remaining vocabulary-band acceptance substep includes actionable editorial edits as well as missing contextual rank evidence. C2-REPORT.md links the 75 Spanish rewrite candidates, the 18 additional Spanish reading cases, 177 Indonesian residuals and exact cases for each other language. The exact audit invocation for each row is `python3 -B content/foundation/tools/audit_frequency.py content/foundation/<code>.json <private-table-directory> --cases <private-code-cases.tsv>`. The final verification receipt gives each directory version, input hashes, unresolved above-threshold and unmatched counts, and data limitations. These are semantic admission blockers; the audit itself ran successfully. Nothing is unchecked. This is a candidate branch; runtime registration was outside this package. The terminal commit itself can be included by running `git log --oneline origin/main..HEAD`.
+Items 1–4, 13 and 14 are done. Items 5–12 have complete authored material, resolved independent review findings and passing full A1/A2 validators. The remaining vocabulary-band acceptance substep includes actionable editorial edits as well as missing contextual rank evidence. C2-REPORT.md links the completed positive-example adjudication for the Spanish revision, the 177 Indonesian residuals and specific cases for each other language. The exact audit invocation for each row is `python3 -B content/foundation/tools/audit_frequency.py content/foundation/<code>.json <private-table-directory> --cases <private-code-cases.tsv>`. The final verification receipt gives each directory version, input hashes, unresolved above-threshold and unmatched counts, and data limitations. These are semantic admission blockers; the audit itself ran successfully. Nothing is unchecked. This is a candidate branch; runtime registration was outside this package. The terminal commit itself can be included by running `git log --oneline origin/main..HEAD`.
 
 ## Commit log
 
@@ -76,6 +76,7 @@ Items 1–3, 13 and 14 are done. Items 4–12 have complete authored material, r
 - 0f3d162 Honor curriculum scoring exclusions in Spanish and Turkish and refine Polish contexts
 - fd98b86 Enforce modality-specific written credit and freeze all independently reviewed Foundation packs
 - ec3930a Close nine-language Foundation checklist with exact coverage and independently reproduced lexical evidence
+- 0b37d9d Resolve targeted vocabulary triage across all nine Foundation packs and pin exact residual cases
 
 ## Current structural inventory
 

@@ -1,81 +1,21 @@
 # Spanish contextual vocabulary evidence
 
-[V-doc] Compared the nine-language candidate ec3930a with the current Spanish pack under the same C1 Spanish inputs. The raw review examined every target-string surface in the worked, practiced and probed examples, deduplicated per skill. On this pack every mixed/above/unmatched surface also occurs in an item or probe example: 941 pairs. The table below records the first sentence-level classification [I] for each of those pairs. The TSV lists every occurrence's authored item or probe ID and the reviewer's reason. Words are taken from this pack; no third-party ranked vocabulary list is included.
+The original 93 cases were traced to their exact examples at 0b37d9d. The writer changed the 100 original practice items and probes implicated by the finite list, plus 25 corresponding worked examples or contrasts. A subsequent read of all 309 quiz questions produced additional changes to the quiz-facing text, including the final participle cue after *hemos*. Further independent review removed discretionary background words from household, weather, address, age and online-message examples. Some edits concern other fields of the same records. Among the changes, learners now use a familiar car or book to practice adjective agreement. The room and particle exercises preserve their grammatical purpose without inviting an unrelated reading. The original targets, candidate findings and affected IDs remain available at their original revision. [Earlier register](https://github.com/jfrisbyy/okiri-IOS/blob/0b37d9dbdeccddc661457c952ee98c1559cc0715/content/foundation/reviews/es-context-review.tsv)
 
-[V-computed] Spanish file SHA-256 a8bb214b353d1dc48c64ba1ce2813ac261d0d33f9c57d8edebb566ddbf02974f. Run `python3 -B content/foundation/tools/audit_frequency.py content/foundation/es.json <C1 Spanish tables> --cases <private-cases.tsv> --include-mixed`. Match by skill and normalized authored surface with [the authored-example review register](../../content/foundation/reviews/es-context-review.tsv). The raw screen gives 3,852 pairs: 2,911 have only in-band readings, 429 have mixed readings, 338 have only above-limit readings and 174 are unmatched. Machine outcomes and human dispositions have different denominators.
+[V-computed] The current pack SHA-256 is `89c29559bc52e3cdaa96e44346e5dae5e70953f43be879c877ea58f293582a8e`. The whole positive example text covers 3,852 distinct normalized skill/spelling pairs. The private rank table supplies only in-band readings for 3,013, mixed readings for 419, only above-band readings for 262, and no reading for 158. The tagged register covers every pair in the last three groups, exactly 839. The 103 concepts have 1,030 practice items and 309 questions; counting distinct pairs gives different quantities from counting sentences or exercises.
 
 | Disposition | Pairs | Criterion |
 |---|---:|---|
-| T | 288 | The entered word or form is specifically taught in this skill, with a stated grammatical, lexical, sound, or practical task. |
-| N | 79 | The sentence identifies a particular person or place, and the form and referent were checked in that context. |
-| B | 481 | The context supports an intended lemma and POS with an in-band private C1 reading. This includes explicit inflection and attached-pronoun analyses. The contextual assignment is an editorial judgment. |
-| A | 75 | Supporting vocabulary has an above-limit reading in the sentence. Rewrite the ID given in the register, or separately justify why the exact map/notes require it. |
-| U | 18 | The relevant contextual reading lacks evidence in the current table. Seek a named source for the POS/lemma, or replace the supporting word. |
+| Explicit teaching target | 277 | The specific word, orthographic pattern, morphological contrast or scene detail is taught in the indicated skill. |
+| Named referent | 84 | A particular person or place is identified in context, with case and role checked. |
+| In-band contextual analysis | 478 | The example supports a contextual lemma and grammatical use [I]. The measured rank is for that lemma across uses. It is not a rank for a separate sense or POS. |
+| Known incidental word above the limit | 0 | Remaining supporting words requiring simpler wording or justified curricular treatment. |
+| Missing contextual reading | 0 | Remaining positive-example cases requiring a reading source or a different context. |
 
-Thirty-five practice/probe records, plus corresponding worked examples, were simplified. A1 learners can now practise hay with people and time, adjective agreement with houses, and colors with ordinary houses and doors. The A2 knowing-how probe tests reading instead of requiring guitar vocabulary. Independent A and B both noticed a stale adjective-agreement note after the noun was changed; it now refers to casas. A also identified an unaligned bathroom-light cloze and a less idiomatic English gloss for tubo. Both were corrected and reread. Compared with the preceding candidate, the raw above-limit count fell from 368 to 338 and unmatched from 178 to 174. [Accuracy reread](C2-es-review-A-309e258.md) · [Pedagogy reread](C2-es-review-B-309e258.md)
+For reproduction use `python3 -B content/foundation/tools/audit_frequency.py content/foundation/es.json <C1 Spanish tables> --cases <private-output.tsv> --include-mixed` and join by skill and normalized surface. The exact table hashes are in the final verification. The register identifies the authored item and probe IDs where each reviewed word occurs. It contains no ranked third-party word list. [Current example-by-example register](../../content/foundation/reviews/es-context-review.tsv) · [Final verification](C2-final-verification.md)
 
-## Exact remaining sample locations
+[V-doc] The pinned map explicitly covers poco agreeing with a noun in the A2 quantifiers skill. In `quantifiers.8`, the learner supplies *pocas* before feminine plural *horas*. It is therefore an explicit target even if the source table lacks a fully disambiguated determiner reading. Conversely, when a high-ranked verb or occupation was merely surrounding context, the writer changed the sentence. For instance, definite articles are now practiced with *papel*, *música* and *café*, and *donde* connects a school to the activity at that place.
 
-The table lists every remaining A/U pair by skill. Entry numbers in parentheses are item or probe suffixes from that row's skill ID. The TSV retains full IDs and reasons. Any rewrite must retain the target contrast, blank, accepted forms, English and matching worked examples. For instance the `tener-expressions` example with *nosotras* can use a transparent named speaker or use a reliable form-to-lemma source. The *vaso* in `definite-articles.1` can instead introduce a familiar masculine noun that still takes *el*. In `por-para-basic`, the lesson needs the noun meaning “order” but the recorded readings describe a verbal or adjectival form; verifying the intended noun or changing the sentence are distinct options.
+[V-computed] C1 sums occurrences by lemma and exports its majority POS. One Spanish word can serve different grammatical roles. The independent check found 405 AnCora occurrences of existential *hay* analysed as *haber/VERB*, despite the C1 headline for *haber* being AUX. Similar distinctions apply to clock-time *una* and locative *está*. Targeted judgment in this register identifies the use from the sentence. It makes no claim that the measured ranks are frequencies of individual senses. [Independent methodology review](C2-es-exemption-review.md)
 
-| Skill | Rewrite above-limit context (A) | Recover precise evidence or rewrite (U) |
-|---|---|---|
-| noun-gender | — | fría (10, p3) |
-| plural-formation | visitamos (6), seguidos (p3) | — |
-| definite-articles | vaso (1), manzanas (3), leche (6), pan (7) | — |
-| indefinite-articles | silla (2), enfermera (10), hojas (p3) | — |
-| subject-pronouns | doctora (3) | — |
-| present-ar-er-ir | — | español (1, 4, 10) |
-| ser-vs-estar | estudiantes (5), contentos (10) | — |
-| tener-expressions | — | nosotras (p2) |
-| ir-a-future | llover (5) | tarde (4) |
-| estar-gerund-progressive | — | español (3) |
-| gustar-type-verbs | — | té (1) |
-| adjective-agreement | — | cuartos (4), falda (7) |
-| demonstratives | parque (9) | — |
-| basic-prepositions | leche (10) | — |
-| contractions-al-del | parque (5), cine (10) | — |
-| everyday-vocab | cerrada (8) | — |
-| family-vocab | médica (1) | — |
-| food-drink-vocab | — | asada (3) |
-| home-vocab | derecha (4), encendida (6) | — |
-| colors-vocab | camisa (3), pantalones (5) | — |
-| body-vocab | lavo (3, 9, p2) | — |
-| weather-vocab | playa (6) | afuera (1) |
-| places-town-vocab | pan (1), medicina (2), autobús (p3) | — |
-| directions-vocab | parque (7), parada (9) | bici (8) |
-| days-months-seasons | curso (5), descanso (7), hojas (9), treinta (10) | — |
-| common-adjectives | camisa (8) | — |
-| common-verbs | platos (10) | — |
-| five-vowels | repite (10) | — |
-| letter-sound-correspondences | arroz (6) | — |
-| tapped-and-trilled-r | madura (4) | — |
-| b-v-merger | vacío (1) | — |
-| yeismo-variety | vacía (3) | — |
-| stress-and-written-accent | caro (6), pan (10) | — |
-| alphabet-and-spelling-aloud | apellido (4) | — |
-| likes-and-dislikes | ruido (4), nadar (5), deportes (p3) | té (p1) |
-| everyday-transactions | vaso (1), naranjas (3), queso (8) | — |
-| simple-online-posts | marzo (p3) | — |
-| relaying-simple-information | museo (1), concierto (7), menú (8), aviso (10) | — |
-| preterito-indefinido-regular | martes (p2) | — |
-| preterito-perfecto | — | nosotras (3) |
-| indefinido-vs-imperfecto | llover (8) | — |
-| indirect-object-pronouns | lápiz (9) | — |
-| muy-vs-mucho | — | cuartos (8) |
-| duration-hace-desde | enero (7) | — |
-| por-para-basic | — | pedido (p2) |
-| relative-que-donde | plaza (p2) | — |
-| preposition-plus-infinitive | lavo (p1) | — |
-| quantifiers | — | poca (8) |
-| pero-vs-sino | martes (10), llueve (p2) | té (2) |
-| exclamatives | llueve (7) | — |
-| si-clauses-real | llueve (2, 7) | — |
-| shopping-money-vocab | arroz (6) | — |
-| health-vocab | frecuencia (8) | — |
-| describing-people | gris (3) | — |
-| feelings-vocab | primas (4) | — |
-| saber-vs-conocer | nadar (3) | — |
-| linking-and-synalepha | cocinar (8), olas (9) | otros (2, p3) |
-| everyday-connectors | llueve (4) | — |
-| invitations-and-arrangements | plaza (6), martes (p3) | — |
+The supplemental AI review covers the separate displayed questions, keyed answers and alternatives of all 309 probes. It gives dispositions for 209 additional probe/word contexts. English-language explanations and deliberately incorrect spelling choices serve different functions from Spanish vocabulary a learner needs to know. This is acceptance of the authored written material at the stated C1 snapshot. Its use to teach actual learners and any runtime release require separate evidence. [Quiz wording review](C2-es-quiz-vocabulary.md)

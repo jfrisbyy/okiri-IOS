@@ -1,4 +1,4 @@
-<!-- Source commit: e88933bdc7e328dbf73e7a464f3a3d930e5593fa; path: docs/curriculum/pt-BR.md -->
+<!-- Source commit: d65d1db538c922bf5b8b442884b7d991dd9f7b46; path: docs/curriculum/pt-BR.md -->
 # Brazilian Portuguese (pt-BR): concept map, A1 to C2
 
 **Status:** proposal for owner review, 7 December 2026. Documents only; nothing here changes

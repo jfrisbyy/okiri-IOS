@@ -55,14 +55,14 @@
         },
         {
           "id": "noun-gender.p3",
-          "fr": "El agua está ___. (cold)",
-          "en": "fría",
-          "ex": "El agua está fría.",
-          "exEn": "The water is cold.",
+          "fr": "El agua está ___. (clear)",
+          "en": "clara",
+          "ex": "El agua está clara.",
+          "exEn": "The water is clear.",
           "options": [
-            "frío",
-            "fríos",
-            "frías"
+            "claro",
+            "claros",
+            "claras"
           ]
         }
       ],
@@ -168,12 +168,12 @@
         },
         {
           "id": "noun-gender.10",
-          "fr": "el agua fría",
-          "en": "the cold water",
-          "note": "Use el directly before singular agua because its first a is stressed. The noun remains feminine, as fría shows.",
-          "ex": "Me gusta el agua fría.",
-          "exEn": "I like cold water.",
-          "blank": "el agua fría",
+          "fr": "el agua clara",
+          "en": "the clear water",
+          "note": "Use el directly before singular agua because its first a is stressed. Clara shows that agua is feminine.",
+          "ex": "Prefiero el agua clara.",
+          "exEn": "I prefer clear water.",
+          "blank": "el agua clara",
           "alts": [],
           "testable": true
         }
@@ -234,8 +234,8 @@
           "id": "plural-formation.p3",
           "fr": "Un lunes, dos ___.",
           "en": "lunes",
-          "ex": "Son dos lunes seguidos.",
-          "exEn": "They are two Mondays in a row.",
+          "ex": "Este mes trabajo dos lunes.",
+          "exEn": "This month I work on two Mondays.",
           "options": [
             "lun",
             "luneses",
@@ -304,8 +304,8 @@
           "fr": "ciudades",
           "en": "cities",
           "note": "Ciudad ends in a consonant. Its plural adds -es.",
-          "ex": "Ayer visitamos dos ciudades.",
-          "exEn": "Yesterday we visited two cities.",
+          "ex": "Hay dos ciudades en la lista.",
+          "exEn": "There are two cities on the list.",
           "blank": "ciudades",
           "alts": [],
           "testable": true
@@ -363,9 +363,9 @@
         "rule": "Use el or la for one particular thing and los or las for more than one. Match the article to the noun's gender as well as its number. Spanish also uses the definite article for things you like in general.",
         "examples": [
           {
-            "fr": "Necesito el vaso.",
-            "en": "I need the glass.",
-            "note": "Vaso is masculine and singular."
+            "fr": "Necesito el papel.",
+            "en": "I need the paper.",
+            "note": "Papel is masculine and singular."
           },
           {
             "fr": "Cierra la puerta.",
@@ -375,12 +375,12 @@
         ],
         "contrast": [
           {
-            "fr": "Me gustan las manzanas.",
-            "en": "I like apples.",
-            "note": "The sentence is about apples in general and uses the plural article."
+            "fr": "Me gustan las películas.",
+            "en": "I like movies.",
+            "note": "A generic statement about movies takes the plural article."
           }
         ],
-        "commonMistake": "English often drops the article in I like apples. Spanish keeps it in Me gustan las manzanas."
+        "commonMistake": "English often drops the article in I like movies. Spanish keeps it in Me gustan las películas."
       },
       "probes": [
         {
@@ -397,10 +397,10 @@
         },
         {
           "id": "definite-articles.p2",
-          "fr": "Me gusta ___ café. (coffee in general)",
+          "fr": "Me gusta ___ silencio. (silence in general)",
           "en": "el",
-          "ex": "Me gusta el café.",
-          "exEn": "I like coffee.",
+          "ex": "Me gusta el silencio.",
+          "exEn": "I like silence.",
           "options": [
             "la",
             "los",
@@ -423,11 +423,11 @@
       "items": [
         {
           "id": "definite-articles.1",
-          "fr": "el vaso",
-          "en": "the glass",
-          "note": "Vaso is masculine and singular.",
-          "ex": "Necesito el vaso.",
-          "exEn": "I need the glass.",
+          "fr": "el papel",
+          "en": "the paper",
+          "note": "Papel is masculine and singular.",
+          "ex": "Necesito el papel.",
+          "exEn": "I need the paper.",
           "blank": "el",
           "alts": [],
           "testable": true
@@ -445,11 +445,11 @@
         },
         {
           "id": "definite-articles.3",
-          "fr": "las manzanas",
-          "en": "apples in general",
-          "note": "The sentence is about apples in general and uses the plural article.",
-          "ex": "Me gustan las manzanas.",
-          "exEn": "I like apples.",
+          "fr": "las películas",
+          "en": "movies in general",
+          "note": "A generic statement about movies takes the plural article.",
+          "ex": "Me gustan las películas.",
+          "exEn": "I like movies.",
           "blank": "las",
           "alts": [],
           "testable": true
@@ -478,22 +478,22 @@
         },
         {
           "id": "definite-articles.6",
-          "fr": "la leche",
-          "en": "milk in general",
-          "note": "Leche is feminine and takes la here.",
-          "ex": "Me gusta la leche.",
-          "exEn": "I like milk.",
+          "fr": "la música",
+          "en": "music in general",
+          "note": "Música is feminine and takes la here.",
+          "ex": "Me gusta la música.",
+          "exEn": "I like music.",
           "blank": "la",
           "alts": [],
           "testable": true
         },
         {
           "id": "definite-articles.7",
-          "fr": "el pan",
-          "en": "bread in general",
-          "note": "Pan is masculine and takes el here.",
-          "ex": "Me gusta el pan.",
-          "exEn": "I like bread.",
+          "fr": "el café",
+          "en": "coffee in general",
+          "note": "Café is masculine and takes el here.",
+          "ex": "Me gusta el café.",
+          "exEn": "I like coffee.",
           "blank": "el",
           "alts": [],
           "testable": true
@@ -545,9 +545,9 @@
             "note": "Un introduces one masculine singular noun."
           },
           {
-            "fr": "Necesito una silla.",
-            "en": "I need a chair.",
-            "note": "Silla is feminine."
+            "fr": "Necesito una caja.",
+            "en": "I need a box.",
+            "note": "Caja is feminine."
           }
         ],
         "contrast": [
@@ -586,10 +586,10 @@
         },
         {
           "id": "indefinite-articles.p3",
-          "fr": "Necesito ___ hojas. (some sheets of paper)",
+          "fr": "Necesito ___ mesas. (some tables)",
           "en": "unas",
-          "ex": "Necesito unas hojas.",
-          "exEn": "I need some sheets of paper.",
+          "ex": "Necesito unas mesas.",
+          "exEn": "I need some tables.",
           "options": [
             "uno",
             "un",
@@ -611,11 +611,11 @@
         },
         {
           "id": "indefinite-articles.2",
-          "fr": "una silla",
-          "en": "a chair",
-          "note": "Silla is feminine.",
-          "ex": "Necesito una silla.",
-          "exEn": "I need a chair.",
+          "fr": "una caja",
+          "en": "a box",
+          "note": "Caja is feminine.",
+          "ex": "Necesito una caja.",
+          "exEn": "I need a box.",
           "blank": "una",
           "alts": [],
           "testable": true
@@ -699,12 +699,12 @@
         },
         {
           "id": "indefinite-articles.10",
-          "fr": "soy enfermera",
-          "en": "I'm a nurse (female speaker)",
-          "note": "A plain job title after soy usually appears without an article.",
-          "ex": "Yo soy enfermera.",
-          "exEn": "I'm a nurse.",
-          "blank": "enfermera",
+          "fr": "soy profesor",
+          "en": "I'm a teacher (male speaker)",
+          "note": "A plain occupation after soy usually appears without an article.",
+          "ex": "Yo soy profesor.",
+          "exEn": "I'm a teacher.",
+          "blank": "profesor",
           "alts": [],
           "testable": true
         }
@@ -729,8 +729,8 @@
         ],
         "contrast": [
           {
-            "fr": "¿Es usted la doctora?",
-            "en": "Are you the doctor?",
+            "fr": "¿Viene usted con él?",
+            "en": "Are you coming with him?",
             "note": "Usted addresses the listener respectfully."
           }
         ],
@@ -803,8 +803,8 @@
           "fr": "usted",
           "en": "you (one person, formal)",
           "note": "Usted addresses the listener respectfully.",
-          "ex": "¿Es usted la doctora?",
-          "exEn": "Are you the doctor?",
+          "ex": "¿Viene usted con él?",
+          "exEn": "Are you coming with him?",
           "blank": "usted",
           "alts": [],
           "testable": true
@@ -895,8 +895,8 @@
         "rule": "To form the regular present, remove the infinitive ending and attach the ending for the subject. Compare yo hablo, yo como and yo vivo. For we, keep the difference between hablamos, comemos and vivimos.",
         "examples": [
           {
-            "fr": "Hablo español.",
-            "en": "I speak Spanish.",
+            "fr": "Hablo con mi madre.",
+            "en": "I speak with my mother.",
             "note": "Drop -ar from hablar and add -o for yo."
           },
           {
@@ -958,8 +958,8 @@
           "fr": "hablo",
           "en": "I speak",
           "note": "Drop -ar from hablar and add -o for yo.",
-          "ex": "Hablo español.",
-          "exEn": "I speak Spanish.",
+          "ex": "Hablo con mi madre.",
+          "exEn": "I speak with my mother.",
           "blank": "Hablo",
           "alts": [],
           "testable": true
@@ -991,8 +991,8 @@
           "fr": "hablamos",
           "en": "we speak",
           "note": "The we ending for -ar verbs is -amos.",
-          "ex": "Hablamos español en casa.",
-          "exEn": "We speak Spanish at home.",
+          "ex": "Hablamos con Luis en casa.",
+          "exEn": "We talk to Luis at home.",
           "blank": "Hablamos",
           "alts": [],
           "testable": true
@@ -1057,8 +1057,8 @@
           "fr": "aprenden",
           "en": "they learn",
           "note": "Aprender takes -en in the third-person plural.",
-          "ex": "Mis hijos aprenden español.",
-          "exEn": "My children learn Spanish.",
+          "ex": "Mis hijos aprenden a leer.",
+          "exEn": "My children are learning to read.",
           "blank": "aprenden",
           "alts": [],
           "testable": true
@@ -1356,11 +1356,11 @@
         },
         {
           "id": "ser-vs-estar.5",
-          "fr": "somos estudiantes",
-          "en": "we're students",
-          "note": "Ser gives a role or occupation.",
-          "ex": "Somos estudiantes.",
-          "exEn": "We're students.",
+          "fr": "somos los padres",
+          "en": "we are the parents",
+          "note": "Ser identifies the people.",
+          "ex": "Somos los padres de Ana.",
+          "exEn": "We are Ana's parents.",
           "blank": "Somos",
           "alts": [],
           "testable": true
@@ -1411,11 +1411,11 @@
         },
         {
           "id": "ser-vs-estar.10",
-          "fr": "estamos contentos",
-          "en": "we're happy",
+          "fr": "estamos bien",
+          "en": "we are doing well",
           "note": "Use estar to say how the group feels.",
-          "ex": "Hoy estamos contentos.",
-          "exEn": "We're happy today.",
+          "ex": "Hoy estamos bien.",
+          "exEn": "We are doing well today.",
           "blank": "estamos",
           "alts": [],
           "testable": true
@@ -1618,8 +1618,8 @@
         ],
         "contrast": [
           {
-            "fr": "Mi hermano tiene veinte años.",
-            "en": "My brother is twenty years old.",
+            "fr": "Mi hermano tiene diez años.",
+            "en": "My brother is ten years old.",
             "note": "Age uses tener with a number of years."
           }
         ],
@@ -1640,10 +1640,10 @@
         },
         {
           "id": "tener-expressions.p2",
-          "fr": "Nosotras ___ sed. (thirst)",
+          "fr": "Ana y yo ___ sed. (thirst)",
           "en": "tenemos",
-          "ex": "Nosotras tenemos sed.",
-          "exEn": "We're thirsty.",
+          "ex": "Ana y yo tenemos sed.",
+          "exEn": "Ana and I are thirsty.",
           "options": [
             "somos",
             "estamos",
@@ -1688,11 +1688,11 @@
         },
         {
           "id": "tener-expressions.3",
-          "fr": "tiene veinte años",
-          "en": "he's twenty years old",
+          "fr": "Mi hermano tiene diez años.",
+          "en": "My brother is ten years old.",
           "note": "Age uses tener with a number of years.",
-          "ex": "Mi hermano tiene veinte años.",
-          "exEn": "My brother is twenty years old.",
+          "ex": "Mi hermano tiene diez años.",
+          "exEn": "My brother is ten years old.",
           "blank": "tiene",
           "alts": [],
           "testable": true
@@ -2411,23 +2411,23 @@
         },
         {
           "id": "ir-a-future.4",
-          "fr": "Van a llegar tarde.",
-          "en": "They're going to arrive late.",
+          "fr": "Van a llegar mañana.",
+          "en": "They are going to arrive tomorrow.",
           "note": "Van can refer to ellos, ellas or ustedes.",
-          "ex": "Van a llegar tarde.",
-          "exEn": "They're going to arrive late.",
+          "ex": "Van a llegar mañana.",
+          "exEn": "They are going to arrive tomorrow.",
           "blank": "a llegar",
           "alts": [],
           "testable": true
         },
         {
           "id": "ir-a-future.5",
-          "fr": "Va a llover.",
-          "en": "It's going to rain.",
-          "note": "Use va for an impersonal weather prediction.",
-          "ex": "Va a llover.",
-          "exEn": "It's going to rain.",
-          "blank": "a llover",
+          "fr": "Va a hacer frío.",
+          "en": "It's going to be cold.",
+          "note": "Use va with hacer in this impersonal weather prediction.",
+          "ex": "Va a hacer frío.",
+          "exEn": "It's going to be cold.",
+          "blank": "a hacer",
           "alts": [],
           "testable": true
         },
@@ -2508,8 +2508,8 @@
         ],
         "contrast": [
           {
-            "fr": "Hablo español.",
-            "en": "I speak Spanish.",
+            "fr": "Hablo con mi padre cada día.",
+            "en": "I speak to my father every day.",
             "note": "This simple present can describe an ability or habit."
           }
         ],
@@ -2578,11 +2578,11 @@
         },
         {
           "id": "estar-gerund-progressive.3",
-          "fr": "Hablo español.",
-          "en": "I speak Spanish.",
+          "fr": "Hablo con mi padre cada día.",
+          "en": "I speak to my father every day.",
           "note": "This simple present can describe an ability or habit.",
-          "ex": "Hablo español.",
-          "exEn": "I speak Spanish.",
+          "ex": "Hablo con mi padre cada día.",
+          "exEn": "I speak to my father every day.",
           "blank": "Hablo",
           "alts": [],
           "testable": true
@@ -2674,9 +2674,9 @@
         "rule": "With gustar, the thing someone likes determines the verb. Use me gusta with one thing or an activity, and me gustan with plural things. Me, te, le, nos and les show the person having the feeling.",
         "examples": [
           {
-            "fr": "Me gusta el té.",
-            "en": "I like tea.",
-            "note": "Té is singular."
+            "fr": "Me gusta el mar.",
+            "en": "I like the sea.",
+            "note": "Mar is singular, so the verb is gusta."
           },
           {
             "fr": "Me gustan las casas.",
@@ -2734,11 +2734,11 @@
       "items": [
         {
           "id": "gustar-type-verbs.1",
-          "fr": "Me gusta el té.",
-          "en": "I like tea.",
-          "note": "Té is singular.",
-          "ex": "Me gusta el té.",
-          "exEn": "I like tea.",
+          "fr": "Me gusta el mar.",
+          "en": "I like the sea.",
+          "note": "Mar is singular, so the verb is gusta.",
+          "ex": "Me gusta el mar.",
+          "exEn": "I like the sea.",
           "blank": "gusta",
           "alts": [],
           "testable": true
@@ -3302,11 +3302,11 @@
         },
         {
           "id": "adjective-agreement.4",
-          "fr": "Los cuartos son grandes.",
-          "en": "The rooms are big.",
-          "note": "Grande still changes to grandes for plural nouns.",
-          "ex": "Los cuartos son grandes.",
-          "exEn": "The rooms are big.",
+          "fr": "Los coches son grandes.",
+          "en": "The cars are big.",
+          "note": "Grande changes to grandes for a plural noun.",
+          "ex": "Los coches son grandes.",
+          "exEn": "The cars are big.",
           "blank": "grandes",
           "alts": [],
           "testable": true
@@ -3335,11 +3335,11 @@
         },
         {
           "id": "adjective-agreement.7",
-          "fr": "La falda es nueva.",
-          "en": "The skirt is new.",
-          "note": "Falda takes the feminine adjective.",
-          "ex": "La falda es nueva.",
-          "exEn": "The skirt is new.",
+          "fr": "La mesa es nueva.",
+          "en": "The table is new.",
+          "note": "Nueva agrees with the feminine noun mesa.",
+          "ex": "La mesa es nueva.",
+          "exEn": "The table is new.",
           "blank": "nueva",
           "alts": [],
           "testable": true
@@ -3669,11 +3669,11 @@
         },
         {
           "id": "demonstratives.5",
-          "fr": "Estas llaves son mías.",
-          "en": "These keys are mine.",
+          "fr": "Estas llaves son de Ana.",
+          "en": "These keys belong to Ana.",
           "note": "Este points to something near the speaker, ese can point to something near the listener or already mentioned, and aquel points farther away. Match the noun in gender and number. Use esto, eso or aquello for an unidentified thing or an idea.",
-          "ex": "Estas llaves son mías.",
-          "exEn": "These keys are mine.",
+          "ex": "Estas llaves son de Ana.",
+          "exEn": "These keys belong to Ana.",
           "blank": "Estas",
           "alts": [],
           "testable": true
@@ -3713,11 +3713,11 @@
         },
         {
           "id": "demonstratives.9",
-          "fr": "Aquel parque es grande.",
-          "en": "That park way over there is big.",
+          "fr": "Aquel edificio es grande.",
+          "en": "That building way over there is big.",
           "note": "Este points to something near the speaker, ese can point to something near the listener or already mentioned, and aquel points farther away. Match the noun in gender and number. Use esto, eso or aquello for an unidentified thing or an idea.",
-          "ex": "Aquel parque es grande.",
-          "exEn": "That park way over there is big.",
+          "ex": "Aquel edificio es grande.",
+          "exEn": "That building way over there is big.",
           "blank": "Aquel",
           "alts": [],
           "testable": true
@@ -3902,11 +3902,11 @@
         },
         {
           "id": "basic-prepositions.10",
-          "fr": "Café con leche, por favor.",
-          "en": "Coffee with milk, please.",
-          "note": "A marks a destination, en often marks a location, de can mark origin, and con expresses company. To give both ends of a route, use desde for the starting point and hasta for the end.",
-          "ex": "Café con leche, por favor.",
-          "exEn": "Coffee with milk, please.",
+          "fr": "Voy al banco con Ana.",
+          "en": "I’m going to the bank with Ana.",
+          "note": "Con introduces Ana as the person accompanying the speaker.",
+          "ex": "Voy al banco con Ana.",
+          "exEn": "I’m going to the bank with Ana.",
           "blank": "con",
           "alts": [],
           "testable": true
@@ -4025,11 +4025,11 @@
         },
         {
           "id": "contractions-al-del.5",
-          "fr": "Camino al parque.",
-          "en": "I walk to the park.",
+          "fr": "Camino al banco.",
+          "en": "I walk to the bank.",
           "note": "A followed by the article el becomes al. De followed by the article el becomes del. With la, los or las, write two words. Él with an accent is a person, so de él remains separate.",
-          "ex": "Camino al parque.",
-          "exEn": "I walk to the park.",
+          "ex": "Camino al banco.",
+          "exEn": "I walk to the bank.",
           "blank": "al",
           "alts": [],
           "testable": true
@@ -4080,11 +4080,11 @@
         },
         {
           "id": "contractions-al-del.10",
-          "fr": "Vamos al cine juntos.",
-          "en": "We're going to the movies together.",
+          "fr": "Vamos al centro juntos.",
+          "en": "We're going downtown together.",
           "note": "A followed by the article el becomes al. De followed by the article el becomes del. With la, los or las, write two words. Él with an accent is a person, so de él remains separate.",
-          "ex": "Vamos al cine juntos.",
-          "exEn": "We're going to the movies together.",
+          "ex": "Vamos al centro juntos.",
+          "exEn": "We're going downtown together.",
           "blank": "al",
           "alts": [],
           "testable": true
@@ -4121,7 +4121,7 @@
       "probes": [
         {
           "id": "everyday-vocab.p1",
-          "fr": "La puerta está cerrada.",
+          "fr": "Tengo que abrir la puerta.",
           "en": "una llave",
           "ex": "Tengo una llave.",
           "exEn": "I have a key.",
@@ -4130,7 +4130,7 @@
             "un vaso",
             "un bolso"
           ],
-          "ask": "What can open a locked door? «La puerta está cerrada.»"
+          "ask": "Which item can unlock the door? «Tengo que abrir la puerta.»"
         },
         {
           "id": "everyday-vocab.p2",
@@ -4239,11 +4239,11 @@
         },
         {
           "id": "everyday-vocab.8",
-          "fr": "La puerta está cerrada.",
-          "en": "The door is closed.",
+          "fr": "Abre la puerta, por favor.",
+          "en": "Open the door, please.",
           "note": "Use everyday nouns in short requests so you learn both the object and the situation. Una llave opens a door. Un bolso carries things. In a shop, a name such as la cuenta can refer to the bill.",
-          "ex": "La puerta está cerrada.",
-          "exEn": "The door is closed.",
+          "ex": "Abre la puerta, por favor.",
+          "exEn": "Open the door, please.",
           "blank": "puerta",
           "alts": [],
           "testable": true
@@ -4458,8 +4458,8 @@
         "rule": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters.",
         "examples": [
           {
-            "fr": "Mi madre es médica.",
-            "en": "My mother is a doctor.",
+            "fr": "Mi madre vive cerca.",
+            "en": "My mother lives nearby.",
             "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters."
           },
           {
@@ -4518,11 +4518,11 @@
       "items": [
         {
           "id": "family-vocab.1",
-          "fr": "Mi madre es médica.",
-          "en": "My mother is a doctor.",
+          "fr": "Mi madre vive cerca.",
+          "en": "My mother lives nearby.",
           "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters.",
-          "ex": "Mi madre es médica.",
-          "exEn": "My mother is a doctor.",
+          "ex": "Mi madre vive cerca.",
+          "exEn": "My mother lives nearby.",
           "blank": "madre",
           "alts": [],
           "testable": true
@@ -4648,8 +4648,8 @@
         ],
         "contrast": [
           {
-            "fr": "Quiero una papa asada.",
-            "en": "I want a baked potato.",
+            "fr": "Quiero una papa más.",
+            "en": "I want one more potato.",
             "note": "Papa is a common Latin American name for a potato."
           }
         ],
@@ -4720,11 +4720,11 @@
         },
         {
           "id": "food-drink-vocab.3",
-          "fr": "Quiero una papa asada.",
-          "en": "I want a baked potato.",
+          "fr": "Quiero una papa más.",
+          "en": "I want one more potato.",
           "note": "Papa is a common Latin American name for a potato.",
-          "ex": "Quiero una papa asada.",
-          "exEn": "I want a baked potato.",
+          "ex": "Quiero una papa más.",
+          "exEn": "I want one more potato.",
           "blank": "papa",
           "alts": [],
           "testable": true
@@ -4912,33 +4912,33 @@
         },
         {
           "id": "home-vocab.4",
-          "fr": "El baño está a la derecha.",
-          "en": "The bathroom is on the right.",
+          "fr": "El baño está aquí.",
+          "en": "The bathroom is here.",
           "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
-          "ex": "El baño está a la derecha.",
-          "exEn": "The bathroom is on the right.",
+          "ex": "El baño está aquí.",
+          "exEn": "The bathroom is here.",
           "blank": "baño",
           "alts": [],
           "testable": true
         },
         {
           "id": "home-vocab.5",
-          "fr": "La cama es cómoda.",
-          "en": "The bed is comfortable.",
+          "fr": "La cama es grande.",
+          "en": "The bed is big.",
           "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
-          "ex": "La cama es cómoda.",
-          "exEn": "The bed is comfortable.",
+          "ex": "La cama es grande.",
+          "exEn": "The bed is big.",
           "blank": "cama",
           "alts": [],
           "testable": true
         },
         {
           "id": "home-vocab.6",
-          "fr": "La lámpara está encendida.",
-          "en": "The lamp is on.",
+          "fr": "La lámpara está en mi mesa.",
+          "en": "The lamp is on my table.",
           "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
-          "ex": "La lámpara está encendida.",
-          "exEn": "The lamp is on.",
+          "ex": "La lámpara está en mi mesa.",
+          "exEn": "The lamp is on my table.",
           "blank": "lámpara",
           "alts": [],
           "testable": true
@@ -4956,11 +4956,11 @@
         },
         {
           "id": "home-vocab.8",
-          "fr": "La mesa tiene cuatro patas.",
-          "en": "The table has four legs.",
+          "fr": "La mesa está en casa.",
+          "en": "The table is at home.",
           "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
-          "ex": "La mesa tiene cuatro patas.",
-          "exEn": "The table has four legs.",
+          "ex": "La mesa está en casa.",
+          "exEn": "The table is at home.",
           "blank": "mesa",
           "alts": [],
           "testable": true
@@ -5009,8 +5009,8 @@
         ],
         "contrast": [
           {
-            "fr": "Quiero la camisa verde.",
-            "en": "I want the green shirt.",
+            "fr": "Quiero la caja verde.",
+            "en": "I want the green box.",
             "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules."
           }
         ],
@@ -5080,11 +5080,11 @@
         },
         {
           "id": "colors-vocab.3",
-          "fr": "Quiero la camisa verde.",
-          "en": "I want the green shirt.",
+          "fr": "Quiero la caja verde.",
+          "en": "I want the green box.",
           "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
-          "ex": "Quiero la camisa verde.",
-          "exEn": "I want the green shirt.",
+          "ex": "Quiero la caja verde.",
+          "exEn": "I want the green box.",
           "blank": "verde",
           "alts": [],
           "testable": true
@@ -5102,11 +5102,11 @@
         },
         {
           "id": "colors-vocab.5",
-          "fr": "Los pantalones son negros.",
-          "en": "The pants are black.",
+          "fr": "Los coches son negros.",
+          "en": "The cars are black.",
           "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
-          "ex": "Los pantalones son negros.",
-          "exEn": "The pants are black.",
+          "ex": "Los coches son negros.",
+          "exEn": "The cars are black.",
           "blank": "negros",
           "alts": [],
           "testable": true
@@ -5188,8 +5188,8 @@
         ],
         "contrast": [
           {
-            "fr": "Me lavo las manos.",
-            "en": "I wash my hands.",
+            "fr": "Levanto las manos.",
+            "en": "I raise my hands.",
             "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts."
           }
         ],
@@ -5210,10 +5210,10 @@
         },
         {
           "id": "body-vocab.p2",
-          "fr": "Me lavo ___ manos. (my hands)",
+          "fr": "Me miro ___ manos. (my hands)",
           "en": "las",
-          "ex": "Me lavo las manos.",
-          "exEn": "I wash my hands.",
+          "ex": "Me miro las manos.",
+          "exEn": "I look at my hands.",
           "options": [
             "la",
             "los",
@@ -5259,11 +5259,11 @@
         },
         {
           "id": "body-vocab.3",
-          "fr": "Me lavo las manos.",
-          "en": "I wash my hands.",
+          "fr": "Levanto las manos.",
+          "en": "I raise my hands.",
           "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
-          "ex": "Me lavo las manos.",
-          "exEn": "I wash my hands.",
+          "ex": "Levanto las manos.",
+          "exEn": "I raise my hands.",
           "blank": "las manos",
           "alts": [],
           "testable": true
@@ -5325,11 +5325,11 @@
         },
         {
           "id": "body-vocab.9",
-          "fr": "Me lavo la cara.",
-          "en": "I wash my face.",
+          "fr": "Ana me toca la cara.",
+          "en": "Ana touches my face.",
           "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
-          "ex": "Me lavo la cara.",
-          "exEn": "I wash my face.",
+          "ex": "Ana me toca la cara.",
+          "exEn": "Ana touches my face.",
           "blank": "la cara",
           "alts": [],
           "testable": true
@@ -5404,7 +5404,7 @@
         {
           "id": "clothing-vocab.p3",
           "fr": "Llevo un abrigo.",
-          "en": "protegerse del frío",
+          "en": "no tener frío",
           "ex": "Llevo un abrigo porque hace frío.",
           "exEn": "I'm wearing a coat because it's cold.",
           "options": [
@@ -5536,8 +5536,8 @@
         "rule": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
         "examples": [
           {
-            "fr": "Hace frío afuera.",
-            "en": "It's cold outside.",
+            "fr": "Hace frío aquí.",
+            "en": "It's cold here.",
             "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres."
           },
           {
@@ -5582,25 +5582,26 @@
         },
         {
           "id": "weather-vocab.p3",
-          "fr": "Caen gotas de agua del cielo. Ahora ___.",
+          "fr": "Cae agua del cielo.",
           "en": "llueve",
-          "ex": "Toma un paraguas: está lloviendo.",
-          "exEn": "Take an umbrella: it’s raining.",
+          "ex": "Mira: está lloviendo.",
+          "exEn": "Look: it's raining.",
           "options": [
             "nieva",
-            "hace sol",
-            "hiela"
-          ]
+            "hace calor",
+            "hace sol"
+          ],
+          "ask": "Which weather expression describes this? «Cae agua del cielo.»"
         }
       ],
       "items": [
         {
           "id": "weather-vocab.1",
-          "fr": "Hace frío afuera.",
-          "en": "It's cold outside.",
+          "fr": "Hace frío aquí.",
+          "en": "It's cold here.",
           "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
-          "ex": "Hace frío afuera.",
-          "exEn": "It's cold outside.",
+          "ex": "Hace frío aquí.",
+          "exEn": "It's cold here.",
           "blank": "Hace",
           "alts": [],
           "testable": true
@@ -5629,11 +5630,11 @@
         },
         {
           "id": "weather-vocab.4",
-          "fr": "En verano hace calor.",
-          "en": "It's hot in summer.",
+          "fr": "Aquí hace mucho calor.",
+          "en": "It is very hot here.",
           "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
-          "ex": "En verano hace calor.",
-          "exEn": "It's hot in summer.",
+          "ex": "Aquí hace mucho calor.",
+          "exEn": "It is very hot here.",
           "blank": "calor",
           "alts": [],
           "testable": true
@@ -5651,11 +5652,11 @@
         },
         {
           "id": "weather-vocab.6",
-          "fr": "Hace viento en la playa.",
-          "en": "It's windy at the beach.",
+          "fr": "Hace viento en mi ciudad.",
+          "en": "It's windy in my city.",
           "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
-          "ex": "Hace viento en la playa.",
-          "exEn": "It's windy at the beach.",
+          "ex": "Hace viento en mi ciudad.",
+          "exEn": "It's windy in my city.",
           "blank": "viento",
           "alts": [],
           "testable": true
@@ -5684,11 +5685,11 @@
         },
         {
           "id": "weather-vocab.9",
-          "fr": "En invierno nieva aquí.",
-          "en": "It snows here in winter.",
+          "fr": "A veces nieva aquí.",
+          "en": "It sometimes snows here.",
           "note": "Some weather expressions use hacer with a noun, such as hace frío. Hay introduces conditions such as fog. With an adjective describing the sky or the day, use estar: está nublado. Seasons occur at different times in the two hemispheres.",
-          "ex": "En invierno nieva aquí.",
-          "exEn": "It snows here in winter.",
+          "ex": "A veces nieva aquí.",
+          "exEn": "It sometimes snows here.",
           "blank": "nieva",
           "alts": [],
           "testable": true
@@ -5714,13 +5715,13 @@
         "rule": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
         "examples": [
           {
-            "fr": "Compro pan en la panadería.",
-            "en": "I buy bread at the bakery.",
+            "fr": "Paso por la panadería.",
+            "en": "I pass by the bakery.",
             "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies."
           },
           {
-            "fr": "Voy a la farmacia por mi medicina.",
-            "en": "I'm going to the pharmacy for my medicine.",
+            "fr": "La farmacia está junto al banco.",
+            "en": "The pharmacy is next to the bank.",
             "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies."
           }
         ],
@@ -5736,7 +5737,7 @@
       "probes": [
         {
           "id": "places-town-vocab.p1",
-          "fr": "Necesito comprar medicina.",
+          "fr": "¿Dónde?",
           "en": "en la farmacia",
           "ex": "Busco una farmacia.",
           "exEn": "I'm looking for a pharmacy.",
@@ -5745,7 +5746,7 @@
             "en la panadería",
             "en el parque"
           ],
-          "ask": "Where can the speaker buy the medicine? «Necesito comprar medicina.»"
+          "ask": "Where would you normally go to fill a prescription?"
         },
         {
           "id": "places-town-vocab.p2",
@@ -5762,37 +5763,37 @@
         },
         {
           "id": "places-town-vocab.p3",
-          "fr": "Voy a tomar el autobús.",
+          "fr": "En la calle",
           "en": "en la parada",
-          "ex": "Voy a la parada de autobús.",
-          "exEn": "I'm going to the bus stop.",
+          "ex": "Espero en la parada de mi calle.",
+          "exEn": "I wait at the stop on my street.",
           "options": [
             "en la panadería",
             "en la biblioteca",
             "en el hospital"
           ],
-          "ask": "Where do you normally wait for a city bus? «Voy a tomar el autobús.»"
+          "ask": "Where would you normally wait in the street to catch a city bus?"
         }
       ],
       "items": [
         {
           "id": "places-town-vocab.1",
-          "fr": "Compro pan en la panadería.",
-          "en": "I buy bread at the bakery.",
+          "fr": "Paso por la panadería.",
+          "en": "I pass by the bakery.",
           "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
-          "ex": "Compro pan en la panadería.",
-          "exEn": "I buy bread at the bakery.",
+          "ex": "Paso por la panadería.",
+          "exEn": "I pass by the bakery.",
           "blank": "panadería",
           "alts": [],
           "testable": true
         },
         {
           "id": "places-town-vocab.2",
-          "fr": "Voy a la farmacia por mi medicina.",
-          "en": "I'm going to the pharmacy for my medicine.",
+          "fr": "La farmacia está junto al banco.",
+          "en": "The pharmacy is next to the bank.",
           "note": "Learn public places through what you can do there. You buy medicine at a farmacia and bread at a panadería. A sign may give only the name of a service, so connect the word with the place it identifies.",
-          "ex": "Voy a la farmacia por mi medicina.",
-          "exEn": "I'm going to the pharmacy for my medicine.",
+          "ex": "La farmacia está junto al banco.",
+          "exEn": "The pharmacy is next to the bank.",
           "blank": "farmacia",
           "alts": [],
           "testable": true
@@ -5930,7 +5931,7 @@
         },
         {
           "id": "directions-vocab.p2",
-          "fr": "Lo contrario de cerca es ___.",
+          "fr": "cerca",
           "en": "lejos",
           "ex": "Mi casa está lejos.",
           "exEn": "My home is far away.",
@@ -5938,7 +5939,8 @@
             "aquí",
             "encima",
             "antes"
-          ]
+          ],
+          "ask": "Choose the opposite of «cerca»."
         },
         {
           "id": "directions-vocab.p3",
@@ -6023,33 +6025,33 @@
         },
         {
           "id": "directions-vocab.7",
-          "fr": "El banco está al lado del parque.",
-          "en": "The bank is next to the park.",
+          "fr": "El banco está al lado del hotel.",
+          "en": "The bank is next to the hotel.",
           "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
-          "ex": "El banco está al lado del parque.",
-          "exEn": "The bank is next to the park.",
+          "ex": "El banco está al lado del hotel.",
+          "exEn": "The bank is next to the hotel.",
           "blank": "al lado",
           "alts": [],
           "testable": true
         },
         {
           "id": "directions-vocab.8",
-          "fr": "La bici está detrás de la casa.",
-          "en": "The bike is behind the house.",
+          "fr": "Mi coche está detrás de la casa.",
+          "en": "My car is behind the house.",
           "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
-          "ex": "La bici está detrás de la casa.",
-          "exEn": "The bike is behind the house.",
+          "ex": "Mi coche está detrás de la casa.",
+          "exEn": "My car is behind the house.",
           "blank": "detrás",
           "alts": [],
           "testable": true
         },
         {
           "id": "directions-vocab.9",
-          "fr": "La parada está enfrente de la escuela.",
-          "en": "The stop is across from the school.",
+          "fr": "Vivo enfrente de la escuela.",
+          "en": "I live across from the school.",
           "note": "Give a route in short steps: siga derecho, gire a la izquierda, cruce la calle. To locate a place, use phrases such as cerca de, delante de or al lado de, followed by a landmark.",
-          "ex": "La parada está enfrente de la escuela.",
-          "exEn": "The stop is across from the school.",
+          "ex": "Vivo enfrente de la escuela.",
+          "exEn": "I live across from the school.",
           "blank": "enfrente",
           "alts": [],
           "testable": true
@@ -6122,7 +6124,7 @@
         },
         {
           "id": "jobs-vocab.p3",
-          "fr": "Una persona que trata los dientes es ___.",
+          "fr": "¿Quién?",
           "en": "dentista",
           "ex": "Voy al dentista mañana.",
           "exEn": "I'm going to the dentist tomorrow.",
@@ -6130,7 +6132,8 @@
             "periodista",
             "ingeniera",
             "profesor"
-          ]
+          ],
+          "ask": "Which professional treats your teeth?"
         }
       ],
       "items": [
@@ -6360,11 +6363,11 @@
         },
         {
           "id": "days-months-seasons.5",
-          "fr": "El curso empieza en marzo.",
-          "en": "The course starts in March.",
+          "fr": "La clase empieza en marzo.",
+          "en": "The class starts in March.",
           "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
-          "ex": "El curso empieza en marzo.",
-          "exEn": "The course starts in March.",
+          "ex": "La clase empieza en marzo.",
+          "exEn": "The class starts in March.",
           "blank": "marzo",
           "alts": [],
           "testable": true
@@ -6382,11 +6385,11 @@
         },
         {
           "id": "days-months-seasons.7",
-          "fr": "Descanso el domingo.",
-          "en": "I rest on Sunday.",
+          "fr": "No trabajo el domingo.",
+          "en": "I don't work on Sunday.",
           "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
-          "ex": "Descanso el domingo.",
-          "exEn": "I rest on Sunday.",
+          "ex": "No trabajo el domingo.",
+          "exEn": "I don't work on Sunday.",
           "blank": "domingo",
           "alts": [],
           "testable": true
@@ -6404,22 +6407,22 @@
         },
         {
           "id": "days-months-seasons.9",
-          "fr": "En otoño caen las hojas.",
-          "en": "Leaves fall in autumn.",
+          "fr": "En otoño empieza la clase.",
+          "en": "Class starts in autumn.",
           "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
-          "ex": "En otoño caen las hojas.",
-          "exEn": "Leaves fall in autumn.",
+          "ex": "En otoño empieza la clase.",
+          "exEn": "Class starts in autumn.",
           "blank": "otoño",
           "alts": [],
           "testable": true
         },
         {
           "id": "days-months-seasons.10",
-          "fr": "Diciembre tiene treinta y un días.",
-          "en": "December has thirty-one days.",
+          "fr": "Diciembre es el último mes del año.",
+          "en": "December is the last month of the year.",
           "note": "Write day and month names with a lowercase letter unless they begin a sentence. For a date, put the day before the month: el dos de mayo. El lunes can refer to one Monday and los lunes to Mondays in general.",
-          "ex": "Diciembre tiene treinta y un días.",
-          "exEn": "December has thirty-one days.",
+          "ex": "Diciembre es el último mes del año.",
+          "exEn": "December is the last month of the year.",
           "blank": "Diciembre",
           "alts": [],
           "testable": true
@@ -6456,7 +6459,7 @@
       "probes": [
         {
           "id": "common-adjectives.p1",
-          "fr": "Lo contrario de caro es ___.",
+          "fr": "caro",
           "en": "barato",
           "ex": "El café aquí es barato.",
           "exEn": "The coffee here is cheap.",
@@ -6464,7 +6467,8 @@
             "alto",
             "lento",
             "limpio"
-          ]
+          ],
+          "ask": "Choose the opposite of «caro»."
         },
         {
           "id": "common-adjectives.p2",
@@ -6572,11 +6576,11 @@
         },
         {
           "id": "common-adjectives.8",
-          "fr": "La camisa está sucia.",
-          "en": "The shirt is dirty.",
+          "fr": "La mesa está sucia.",
+          "en": "The table is dirty.",
           "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
-          "ex": "La camisa está sucia.",
-          "exEn": "The shirt is dirty.",
+          "ex": "La mesa está sucia.",
+          "exEn": "The table is dirty.",
           "blank": "sucia",
           "alts": [],
           "testable": true
@@ -6635,15 +6639,16 @@
       "probes": [
         {
           "id": "common-verbs.p1",
-          "fr": "La forma de diccionario de «escribo» es ___.",
+          "fr": "escribo",
           "en": "escribir",
           "ex": "Me gusta escribir.",
           "exEn": "I like writing.",
           "options": [
             "escuchar",
             "abrir",
-            "lavar"
-          ]
+            "volver"
+          ],
+          "ask": "Which infinitive corresponds to «escribo»?"
         },
         {
           "id": "common-verbs.p2",
@@ -6774,11 +6779,11 @@
         },
         {
           "id": "common-verbs.10",
-          "fr": "Lavo los platos.",
-          "en": "I wash the dishes.",
+          "fr": "Lavo mi ropa en casa.",
+          "en": "I wash my clothes at home.",
           "note": "A dictionary gives a verb in its infinitive, such as hablar, comer or vivir. In a sentence the ending usually changes to match the subject. Learn the action and a common everyday use together.",
-          "ex": "Lavo los platos.",
-          "exEn": "I wash the dishes.",
+          "ex": "Lavo mi ropa en casa.",
+          "exEn": "I wash my clothes at home.",
           "blank": "Lavo",
           "alts": [],
           "testable": true
@@ -6955,11 +6960,11 @@
         },
         {
           "id": "five-vowels.10",
-          "fr": "La e de leche se repite.",
-          "en": "The e in leche occurs twice.",
-          "note": "Spanish has five basic vowel sounds, written a, e, i, o and u. Read a word in syllables and keep each vowel clear, even away from the stressed syllable. Printed practice gives you the spelling cue; listening and speaking are separate skills.",
-          "ex": "La e de leche se repite.",
-          "exEn": "The e in leche occurs twice.",
+          "fr": "La e aparece dos veces en «leche».",
+          "en": "The e appears twice in the word leche.",
+          "note": "The model word leche uses the letter e twice.",
+          "ex": "La e aparece dos veces en «leche».",
+          "exEn": "The e appears twice in the word leche.",
           "blank": "leche",
           "alts": [],
           "testable": false
@@ -7029,7 +7034,7 @@
           "options": [
             "vino",
             "mano",
-            "pan"
+            "sol"
           ],
           "ask": "Which word contains this letter? «La letra ñ»"
         }
@@ -7092,11 +7097,11 @@
         },
         {
           "id": "letter-sound-correspondences.6",
-          "fr": "Quiero un kilo de arroz.",
-          "en": "I want a kilo of rice.",
+          "fr": "Un kilo de sal, por favor.",
+          "en": "One kilogram of salt, please.",
           "note": "Read common Spanish spelling patterns as units. In queso, qu gives a k sound and the u is silent. In gente, g before e has a different sound from g in gato. The letter ñ is distinct from n.",
-          "ex": "Quiero un kilo de arroz.",
-          "exEn": "I want a kilo of rice.",
+          "ex": "Un kilo de sal, por favor.",
+          "exEn": "One kilogram of salt, please.",
           "blank": "kilo",
           "alts": [],
           "testable": false
@@ -7251,11 +7256,11 @@
         },
         {
           "id": "tapped-and-trilled-r.4",
-          "fr": "La pera está madura.",
-          "en": "The pear is ripe.",
+          "fr": "Quiero una pera.",
+          "en": "I want a pear.",
           "note": "Between vowels, one written r and two written rr can distinguish words, as in pero and perro. The single r in pero is a tap; the rr in perro is a trill. At the start of a word, the trill is spelled with one r.",
-          "ex": "La pera está madura.",
-          "exEn": "The pear is ripe.",
+          "ex": "Quiero una pera.",
+          "exEn": "I want a pear.",
           "blank": "pera",
           "alts": [],
           "testable": false
@@ -7336,8 +7341,8 @@
         "rule": "In the variety taught here, b and v represent the same Spanish consonant sound. You cannot reliably decide between those spellings by listening alone. Compare the identical pronunciation of tuvo and tubo with their different meanings.",
         "examples": [
           {
-            "fr": "Mi vaso está vacío.",
-            "en": "My glass is empty.",
+            "fr": "Pon agua en el vaso.",
+            "en": "Put water in the glass.",
             "note": "Vaso is written with v even though its initial consonant sounds like that of beso."
           },
           {
@@ -7397,11 +7402,11 @@
       "items": [
         {
           "id": "b-v-merger.1",
-          "fr": "Mi vaso está vacío.",
-          "en": "My glass is empty.",
+          "fr": "Pon agua en el vaso.",
+          "en": "Put water in the glass.",
           "note": "Vaso is written with v even though its initial consonant sounds like that of beso.",
-          "ex": "Mi vaso está vacío.",
-          "exEn": "My glass is empty.",
+          "ex": "Pon agua en el vaso.",
+          "exEn": "Put water in the glass.",
           "blank": "vaso",
           "alts": [],
           "testable": false
@@ -7570,7 +7575,7 @@
           "options": [
             "cama",
             "cosa",
-            "cuna"
+            "casa"
           ],
           "ask": "Which word contains soft c before i? «c ante i»"
         }
@@ -7708,8 +7713,8 @@
         ],
         "contrast": [
           {
-            "fr": "La calle está vacía.",
-            "en": "The street is empty.",
+            "fr": "Mi casa está en esta calle.",
+            "en": "My house is on this street.",
             "note": "The two written l's form ll."
           }
         ],
@@ -7781,11 +7786,11 @@
         },
         {
           "id": "yeismo-variety.3",
-          "fr": "La calle está vacía.",
-          "en": "The street is empty.",
+          "fr": "Mi casa está en esta calle.",
+          "en": "My house is on this street.",
           "note": "The two written l's form ll.",
-          "ex": "La calle está vacía.",
-          "exEn": "The street is empty.",
+          "ex": "Mi casa está en esta calle.",
+          "exEn": "My house is on this street.",
           "blank": "calle",
           "alts": [],
           "testable": false
@@ -7925,7 +7930,7 @@
         },
         {
           "id": "stress-and-written-accent.p3",
-          "fr": "Tiene hojas y ramas.",
+          "fr": "Mira ese ___.",
           "en": "árbol",
           "ex": "Mira ese árbol.",
           "exEn": "Look at that tree.",
@@ -7934,7 +7939,7 @@
             "arbol",
             "árból"
           ],
-          "ask": "Which spelling means tree? «Tiene hojas y ramas.»"
+          "ask": "Which spelling means tree? «Mira ese ___.»"
         }
       ],
       "items": [
@@ -7995,11 +8000,11 @@
         },
         {
           "id": "stress-and-written-accent.6",
-          "fr": "El hotel es caro.",
-          "en": "The hotel is expensive.",
+          "fr": "El hotel está al final de la calle.",
+          "en": "The hotel is at the end of the street.",
           "note": "Without an accent mark, words ending in a vowel, n or s are normally stressed on the next-to-last syllable. Other consonant endings normally take final stress. A written accent shows a different stress when needed and can distinguish some short words.",
-          "ex": "El hotel es caro.",
-          "exEn": "The hotel is expensive.",
+          "ex": "El hotel está al final de la calle.",
+          "exEn": "The hotel is at the end of the street.",
           "blank": "hotel",
           "alts": [],
           "testable": true
@@ -8039,11 +8044,11 @@
         },
         {
           "id": "stress-and-written-accent.10",
-          "fr": "Compró pan hoy.",
-          "en": "He bought bread today.",
+          "fr": "Compró dos libros hoy.",
+          "en": "He bought two books today.",
           "note": "Without an accent mark, words ending in a vowel, n or s are normally stressed on the next-to-last syllable. Other consonant endings normally take final stress. A written accent shows a different stress when needed and can distinguish some short words.",
-          "ex": "Compró pan hoy.",
-          "exEn": "He bought bread today.",
+          "ex": "Compró dos libros hoy.",
+          "exEn": "He bought two books today.",
           "blank": "Compró",
           "alts": [],
           "testable": true
@@ -8335,11 +8340,11 @@
         },
         {
           "id": "alphabet-and-spelling-aloud.4",
-          "fr": "Mi apellido empieza con be.",
-          "en": "My last name begins with B.",
+          "fr": "Banco empieza con be.",
+          "en": "Banco starts with B.",
           "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
-          "ex": "Mi apellido empieza con be.",
-          "exEn": "My last name begins with B.",
+          "ex": "Banco empieza con be.",
+          "exEn": "Banco starts with B.",
           "blank": "be",
           "alts": [],
           "testable": false
@@ -8390,11 +8395,11 @@
         },
         {
           "id": "alphabet-and-spelling-aloud.9",
-          "fr": "Escriba una arroba.",
-          "en": "Write an at sign.",
+          "fr": "La arroba es @.",
+          "en": "The at sign is @.",
           "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
-          "ex": "Escriba una arroba.",
-          "exEn": "Write an at sign.",
+          "ex": "La arroba es @.",
+          "exEn": "The at sign is @.",
           "blank": "arroba",
           "alts": [],
           "testable": false
@@ -8468,7 +8473,7 @@
         },
         {
           "id": "question-intonation.p3",
-          "fr": "Una afirmación",
+          "fr": "Trabajas mañana",
           "en": "Trabajas mañana.",
           "ex": "Trabajas mañana.",
           "exEn": "You work tomorrow.",
@@ -8477,7 +8482,7 @@
             "¿Cuándo trabajas?",
             "¿Dónde trabajas?"
           ],
-          "ask": "Which option makes a statement? «Una afirmación»"
+          "ask": "Which option presents «Trabajas mañana» as a statement?"
         }
       ],
       "items": [
@@ -8647,10 +8652,10 @@
         },
         {
           "id": "introducing-yourself.p3",
-          "fr": "___ dieciséis años. (I am sixteen)",
+          "fr": "___ diez años. (I am ten)",
           "en": "Tengo",
-          "ex": "Tengo dieciséis años.",
-          "exEn": "I am sixteen years old.",
+          "ex": "Tengo diez años.",
+          "exEn": "I am ten years old.",
           "options": [
             "Soy",
             "Estoy",
@@ -8705,11 +8710,11 @@
         },
         {
           "id": "introducing-yourself.5",
-          "fr": "Tengo dieciocho años.",
-          "en": "I'm eighteen years old.",
+          "fr": "Tengo ocho años.",
+          "en": "I'm eight years old.",
           "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo.",
-          "ex": "Tengo dieciocho años.",
-          "exEn": "I'm eighteen years old.",
+          "ex": "Tengo ocho años.",
+          "exEn": "I'm eight years old.",
           "blank": "Tengo",
           "alts": [],
           "testable": true
@@ -8801,10 +8806,10 @@
       "probes": [
         {
           "id": "likes-and-dislikes.p1",
-          "fr": "«No me gusta el té». Tú también lo rechazas: «A mí ___».",
+          "fr": "«No me gusta el café». Tú compartes esa opinión: «A mí ___».",
           "en": "tampoco",
-          "ex": "A mí tampoco me gusta el té.",
-          "exEn": "I don't like tea either.",
+          "ex": "A mí tampoco me gusta el café.",
+          "exEn": "I don't like coffee either.",
           "options": [
             "también",
             "sí",
@@ -8825,10 +8830,10 @@
         },
         {
           "id": "likes-and-dislikes.p3",
-          "fr": "Me ___ los deportes. (I like sports)",
+          "fr": "Me ___ los libros. (I like books)",
           "en": "gustan",
-          "ex": "Me gustan los deportes.",
-          "exEn": "I like sports.",
+          "ex": "Me gustan los libros.",
+          "exEn": "I like books.",
           "options": [
             "gusta",
             "gusto",
@@ -8872,22 +8877,22 @@
         },
         {
           "id": "likes-and-dislikes.4",
-          "fr": "A mí tampoco me gusta el ruido.",
-          "en": "I don't like noise either.",
+          "fr": "A mí tampoco me gusta esa película.",
+          "en": "I don't like that movie either.",
           "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
-          "ex": "A mí tampoco me gusta el ruido.",
-          "exEn": "I don't like noise either.",
+          "ex": "A mí tampoco me gusta esa película.",
+          "exEn": "I don't like that movie either.",
           "blank": "tampoco",
           "alts": [],
           "testable": true
         },
         {
           "id": "likes-and-dislikes.5",
-          "fr": "Me encanta nadar.",
-          "en": "I love swimming.",
+          "fr": "Me encanta leer en casa.",
+          "en": "I love reading at home.",
           "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
-          "ex": "Me encanta nadar.",
-          "exEn": "I love swimming.",
+          "ex": "Me encanta leer en casa.",
+          "exEn": "I love reading at home.",
           "blank": "encanta",
           "alts": [],
           "testable": true
@@ -8957,8 +8962,8 @@
         "rule": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
         "examples": [
           {
-            "fr": "Quisiera un vaso de agua.",
-            "en": "I'd like a glass of water.",
+            "fr": "Quisiera un poco de agua.",
+            "en": "I'd like some water.",
             "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay."
           },
           {
@@ -8969,8 +8974,8 @@
         ],
         "contrast": [
           {
-            "fr": "¿Cuánto cuestan esas naranjas?",
-            "en": "How much do those oranges cost?",
+            "fr": "¿Cuánto cuestan esos libros?",
+            "en": "How much do those books cost?",
             "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay."
           }
         ],
@@ -9017,11 +9022,11 @@
       "items": [
         {
           "id": "everyday-transactions.1",
-          "fr": "Quisiera un vaso de agua.",
-          "en": "I'd like a glass of water.",
+          "fr": "Quisiera un poco de agua.",
+          "en": "I'd like some water.",
           "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
-          "ex": "Quisiera un vaso de agua.",
-          "exEn": "I'd like a glass of water.",
+          "ex": "Quisiera un poco de agua.",
+          "exEn": "I'd like some water.",
           "blank": "Quisiera",
           "alts": [],
           "testable": true
@@ -9039,11 +9044,11 @@
         },
         {
           "id": "everyday-transactions.3",
-          "fr": "¿Cuánto cuestan esas naranjas?",
-          "en": "How much do those oranges cost?",
+          "fr": "¿Cuánto cuestan esos libros?",
+          "en": "How much do those books cost?",
           "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
-          "ex": "¿Cuánto cuestan esas naranjas?",
-          "exEn": "How much do those oranges cost?",
+          "ex": "¿Cuánto cuestan esos libros?",
+          "exEn": "How much do those books cost?",
           "blank": "cuestan",
           "alts": [],
           "testable": true
@@ -9094,11 +9099,11 @@
         },
         {
           "id": "everyday-transactions.8",
-          "fr": "Quiero medio kilo de queso.",
-          "en": "I want half a kilo of cheese.",
+          "fr": "Quiero medio kilo de sal.",
+          "en": "I want half a kilogram of salt.",
           "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
-          "ex": "Quiero medio kilo de queso.",
-          "exEn": "I want half a kilo of cheese.",
+          "ex": "Quiero medio kilo de sal.",
+          "exEn": "I want half a kilogram of salt.",
           "blank": "medio",
           "alts": [],
           "testable": true
@@ -9135,8 +9140,8 @@
         "rule": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
         "examples": [
           {
-            "fr": "Me gusta este video.",
-            "en": "I like this video.",
+            "fr": "Me gusta este mensaje.",
+            "en": "I like this message.",
             "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests."
           },
           {
@@ -9157,7 +9162,7 @@
       "probes": [
         {
           "id": "simple-online-posts.p1",
-          "fr": "En una ficha, «apellido» pide un nombre de ___.",
+          "fr": "En este ejemplo, «apellido» pide un nombre de ___.",
           "en": "familia",
           "ex": "Mi apellido es Luna.",
           "exEn": "My last name is Luna.",
@@ -9169,7 +9174,7 @@
         },
         {
           "id": "simple-online-posts.p2",
-          "fr": "«Fecha de ___» pregunta cuándo naciste.",
+          "fr": "Fecha de ___",
           "en": "nacimiento",
           "ex": "Escribe tu fecha de nacimiento.",
           "exEn": "Write your date of birth.",
@@ -9177,30 +9182,32 @@
             "mensaje",
             "correo",
             "nombre"
-          ]
+          ],
+          "ask": "A form asks for the date you were born. Complete «fecha de ___»."
         },
         {
           "id": "simple-online-posts.p3",
-          "fr": "Con formato día/mes, «04/03» es el cuatro de ___.",
-          "en": "marzo",
-          "ex": "Mi cita es el cuatro de marzo.",
-          "exEn": "My appointment is March fourth.",
+          "fr": "Fecha de la cita: 07/05.",
+          "en": "the seventh day of the month",
+          "ex": "Mi cita es el día siete.",
+          "exEn": "My appointment is on the seventh.",
           "options": [
-            "abril",
-            "enero",
-            "mayo"
-          ]
+            "the fifth day of the month",
+            "the seventh month",
+            "five o'clock"
+          ],
+          "ask": "The form uses day/month. Which day has the writer entered? «Fecha de la cita: 07/05.»"
         }
       ],
       "items": [
         {
           "id": "simple-online-posts.1",
-          "fr": "Me gusta este video.",
-          "en": "I like this video.",
+          "fr": "Me gusta este mensaje.",
+          "en": "I like this message.",
           "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
-          "ex": "Me gusta este video.",
-          "exEn": "I like this video.",
-          "blank": "video",
+          "ex": "Me gusta este mensaje.",
+          "exEn": "I like this message.",
+          "blank": "Me gusta",
           "alts": [],
           "testable": true
         },
@@ -9313,8 +9320,8 @@
         "rule": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
         "examples": [
           {
-            "fr": "El museo abre a las diez.",
-            "en": "The museum opens at ten.",
+            "fr": "El banco abre a las diez.",
+            "en": "The bank opens at ten.",
             "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place."
           },
           {
@@ -9335,7 +9342,7 @@
       "probes": [
         {
           "id": "relaying-simple-information.p1",
-          "fr": "Aviso: «Abre: 11:00». Abre a las ___.",
+          "fr": "«Abre: 11:00». Abre a las ___.",
           "en": "once",
           "ex": "La tienda abre a las once.",
           "exEn": "The shop opens at eleven.",
@@ -9347,7 +9354,7 @@
         },
         {
           "id": "relaying-simple-information.p2",
-          "fr": "Aviso: «Entrada: 6 pesos». La entrada cuesta ___ pesos.",
+          "fr": "«Entrada: 6 pesos». La entrada cuesta ___ pesos.",
           "en": "seis",
           "ex": "La entrada cuesta seis pesos.",
           "exEn": "Admission costs six pesos.",
@@ -9359,7 +9366,7 @@
         },
         {
           "id": "relaying-simple-information.p3",
-          "fr": "Aviso: «Salida: martes». Sale el ___.",
+          "fr": "«Salida: martes». Sale el ___.",
           "en": "martes",
           "ex": "El tren sale el martes.",
           "exEn": "The train leaves on Tuesday.",
@@ -9373,11 +9380,11 @@
       "items": [
         {
           "id": "relaying-simple-information.1",
-          "fr": "El museo abre a las diez.",
-          "en": "The museum opens at ten.",
+          "fr": "El banco abre a las diez.",
+          "en": "The bank opens at ten.",
           "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
-          "ex": "El museo abre a las diez.",
-          "exEn": "The museum opens at ten.",
+          "ex": "El banco abre a las diez.",
+          "exEn": "The bank opens at ten.",
           "blank": "diez",
           "alts": [],
           "testable": true
@@ -9439,22 +9446,22 @@
         },
         {
           "id": "relaying-simple-information.7",
-          "fr": "El concierto es el lunes.",
-          "en": "The concert is on Monday.",
+          "fr": "El juego es el lunes.",
+          "en": "The game is on Monday.",
           "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
-          "ex": "El concierto es el lunes.",
-          "exEn": "The concert is on Monday.",
+          "ex": "El juego es el lunes.",
+          "exEn": "The game is on Monday.",
           "blank": "lunes",
           "alts": [],
           "testable": true
         },
         {
           "id": "relaying-simple-information.8",
-          "fr": "El menú cuesta ocho pesos.",
-          "en": "The set meal costs eight pesos.",
+          "fr": "La entrada cuesta ocho pesos.",
+          "en": "Admission costs eight pesos.",
           "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
-          "ex": "El menú cuesta ocho pesos.",
-          "exEn": "The set meal costs eight pesos.",
+          "ex": "La entrada cuesta ocho pesos.",
+          "exEn": "Admission costs eight pesos.",
           "blank": "ocho",
           "alts": [],
           "testable": true
@@ -9472,11 +9479,11 @@
         },
         {
           "id": "relaying-simple-information.10",
-          "fr": "El aviso dice entrada libre.",
-          "en": "The notice says free admission.",
+          "fr": "Aquí dice entrada libre.",
+          "en": "It says free admission here.",
           "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
-          "ex": "El aviso dice entrada libre.",
-          "exEn": "The notice says free admission.",
+          "ex": "Aquí dice entrada libre.",
+          "exEn": "It says free admission here.",
           "blank": "libre",
           "alts": [],
           "testable": true
@@ -9515,8 +9522,8 @@
           "id": "greetings-politeness.p1",
           "fr": "Al llegar por la mañana: «Buenos ___».",
           "en": "días",
-          "ex": "Buenos días a todos.",
-          "exEn": "Good morning, everyone.",
+          "ex": "Buenos días a todos los niños.",
+          "exEn": "Good morning to all the children.",
           "options": [
             "noches",
             "tardes",
@@ -9681,8 +9688,8 @@
         ],
         "contrast": [
           {
-            "fr": "¿Quieren sentarse, señoras?",
-            "en": "Would you ladies like to sit down?",
+            "fr": "¿Quieren sentarse, Ana y Luis?",
+            "en": "Would you like to sit down, Ana and Luis?",
             "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another."
           }
         ],
@@ -9715,7 +9722,7 @@
         },
         {
           "id": "tu-usted-ustedes.p3",
-          "fr": "Hablas con un amigo al que tuteas: «¿___ venir?» (want)",
+          "fr": "¿___ venir?",
           "en": "Quieres",
           "ex": "Luis, ¿quieres venir?",
           "exEn": "Luis, do you want to come?",
@@ -9723,7 +9730,8 @@
             "Quiere",
             "Quieren",
             "Queremos"
-          ]
+          ],
+          "ask": "You address your friend Luis as tú. «¿___ venir?» (want)"
         }
       ],
       "items": [
@@ -9751,11 +9759,11 @@
         },
         {
           "id": "tu-usted-ustedes.3",
-          "fr": "¿Quieren sentarse, señoras?",
-          "en": "Would you ladies like to sit down?",
+          "fr": "¿Quieren sentarse, Ana y Luis?",
+          "en": "Would you like to sit down, Ana and Luis?",
           "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another.",
-          "ex": "¿Quieren sentarse, señoras?",
-          "exEn": "Would you ladies like to sit down?",
+          "ex": "¿Quieren sentarse, Ana y Luis?",
+          "exEn": "Would you like to sit down, Ana and Luis?",
           "blank": "Quieren",
           "alts": [],
           "testable": true
@@ -9881,10 +9889,10 @@
         },
         {
           "id": "preterito-indefinido-regular.p2",
-          "fr": "El martes ella ___ un libro. (recibir)",
+          "fr": "Ayer ella ___ un libro. (recibir)",
           "en": "recibió",
-          "ex": "El martes recibió un libro.",
-          "exEn": "On Tuesday she received a book.",
+          "ex": "Ayer recibió un libro.",
+          "exEn": "Yesterday she received a book.",
           "options": [
             "recibí",
             "reciben",
@@ -10215,8 +10223,8 @@
         ],
         "contrast": [
           {
-            "fr": "Nosotras hemos terminado.",
-            "en": "We have finished.",
+            "fr": "Ya hemos terminado la clase.",
+            "en": "We've already finished the class.",
             "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber."
           }
         ],
@@ -10237,7 +10245,7 @@
         },
         {
           "id": "preterito-perfecto.p2",
-          "fr": "Nosotras hemos ___ la carta. (escribir)",
+          "fr": "Hemos ___ la carta. (escribir)",
           "en": "escrito",
           "ex": "Hemos escrito la carta.",
           "exEn": "We've written the letter.",
@@ -10285,11 +10293,11 @@
         },
         {
           "id": "preterito-perfecto.3",
-          "fr": "Nosotras hemos terminado.",
-          "en": "We have finished.",
+          "fr": "Ya hemos terminado la clase.",
+          "en": "We've already finished the class.",
           "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber.",
-          "ex": "Nosotras hemos terminado.",
-          "exEn": "We have finished.",
+          "ex": "Ya hemos terminado la clase.",
+          "exEn": "We've already finished the class.",
           "blank": "hemos terminado",
           "alts": [],
           "testable": true
@@ -10876,11 +10884,11 @@
         },
         {
           "id": "indefinido-vs-imperfecto.8",
-          "fr": "De pronto empezó a llover.",
-          "en": "Suddenly it started raining.",
+          "fr": "De pronto la niña empezó a hablar.",
+          "en": "Suddenly the girl began to speak.",
           "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called.",
-          "ex": "De pronto empezó a llover.",
-          "exEn": "Suddenly it started raining.",
+          "ex": "De pronto la niña empezó a hablar.",
+          "exEn": "Suddenly the girl began to speak.",
           "blank": "empezó",
           "alts": [],
           "testable": true
@@ -11130,10 +11138,10 @@
         },
         {
           "id": "direct-object-pronouns.p2",
-          "fr": "¿Los vasos? Voy a lavar___.",
+          "fr": "¿Los libros? Voy a leer___.",
           "en": "los",
-          "ex": "Voy a lavarlos.",
-          "exEn": "I'm going to wash them.",
+          "ex": "Voy a leerlos.",
+          "exEn": "I'm going to read them.",
           "options": [
             "las",
             "lo",
@@ -11422,11 +11430,11 @@
         },
         {
           "id": "indirect-object-pronouns.9",
-          "fr": "Le presté mi lápiz a Marta.",
-          "en": "I lent Marta my pencil.",
+          "fr": "Le presté mi libro a Marta.",
+          "en": "I lent Marta my book.",
           "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence.",
-          "ex": "Le presté mi lápiz a Marta.",
-          "exEn": "I lent Marta my pencil.",
+          "ex": "Le presté mi libro a Marta.",
+          "exEn": "I lent Marta my book.",
           "blank": "Le",
           "alts": [],
           "testable": true
@@ -12301,11 +12309,11 @@
         },
         {
           "id": "muy-vs-mucho.8",
-          "fr": "Los cuartos son muy pequeños.",
-          "en": "The rooms are very small.",
+          "fr": "Los libros son muy pequeños.",
+          "en": "The books are very small.",
           "note": "Use muy before an adjective or another adverb: muy alto, muy bien. Use mucho after a verb to say a lot. Before a noun, change mucho to match its gender and number: mucho tiempo, muchas horas.",
-          "ex": "Los cuartos son muy pequeños.",
-          "exEn": "The rooms are very small.",
+          "ex": "Los libros son muy pequeños.",
+          "exEn": "The books are very small.",
           "blank": "muy",
           "alts": [],
           "testable": true
@@ -12646,12 +12654,12 @@
         },
         {
           "id": "duration-hace-desde.7",
-          "fr": "No lo veo desde enero.",
-          "en": "I haven't seen him since January.",
+          "fr": "No lo veo desde ayer.",
+          "en": "I haven't seen him since yesterday.",
           "note": "Hace dos días with a completed past verb means two days ago. Desde introduces a starting point. Desde hace introduces a duration that continues into the present. Hace dos años que vivo aquí also describes an ongoing two-year period.",
-          "ex": "No lo veo desde enero.",
-          "exEn": "I haven't seen him since January.",
-          "blank": "desde enero",
+          "ex": "No lo veo desde ayer.",
+          "exEn": "I haven't seen him since yesterday.",
+          "blank": "desde ayer",
           "alts": [],
           "testable": true
         },
@@ -12910,10 +12918,10 @@
         },
         {
           "id": "por-para-basic.p2",
-          "fr": "El pedido es ___ mañana. (deadline)",
+          "fr": "Necesito el trabajo ___ mañana. (deadline)",
           "en": "para",
-          "ex": "El pedido es para mañana.",
-          "exEn": "The order is for tomorrow.",
+          "ex": "Necesito el trabajo para mañana.",
+          "exEn": "I need the work by tomorrow.",
           "options": [
             "sin",
             "entre",
@@ -13088,10 +13096,10 @@
         },
         {
           "id": "relative-que-donde.p2",
-          "fr": "Esta es la plaza ___ jugaba. (where)",
+          "fr": "Esta es la escuela ___ jugaba. (where)",
           "en": "donde",
-          "ex": "Esta es la plaza donde jugaba.",
-          "exEn": "This is the square where I used to play.",
+          "ex": "Esta es la escuela donde jugaba.",
+          "exEn": "This is the school where I used to play.",
           "options": [
             "qué",
             "cuál",
@@ -13278,7 +13286,7 @@
         },
         {
           "id": "adverbs-mente.p3",
-          "fr": "Completa con el adverbio de fácil: lo hice ___.",
+          "fr": "Lo hice ___.",
           "en": "fácilmente",
           "ex": "Lo hice fácilmente.",
           "exEn": "I did it easily.",
@@ -13286,7 +13294,8 @@
             "facilmente",
             "fácilas",
             "fácilesmente"
-          ]
+          ],
+          "ask": "Use the adverb from «fácil»: «Lo hice ___.»"
         }
       ],
       "items": [
@@ -13966,10 +13975,10 @@
       "probes": [
         {
           "id": "preposition-plus-infinitive.p1",
-          "fr": "Después de ___, lavo los platos. (eat)",
+          "fr": "Después de ___, vuelvo a clase. (eat)",
           "en": "comer",
-          "ex": "Después de comer, lavo los platos.",
-          "exEn": "After eating, I wash the dishes.",
+          "ex": "Después de comer, vuelvo a clase.",
+          "exEn": "After eating, I return to class.",
           "options": [
             "como",
             "comiendo",
@@ -14259,12 +14268,12 @@
         },
         {
           "id": "quantifiers.8",
-          "fr": "Queda poca leche.",
-          "en": "There is little milk left.",
+          "fr": "Quedan pocas horas.",
+          "en": "There are only a few hours left.",
           "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged.",
-          "ex": "Queda poca leche.",
-          "exEn": "There is little milk left.",
-          "blank": "poca",
+          "ex": "Quedan pocas horas.",
+          "exEn": "There are only a few hours left.",
+          "blank": "pocas",
           "alts": [],
           "testable": true
         },
@@ -14305,8 +14314,8 @@
             "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb."
           },
           {
-            "fr": "No es té, sino café.",
-            "en": "It isn't tea but coffee.",
+            "fr": "No es agua, sino café.",
+            "en": "It isn't water but coffee.",
             "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb."
           }
         ],
@@ -14334,10 +14343,10 @@
         },
         {
           "id": "pero-vs-sino.p2",
-          "fr": "Quiero salir, ___ llueve. (but)",
+          "fr": "Quiero salir, ___ tengo mucho trabajo. (but)",
           "en": "pero",
-          "ex": "Quiero salir, pero llueve.",
-          "exEn": "I want to go out, but it's raining.",
+          "ex": "Quiero salir, pero tengo mucho trabajo.",
+          "exEn": "I want to go out, but I have a lot of work.",
           "options": [
             "sino",
             "sino que",
@@ -14371,11 +14380,11 @@
         },
         {
           "id": "pero-vs-sino.2",
-          "fr": "No es té, sino café.",
-          "en": "It isn't tea but coffee.",
+          "fr": "No es agua, sino café.",
+          "en": "It isn't water but coffee.",
           "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
-          "ex": "No es té, sino café.",
-          "exEn": "It isn't tea but coffee.",
+          "ex": "No es agua, sino café.",
+          "exEn": "It isn't water but coffee.",
           "blank": "sino",
           "alts": [],
           "testable": true
@@ -14459,11 +14468,11 @@
         },
         {
           "id": "pero-vs-sino.10",
-          "fr": "No vine el lunes, sino el martes.",
-          "en": "I didn't come Monday but Tuesday.",
+          "fr": "No vine ayer, sino hoy.",
+          "en": "I didn't come yesterday but today.",
           "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
-          "ex": "No vine el lunes, sino el martes.",
-          "exEn": "I didn't come Monday but Tuesday.",
+          "ex": "No vine ayer, sino hoy.",
+          "exEn": "I didn't come yesterday but today.",
           "blank": "sino",
           "alts": [],
           "testable": true
@@ -14604,11 +14613,11 @@
         },
         {
           "id": "exclamatives.7",
-          "fr": "¡Cómo llueve!",
-          "en": "How it's raining!",
-          "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens.",
-          "ex": "¡Cómo llueve!",
-          "exEn": "How it's raining!",
+          "fr": "¡Cómo canta!",
+          "en": "How well she sings!",
+          "note": "Accented cómo introduces an exclamation of admiration for the way someone sings.",
+          "ex": "¡Cómo canta!",
+          "exEn": "How well she sings!",
           "blank": "Cómo",
           "alts": [],
           "testable": true
@@ -14661,8 +14670,8 @@
             "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si."
           },
           {
-            "fr": "Si llueve, nos quedamos en casa.",
-            "en": "If it rains, we stay home.",
+            "fr": "Si llega Ana, nos quedamos en casa.",
+            "en": "If Ana comes, we'll stay home.",
             "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si."
           }
         ],
@@ -14727,12 +14736,12 @@
         },
         {
           "id": "si-clauses-real.2",
-          "fr": "Si llueve, nos quedamos en casa.",
-          "en": "If it rains, we stay home.",
+          "fr": "Si llega Ana, nos quedamos en casa.",
+          "en": "If Ana comes, we'll stay home.",
           "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
-          "ex": "Si llueve, nos quedamos en casa.",
-          "exEn": "If it rains, we stay home.",
-          "blank": "llueve",
+          "ex": "Si llega Ana, nos quedamos en casa.",
+          "exEn": "If Ana comes, we'll stay home.",
+          "blank": "llega",
           "alts": [],
           "testable": true
         },
@@ -14782,12 +14791,12 @@
         },
         {
           "id": "si-clauses-real.7",
-          "fr": "Vamos a pie si no llueve.",
-          "en": "We'll walk if it doesn't rain.",
+          "fr": "Vamos a pie si no hace frío.",
+          "en": "We'll walk if it isn't cold.",
           "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
-          "ex": "Vamos a pie si no llueve.",
-          "exEn": "We'll walk if it doesn't rain.",
-          "blank": "llueve",
+          "ex": "Vamos a pie si no hace frío.",
+          "exEn": "We'll walk if it isn't cold.",
+          "blank": "hace",
           "alts": [],
           "testable": true
         },
@@ -14949,11 +14958,11 @@
         },
         {
           "id": "shopping-money-vocab.6",
-          "fr": "Quisiera un kilo de arroz.",
-          "en": "I'd like a kilo of rice.",
+          "fr": "Quisiera un kilo de carne.",
+          "en": "I'd like a kilo of meat.",
           "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names.",
-          "ex": "Quisiera un kilo de arroz.",
-          "exEn": "I'd like a kilo of rice.",
+          "ex": "Quisiera un kilo de carne.",
+          "exEn": "I'd like a kilo of meat.",
           "blank": "kilo",
           "alts": [],
           "testable": true
@@ -15054,12 +15063,12 @@
           "options": [
             "hotel",
             "baño",
-            "recibo"
+            "parque"
           ]
         },
         {
           "id": "travel-transport-vocab.p3",
-          "fr": "En un hotel se reserva normalmente una ___.",
+          "fr": "En un hotel, duermo en una ___.",
           "en": "habitación",
           "ex": "Reservo una habitación para dos.",
           "exEn": "I'm booking a room for two.",
@@ -15329,12 +15338,12 @@
         },
         {
           "id": "health-vocab.8",
-          "fr": "¿Con qué frecuencia debo tomarlo?",
-          "en": "How often should I take it?",
+          "fr": "¿Cuántas veces al día debo tomarlo?",
+          "en": "How many times a day should I take it?",
           "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood.",
-          "ex": "¿Con qué frecuencia debo tomarlo?",
-          "exEn": "How often should I take it?",
-          "blank": "frecuencia",
+          "ex": "¿Cuántas veces al día debo tomarlo?",
+          "exEn": "How many times a day should I take it?",
+          "blank": "veces",
           "alts": [],
           "testable": true
         },
@@ -15508,12 +15517,12 @@
         },
         {
           "id": "daily-routine-vocab.8",
-          "fr": "De noche me pongo el pijama.",
-          "en": "At night I put on my pajamas.",
+          "fr": "Cada día me levanto a las siete.",
+          "en": "I get up at seven every day.",
           "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up.",
-          "ex": "De noche me pongo el pijama.",
-          "exEn": "At night I put on my pajamas.",
-          "blank": "me pongo",
+          "ex": "Cada día me levanto a las siete.",
+          "exEn": "I get up at seven every day.",
+          "blank": "me levanto",
           "alts": [],
           "testable": true
         },
@@ -15589,7 +15598,7 @@
           "exEn": "We like swimming in the pool.",
           "options": [
             "cantar",
-            "dibujar",
+            "hablar",
             "leer"
           ]
         },
@@ -15740,8 +15749,8 @@
         ],
         "contrast": [
           {
-            "fr": "Ana lleva una chaqueta gris.",
-            "en": "Ana is wearing a gray jacket.",
+            "fr": "Ana lleva el pelo corto.",
+            "en": "Ana wears her hair short.",
             "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe."
           }
         ],
@@ -15810,11 +15819,11 @@
         },
         {
           "id": "describing-people.3",
-          "fr": "Ana lleva una chaqueta gris.",
-          "en": "Ana is wearing a gray jacket.",
+          "fr": "Ana lleva el pelo corto.",
+          "en": "Ana wears her hair short.",
           "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe.",
-          "ex": "Ana lleva una chaqueta gris.",
-          "exEn": "Ana is wearing a gray jacket.",
+          "ex": "Ana lleva el pelo corto.",
+          "exEn": "Ana wears her hair short.",
           "blank": "lleva",
           "alts": [],
           "testable": true
@@ -16000,11 +16009,11 @@
         },
         {
           "id": "feelings-vocab.4",
-          "fr": "Mis primas están nerviosas.",
-          "en": "My cousins are nervous. (female cousins)",
+          "fr": "Mis hermanas están nerviosas.",
+          "en": "My sisters are nervous.",
           "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring.",
-          "ex": "Mis primas están nerviosas.",
-          "exEn": "My cousins are nervous. (female cousins)",
+          "ex": "Mis hermanas están nerviosas.",
+          "exEn": "My sisters are nervous.",
           "blank": "nerviosas",
           "alts": [],
           "testable": true
@@ -16278,8 +16287,8 @@
         ],
         "contrast": [
           {
-            "fr": "Mi hija sabe nadar.",
-            "en": "My daughter knows how to swim.",
+            "fr": "Mi hija sabe escribir.",
+            "en": "My daughter knows how to write.",
             "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a."
           }
         ],
@@ -16348,11 +16357,11 @@
         },
         {
           "id": "saber-vs-conocer.3",
-          "fr": "Mi hija sabe nadar.",
-          "en": "My daughter knows how to swim.",
+          "fr": "Mi hija sabe escribir.",
+          "en": "My daughter knows how to write.",
           "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a.",
-          "ex": "Mi hija sabe nadar.",
-          "exEn": "My daughter knows how to swim.",
+          "ex": "Mi hija sabe escribir.",
+          "exEn": "My daughter knows how to write.",
           "blank": "sabe",
           "alts": [],
           "testable": true
@@ -16630,9 +16639,9 @@
             "note": "Final s meets initial a."
           },
           {
-            "fr": "Los otros están aquí.",
-            "en": "The others are here.",
-            "note": "Final s meets initial o."
+            "fr": "Los ojos están abiertos.",
+            "en": "The eyes are open.",
+            "note": "The final s of los meets the first o in ojos."
           }
         ],
         "contrast": [
@@ -16673,16 +16682,16 @@
         },
         {
           "id": "linking-and-synalepha.p3",
-          "fr": "los otros",
+          "fr": "los ojos",
           "en": "with a space",
-          "ex": "Veo a los otros.",
-          "exEn": "I see the others.",
+          "ex": "Abre los ojos.",
+          "exEn": "Open your eyes.",
           "options": [
-            "as losotros",
+            "as losojos",
             "with a hyphen",
             "with an extra written vowel"
           ],
-          "ask": "How are these words written even when they run together? «los otros»"
+          "ask": "How are these words written even when they run together? «los ojos»"
         }
       ],
       "items": [
@@ -16699,12 +16708,12 @@
         },
         {
           "id": "linking-and-synalepha.2",
-          "fr": "Los otros están aquí.",
-          "en": "The others are here.",
-          "note": "Final s meets initial o.",
-          "ex": "Los otros están aquí.",
-          "exEn": "The others are here.",
-          "blank": "Los otros",
+          "fr": "Los ojos están abiertos.",
+          "en": "The eyes are open.",
+          "note": "The final s of los meets the first o in ojos.",
+          "ex": "Los ojos están abiertos.",
+          "exEn": "The eyes are open.",
+          "blank": "Los ojos",
           "alts": [],
           "testable": false
         },
@@ -16765,23 +16774,23 @@
         },
         {
           "id": "linking-and-synalepha.8",
-          "fr": "Sin agua no podemos cocinar.",
-          "en": "Without water we can't cook.",
+          "fr": "Sin agua no podemos vivir.",
+          "en": "Without water we cannot live.",
           "note": "In connected speech, a final consonant often links to the following vowel, as in mis amigos. Adjacent vowels across a word boundary can also run together. Words keep their ordinary spelling even when the syllables flow across spaces.",
-          "ex": "Sin agua no podemos cocinar.",
-          "exEn": "Without water we can't cook.",
+          "ex": "Sin agua no podemos vivir.",
+          "exEn": "Without water we cannot live.",
           "blank": "Sin agua",
           "alts": [],
           "testable": false
         },
         {
           "id": "linking-and-synalepha.9",
-          "fr": "Las olas son altas.",
-          "en": "The waves are high.",
+          "fr": "Las horas pasan.",
+          "en": "The hours pass.",
           "note": "In connected speech, a final consonant often links to the following vowel, as in mis amigos. Adjacent vowels across a word boundary can also run together. Words keep their ordinary spelling even when the syllables flow across spaces.",
-          "ex": "Las olas son altas.",
-          "exEn": "The waves are high.",
-          "blank": "Las olas",
+          "ex": "Las horas pasan.",
+          "exEn": "The hours pass.",
+          "blank": "Las horas",
           "alts": [],
           "testable": false
         },
@@ -16854,7 +16863,7 @@
         },
         {
           "id": "diphthongs-and-hiatus.p3",
-          "fr": "Compara estas palabras.",
+          "fr": "Mira estas palabras.",
           "en": "pie",
           "ex": "Me duele un pie.",
           "exEn": "One foot hurts.",
@@ -16863,7 +16872,7 @@
             "país",
             "día"
           ],
-          "ask": "Which word has one syllable? «Compara estas palabras.»"
+          "ask": "Which word has one syllable? «Mira estas palabras.»"
         }
       ],
       "items": [
@@ -17080,11 +17089,11 @@
         },
         {
           "id": "everyday-connectors.4",
-          "fr": "Me quedo en casa porque llueve.",
-          "en": "I'm staying home because it's raining.",
+          "fr": "Me quedo en casa porque tengo trabajo.",
+          "en": "I'm staying home because I have work to do.",
           "note": "Use y to add, pero to contrast and porque to give a reason. Después, luego and entonces help order events or show a result. Before a word beginning with an i sound, y usually becomes e, as in español e italiano.",
-          "ex": "Me quedo en casa porque llueve.",
-          "exEn": "I'm staying home because it's raining.",
+          "ex": "Me quedo en casa porque tengo trabajo.",
+          "exEn": "I'm staying home because I have work to do.",
           "blank": "porque",
           "alts": [],
           "testable": true
@@ -17212,16 +17221,16 @@
         },
         {
           "id": "invitations-and-arrangements.p3",
-          "fr": "¿Vamos el lunes?",
-          "en": "¿Qué tal el martes?",
-          "ex": "Mejor el martes.",
-          "exEn": "Tuesday is better.",
+          "fr": "¿Vienes hoy?",
+          "en": "¿Qué tal mañana?",
+          "ex": "Mañana me viene mejor.",
+          "exEn": "Tomorrow works better for me.",
           "options": [
-            "Sí, el lunes.",
-            "Sí, ese mismo día.",
-            "Nos vemos el lunes."
+            "Sí, hoy mismo.",
+            "Voy hoy.",
+            "Sí, esta noche."
           ],
-          "ask": "Which response proposes a different day? «¿Vamos el lunes?»"
+          "ask": "Which reply suggests the following day? «¿Vienes hoy?»"
         }
       ],
       "items": [
@@ -17282,12 +17291,12 @@
         },
         {
           "id": "invitations-and-arrangements.6",
-          "fr": "Nos vemos en la plaza.",
-          "en": "Let's meet in the square.",
+          "fr": "Nos vemos en la escuela.",
+          "en": "Let's meet at the school.",
           "note": "Invite someone with ¿Quieres…? or ¿Te gustaría…? Agree on the day, time and place. You can accept with Sí, con gusto, or politely decline and offer another time. Use a clear alternative if you need to change a plan.",
-          "ex": "Nos vemos en la plaza.",
-          "exEn": "Let's meet in the square.",
-          "blank": "plaza",
+          "ex": "Nos vemos en la escuela.",
+          "exEn": "Let's meet at the school.",
+          "blank": "escuela",
           "alts": [],
           "testable": true
         },

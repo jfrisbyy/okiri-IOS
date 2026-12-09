@@ -1,10 +1,10 @@
 # Foundation final verification
 
-The complete A1 and A2 commands passed on these exact FoundationContent JSON files. The two columns show authored/required mapped skills for the named level. The regression suite covered the validator and the private frequency screen.
+On the final fetch, the reviewed langs-a map source was d65d1db538c922bf5b8b442884b7d991dd9f7b46 and langs-b was cd099a1da3b7ae549aa89448cc62e19ea8acbbcd. All 930 machine-readable A1/A2 rows were compared in full against the earlier e88933bd/cd099a1d working pins and matched, including order, description, prerequisites and recognition markers. The complete A1 and A2 commands passed on these exact FoundationContent JSON files. The two columns show authored/required mapped skills for the named level. The regression suite covered the validator and the private frequency screen.
 
 | Language | A1 full | A2 full | Total skills | Practice items | Probes | Pack SHA-256 |
 |---|---:|---:|---:|---:|---:|---|
-| es | 55/55 | 48/48 | 103 | 1030 | 309 | a8bb214b353d1dc48c64ba1ce2813ac261d0d33f9c57d8edebb566ddbf02974f |
+| es | 55/55 | 48/48 | 103 | 1030 | 309 | 89c29559bc52e3cdaa96e44346e5dae5e70953f43be879c877ea58f293582a8e |
 | de | 55/55 | 47/47 | 102 | 1020 | 306 | 4ebae9a521f0fd04fe8d926457f32b577fb2a6f2ce702c856904c38a39cd4093 |
 | it | 52/52 | 45/45 | 97 | 970 | 291 | 6929f0a1e32d7edfdd82ad598234515c7611870882644f387b9e57917809cb8b |
 | pt-BR | 51/51 | 49/49 | 100 | 1000 | 300 | 5dd115792eca90667f5c68b4827873f469405e680cf633a261c7bef414b4fc91 |
@@ -20,7 +20,7 @@ The following [V-computed] counts join authored target examples to the private C
 
 | Language | Unique skill × surface | Possible in band | All known readings within | Mixed readings | All known readings above limit | Unmatched |
 |---|---:|---:|---:|---:|---:|---:|
-| es | 3852 | 3340 | 2911 | 429 | 338 | 174 |
+| es | 3852 | 3432 | 3013 | 419 | 262 | 158 |
 | de | 4045 | 3203 | 2952 | 251 | 464 | 378 |
 | it | 4265 | 3595 | 3527 | 68 | 563 | 107 |
 | pt-BR | 4162 | 3446 | 3256 | 190 | 372 | 344 |

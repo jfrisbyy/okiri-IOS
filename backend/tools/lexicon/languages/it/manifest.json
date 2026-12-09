@@ -22,6 +22,24 @@
       "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
     },
     {
+      "id": "morphit",
+      "url": "https://docs.sslmit.unibo.it/lib/exe/fetch.php?media=resources:morph-it.tgz",
+      "kind": "data",
+      "sha256": "b137343dc095e038ebfaef7c743185e85ec35f5322a1b8629b600e6e898c7024"
+    },
+    {
+      "id": "dictionary_declaration",
+      "url": "https://docs.sslmit.unibo.it/doku.php?id=resources:morph-it",
+      "kind": "evidence",
+      "sha256": "d36f76ff248476a2e8e7bfa177c333d18c391987d35b85ec1842fb4c3955e8ef"
+    },
+    {
+      "id": "dictionary_terms",
+      "url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC-BY-SA-2.0.txt",
+      "kind": "terms",
+      "sha256": "6d6b3bb586e5f4ae7e6a955556442fbfcc2a6cedb89be5e4e0492b2983e40760"
+    },
+    {
       "id": "morphology_declaration",
       "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Italian-TWITTIRO/r2.17/README.md",
       "kind": "evidence",
@@ -65,6 +83,17 @@
       "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
     },
     {
+      "license": "CC-BY-SA-2.0",
+      "attribution": "Marco Baroni and Eros Zanchetta, Morph-it! 0.4.8, SSLMIT, University of Bologna.",
+      "url": "https://docs.sslmit.unibo.it/doku.php?id=resources:morph-it",
+      "quote": "Morph-it! is licensed under the Creative Commons Attribution ShareAlike 2.0 License.",
+      "terms_resource": "dictionary_terms",
+      "covers": [
+        "morphit"
+      ],
+      "obligations": "Attribute both sources and modifications. Retain share-alike and legal notices. The Okiri Italian plan limits release to rank, lemma and band pending a decision on distributing a combined form map. Keep generated forms for internal verification."
+    },
+    {
       "license": "CC-BY-SA-4.0",
       "attribution": "Universal Dependencies Italian-TWITTIRO r2.17; treebank authors and contributors named in the source README.",
       "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Italian-TWITTIRO/r2.17/README.md",
@@ -79,10 +108,9 @@
     }
   ],
   "frequency_file": "it_full.txt",
-  "treebank": "Italian-TWITTIRO",
-  "version": "FrequencyWords 2018, ranked subset",
-  "format": "observed",
-  "method": "Rank source-attested form/lemma observations against the pinned FrequencyWords counts. Report unmatched weight and unimplemented full morphology separately.",
+  "version": "FrequencyWords 2018 + Morph-it! 0.4.8",
+  "format": "morphit",
+  "method": "Match NFC lowercase FrequencyWords counts to Latin-1 Morph-it! analyses. For an ambiguous spelling, split across dictionary-licensed lemmas in proportion to their observed Italian-TWITTIRO readings. When no corpus reading matches, use the strongest unambiguous mass from other spellings of each candidate lemma, withholding ties. Keep unmatched mass in the denominator; log how much each method decided.",
   "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/it.md",
   "planned_mapping": "Morph-it! 0.4.8 (Baroni and Zanchetta, SSLMIT Bologna), a form-lemma-feature lexicon, dual-licensed CC BY-SA 2.0 and LGPL [V: https://docs.sslmit.unibo.it/doku.php?id=resources:morph-it and the README in the archive, read 2026-12-09], used as a server-side lookup with Okiri's clitic and accent rules (§Build); no NC-trained tagger model in the shipped path",
   "band_edges": [

@@ -1,55 +1,47 @@
-# pl lexicon build
+# pl frequency lexicon
 
-[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/pl.md)
+**BUILT**. [V] 37,569 lemmas and 108,809 distinct form–lemma pairs at the recorded edition. The builder used the Python standard library and wrote four local artifacts.
 
-[V] Reviewed source declarations and digest pins on 2026-12-09. Edition **FrequencyWords 2018, ranked subset**.
+[V] Count only the manually selected lexical readings for each orthographic segment in the NKJP 1M TEI morphology files. Split subtitle counts according to these observed form-specific readings; keep unobserved forms outside the assigned mass. No native analyser or third-party Python module is used.
 
-**BUILT**. [V] `4,556` lemmas and `7,136` form–lemma rows from FrequencyWords 2018 + Polish-PUD.
+[V] The 170,796,368-byte original archive contains 3,889 TEI morphology documents. The builder streamed 964,084 selected word tokens into the form/lemma counts. It read the disambiguated interpretation for each segment and ignored unused alternatives. FrequencyWords primary-token counts determine the published ranks; NKJP occurrence counts supply the relative readings.
 
-[V] Rank source-attested form/lemma observations against the pinned FrequencyWords counts. Report unmatched weight and unimplemented full morphology separately.
+[V] The primary supplied 237,307,833 tokens, of which 210,889,815 carry an admitted reading. Source-script exclusions have mass 0.
 
-[V-doc] Preferred mapping in the curriculum: Morfeusz 2 with the SGJP/Polimorf inflection data (IPI PAN), two-clause BSD for the program and the inflection data [V, http://morfeusz.sgjp.pl/doc/license/ read 2026-12-09]; ambiguous forms split by NKJP 1M proportions (CC BY 4.0 [V]).
-
-[I] Interpretation and release limit: This build falls below 5,000 lemmas. Only the relatively small Polish-PUD observations participate in this edition.
-
-
-| Top ranks | Share of source mass |
+| Top ranked lemmas | Fraction of total primary tokens covered |
 |---:|---:|
-| 100 | 45.59% |
-| 500 | 54.38% |
-| 1,000 | 56.27% |
-| 2,000 | 57.28% |
-| 5,000 | 57.55% |
+| 100 | 51.16% |
+| 500 | 68.05% |
+| 1,000 | 74.14% |
+| 2,000 | 79.70% |
+| 5,000 | 85.26% |
 
+[V] Rank edges 500, 1,000, 2,000, 3,000, 5,000, 8,000, 12,000. Script histogram {'LATIN': 37569}.
 
-[V] Rank edges 500, 1000, 2000, 3000, 5000, 8000, 12000. Source mass 237,307,833, assigned mass 136,576,147. Where the edition uses binned frequencies this is relative weight, otherwise it is observed or weighted token count.
+[V] Top twenty for the function-word and register check: nie, być, to, się, on, w, ja, z, na, i, co, że, mieć, ten, ty, do, tak, o, móc, jak.
 
-[V] First 20 ranked keys: nie, to, być, się, on, w, ja, z, na, ten, i, że, co, mieć, do, tak, o, jak, ale, móc. The list is a diagnostic for register, tokenization and grammatical words. It has no editorial approval.
+[I] NKJP supplies observed contextual readings. A form absent from that 1M-word sample may still be ordinary Polish. This does not generate every SGJP paradigm or apply manually forced teaching bands. [Curriculum frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/pl.md)
 
-[V] Script check: {'LATIN': 4556}. Excluded candidate mass outside the target writing system: 0. The runtime checks every alphabetic character before ranking. Histogram groups by the first alphabetic character.
+## Inputs and grants
 
-[V] Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.
+| Input | SHA-256 | Source |
+|---|---|---|
+| frequencies | `8b69a097e502a32a42db6ca37a74781f66ddc4027fe5d66b6d98b6467abae3cf` | [data](https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pl/pl_full.txt) |
+| frequency_declaration | `a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710` | [evidence](https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md) |
+| frequency_terms | `28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5` | [terms](https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt) |
+| nkjp | `1ad87f5a653bf30c986bd791fa64d0b93989f8056887dbc28957596747ef953e` | [data](https://clip.ipipan.waw.pl/NationalCorpusOfPolish?action=AttachFile&do=get&target=NKJP-PodkorpusMilionowy-1.2.tar.gz) |
+| nkjp_declaration | `fb71188177fed6108da1344ffa5f2f4223db1ba4758823f54ef8d9205e37e157` | [evidence](https://nkjp.pl/index.php?page=14&lang=1) |
+| nkjp_terms | `57d33c705b7c53f0affabd5497b8f5863dbaca3f694406d814f8fadfcd4d82e1` | [terms](https://creativecommons.org/licenses/by/3.0/pl/legalcode.pl) |
+| nkjp_unported_notice | `e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76` | [notice](https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC-BY-3.0.txt) |
 
-Replay from a full checkout with Python 3.11 or later:
+[V] **CC-BY-SA-4.0**. Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018). “CC-by-sa-4.0 for content.” Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0. [Declaration](https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md)
+
+[V] **CC-BY-3.0-PL**. National Corpus of Polish (NKJP) consortium, manually annotated one-million-word subcorpus, edition 1.2. “Podkorpus dostępny jest na licencji CC BY 3.0 PL (Uznanie autorstwa 3.0 Polska).” Attribute NKJP and identify changes. The exact archive README names the Polish 3.0 port. Its English translation links to unported 3.0, also reproduced. The project overview describes 4.0. This build uses the explicit Polish-language grant attached to the archived edition. [Declaration](https://clip.ipipan.waw.pl/NationalCorpusOfPolish?action=AttachFile&do=get&target=NKJP-PodkorpusMilionowy-1.2.tar.gz)
+
+[V] The official overview uses CC BY 4.0. The edition README in Polish identifies CC BY 3.0 PL. Its English wording names “CC BY 3.0 PL” but links to the unported text. The build retains the Polish grant and includes the English unported legal text. The SGJP BSD distribution is outside the C1 grant list and is excluded from this build. [NKJP project overview](https://nkjp.pl/index.php?page=14&lang=1)
+
+## Reproduce
 
 ```sh
 python3 -I backend/tools/lexicon/build_lexicon.py pl --out /tmp/lex-pl --dry-run
 ```
-
-
-## Inputs and grants
-
-| Input | Type | SHA-256 | Edition |
-|---|---|---|---|
-| frequencies | data | `8b69a097e502a32a42db6ca37a74781f66ddc4027fe5d66b6d98b6467abae3cf` | [source](https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pl/pl_full.txt) |
-| frequency_declaration | evidence | `a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710` | [source](https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md) |
-| frequency_terms | terms | `28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5` | [source](https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt) |
-| morphology_declaration | evidence | `aa805b01eafd740b933855775854498431547284925f882ea8364d86a3f7b9fc` | [source](https://raw.githubusercontent.com/UniversalDependencies/UD_Polish-PUD/r2.17/README.md) |
-| morphology_license | terms | `e646e31fa73706dfecad49ae5c4f1948682cd6d49d43c6a2bade98b2b3250aa3` | [source](https://raw.githubusercontent.com/UniversalDependencies/UD_Polish-PUD/r2.17/LICENSE.txt) |
-| morph0 | data | `6dccca751cf1b701196d238b8f2a259afbddc07f45322839feb4acd99b7e90fb` | [source](https://raw.githubusercontent.com/UniversalDependencies/UD_Polish-PUD/r2.17/pl_pud-ud-test.conllu) |
-
-[V] **CC-BY-SA-4.0** — Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018). “CC-by-sa-4.0 for content.” Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0. [Declaration](https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md)
-
-[V] **CC-BY-SA-4.0** — Universal Dependencies Polish-PUD r2.17; treebank authors and contributors named in the source README. “License: CC BY-SA 4.0” Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies. [Declaration](https://raw.githubusercontent.com/UniversalDependencies/UD_Polish-PUD/r2.17/README.md)
-
-The manifest maps each grant to its individual data inputs and the terms included in the local output.

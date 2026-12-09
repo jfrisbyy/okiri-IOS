@@ -22,7 +22,7 @@ EDGES = [500, 1000, 2000, 3000, 5000, 8000, 12000]
 CUTOFFS = [100, 500, 1000, 2000, 5000]
 POS = set("NOUN ADJ VERB AUX DET PRON ADP ADV CONJ NUM INTJ X".split())
 # Licences supported by the release manifest. Every input also needs its own grant.
-LICENCES = {"CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "ODbL-1.0", "public-domain"}
+LICENCES = {"CC0-1.0", "CC-BY-3.0-PL", "CC-BY-4.0", "CC-BY-SA-2.0", "CC-BY-SA-4.0", "ODbL-1.0", "public-domain"}
 LEMMA_HEADER = "lemma\tpos\trank\tbook_rank\tflags\tsyllables\n"
 FORM_HEADER = "form\tlemma\tshare\tpos\tsyllables\n"
 
@@ -81,7 +81,7 @@ def validate(m, code):
                 or not grant["attribution"].strip() or not grant["url"].startswith("https://")
                 or grant["terms_resource"] not in ids or not grant["covers"]):
             raise ValueError("incomplete or unsupported source grant")
-        if grant["license"] in {"ODbL-1.0", "CC-BY-SA-4.0"} and not grant.get("obligations"):
+        if grant["license"] in {"ODbL-1.0", "CC-BY-SA-2.0", "CC-BY-SA-4.0"} and not grant.get("obligations"):
             raise ValueError("share-alike notice missing")
         licensed.update(grant["covers"])
     data = {r["id"] for r in m["resources"] if r.get("kind") == "data"}

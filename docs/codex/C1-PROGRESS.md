@@ -6,11 +6,11 @@
 - [x] Test format readers, grant and hash refusal, target script, bands, headers and normalization.
 - [x] es — measured 21,289 lemmas and 35,750 form–lemma rows. [Report](../../backend/tools/lexicon/languages/es/BUILD-REPORT.md)
 - [x] de — measured 27,490 lemmas and 36,269 form–lemma rows. [Report](../../backend/tools/lexicon/languages/de/BUILD-REPORT.md)
-- [x] it — measured 3,823 lemmas and 5,257 form–lemma rows. [Report](../../backend/tools/lexicon/languages/it/BUILD-REPORT.md)
+- [x] it — measured 28,380 lemmas and 154,319 form–lemma rows. [Report](../../backend/tools/lexicon/languages/it/BUILD-REPORT.md)
 - [x] pt-BR — measured 14,971 lemmas and 23,501 form–lemma rows. [Report](../../backend/tools/lexicon/languages/pt-BR/BUILD-REPORT.md)
 - [x] nl — measured 13,400 lemmas and 17,952 form–lemma rows. [Report](../../backend/tools/lexicon/languages/nl/BUILD-REPORT.md)
 - [x] sv — measured 75,702 lemmas and 249,564 form–lemma rows. [Report](../../backend/tools/lexicon/languages/sv/BUILD-REPORT.md)
-- [x] pl — measured 4,556 lemmas and 7,136 form–lemma rows. [Report](../../backend/tools/lexicon/languages/pl/BUILD-REPORT.md)
+- [x] pl — measured 37,569 lemmas and 108,809 form–lemma rows. [Report](../../backend/tools/lexicon/languages/pl/BUILD-REPORT.md)
 - [x] tr — measured 9,844 lemmas and 30,768 form–lemma rows. [Report](../../backend/tools/lexicon/languages/tr/BUILD-REPORT.md)
 - [x] id — measured 8,169 lemmas and 10,830 form–lemma rows. [Report](../../backend/tools/lexicon/languages/id/BUILD-REPORT.md)
 - [x] ca — measured 11,794 lemmas and 19,614 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ca/BUILD-REPORT.md)
@@ -63,3 +63,5 @@ Release owners may inspect the per-target measurements and approve inputs for co
 ## Commits
 
 Base efee6dba8c60aa9cf6b05e11511801ed14cb69db. Initial checklist 3be970c. First measured multilingual driver 77b8060. Remaining source formats and input manifests 87b2225. The following 44 per-language commits record individual measurements and blockers in the checklist order. Final report and per-target measurements are in this commit.
+
+The Italian and Polish morphology extension upgrades both measured editions within the same branch. The associated original-format fixtures and reports cover both builds and keep the existing code-level blockers visible.

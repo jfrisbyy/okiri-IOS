@@ -116,8 +116,10 @@ class EditionReaders(unittest.TestCase):
             code = m["language"]
             if code == "ceb":
                 m = json.loads(manifest_path.with_name("companion.json").read_text())
-            if code == "fr":
-                continue  # manifest delegates to the existing French tool
+            if code in {"fr", "it", "pl"}:
+                # French delegates to the existing tool. test_lexicon_paradigms
+                # exercises the real Italian and Polish archive entry points.
+                continue
             with self.subTest(language=code):
                 read = b.read_adapter(manifest_path.with_name("adapter.py")).parse
                 if code == "ar":
@@ -175,5 +177,8 @@ class EditionReaders(unittest.TestCase):
                     m = json.loads((path/"companion.json").read_text())
                     self.assertEqual(m["edition_role"], "companion")
                     b.validate(m,code)
-                if code!="fr":
+                if code in {"it", "pl"}:
+                    self.assertEqual(m["format"], {"it":"morphit", "pl":"nkjp"}[code])
+                    self.assertTrue(callable(b.read_adapter(path/"adapter.py").parse))
+                elif code!="fr":
                     self.assertIs(b.read_adapter(path/"adapter.py").parse,getattr(formats,m['format']))

@@ -54,9 +54,11 @@ def frequencies(path):
             if count:
                 yield fields[0], count
 
-def join(inputs, manifest, stats, source_rows):
+def join(inputs, manifest, stats, source_rows, morphology=None):
+    if morphology is None:
+        morphology = annotated(inputs, manifest["language"])
     lookup = defaultdict(Counter)
-    for form, lemma, pos, n in annotated(inputs, manifest["language"]):
+    for form, lemma, pos, n in morphology:
         lookup[form][(lemma, pos)] += n
     source_mass, unmatched, matched_types = 0, 0, 0
     for raw, count in source_rows:

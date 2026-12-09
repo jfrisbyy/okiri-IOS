@@ -8,11 +8,11 @@
 |---|---|---|---|---:|---:|---|
 | [es](../../backend/tools/lexicon/languages/es/BUILD-REPORT.md) | FrequencyWords 2018 + Spanish-AnCora | CC-BY-SA-4.0, CC-BY-4.0 | BUILT | 21,289 | 80.39% | Unmatched subtitle surfaces have no attested reading in this treebank. The source register remains subtitle dialogue. |
 | [de](../../backend/tools/lexicon/languages/de/BUILD-REPORT.md) | FrequencyWords 2018 + German-GSD | CC-BY-SA-4.0 | BUILT | 27,490 | 79.03% | Unmatched subtitle surfaces have no attested reading in this treebank. The source register remains subtitle dialogue. |
-| [it](../../backend/tools/lexicon/languages/it/BUILD-REPORT.md) | FrequencyWords 2018 + Italian-TWITTIRO | CC-BY-SA-4.0 | BUILT | 3,823 | 73.64% | Italian-TWITTIRO has limited surface inventory. Higher coverage needs additional admitted inflectional evidence. |
+| [it](../../backend/tools/lexicon/languages/it/BUILD-REPORT.md) | FrequencyWords + Morph-it! + Italian-TWITTIRO | CC-BY-SA-4.0, CC-BY-SA-2.0 | BUILT | 28,380 | 83.29% | Morph-it! covers many inflections. TWITTIRO corroborates ambiguous readings where available. Remaining unsupported clitic splits, elision and editorial band overrides can affect ranking. Local form tables are internal pending the Italian curriculum’s licensing decision. |
 | [pt-BR](../../backend/tools/lexicon/languages/pt-BR/BUILD-REPORT.md) | FrequencyWords 2018 + Portuguese-Bosque | CC-BY-SA-4.0 | BUILT | 14,971 | 81.01% | The frequency list is Brazilian. The Bosque treebank mixes varieties. Regional differentiation and the loader target predicate both require resolution before release. |
 | [nl](../../backend/tools/lexicon/languages/nl/BUILD-REPORT.md) | FrequencyWords 2018 + Dutch-Alpino | CC-BY-SA-4.0 | BUILT | 13,400 | 83.54% | Unmatched subtitle surfaces have no attested reading in this treebank. The source register remains subtitle dialogue. |
 | [sv](../../backend/tools/lexicon/languages/sv/BUILD-REPORT.md) | Språkbanken Twitter Mix | CC-BY-4.0 | BUILT | 75,702 | 62.49% | Counts attested SALDO/Sparv lexical readings under the permitted POS prefixes. The first source lemgram supplies the reading when several exist. |
-| [pl](../../backend/tools/lexicon/languages/pl/BUILD-REPORT.md) | FrequencyWords 2018 + Polish-PUD | CC-BY-SA-4.0 | BUILT | 4,556 | 56.27% | Only the relatively small Polish-PUD observations participate in this edition. |
+| [pl](../../backend/tools/lexicon/languages/pl/BUILD-REPORT.md) | FrequencyWords + NKJP 1M 1.2 | CC-BY-SA-4.0, CC-BY-3.0-PL | BUILT | 37,569 | 74.14% | NKJP supplies observed contextual readings. A form absent from that 1M-word sample may still be ordinary Polish. This does not generate every SGJP paradigm or apply manually forced teaching bands. |
 | [tr](../../backend/tools/lexicon/languages/tr/BUILD-REPORT.md) | FrequencyWords 2018 + Turkish-BOUN | CC-BY-SA-4.0 | BUILT | 9,844 | 69.52% | Unmatched subtitle surfaces have no attested reading in this treebank. The source register remains subtitle dialogue. |
 | [id](../../backend/tools/lexicon/languages/id/BUILD-REPORT.md) | FrequencyWords 2018 + Indonesian-GSD | CC-BY-SA-4.0 | BUILT | 8,169 | 76.60% | Unmatched subtitle surfaces have no attested reading in this treebank. The source register remains subtitle dialogue. |
 | [ca](../../backend/tools/lexicon/languages/ca/BUILD-REPORT.md) | FrequencyWords 2018 + Catalan-AnCora | CC-BY-SA-4.0, CC-BY-4.0 | BUILT | 11,794 | 81.25% | Unmatched subtitle surfaces have no attested reading in this treebank. The source register remains subtitle dialogue. |
@@ -61,7 +61,7 @@
 ```sh
 bash backend/tools/lexicon/load_lexicon.sh es "${APPROVED_VERSION:?set the authorized version for es}" /tmp/lex-es
 bash backend/tools/lexicon/load_lexicon.sh de "${APPROVED_VERSION:?set the authorized version for de}" /tmp/lex-de
-bash backend/tools/lexicon/load_lexicon.sh it "${APPROVED_VERSION:?set the authorized version for it}" /tmp/lex-it
+# Italian form distribution remains under review. Keep the dry-run result internal.
 bash backend/tools/lexicon/load_lexicon.sh nl "${APPROVED_VERSION:?set the authorized version for nl}" /tmp/lex-nl
 bash backend/tools/lexicon/load_lexicon.sh sv "${APPROVED_VERSION:?set the authorized version for sv}" /tmp/lex-sv
 bash backend/tools/lexicon/load_lexicon.sh pl "${APPROVED_VERSION:?set the authorized version for pl}" /tmp/lex-pl
@@ -120,3 +120,5 @@ bash backend/tools/lexicon/load_lexicon.sh fr "${APPROVED_VERSION:?set the autho
 ## Checks
 
 [V] `python3 -m unittest discover backend/tools/lexicon/tests` exercises integrity, TSV rendering, normalization, source-specific formats, script admission, MASC refusal, projected transcription and per-language adapter registrations. Every built target ran through the real source parser. French delegated to the existing reviewed builder and its original sanity checks. Local outputs and corpora were left out of Git.
+
+[V] A later real-source recheck upgraded Italian and Polish from small UD-backed baselines. Italian now uses Morph-it! 0.4.8 with observed TWITTIRO readings. Polish uses the exact source licence included in NKJP 1M 1.2. The package regression suite passed 19 tests including both original archive layouts, alternate readings and an Italian noun whose singular and plural coincide with verb forms.

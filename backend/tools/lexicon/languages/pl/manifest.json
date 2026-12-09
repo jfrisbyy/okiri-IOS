@@ -22,22 +22,28 @@
       "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
     },
     {
-      "id": "morphology_declaration",
-      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Polish-PUD/r2.17/README.md",
-      "kind": "evidence",
-      "sha256": "aa805b01eafd740b933855775854498431547284925f882ea8364d86a3f7b9fc"
-    },
-    {
-      "id": "morphology_license",
-      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Polish-PUD/r2.17/LICENSE.txt",
-      "kind": "terms",
-      "sha256": "e646e31fa73706dfecad49ae5c4f1948682cd6d49d43c6a2bade98b2b3250aa3"
-    },
-    {
-      "id": "morph0",
-      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Polish-PUD/r2.17/pl_pud-ud-test.conllu",
+      "id": "nkjp",
+      "url": "https://clip.ipipan.waw.pl/NationalCorpusOfPolish?action=AttachFile&do=get&target=NKJP-PodkorpusMilionowy-1.2.tar.gz",
       "kind": "data",
-      "sha256": "6dccca751cf1b701196d238b8f2a259afbddc07f45322839feb4acd99b7e90fb"
+      "sha256": "1ad87f5a653bf30c986bd791fa64d0b93989f8056887dbc28957596747ef953e"
+    },
+    {
+      "id": "nkjp_declaration",
+      "url": "https://nkjp.pl/index.php?page=14&lang=1",
+      "kind": "evidence",
+      "sha256": "fb71188177fed6108da1344ffa5f2f4223db1ba4758823f54ef8d9205e37e157"
+    },
+    {
+      "id": "nkjp_terms",
+      "url": "https://creativecommons.org/licenses/by/3.0/pl/legalcode.pl",
+      "kind": "terms",
+      "sha256": "57d33c705b7c53f0affabd5497b8f5863dbaca3f694406d814f8fadfcd4d82e1"
+    },
+    {
+      "id": "nkjp_unported_notice",
+      "url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC-BY-3.0.txt",
+      "kind": "notice",
+      "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76"
     }
   ],
   "grants": [
@@ -53,22 +59,21 @@
       "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
     },
     {
-      "license": "CC-BY-SA-4.0",
-      "attribution": "Universal Dependencies Polish-PUD r2.17; treebank authors and contributors named in the source README.",
-      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Polish-PUD/r2.17/README.md",
-      "quote": "License: CC BY-SA 4.0",
-      "terms_resource": "morphology_license",
+      "license": "CC-BY-3.0-PL",
+      "attribution": "National Corpus of Polish (NKJP) consortium, manually annotated one-million-word subcorpus, edition 1.2.",
+      "url": "https://clip.ipipan.waw.pl/NationalCorpusOfPolish?action=AttachFile&do=get&target=NKJP-PodkorpusMilionowy-1.2.tar.gz",
+      "quote": "Podkorpus dostępny jest na licencji CC BY 3.0 PL (Uznanie autorstwa 3.0 Polska).",
+      "terms_resource": "nkjp_terms",
       "covers": [
-        "morph0"
+        "nkjp"
       ],
-      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+      "obligations": "Attribute NKJP and identify changes. The exact archive README names the Polish 3.0 port. Its English translation links to unported 3.0, also reproduced. The project overview describes 4.0. This build uses the explicit Polish-language grant attached to the archived edition."
     }
   ],
   "frequency_file": "pl_full.txt",
-  "treebank": "Polish-PUD",
-  "version": "FrequencyWords 2018, ranked subset",
-  "format": "observed",
-  "method": "Rank source-attested form/lemma observations against the pinned FrequencyWords counts. Report unmatched weight and unimplemented full morphology separately.",
+  "version": "FrequencyWords 2018 + NKJP 1M 1.2",
+  "format": "nkjp",
+  "method": "Count only the manually selected lexical readings for each orthographic segment in the NKJP 1M TEI morphology files. Split subtitle counts according to these observed form-specific readings; keep unobserved forms outside the assigned mass. No native analyser or third-party Python module is used.",
   "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/pl.md",
   "planned_mapping": "Morfeusz 2 with the SGJP/Polimorf inflection data (IPI PAN), two-clause BSD for the program and the inflection data [V, http://morfeusz.sgjp.pl/doc/license/ read 2026-12-09]; ambiguous forms split by NKJP 1M proportions (CC BY 4.0 [V])",
   "band_edges": [

@@ -40,7 +40,7 @@
 - [x] ln — measured 208 lemmas and 229 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ln/BUILD-REPORT.md)
 - [x] ht — measured 73 lemmas and 73 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ht/BUILD-REPORT.md)
 - [x] jam — measured 509 lemmas and 541 form–lemma rows. [Report](../../backend/tools/lexicon/languages/jam/BUILD-REPORT.md)
-- [ ] pcm source, grant, mapping, measurement.
+- [x] pcm — measured 4,074 lemmas and 4,671 form–lemma rows. [Report](../../backend/tools/lexicon/languages/pcm/BUILD-REPORT.md)
 - [ ] so source, grant, mapping, measurement.
 - [ ] tw source, grant, mapping, measurement.
 - [ ] kea source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for pcm.
+Publish checked report for so.
 
 ## Commits
 

@@ -5,7 +5,7 @@
 //   node web/build.mjs --draft         preview build: unfilled placeholders are highlighted, pages are noindex
 //   options: --out <dir>  --company <file>  --include <dir> (merge a prebuilt site, e.g. marketing/out/site)  --quiet
 //
-// Sources: docs/legal/privacy-policy.md, docs/legal/terms.md, web/content/*.md, web/company.json, web/static/*.
+// Sources: docs/legal/privacy-policy.md, docs/legal/terms.md, docs/legal/kids-privacy-policy.md, web/content/*.md, web/company.json, web/static/*.
 // Output: clean URLs (/privacy/index.html …), 404.html, robots.txt, sitemap.xml, _headers and _redirects for
 // Cloudflare Pages. See web/README.md.
 
@@ -18,10 +18,13 @@ const REPO_DIR = path.resolve(WEB_DIR, "..");
 
 /** Values the owner must fill in before a production build. */
 export const REQUIRED_KEYS = [
-  "legal_name", "entity_description", "mailing_address", "support_email", "privacy_email", "governing_law", "effective_date",
+  "legal_name", "entity_description", "mailing_address", "contact_phone", "support_email", "privacy_email", "governing_law",
+  "effective_date",
 ];
 
-/** The pages rendered from Markdown: route, source, nav title, description. */
+/** The pages rendered from Markdown: route, source, nav title, description. `kids` pages use the Okiri Kids header
+ *  and footer (no YouTube line: Okiri Kids uses no YouTube). The Kids app links to /kids/privacy
+ *  (ios/OkiriKids/Views/Parent/ParentAreaView.swift); web/test.mjs checks it. */
 export const DOC_PAGES = [
   { route: "/privacy/", src: "docs/legal/privacy-policy.md", nav: "Privacy", toc: true,
     description: "What the Okiri app and website collect, why, who we share it with, and your choices." },
@@ -31,9 +34,44 @@ export const DOC_PAGES = [
     description: "Get help with Okiri: contact, common questions, cancelling a subscription and deleting your account." },
   { route: "/delete-account/", src: "web/content/delete-account.md",
     description: "How to delete your Okiri account and data, in the app or by email." },
+  { route: "/kids/", src: "web/content/kids.md", nav: "Okiri Kids", kids: true,
+    description: "Okiri Kids: first words, songs and stories in a new language for children aged 4 to 12. No ads, no chat, no tracking." },
+  { route: "/kids/privacy/", src: "docs/legal/kids-privacy-policy.md", nav: "Kids privacy", toc: true, kids: true,
+    description: "The Okiri Kids privacy policy and notice to parents: what the app keeps, what we store if a parent connects an account, and parents' rights." },
 ];
 
 export const ROUTES = ["/", ...DOC_PAGES.map((p) => p.route)];
+
+/** Okiri HQ, the owner dashboard (web/hq/): copied as-is to /hq/, never in the sitemap, disallowed in robots.txt,
+ *  and served with its own strict CSP (web/hq/README.md). Its tests, fixtures and READMEs are not published. */
+export const HQ_DIR = path.join(WEB_DIR, "hq");
+const HQ_UNPUBLISHED = (entry) => (entry.isDirectory() && entry.name === "test") || (entry.isFile() && entry.name === "README.md");
+
+/** The /hq/* CSP: scripts and styles from the site only, and connections only to the Supabase project in
+ *  web/hq/config.js (read from that file, so the URL lives in one place). */
+export function hqCsp(configFile = path.join(HQ_DIR, "config.js")) {
+  const m = fs.readFileSync(configFile, "utf8").match(/SUPABASE_URL:\s*"(https:\/\/[a-z0-9.-]+)\/?"/i);
+  if (!m) throw new Error(`${path.relative(REPO_DIR, configFile)}: SUPABASE_URL: "https://<ref>.supabase.co" not found`);
+  const origin = new URL(m[1]).origin;
+  return `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ${origin}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
+}
+
+/** Cloudflare Pages rules for /hq/*: detach the site-wide values ("! Name") and set HQ's own. */
+export function hqHeaderBlock() {
+  return [
+    "/hq/*",
+    "  ! Content-Security-Policy",
+    "  ! X-Frame-Options",
+    "  ! Referrer-Policy",
+    "  ! Cache-Control",
+    "  ! X-Robots-Tag",
+    `  Content-Security-Policy: ${hqCsp()}`,
+    "  X-Frame-Options: DENY",
+    "  Referrer-Policy: no-referrer",
+    "  Cache-Control: no-store",
+    "  X-Robots-Tag: noindex, nofollow",
+  ];
+}
 
 const PLACEHOLDER = /\{\{([A-Z0-9_]+)\}\}/g;
 
@@ -57,11 +95,12 @@ function writeFile(file, content) {
   fs.writeFileSync(file, content);
 }
 
-function copyDir(from, to) {
+function copyDir(from, to, skip = () => false) {
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     const a = path.join(from, entry.name);
     const b = path.join(to, entry.name);
-    if (entry.isDirectory()) copyDir(a, b);
+    if (skip(entry)) continue;
+    if (entry.isDirectory()) copyDir(a, b, skip);
     else { fs.mkdirSync(to, { recursive: true }); fs.copyFileSync(a, b); }
   }
 }
@@ -227,8 +266,10 @@ function localiseLinks(html, siteUrl) {
 // ---------------------------------------------------------------------------------------------------------------
 // Layout
 
-function layout({ route, title, description, body, draft, noindex = false, landing = false }) {
-  const nav = (landing ? [["mailto:{{SUPPORT_EMAIL}}", "Support"]] : [["/privacy/", "Privacy"], ["/terms/", "Terms"], ["/support/", "Support"]])
+function layout({ route, title, description, body, draft, noindex = false, landing = false, kids = false }) {
+  const nav = (landing ? [["mailto:{{SUPPORT_EMAIL}}", "Support"]]
+    : kids ? [["/kids/", "Okiri Kids"], ["/kids/privacy/", "Privacy"], ["mailto:{{SUPPORT_EMAIL}}", "Contact"]]
+    : [["/privacy/", "Privacy"], ["/terms/", "Terms"], ["/support/", "Support"]])
     .map(([href, label]) => `<a href="${href}"${href === route ? ' aria-current="page"' : ""}>${label}</a>`).join("");
   const robots = draft || noindex ? '\n<meta name="robots" content="noindex">' : "";
   const canonical = noindex ? "" : `\n<link rel="canonical" href="{{SITE_URL}}${route}">`;
@@ -259,8 +300,9 @@ ${draft ? '<div class="draft-banner">Draft preview: highlighted values still nee
 ${body}
 </div></main>
 <footer class="site-footer"><div class="wrap">
-${landing ? "" : `<nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><span aria-hidden="true">·</span><a href="/terms/">Terms of Service</a><span aria-hidden="true">·</span><a href="/support/">Support</a><span aria-hidden="true">·</span><a href="/delete-account/">Delete account</a></nav>`}
-<p class="yt-attr">Developed with <a href="https://www.youtube.com">YouTube</a>. {{APP_NAME}} uses YouTube API Services. YouTube is a trademark of Google LLC.</p>
+${landing ? "" : kids ? `<nav aria-label="Legal"><a href="/kids/">Okiri Kids</a><span aria-hidden="true">·</span><a href="/kids/privacy/">Okiri Kids Privacy Policy</a><span aria-hidden="true">·</span><a href="/">Okiri</a></nav>`
+    : `<nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><span aria-hidden="true">·</span><a href="/terms/">Terms of Service</a><span aria-hidden="true">·</span><a href="/support/">Support</a><span aria-hidden="true">·</span><a href="/delete-account/">Delete account</a></nav>`}
+${kids ? "" : `<p class="yt-attr">Developed with <a href="https://www.youtube.com">YouTube</a>. {{APP_NAME}} uses YouTube API Services. YouTube is a trademark of Google LLC.</p>`}
 <p>© ${new Date().getUTCFullYear()} ${landing ? "{{APP_NAME}}" : "{{LEGAL_NAME}}"} · <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a></p>
 </div></footer>
 </body>
@@ -339,8 +381,8 @@ export function build({ draft = false, landing = false, out, company, include = 
       const at = body.indexOf("<h2");
       body = at >= 0 ? body.slice(0, at) + toc + "\n" + body.slice(at) : body + toc;
     }
-    const title = `${(md.title ?? p.nav).replace(/^Okiri\s+/, "")} · ${values.app_name}`;
-    finish(p.route, layout({ route: p.route, title, description: p.description, body, draft }));
+    const title = p.kids ? (md.title ?? p.nav) : `${(md.title ?? p.nav).replace(/^Okiri\s+/, "")} · ${values.app_name}`;
+    finish(p.route, layout({ route: p.route, title, description: p.description, body, draft, kids: Boolean(p.kids) }));
   }
 
   finish("/404.html", layout({ route: "/404.html", title: `Page not found · ${values.app_name}`, description: "This page doesn't exist.", noindex: true, draft, landing,
@@ -386,11 +428,15 @@ export function build({ draft = false, landing = false, out, company, include = 
     fs.mkdirSync(path.join(out, "static"), { recursive: true });
     fs.copyFileSync(path.join(WEB_DIR, "static", f), path.join(out, "static", f));
   }
+  if (fs.existsSync(HQ_DIR)) {
+    fs.rmSync(path.join(out, "hq"), { recursive: true, force: true });
+    copyDir(HQ_DIR, path.join(out, "hq"), HQ_UNPUBLISHED);
+  }
 
   const site = values.site_url;
   writeFile(path.join(out, "robots.txt"), draft
-    ? "User-agent: *\nDisallow: /\n"
-    : `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n${extraSitemap ? `Sitemap: ${site}/${extraSitemap}\n` : ""}`);
+    ? "User-agent: *\nDisallow: /\nDisallow: /hq/\n"
+    : `User-agent: *\nAllow: /\nDisallow: /hq/\n\nSitemap: ${site}/sitemap.xml\n${extraSitemap ? `Sitemap: ${site}/${extraSitemap}\n` : ""}`);
   writeFile(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     (landing ? ["/"] : ROUTES).map((r) => `  <url><loc>${esc(site + r)}</loc></url>`).join("\n")}\n</urlset>\n`);
 
@@ -411,6 +457,7 @@ export function build({ draft = false, landing = false, out, company, include = 
     "/static/*",
     "  Cache-Control: public, max-age=86400",
     ...(include ? ours.flatMap((r) => [r, "  X-Frame-Options: DENY", `  Content-Security-Policy: ${csp}`]) : []),
+    ...hqHeaderBlock(),
   ].join("\n") + "\n";
   // Keep the merged site's own rules except its catch-all (ours replaces it).
   const keptIncluded = includedHeaders.split(/\n(?=\S)/).filter((block) => block.trim() && !block.startsWith("/*\n") && block.trim() !== "/*").join("\n");
@@ -426,6 +473,8 @@ export function build({ draft = false, landing = false, out, company, include = 
     "/contact /support/ 301",
     "/delete /delete-account/ 301",
     "/account-deletion /delete-account/ 301",
+    "/kids/privacy-policy /kids/privacy/ 301",
+    "/kids-privacy /kids/privacy/ 301",
   ].join("\n") + "\n");
 
   log(`${draft ? "draft" : "production"} build: ${pages.size} pages → ${path.relative(process.cwd(), out) || out}`);

@@ -200,12 +200,14 @@ nonisolated enum PoolFeedDecoding {
             guard let wireVideo = wire.video else { return nil }
             video = Self.video(wireVideo, kind: kind)
             guard video != nil else { return nil }
+            video?.reviewedScriptLocator = wire.reviewedScriptLocator
         case .news:
             guard let news = wire.news, news.originalUrl.hasPrefix("https://"),
                   !news.summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
             let c = FeedNewsCredit(news)
             credit = c
             article = newsArticle(id: id, title: title, text: news.summary, credit: c, topic: topic, publishedAt: publishedAt)
+            article?.reviewedScriptLocator = wire.reviewedScriptLocator
         default:
             return nil
         }

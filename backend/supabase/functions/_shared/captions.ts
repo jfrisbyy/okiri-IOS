@@ -37,6 +37,7 @@ import type { ReverseCaptionsDeps } from "./reverse_captions.ts";
 import { storeModeRefusal } from "./remote_config.ts";
 import { countryCode, playableIn } from "./availability.ts";
 import type { RegionColumns } from "./availability.ts";
+import { type ReviewedCueAnalysis, supportsReviewedScript, validReviewedCueAnalysis } from "./script_source_analysis.ts";
 
 /** One stored caption line (`video_captions.segments`), seconds. */
 export interface StoredSegment {
@@ -104,6 +105,7 @@ export interface PackCueEvidence {
   endMs: number;
   evidence: string;
   annotations?: readonly PackCueAnnotation[];
+  scriptAnalysis?: ReviewedCueAnalysis;
 }
 
 export interface PackCueAnnotation {
@@ -146,6 +148,7 @@ type PackMediaProjection = {
   cue: PackCueEvidence | null;
   locator?: PackMediaLocator;
   annotations?: readonly PackCueAnnotation[];
+  scriptAnalysis?: ReviewedCueAnalysis;
 } | { ok: false; reason: PackMediaRefusal };
 
 function validBounds({ startMs, endMs }: PackMediaWindow, limit: number): boolean {
@@ -230,14 +233,21 @@ export function projectPackMedia(
     cueRange: { startMs: cue.startMs, endMs: cue.endMs },
   };
   if (request.use === "annotation") {
-    return locator && validCueAnnotations(cue)
+    const validScript = supportsReviewedScript(cue.language) && validReviewedCueAnalysis({
+      reference: {
+        itemId: cue.itemId, cueId: cue.id, textRevision: String(cue.revision),
+        sourceLanguage: media.sourceLanguage, targetLanguage: request.targetLanguage,
+      },
+      text: cue.text,
+    }, cue.scriptAnalysis);
+    return locator && (validCueAnnotations(cue) || validScript)
       ? { ok: true, media, cue: null, locator, annotations: cue.annotations }
       : { ok: false, reason: "cue_unverified" };
   }
   if (request.use === "return" || (request.use === "excerpt" && (locator || !rights.uses.includes("caption_overlay")))) {
     return locator ? { ok: true, media, cue: null, locator } : { ok: false, reason: "playback_unverified" };
   }
-  const { annotations: _annotations, ...displayCue } = cue;
+  const { annotations: _annotations, scriptAnalysis: _scriptAnalysis, ...displayCue } = cue;
   return { ok: true, media, cue: displayCue, ...(locator ? { locator } : {}) };
 }
 

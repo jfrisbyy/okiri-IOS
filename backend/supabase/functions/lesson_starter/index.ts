@@ -18,6 +18,7 @@ import { isNativeLanguage, isTargetLanguage } from "../_shared/languages.ts";
 import { parseStarterPlan } from "../_shared/lesson_contract.ts";
 import { runStarterSet } from "../_shared/lesson_library.ts";
 import { libraryDeps } from "../_shared/lesson_runtime.ts";
+import { closingRun } from "../_shared/run_log.ts";
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
@@ -34,8 +35,12 @@ Deno.serve(async (req) => {
     const db = adminClient();
     const now = () => new Date();
     const runId = await startRun(db, "lesson_starter");
-    const stats = await runStarterSet(libraryDeps(db, now), plan.value, deadline(CONFIG.lessonLibrary.starter.runBudgetMs));
-    await finishRun(db, runId, stats.stopped === "done" || stats.stopped === "max_per_run" ? "ok" : "partial", { ...stats });
+    // R3: a run that throws still closes its row (status 'error', the message in stats).
+    const stats = await closingRun(
+      (status, s) => finishRun(db, runId, status, s),
+      () => runStarterSet(libraryDeps(db, now), plan.value, deadline(CONFIG.lessonLibrary.starter.runBudgetMs)),
+      (s) => s.stopped === "done" || s.stopped === "max_per_run" ? "ok" : "partial",
+    );
     return { ...stats };
   });
 });

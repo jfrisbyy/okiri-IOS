@@ -109,7 +109,7 @@ struct ArticleReaderView: View {
             levelSwitch: levelSwitch,
             contextualSource: contextualSource,
             contextualGloss: contextualGloss,
-            itemID: current.id
+            itemID: current.id, scriptLocator: current.reviewedScriptLocator
         )
         .task { await loadMedia() }
     }
@@ -238,9 +238,18 @@ struct WordReader: View {
     var contextualSource: ContextualCaptureSource? = nil
     var contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)? = nil
     var itemID: String? = nil
+    var scriptLocator: ReviewedScriptMediaLocator? = nil
 
     // Selection state
+    private struct ReviewedReaderLoad: Hashable {
+        let itemID: String?
+        let original: [UInt8]
+        let locator: ReviewedScriptMediaLocator?
+        let access: LibraryAccess
+    }
+
     @State private var target: GlossTarget? = nil
+    @State private var reviewedSelectionTask: Task<Void, Never>? = nil
     @State private var savedTerms: Set<String> = []
     @State private var accessibleAnchor: Int? = nil
     @State private var selectionMode = false
@@ -257,9 +266,26 @@ struct WordReader: View {
 
     private var blocks: [ContentBlock] { Self.parse(text) }
 
+    private var scriptRoute: ReviewedScriptRoute? { itemID.map { .reader(itemID: $0) } }
+
+    private var scriptSurface: ReviewedScriptSurface? {
+        guard let scriptRoute, let current = store.reviewedScriptSurface(for: scriptRoute),
+              current.locator == scriptLocator else { return nil }
+        return current
+    }
+
+    private var allowsLegacyLookup: Bool {
+        store.currentTargetLanguage.code == "fr" && contextualSource == nil && scriptLocator == nil &&
+            scriptRoute.map { !store.managesReviewedScriptRoute($0) } != false
+    }
+
     private var selectableReading: ContextualCaptureSource? {
-        guard let source = contextualSource, source.scope == .personal,
-              source.itemID == itemID, source.targetLanguageCode == store.currentTargetLanguage.code,
+        let reviewed = store.reviewedScriptPackVersion.flatMap {
+            scriptSurface?.selectionSource(activeTarget: store.currentTargetLanguage.code, activePack: $0)
+        }
+        guard let source = reviewed ?? contextualSource, source.scope == .personal,
+              let itemID, source.itemID.utf8.elementsEqual(itemID.utf8),
+              source.targetLanguageCode.utf8.elementsEqual(store.currentTargetLanguage.code.utf8),
               source.cues.map(\.text).joined(separator: "\n").utf8.elementsEqual(text.utf8)
         else { return nil }
         return source
@@ -302,11 +328,27 @@ struct WordReader: View {
         .toolbar(.hidden, for: .navigationBar)
         // The story is read aloud from inside this screen; leaving it must not
         // leave a five-paragraph narration playing over the rest of the app.
-        .onDisappear { NaturalVoice.shared.stop() }
+        .onDisappear {
+            reviewedSelectionTask?.cancel()
+            NaturalVoice.shared.stop()
+        }
         .onChange(of: text) { _, _ in clearSelection() }
+        .onChange(of: store.currentTargetLanguage.code) { _, _ in clearSelection() }
         .onChange(of: store.learnerActivation) { _, _ in clearSelection() }
         .onChange(of: selectableReading) { _, _ in clearSelection() }
         .onChange(of: selectableReading?.revisionIdentity) { _, _ in clearSelection() }
+        .task(id: ReviewedReaderLoad(itemID: itemID, original: Array(text.utf8),
+                                     locator: scriptLocator, access: store.personalLibraryAccess)) {
+            guard let itemID, let scriptLocator,
+                  let surface = scriptLocator.readerSurface(itemID: itemID, original: text,
+                                                            access: store.personalLibraryAccess) else { return }
+            store.setReviewedScriptSurface(surface, for: surface.route)
+        }
+        .task(id: scriptSurface?.id) {
+            if scriptSurface != nil, let scriptRoute {
+                await store.loadReviewedScriptSurface(for: scriptRoute)
+            }
+        }
         .sheet(item: $target) { t in glossSheet(t) }
         .fullScreenCover(item: $zoomed) { image in ArticleImageViewer(image: image) }
     }
@@ -407,7 +449,7 @@ struct WordReader: View {
                 )
                 .articleColumn()
                 .padding(.vertical, Space.xl)
-            } else if contextualSource == nil {
+            } else if allowsLegacyLookup {
                 hintRow.articleColumn().padding(.top, Space.lg).padding(.bottom, Space.xl)
                 articleBody(page, blocks: pageBlocks)
             } else {
@@ -418,7 +460,7 @@ struct WordReader: View {
                     .padding(.vertical, Space.xl)
             }
             if meta.isExcerpt { excerptNote.articleColumn().padding(.bottom, Space.xl) }
-            if contextualSource == nil { keyVocabSection.articleColumn() }
+            if allowsLegacyLookup { keyVocabSection.articleColumn() }
         }
         if !savedTerms.isEmpty { savedFooter.articleColumn().padding(.top, Space.xl) }
         ArticleFooterView(meta: meta, tint: tint, feed: feed)
@@ -941,6 +983,20 @@ struct WordReader: View {
     }
 
     private func openSelection(_ selection: ContextualCaptureSelection) {
+        reviewedSelectionTask?.cancel()
+        if let route = selection.reviewedRoute, let cue = selection.spans.first?.reviewedReference,
+           store.reviewedScriptSurface(for: route)?.locator != nil {
+            reviewedSelectionTask = Task { @MainActor in
+                let current = await store.loadReviewedScriptSurface(for: route, onlyCue: cue)
+                guard current, !Task.isCancelled else { return }
+                showSelection(selection)
+            }
+        } else {
+            showSelection(selection)
+        }
+    }
+
+    private func showSelection(_ selection: ContextualCaptureSelection) {
         guard selectableReading?.validates(selection) == true else { return }
         Haptics.select()
         target = GlossTarget(term: selection.surfaceForm,
@@ -949,6 +1005,7 @@ struct WordReader: View {
     }
 
     private func clearSelection() {
+        reviewedSelectionTask?.cancel()
         endSelection()
         accessibleAnchor = nil
         target = nil
@@ -1137,6 +1194,12 @@ struct GlossSheet: View {
     @State private var attempt = 0
     @State private var note = ""
     @State private var path: [WordRoute] = []
+    /// Term links push a word page only for a plain lookup, never for a reviewed
+    /// selection (no closure ternary in the view: it crashes Xcode's type checker).
+    private var termTapAction: ((String) -> Void)? {
+        guard selection == nil else { return nil }
+        return { term in path.append(WordRoute(term: term, context: "")) }
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -1226,6 +1289,9 @@ struct GlossSheet: View {
                     .foregroundStyle(Theme.primaryText)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
+                if let selection, let reading = store.reviewedScriptReading(for: selection) {
+                    Text(reading).font(.subheadline).foregroundStyle(Theme.textSecondary)
+                }
                 if let g = lookup.gloss, !g.pronunciation.isEmpty {
                     PhoneticLine(text: g.pronunciation)
                 }
@@ -1242,7 +1308,7 @@ struct GlossSheet: View {
                 Text(g.translation).font(.headline).foregroundStyle(Theme.text)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            GlossRichDetail(gloss: g, accent: Theme.primary, onTermTap: selection == nil ? { path.append(WordRoute(term: $0, context: "")) } : nil)
+            GlossRichDetail(gloss: g, accent: Theme.primary, onTermTap: termTapAction)
             if let reviewedGloss = currentReviewedGloss,
                !reviewedGloss.sense.examples.isEmpty {
                 DisclosureGroup("Reviewed examples") {

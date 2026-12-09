@@ -73,7 +73,7 @@ nonisolated struct PlacementRandom: RandomNumberGenerator {
 // MARK: - Result
 
 /// The identity of an immutable, currently eligible placement pack.
-nonisolated struct PlacementPackIdentity: Hashable, Sendable {
+nonisolated struct PlacementPackIdentity: Codable, Hashable, Sendable {
     let languageCode: String
     let variety: String
     let revision: String

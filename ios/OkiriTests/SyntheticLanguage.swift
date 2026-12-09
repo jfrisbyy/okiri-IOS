@@ -39,7 +39,15 @@ extension TargetLanguageConfig {
             supportByLevel: [.A1: SupportDefault(subtitles: .dual, playbackSpeed: 0.8),
                              .B2: SupportDefault(subtitles: .target, playbackSpeed: 1.0)],
             coverageWindows: nil,
-            capabilities: capabilities
+            capabilities: capabilities,
+            profile: TargetLanguageProfile(
+                code: code, displayName: "Synthetic", configVersion: "fixture-config-v1",
+                packVersion: "fixture-pack-v1", provenance: .synthetic, textLanguageTag: code,
+                rightToLeft: false, analyzerID: nil, capabilities: capabilities,
+                surfaces: Dictionary(uniqueKeysWithValues: TargetSurface.activationRequirements.map {
+                    ($0.rawValue, SurfaceEvidence(status: .ready, reason: "Synthetic test stub"))
+                })
+            )
         )
     }
 

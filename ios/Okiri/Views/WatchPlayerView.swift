@@ -58,6 +58,7 @@ struct WatchPlayerView: View {
     /// Headwords saved from this video, under `AppStore.captureKey`.
     @State private var savedWords: Set<String> = []
     @State private var selectedWord: SelectedWord? = nil
+    @State private var reviewedSelectionTask: Task<Void, Never>? = nil
     @State private var speedIndex = Tuning.watchDefaultSpeedIndex
     @State private var userScrolling = false
     @State private var showFollowPill = false
@@ -142,22 +143,47 @@ struct WatchPlayerView: View {
         }
     }
 
+    private var scriptRoute: ReviewedScriptRoute? {
+        contextualItemID.map { .watch(itemID: $0, assetID: video.videoId) }
+    }
+
+    private var scriptSurface: ReviewedScriptSurface? {
+        guard let scriptRoute, let current = store.reviewedScriptSurface(for: scriptRoute),
+              current.locator == video.reviewedScriptLocator else { return nil }
+        return current
+    }
+
+    private var managesReviewTrack: Bool {
+        guard let scriptRoute else { return false }
+        if scriptSurface != nil { return true }
+        return store.reviewedScriptSurface(for: scriptRoute) == nil && store.managesReviewedScriptRoute(scriptRoute)
+    }
+
     private var transcriptLoadKey: WatchTranscriptLoadKey {
         WatchTranscriptLoadKey(attempt: attempt, language: store.currentTargetLanguage.code,
                                itemID: contextualItemID, reviewedSource: contextualSource,
-                               reviewedTranscript: reviewedTranscript, reviewedDisplayTrack: reviewedDisplayTrack)
+                               reviewedTranscript: reviewedTranscript,
+                               reviewedDisplayTrack: managesReviewTrack ? scriptSurface?.captionTrack : reviewedDisplayTrack,
+                               reviewedOnly: managesReviewTrack)
     }
 
     private var allowsLegacyTranscriptLookup: Bool {
-        contextualSource == nil && reviewedTranscript == nil && reviewedDisplayTrack == nil
+        store.currentTargetLanguage.code == "fr" && video.reviewedScriptLocator == nil && !managesReviewTrack &&
+            contextualSource == nil && reviewedTranscript == nil && reviewedDisplayTrack == nil
     }
 
-    private var segments: [TranscriptSegment] { transcript.segments }
+    private var segments: [TranscriptSegment] {
+        if managesReviewTrack && loadRunFor != transcriptLoadKey { return [] }
+        return transcript.segments
+    }
 
     private var selectableTranscript: ContextualCaptureSource? {
-        guard reviewedDisplayTrack == nil, let contextualSource, let contextualItemID,
-              contextualSource.scope == .personal, controller.isReady, controller.failure == nil else { return nil }
-        return TranscriptCapture.matchingSource(contextualSource, itemID: contextualItemID,
+        guard let contextualItemID, controller.isReady, controller.failure == nil else { return nil }
+        let source = managesReviewTrack ? store.reviewedScriptPackVersion.flatMap {
+            scriptSurface?.selectionSource(activeTarget: store.currentTargetLanguage.code, activePack: $0)
+        } : (reviewedDisplayTrack == nil ? contextualSource : nil)
+        guard let source, source.scope == .personal else { return nil }
+        return TranscriptCapture.matchingSource(source, itemID: contextualItemID,
                                                targetLanguageCode: store.currentTargetLanguage.code,
                                                segments: segments, origin: transcript.origin)
     }
@@ -261,7 +287,14 @@ struct WatchPlayerView: View {
         .background { Theme.background.ignoresSafeArea() }
         .ignoresSafeArea(edges: .bottom)
         .task(id: transcriptLoadKey) { await loadTranscript() }
+        .task(id: scriptSurface?.id) {
+            if scriptSurface != nil, let scriptRoute {
+                await store.loadReviewedScriptSurface(for: scriptRoute)
+            }
+        }
+        .onDisappear { reviewedSelectionTask?.cancel() }
         .onChange(of: transcriptLoadKey) { _, _ in
+            reviewedSelectionTask?.cancel()
             if selectedWord?.selection != nil { selectedWord = nil }
         }
         .onChange(of: selectableTranscript) { _, current in
@@ -751,9 +784,11 @@ struct WatchPlayerView: View {
         transcript = .loading
         activeIndex = -1
         let result: TranscriptResult
-        if let reviewedDisplayTrack {
-            result = TranscriptCapture.approvedDisplayTranscript(reviewedDisplayTrack, itemID: contextualItemID,
+        if let track = request.reviewedDisplayTrack {
+            result = TranscriptCapture.approvedDisplayTranscript(track, itemID: contextualItemID,
                                                                  targetLanguageCode: request.language)
+        } else if request.reviewedOnly {
+            result = .noCaptions
         } else if let reviewedTranscript {
             result = TranscriptCapture.approvedWatchTranscript(reviewedTranscript, source: contextualSource,
                                                                itemID: contextualItemID,
@@ -767,6 +802,12 @@ struct WatchPlayerView: View {
         switch result {
         case .segments(let lines, let language, let origin):
             guard !lines.isEmpty else { transcript = .noCaptions; return }
+            if scriptSurface == nil, let contextualItemID, let locator = video.reviewedScriptLocator,
+               let surface = locator.watchSurface(itemID: contextualItemID, asset: video.videoId, segments: lines,
+                                                  origin: origin, access: store.personalLibraryAccess) {
+                store.setReviewedScriptSurface(surface, for: surface.route)
+                loadRunFor = transcriptLoadKey
+            }
             switch language {
             case .target:
                 transcript = .loaded(lines, coverage: .french, origin: origin)
@@ -830,6 +871,20 @@ struct WatchPlayerView: View {
     }
 
     private func openSelection(_ selection: ContextualCaptureSelection) {
+        reviewedSelectionTask?.cancel()
+        if let route = selection.reviewedRoute, let cue = selection.spans.first?.reviewedReference,
+           store.reviewedScriptSurface(for: route)?.locator != nil {
+            reviewedSelectionTask = Task { @MainActor in
+                let current = await store.loadReviewedScriptSurface(for: route, onlyCue: cue)
+                guard current, !Task.isCancelled else { return }
+                showSelection(selection)
+            }
+        } else {
+            showSelection(selection)
+        }
+    }
+
+    private func showSelection(_ selection: ContextualCaptureSelection) {
         guard selectableTranscript?.validates(selection) == true else { return }
         if controller.isPlaying { controller.pause() }
         Haptics.select()
@@ -1336,6 +1391,12 @@ struct WordCaptureSheet: View {
     }
     @State private var attempt = 0
     @State private var path: [WordRoute] = []
+    /// Term links push a word page only for a plain lookup, never for a reviewed
+    /// selection (no closure ternary in the view: it crashes Xcode's type checker).
+    private var termTapAction: ((String) -> Void)? {
+        guard selection == nil else { return nil }
+        return { term in path.append(WordRoute(term: term, context: "")) }
+    }
 
     /// Saved under the word's own key, or under an article form the deck holds
     /// with the same meaning: "eau" is the deck's "l'eau" — the read-10-5 rule,
@@ -1401,6 +1462,9 @@ struct WordCaptureSheet: View {
                         }
                     }
                     Spacer()
+                    if let selection, let reading = store.reviewedScriptReading(for: selection) {
+                        Text(reading).font(.subheadline).foregroundStyle(Theme.textSecondary)
+                    }
                     if selection == nil {
                         HStack(spacing: 8) {
                             GlassCircleButton(systemImage: "tortoise.fill", accessibilityLabel: "Listen slowly") {
@@ -1432,9 +1496,7 @@ struct WordCaptureSheet: View {
                 case .loading:
                     LookupLoadingView(accent: accent)
                 case .loaded(let g):
-                    GlossRichDetail(gloss: g, accent: accent, onTermTap: selection == nil ? { term in
-                        path.append(WordRoute(term: term, context: ""))
-                    } : nil)
+                    GlossRichDetail(gloss: g, accent: accent, onTermTap: termTapAction)
                     if let reviewedGloss = currentReviewedGloss {
                         if !reviewedGloss.sense.examples.isEmpty {
                             DisclosureGroup("Reviewed examples") {

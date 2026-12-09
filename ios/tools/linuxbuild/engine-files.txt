@@ -73,6 +73,8 @@ Services/ProfileSummary.swift
 Services/ReadingLevelEstimator.swift
 Services/ScenariosService.swift
 Services/SceneJudge.swift
+Services/ScriptReadingAid.swift
+Services/ReviewedScriptSurface.swift
 Services/SelectionLog.swift
 Services/SentenceExtractor.swift
 Services/ShadowingScorer.swift
@@ -91,6 +93,9 @@ State/AppStore.swift
 State/WorkspaceNavigation.swift
 Models/FeedWireV2.swift            # FE-0 feed contract (wire types)
 Models/TargetLanguageConfig.swift  # FE-21 language plumbing
+Models/SourceTextSpan.swift
+Models/ReviewedSourceAnalysis.swift
+Models/TargetLanguageAdmission.swift
 Models/LanguageKeyed.swift         # FE-21 language-keyed stores
 Services/Telemetry.swift           # FE-2 device telemetry (queue, privacy allowlist, impressions)
 Services/TelemetryTransport.swift  # FE-2 the events Edge Function call
@@ -213,5 +218,10 @@ State/WorkspaceContext.swift
 Services/WorkspaceScopeClient.swift
 Services/FeedClassroomClient.swift
 Services/ClassroomSocialClient.swift
-Models/SourceTextSpan.swift
-Services/ScriptReadingAid.swift
+Services/ContinuousPlacementEstimator.swift
+Services/ContinuousPlacementStore.swift
+Services/StrokeTracing.swift          # optional offline stroke tracing and median asset adapter
+Services/ScriptTeachingModels.swift
+Services/ScriptTeachingEngine.swift
+Services/ScriptTeachingProgress.swift
+Services/ScriptTeachingPresentation.swift  # Feed/Learn session; its AVFoundation cue player (ScriptTeachingAudioPlayer.swift) stays out

@@ -106,6 +106,20 @@ struct LessonLibraryTests {
 
     // MARK: - Cards
 
+    /// Prompt v2 (session 6): a true/false question may come with an empty line; the app shows its own.
+    @Test func aTrueFalseQuestionWithAnEmptyLineGetsTheAppsOwnLine() throws {
+        let item = try fixtureItem(.microLesson)
+        let tf = try #require(item.questions.first { $0.kind == .tf })
+        var raw = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(EncodableQuestion(tf))) as? [String: Any])
+        raw["prompt"] = ""
+        let blank = try JSONDecoder().decode(LibraryQuestion.self, from: JSONSerialization.data(withJSONObject: raw))
+        let micro = try #require(LessonLibraryCards.microItem(blank, item: item))
+        #expect(micro.prompt == "True or false?")
+        #expect(micro.statement == tf.statement)
+        let kept = try #require(LessonLibraryCards.microItem(tf, item: item))
+        #expect(kept.prompt == tf.prompt)
+    }
+
     @Test func aLibraryMicroLessonOpensOnATapItemAndEndsOnTypedRecallWithItsLenientForms() throws {
         let item = try fixtureItem(.microLesson)
         let lesson = try #require(LessonLibraryCards.microLesson(from: item))
@@ -283,7 +297,7 @@ struct LessonLibraryTests {
     func theClientAdoptsGapsCachesByNeedAndRejectsAnItemForAnotherNeed(language: TargetLanguageConfig) async throws {
         let reply = try response(.microLesson, as: language.code)
         let transport = StubLibraryTransport { _ in .response(reply) }
-        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         #expect(s.switchTargetLanguage(to: language.code))
         let client = LessonLibraryClient(store: s, nativeLanguageCode: "en", transport: transport)
         let learner = LessonLibraryRequests.learner(coverageByBand: [0.9], recurringErrors: [], interests: [], seenItemIds: [])
@@ -305,7 +319,7 @@ struct LessonLibraryTests {
     func aPreparedComprehensionCheckIsWhatTheFeedsCheckSourceReturns(language: TargetLanguageConfig) async throws {
         let reply = try response(.comprehensionCheck, as: language.code)
         let transport = StubLibraryTransport { _ in .response(reply) }
-        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         #expect(store.switchTargetLanguage(to: language.code))
         let client = LessonLibraryClient(store: store, nativeLanguageCode: "en", transport: transport)
         var clip = FeedItem(id: "yt:vid00000001", kind: .clip, topic: .music, level: nil, title: "t",
@@ -334,5 +348,17 @@ struct LessonLibraryTests {
         let learner = LessonLibraryRequests.learner(coverageByBand: [], recurringErrors: [], interests: [], seenItemIds: [])
         #expect(await client.fetch(need, learner: learner) == nil)
         #expect(client.lastFailure == .failed(status: 404))
+    }
+}
+
+/// The few question fields a test re-encodes to change one of them.
+private struct EncodableQuestion: Encodable {
+    let id: String, kind: String, promptLanguage: String, prompt: String
+    let statement: String?, correct: Bool?
+    let options: [String], accepted: [String], closeEnough: [String], targets: [String]
+    init(_ q: LibraryQuestion) {
+        id = q.id; kind = q.kind.rawValue; promptLanguage = q.promptLanguage.rawValue; prompt = q.prompt
+        statement = q.statement; correct = q.correct
+        options = q.options; accepted = q.accepted; closeEnough = q.closeEnough; targets = q.targets
     }
 }

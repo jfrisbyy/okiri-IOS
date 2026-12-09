@@ -23,7 +23,7 @@
 // Security (audit H3/H4, 8 December 2026): a guest only reuses saved items (no generation, no source fetch:
 // `no_shared_item` until a signed-in learner or `lesson_starter` has made one); every signed-in learner's
 // generation counts against a daily cap; an outcome needs a signed-in learner and counts once per item.
-// Errors: 400 bad request · 404 { error: "no_shared_item" | "not_found" } · 422 source_unavailable ·
+// Errors: 400 bad request · 404 { error: "no_shared_item" | "not_found" | "pack_not_found" | "unknown_concept" } · 422 source_unavailable ·
 //         429 { error: "user_cap" | "global_cap" } · 503 budget · 502 generation_failed.
 //
 // Secrets: OPENROUTER_API_KEY; SUPADATA_API_KEY (optional, clip comprehension checks).
@@ -40,6 +40,7 @@ import { SupabaseEntitlements } from "../_shared/originals_store.ts";
 import { effectiveTier } from "../_shared/entitlements.ts";
 import { trackPage } from "../_shared/core_packs.ts";
 import { packedStarterConcepts } from "../_shared/target_pack.ts";
+import { handleReviewedScriptLesson } from "../_shared/lesson_reviewed_script.ts";
 
 function isLessonTarget(language: string): boolean {
   const concepts = packedStarterConcepts(language);
@@ -56,6 +57,7 @@ function answer(outcome: GetOutcome, requestId: string): Response {
   switch (outcome.error) {
     case "no_shared_item":
     case "pack_not_found": return json({ error: outcome.error }, 404);
+    case "unknown_concept": return json({ error: outcome.error }, 404);
     case "source_unavailable": return json({ error: outcome.error }, 422);
     case "user_cap":
     case "global_cap": return json({ error: outcome.error }, 429, { "retry-after": "3600" });
@@ -78,6 +80,8 @@ Deno.serve(async (req) => {
   } catch {
     return json({ error: "body must be JSON" }, 400);
   }
+  const reviewedScript = handleReviewedScriptLesson(body, Date.now());
+  if (reviewedScript) return json(reviewedScript.body, reviewedScript.status, { "Cache-Control": "private, no-store" });
   const parsed = parseRequest(body, isLessonTarget, isNativeLanguage);
   if (!parsed.ok) return json({ error: parsed.error }, 400);
   const r = parsed.value;

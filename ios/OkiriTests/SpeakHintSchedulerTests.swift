@@ -142,9 +142,9 @@ struct SpeakHintSchedulerTests {
     }
 
     private func until(_ predicate: () -> Bool) async throws {
-        let clock = ContinuousClock()
-        let deadline = clock.now.advanced(by: .seconds(30))
-        while !predicate() && clock.now < deadline { await Task.yield() }
+        // Counted, not timed: every pass needs the main actor, so a loaded full run (long main-actor
+        // simulations in other suites) slows the loop down instead of exhausting a wall-clock deadline.
+        for _ in 0..<4000 where !predicate() { try await Task.sleep(for: .milliseconds(1)) }
         try #require(predicate())
     }
 

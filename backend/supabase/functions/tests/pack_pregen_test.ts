@@ -38,7 +38,7 @@ Deno.test("pack pregen: the first packs are generated once for everyone, then a 
     const packId = corePackId(language, [101, 102, 103, 104]);
     assertEquals(await getItem(h.deps, guest(language, packId), { tier: "guest", userId: null }), { ok: false, error: "no_shared_item" });
     const stats = await runPackPregen(h.deps, { language, bands: [1, 2] }, () => 100_000);
-    assertEquals(stats, { packs: 2, present: 0, generated: 1, failed: 1, stopped: "done" }, language);
+    assertEquals(stats, { packs: 2, present: 0, generated: 1, failed: 1, failedByReason: { rules: 1 }, stopped: "done" }, language);
     const got = await getItem(h.deps, guest(language, packId), { tier: "guest", userId: null });
     assert(got.ok && got.reused && got.item.packId === packId && !got.item.personal, `${language}: the guest path finds the pack`);
     const calls = h.stub.calls.length;

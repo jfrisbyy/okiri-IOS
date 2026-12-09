@@ -1,5 +1,7 @@
 # Romanian (`ro`): launch readiness brief
 
+> **Update, 9 December 2026 (session 7):** this language passed the curriculum gate of `docs/languages/STANDARD.md`. The current map, notes, phonology, frequency plan and review log are `docs/curriculum/ro.md`, `notes/ro.md`, `phonology/ro.md`, `frequency/ro.md` and `reviews/ro.md`; where this brief disagrees with them (concept counts, the frequency source, comma or variety rules), those files win. Status per check: `docs/languages/acceptance-report.md`.
+
 **Status:** for owner review, 8 December 2026. Documents only; nothing here changes code.
 The concept map is `docs/curriculum/ro.md` (201 concepts, A1–C2, passes `validate.py`).
 

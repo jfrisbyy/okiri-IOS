@@ -159,7 +159,7 @@ struct EntitlementResolverTests {
     func theStoreReadsTheServerRowAndTheFeedClaimsIt(_ language: TargetLanguageConfig) async throws {
         let scratch = ScratchDefaults()
         scratch.defaults.set(try JSONEncoder().encode(LearnerLanguages(active: language.code)), forKey: AppStore.learnerLanguagesKey)
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         #expect(store.entitlement.isGuest && store.feedEntitlement == .guest, "a guest claims guest")
 
         store.beginSession(userId: "u1")

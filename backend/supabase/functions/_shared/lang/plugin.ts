@@ -28,7 +28,52 @@ export interface LanguagePlugin {
    * context preference. Rules only — the words themselves come from the lexicon.
    */
   lexical?: LexicalRules;
+  /** Optional source analysis. Lexical tokens do not supply source ranges. */
+  segmentSource?(cue: SourceTextCue): SourceSegmentation | undefined | Promise<SourceSegmentation | undefined>;
 }
+
+/** Identifies an immutable cue text revision within a target and item. */
+export interface SourceTextReference {
+  readonly targetLanguage: string;
+  readonly itemId: string;
+  readonly cueId: string;
+  readonly textRevision: string;
+  /** Language of the exact display text, including when it differs from the target. */
+  readonly sourceLanguage: string;
+}
+
+export interface SourceTextCue {
+  readonly reference: SourceTextReference;
+  readonly text: string;
+}
+
+/** Nonempty, half-open UTF-16 code-unit bounds in logical order over the exact original text. */
+export interface SourceTextSpan {
+  readonly reference: SourceTextReference;
+  readonly offsetUnit: "utf16";
+  readonly start: number;
+  readonly end: number;
+}
+
+export interface SourceSegment {
+  readonly start: number;
+  readonly end: number;
+  readonly surface: string;
+}
+
+/** A batch of ordered, disjoint linguistic ranges at a single level of analysis. */
+export interface SourceSegmentation {
+  readonly reference: SourceTextReference;
+  readonly offsetUnit: "utf16";
+  /** Versioned identifier of the analyser and its data. */
+  readonly segmenterId: string;
+  readonly granularity: "word" | "morpheme";
+  readonly segments: readonly SourceSegment[];
+}
+
+export type SourceSegmentationResult =
+  | { readonly status: "available"; readonly segmentation: SourceSegmentation }
+  | { readonly status: "unavailable"; readonly reason: "no_segmenter" | "no_segments" | "invalid_segments" | "segmenter_failed" };
 
 /** A language's word-splitting rules for the lemmatiser (FE-5). Classification of closed grammatical classes only. */
 export interface LexicalRules {

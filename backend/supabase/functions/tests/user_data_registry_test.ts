@@ -166,6 +166,12 @@ function covered(c: Column): boolean {
 
   if (Object.hasOwn(SCHOOL_SCOPE, schoolColumn) || SCHOOL_RECORDS.has(schoolColumn)) return true;
   if (schoolColumn === "school.class_export_audit.actor_id") return c.type === "uuid"; // 0052 purge_class_export_audit.
+  // 0044: Kids rows hang off the parent's family. families.user_id cascades from auth.users and delete_user_data's
+  // guarded Kids block deletes the family; consent_records cascade from the family (family_id on delete cascade).
+  if (schoolColumn === "kids.families.user_id") return c.authDeleteCascade === true;
+  if (schoolColumn === "kids.consent_records.user_id") return c.type === "uuid";
+  // 0080: an HQ owner-admin's audit row keeps the bare uuid (no FK) after their account goes; never a learner.
+  if (schoolColumn === "public.hq_audit_log.actor_id") return c.type === "uuid" && !c.authFk;
   if (schoolColumn === "public.classroom_assignments.subject_id") return c.type === "text"; // Content item or concept.
   if (EXPLICIT.includes(`${c.table}.${c.column}`)) return true;
   if (c.table === "school.classroom_join_codes" && (c.column === "issuer_id" || c.column === "learner_id")) {

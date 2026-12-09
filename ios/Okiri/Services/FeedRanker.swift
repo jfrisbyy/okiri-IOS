@@ -188,6 +188,8 @@ nonisolated struct FeedCadence: Hashable, Sendable {
     var recentKinds: [FeedKind] = []
     /// Content cards since the last micro lesson.
     var sinceMicroLesson: Int = 0
+    /// Eligible videos composed since the last script exercise.
+    var videosSinceScriptTeaching: Int = 0
     /// Content cards since the last progress card.
     var sinceProgress: Int = 0
     /// Content cards composed so far (the insert-share cap counts against it).
@@ -289,6 +291,7 @@ nonisolated struct FeedRanker {
                           scenes: [FeedItem] = [],
                           plan: FeedSlotPlan? = nil,
                           follows: FollowShare? = nil,
+                          scriptTeaching: FeedItem? = nil,
                           afterContent: Bool = false) -> FeedComposition {
         let taste = context.taste
         var unique = Set<String>()
@@ -344,6 +347,12 @@ nonisolated struct FeedRanker {
         var quickPool = Self.insertPool(quickChecks, kind: .quickCheck, taste: taste, excluding: excluding, seen: seenIds, seenOrder: seenOrder)
         var speakPool = Self.insertPool(speakPrompts, kind: .speakPrompt, taste: taste, excluding: excluding, seen: seenIds, seenOrder: seenOrder)
         var microPool = Self.insertPool(microLessons, kind: .microLesson, taste: taste, excluding: excluding, seen: seenIds, seenOrder: seenOrder)
+            .filter { $0.scriptTeaching == nil }
+        var scriptCard = scriptTeaching.flatMap { card in
+            card.kind == .microLesson && card.scriptTeaching != nil
+                && card.scriptTeachingScope?.targetCode == context.language.code
+                && taste.allows(card) && !excluding.contains(card.id) ? card : nil
+        }
         var progressPool = Self.insertPool(progress, kind: .progress, taste: taste, excluding: excluding, seen: seenIds, seenOrder: seenOrder)
             .filter { !seenIds.contains($0.id) }
         // Talk and Text scenes share one slot (pass 3), each kind hideable on its own.
@@ -433,6 +442,7 @@ nonisolated struct FeedRanker {
             state.sinceQuickCheck += 1
             state.sinceSpeakPrompt += 1
             state.sinceMicroLesson += 1
+            if item.kind.isVideo, item.video != nil { state.videosSinceScriptTeaching += 1 }
             state.sinceProgress += 1
             state.sinceScene += 1
             state.contentCards += 1
@@ -451,6 +461,14 @@ nonisolated struct FeedRanker {
         func insertAfterContent() {
             guard insertAllowed() else { return }
             if let plan, state.contentCards < plan.firstLearningAfter { return }   // FE-15
+            if let card = scriptCard, state.videosSinceScriptTeaching >= Tuning.feedScriptTeachingEvery {
+                out.append(card)
+                scriptCard = nil
+                state.videosSinceScriptTeaching = 0
+                state.insertCards += 1
+                state.learningCards += 1
+                return
+            }
             if let plan {
                 // FE-12: one learning slot opens whenever the learning cards fall behind
                 // the session mix's share of every card so far; progress cards keep their

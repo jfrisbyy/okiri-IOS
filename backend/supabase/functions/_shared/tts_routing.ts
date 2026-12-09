@@ -24,6 +24,7 @@
 import { CONFIG, MONETIZATION_CONFIG, TTS_ROUTING_CONFIG } from "./config.ts";
 import { budget, capFrom, handleTts, jsonResponse, mapStatus, rateLimit, validateTts } from "./proxy.ts";
 import type { ProxyDeps } from "./proxy.ts";
+import { fetchWithKeys, keyChain } from "./reliability.ts";
 
 export type TtsTier = "shared" | "standard" | "premium";
 
@@ -198,22 +199,26 @@ async function routed(body: Record<string, unknown>, req: Request, deps: TtsRout
     if (over) return over;
   }
 
-  const apiKey = deps.secret("ELEVENLABS_API_KEY")?.trim();
-  if (!apiKey) {
+  const keys = keyChain((n) => deps.secret(n), "ELEVENLABS_API_KEY");
+  if (!keys.length) {
     console.error("missing secret ELEVENLABS_API_KEY");
     return fail(503, "service not configured");
   }
-  let res: Response;
-  try {
-    res = await deps.fetch(`${c.baseUrl}/${r.voice}`, {
-      method: "POST",
-      headers: { "xi-api-key": apiKey, "content-type": "application/json", accept: "audio/mpeg" },
-      body: JSON.stringify(r.upstream),
-      signal: AbortSignal.timeout(c.timeoutMs),
-    });
-  } catch {
-    return fail(504, "upstream unavailable");
-  }
+  const upstreamBody = JSON.stringify(r.upstream);
+  // Reliability layer: ELEVENLABS_API_KEY_STANDBY answers when the primary key is refused or down.
+  const { res } = await fetchWithKeys("elevenlabs", keys, async (k) => {
+    try {
+      return await deps.fetch(`${c.baseUrl}/${r.voice}`, {
+        method: "POST",
+        headers: { "xi-api-key": k, "content-type": "application/json", accept: "audio/mpeg" },
+        body: upstreamBody,
+        signal: AbortSignal.timeout(c.timeoutMs),
+      });
+    } catch {
+      return null;
+    }
+  }, { source: "tts-proxy", now: () => deps.now().getTime() });
+  if (!res) return fail(504, "upstream unavailable");
   if (!res.ok) return fail(mapStatus(res.status), "upstream error");
   const audio = new Uint8Array(await res.arrayBuffer());
   if (audio.byteLength === 0) return fail(502, "empty audio");

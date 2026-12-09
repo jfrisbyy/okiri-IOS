@@ -1,5 +1,7 @@
 # Hungarian (`hu`): launch readiness brief
 
+> **Update, 9 December 2026 (session 7):** this language passed the curriculum gate of `docs/languages/STANDARD.md`. The current map, notes, phonology, frequency plan and review log are `docs/curriculum/hu.md`, `notes/hu.md`, `phonology/hu.md`, `frequency/hu.md` and `reviews/hu.md`; where this brief disagrees with them (concept counts, the frequency source, comma or variety rules), those files win. Status per check: `docs/languages/acceptance-report.md`.
+
 **Status:** for owner review, 8 December 2026. Documents only; nothing here changes code.
 The concept map is `docs/curriculum/hu.md` (217 concepts, A1–C2, passes `validate.py`).
 

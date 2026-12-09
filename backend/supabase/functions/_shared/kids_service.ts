@@ -1,6 +1,6 @@
 import { evaluateKidsEligibility, type KidsEligibilityRequest, type KidsEligibilityScope } from "./kids_eligibility.ts";
 import { type KidsCatalogueStore, readKidsCatalogue } from "./kids_catalogue.ts";
-import { KIDS_OFFLINE_LEASE_MS, type KidsDeviceProgress, type KidsDeviceSnapshot } from "./kids_device.ts";
+import { KIDS_MAX_PLAYBACK_MS, type KidsDeviceProgress, type KidsDeviceSnapshot } from "./kids_device.ts";
 import type { KidsParentControlsService, KidsParentControlsSnapshot } from "./kids_parent_controls.ts";
 
 type KidsChannel = "kids_home" | "kids_class";
@@ -58,6 +58,21 @@ function sameAuthority(previous: KidsChildAuthority, current: KidsChildAuthority
     previous.policyVersion === current.policyVersion;
 }
 
+/**
+ * The parent's toggles are enforced here, in the server gate, not only on the device: at home the news and
+ * guided-talk switches narrow the resolved policy, and missing controls mean the defaults (every toggle off).
+ */
+function effectivePolicy(authority: KidsChildAuthority): KidsEligibilityRequest["policy"] {
+  const { policy } = authority;
+  if (policy.channel !== "kids_home") return policy;
+  const settings = authority.deviceControls?.settings;
+  return {
+    ...policy,
+    newsEnabled: policy.newsEnabled && settings?.news === true,
+    guidedTalkEnabled: policy.guidedTalkEnabled && settings?.guidedTalk === true,
+  };
+}
+
 function eligibleItem(
   item: Parameters<typeof evaluateKidsEligibility>[0],
   authority: KidsChildAuthority,
@@ -66,7 +81,7 @@ function eligibleItem(
 ): boolean {
   const controls = authority.deviceControls;
   if (authority.scope.channel === "kids_home" && controls?.settings.blockedItems?.includes(item.id)) return false;
-  return evaluateKidsEligibility(item, { now, operation, scope: authority.scope, policy: authority.policy, ageBand: authority.ageBand })
+  return evaluateKidsEligibility(item, { now, operation, scope: authority.scope, policy: effectivePolicy(authority), ageBand: authority.ageBand })
     .allowed;
 }
 
@@ -177,7 +192,7 @@ export async function handleKidsRequest(req: Request, deps: KidsServiceDeps): Pr
         !progress || !identifier(progress.id) ||
         typeof progress.localDay !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(progress.localDay) ||
         typeof progress.activeMs !== "number" || !Number.isSafeInteger(progress.activeMs) ||
-        progress.activeMs <= 0 || progress.activeMs > KIDS_OFFLINE_LEASE_MS
+        progress.activeMs <= 0 || progress.activeMs > KIDS_MAX_PLAYBACK_MS
       ) {
         return reply({ code: "invalid_progress" }, 400);
       }
@@ -265,6 +280,14 @@ export async function handleKidsRequest(req: Request, deps: KidsServiceDeps): Pr
     }
     const versions = { version: catalogue.version, safetyVersion: catalogue.safetyVersion };
     if (body.action === "open" || body.action === "assignment") {
+      // The microphone switch is also enforced here: an open that asks for on-device speech needs it on at home.
+      if (body.microphone !== undefined && body.microphone !== "on_device" && body.microphone !== "off") {
+        return reply({ code: "invalid_request" }, 400);
+      }
+      if (
+        body.microphone === "on_device" && authority.scope.channel === "kids_home" &&
+        authority.deviceControls?.settings.microphone !== true
+      ) return reply({ code: "microphone_disabled" }, 403);
       const row = eligible.find(({ item }) => item.id === body.itemId && item.revision === body.revision);
       return row ? reply({ ...versions, row }) : reply({ code: "item_unavailable" }, 404);
     }

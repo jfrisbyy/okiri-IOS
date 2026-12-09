@@ -6,11 +6,8 @@
 //  not placed chooses how Okiri finds their level:
 //  - "Take a placement test": the existing adaptive placement (`AssessmentView`,
 //    first run), shown in place with a way back to this choice;
-//  - "Let Okiri figure it out": the existing declared-beginner placement
-//    (`AppStore.placeAsDeclaredBeginner`); the level then adapts from feed and
-//    lesson answers.
-//  Either one places the learner (`hasCompletedAssessment`), which is what the
-//  root reads to open the app (`AppEntry`).
+//  - "Let Okiri figure it out": enter the app and learn from eligible activity.
+//  The root reads the learner's decision independently of certified placement.
 //
 
 import SwiftUI
@@ -147,6 +144,6 @@ struct PlacementChoiceView: View {
 
     private func figureItOut() {
         Haptics.success()
-        store.placeAsDeclaredBeginner()
+        store.startContinuousPlacement()
     }
 }

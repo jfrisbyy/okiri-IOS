@@ -199,3 +199,19 @@ verify_jwt = false
 # Class social verifies the bearer and live class grant inside the handler.
 [functions.class-social]
 verify_jwt = false
+
+[functions.health_smoke]
+verify_jwt = false
+
+# Okiri HQ (docs/okiri-hq.md): hq-logs verifies the owner's aal2 session and hq_admins row in the handler.
+[functions.hq-logs]
+verify_jwt = false
+
+# Okiri Kids (migration 0044, docs/okiri-kids-v1-build.md §4): parents authorise in code (a signed-in adult's JWT),
+# devices with their own paired token (X-Kids-Device); the gateway's JWT check would refuse the device calls.
+[functions.kids]
+verify_jwt = false
+
+# Family V1 (s08). Fails closed (503) until the Main and Kids stores are wired; the handler checks the adult itself.
+[functions.family]
+verify_jwt = false

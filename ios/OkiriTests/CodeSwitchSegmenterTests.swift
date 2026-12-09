@@ -212,4 +212,77 @@ struct CodeSwitchSegmenterTests {
         let firstEnd = (requests.first?.words.last?.i ?? 0) + 1
         #expect(sentences.contains { $0.last + 1 == firstEnd }, "the cut falls at a sentence end")
     }
+
+    @Test func settledThreeLanguageJournalKeepsTheSwitchAndSuppressesAnOldRevision() async throws {
+        var words = SpeakFixtures.words([
+            ("Hier", .target), ("je", .target), ("suis", .target), ("passé", .target), ("chez", .target),
+            ("Claude", .native), ("euh", .native), ("ferretería", .native), ("pour", .target), ("acheter.", .target),
+            ("I", .native), ("said", .native), ("‘hardware", .native), ("store’", .native),
+            ("puis", .target), ("je", .target), ("rentre.", .target), ("Peut-être", .target), ("après", .target),
+        ])
+        words[18].state = .volatile
+        let sentences = [SpeakWordRange(0, 9), SpeakWordRange(10, 16)]
+        let span = DetectedSpan(range: SpeakWordRange(7, 7), lang: .unsure, said: "ferretería", sourceLanguage: "es")
+        let quote = DetectedSpan(range: SpeakWordRange(10, 13), lang: .unsure, said: "I said ‘hardware store’", aside: true)
+        let options = CodeSwitchSegmenter.Options(tagsAreEvidence: true, fillers: ["euh"], names: ["Claude"],
+                                                  sourceLanguages: ["es"])
+        var detection = IncrementalSpanDetection(sessionId: "synthetic-journal", language: "fr", nativeLanguage: "en",
+                                                 generation: 4, sourceLanguages: ["es"])
+        let initial = try #require(detection.requests(words: words, sentences: sentences, revision: 1, sessionEnded: false).first)
+        #expect(initial.words.map(\.i) == Array(0...16))
+        #expect(detection.requests(words: words, sentences: sentences, revision: 1, sessionEnded: false).isEmpty)
+        let updated = try #require(detection.requests(words: words, sentences: sentences, revision: 2,
+                                                      sessionEnded: false, revisedFrom: 7).first)
+        let old = SpanDetectionResponse(spans: [span], sessionId: initial.sessionId, generation: initial.generation,
+                                        revision: initial.revision, range: initial.range)
+        #expect(!detection.accept(old, for: initial, words: words))
+        #expect(!detection.accept(old, for: updated, words: words))
+        let found = SpanDetectionResponse(spans: [quote, span], sessionId: updated.sessionId, generation: updated.generation,
+                                          revision: updated.revision, range: updated.range)
+        #expect(detection.accept(found, for: updated, words: words))
+        #expect(!detection.accept(found, for: updated, words: words))
+        #expect(detection.requests(words: words, sentences: sentences, revision: 3, sessionEnded: false).isEmpty)
+        #expect(detection.known == [span, quote])
+        #expect(detection.sentThrough == 17)
+
+        let hints = CodeSwitchSegmenter.hintCandidates(words: words, options: options, detected: detection.known)
+        #expect(hints.map(\.range) == [span.range])
+        #expect(hints.map(\.sourceLanguage) == ["es"])
+        let final = await CodeSwitchSegmenter.segment(session: SpeakFixtures.session(words, language: "fr"), options: options,
+                                                      languageID: nil, detector: NoSpanDetector(), known: detection.known,
+                                                      sentThrough: detection.sentThrough)
+        #expect(final.words[7].lang == .unsure && final.words[7].sourceLanguage == "es")
+        #expect(final.words[10...13].allSatisfy { $0.lang == .unsure && $0.sourceLanguage == nil })
+        detection.invalidate()
+        #expect(!detection.accept(found, for: updated, words: words))
+        #expect(detection.known.isEmpty)
+    }
+
+    @Test func scopedDetectionRejectsUnsupportedSourcesAndRangesOutsideItsOwnBatch() throws {
+        let words = SpeakFixtures.words([("ferretería", .target), ("Claude", .target), ("fin", .target)])
+        var detection = IncrementalSpanDetection(sessionId: "synthetic-journal", language: "fr", nativeLanguage: "en",
+                                                 generation: 4, sourceLanguages: ["es", "fr", "en"])
+        let request = try #require(detection.requests(words: words, sentences: [SpeakWordRange(0, 1)],
+                                                      revision: 1, sessionEnded: false).first)
+        #expect(request.sourceLanguages == ["es"])
+        let result = SpanDetectionResponse(spans: [
+            DetectedSpan(range: SpeakWordRange(0, 0), lang: .unsure, said: "ferretería", sourceLanguage: "it"),
+            DetectedSpan(range: SpeakWordRange(0, 0), lang: .unsure, said: "ferreteria", sourceLanguage: "es"),
+            DetectedSpan(range: SpeakWordRange(1, 1), lang: .unsure, said: "Claude", aside: true),
+            DetectedSpan(range: SpeakWordRange(2, 2), lang: .native, said: "fin"),
+        ], sessionId: request.sessionId, generation: request.generation, revision: request.revision, range: request.range)
+        #expect(detection.accept(result, for: request, words: words))
+        #expect(detection.known.map(\.said) == ["Claude"])
+    }
+
+    @Test func anEndedTagCanOfferAHintButDetectorUncertaintyAndQuotesSuppressIt() {
+        let words = SpeakFixtures.words([
+            ("Je", .target), ("vais", .target), ("hardware", .native), ("store", .native), ("demain.", .target),
+            ("Il", .target), ("dit", .target), ("‘hardware", .native), ("store’", .native), ("ici.", .target),
+        ])
+        let options = CodeSwitchSegmenter.Options(tagsAreEvidence: true)
+        #expect(CodeSwitchSegmenter.hintCandidates(words: words, options: options).map(\.range) == [SpeakWordRange(2, 3)])
+        let uncertain = DetectedSpan(range: SpeakWordRange(2, 3), lang: .unsure, said: "hardware store")
+        #expect(CodeSwitchSegmenter.hintCandidates(words: words, options: options, detected: [uncertain]).isEmpty)
+    }
 }

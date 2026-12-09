@@ -24,7 +24,8 @@ import Foundation
 // MARK: - Words and ranges
 
 /// Which language a transcript word is in: the target language, the learner's
-/// own language, or not decided (a one-word island, a loanword, an accented word).
+/// own language, or unclassified relative to that pair. An optional source language
+/// on an unclassified word or span identifies a supported third language.
 nonisolated enum SpokenLanguageTag: String, Codable, Hashable, Sendable {
     case target = "t"
     case native = "n"
@@ -65,7 +66,7 @@ nonisolated struct SpeakWordRange: Codable, Hashable, Sendable {
         var c = try decoder.unkeyedContainer()
         let a = try c.decode(Int.self)
         let b = try c.decode(Int.self)
-        guard a >= 0, b >= a else {
+        guard a >= 0, b >= a, c.isAtEnd else {
             throw DecodingError.dataCorruptedError(in: c, debugDescription: "a word range is [first, last] with 0 ≤ first ≤ last")
         }
         self.init(a, b)
@@ -90,9 +91,10 @@ nonisolated struct SpokenWord: Codable, Hashable, Sendable {
     var confidence: Double?
     var lang: SpokenLanguageTag
     var state: SpokenWordState
+    var sourceLanguage: String?
 
     init(index: Int, text: String, start: Double, end: Double, confidence: Double?,
-         lang: SpokenLanguageTag, state: SpokenWordState = .final) {
+         lang: SpokenLanguageTag, state: SpokenWordState = .final, sourceLanguage: String? = nil) {
         self.index = index
         self.text = text
         self.start = start
@@ -100,10 +102,11 @@ nonisolated struct SpokenWord: Codable, Hashable, Sendable {
         self.confidence = confidence
         self.lang = lang
         self.state = state
+        self.sourceLanguage = sourceLanguage
     }
 
     private enum CodingKeys: String, CodingKey {
-        case index = "i", text = "w", start = "s", end = "e", confidence = "c", lang = "l", state = "st"
+        case index = "i", text = "w", start = "s", end = "e", confidence = "c", lang = "l", state = "st", sourceLanguage
     }
 
     init(from decoder: Decoder) throws {
@@ -115,6 +118,7 @@ nonisolated struct SpokenWord: Codable, Hashable, Sendable {
         confidence = try c.decodeIfPresent(Double.self, forKey: .confidence)
         lang = try c.decode(SpokenLanguageTag.self, forKey: .lang)
         state = try c.decodeIfPresent(SpokenWordState.self, forKey: .state) ?? .final
+        sourceLanguage = try c.decodeIfPresent(String.self, forKey: .sourceLanguage)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -126,6 +130,7 @@ nonisolated struct SpokenWord: Codable, Hashable, Sendable {
         try c.encode(confidence, forKey: .confidence)
         try c.encode(lang, forKey: .lang)
         try c.encode(state, forKey: .state)
+        try c.encodeIfPresent(sourceLanguage, forKey: .sourceLanguage)
     }
 }
 
@@ -142,9 +147,10 @@ nonisolated struct CodeSwitchSpan: Codable, Hashable, Sendable {
     /// A short native run that may be a loanword: the assist call checks the target
     /// lexicon before anything is shown (§1.5 rule 3).
     var checkTarget: Bool
+    var sourceLanguage: String? = nil
 
     private enum CodingKeys: String, CodingKey {
-        case lang = "l", range = "at", start = "s", end = "e", ended, checkTarget
+        case lang = "l", range = "at", start = "s", end = "e", ended, checkTarget, sourceLanguage
     }
 }
 
@@ -371,6 +377,10 @@ nonisolated struct SpanDetectionRequest: Codable, Hashable, Sendable {
     let language: String
     let nativeLanguage: String
     let words: [SpanDetectionWord]
+    var generation: Int? = nil
+    var revision: Int? = nil
+    var range: SpeakWordRange? = nil
+    var sourceLanguages: [String]? = nil
 }
 
 /// A span the model marked, by word index, with an echo of the words it covers.
@@ -380,14 +390,20 @@ nonisolated struct DetectedSpan: Codable, Hashable, Sendable {
     let said: String
     /// Talk about the language itself ("how do you say…"): kept inside the run.
     let meta: Bool
+    let sourceLanguage: String?
+    /// A name, filler, or quotation that should not generate a hint.
+    let aside: Bool
 
-    private enum CodingKeys: String, CodingKey { case range = "at", lang = "l", said, meta }
+    private enum CodingKeys: String, CodingKey { case range = "at", lang = "l", said, meta, sourceLanguage, aside }
 
-    init(range: SpeakWordRange, lang: SpokenLanguageTag, said: String, meta: Bool = false) {
+    init(range: SpeakWordRange, lang: SpokenLanguageTag, said: String, meta: Bool = false,
+         sourceLanguage: String? = nil, aside: Bool = false) {
         self.range = range
         self.lang = lang
         self.said = said
         self.meta = meta
+        self.sourceLanguage = sourceLanguage
+        self.aside = aside
     }
 
     init(from decoder: Decoder) throws {
@@ -396,12 +412,28 @@ nonisolated struct DetectedSpan: Codable, Hashable, Sendable {
         lang = try c.decode(SpokenLanguageTag.self, forKey: .lang)
         said = try c.decode(String.self, forKey: .said)
         meta = try c.decodeIfPresent(Bool.self, forKey: .meta) ?? false
+        sourceLanguage = try c.decodeIfPresent(String.self, forKey: .sourceLanguage)
+        aside = try c.decodeIfPresent(Bool.self, forKey: .aside) ?? false
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(range, forKey: .range)
+        try c.encode(lang, forKey: .lang)
+        try c.encode(said, forKey: .said)
+        try c.encode(meta, forKey: .meta)
+        try c.encodeIfPresent(sourceLanguage, forKey: .sourceLanguage)
+        if aside { try c.encode(aside, forKey: .aside) }
     }
 }
 
 nonisolated struct SpanDetectionResponse: Codable, Hashable, Sendable {
     var v: Int = SpeakSession.contractVersion
     let spans: [DetectedSpan]
+    var sessionId: String? = nil
+    var generation: Int? = nil
+    var revision: Int? = nil
+    var range: SpeakWordRange? = nil
 }
 
 // MARK: - The analysis (speak-analyze, §2.2)
@@ -567,6 +599,7 @@ nonisolated struct SpeakAnalysisRequest: Codable, Hashable, Sendable {
         let w: String
         let l: SpokenLanguageTag
         let c: Double?
+        var sourceLanguage: String? = nil
     }
     nonisolated struct ConceptRef: Codable, Hashable, Sendable {
         let id: String

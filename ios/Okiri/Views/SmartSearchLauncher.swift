@@ -22,6 +22,8 @@ enum SmartSearchChrome {
     static let iconSize: CGFloat = 46
     /// The field's corner (a capsule at the icon's height).
     static let fieldHeight: CGFloat = 46
+    /// The plain glyph on the native kit's home toolbar.
+    static let plainGlyph: CGFloat = 22
 }
 
 /// The glass search icon. Presents the search screen over whatever holds it.
@@ -31,14 +33,12 @@ struct SmartSearchTopButton: View {
     var sourcePageSources: (any SourcePageSources)? = nil
     var historyStore = SearchHistoryStore()
     var account: (() -> SmartSearchModel.Account)? = nil
+    /// Native kit: the home toolbar's plain white glyph over the post, instead of the glass circle.
+    var plain = false
     @Environment(AppStore.self) private var store
 
     var body: some View {
-        GlassCircleButton(systemImage: "magnifyingglass", accessibilityLabel: "Search",
-                          size: SmartSearchChrome.iconSize) {
-            Haptics.tap()
-            SmartSearchPresentation.set($isOpen, true)
-        }
+        launcher
         .accessibilityHint("Search videos, web pages, news, lessons and your Library")
         .fullScreenCover(isPresented: $isOpen) {
             SmartSearchView(onClosed: { SmartSearchPresentation.set($isOpen, false) },
@@ -47,6 +47,31 @@ struct SmartSearchTopButton: View {
                 .environment(store)
                 .presentationBackground(.clear)
         }
+    }
+
+    @ViewBuilder
+    private var launcher: some View {
+        if plain {
+            Button(action: open) {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: SmartSearchChrome.plainGlyph, weight: .regular))
+                    .foregroundStyle(.white)
+                    .shadow(color: Color(hex: "162B22").opacity(0.5), radius: 4, y: 1)
+                    .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Search")
+            .accessibilityIdentifier("Search")
+        } else {
+            GlassCircleButton(systemImage: "magnifyingglass", accessibilityLabel: "Search",
+                              size: SmartSearchChrome.iconSize, action: open)
+        }
+    }
+
+    private func open() {
+        Haptics.tap()
+        SmartSearchPresentation.set($isOpen, true)
     }
 }
 

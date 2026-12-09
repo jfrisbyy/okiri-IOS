@@ -55,6 +55,10 @@ struct FeedCardActions {
     var onOpenSource: ((SourceRef) -> Void)? = nil
     var openTalk: (FeedItem) -> Void = { _ in }
     var advanceAfterPractice: (FeedItem) -> Void = { _ in }
+    /// Native kit: "Show again later" on a post (the request toggles).
+    var showAgain: (FeedItem) -> Void = { _ in }
+    /// Whether the post is asked for again; nil where it cannot be asked for (no personal scope).
+    var showAgainState: (FeedItem) -> Bool? = { _ in nil }
 }
 
 /// Room the chrome takes on every page, so card content never sits under it.
@@ -68,11 +72,9 @@ struct FeedChromeInsets {
 }
 
 private enum Layout {
-    static let railButton: CGFloat = 48
-    static let railSpacing: CGFloat = 14
-    /// Trailing room text keeps clear of the rail.
-    static let railClearance: CGFloat = 76
-    static let chromeSpacing: CGFloat = 14
+    /// Trailing room a card's own text keeps clear of the post's actions.
+    static let railClearance: CGFloat = 52
+    static let chromeSpacing: CGFloat = 10
     static let subtitleSize: CGFloat = 21
     static let subtitleWordSpacing: CGFloat = 5
     static let subtitleLineSpacing: CGFloat = 4
@@ -81,8 +83,12 @@ private enum Layout {
     static let burstMilliseconds: Int = 650
     static let pausedGlyph: CGFloat = 76
     static let embedRadius: CGFloat = 22
-    static let backdropBlur: CGFloat = 36
+    static let backdropBlur: CGFloat = KitMetrics.wideBlur
     static let backdropDim: Double = 0.55
+    /// A wide post: its band under the frame and the expand glyph on the frame.
+    static let wideBandTop: CGFloat = 14
+    static let wideLinkSize: CGFloat = 13
+    static let wideExpandGlyph: CGFloat = 19
     static let progressHeight: CGFloat = 3
     static let micSize: CGFloat = 84
     static let optionHeight: CGFloat = 56
@@ -158,6 +164,7 @@ struct FeedCardPage: View {
                          preparation: model.preparationState(for: item), insets: insets,
                          onSingleTap: actions.togglePause, onDoubleTap: doubleTap,
                          onOpenFull: { actions.openFullVideo(item) },
+                         onDetails: { actions.showDetails(item) },
                          onPlaybackChange: actions.playbackChanged, onTimeSample: timeSample)
         case .news:
             FeedNewsCard(item: item, context: context, insets: insets, onDoubleTap: doubleTap,
@@ -209,17 +216,15 @@ struct FeedCardPage: View {
         }
     }
 
-    /// Soft dark gradients so the top bar and the chrome read over any frame.
+    /// The kit's caption scrim, only where a picture fills the page under the caption (a Short). A wide
+    /// post, an article and a practice card bring their own ground; the toolbar draws its own scrim.
+    @ViewBuilder
     private var scrims: some View {
-        VStack(spacing: 0) {
-            LinearGradient(colors: [Color.black.opacity(0.55), .clear], startPoint: .top, endPoint: .bottom)
-                .frame(height: Layout.scrimHeight)
-            Spacer(minLength: 0)
-            LinearGradient(colors: [.clear, Color.black.opacity(0.6)], startPoint: .top, endPoint: .bottom)
-                .frame(height: Layout.scrimHeight + insets.safeBottom)
+        if item.kind == .short {
+            Theme.kitCaptionScrim
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
         }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
     }
 
     private var heartBurst: some View {
@@ -248,64 +253,44 @@ struct FeedCardPage: View {
     private var chrome: some View {
         VStack(spacing: Layout.chromeSpacing) {
             Spacer(minLength: 0)
-            HStack {
-                Spacer(minLength: 0)
-                FeedActionRail(
-                    isLiked: model.isLiked(item),
-                    isSaved: model.isSaved(item),
-                    allowsSave: FeedChromeRules.allowsSave(item.kind) && model.canSaveCurrentMaterial(item),
-                    onLike: { actions.toggleLike(item) },
-                    onSave: { actions.toggleSave(item) },
-                    onMore: { actions.showDetails(item) }
-                )
-            }
             if item.kind.isVideo, presentation.okiriSubtitles == .overlay, let controller {   // FE-19 kill switch
                 FeedSubtitleView(item: item, model: model, controller: controller, savedKeys: savedKeys,
                                  onWord: { word, line in actions.lookUpWord(item, word, line) })
+                    .padding(.horizontal, Space.lg)
             }
             if let label = ReverseVideo.subtitlesLabel(for: item) {   // wave 5: reverse videos
                 FeedAISubtitlesLabel(text: label)
+                    .padding(.horizontal, Space.lg)
             }
-            HStack(spacing: Space.sm) {
-                creatorSlot
-                // FE-8 "Music", task #35 "By Okiri", wave 5 a reverse video's "EN → FR" (FeedCardChrome.badges).
-                ForEach(FeedCardChrome.badges(for: item, nativeCode: context.nativeCode, targetCode: context.targetCode),
-                        id: \.self) { badge in
-                    FeedBadgeChip(badge: badge, context: context)
-                }
-                Spacer(minLength: 0)
-                if item.kind.isVideo, presentation.sayIt, let controller {   // FE-19: speech switch
+            if item.kind.isVideo, presentation.sayIt, let controller {   // FE-19: speech switch
+                HStack {
+                    Spacer(minLength: 0)
                     FeedSayItButton(item: item, model: model, controller: controller,
                                     onSay: { line in actions.sayLine(item, line) })
                 }
+                .padding(.horizontal, Space.lg)
             }
-            if FeedCardChrome.showsTitleLine(for: item) {
-                Text(item.title)
-                    .scaledFont(15, weight: .semibold)
-                    .foregroundStyle(.white.opacity(0.92))
-                    .lineLimit(Tuning.feedCardShortTitleLines)
-                    .shadow(color: .black.opacity(0.6), radius: 4, y: 1)
+            if !badgeLabels.isEmpty {
+                // FE-8 "Music", task #35 "By Okiri", wave 5 a reverse video's "EN → FR" (FeedCardChrome.badges).
+                FeedPostKicker(parts: badgeLabels)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.trailing, Layout.railClearance)
-                    .accessibilityLabel("Title: \(item.title)")
+                    .padding(.leading, KitMetrics.deckLeading)
             }
+            // The kit's deck: the caption, the creator's byline with Follow, bookmark and Show again.
+            FeedPostDeck(item: item, model: model, actions: actions, title: deckTitle)
         }
-        .padding(.horizontal, Space.lg)
         .padding(.top, insets.top)
-        .padding(.bottom, insets.safeBottom + Space.md)
+        .padding(.bottom, insets.safeBottom + KitMetrics.deckBottom)
     }
 
-    /// The creator slot of the chrome row (`FeedCardChrome.creatorSlot`).
-    @ViewBuilder
-    private var creatorSlot: some View {
-        switch FeedCardChrome.creatorSlot(for: item) {
-        case .creatorRow:
-            FeedCreatorRowView(line: FeedCreatorLine.of(item), family: FeedCardFamily.of(item), onTap: openCreator)
-        case .detailsPill:
-            FeedSourcePill(source: item.source, onTap: { actions.showDetails(item) })
-        case .hidden:
-            EmptyView()
-        }
+    /// A Short carries its title in the deck; every other post prints its own headline.
+    private var deckTitle: String? {
+        FeedCardChrome.showsTitleLine(for: item) ? item.title : nil
+    }
+
+    private var badgeLabels: [String] {
+        FeedCardChrome.badges(for: item, nativeCode: context.nativeCode, targetCode: context.targetCode)
+            .map { $0.label }
     }
 
     // MARK: Events
@@ -423,7 +408,7 @@ struct FeedPosterFade: ViewModifier {   // FE-19: shared with StoreModeVideoPage
 /// there is none.
 struct FeedRemoteImage: View {
     let urlString: String?
-    var tint: Color = Theme.primary
+    var tint: Color = Theme.kitMoss
 
     var body: some View {
         if let url = urlString.flatMap({ URL(string: $0) }) {
@@ -438,7 +423,7 @@ struct FeedRemoteImage: View {
     }
 
     private var gradient: some View {
-        LinearGradient(colors: [tint.opacity(0.85), Theme.background], startPoint: .topLeading, endPoint: .bottomTrailing)
+        LinearGradient(colors: [tint.opacity(0.85), Theme.kitFeedGround], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 }
 
@@ -500,8 +485,9 @@ struct FeedShortCard: View {
 
 // MARK: - Clip
 
-/// A window of a long video: 16:9 over its blurred thumbnail, playing only the
-/// chosen window, with "Full episode · N min".
+/// A window of a long video, as the kit's wide post: the whole 16:9 frame edge to edge over a soft
+/// extension of its own artwork, the title and "Full episode" in a band under it, playing only the
+/// chosen window. The page is a little shorter than the screen so the next post shows beneath.
 struct FeedClipCard: View {
     let item: FeedItem
     let controller: YouTubePlayerController?
@@ -511,34 +497,21 @@ struct FeedClipCard: View {
     let onSingleTap: () -> Void
     let onDoubleTap: () -> Void
     let onOpenFull: () -> Void
+    var onDetails: () -> Void = {}
     let onPlaybackChange: (Bool) -> Void
     let onTimeSample: (Double, Bool) -> Void
 
     var body: some View {
         ZStack {
-            FeedBackdrop(urlString: item.video?.thumbnailUrl)
+            FeedBackdrop(urlString: item.video?.thumbnailUrl, dim: 0)
+                .overlay(Theme.kitWideWash)
                 .modifier(FeedTapTargets(onDoubleTap: onDoubleTap, onSingleTap: onSingleTap))
-            VStack(alignment: .leading, spacing: Space.lg) {
-                Text(item.title)
-                    .scaledFont(Layout.clipTitleSize, weight: .semibold)
-                    .tracking(-0.3)
-                    .foregroundStyle(.white)
-                    .lineLimit(3)
-                    .minimumScaleFactor(0.85)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .shadow(color: .black.opacity(0.5), radius: 6, y: 2)
-                    .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 0) {
+                Spacer(minLength: insets.top)
                 player
-                    .overlay {
-                        RoundedRectangle(cornerRadius: Layout.embedRadius, style: .continuous)
-                            .strokeBorder(.white.opacity(0.16), lineWidth: 1).allowsHitTesting(false)
-                    }
-                    .shadow(color: .black.opacity(0.24), radius: 12, y: 5)
-                fullEpisodeButton
+                band
+                Spacer(minLength: insets.bottom)
             }
-            .padding(.horizontal, Space.lg)
-            .padding(.top, insets.top)
-            .padding(.bottom, insets.bottom)
         }
     }
 
@@ -567,7 +540,7 @@ struct FeedClipCard: View {
                 FeedClipProgress(controller: controller, window: window)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: Layout.embedRadius, style: .continuous))
+        .clipped()
         .modifier(FeedTapTargets(onDoubleTap: onDoubleTap, onSingleTap: onSingleTap))
         .accessibilityAction(named: Text("Pause or play"), onSingleTap)
     }
@@ -577,13 +550,35 @@ struct FeedClipCard: View {
                                       failed: controller?.failure != nil)
     }
 
+    /// Under the frame: the clip's title and the way to the whole episode.
+    private var band: some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            FeedPostCaption(title: item.title, onTap: onDetails)
+            fullEpisodeLink
+        }
+        .padding(.leading, KitMetrics.deckLeading)
+        .padding(.trailing, KitMetrics.deckTrailing)
+        .padding(.top, Layout.wideBandTop)
+    }
+
     @ViewBuilder
-    private var fullEpisodeButton: some View {
+    private var fullEpisodeLink: some View {
         if let video = item.video {
             Button(action: onOpenFull) {
-                Label("Full episode · \(video.fullMinutes) min", systemImage: "play.rectangle.fill")
+                HStack(spacing: 5) {
+                    Text("Full episode · \(video.fullMinutes) min")
+                        .kitSans(Layout.wideLinkSize, weight: .semibold)
+                    Image(systemName: "arrow.up.left.and.arrow.down.right")
+                        .font(.system(size: 11, weight: .semibold))
+                        .accessibilityHidden(true)
+                }
+                .foregroundStyle(.white)
+                .shadow(color: FeedPostTone.picture.shadow, radius: 4, y: 1)
+                .frame(minHeight: Theme.minimumHitTarget)
+                .contentShape(Rectangle())
             }
-            .buttonStyle(.okiriGlass)
+            .buttonStyle(.plain)
+            .accessibilityLabel("Full episode, \(video.fullMinutes) minutes")
             .accessibilityHint("Opens the whole video where this clip ends")
         }
     }
@@ -677,21 +672,14 @@ struct FeedNewsCard: View {
                 .padding(.trailing, Layout.railClearance)
                 .padding(.bottom, insets.bottom)
         }
-        .overlay(alignment: .topLeading) {
-            FeedKickerChip(item: item, trailing: levelLabel)
-                .padding(.top, insets.top)
-                .padding(.leading, Space.lg)
-        }
         .overlay(alignment: .topTrailing) {
             // FE-8: the lead image's credit ("Image: <outlet>"), under the top bar.
             if let credit = imageCredit {
                 Text(credit)
-                    .scaledFont(11, weight: .semibold)
+                    .kitSans(11, weight: .medium)
                     .foregroundStyle(.white.opacity(0.85))
+                    .shadow(color: .black.opacity(0.6), radius: 3, y: 1)
                     .lineLimit(1)
-                    .padding(.horizontal, Space.sm)
-                    .padding(.vertical, Space.xs)
-                    .glassSurface(in: Capsule())
                     .padding(.top, insets.top)
                     .padding(.trailing, Space.lg)
             }
@@ -718,7 +706,7 @@ struct FeedNewsCard: View {
 
     private func featureContent(_ article: NewsArticle) -> some View {
         VStack(alignment: .leading, spacing: Space.md) {
-            FeedKickerChip(item: item, trailing: levelLabel)
+            FeedPostKicker(parts: kickerParts)
             FeedEditorialImages(article: article, cover: cover)
                 .frame(height: 152)
                 .clipShape(RoundedRectangle(cornerRadius: 20))
@@ -734,8 +722,12 @@ struct FeedNewsCard: View {
                     }
                 }
             }
-            FeedCreatorRowView(line: FeedCreatorLine.of(item), family: family, onTap: onCreator)
         }
+    }
+
+    /// What the post is and its level: "News · A2".
+    private var kickerParts: [String] {
+        [FeedCardFamily.kicker(for: item), levelLabel ?? ""]
     }
 
     /// "A2", or "≈ A2" for an estimate; nil when the card has no level.
@@ -753,6 +745,7 @@ struct FeedNewsCard: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: Space.md) {
+            FeedPostKicker(parts: kickerParts)
             if article != nil {
                 FeedHeadlineSandwichView(sandwich: sandwich, context: context, onRead: onRead)
             } else {
@@ -769,9 +762,8 @@ struct FeedNewsCard: View {
                     .foregroundStyle(.white.opacity(0.82))
                     .lineLimit(2)
             }
-            // FE-8: "Okiri summary · <outlet> · <date>" is read out with the row; the outlet's
-            // name opens its page (wave 5, source pages).
-            FeedCreatorRowView(line: FeedCreatorLine.of(item), family: family, onTap: onCreator)
+            // FE-8: "Okiri summary · <outlet> · <date>" is read out with the post's byline (`FeedPostDeck`);
+            // the outlet's name there opens its page (wave 5, source pages).
         }
     }
 }
@@ -1031,61 +1023,6 @@ struct FeedSpeakPromptCard: View {
                 .accessibilityIdentifier("feed-open-speak")
             }
         }
-    }
-}
-
-// MARK: - Rail
-
-/// Like, save and more — private signals, never a count.
-struct FeedActionRail: View {
-    let isLiked: Bool
-    let isSaved: Bool
-    let allowsSave: Bool
-    let onLike: () -> Void
-    let onSave: () -> Void
-    let onMore: () -> Void
-
-    var body: some View {
-        VStack(spacing: Layout.railSpacing) {
-            GlassCircleButton(systemImage: isLiked ? "heart.fill" : "heart",
-                              accessibilityLabel: isLiked ? "Unlike" : "Like",
-                              size: Layout.railButton,
-                              foreground: isLiked ? Theme.primary : .white,
-                              action: onLike)
-                .accessibilityAddTraits(isLiked ? .isSelected : [])
-            if allowsSave {
-                GlassCircleButton(systemImage: isSaved ? "bookmark.fill" : "bookmark",
-                                  accessibilityLabel: isSaved ? "Remove from saved" : "Save",
-                                  size: Layout.railButton,
-                                  foreground: isSaved ? Theme.accent : .white,
-                                  action: onSave)
-                    .accessibilityAddTraits(isSaved ? .isSelected : [])
-            }
-            GlassCircleButton(systemImage: "ellipsis", accessibilityLabel: "More about this card",
-                              size: Layout.railButton, action: onMore)
-        }
-    }
-}
-
-// MARK: - Source pill
-
-/// "creator · platform ⌃": opens the details sheet.
-struct FeedSourcePill: View {
-    let source: FeedSource
-    let onTap: () -> Void
-
-    var body: some View {
-        Button(action: onTap) {
-            GlassPill {
-                Text(FeedChromeRules.sourceLine(source))
-                    .lineLimit(1)
-                Image(systemName: "chevron.up")
-                    .imageScale(.small)
-            }
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(FeedChromeRules.sourceLine(source))
-        .accessibilityHint("Shows details about this card")
     }
 }
 

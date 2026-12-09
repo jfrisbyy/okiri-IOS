@@ -106,6 +106,7 @@ final class FeedModel {
     private(set) var videoFailure: MediaServiceFailure? = nil
     /// Why live news is missing (curated stories stand in), nil when live.
     private(set) var newsFailure: NewsFailure? = nil
+    private var firstPagePoolFailure: PoolFetchFailure?
     /// Transcript and clip-window state per card id.
     private(set) var preparation: [String: FeedPreparation] = [:]
     /// Transcript lines in the feed language per card id (subtitles).
@@ -302,6 +303,19 @@ final class FeedModel {
         return newsFailure?.message
     }
 
+    var emptyInventoryMessage: String? {
+        guard isExhausted, !items.contains(where: { $0.kind.isContent }),
+              videoFailure != .offline, newsFailure != .offline else { return nil }
+        switch firstPagePoolFailure {
+        case .emptyFirstPage:
+            return "There are no videos or stories available for this feed right now."
+        case .timedOut, .http, .network, .invalidResponse:
+            return "Videos and stories are temporarily unavailable. Try again in a moment."
+        case .notConfigured, .skipped, .disabled, nil:
+            return nil
+        }
+    }
+
     /// Whether the feed is open (owner decision: from day one — `FeedGate`).
     var isOpen: Bool { FeedGate.isOpen(watchingUnlocked: isWatchingUnlocked) }
 
@@ -493,6 +507,7 @@ final class FeedModel {
         shortsQueryOffset += batch.shortsSearchesUsed
         if request.page == 0 || batch.videoFailure != nil { videoFailure = batch.videoFailure }
         if request.page == 0 || batch.newsFailure != nil { newsFailure = batch.newsFailure }
+        if request.page == 0, batch.poolFailure != .skipped { firstPagePoolFailure = batch.poolFailure }
         var known = Set(items.map { $0.id })
         known.formUnion(pool.map { $0.id })
         let fresh = batch.items.filter { item in

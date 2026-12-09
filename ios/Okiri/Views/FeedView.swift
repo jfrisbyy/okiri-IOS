@@ -358,10 +358,8 @@ private struct FeedScreen: View {
                            message: VideoFeedCopy.message(.offline),
                            primary: ("Try again", { refresh() }))
         case .empty:
-            FeedStatusView(systemImage: "rectangle.stack", title: "Nothing to show right now",
-                           message: "Turn more card types on in feed settings, or try again in a moment.",
-                           primary: ("Try again", { refresh() }),
-                           secondary: ("Feed settings", { showSettings = true }))
+            emptyFeedStatus(message: model.emptyInventoryMessage
+                            ?? "Turn more card types on in feed settings, or try again in a moment.")
         case .locked:
             FeedStatusView(systemImage: "lock.fill", title: "Your feed opens soon",
                            message: "Keep going with your lessons and it unlocks.")
@@ -428,6 +426,8 @@ private struct FeedScreen: View {
             if model.isLoading {
                 FeedStatusView(systemImage: "sparkles", title: "Finding more for you",
                                message: "New videos and stories are on their way.", isLoading: true)
+            } else if let message = model.emptyInventoryMessage {
+                emptyFeedStatus(message: message)
             } else {
                 FeedStatusView(systemImage: "checkmark.seal", title: "You're all caught up",
                                message: "Refresh for a new batch, or change what the feed shows.",
@@ -435,6 +435,12 @@ private struct FeedScreen: View {
                                secondary: ("Feed settings", { showSettings = true }))
             }
         }
+    }
+
+    private func emptyFeedStatus(message: String) -> some View {
+        FeedStatusView(systemImage: "rectangle.stack", title: "Nothing to show right now", message: message,
+                       primary: ("Try again", { refresh() }),
+                       secondary: ("Feed settings", { showSettings = true }))
     }
 
     private var currentIndex: Int {

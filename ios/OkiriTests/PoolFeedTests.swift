@@ -562,6 +562,44 @@ struct PoolFeedTests {
         return FeedModel(store: store, language: language, sources: sources, seed: seed)
     }
 
+    @Test func practiceOnlyFeedShowsEmptyInventoryUntilThePoolRecovers() async throws {
+        let store = EngineFixtures.store()
+        let transport = EchoPoolTransport(fixture: try fixture(.french), emptyRequests: 2)
+        let clock = StubClock(now)
+        let fetch = PoolFeedService.poolFirst(
+            transport: transport, circuit: PoolFeedCircuit(retryAfter: 300), tree: try tree(), enabled: true,
+            directFallback: false, direct: { _ in FeedSourceBatch() },
+            curated: { FeedSourceBatch(fallbackLanguageCode: $0.language.code) }, clock: { clock.now })
+        let model = FeedModel(store: store, sources: FeedSources(fetch: fetch, transcript: { _ in .noCaptions }), seed: 11)
+
+        await model.load(now: now)
+        #expect(model.items.contains { $0.kind == .today })
+        #expect(model.emptyInventoryMessage == "There are no videos or stories available for this feed right now.")
+        let requests = transport.requests.count
+        await model.refresh(now: now)
+        #expect(transport.requests.count == requests, "refresh respects the scoped circuit")
+        #expect(model.emptyInventoryMessage == "There are no videos or stories available for this feed right now.")
+
+        clock.advance(301)
+        await model.refresh(now: clock.now)
+        #expect(model.items.contains { $0.kind.isContent })
+        #expect(model.emptyInventoryMessage == nil)
+    }
+
+    @Test(arguments: [false, true])
+    func emptyFeedDistinguishesSourceFailureFromOffline(_ offline: Bool) async throws {
+        let transport = StubPoolTransport([], fallback: .failed(.timedOut))
+        let fetch = PoolFeedService.poolFirst(
+            transport: transport, circuit: PoolFeedCircuit(), tree: try tree(), enabled: true,
+            directFallback: false, direct: { _ in FeedSourceBatch() },
+            curated: { FeedSourceBatch(videoFailure: offline ? .offline : nil, fallbackLanguageCode: $0.language.code) })
+        let model = FeedModel(store: EngineFixtures.store(),
+                              sources: FeedSources(fetch: fetch, transcript: { _ in .noCaptions }), seed: 12)
+        await model.load(now: now)
+        #expect(model.isExhausted)
+        #expect(model.emptyInventoryMessage == (offline ? nil : "Videos and stories are temporarily unavailable. Try again in a moment."))
+    }
+
     @Test(arguments: TargetLanguageConfig.testRuns)
     func theFeedShowsPoolCardsAndKeepsServerWindows(_ language: TargetLanguageConfig) async throws {
         let store = EngineFixtures.store()
@@ -727,12 +765,14 @@ struct PoolFeedTests {
 nonisolated final class EchoPoolTransport: PoolFeedTransport, @unchecked Sendable {
     private let lock = NSLock()
     private let fixture: Data
+    private let emptyRequests: Int
     private var seen: [FeedV2Request] = []
 
-    init(fixture: FeedV2Response) {
+    init(fixture: FeedV2Response, emptyRequests: Int = 0) {
         // Re-read the bytes so the request id can be swapped in.
         let name = fixture.language == "xx" ? "feed_v2_response_xx.json" : "feed_v2_response.json"
         self.fixture = FeedContractFixtures.data(name) ?? Data()
+        self.emptyRequests = emptyRequests
     }
 
     var requests: [FeedV2Request] {
@@ -747,6 +787,11 @@ nonisolated final class EchoPoolTransport: PoolFeedTransport, @unchecked Sendabl
         seen.append(request)
         guard var json = (try? JSONSerialization.jsonObject(with: fixture)) as? [String: Any] else { return .failed(.network) }
         json["requestId"] = request.requestId
+        if seen.count <= emptyRequests {
+            json["items"] = []
+            json["packs"] = []
+            json["countsBySource"] = [:]
+        }
         guard let data = try? JSONSerialization.data(withJSONObject: json),
               let response = try? PoolFeedDecoding.response(from: data) else { return .failed(.network) }
         return .response(response)

@@ -98,3 +98,25 @@ mastery, scheduler, taste, exploration; listed in `docs/engine-accuracy-audit.md
 - **Engine v3 study:** item 3's file (`LevelBelief.swift`) now exists on this branch with a different rule from the
   lab's (one fact per skill, a two-skill guard, a one-week hold on a miss); item 7's "too hard" input now has a
   consumer; the dropped impressions are fixed.
+
+**Checks (10 Dec ~03:35 UTC, on `08f0805`, which merges `claude/p24-integrate` @ `c1df072`)**
+
+- iOS Linux harness, clean build (`bash ios/tools/linuxbuild/run.sh`): **1994 tests in 170 suites passed**, 2 known
+  issues (`ENG-LEVEL-UP`: the under-placed learner, needs the level check; `ENG-FEED`: four one-seed feed goldens).
+  One warning, not from this branch (`LanguagePlumbingTests.swift:592`, on the integrated tree before the merge too).
+- Evaluation scorecard: 52 of 58 goldens met (audit §7). Backend evaluation 33 of 33.
+- `deno task test` 924 passed, 0 failed; `deno task check` clean; Node shim 923 passed, 0 failed; smoke OK.
+- Lints clean (import, foundation, language, privacy manifest, kids safety); `sync_feed_fixtures.py --check` in
+  step; `union_registries.py --check` clean.
+- 60-day feed suite (not a handover check; run on the tree before the last merge and the locked-card fix): fails
+  G11b and G14, as the tree before phase B does; passes G2, G9 and G17 (audit §7).
+- **Not verified:** nothing ran in Xcode, on a simulator or on a phone. No view file changed in phase B; the macOS
+  build gate has not seen this branch.
+
+HANDOVER claude/p24-engine @ 08f0805: engine phase B batches 2 and 3 (device): ability rule and level belief (the
+level read moves both ways on cold answers), placement belief, guess-corrected mastery, same-sitting reviews,
+order-free taste, exploration targets, "Too hard" to the flow controller, a locked card kept under a profiling ask,
+"Show again later" consumed, the context tilt's learning share; backend: `events` accepts official, discover and
+reverse (deploy `events`). Checks run: Linux harness 1994/1994 (2 known issues), deno test 924/0, deno check clean,
+Node shim 923/0, lints, fixtures and registries clean. Open, with numbers, in the lines above: G17 in the three-day
+suite (an A1 learner's first days), the level check (owner, D1), the A1 comfort window (feed line and owner).

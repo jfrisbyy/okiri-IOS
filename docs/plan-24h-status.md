@@ -584,3 +584,10 @@ Migration numbers: 0071 and 0072 were free on `main` and on every `claude/p24-*`
     uncovered), account deletion, privacy retention, measurement. No Swift was compiled or run here: the iOS
     fixture copy changed, and the Swift tests that read it (`FeedContractTests`, `TelemetryTests`) need the Linux
     harness.
+- HANDOVER claude/p24-engine-v3-backend @ 5c45a117: engine v3 item 1, server half (decision logging: events catalogue
+  and `events_v2.json` in both fixture folders, `feed` serve log, migration 0071, de-identified training rows kept 24
+  months, feature snapshots in `enrich`, privacy policy text), on top of item 2, checks run: deno test 957/0,
+  `deno task check` clean, Node shim 956/0 and smoke, backend goldens 43/43, fixtures and registries in step, web
+  12/12, pg-checks on local Postgres 16 (feed log, item prior, full chain, account deletion, privacy, measurement).
+  No Swift run: the iOS fixture copy of `events_v2.json` changed, so the Linux harness should run before `main`
+  moves. Nothing deployed.

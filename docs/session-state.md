@@ -69,3 +69,18 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
 - **F6b deploy steward: BLOCKED.** It is waiting for the owner to approve a deploy permission prompt. stt-proxy v16 is verified; feed, source and reverse are next.
 - **F7:** merged main into the native-kit branch and is continuing.
 - **F10:** still paused by the owner.
+
+## Status at 04:50 UTC, 10 Dec (check-in)
+- **main = `f7af77e`.** Landed:
+  - Codex packages C1–C4 and C6–C8 with their app wiring (F8/F8b);
+  - the Q3/Q4 reports;
+  - the engine v3 study (docs and tests).
+
+  Curriculum gate 44/44; runtime gate 1/44 (French).
+- **F6b deploy: done.** It deployed from `b43f31d`: migrations 0069 and 0070, 33 functions byte-verified, health smoke green. 0036/0024 are held for the owner; lessons, lesson_starter and pack_pregen are still for the owner's CLI.
+- **F2b: phase B batches 2 and 3 handed over at `08f0805`.** The level read moves both ways; guess-corrected mastery; order-free taste; `events` accepts official, discover and reverse. Harness 1994/1994. Open: G17 (an A1 learner's first days) and D1 (the level check, owner).
+- **Live data:**
+  - News recovered: 23 stories in the last 6 h, latest 04:17.
+  - Discover: next run 06:37.
+  - French captions are still stuck: 188 ready, 4,187 waiting; none has become ready since 8 Dec 16:07.
+  - Reverse AI subtitles: 0.

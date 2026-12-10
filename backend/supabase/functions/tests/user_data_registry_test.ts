@@ -185,6 +185,8 @@ function covered(c: Column): boolean {
   if (schoolColumn === "kids.consent_records.user_id") return c.type === "uuid";
   // 0080: an HQ owner-admin's audit row keeps the bare uuid (no FK) after their account goes; never a learner.
   if (schoolColumn === "public.hq_audit_log.actor_id") return c.type === "uuid" && !c.authFk;
+  // 0081: the id of the ops_alerts row or hq_approvals row a notification was about; never a learner.
+  if (schoolColumn === "public.hq_notifications.subject_id") return c.type === "bigint" && !c.authFk;
   if (schoolColumn === "public.classroom_assignments.subject_id") return c.type === "text"; // Content item or concept.
   if (EXPLICIT.includes(`${c.table}.${c.column}`)) return true;
   if (c.table === "school.classroom_join_codes" && (c.column === "issuer_id" || c.column === "learner_id")) {

@@ -528,6 +528,7 @@ try {
   await page.waitForSelector("#panel-health .panel");
 
   // 7. 42501 (lost MFA/admin) → back to the access check (here: the MFA code screen).
+  allowHttpErrors = true; // hq_jobs answers 403 on purpose
   fake.failJobs = true;
   await page.click("#btn-refresh");
   await page.waitForSelector("#screen-mfa:not([hidden])");

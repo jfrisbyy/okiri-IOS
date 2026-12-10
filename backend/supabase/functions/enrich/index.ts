@@ -53,7 +53,7 @@ import { storeEnrichCaptions } from "../_shared/captions_store.ts";
 import { storedTranscript } from "../_shared/captions_reuse.ts";
 import type { CaptionRow } from "../_shared/captions.ts";
 // Engine v3 item 2: content-derived priors (migration 0072).
-import { refreshItemPriors } from "../_shared/item_prior_store.ts";
+import { refreshItemPriors, snapshotItemFeatures } from "../_shared/item_prior_store.ts";
 
 // FE-21: `?language=<code>` picks the target language (pg_cron sends none: the default);
 // an unconfigured language throws inside the job, which records the error and does nothing.
@@ -88,6 +88,10 @@ async function enrich(lang: LanguageConfig): Promise<Record<string, unknown>> {
     stats.priorsDue = priors.due;
     stats.priorsStored = priors.stored;
     if (priors.error) stats.priorsError = priors.error.slice(0, 200);
+    // Engine v3 item 1 (0071): feature snapshots that outlive the 30-day item row.
+    const snapshots = await snapshotItemFeatures(db, lang.code);
+    stats.featureSnapshots = snapshots.stored;
+    if (snapshots.error) stats.featureSnapshotsError = snapshots.error.slice(0, 200);
 
     // Shorts are not transcribed when switched off: they are ready as they are.
     if (!cfg.enrich.enrichShorts) {

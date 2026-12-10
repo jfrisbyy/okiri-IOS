@@ -75,3 +75,27 @@ export async function recordLikeRatios(
   }
   return stored;
 }
+
+/**
+ * Engine v3 item 1 (migration 0071): snapshots the Okiri-derived features of ready videos that have none at
+ * the current feature version, so they outlive the 30-day item row. Best effort, like the steps above.
+ */
+export async function snapshotItemFeatures(
+  db: PriorDb,
+  language: string,
+  logging: { featureSnapshotVersion: number; featureSnapshotMaxPerRun: number } = ENGINE_V3_CONFIG.logging,
+  prior: Pick<ItemPriorConfig, "pseudoImpressions"> = ENGINE_V3_CONFIG.itemPrior,
+): Promise<{ stored: number; error?: string }> {
+  if (logging.featureSnapshotMaxPerRun <= 0) return { stored: 0 };
+  try {
+    const { data, error } = await db.rpc("snapshot_item_features", {
+      p: { language, version: logging.featureSnapshotVersion, limit: logging.featureSnapshotMaxPerRun, requirePrior: prior.pseudoImpressions > 0 },
+    });
+    if (error) throw new Error(`snapshot_item_features failed: ${error.message}`);
+    return { stored: Number(data ?? 0) };
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e);
+    console.error(`item feature snapshots: ${message}`);
+    return { stored: 0, error: message };
+  }
+}

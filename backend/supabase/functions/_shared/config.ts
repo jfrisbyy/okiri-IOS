@@ -2578,4 +2578,34 @@ export const ENGINE_V3_CONFIG = {
     minPrior: 0.05,
     maxPrior: 0.9,
   },
+  /**
+   * Decision logging, server half (item 1, design §6; owner decision D2). Migration 0071 holds the tables;
+   * its SQL defaults must equal the numbers here (feed_serve_log_test checks the migration).
+   */
+  logging: {
+    /** Writes one `feed_serve_log` row per v2 feed response. false stops the writes at once (the response is unchanged). */
+    serveLogEnabled: true,
+    /** Most items and most topic hints one serve-log row keeps. */
+    serveLogMaxItems: 200,
+    serveLogMaxTopics: 20,
+    /** Days a serve-log row is kept (the raw events' retention, CONFIG.stats.rawEventRetentionDays). */
+    serveLogRetentionDays: 180,
+    /** Months a de-identified training row is kept (D2: 24). */
+    trainingRetentionMonths: 24,
+    /**
+     * Days after a decision before its training row is built, so late outcomes (offline queues) have arrived and a
+     * learner who deletes their data in that time leaves no training row at all.
+     */
+    trainingLagDays: 3,
+    /** Most days one nightly run builds (it catches up over several nights after an outage). */
+    trainingMaxDaysPerRun: 14,
+    /** A build that never names a Kids app: events whose platform or app version matches are refused and never built. */
+    kidsMarker: "kids",
+    /** Version of `item_feature_snapshot` rows, and how many `enrich` writes per run. */
+    featureSnapshotVersion: 1,
+    featureSnapshotMaxPerRun: 400,
+    /** Most alternatives one decision lists, and the slack allowed on a sum of probabilities. */
+    maxAlternatives: 5,
+    probabilitySlack: 1e-6,
+  },
 } as const;

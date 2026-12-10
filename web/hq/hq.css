@@ -277,3 +277,12 @@ code.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
   .ro-grid, .ro-sample { grid-template-columns: minmax(0, 1fr); }
   .ro-app, .ro-lang { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
+
+/* Providers: the at-a-glance cards (HQ v1.1 §2b) and the pipeline table's wrap code cells. */
+.glance h3 { margin: 0 0 .4rem; display: flex; align-items: center; gap: .5rem; }
+.glance-line { margin: .25rem 0; }
+.glance-line.warn strong { color: var(--warn); }
+.glance-line.bad strong { color: var(--bad); }
+.glance.bad { border-color: var(--bad); }
+.glance.warn { border-color: var(--warn); }
+.glance .small.bad { color: var(--bad); }

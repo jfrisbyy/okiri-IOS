@@ -638,8 +638,47 @@
   }
 
   // ── Content ────────────────────────────────────────────────────────────────────────────────────────────────
+  /** The per-language pipeline table (hq_pipeline): ready vs waiting on captions, last runs, failures. */
+  function pipelinePanels(pipe, langName) {
+    const vids = pipe.videos || [];
+    const runs = new Map((pipe.runs || []).map((r) => [`${r.language ?? ""}|${r.job}`, r]));
+    const fails = pipe.failures || [];
+    const langSet = [...new Set([...vids.map((v) => v.language), ...(pipe.runs || []).map((r) => r.language), ...fails.map((f) => f.language)]
+      .filter((l) => l != null))].sort();
+    const runCell = (lang, job) => {
+      const r = runs.get(`${lang}|${job}`) || runs.get(`|${job}`);
+      if (!r) return "–";
+      const s = r.status || (r.finished_at ? "?" : "running");
+      return h("span", { class: s === "ok" ? "" : "bad" }, `${s} · ${ago(r.started_at)}`);
+    };
+    const failCount = (lang) => fails.filter((f) => f.language === lang).reduce((t, f) => t + num(f.n), 0);
+    const rows = langSet.map((lang) => {
+      const v = vids.find((x) => x.language === lang) || {};
+      return { lang, ready: num(v.ready), waiting: num(v.waiting_captions), candidates: num(v.candidates), failures: failCount(lang) };
+    });
+    return [
+      panelBox("Pipeline (per language)", table([
+        { key: "lang", label: "Language", cell: (r) => langName(r.lang) },
+        { key: "ready", label: "Videos ready", num: true, cell: (r) => fmtN(r.ready) },
+        { key: "waiting", label: "Waiting on captions", num: true, cell: (r) => `${fmtN(r.waiting)} (of ${fmtN(r.candidates)} candidates)` },
+        { key: "news", label: "Last news run", cell: (r) => runCell(r.lang, "news_ingest") },
+        { key: "discover", label: "Last discover run", cell: (r) => runCell(r.lang, "discover_agent") },
+        { key: "reverse", label: "Last reverse run", cell: (r) => runCell(r.lang, "reverse") },
+        { key: "failures", label: "Failures (48 h)", num: true, cell: (r) => fmtN(r.failures) },
+      ], rows, { empty: "No videos or runs yet.", rowClass: (r) => (r.failures > 0 ? "bad" : r.waiting > 0 ? "warn" : null) })),
+      fails.length ? panelBox("Pipeline failures (48 h: error, partial or stuck past 30 min)", table([
+        { key: "language", label: "Language", cell: (r) => (r.language == null ? "–" : langName(r.language)) },
+        { key: "job", label: "Job", cell: (r) => h("code", null, String(r.job)) },
+        { key: "n", label: "Runs", num: true },
+        { key: "stuck", label: "Stuck", num: true },
+        { key: "last_at", label: "Last", cell: (r) => when(r.last_at) },
+        { key: "last_stats", label: "Last stats (redacted)", cell: (r) => h("code", { class: "wrap" }, JSON.stringify(r.last_stats ?? {})) },
+      ], fails, { rowClass: () => "bad" })) : null,
+    ];
+  }
+
   async function loadContent(panel) {
-    const c = await rpc("hq_content");
+    const [c, pipe] = await Promise.all([rpc("hq_content"), rpc("hq_pipeline").catch(() => null)]);
     const langs = c.languages || [];
     const names = new Map(langs.map((l) => [l.code, l.display_name_en]));
     const langName = (code) => (names.has(code) ? `${code} · ${names.get(code)}` : code);
@@ -648,6 +687,7 @@
     const sumBy = (rows, lang, key) => rows.filter((r) => String(r.language) === lang).reduce((t, r) => t + num(r[key]), 0);
     const origins = c.originals || [];
     panel.replaceChildren(
+      ...(pipe ? pipelinePanels(pipe, langName) : [h("p", { class: "notice warn" }, "hq_pipeline() is missing (apply migration 0081's latest version for the pipeline table).")]),
       panelBox("Languages", table([
         { key: "code", label: "Language", cell: (r) => langName(r.code) },
         { key: "enabled", label: "Enabled", cell: (r) => yesNo(r.enabled) },
@@ -1294,8 +1334,60 @@
     });
   }
 
+  /** One provider's at-a-glance card: today's usage against its cap, 24 h failure signals, open alerts. */
+  function providerGlanceCard(name, rows, ev, nAlerts) {
+    const worst = rows.reduce((w, r) => Math.max(w, r.cap ? (num(r.used) * 100) / r.cap : 0), 0);
+    const bad = nAlerts > 0 || worst >= 90 || num(ev && ev.n_402) > 0;
+    const warn = worst >= 70 || num(ev && ev.n_429) > 0 || num(ev && ev.failures) > 0;
+    return h("section", { class: `panel glance${bad ? " bad" : warn ? " warn" : ""}`, "data-glance": name },
+      h("h3", null, name, " ", bad ? pill("attention", "bad") : warn ? pill("watch", "warn") : pill("ok", "ok")),
+      rows.map((r) => {
+        const pct = r.cap ? Math.round((num(r.used) * 100) / r.cap) : null;
+        return h("p", { class: `glance-line${pct >= 90 ? " bad" : pct >= 70 ? " warn" : ""}` },
+          h("strong", null, r.label), ": ", r.text ?? `${fmtN(r.used)} / ${fmtN(r.cap)} ${r.unit} (${pct}%)`);
+      }),
+      ev ? h("p", { class: "muted small" },
+        `24 h: ${fmtN(ev.failures)} failures`,
+        num(ev.n_402) ? ` · ${fmtN(ev.n_402)} × 402` : "", num(ev.n_429) ? ` · ${fmtN(ev.n_429)} × 429` : "",
+        ev.last_at ? ` · last ${ago(ev.last_at)}` : "") : null,
+      nAlerts > 0 ? h("p", { class: "small bad" }, `${fmtN(nAlerts)} open alert${nAlerts === 1 ? "" : "s"} (below).`) : null);
+  }
+
+  /** The at-a-glance strip: OpenRouter, Supadata, YouTube, ElevenLabs and X, from hq_providers(). */
+  function providerGlance(pv) {
+    const C = CFG.COSTS;
+    const ev = new Map((pv.events || []).map((e) => [String(e.provider), e]));
+    const openAlerts = (p) => (pv.alerts_open || []).filter((a) => String(a.kind || "").includes(p)).length;
+    const llm = (pv.openrouter && pv.openrouter.llm_today) || {};
+    const proxyMicro = (llm.by_task || []).filter((t) => t.task === C.PROXY_LLM_TASK).reduce((s, t) => s + num(t.micro_usd), 0);
+    const backendMicro = num(llm.micro_usd) - proxyMicro;
+    const usd = (micro) => `$${(micro / 1e6).toFixed(2)}`;
+    const xCheck = (pv.checks || []).find((c) => /^x([_-]|$)/.test(String(c.name)));
+    return h("div", { class: "grid glance-grid" },
+      providerGlanceCard("OpenRouter", [
+        { label: "Backend LLM today", used: backendMicro, cap: C.LLM_DAILY_BUDGET_USD * 1e6, text: `${usd(backendMicro)} / $${C.LLM_DAILY_BUDGET_USD} (${Math.round(backendMicro / (C.LLM_DAILY_BUDGET_USD * 1e4))}%)` },
+        { label: "Learner proxy today", used: proxyMicro, cap: C.PROXY_LLM_DAILY_BUDGET_USD * 1e6, text: `${usd(proxyMicro)} / $${C.PROXY_LLM_DAILY_BUDGET_USD} (${Math.round(proxyMicro / (C.PROXY_LLM_DAILY_BUDGET_USD * 1e4))}%)` },
+      ], ev.get("openrouter"), openAlerts("openrouter")),
+      providerGlanceCard("Supadata", [
+        { label: "Credits today", used: num(pv.supadata && pv.supadata.today && pv.supadata.today.credits), cap: C.SUPADATA_PLAN_DAILY_CREDITS, unit: "credits" },
+      ], ev.get("supadata"), openAlerts("supadata")),
+      providerGlanceCard("YouTube", [
+        { label: "Units today (PT)", used: num(pv.youtube && pv.youtube.today && pv.youtube.today.units), cap: C.YOUTUBE_DAILY_UNITS, unit: "units" },
+      ], ev.get("youtube"), openAlerts("youtube")),
+      providerGlanceCard("ElevenLabs", [
+        { label: "TTS characters today", used: num(pv.elevenlabs && pv.elevenlabs.tts_chars_today), cap: C.TTS_GLOBAL_DAILY_CHARS, unit: "chars" },
+      ], ev.get("elevenlabs"), openAlerts("elevenlabs")),
+      providerGlanceCard("X", xCheck
+        ? [{ label: "Last check", used: 0, cap: 0, text: `${xCheck.ok ? "ok" : "failing"} · ${ago(xCheck.at)}` }]
+        : [{ label: "Status", used: 0, cap: 0, text: "no server-side signal (posting runs in the marketing pipeline)" }],
+        ev.get("x"), openAlerts(":x")));
+  }
+
   async function loadProviders(panel) {
-    const rel = await rpc("hq_reliability", { p_hours: CFG.RELIABILITY_HOURS });
+    const [rel, pv] = await Promise.all([
+      rpc("hq_reliability", { p_hours: CFG.RELIABILITY_HOURS }),
+      rpc("hq_providers").catch(() => null),
+    ]);
     const installed = rel.installed !== false;
     const events = rel.events || [], hourly = rel.hourly || [], checks = rel.checks || [];
     const cards = (rel.routing || []).map((rt) => {
@@ -1335,6 +1427,7 @@
       h("div", { class: "tiles" },
         tile("Last smoke test", rel.last_smoke_at ? ago(rel.last_smoke_at) : "–", rel.last_smoke_at ? fmtTime(rel.last_smoke_at) : null),
         tile("LLM calls today", fmtN(llm.calls), `${fmtN(llm.settled)} settled`)),
+      pv ? providerGlance(pv) : h("p", { class: "notice warn" }, "hq_providers() is missing (apply migration 0081's latest version for the at-a-glance cards)."),
       cards.length ? h("div", { class: "grid" }, cards) : panelBox("Routing", empty("No provider routing rows (migration 0081).")),
       panelBox(`Health checks (last ${CFG.RELIABILITY_HOURS} h)`, installed ? table([
         { key: "name", label: "Check", cell: (r) => h("code", null, String(r.name)) },

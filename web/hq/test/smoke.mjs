@@ -143,7 +143,7 @@ async function supabaseRoute(route) {
       if (fake.staleWrite) return reply(route, 409, pgError("40001", `hq: changed since you loaded it; reload and try again`));
       return reply(route, 200, fn === "hq_push_subscribe" ? { id: 6, host: "fcm.googleapis.com" } : { changed: true, updated_at: new Date().toISOString() });
     }
-    const map = { hq_overview: FX.overview, hq_usage: FX.usage, hq_spend: FX.spend, hq_content: FX.content, hq_jobs: FX.jobs, hq_config: FX.config };
+    const map = { hq_overview: FX.overview, hq_usage: FX.usage, hq_spend: FX.spend, hq_content: FX.content, hq_jobs: FX.jobs, hq_config: FX.config, hq_providers: FX.providers, hq_pipeline: FX.pipeline };
     if (map[fn]) return reply(route, 200, map[fn]);
     return reply(route, 404, pgError("PGRST202", `no function ${fn}`));
   }
@@ -222,6 +222,12 @@ try {
   assert(await page.locator("#panel-health tr.bad, #panel-health tr.warn").count() >= 3, "unhealthy rows highlighted");
   assert((await page.textContent("#panel-health")).includes("<script>alert(1)</script> must render as text"), "log text escaped");
   assert(await page.locator("#panel-controls table b").count() === 0 && (await page.textContent("#panel-controls")).includes("<b>long</b>"), "audit reason escaped");
+  // Content: the per-language pipeline table (hq_pipeline).
+  const pipeText = await page.textContent("#panel-content");
+  assert(pipeText.includes("23 (of 60 candidates)"), "fr videos waiting on captions");
+  assert(pipeText.includes("Last news run") && pipeText.includes("Last discover run") && pipeText.includes("Last reverse run"), "run columns");
+  assert(pipeText.includes("OpenRouter 402 at step 2"), "pipeline failure stats shown");
+  assert(await page.locator("#panel-content tr.bad").count() >= 2, "failing pipeline rows highlighted");
   assert(problems.length === 0, problems.join("\n"));
   pass("all ten tabs render from fixtures; chart, budgets, highlights; data inserted as text");
 
@@ -305,6 +311,16 @@ try {
   await page.waitForSelector("#panel-providers .provider-card");
   assert(await page.locator("#panel-providers .provider-card").count() === 2, "two provider cards");
   assert((await page.textContent("#panel-providers")).includes("62%"), "pass rate as a percentage");
+  // The at-a-glance strip (hq_providers): five cards, usage vs caps, 402/429 signals.
+  assert(await page.locator("#panel-providers .glance").count() === 5, "five at-a-glance cards");
+  const glance = await page.textContent("#panel-providers .glance-grid");
+  assert(glance.includes("$3.10 / $5"), "OpenRouter backend spend vs cap");
+  assert(glance.includes("95 / 100 credits (95%)"), "Supadata credits vs plan cap");
+  assert(glance.includes("7,200 / 10,000 units (72%)") || glance.includes("7 200 / 10 000"), "YouTube units vs cap");
+  assert(glance.includes("2 × 402"), "the OpenRouter 402s are shown");
+  assert(glance.includes("5 × 429"), "the Supadata rate limits are shown");
+  assert(glance.includes("no server-side signal"), "X card says there is no server-side signal");
+  assert(await page.locator("#panel-providers .glance[data-glance=OpenRouter].bad").count() === 1, "OpenRouter card flagged bad on 402s");
   assert(await page.locator("#panel-providers img").count() === 0 && (await page.textContent("#panel-providers")).includes("<img src=x onerror=alert(1)>"), "alert message as text");
   await page.click(".provider-card[data-provider=openrouter] .provider-switch");
   await page.waitForSelector("#confirm-dialog[open]");

@@ -108,3 +108,16 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
   - TikTok Lab yes/no;
   - engine D1–D4;
   - the CLI deploy of lessons, lesson_starter and pack_pregen.
+
+## Status at 12:45 UTC, 10 Dec (check-in)
+- **main = `e0d27fa`**, unchanged since 07:45. No branch has moved in 5 h.
+- **Started queue items (c) and (d):**
+  - **F11 Kids continuation** (5.1 medium, claude/p24-kids): parent sign-in and pairing, the weekly pack.
+  - **F12 HQ v1.1** (5 low, claude/p24-hq): the store-mode switch, a provider health panel with OpenRouter/Supadata alerts, and a content pipeline panel.
+- **Owner items unchanged:**
+  - Supadata;
+  - the X route;
+  - TikTok Lab;
+  - engine D1–D4;
+  - the CLI deploy of the three functions;
+  - F6b's stale prompt (deny).

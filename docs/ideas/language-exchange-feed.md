@@ -14,16 +14,34 @@ It is real, casual, native text from real people, and both sides benefit (the ta
 - **It is two-sided by design:** the pair (English speakers learning French, French speakers learning English) is lopsided in our favour, because far more people learn English than French. That makes the French side easier to fill.
 - **It becomes Okiri's social layer:** replies, corrections from native speakers, follows, and a reason to come back daily.
 
-## How to build it (recommendation)
-1. **Native Okiri posts first.** Users write short posts in their own language inside Okiri.
-   - No third-party API, no fees, no terms risk.
-   - Full moderation control; we own the data.
-   - Posts get a CEFR level from our lexicon coverage, so each learner sees posts at their level.
-2. **Bluesky import as an optional add-on.** The AT Protocol is open and free: with the user's consent, we can pull their own public posts and show them.
-3. **Threads:** Meta's API lets a user authorise reading their own posts. Check the current terms.
-4. **X (Twitter) last, and only if the economics work.**
-   - Reading a user's posts needs a paid X API tier. Prices have changed many times and have been high; check the current pricing before deciding.
-   - The developer terms add obligations: delete content in Okiri when it is deleted on X, follow the display requirements, and no use of X content to train AI models.
+## How to build it (revised after owner discussion, 10 Dec)
+**Owner decision: no native "Okiri posts".** Okiri is not a social network and does not compete with Facebook; people already post elsewhere. The feed pulls from social media they already use.
+
+**Rejected: fake accounts posing as real users to seed activity.** It is deceptive: the FTC's 2024 rule covers fake social-media indicators, Apple rejects misleading content, and it is a trust risk for a learning app. The allowed alternative is **clearly labelled Okiri-written posts** (e.g. a "Café Okiri" account marked as written by Okiri, passing the two language reviews), used only where a language is thin.
+
+1. **Bluesky public discovery: day one, no account linking.**
+   - Bluesky's open protocol exposes all public posts, each tagged with its language. A small server job (a cron function using the search API, or a Jetstream worker) pulls public posts per language and topic.
+   - Each post is screened (Bluesky's moderation labels plus ours) and levelled with our lexicons.
+   - It is shown as a new **post card**:
+     - the author's handle and avatar;
+     - tap-to-translate;
+     - a link to the original;
+     - a "Follow on Bluesky" button.
+   - Deletions on Bluesky remove the post from Okiri.
+   - This solves cold start with real native speakers.
+2. **Bluesky account linking: the two-way exchange.** Learners link their account (AT Protocol OAuth) and opt in.
+   - Their own posts feed the opposite side: English speakers' posts go to French speakers learning English, and the other way round.
+   - The native-language accounts they follow can surface in their Okiri feed.
+3. **Mastodon:** open in the same way (ActivityPub). Strong French communities. The second source.
+4. **Threads:** a user can authorise sharing their own posts, but there is no public firehose. Linked exchange only; re-check the API's current scope first.
+5. **Not workable or not worth it now:**
+   - Facebook and Instagram: no access to others' public posts.
+   - X: paid tiers and strict terms.
+   - Reddit: paid and restrictive.
+
+**Before building:**
+- Read Bluesky's current developer guidelines on displaying public posts: attribution, deletion and label handling, rate limits.
+- Expect thin coverage for some languages; the readiness gate turns a language's post cards on only when supply is enough.
 
 ## Requirements (whatever the source)
 - **Opt-in, per account, revocable.** Turning it off or deleting a post removes it everywhere at once.
@@ -36,8 +54,9 @@ It is real, casual, native text from real people, and both sides benefit (the ta
   - turn a pair on only when both sides have enough active posters;
   - show "coming soon" with a waitlist count until then.
 
-## Rough size (AI-agent hours, for the roadmap)
-- Native posts with moderation, levelling and exchange matching: ~60–90 h.
-- Bluesky import: ~15–25 h.
-- Threads: ~15–25 h.
-- X: ~25–40 h, plus the API cost.
+## Rough size (AI-agent hours, for the roadmap; revised)
+- Bluesky public discovery, including the post card, screening, levelling and deletion sync: ~40–60 h.
+- Bluesky account linking and exchange matching: ~30–45 h.
+- Mastodon source: ~20–30 h.
+- Threads linked exchange: ~15–25 h.
+- Labelled "Café Okiri" posts, using the existing content pipeline: ~10–15 h per batch of languages.

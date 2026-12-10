@@ -9,7 +9,7 @@ Evidence (informative, next to C6): share of [V]/[V-att] among the external evid
 | Lang | C1 | C2 | C3 | C4 | C5 | C6 | Evidence | R1 | R2 | R3 | R4 | R5 | R6 | R7 | Curriculum gate | Runtime gate | Wired |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | fr | pass | pass | pass | pass | pass | pass | B (27%) | pass | pass | pass | pass | pass | pass | pass | **pass** | **pass** | shipped |
-| es | pass | pass | pass | pass | pass | pass | C (20%) | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
+| es | pass | pass | pass | pass | pass | pass | C (20%) | pass | pass | FAIL | pass | pass | pass | pass | **pass** | fail | gated |
 | pt-BR | pass | pass | pass | pass | pass | pass | C (16%) | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
 | it | pass | pass | pass | pass | pass | pass | C (19%) | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
 | ca | pass | pass | pass | pass | pass | pass | C (17%) | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
@@ -24,19 +24,19 @@ Evidence (informative, next to C6): share of [V]/[V-att] among the external evid
 | fi | pass | pass | pass | pass | pass | pass | C (20%) | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
 | af | pass | pass | pass | pass | pass | pass | C (19%) | pass | pass | FAIL | pass | FAIL | pass | FAIL | **pass** | fail | gated |
 | hu | pass | pass | pass | pass | pass | pass | C (13%) | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
-| pl | pass | pass | pass | pass | pass | pass | C (19%) | FAIL | FAIL | FAIL | pass | pass | pass | FAIL | **pass** | fail | - |
+| pl | pass | pass | pass | pass | pass | pass | C (19%) | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
 | cs | pass | pass | pass | pass | pass | pass | C (9%) | FAIL | FAIL | FAIL | pass | pass | pass | FAIL | **pass** | fail | - |
 | sk | pass | pass | pass | pass | pass | pass | C (13%) | FAIL | FAIL | FAIL | pass | FAIL | pass | FAIL | **pass** | fail | - |
 | hr | pass | pass | pass | pass | pass | pass | C (11%) | FAIL | FAIL | FAIL | pass | FAIL | pass | FAIL | **pass** | fail | - |
 | ru | pass | pass | pass | pass | pass | pass | C (14%) | FAIL | FAIL | FAIL | pass | pass | pass | FAIL | **pass** | fail | - |
 | el | pass | pass | pass | pass | pass | pass | C (12%) | FAIL | FAIL | FAIL | pass | FAIL | pass | FAIL | **pass** | fail | - |
-| tr | pass | pass | pass | pass | pass | pass | C (9%) | FAIL | FAIL | FAIL | pass | pass | pass | FAIL | **pass** | fail | - |
+| tr | pass | pass | pass | pass | pass | pass | C (9%) | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
 | ja | pass | pass | pass | pass | pass | pass | C (8%) | FAIL | FAIL | FAIL | pass | pass | pass | FAIL | **pass** | fail | - |
 | ko | pass | pass | pass | pass | pass | pass | C (5%) | FAIL | FAIL | FAIL | pass | FAIL | pass | FAIL | **pass** | fail | - |
 | zh | pass | pass | pass | pass | pass | pass | B (36%) | FAIL | FAIL | FAIL | pass | FAIL | pass | FAIL | **pass** | fail | - |
 | hi | pass | pass | pass | pass | pass | pass | C (10%) | FAIL | FAIL | FAIL | pass | pass | pass | FAIL | **pass** | fail | - |
 | ar | pass | pass | pass | pass | pass | pass | C (5%) | FAIL | FAIL | FAIL | pass | FAIL | pass | FAIL | **pass** | fail | - |
-| id | pass | pass | pass | pass | pass | pass | C (22%) | FAIL | FAIL | FAIL | pass | pass | pass | FAIL | **pass** | fail | - |
+| id | pass | pass | pass | pass | pass | pass | C (22%) | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
 | ms | pass | pass | pass | pass | pass | pass | C (13%) | FAIL | FAIL | FAIL | pass | FAIL | pass | FAIL | **pass** | fail | - |
 | vi | pass | pass | pass | pass | pass | pass | C (10%) | FAIL | FAIL | FAIL | pass | pass | pass | FAIL | **pass** | fail | - |
 | tl | pass | pass | pass | pass | pass | pass | C (10%) | FAIL | FAIL | FAIL | pass | pass | pass | FAIL | **pass** | fail | - |
@@ -57,7 +57,6 @@ Evidence (informative, next to C6): share of [V]/[V-att] among the external evid
 
 ### es
 - **R3:** lexiconVersion not set
-- **R7:** no conceptMap or starterSet capability
 
 ### pt-BR
 - **R3:** lexiconVersion not set
@@ -118,8 +117,6 @@ Evidence (informative, next to C6): share of [V]/[V-att] among the external evid
 - **R7:** no conceptMap or starterSet capability
 
 ### pl
-- **R1:** no TargetLanguageConfig with code pl
-- **R2:** no CONFIG.languages / CONFIG.gatedLanguages entry pl
 - **R3:** lexiconVersion not set
 - **R7:** no conceptMap or starterSet capability
 
@@ -157,8 +154,6 @@ Evidence (informative, next to C6): share of [V]/[V-att] among the external evid
 - **R7:** no conceptMap or starterSet capability
 
 ### tr
-- **R1:** no TargetLanguageConfig with code tr
-- **R2:** no CONFIG.languages / CONFIG.gatedLanguages entry tr
 - **R3:** lexiconVersion not set
 - **R7:** no conceptMap or starterSet capability
 
@@ -196,8 +191,6 @@ Evidence (informative, next to C6): share of [V]/[V-att] among the external evid
 - **R7:** no conceptMap or starterSet capability
 
 ### id
-- **R1:** no TargetLanguageConfig with code id
-- **R2:** no CONFIG.languages / CONFIG.gatedLanguages entry id
 - **R3:** lexiconVersion not set
 - **R7:** no conceptMap or starterSet capability
 

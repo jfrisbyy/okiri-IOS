@@ -138,10 +138,8 @@
     "messages": []
    },
    "R7": {
-    "ok": false,
-    "messages": [
-     "no conceptMap or starterSet capability"
-    ]
+    "ok": true,
+    "messages": []
    }
   }
  },
@@ -1203,7 +1201,7 @@
   "code": "pl",
   "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "evidence": {
    "grade": "C",
    "share": 0.194,
@@ -1241,16 +1239,12 @@
     "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code pl"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry pl"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -1683,7 +1677,7 @@
   "code": "tr",
   "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "evidence": {
    "grade": "C",
    "share": 0.086,
@@ -1721,16 +1715,12 @@
     "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code tr"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry tr"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -2163,7 +2153,7 @@
   "code": "id",
   "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "evidence": {
    "grade": "C",
    "share": 0.216,
@@ -2201,16 +2191,12 @@
     "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code id"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry id"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,

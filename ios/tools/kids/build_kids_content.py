@@ -29,7 +29,7 @@ FOUNDATION = os.path.join(IOS, "Okiri", "Resources", "FoundationContent.json")
 RHYMES = os.path.join(HERE, "rhymes-fr.json")
 OUT = os.path.join(IOS, "OkiriKids", "Resources", "KidsContent-fr.json")
 
-PACK_VERSION = "2026-12-09.1"
+PACK_VERSION = "2026-12-10.1"
 BANDS = ("4-6", "7-9", "10-12")
 FOUNDATION_SOURCE = {"title": "Okiri Foundation content (checked)", "licence": "Okiri", "url": None,
                      "credit": None}
@@ -193,7 +193,6 @@ WORDS = [
     ("feelings-vocab", "surpris", "feelings", "7-9", "😮"),
     ("feelings-vocab", "énervé", "feelings", "7-9", "😠"),
     ("feelings-vocab", "inquiet", "feelings", "10-12", "😟"),
-    ("avoir-expressions", "avoir peur", "feelings", "7-9", "😨"),
     ("avoir-expressions", "avoir faim", "feelings", "7-9", "😋"),
     ("describing-people", "drôle", "feelings", "7-9", "😂"),
     # describing
@@ -311,9 +310,11 @@ DENY_EN = {
     "pain", "hurt", "hurts", "ache", "headache", "sick", "ill", "illness", "hospital", "doctor", "medicine",
     "fever", "flu", "broken", "kiss", "kissing", "boyfriend", "girlfriend", "husband", "wife", "sexy", "date",
     "work", "job", "boss", "news",
+    # fear (the kids suitability judge, backend/supabase/functions/_shared/kids_suitability.ts, flags these too)
+    "afraid", "scared", "scary", "fear", "monster", "ghost", "nightmare",
 }
 DENY_FR = {"vin", "bière", "alcool", "argent", "euros", "mal", "malade", "hôpital", "médecin", "mort",
-           "tuer", "fusil", "bisou", "travail", "prix", "coûte"}
+           "tuer", "fusil", "bisou", "travail", "prix", "coûte", "peur", "monstre", "fantôme"}
 
 # Leading articles stripped to get the bare word the speech matcher also accepts.
 ARTICLE = re.compile(r"^(le |la |les |l'|un |une |des |du |de la |de l')", re.IGNORECASE)

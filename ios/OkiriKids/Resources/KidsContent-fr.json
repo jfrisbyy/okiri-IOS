@@ -144,7 +144,7 @@
   ],
   "language": "fr",
   "languageName": "French",
-  "packVersion": "2026-12-09.1",
+  "packVersion": "2026-12-10.1",
   "rhymes": [
     {
       "audio": null,
@@ -2047,24 +2047,6 @@
         "url": null
       },
       "target": "avoir faim"
-    },
-    {
-      "accepted": [
-        "peur"
-      ],
-      "audio": null,
-      "category": "feelings",
-      "english": "to be afraid",
-      "id": "fr.feelings.avoir-peur",
-      "minBand": "7-9",
-      "picture": "😨",
-      "source": {
-        "credit": null,
-        "licence": "Okiri",
-        "title": "Okiri Foundation content (checked)",
-        "url": null
-      },
-      "target": "avoir peur"
     },
     {
       "accepted": [

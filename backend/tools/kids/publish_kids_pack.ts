@@ -8,6 +8,10 @@
 // content), uploads each file to the private `kids-packs` bucket (migration 0045) under an immutable key per pack version,
 // and asks the `kids` function to stage and activate a catalogue manifest with one `pack.<lang>` row per language.
 //
+// A pack is published only with an approved review record for that exact version in ios/tools/kids/review/ (the
+// suitability judge's report with the human block filled in: backend/tools/kids/judge_kids_pack.ts). `--unreviewed`
+// skips that check for a dry run only, never for --apply.
+//
 // --apply needs: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (the upload; the bucket has no client policy) and
 // CLIP_POOL_CRON_SECRET (publish_pack is a trusted route). The deploy steward runs it; nothing here touches a child
 // or a device. The manifest version must be above the active one (the function refuses a stale or conflicting version);
@@ -15,6 +19,7 @@
 
 import { KIDS_CONFIG } from "../../supabase/functions/_shared/config.ts";
 import type { KidsCatalogueEntry, KidsCatalogueManifest } from "../../supabase/functions/_shared/kids_catalogue.ts";
+import { type KidsReviewReport, kidsReviewBlockers } from "../../supabase/functions/_shared/kids_suitability.ts";
 
 const DAY = 24 * 60 * 60_000;
 
@@ -66,10 +71,25 @@ if (langs.length === 0) {
   Deno.exit(2);
 }
 
+const reviews = new URL("ios/tools/kids/review/", root);
+function readReview(lang: string, version: string): KidsReviewReport | null {
+  try {
+    return JSON.parse(Deno.readTextFileSync(new URL(`KidsContent-${lang}.${version}.review.json`, reviews))) as KidsReviewReport;
+  } catch {
+    return null;
+  }
+}
+
 const now = Date.now();
 const uploads: { key: string; bytes: Uint8Array }[] = [];
+let unreviewed = 0;
 const rows: KidsCatalogueEntry[] = langs.map((lang) => {
   const { pack, bytes } = readPack(lang);
+  const blockers = kidsReviewBlockers(readReview(lang, pack.packVersion), pack);
+  if (blockers.length) {
+    unreviewed++;
+    console.error(`${lang} ${pack.packVersion} is not cleared for children: ${blockers.join("; ")}`);
+  }
   const key = `${KIDS_CONFIG.packs.assetPrefix}${lang}/KidsContent-${lang}.${pack.packVersion}.json`;
   uploads.push({ key, bytes });
   return {
@@ -84,8 +104,8 @@ const rows: KidsCatalogueEntry[] = langs.map((lang) => {
       appeal: { little_kids: 0.25, kids: 0.25, tweens: 0.25, teens: 0.25 },
       source: { kind: "first_party", channelId: "okiri-kids" },
       rights: { status: "granted", expiresAt: null, revision: pack.packVersion },
-      // The pack's text is checked content (build_kids_content.py --check, two independent language reviews); the
-      // review verdicts record that the shipped file is the one that was checked.
+      // The pack's text is checked content (build_kids_content.py --check, two independent language reviews) and the
+      // review record for this version (rules + model judge + an adult's approval) was read above.
       review: { status: "approved", version: `pack-${pack.packVersion}`, revision: pack.packVersion, language: "passed", suitability: "passed", human: "passed" },
       withdrawn: false,
     },
@@ -94,6 +114,11 @@ const rows: KidsCatalogueEntry[] = langs.map((lang) => {
     attribution: "Okiri",
   } as KidsCatalogueEntry;
 });
+
+if (unreviewed && (apply || !Deno.args.includes("--unreviewed"))) {
+  console.error(apply ? "refusing to publish an unreviewed pack" : "dry run of an unreviewed pack needs --unreviewed");
+  Deno.exit(1);
+}
 
 const manifest: KidsCatalogueManifest = {
   schemaVersion: 1,

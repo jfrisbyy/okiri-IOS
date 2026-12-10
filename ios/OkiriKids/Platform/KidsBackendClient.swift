@@ -167,9 +167,31 @@ nonisolated struct KidsBackendClient: Sendable {
 
     nonisolated static let decoder: JSONDecoder = {
         let d = JSONDecoder()
-        d.dateDecodingStrategy = .iso8601
+        d.dateDecodingStrategy = .custom { decoder in
+            let text = try decoder.singleValueContainer().decode(String.self)
+            guard let date = parseDate(text) else {
+                throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "not a date: \(text)"))
+            }
+            return date
+        }
         return d
     }()
+
+    /// ISO 8601 as the backend writes it: JavaScript's "…T13:00:00.000Z" or Postgres's "…T13:00:00.123456+00:00".
+    nonisolated static func parseDate(_ text: String) -> Date? {
+        let plain = ISO8601DateFormatter()
+        if let d = plain.date(from: text) { return d }
+        let fractional = ISO8601DateFormatter()
+        fractional.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        // Trim or pad the fraction to three digits (the formatter accepts exactly three).
+        var fixed = text
+        if let range = text.range(of: #"\.(\d+)"#, options: .regularExpression) {
+            let digits = String(text[range].dropFirst())
+            let three = String((digits + "000").prefix(3))
+            fixed.replaceSubrange(range, with: "." + three)
+        }
+        return fractional.date(from: fixed) ?? fractional.date(from: text)
+    }
 
     // MARK: Transport
 

@@ -60,3 +60,14 @@ It is real, casual, native text from real people, and both sides benefit (the ta
 - Mastodon source: ~20–30 h.
 - Threads linked exchange: ~15–25 h.
 - Labelled "Café Okiri" posts, using the existing content pipeline: ~10–15 h per batch of languages.
+
+## Reality check on Bluesky (10 Dec 2026)
+- **Size:** about 46 M registered accounts, but about 10.7 M monthly and about 3 M daily active (mid-2026). Monthly use is down about 52% from the late-2024 peak. Small next to X and Threads. Sources: TechCrunch, 11 Aug 2026; Daring Fireball, 21 Aug 2026.
+- **Languages:** mostly English, plus a large Japanese community. German and French are much smaller; Portuguese and Spanish are minor. No dated authoritative breakdown exists. Most of our 44 languages will have almost no posts.
+- **Permissions:** public posts are openly readable with no key or fee, but public is not a grant of rights.
+  - Apps must follow Bluesky's developer guidelines and ToS; access can be suspended for violations.
+  - Plan for: attribution and a link back, deletion sync, honouring moderation labels, and no AI training on posts.
+  - The full guidelines have not been read yet; that is required before building.
+- **Revised conclusion:**
+  - Bluesky is a useful secondary card source for a few languages (fr, de, ja and some others), not a foundation for the 44-language exchange.
+  - Investigate instead: **comments on the YouTube clips we already show.** They are real casual native text in every language, tied to the clip; but they are constrained by the YouTube API quota and terms (already our tightest limit) and need a terms check.

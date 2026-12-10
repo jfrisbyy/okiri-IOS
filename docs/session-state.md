@@ -1,8 +1,91 @@
-# Okiri session state · 8 December 2026
+# Okiri session state · 10 December 2026
 
-Read [the launch handoff](launch-handoff.md) for product decisions, [the verifier](wave5-verifier.md) for the release checks, and [the deploy record](deploy-2026-12-08.md) for production details.
+Read [the launch handoff](launch-handoff.md) for product decisions, [the 24-hour plan](plan-24h.md) and
+[its status board](plan-24h-status.md) for the push of 9–10 December, [the roadmap](roadmap-full.md) for what
+comes after it, and [the deploy record](deploy-2026-12-08.md) for production.
 
-## Resume here
+## Resume here (written by session 1, the integrator, at 06:10 UTC on 10 December; the push is still running)
+
+**`main` is `1c39211`.** `claude/p24-integrate` is `main` plus status-board commits. Session 1 is the only session
+that should write `main`: fast-forward only, from `claude/p24-integrate`, after the checks below. One other session
+(F3, native UI) pushed to `main` directly twice on 9 December; its status section says the owner asked for it.
+
+What `main` holds, in landing order (details and commit ids: the status board):
+
+1. The native hub (native-ui, live-class-projector, classroom-social), s00, s09, content-intake, the handoff docs.
+2. Backend B1 and B2 (reliability layer, migration 0037) and Okiri HQ v1 (0080).
+3. Engine phase A (evaluation harness), lessons (prompt v2, tagging audit, difficulty v2, writer replay and the
+   prepared, unexecuted French import), Okiri Kids v1 (0044), languages A and B (44 curricula, the acceptance suite).
+4. R6: the salvage pack, the s05 script line, the s02 feed line.
+5. Store phases A and B, engine phase B batches 1 to 3 (migrations 0069, 0070), the roadmap.
+6. The native kit (slices 1 and 2 and two later handovers, through `claude/p24-native-ui` @ `1dfa50d`).
+7. The Codex integration session's branch (Codex packages C1–C4 and C6–C8 with their app wiring), the Codex QA
+   reports, and the engine v3 study.
+
+How it was checked at `1c39211`:
+
+- macOS build gate (`.github/workflows/apple-build-gate.yml`): `xcodebuild build-for-testing` green for Okiri,
+  Okiri with `OKIRI_SCHOOL_WORKSPACES`, and Okiri Kids. It compiles; it runs no tests.
+- Linux harness: 2013 tests in 173 suites passed, 3 known issues (two open engine goldens and the engine v3 study's
+  launch goldens). A full run takes about 37 minutes.
+- Backend: `deno task test` 924/0, Node shim 923/0, `deno task check` clean, 35 pg-checks, lints, fixture and
+  registry checks, Kids harness 139/139, web 12/12, HQ smoke.
+- Simulator tests (`native-ui-candidate.yml`, runs on pushes to `main`): the speech group is green. In the
+  home-and-playback group two tests fail in about half the runs: `ReaderSelectionUITests` phrase drag (likely the
+  on-device translation fallback raising Apple's download popover over the word sheet) and
+  `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` (not investigated).
+- **Nothing has run on a phone.**
+
+Not on `main`, and why:
+
+- Session 4's `typed-search` fix (`claude/p24-backend` @ `11c5a1e`): bounced. It fails a Deno-only test and makes a
+  signed-out catalogue search return 401. `typed-search` and migration 0036 are not deployed.
+- Okiri HQ v1.1 (`claude/p24-hq`, migration 0081 claimed): work in progress, never handed over.
+- `claude/p24-deploy`: a deploy record for `b43f31d`, docs only, no handover line.
+- Commits after the last handover on `claude/p24-native-ui`, `claude/p24-engine` and `claude/p24-codex-integration`.
+
+Held, on the tree but not to be deployed or switched on without the owner: Kids `0044_kids_family.sql` and the
+`kids` function; the school migrations 0048–0068 and their functions (the school stack is dark, and two learner
+columns have no deletion path yet: `user_data_registry_test.ts`, SCH-1); the offline French lesson import
+(`backend/tools/lesson_import`, decision O-LES1); every language except French (all gated); store mode (off).
+
+## Branches after the push
+
+Superseded: their content is on `main` through another branch. Kept, not deleted.
+
+| Branch | Where its content went |
+|---|---|
+| `codex/okiri-20261208/s01`, `s03`, `s04`, `s06`, `s07`, `s12` | squashed into the native hub (`codex/okiri-20261209/native-ui`) |
+| `codex/okiri-20261208/s10`, `s11`, `codex/okiri-20261209/school-services` | inside the hub |
+| `codex/okiri-20261209/native-ui`, `live-class-projector`, `classroom-social` | merged (the hub) |
+| `codex/okiri-20261208/s00`, `s09`, `codex/okiri-20261209/content-intake` | merged (batch 0) |
+| `codex/okiri-20261208/s08` | family and Kids half taken by path (`claude/p24-salvage-hub`, Kids) |
+| `codex/okiri-20261208/s02`, `codex/okiri-20261209/adaptive-material`, `learning-loop` | merged through `claude/p24-feed-line` (learning-loop: its own changes only) |
+| `codex/okiri-20261209/beginner-feed` | research and diagnostics only; its scorer hooks were not taken |
+| `codex/okiri-20261208/s05`, `codex/okiri-20261209/script-teaching`, `script-language-runtime` | merged through `claude/p24-script-line` |
+| `codex/okiri-20261209/continuous-placement` | `95bcbe0` taken through `claude/p24-salvage-hub` |
+| `claude/p24-salvage` | replaced by `claude/p24-salvage-hub` (session 3's own note) |
+| `codex/p24-*` | not merged directly; the parts the Codex integration session vetted came through `claude/p24-codex-integration` |
+
+Not merged, on purpose: `codex/okiri-20261209/voice-provider` (parked: Deepgram is an undisclosed vendor) and
+`codex/okiri-website-redesign` (held: unreviewed copy). Not handed over and not checked by session 1:
+`claude/p24-script-runtime-fixes` and `claude/p24-script-teaching-fixes` (session 3's working branches; whether the
+script line contains all of them was not verified).
+
+## Next checks
+
+1. Put a build of `main` on a phone. No commit of this push has run on a device.
+2. Give the two intermittent simulator tests an owner (see above), and the slow-drag feed behaviour session F3
+   could not explain (`NativeHomeUITests.testGuestSlowDragAndSwipe`; a DEBUG trail `-okiri-feed-debug` is in).
+3. Deploy session: `events` and `feed` changed with the feed line and engine phase B; check the status board's
+   deploy notes against what production runs.
+4. Session 4: re-hand over `typed-search` (keep guests served under a per-install and per-IP limit, or get the
+   owner's decision that guests lose catalogue search).
+5. Owner decisions the push left open: whether direct pushes to `main` by other sessions continue; whether the
+   Codex integration route was intended; O-LES1 (French lesson import); K1 (where a child's data lives) before any
+   Kids deploy; S1–S3 before any school deploy; the `gl` and `af` speech routes (not applied: no worker test).
+
+## State on 8 December (before the push)
 
 The verified Wave 5 baseline is `a481fea`. Rork subsequently fixed the ElevenLabs build on `main` at `28268f7`. This working branch incorporates that build fix and the deployment notes through `7c1dfd6`. Use the current Git refs and Supabase migration history when resuming.
 

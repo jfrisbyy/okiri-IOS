@@ -198,14 +198,14 @@ struct GuidedTalkView: View {
             return
         }
         misses += 1
+        // After two misses the child taps instead; nobody is stuck on their voice.
+        let switchToTaps = misses >= 2
+        if switchToTaps { useMic = false }
         Task {
             await model.sayFox("praise.5")
             await model.sayWord(turn.word, slow: true)
-        }
-        // After two misses the child taps instead; nobody is stuck on their voice.
-        if misses >= 2 {
-            useMic = false
-            Task {
+            if switchToTaps {
+                await model.pause(0.3)
                 await model.sayFox("talk.tapIt")
                 await model.sayWord(turn.word)
             }

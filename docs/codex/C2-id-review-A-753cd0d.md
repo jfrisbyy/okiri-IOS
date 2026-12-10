@@ -1,0 +1,19 @@
+# Indonesian linguistic accuracy A, first 55 concepts
+
+[V-doc] I read the first 55 skills on immutable candidate 753cd0d4eb8b266e511427e358cac51942128059, including 550 target-language items with the English renderings and teaching notes, the worked and contrasting sentences, and 165 probe prompts, keys and alternatives. I used the Indonesian notes and variety policy at cd099a1d. The reference combines standard EYD Indonesian with conversational usage, and separately marks Jakarta-specific recognition. This first opinion was formed independently. [Candidate](https://github.com/jfrisbyy/okiri-IOS/blob/753cd0d4eb8b266e511427e358cac51942128059/content/foundation/id.json)
+
+[I] The corrections below concern meaning, idiom, or the target variety. They apply to all copies of a line in a teaching example, item or probe.
+
+| Severity | Skill | Finding and concrete correction |
+|---|---|---|
+| Medium | places-town-vocab.p2 | “Puskesmas ada di depan pasar” means that the health centre is in front of the market. “Opposite the market” teaches a more specific spatial relation across from it. Use “in front of the market,” or change the target to “Puskesmas ada di seberang pasar” if opposite is intended. |
+| Medium | particle-ya-and-tags.6 | “Terima kasih, ya” expresses warm thanks in this isolated exchange. The line's feedback says so, but “Thanks, okay?” sounds like a demand for agreement. Use “Thanks!” and retain the particle note. |
+| Medium | body-vocab.5/p2 | For the modeled reading “his own nose,” “Dia menunjuk hidungnya sendiri” gives learners the idiomatic reflexive possessive construction. The current “hidung sendiri” is clipped. Use parallel possessed body-part options or reframe the cloze so the suffix is visible and the correct answer still fits the on-screen sentence. |
+| Medium | likes-and-dislikes.9 | “Yang paling saya suka berenang” can be read as though the person or thing most liked swims. To teach the intended preference unambiguously use “Saya paling suka berenang” (“I like swimming best”), or “Yang paling saya sukai adalah berenang.” |
+| Low | yang-the-one commonMistake/p1 | “Yang merah” identifies the red one; the phrase alone does not encode a request. Explain that it becomes a request through context. For a shop request model “Saya mau yang hitam, Bu” or “Yang hitam, ya, Bu” in place of “Yang hitam, tolong.” |
+| Low | kami-vs-kita.p3 | “Ini rumah kita berdua” includes the listener in “our”; it does not independently establish legal residence or other facts about occupancy. Key the answer to inclusion, e.g. “Yes, the listener is one of the two people included in our.” |
+| Low | svo-word-order.3, time-words-not-tense.7, family-vocab.5, basic-prepositions-di-ke-dari.6 | Match named-family English “Mum/Dad/Grandpa/Grandma” to how the Indonesian sentence identifies the person. Either capitalize an Indonesian kin term used in place of the name (e.g. “bersama Kakek”), or use an explicit possessor in both languages (e.g. “Rani membantu ibunya”, “Rani helps her mother”). Leave generic or explicitly possessed common nouns lower-case. |
+| Low | places-town-vocab.3 | For a neutral learner model prefer “Saya ke puskesmas untuk periksa” or “Saya mau periksa di puskesmas” to “Saya periksa ke puskesmas.” This makes destination and location of examination distinct. |
+| Low | r-sound.6 | “Membuka layar ponselnya” does not reliably mean “opens his phone screen.” If teaching the final r of layar, “Ayah membersihkan layar ponselnya” / “Dad cleans his phone screen” keeps the same target and works without a device-specific gesture. |
+
+The written sound explanations properly allow regional differences and distinguish written practice from demonstration of actual pronunciation. The review covers language judgments in this candidate. It provides no measured learner or recorded audio evidence.

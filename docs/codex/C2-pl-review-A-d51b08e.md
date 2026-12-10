@@ -1,0 +1,3 @@
+# Polish written accuracy A, final seven concepts
+
+[V-doc] Frozen d51b08e. Read all ten target examples and the three assessment stimuli and choices for each of online-transactions, relaying-the-main-point, group-task-language, telling-what-you-did, polite-requests, informal-messages and titles-and-address. [I] The title and case examples distinguish Panie doktorze and panią Nowak. Imperfective background, the room-change notice, failed payment, and casual nwm each have an identifiable intended reading. No additional required linguistic corrections in this slice. The four staged reviews reach all 107 concepts.

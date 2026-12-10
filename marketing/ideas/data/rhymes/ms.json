@@ -1,0 +1,475 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "ms",
+ "items": [
+  {
+   "id": "a-firefly-at-night",
+   "kind": "proverb",
+   "title": "Bagai klip-klip terbang malam",
+   "title_en": "A Firefly at Night",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n301.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 96, proverb no. 27, scan leaf n301. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/a-firefly-at-night.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-hair-in-flour",
+   "kind": "proverb",
+   "title": "Bagai men-arek rambut di-dalam tepong",
+   "title_en": "A Hair in Flour",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n302.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 97, proverb no. 31, scan leaf n302. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/a-hair-in-flour.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-meal-and-a-paddle",
+   "kind": "proverb",
+   "title": "Malu makan prot lapar",
+   "title_en": "A Meal and a Paddle",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n322.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 117, proverb no. 100, scan leaf n322. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/a-meal-and-a-paddle.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-nod-and-a-shake",
+   "kind": "proverb",
+   "title": "Anggok bukan géling ya",
+   "title_en": "A Nod and a Shake",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n294.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 89, proverb no. 3, scan leaf n294. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/a-nod-and-a-shake.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-root-that-bends",
+   "kind": "proverb",
+   "title": "Lemah liat kayu akar di-lentok bulih di-patah ta’dapat",
+   "title_en": "A Root That Bends",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n321.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 116, proverb no. 96, scan leaf n321. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/a-root-that-bends.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "asking-the-way",
+   "kind": "proverb",
+   "title": "Segan ber-tanya sesat jalan",
+   "title_en": "Asking the Way",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n314.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 109, proverb no. 72, scan leaf n314. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/asking-the-way.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "cheering-from-the-sidelines",
+   "kind": "proverb",
+   "title": "Kalah menang ta’tahu ber-sorak bulih",
+   "title_en": "Cheering from the Sidelines",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n318.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 113, proverb no. 85, scan leaf n318. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/cheering-from-the-sidelines.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "mending-what-you-can",
+   "kind": "proverb",
+   "title": "Ta’ bulih di-baik-i jangan di-pichah-kan",
+   "title_en": "Mending What You Can",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n305.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 100, proverb no. 43, scan leaf n305. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/mending-what-you-can.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "new-growth",
+   "kind": "proverb",
+   "title": "Patah tumboh hilang ber-ganti",
+   "title_en": "New Growth",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n316.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 111, proverb no. 82, scan leaf n316. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/new-growth.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-bamboo-and-the-bank",
+   "kind": "proverb",
+   "title": "Bagai aur gantong ka-tebing, bagai tebing gantong ka-aur",
+   "title_en": "The Bamboo and the Bank",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n298.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 93, proverb no. 17, scan leaf n298. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/the-bamboo-and-the-bank.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-frog-and-its-shell",
+   "kind": "proverb",
+   "title": "S’ekor katak di-bawah tempurong di-sangka-kan tiada dunia iang lain",
+   "title_en": "The Frog and Its Shell",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n315.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 110, proverb no. 76, scan leaf n315. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/the-frog-and-its-shell.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-little-crocodile-swims",
+   "kind": "proverb",
+   "title": "Ta’ usah-lah ajar anak buaya bernang, dia sudah pandai sedia",
+   "title_en": "The Little Crocodile Swims",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n306.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 101, proverb no. 46, scan leaf n306. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/the-little-crocodile-swims.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-pole-in-the-current",
+   "kind": "proverb",
+   "title": "Bagai galah di-tengah arus",
+   "title_en": "The Pole in the Current",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n302.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 97, proverb no. 29, scan leaf n302. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/the-pole-in-the-current.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-seed-on-the-tray",
+   "kind": "proverb",
+   "title": "Seperti saga di-atas talam",
+   "title_en": "The Seed on the Tray",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n313.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 108, proverb no. 68, scan leaf n313. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery",
+    "saga is a seed of the red-bead tree; avoid handling or eating unidentified seeds"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/the-seed-on-the-tray.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "two-fragrant-woods",
+   "kind": "proverb",
+   "title": "Gharu di-bakar kemenyan ber-bau",
+   "title_en": "Two Fragrant Woods",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n321.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 116, proverb no. 95, scan leaf n321. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/two-fragrant-woods.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "waiting-for-the-fig",
+   "kind": "proverb",
+   "title": "Me-nanti ara ta’ ber-getah",
+   "title_en": "Waiting for the Fig",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n323.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 118, proverb no. 104, scan leaf n323. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/waiting-for-the-fig.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "water-on-stone",
+   "kind": "proverb",
+   "title": "Bagai ayer titek ka-batu",
+   "title_en": "Water on Stone",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n298.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 93, proverb no. 18, scan leaf n298. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/water-on-stone.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "where-the-elephants-went",
+   "kind": "proverb",
+   "title": "Seperti tempat gajah lalu",
+   "title_en": "Where the Elephants Went",
+   "author": "Traditional; collected by Hugh Clifford",
+   "source": {
+    "url": "https://archive.org/download/journalofstra23241891roya/page/n313.jpg",
+    "edition": "Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 108, proverb no. 67, scan leaf n313. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Rumi spelling",
+    "Pahang collection context",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ms/where-the-elephants-went.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

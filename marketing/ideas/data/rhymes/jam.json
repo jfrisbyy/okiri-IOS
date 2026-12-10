@@ -1,0 +1,397 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "jam",
+ "items": [
+  {
+   "id": "all-them-gal-a-ride-merry-go-round",
+   "kind": "song",
+   "title": "All them gal a ride merry-go-round",
+   "title_en": "Riding the Merry-Go-Round",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. CXLVI (146), p. 241; verse beginning \"All them gal a ride merry-go-round,\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Dance rhyme. Read the exact text and literal gloss in content/rhymes/jam/all-them-gal-a-ride-merry-go-round.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "aunty-mary-oh",
+   "kind": "song",
+   "title": "Aunty Mary oh!",
+   "title_en": "Aunt Mary",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. LXV (65), p. 169; verse beginning \"Aunty Mary oh!\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Work chant. Read the exact text and literal gloss in content/rhymes/jam/aunty-mary-oh.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "birdyzeena",
+   "kind": "song",
+   "title": "Birdyzeena",
+   "title_en": "Birdyzeena",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. CLVI (156), p. 249; verse beginning \"Birdyzeena, Birdyzeena,\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Dance rhyme. Read the exact text and literal gloss in content/rhymes/jam/birdyzeena.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "blackbird-a-eat-puppa-corn",
+   "kind": "song",
+   "title": "Blackbird a eat puppa corn",
+   "title_en": "Blackbirds Are Eating Papa’s Corn",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. CLXXIX (179), p. 265; verse beginning \"Blackbird a eat puppa corn, oh!\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Dance rhyme. Read the exact text and literal gloss in content/rhymes/jam/blackbird-a-eat-puppa-corn.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "jimmy-rampy",
+   "kind": "song",
+   "title": "Jimmy Rampy",
+   "title_en": "Jimmy Rampy",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. CLXXVI (176), p. 263; verse beginning \"Jimmy Rampy a come oh, Sal oh!\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Dance rhyme. Read the exact text and literal gloss in content/rhymes/jam/jimmy-rampy.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "me-cock-a-crow",
+   "kind": "song",
+   "title": "Me cock a crow",
+   "title_en": "My Rooster Crows",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. LXXIV (74), p. 174; verse beginning \"Me cock a crow coocoorico,\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Work chant. Read the exact text and literal gloss in content/rhymes/jam/me-cock-a-crow.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "me-donkey-want-water",
+   "kind": "song",
+   "title": "Me donkey want water",
+   "title_en": "My Donkey Wants Water",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. LXXXIV (84), p. 183; verse beginning \"Me donkey want water, rub him down Joe,\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Work chant. Read the exact text and literal gloss in content/rhymes/jam/me-donkey-want-water.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "me-los-me-gold-ring",
+   "kind": "nursery_rhyme",
+   "title": "Me los' me gold ring",
+   "title_en": "I Lost My Gold Ring",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. XCV (95), p. 197; verse beginning \"Me los' me gold ring fin' an' gi' me,\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Ring rhyme. Read the exact text and literal gloss in content/rhymes/jam/me-los-me-gold-ring.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "me-want-go-home",
+   "kind": "song",
+   "title": "Me want go home",
+   "title_en": "I Want to Go Home",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. LXXXVII (87), p. 187; verse beginning \"Me want go home a yard oh!\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Work chant. Read the exact text and literal gloss in content/rhymes/jam/me-want-go-home.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "notty-shaw",
+   "kind": "song",
+   "title": "Notty Shaw",
+   "title_en": "Notty Shaw",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. CLXXXI (181), p. 266; verse beginning \"Notty Shaw, you better go home;\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Dance rhyme. Read the exact text and literal gloss in content/rhymes/jam/notty-shaw.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "pass-the-ball",
+   "kind": "nursery_rhyme",
+   "title": "Pass the ball",
+   "title_en": "Pass the Ball",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. XCIV (94), p. 196; verse beginning \"Pass the ball an' the ball goin' round,\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Ring rhyme. Read the exact text and literal gloss in content/rhymes/jam/pass-the-ball.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "tell-mr-bell",
+   "kind": "song",
+   "title": "Tell Mr. Bell",
+   "title_en": "Tell Mister Bell",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. LV (55), p. 161; verse beginning \"Tell Mister Bell me go plant coco,\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "historical coinage: the collector equates local fuppence with threepence",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Work chant. Read the exact text and literal gloss in content/rhymes/jam/tell-mr-bell.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "tell-mr-linky",
+   "kind": "song",
+   "title": "Tell Mr. Linky",
+   "title_en": "Tell Mister Linky",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. LIV (54), p. 160; verse beginning \"Tell Mister Linky me want go, hm! hm!\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Work chant. Read the exact text and literal gloss in content/rhymes/jam/tell-mr-linky.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-one-shirt-i-have",
+   "kind": "song",
+   "title": "The one shirt I have",
+   "title_en": "My Only Shirt",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. LVIII (58), p. 164; verse beginning \"The one shirt I have ratta cut ahm,\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Work chant. Read the exact text and literal gloss in content/rhymes/jam/the-one-shirt-i-have.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "wednesday-morning-before-day",
+   "kind": "song",
+   "title": "Wednesday morning before day",
+   "title_en": "Wednesday Before Daybreak",
+   "author": "Traditional; Walter Jekyll, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/35410/pg35410.txt",
+    "edition": "Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at No. LXII (62), p. 167; verse beginning \"Wednesday morning before day,\""
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Jamaican spelling",
+    "spoken delivery",
+    "period transcription of Jamaican speech"
+   ],
+   "note_en": "Work chant. Read the exact text and literal gloss in content/rhymes/jam/wednesday-morning-before-day.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

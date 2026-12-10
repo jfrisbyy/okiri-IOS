@@ -1,0 +1,124 @@
+{
+  "language": "ceb",
+  "plan_source": "FLEURS ceb_ph (google/fleurs, Hugging Face), transcripts of the train/dev/test splits, re-ranked by Okiri's own caption counts once the pool passes ~2M running words",
+  "resources": [
+    {
+      "id": "fleurs_train",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ceb_ph/train.tsv",
+      "kind": "data",
+      "sha256": "570f99a83a8d49257cd95dab359c3ee6f5d5e2110ea7c39d7f4e4d3235be4e72"
+    },
+    {
+      "id": "fleurs_dev",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ceb_ph/dev.tsv",
+      "kind": "data",
+      "sha256": "22e98fd67069aa88a61cd2115d576d2fd090ebe576fa421f351bfcec0ebe23ab"
+    },
+    {
+      "id": "fleurs_test",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ceb_ph/test.tsv",
+      "kind": "data",
+      "sha256": "ee76e701edf5bcd1761a855fea93abfdbd8b42d7961158ce13b777fcd25f0c75"
+    },
+    {
+      "id": "fleurs_declaration",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+      "kind": "evidence",
+      "sha256": "688f79f2a5c731af3796e9f683eb02f9b3f09d040decd8c5625d0f37098e71c6"
+    },
+    {
+      "id": "fleurs_terms",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "id": "flores_declaration",
+      "url": "https://raw.githubusercontent.com/facebookresearch/flores/main/README.md",
+      "kind": "evidence",
+      "sha256": "0ba6a247bcc2a14825c8e69223c715276e44f9630bdb1bdbddbef9136acba7b5"
+    },
+    {
+      "id": "flores_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Cebuano-GJA/r2.17/README.md",
+      "kind": "evidence",
+      "sha256": "62708cacce7aa12f7be3301bb44f06e2134a6b1ab3f1d16359f2aba5b05cf7f2"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Cebuano-GJA/r2.17/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Cebuano-GJA/r2.17/ceb_gja-ud-test.conllu",
+      "kind": "data",
+      "sha256": "da9fbfb8260d91d6a0bc14c44ac917fcd848c5b2f7f725d79c548ee27078a96c"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-4.0",
+      "attribution": "Google FLEURS, Conneau et al.",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+      "quote": "All datasets are licensed under the [Creative Commons license (CC-BY)](https://creativecommons.org/licenses/).",
+      "terms_resource": "fleurs_terms",
+      "covers": [
+        "fleurs_train",
+        "fleurs_dev",
+        "fleurs_test"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "FLORES-200 underlying transcript material, Meta AI and collaborators.",
+      "url": "https://raw.githubusercontent.com/facebookresearch/flores/main/README.md",
+      "quote": "* FLORES-200: CC-BY-SA 4.0",
+      "terms_resource": "flores_terms",
+      "covers": [
+        "fleurs_train",
+        "fleurs_dev",
+        "fleurs_test"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Cebuano-GJA r2.17; treebank authors and contributors named in the source README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Cebuano-GJA/r2.17/README.md",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "treebank": "Cebuano-GJA",
+  "version": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "format": "fleurs",
+  "method": "Internal speech reference only. Count lexical tokens in deduplicated primary FLEURS transcriptions and retain only independently observed surface/lemma readings. Label sparse or incomplete morphology explicitly.",
+  "status": "ready",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/ceb.md",
+  "planned_mapping": "Okiri's own Cebuano affix analyser on the Tagalog analyser engine (Okiri code, okiri-own; rules not derived from a licensed database)",
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09",
+  "band_edges": [
+    1000,
+    2000,
+    3000,
+    5000,
+    7000,
+    10000
+  ],
+  "edition_role": "companion"
+}

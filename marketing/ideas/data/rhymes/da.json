@@ -1,0 +1,381 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "da",
+ "items": [
+  {
+   "id": "bohn-19687",
+   "kind": "proverb",
+   "title": "Aldrig er Fugl saa liden, söger jo eget Bo.",
+   "title_en": "No bird is so small that it does not seek its own nest.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 19687"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-19687.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-19827",
+   "kind": "proverb",
+   "title": "Bedre een Fugl i Haanden end to paa Taget.",
+   "title_en": "Better one bird in the hand than two on the roof.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 19827"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-19827.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-19857",
+   "kind": "proverb",
+   "title": "Bedre er Bröd end Fuglesang.",
+   "title_en": "Bread is better than birdsong.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 19857"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-19857.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-19882",
+   "kind": "proverb",
+   "title": "Bedre er liden Nagle for Huus end slet ingen.",
+   "title_en": "A small nail for the house is better than none at all.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 19882"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-19882.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-19938",
+   "kind": "proverb",
+   "title": "Blomster er Frugtens Fæstepenge.",
+   "title_en": "Flowers are the fruit’s pledge money.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 19938"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-19938.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-20072",
+   "kind": "proverb",
+   "title": "Den förste Fugl fanger det förste Korn.",
+   "title_en": "The first bird catches the first grain.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 20072"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-20072.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-20096",
+   "kind": "proverb",
+   "title": "Den kan snarest spilde, som har Karret i Haand.",
+   "title_en": "The one holding the vessel can most easily spill.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 20096"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-20096.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-20139",
+   "kind": "proverb",
+   "title": "Den sene Ko faaer det sure Græs.",
+   "title_en": "The late cow gets the sour grass.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 20139"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-20139.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-20260",
+   "kind": "proverb",
+   "title": "Der löber meget Vand i Dammen, medens Mölleren sover.",
+   "title_en": "Much water runs into the millpond while the miller sleeps.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 20260"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-20260.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-20351",
+   "kind": "proverb",
+   "title": "Det er ei hvert Slags Træ som duer til Træskoe.",
+   "title_en": "Not every kind of wood is good for wooden shoes.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 20351"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-20351.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-20456",
+   "kind": "proverb",
+   "title": "Det er ikke lang Vei til Vennehuus.",
+   "title_en": "It is not a long road to a friend’s house.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 20456"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-20456.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-20668",
+   "kind": "proverb",
+   "title": "Een Svale giör ingen Sommer.",
+   "title_en": "One swallow makes no summer.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 20668"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-20668.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-20738",
+   "kind": "proverb",
+   "title": "Enhver Fugl har sine Fieder behov.",
+   "title_en": "Every bird needs its feathers.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 20738"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-20738.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-20793",
+   "kind": "proverb",
+   "title": "Et lidet Muln kan skiule baade Sol og Maane.",
+   "title_en": "A little cloud can hide both sun and moon.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 20793"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-20793.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-21023",
+   "kind": "proverb",
+   "title": "Godt er at hvile paa giort Gierning.",
+   "title_en": "It is good to rest after the work is done.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at da section, plain-text line 21023"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/da/bohn-21023.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

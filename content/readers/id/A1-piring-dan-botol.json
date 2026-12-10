@@ -1,0 +1,89 @@
+{
+  "id": "id:A1:piring-dan-botol",
+  "language": "id",
+  "level": "A1",
+  "title": "Dua cara makan",
+  "source": {
+    "work": "Kettu ja haikara",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KETTU%20JA%20HAIKARA",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Rubah mengajak Bangau makan di rumahnya. Ia membawa dua piring lebar. Di setiap piring ada sedikit sup. “Silakan makan,” katanya. Rubah bisa makan dengan mudah. Bangau mencoba. Paruhnya panjang, tetapi sup di piring itu terlalu sedikit untuk ia ambil. Ia pulang dengan perut kosong.",
+    "Besok Bangau mengajak Rubah datang ke rumahnya. Makanan sudah siap. Baunya enak. Di atas meja ada dua botol yang tinggi. Leher botol itu panjang dan kecil. Bangau memasukkan paruhnya dan mulai makan. Rubah mencoba memasukkan hidungnya. Tidak bisa. Ia mengitari meja, tetapi kedua botol itu sama.",
+    "“Silakan makan,” kata Bangau. Sekarang Rubah tahu bagaimana rasanya datang sebagai tamu dan melihat orang lain makan sendirian. Dulu ia mengira piring yang baik untuk dirinya juga cukup baik untuk tamunya."
+  ],
+  "glossary": [
+    {
+      "term": "bangau",
+      "meaning_en": "stork"
+    },
+    {
+      "term": "rubah",
+      "meaning_en": "fox"
+    },
+    {
+      "term": "paruhnya",
+      "meaning_en": "its beak"
+    },
+    {
+      "term": "piring",
+      "meaning_en": "plate"
+    },
+    {
+      "term": "sup",
+      "meaning_en": "soup"
+    },
+    {
+      "term": "botol",
+      "meaning_en": "bottle"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa yang ada di rumah Rubah?",
+      "options": [
+        "Air di botol tinggi",
+        "Nasi di gelas",
+        "Sup di piring lebar",
+        "Buah di tas"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Mengapa Bangau pulang tanpa makan?",
+      "options": [
+        "Ia harus segera tidur.",
+        "Ia tidak datang ke rumah Rubah.",
+        "Ia lupa membawa piring.",
+        "Ia sulit mengambil sup dengan paruhnya."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Benda apa yang membuat Rubah sulit makan di rumah Bangau?",
+      "options": [
+        "Botol dengan leher kecil",
+        "Meja yang rendah",
+        "Pintu yang kecil",
+        "Kursi yang tinggi"
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Mengapa Bangau bisa makan di sana?",
+      "options": [
+        "Ia memecahkan botol.",
+        "Paruhnya bisa masuk ke botol.",
+        "Ia membawa piring dari rumah.",
+        "Ia menunggu Rubah pergi."
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Temanmu tidak bisa makan sup dari piring. Kamu memberi dia apa?"
+}

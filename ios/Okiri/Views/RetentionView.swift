@@ -324,7 +324,7 @@ struct ErrorPatternDetailView: View {
 
     /// The concept's authored common mistake, when it has one (firstrun-10-4).
     private var commonMistake: String? {
-        HomeCopy.errorPatternCommonMistake(patternId: pattern.id) { FoundationContentLoader.teaching(for: $0) }
+        HomeCopy.errorPatternCommonMistake(patternId: pattern.id) { store.curriculumTeaching(for: $0) }
     }
 
     var body: some View {

@@ -1,0 +1,61 @@
+{
+  "language": "zh",
+  "plan_source": "wordfreq 3.1.1 Chinese list (Robyn Speer; blend of Wikipedia, OPUS OpenSubtitles 2018 and SUBTLEX, news, books, web, Twitter and the jieba wordlist; jieba-segmented), large_zh.msgpack.gz, blended with FrequencyWords 2018 zh_cn (OpenSubtitles 2018, CC BY-SA 4.0 content) as the spoken companion; interim primary, server-side only, until the Okiri caption pool reaches 3M characters",
+  "resources": [
+    {
+      "id": "wordfreq",
+      "url": "https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/wordfreq/data/large_zh.msgpack.gz",
+      "kind": "data",
+      "sha256": "e079d7aaff1cfb92874850cb3ffbc7b611af939d9d671c1cbda932d968467cdd"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/README.md",
+      "kind": "evidence",
+      "sha256": "0f1db058e1df2e6bda2db5d0ea851a7111d2390ec16a9939d971ef53ea24f684"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "data_notice",
+      "url": "https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/NOTICE.md",
+      "kind": "notice",
+      "sha256": "d9b104dafe63886af55e7cea7484824e32e12d4e1f57f319923dd643b36d6b15"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "wordfreq, Robyn Speer and contributors; upstream attributions in pinned NOTICE.md.",
+      "url": "https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/README.md",
+      "quote": "redistributed under a Creative Commons Attribution-ShareAlike 4.0",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "wordfreq"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "version": "wordfreq 912caf64b657478d1dff1138efdc078947d54bb1",
+  "format": "wordfreq",
+  "method": "Binned wordfreq primary lexical frequencies, including total mass; Chinese primary segmented citation entries are identity keys with POS X. Other targets use observed CoNLL-U morphology and retain unmatched mass. Companion corpus reordering remains separate.",
+  "status": "ready",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/zh.md",
+  "planned_mapping": "n/a for lemmas (Chinese has no inflection; the unit is the segmented word); segmenters jieba 0.42.1 (MIT) for counting and spacy-pkuseg (MIT) for display [V, licences read 9 Dec 2026]",
+  "band_edges": [
+    300,
+    600,
+    1500,
+    3000,
+    5500,
+    8500,
+    11000
+  ],
+  "script": "Han",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Count supplied wordfreq segmentation. Preserve distinct written citation keys, with no conversion between simplified and traditional forms.",
+  "reviewed_on": "2026-12-09"
+}

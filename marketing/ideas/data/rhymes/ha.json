@@ -1,0 +1,341 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "ha",
+ "items": [
+  {
+   "id": "a-house-mother",
+   "kind": "proverb",
+   "title": "Rashin uwa, akan yi uwar dāki",
+   "title_en": "A House-Mother",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/256.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 256, numbered proverb 13. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "sensitive family topic",
+    "historical kinship term"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/a-house-mother.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-knack-for-it",
+   "kind": "proverb",
+   "title": "Mai-hali, mai-sābō",
+   "title_en": "A Knack for It",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/260.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 260, numbered proverb 40. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/a-knack-for-it.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "around-the-house",
+   "kind": "proverb",
+   "title": "Abinda ke giwayan bāyan gida, zaa shi shiga gida ne",
+   "title_en": "Around the House",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/254.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 254, numbered proverb 8. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/around-the-house.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "before-the-milking",
+   "kind": "proverb",
+   "title": "Sānia ashāfanta ake-yi, tun ba afāra twātsanta ba",
+   "title_en": "Before the Milking",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/256.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 256, numbered proverb 18. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/before-the-milking.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "frog-and-crab",
+   "kind": "proverb",
+   "title": "Idan da kamar nika, kwādō ya fi kwāgūa",
+   "title_en": "Frog and Crab",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/258.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 258, numbered proverb 26. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/frog-and-crab.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "henna",
+   "kind": "proverb",
+   "title": "Lalē mai-saurin kāmu",
+   "title_en": "Henna",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/260.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 260, numbered proverb 38. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/henna.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "moon-and-stars",
+   "kind": "proverb",
+   "title": "Rashin farin wata, tāmrārō ke haske",
+   "title_en": "Moon and Stars",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/256.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 256, numbered proverb 12. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/moon-and-stars.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-dancing-hare",
+   "kind": "proverb",
+   "title": "Idan ka gani zōmō shi na baje bunga kare, ya gōyō dāmisa ne",
+   "title_en": "The Dancing Hare",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/254.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 254, numbered proverb 5. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/the-dancing-hare.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-nose-and-the-salt",
+   "kind": "proverb",
+   "title": "Hanchi bai san dādin gishiri ba",
+   "title_en": "The Nose and the Salt",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/254.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 254, numbered proverb 7. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/the-nose-and-the-salt.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-rainy-season",
+   "kind": "proverb",
+   "title": "Dāmanā mai-ban sāmu",
+   "title_en": "The Rainy Season",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/256.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 256, numbered proverb 11. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/the-rainy-season.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-stick-and-the-log",
+   "kind": "proverb",
+   "title": "Gumāgumai ka kwāna da wuta, kirārua sai tōka",
+   "title_en": "The Stick and the Log",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/258.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 258, numbered proverb 29. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/the-stick-and-the-log.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-tidy-house",
+   "kind": "proverb",
+   "title": "Kūsu ne ba shi gida, dōmin hakanan su ke ajia barkatai",
+   "title_en": "The Tidy House",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/256.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 256, numbered proverb 14. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/the-tidy-house.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-two-lookalikes",
+   "kind": "proverb",
+   "title": "Hanunrua ba gōrō ba, agulu ba nāma ba",
+   "title_en": "The Two Lookalikes",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/254.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 254, numbered proverb 2. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/the-two-lookalikes.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-water-splashes",
+   "kind": "proverb",
+   "title": "A shekara sāran rua, sai tanbatse",
+   "title_en": "The Water Splashes",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/258.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 258, numbered proverb 28. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/the-water-splashes.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-well-fish",
+   "kind": "proverb",
+   "title": "Ai wāne kīfin rījīa ne",
+   "title_en": "The Well Fish",
+   "author": "Traditional; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/hausafolklorecus02rattuoft/page/256.jpg",
+    "edition": "R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 256, numbered proverb 16. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "figurative; avoids shaming reserved children"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ha/the-well-fish.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

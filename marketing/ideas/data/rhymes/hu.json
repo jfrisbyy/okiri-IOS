@@ -1,0 +1,424 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "hu",
+ "items": [
+  {
+   "id": "as-far-as-the-blanket",
+   "kind": "proverb",
+   "title": "Addig kell nyujtózni, meddig a takaró ér",
+   "title_en": "As far as the blanket",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n35.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 3, numbered entry 39, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/as-far-as-the-blanket.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "breaking-or-bending-steel",
+   "kind": "proverb",
+   "title": "Könnyebb az acélt eltörni, mint meghajtani",
+   "title_en": "Breaking or bending steel",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n34.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 2, numbered entry 15, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/breaking-or-bending-steel.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "easy-to-give",
+   "kind": "proverb",
+   "title": "Könnyen ád, a kinek van",
+   "title_en": "Easy to give",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n34.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 2, numbered entry 20, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/easy-to-give.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "give-before-being-asked",
+   "kind": "proverb",
+   "title": "Szép ott adni, a hol senki sem kér",
+   "title_en": "Give before being asked",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n34.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 2, numbered entry 23, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/give-before-being-asked.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "iron-while-it-is-hot",
+   "kind": "proverb",
+   "title": "Addig verd a vasat, míg meleg",
+   "title_en": "Iron while it is hot",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n35.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 3, numbered entry 31, proverb only; omit the italicized index word and commentary; first separately printed variant"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/iron-while-it-is-hot.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "lock-the-stable",
+   "kind": "proverb",
+   "title": "Addig zárd be istállódat, míg el nem lopták lovadat",
+   "title_en": "Lock the stable",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n36.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 4, numbered entry 45, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/lock-the-stable.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "nothing-to-give",
+   "kind": "proverb",
+   "title": "A ki nem akar adni azt mondja, hogy nincs",
+   "title_en": "Nothing to give",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n34.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 2, numbered entry 21, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/nothing-to-give.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-floating-gourd",
+   "kind": "proverb",
+   "title": "Addig úszik a tök, míg el nem merül",
+   "title_en": "The floating gourd",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n35.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 3, numbered entry 37, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/the-floating-gourd.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-fox-and-its-tricks",
+   "kind": "proverb",
+   "title": "Addig hányja a róka a cselt, míg csávába kerül",
+   "title_en": "The fox and its tricks",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n35.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 3, numbered entry 35, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/the-fox-and-its-tricks.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-horse-and-its-feed",
+   "kind": "proverb",
+   "title": "Abrakját hordozó lónak nem törik föl a háta",
+   "title_en": "The horse and its feed",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n33.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 1, numbered entry 9, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery",
+    "animal discomfort"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/the-horse-and-its-feed.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-jug-at-the-water",
+   "kind": "proverb",
+   "title": "Addig megy a korsó a vizre, míg eltörik",
+   "title_en": "The jug at the water",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n35.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 3, numbered entry 33, proverb only; omit the italicized index word and commentary; last separately printed variant"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/the-jug-at-the-water.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-tailors-needles",
+   "kind": "proverb",
+   "title": "Sok tűt elöltenek addig a szabók",
+   "title_en": "The tailors needles",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n36.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 4, numbered entry 50, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/the-tailors-needles.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-worn-tablecloth",
+   "kind": "proverb",
+   "title": "A melly abroszt sokan viselnek, szöszszé válik",
+   "title_en": "The worn tablecloth",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n34.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 2, numbered entry 12, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/the-worn-tablecloth.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-young-tree",
+   "kind": "proverb",
+   "title": "Addig kell a fát egyenesíteni, míg fiatal",
+   "title_en": "The young tree",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n34.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 2, numbered entry 27, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery",
+    "tree metaphor; the selected text does not include the collector’s disciplinary comparison"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/the-young-tree.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "through-the-window",
+   "kind": "proverb",
+   "title": "Mindent az ablakon vetnek be neki",
+   "title_en": "Through the window",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n33.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 1, numbered entry 7, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/through-the-window.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "what-you-do-not-need",
+   "kind": "proverb",
+   "title": "Könnyü adni abból, a mi nem kell",
+   "title_en": "What you do not need",
+   "author": "Traditional; collected by Mór Ballagi",
+   "source": {
+    "url": "https://archive.org/download/magyarpldabeszd00plgoog/page/n34.jpg",
+    "edition": "Mór Ballagi (collector), Magyar példabeszédek, közmondások és szójárások gyüjteménye, 1855 edition, Oxford library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 2, numbered entry 22, proverb only; omit the italicized index word and commentary"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Hungarian spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hu/what-you-do-not-need.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

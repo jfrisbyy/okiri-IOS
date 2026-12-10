@@ -1,0 +1,457 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "tr",
+ "items": [
+  {
+   "id": "after-hardship",
+   "kind": "proverb",
+   "title": "Hér ussurden sora yussr var dir",
+   "title_en": "After hardship",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n291.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 271, saying 6 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/after-hardship.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "asking-too-much",
+   "kind": "proverb",
+   "title": "Chogha talib olân âza yetishir",
+   "title_en": "Asking too much",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n284.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 264, saying 2 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation",
+    "historical proverb about expectations; do not discourage asking for help"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/asking-too-much.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "doing-takes-effort",
+   "kind": "proverb",
+   "title": "Zahmetsiz bir shéi olmaz",
+   "title_en": "Doing takes effort",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n288.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 268, saying 2 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/doing-takes-effort.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "earning-respect",
+   "kind": "proverb",
+   "title": "Kishinin hurmeti kendi elindé dir",
+   "title_en": "Earning respect",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n290.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 270, saying 5 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/earning-respect.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "going-too-fast",
+   "kind": "proverb",
+   "title": "Téz ghiden téz yoroulour",
+   "title_en": "Going too fast",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n285.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 265, saying 3 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/going-too-fast.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "learning-from-travel",
+   "kind": "proverb",
+   "title": "Chok yashayan chok bilmaz chok ghézen chok bilir",
+   "title_en": "Learning from travel",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n284.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 264, saying 3 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/learning-from-travel.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "lion-and-fox",
+   "kind": "proverb",
+   "title": "Yatan arsslandan diri tilki yekdir",
+   "title_en": "Lion and fox",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n291.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 271, saying 5 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/lion-and-fox.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "listening-and-speaking",
+   "kind": "proverb",
+   "title": "Bin ishit bir swéylé",
+   "title_en": "Listening and speaking",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n284.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 264, saying 13 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/listening-and-speaking.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "morning-and-evening",
+   "kind": "proverb",
+   "title": "Âkhsham issé yat sabâh issé ghit",
+   "title_en": "Morning and evening",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n287.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 267, saying 1 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/morning-and-evening.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "one-customer",
+   "kind": "proverb",
+   "title": "Bâkkâl bir âdâm ichin dukkian achmaz",
+   "title_en": "One customer",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n285.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 265, saying 8 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/one-customer.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "patience-and-joy",
+   "kind": "proverb",
+   "title": "Sâbr éilémek shazlik anakhtari dir",
+   "title_en": "Patience and joy",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n288.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 268, saying 6 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/patience-and-joy.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "people-need-people",
+   "kind": "proverb",
+   "title": "Adâm âdâma gherek dir",
+   "title_en": "People need people",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n286.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 266, saying 13 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/people-need-people.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "roses-and-thorns",
+   "kind": "proverb",
+   "title": "Dikenden ghiul bitér ghiulden diken",
+   "title_en": "Roses and thorns",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n284.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 264, saying 10 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/roses-and-thorns.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "sowing-and-reaping",
+   "kind": "proverb",
+   "title": "Né ekeérsen onou bichérsin",
+   "title_en": "Sowing and reaping",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n290.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 270, saying 13 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/sowing-and-reaping.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "speak-straight",
+   "kind": "proverb",
+   "title": "Éghri otour doghrou swéylé",
+   "title_en": "Speak straight",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n286.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 266, saying 2 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/speak-straight.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-passing-caravan",
+   "kind": "proverb",
+   "title": "It havlar kiarvan ghechér",
+   "title_en": "The passing caravan",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n286.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 266, saying 14 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/the-passing-caravan.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-wolfs-coat",
+   "kind": "proverb",
+   "title": "Kourt tuyunu déyishdirir khouyounou déyishdirmaz",
+   "title_en": "The wolfs coat",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n289.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 269, saying 3 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/the-wolfs-coat.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "too-many-visits",
+   "kind": "proverb",
+   "title": "Dossta chok varan ekshi souret ghieurur",
+   "title_en": "Too many visits",
+   "author": "Traditional; collected by Charles Wells (1838–1917)",
+   "source": {
+    "url": "https://archive.org/download/apracticalgramm00wellgoog/page/n287.jpg",
+    "edition": "Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 267, saying 10 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography",
+    "Traditional metaphor or observation"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tr/too-many-visits.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

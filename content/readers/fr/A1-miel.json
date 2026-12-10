@@ -1,0 +1,85 @@
+{
+  "id": "fr:A1:miel",
+  "language": "fr",
+  "level": "A1",
+  "title": "Qui sait faire du miel ?",
+  "source": {
+    "work": "Les frelons et les mouches à miel",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Les_frelons_et_les_mouches_a_miel",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rights_url": "https://www.gutenberg.org/ebooks/17941"
+  },
+  "paragraphs": [
+    "À qui est le miel ? Les abeilles disent : « Il est à nous. » Les frelons répondent : « Pas du tout ! C’est notre miel. » Une guêpe écoute les deux groupes. C’est elle qui doit choisir. Des voisins arrivent. Ils parlent de petits animaux avec des ailes. Ils parlent aussi du bruit de leurs ailes. Mais les abeilles et les frelons ont tous des ailes !",
+    "Les jours passent. Le miel attend toujours. Une abeille commence à perdre patience. Elle dit : « Nous parlons depuis longtemps. Essayons autre chose. Nous pouvons travailler ici, les frelons et nous. Regardez bien : qui peut construire une petite maison pleine de miel ? »",
+    "Les abeilles sont prêtes. Les frelons regardent le miel, mais ils ne veulent pas essayer. La guêpe comprend enfin. Elle laisse le miel aux abeilles. Un petit essai lui dit plus que les grands discours."
+  ],
+  "glossary": [
+    {
+      "term": "miel",
+      "meaning_en": "honey"
+    },
+    {
+      "term": "abeilles",
+      "meaning_en": "bees"
+    },
+    {
+      "term": "frelons",
+      "meaning_en": "hornets"
+    },
+    {
+      "term": "guêpe",
+      "meaning_en": "wasp"
+    },
+    {
+      "term": "ailes",
+      "meaning_en": "wings"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Qui doit décider à qui est le miel ?",
+      "options": [
+        "Un frelon.",
+        "Une abeille.",
+        "Un voisin.",
+        "La guêpe."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Pourquoi les voisins ne peuvent-ils pas aider ?",
+      "options": [
+        "Les deux groupes ont des ailes.",
+        "Ils ne voient pas le miel.",
+        "Ils arrivent trop tard.",
+        "Ils ne parlent pas aux abeilles."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Que propose l’abeille ?",
+      "options": [
+        "Un autre jour de discussion.",
+        "Un essai devant tout le monde.",
+        "Un repas avec les voisins.",
+        "Un partage en deux."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Comment réagissent les frelons ?",
+      "options": [
+        "Ils fabriquent du miel.",
+        "Ils donnent un nouveau discours.",
+        "Ils refusent d’essayer.",
+        "Ils appellent d’autres voisins."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Qu’est-ce que tu préfères montrer avec tes mains ?"
+}

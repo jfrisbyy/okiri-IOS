@@ -1,0 +1,55 @@
+{
+  "language": "sv",
+  "plan_source": "Språkbanken Text, Twitter Mix word statistics (stats_twitter.csv, Korp/Sparv-annotated, corpus updated 2022-11-09)",
+  "resources": [
+    {
+      "id": "statistics",
+      "url": "https://svn.spraakbanken.gu.se/sb-arkiv/pub/frekvens/stats_twitter.csv.zip",
+      "kind": "data",
+      "sha256": "8a5dd889b9039532a2388806de5899eff94a76672e495e9300a32a0b84bf5926"
+    },
+    {
+      "id": "primary_terms",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "id": "primary_declaration",
+      "url": "https://sprakbanken.se/en/resources/twitter",
+      "kind": "evidence",
+      "sha256": "a39290db74e2346f133b14eb7fd959ea561d2cd142ed855f8940fe4bb2b7ff66"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-4.0",
+      "attribution": "Språkbanken Text, Korp/Sparv Twitter Mix word statistics.",
+      "url": "https://sprakbanken.se/en/resources/twitter",
+      "quote": "<span>CC-BY-4.0</span>",
+      "terms_resource": "primary_terms",
+      "covers": [
+        "statistics"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "version": "Twitter Mix 2025-04-22",
+  "format": "swedish",
+  "method": "Source-attested Sparv lexical form/lemma/POS/count rows. Unassigned filtered word tokens remain in the denominator.",
+  "status": "ready",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/sv.md",
+  "planned_mapping": "n/a (the file already carries Sparv lemmas, SALDO lemgrams and compound analysis; Sparv is MIT [V], SALDO is CC-BY-4.0 [V]); the same Sparv pipeline is used for Okiri's own pool counts",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
+}

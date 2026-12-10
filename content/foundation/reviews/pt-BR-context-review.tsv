@@ -1,0 +1,907 @@
+skill	authored_example_surface	example_ids	machine_flag	disposition	reason
+noun-gender-pt	levante	noun-gender-pt.4	unmatched	B	Contextual lemma and use [I]: levantar (VERB), rank withheld; imperative 'levante' (você), lemma not listed under this form
+noun-gender-pt	leite	noun-gender-pt.5,noun-gender-pt.p3	above	T	Noun whose gender is taught: item blank is "O leite" and the commonMistake line names o leite.
+noun-gender-pt	ponte	noun-gender-pt.6	above	T	Noun whose gender is taught: item blank is "A ponte" and the commonMistake line names a ponte.
+noun-gender-pt	curta	noun-gender-pt.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective curto (rank withheld) replaced by boa (bom, rank withheld): A viagem foi boa. The tested blank "A viagem" is unchanged.
+noun-gender-pt	mapa	noun-gender-pt.9	above	T	Noun whose gender is taught: item blank is "O mapa" (article + noun gender).
+noun-gender-pt	fria	noun-gender-pt.p2	mixed	B	Contextual lemma and use [I]: frio (ADJ/NOUN), rank withheld; feminine adjective agreeing with mão
+articles-definite-indefinite	comprei	articles-definite-indefinite.1,articles-definite-indefinite.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: comprar (VERB), rank withheld; 1sg preterite
+articles-definite-indefinite	professora	articles-definite-indefinite.3,articles-definite-indefinite.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental profession noun (rank withheld) replaced by médica (médico, rank withheld): Ela é médica. Bare-profession-after-ser pattern kept; blank updated.
+articles-definite-indefinite	feche	articles-definite-indefinite.5	unmatched	B	Contextual lemma and use [I]: fechar (VERB), rank withheld; imperative
+articles-definite-indefinite	papéis	articles-definite-indefinite.6	mixed	B	Contextual lemma and use [I]: papel (NOUN), rank withheld; plural
+articles-definite-indefinite	as	articles-definite-indefinite.8	mixed	B	Contextual lemma and use [I]: o/a (definite article) (DET), rank withheld; as = article rank withheld
+articles-definite-indefinite	portas	articles-definite-indefinite.8	mixed	B	Contextual lemma and use [I]: porta (NOUN), rank withheld; plural
+articles-definite-indefinite	abertas	articles-definite-indefinite.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective aberto (rank withheld) replaced by grandes (grande, rank withheld): As portas são grandes. Blank "As" unchanged.
+articles-definite-indefinite	os	articles-definite-indefinite.9,articles-definite-indefinite.p2	mixed	B	Contextual lemma and use [I]: o (definite article) (DET), rank withheld
+noun-plurals-regular	duas	noun-plurals-regular.1,noun-plurals-regular.7,noun-plurals-regular.teaching.examples.1	mixed	B	Contextual lemma and use [I]: dois (NUM), rank withheld; feminine form
+noun-plurals-regular	casas	noun-plurals-regular.1,noun-plurals-regular.teaching.examples.1	mixed	B	Contextual lemma and use [I]: casa (NOUN), rank withheld; plural
+noun-plurals-regular	amigos	noun-plurals-regular.2,noun-plurals-regular.teaching.examples.2	mixed	B	Contextual lemma and use [I]: amigo (NOUN), rank withheld; plural
+noun-plurals-regular	homens	noun-plurals-regular.3,noun-plurals-regular.p1,noun-plurals-regular.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: homem (NOUN), rank withheld; plural
+noun-plurals-regular	vejo	noun-plurals-regular.4	unmatched	B	Contextual lemma and use [I]: ver (VERB), rank withheld; 1sg present
+noun-plurals-regular	flores	noun-plurals-regular.4,noun-plurals-regular.p3	mixed	B	Contextual lemma and use [I]: flor (NOUN), rank withheld; plural
+noun-plurals-regular	luzes	noun-plurals-regular.5,noun-plurals-regular.p2	mixed	B	Contextual lemma and use [I]: luz (NOUN), rank withheld; plural
+noun-plurals-regular	fortes	noun-plurals-regular.5	mixed	B	Contextual lemma and use [I]: forte (ADJ), rank withheld; plural
+noun-plurals-regular	colheres	noun-plurals-regular.6	unmatched	T	Plural noun in the blank: it shows the -r + -es plural pattern the skill teaches (colher; the noun is not ranked in the lexicon, only a verb colher …).
+noun-plurals-regular	viagens	noun-plurals-regular.7	mixed	B	Contextual lemma and use [I]: viagem (NOUN), rank withheld; plural
+noun-plurals-regular	curtas	noun-plurals-regular.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective curto (rank withheld) replaced by longas (longo, rank withheld): Fiz duas viagens longas.
+noun-plurals-regular	mesas	noun-plurals-regular.8	unmatched	B	Contextual lemma and use [I]: mesa (NOUN), rank withheld; plural
+noun-plurals-regular	pais	noun-plurals-regular.9	mixed	B	Contextual lemma and use [I]: pai (NOUN), rank withheld; pais = parents (pai, rank withheld; pais also rank withheld)
+noun-plurals-regular	os	noun-plurals-regular.10	mixed	B	Contextual lemma and use [I]: o (definite article) (DET), rank withheld
+noun-plurals-regular	as	noun-plurals-regular.p2	mixed	B	Contextual lemma and use [I]: o/a (definite article) (DET), rank withheld
+noun-plurals-regular	boas	noun-plurals-regular.p2	mixed	B	Contextual lemma and use [I]: bom (ADJ), rank withheld; feminine plural
+noun-plurals-regular	comprei	noun-plurals-regular.p3	unmatched	B	Contextual lemma and use [I]: comprar (VERB), rank withheld; 1sg preterite
+subject-pronouns-br	português	subject-pronouns-br.2,subject-pronouns-br.p1,subject-pronouns-br.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental language name (português, rank withheld) replaced by inglês (rank withheld): Você fala inglês? / ___ falam inglês? Blank unchanged.
+subject-pronouns-br	mora	subject-pronouns-br.4,subject-pronouns-br.p2	mixed	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 3sg present
+subject-pronouns-br	juntas	subject-pronouns-br.8	mixed	B	Contextual lemma and use [I]: junto (ADJ/ADV), rank withheld; feminine plural adjective 'juntas' = together
+subject-pronouns-br	amigos	subject-pronouns-br.p3	mixed	B	Contextual lemma and use [I]: amigo (NOUN), rank withheld; plural
+a-gente-for-nos	mora	a-gente-for-nos.4	mixed	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 3sg present
+a-gente-for-nos	moramos	a-gente-for-nos.5	unmatched	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 1pl present 'moramos' (not listed as a form)
+a-gente-for-nos	recife	a-gente-for-nos.5	above	N	Place name: the city of Recife.
+a-gente-for-nos	às	a-gente-for-nos.p1,a-gente-for-nos.p2	unmatched	B	Contextual lemma and use [I]: a + as (a ADP rank withheld + o/a DET rank withheld) (ADP+DET), rank withheld; contraction 'às' before a time
+a-gente-for-nos	daqui	a-gente-for-nos.p3	unmatched	B	Contextual lemma and use [I]: de + aqui (de ADP rank withheld aqui ADV rank withheld) (ADP+ADV), rank withheld; transparent contraction of in-band parts
+present-regular-ar-er-ir	abrimos	present-regular-ar-er-ir.3,present-regular-ar-er-ir.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: abrir (VERB), rank withheld; 1pl present
+present-regular-ar-er-ir	estuda	present-regular-ar-er-ir.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb estudar (rank withheld) replaced by morar (rank withheld): A gente mora aqui; blank updated to mora (same 3sg a gente pattern).
+present-regular-ar-er-ir	frutas	present-regular-ar-er-ir.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun fruta (rank withheld) replaced by carros (carro, rank withheld): Eu vendo carros. Blank "vendo" unchanged.
+present-regular-ar-er-ir	bebemos	present-regular-ar-er-ir.7	unmatched	B	Contextual lemma and use [I]: beber (VERB), rank withheld; 1pl present
+present-regular-ar-er-ir	dividem	present-regular-ar-er-ir.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb dividir (rank withheld) replaced by decidir (rank withheld): Elas decidem agora; blank updated (same -ir, 3pl -em pattern).
+present-regular-ar-er-ir	cartas	present-regular-ar-er-ir.9	mixed	B	Contextual lemma and use [I]: carta (NOUN), rank withheld; plural
+present-regular-ar-er-ir	abro	present-regular-ar-er-ir.10	unmatched	B	Contextual lemma and use [I]: abrir (VERB), rank withheld; 1sg present
+present-regular-ar-er-ir	trabalhamos	present-regular-ar-er-ir.p1	unmatched	B	Contextual lemma and use [I]: trabalhar (VERB), rank withheld; 1pl present
+present-regular-ar-er-ir	arroz	present-regular-ar-er-ir.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun arroz (rank withheld) replaced by carne (rank withheld): Eu como carne. Blank "como" unchanged.
+present-irregular-core	comigo	present-irregular-core.6	unmatched	B	Contextual lemma and use [I]: com (ADP) + mim/eu (PRON) (ADP+PRON), rank withheld; fixed pronoun form 'comigo' = with me; parts com rank withheld eu rank withheld; form not listed
+present-irregular-core	vejo	present-irregular-core.8	unmatched	B	Contextual lemma and use [I]: ver (VERB), rank withheld; 1sg present
+ser-vs-estar	brasil	ser-vs-estar.1,ser-vs-estar.teaching.examples.1,ser-vs-estar.teaching.examples.2	above	N	Place name: Brasil (country).
+ser-vs-estar	estudantes	ser-vs-estar.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun estudante (rank withheld) replaced by amigos (amigo, rank withheld): Nós somos amigos. Blank "somos" unchanged.
+ser-vs-estar	as	ser-vs-estar.7	mixed	B	Contextual lemma and use [I]: o/a (definite article) (DET), rank withheld
+ser-vs-estar	parque	ser-vs-estar.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun parque (rank withheld) replaced by escola (rank withheld): As crianças estão na escola. Blank "estão" unchanged.
+ser-vs-estar	sexta-feira	ser-vs-estar.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental weekday (sexta rank withheld form not listed) replaced: Hoje é um bom dia (dia rank withheld bom rank withheld). Blank "é" unchanged.
+ser-vs-estar	aberta	ser-vs-estar.9	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective aberto (rank withheld) replaced: O jantar está pronto (jantar rank withheld pronto rank withheld). Blank "está" unchanged.
+ser-vs-estar	médica	ser-vs-estar.10	mixed	B	Contextual lemma and use [I]: médico (NOUN), rank withheld; feminine
+ser-vs-estar	salvador	ser-vs-estar.p1	above	N	Place name: the city of Salvador.
+ter-existential	pão	ter-existential.1,ter-existential.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun pão (rank withheld) replaced by café (rank withheld): Tem café aqui. Blank "Tem" unchanged.
+ter-existential	duas	ter-existential.2,ter-existential.p1,ter-existential.teaching.examples.2	mixed	B	Contextual lemma and use [I]: dois (NUM), rank withheld; feminine form
+ter-existential	as	ter-existential.3,ter-existential.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: o/a (definite article) (DET), rank withheld
+ter-existential	leite	ter-existential.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun leite (rank withheld) replaced: Tem água na cozinha? (água rank withheld cozinha rank withheld). Blank "Tem" unchanged.
+ter-existential	geladeira	ter-existential.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun geladeira (rank withheld) replaced by cozinha (rank withheld): Tem água na cozinha? Blank "Tem" unchanged.
+ter-existential	muita	ter-existential.10	mixed	B	Contextual lemma and use [I]: muito (DET/ADV), rank withheld; 'muita gente' = many people (determiner use of muito)
+ter-existential	irmãos	ter-existential.p2	mixed	B	Contextual lemma and use [I]: irmão (NOUN), rank withheld; plural
+negation-nao	mora	negation-nao.4	mixed	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 3sg present
+negation-nao	açúcar	negation-nao.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun açúcar (rank withheld) replaced by café (rank withheld): Não quero café. Blank "Não" unchanged.
+negation-nao	entendi	negation-nao.10	unmatched	B	Contextual lemma and use [I]: entender (VERB), rank withheld; 1sg preterite
+questions-pt	mora	questions-pt.1,questions-pt.teaching.examples.1	mixed	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 3sg present
+questions-pt	chama	questions-pt.4	mixed	B	Contextual lemma and use [I]: chamar (VERB), rank withheld; reflexive 'se chama'
+questions-pt	custa	questions-pt.5	mixed	B	Contextual lemma and use [I]: custar (VERB), rank withheld; 3sg present 'quanto custa'
+questions-pt	estuda	questions-pt.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb estudar (rank withheld) replaced by trabalhar (rank withheld): Você trabalha aqui? Blank updated; yes/no word-order point unchanged.
+echo-verb-answers	daqui	echo-verb-answers.1,echo-verb-answers.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: de + aqui (de ADP rank withheld aqui ADV rank withheld) (ADP+ADV), rank withheld; transparent contraction of in-band parts
+contractions-de-em-with-articles	aberta	contractions-de-em-with-articles.1,contractions-de-em-with-articles.teaching.examples.1	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective aberto (rank withheld) replaced: A porta do carro é nova (novo, rank withheld). Blank "do" unchanged.
+contractions-de-em-with-articles	dela	contractions-de-em-with-articles.3,contractions-de-em-with-articles.p3,contractions-de-em-with-articles.teaching.contrast.1	unmatched	T	Taught form: de + ela = dela (rule names dele/dela; item blank is dela).
+contractions-de-em-with-articles	moro	contractions-de-em-with-articles.5	above	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 1sg present, not the noun moro
+contractions-de-em-with-articles	as	contractions-de-em-with-articles.6	mixed	B	Contextual lemma and use [I]: o/a (definite article) (DET), rank withheld
+contractions-de-em-with-articles	chaves	contractions-de-em-with-articles.6	mixed	B	Contextual lemma and use [I]: chave (NOUN), rank withheld; plural
+contractions-de-em-with-articles	bolsas	contractions-de-em-with-articles.6	mixed	B	Contextual lemma and use [I]: bolsa (NOUN), rank withheld; plural
+contractions-de-em-with-articles	dele	contractions-de-em-with-articles.9	unmatched	T	Taught form: de + ele = dele (rule names dele/dela; item blank is dele).
+contractions-de-em-with-articles	paulo	contractions-de-em-with-articles.9	above	N	Person name: Paulo.
+contractions-de-em-with-articles	nos	contractions-de-em-with-articles.10	mixed	B	Contextual lemma and use [I]: em + o (em ADP rank withheld o DET rank withheld) (ADP+DET), rank withheld; 'nos quartos' = em + os; the taught contraction, ADP 'nos' rank withheld not needed
+contractions-de-em-with-articles	pais	contractions-de-em-with-articles.p1	mixed	B	Contextual lemma and use [I]: pai (NOUN), rank withheld; pais = parents
+contractions-de-em-with-articles	leite	contractions-de-em-with-articles.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun leite (rank withheld) replaced: O livro está no carro (livro rank withheld carro rank withheld). Blank/answer "no" unchanged.
+contractions-de-em-with-articles	copo	contractions-de-em-with-articles.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun copo (rank withheld) replaced by carro (rank withheld): O livro está ___ carro; answer "no" unchanged.
+contractions-de-em-with-articles	bicicleta	contractions-de-em-with-articles.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun bicicleta (rank withheld) replaced by carro (rank withheld): O carro é dela.
+basic-prepositions-pt	recife	basic-prepositions-pt.1,basic-prepositions-pt.teaching.examples.1	above	N	Place name: the city of Recife.
+basic-prepositions-pt	moro	basic-prepositions-pt.3,basic-prepositions-pt.teaching.contrast.1	above	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 1sg present
+basic-prepositions-pt	santos	basic-prepositions-pt.3,basic-prepositions-pt.teaching.contrast.1	above	N	Place name: the city of Santos.
+basic-prepositions-pt	campinas	basic-prepositions-pt.5	above	N	Place name: the city of Campinas.
+basic-prepositions-pt	viajo	basic-prepositions-pt.7	unmatched	B	Contextual lemma and use [I]: viajar (VERB), rank withheld; 1sg present
+basic-prepositions-pt	leite	basic-prepositions-pt.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun leite (rank withheld): sentence replaced by Posso ir com você? (poder, ir, você in band); blank "com" unchanged.
+basic-prepositions-pt	salvador	basic-prepositions-pt.10	above	N	Place name: the city of Salvador.
+basic-prepositions-pt	ana	basic-prepositions-pt.p1	above	N	Person name: Ana.
+basic-prepositions-pt	minas	basic-prepositions-pt.p2	above	N	Place name: Minas Gerais (Brazilian state).
+basic-prepositions-pt	gerais	basic-prepositions-pt.p2	above	N	Place name: Minas Gerais (Brazilian state).
+possessives-and-dele	pequena	possessives-and-dele.1,possessives-and-dele.teaching.examples.1	mixed	B	Contextual lemma and use [I]: pequeno (ADJ), rank withheld; feminine
+possessives-and-dele	dele	possessives-and-dele.3,possessives-and-dele.teaching.contrast.1	unmatched	T	Taught form: dele after the noun marks "his" (rule names dele/dela; item blank is dele).
+possessives-and-dele	dela	possessives-and-dele.4,possessives-and-dele.p2	unmatched	T	Taught form: dela after the noun marks "her" (rule names dele/dela; item blank is dela).
+possessives-and-dele	cadê	possessives-and-dele.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental colloquial word (not in lexicon) replaced: Onde estão seus livros? Blank "seus" unchanged.
+possessives-and-dele	óculos	possessives-and-dele.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun óculos (rank withheld) replaced by livros (livro, rank withheld): Onde estão seus livros?
+possessives-and-dele	nossa	possessives-and-dele.6	mixed	B	Contextual lemma and use [I]: nosso (DET), rank withheld; feminine possessive
+possessives-and-dele	curta	possessives-and-dele.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective curto (rank withheld) replaced by grande (rank withheld): Nossa rua é grande. Blank "Nossa" unchanged.
+possessives-and-dele	amigos	possessives-and-dele.7	mixed	B	Contextual lemma and use [I]: amigo (NOUN), rank withheld; plural
+possessives-and-dele	os	possessives-and-dele.10	mixed	B	Contextual lemma and use [I]: o (definite article) (DET), rank withheld
+possessives-and-dele	deles	possessives-and-dele.10	unmatched	T	Taught form: de + eles = deles, the plural counterpart of dele/dela that the skill uses to avoid seus/suas ambiguity; item blank is deles.
+adjective-agreement-pt	branca	adjective-agreement-pt.1,adjective-agreement-pt.teaching.examples.1	mixed	B	Contextual lemma and use [I]: branco (ADJ/NOUN), rank withheld; feminine adjective
+adjective-agreement-pt	os	adjective-agreement-pt.2,adjective-agreement-pt.4,adjective-agreement-pt.teaching.examples.2	mixed	B	Contextual lemma and use [I]: o (definite article) (DET), rank withheld
+adjective-agreement-pt	carros	adjective-agreement-pt.2,adjective-agreement-pt.teaching.examples.2	mixed	B	Contextual lemma and use [I]: carro (NOUN), rank withheld; plural
+adjective-agreement-pt	as	adjective-agreement-pt.5,adjective-agreement-pt.7	mixed	B	Contextual lemma and use [I]: o/a (definite article) (DET), rank withheld
+adjective-agreement-pt	bolsas	adjective-agreement-pt.5	mixed	B	Contextual lemma and use [I]: bolsa (NOUN), rank withheld; plural
+adjective-agreement-pt	novas	adjective-agreement-pt.5	mixed	B	Contextual lemma and use [I]: novo (ADJ), rank withheld; feminine plural
+adjective-agreement-pt	abertas	adjective-agreement-pt.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective aberto (rank withheld) replaced by caras (caro, rank withheld): As lojas são caras; blank updated to caras (same -as agreement).
+adjective-agreement-pt	pequenas	adjective-agreement-pt.9	mixed	B	Contextual lemma and use [I]: pequeno (ADJ), rank withheld; feminine plural
+adjective-agreement-pt	flores	adjective-agreement-pt.p1	mixed	B	Contextual lemma and use [I]: flor (NOUN), rank withheld; plural
+adjective-agreement-pt	bonitas	adjective-agreement-pt.p1	unmatched	B	Contextual lemma and use [I]: bonito (ADJ), rank withheld; feminine plural, not listed as a form
+adjective-agreement-pt	grandes	adjective-agreement-pt.p2	mixed	B	Contextual lemma and use [I]: grande (ADJ), rank withheld; plural
+adjective-agreement-pt	camisa	adjective-agreement-pt.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun camisa (rank withheld) replaced by casa (rank withheld): Minha casa é ___ / nova. Answer "nova" unchanged.
+gostar-de	daqui	gostar-de.8	unmatched	B	Contextual lemma and use [I]: de + aqui (de ADP rank withheld aqui ADV rank withheld) (ADP+ADV), rank withheld; transparent contraction of in-band parts
+gostar-de	nadar	gostar-de.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb nadar (not in lexicon) replaced by ler (rank withheld): Eu gosto de ler. Blank/answer "de" unchanged.
+ir-infinitive-future	estudar	ir-infinitive-future.1,ir-infinitive-future.p2,ir-infinitive-future.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb estudar (rank withheld) replaced by trabalhar (rank withheld) in item 1, probe 2 and the teaching example/commonMistake; blank updated to "vou trabalhar".
+ir-infinitive-future	vão	ir-infinitive-future.10,ir-infinitive-future.4	mixed	B	Contextual lemma and use [I]: ir (AUX/VERB), rank withheld; 3pl present 'vão', not the noun vão
+ir-infinitive-future	chover	ir-infinitive-future.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb chover (rank withheld) replaced by sair (rank withheld): Ele vai sair à tarde; blank updated to sair.
+ir-infinitive-future	sábado	ir-infinitive-future.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental weekday sábado (rank withheld) replaced by amanhã (rank withheld): Vocês vão viajar amanhã? Blank "viajar" unchanged.
+estar-gerund-progressive	as	estar-gerund-progressive.2,estar-gerund-progressive.teaching.examples.2	mixed	B	Contextual lemma and use [I]: o/a (definite article) (DET), rank withheld
+estar-gerund-progressive	leio	estar-gerund-progressive.3,estar-gerund-progressive.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: ler (VERB), rank withheld; 1sg present
+estar-gerund-progressive	todos	estar-gerund-progressive.3,estar-gerund-progressive.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: todo (DET), rank withheld; 'todos os dias'
+estar-gerund-progressive	os	estar-gerund-progressive.3,estar-gerund-progressive.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: o (definite article) (DET), rank withheld
+estar-gerund-progressive	ana	estar-gerund-progressive.4	above	N	Person name: Ana.
+estar-gerund-progressive	ouvindo	estar-gerund-progressive.7	unmatched	B	Contextual lemma and use [I]: ouvir (VERB), rank withheld; gerund
+estar-gerund-progressive	dormindo	estar-gerund-progressive.8	unmatched	B	Contextual lemma and use [I]: dormir (VERB), rank withheld; gerund
+estar-gerund-progressive	bebendo	estar-gerund-progressive.p1	unmatched	B	Contextual lemma and use [I]: beber (VERB), rank withheld; gerund
+estar-gerund-progressive	sorrindo	estar-gerund-progressive.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb sorrir (rank withheld) replaced by falar (rank withheld): Elas estão falando. Blank "estão" unchanged.
+modal-verbs-pt	pão	modal-verbs-pt.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun pão (rank withheld) replaced by café (rank withheld): Quero comprar café. Blank "comprar" unchanged.
+modal-verbs-pt	português	modal-verbs-pt.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental language name (rank withheld) replaced by inglês (rank withheld): Eu quero falar inglês. Answer "falar" unchanged.
+countries-and-place-names	mora	countries-and-place-names.1,countries-and-place-names.6,countries-and-place-names.teaching.examples.1	mixed	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 3sg present
+countries-and-place-names	brasil	countries-and-place-names.1,countries-and-place-names.p1,countries-and-place-names.teaching.examples.1	above	N	Place name: Brasil.
+countries-and-place-names	frança	countries-and-place-names.2,countries-and-place-names.teaching.examples.2	above	N	Place name: França.
+countries-and-place-names	portugal	countries-and-place-names.3,countries-and-place-names.p2,countries-and-place-names.teaching.contrast.1	above	N	Place name: Portugal.
+countries-and-place-names	salvador	countries-and-place-names.4	above	N	Place name: the city of Salvador.
+countries-and-place-names	janeiro	countries-and-place-names.5	above	N	Place name: Rio de Janeiro.
+countries-and-place-names	tia	countries-and-place-names.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun tia (rank withheld) replaced by mãe (rank withheld): Minha mãe mora na Bahia. Blank "na" unchanged.
+countries-and-place-names	bahia	countries-and-place-names.6	above	N	Place name: Bahia (Brazilian state).
+countries-and-place-names	as	countries-and-place-names.7	mixed	B	Contextual lemma and use [I]: o/a (definite article) (DET), rank withheld
+countries-and-place-names	alunas	countries-and-place-names.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun aluno (rank withheld form alunas not listed) replaced by amigas (amigo/amiga, rank withheld): As amigas são brasileiras. Blank "brasileiras" unchanged.
+countries-and-place-names	brasileiras	countries-and-place-names.7	above	T	Nationality adjective taught here (blank of item 7; rule: nationality adjectives agree with the person).
+countries-and-place-names	os	countries-and-place-names.8	mixed	B	Contextual lemma and use [I]: o (definite article) (DET), rank withheld
+countries-and-place-names	amigos	countries-and-place-names.8	mixed	B	Contextual lemma and use [I]: amigo (NOUN), rank withheld; plural
+countries-and-place-names	portugueses	countries-and-place-names.8	above	T	Nationality adjective taught here (blank of item 8; agreement of nationality adjectives).
+countries-and-place-names	médica	countries-and-place-names.9	mixed	B	Contextual lemma and use [I]: médico (NOUN), rank withheld; feminine
+countries-and-place-names	francesa	countries-and-place-names.9	mixed	B	Contextual lemma and use [I]: francês (ADJ), rank withheld; feminine nationality adjective (blank of item 9, also taught)
+countries-and-place-names	canadá	countries-and-place-names.10	above	N	Place name: Canadá.
+countries-and-place-names	vizinhas	countries-and-place-names.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun vizinho (rank withheld just above band) replaced by amigas (amigo/amiga, rank withheld): Minhas amigas são canadenses.
+countries-and-place-names	canadenses	countries-and-place-names.p3	above	T	Nationality adjective taught here (answer of probe 3, invariable canadense plural).
+everyday-vocab	ana	everyday-vocab.2,everyday-vocab.teaching.examples.2	above	N	Person name: Ana.
+everyday-vocab	atraso	everyday-vocab.3,everyday-vocab.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun atraso (rank withheld) replaced by erro (rank withheld): Desculpa pelo erro. Blank "Desculpa" unchanged.
+everyday-vocab	sumiu	everyday-vocab.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb sumir (rank withheld) replaced by cair (rank withheld): Minha chave caiu. Blank "chave" unchanged.
+everyday-vocab	aberta	everyday-vocab.5	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective aberto (rank withheld) replaced by nova (novo, rank withheld): A porta da frente é nova. Blank "porta" unchanged.
+everyday-vocab	paulo	everyday-vocab.10	above	N	Person name: Paulo.
+everyday-vocab	duas	everyday-vocab.p2	mixed	B	Contextual lemma and use [I]: dois (NUM), rank withheld; feminine form
+numbers-time	duas	numbers-time.1,numbers-time.teaching.examples.1	mixed	B	Contextual lemma and use [I]: dois (NUM), rank withheld; feminine form (blank, taught number agreement)
+numbers-time	horas	numbers-time.1,numbers-time.7,numbers-time.teaching.examples.1	mixed	B	Contextual lemma and use [I]: hora (NOUN), rank withheld; plural
+numbers-time	duzentas	numbers-time.3,numbers-time.teaching.contrast.1	unmatched	T	Taught number: feminine hundreds agreeing with the noun (rule: masculine and feminine hundreds); blank of item 3.
+numbers-time	páginas	numbers-time.3,numbers-time.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun página (rank withheld) replaced by casas (casa, rank withheld): São duzentas casas. Blank "duzentas" unchanged.
+numbers-time	ingressos	numbers-time.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun ingresso (rank withheld) replaced by livros (livro, rank withheld): São dois livros. Blank "dois" unchanged.
+numbers-time	custa	numbers-time.5,numbers-time.p1	mixed	B	Contextual lemma and use [I]: custar (VERB), rank withheld; 3sg present
+numbers-time	reais	numbers-time.5,numbers-time.p1	mixed	B	Contextual lemma and use [I]: real (NOUN), rank withheld; plural, currency
+numbers-time	maio	numbers-time.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental month name (maio, rank withheld) replaced: Hoje é o primeiro dia do mês (dia 80, mês …). Blank "primeiro" unchanged.
+numbers-time	começa	numbers-time.7	mixed	B	Contextual lemma and use [I]: começar (VERB), rank withheld; 3sg present
+numbers-time	às	numbers-time.7,numbers-time.p3	unmatched	B	Contextual lemma and use [I]: a + as (a ADP rank withheld + o/a DET rank withheld) (ADP+DET), rank withheld; contraction before clock times
+numbers-time	dezoito	numbers-time.7	unmatched	T	Taught number word: the clock time 18h is the number practised (blank of item 7).
+numbers-time	moro	numbers-time.9	above	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 1sg present
+numbers-time	décimo	numbers-time.9	above	T	Taught ordinal (rule: ordinals agree too); blank of item 9.
+numbers-time	suco	numbers-time.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun suco (not in lexicon) replaced by café (rank withheld): O café custa três reais e cinquenta centavos. Answer phrase unchanged.
+numbers-time	cinquenta	numbers-time.p1	above	T	Part of the answer phrase "três reais e cinquenta centavos": reading a price aloud is what probe 1 teaches.
+numbers-time	centavos	numbers-time.p1	unmatched	T	Part of the answer phrase "três reais e cinquenta centavos": reading a price aloud is what probe 1 teaches.
+numbers-time	segunda	numbers-time.p2	mixed	T	Taught ordinal in the answer "segunda sala" (rule: ordinals agree too).
+numbers-time	dezenove	numbers-time.p3	unmatched	T	Taught number word: 19h read aloud (probe 3).
+family-vocab	pais	family-vocab.3,family-vocab.p1,family-vocab.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: pai (NOUN), rank withheld; pais = parents (taught: pais can include both parents)
+family-vocab	avó	family-vocab.4	above	T	Family vocabulary taught by this skill (rule: avó = grandmother).
+family-vocab	histórias	family-vocab.4	mixed	B	Contextual lemma and use [I]: história (NOUN), rank withheld; plural
+family-vocab	avô	family-vocab.5,family-vocab.p2	above	T	Family vocabulary taught by this skill (rule: avô = grandfather).
+family-vocab	horta	family-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun horta (rank withheld) replaced by casa (rank withheld): Meu avô tem uma casa. Blank "avô" unchanged.
+family-vocab	avós	family-vocab.6	unmatched	T	Family vocabulary taught by this skill (rule: avós = mixed pair of grandparents).
+family-vocab	tia	family-vocab.9	above	T	Family vocabulary: the skill teaches kin terms and tia is the blank of item 9.
+family-vocab	primo	family-vocab.10	above	T	Family vocabulary: kin term, blank of item 10.
+family-vocab	ana	family-vocab.p2	above	N	Person name: Ana.
+family-vocab	prima	family-vocab.p3	above	T	Family vocabulary: kin term (answer of probe 3, "his cousin").
+family-vocab	estuda	family-vocab.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb estudar (rank withheld) replaced by trabalhar (rank withheld): A filha da minha tia trabalha aqui / Minha prima trabalha no centro.
+food-drink-vocab	pão	food-drink-vocab.1,food-drink-vocab.teaching.examples.1	above	T	Topic word of this food-and-drink vocabulary skill: pão (bread), headword of item 1.
+food-drink-vocab	queijo	food-drink-vocab.1,food-drink-vocab.teaching.examples.1	above	T	Topic word of this food-and-drink vocabulary skill: queijo, part of the menu item pão de queijo.
+food-drink-vocab	suco	food-drink-vocab.2,food-drink-vocab.p3,food-drink-vocab.teaching.examples.2	unmatched	T	Topic word of this food-and-drink vocabulary skill: suco, headword of item 2.
+food-drink-vocab	laranja	food-drink-vocab.2,food-drink-vocab.p3,food-drink-vocab.teaching.examples.2	above	T	Topic word of this food-and-drink vocabulary skill: laranja, menu flavour in suco de laranja.
+food-drink-vocab	quilo	food-drink-vocab.3,food-drink-vocab.p2,food-drink-vocab.teaching.contrast.1	above	T	Topic word of this food-and-drink vocabulary skill: quilo, in por quilo (restaurant pricing).
+food-drink-vocab	feijão	food-drink-vocab.4	above	T	Topic word of this food-and-drink vocabulary skill: feijão, menu word.
+food-drink-vocab	arroz	food-drink-vocab.5	above	T	Topic word of this food-and-drink vocabulary skill: arroz, menu word.
+food-drink-vocab	gás	food-drink-vocab.6	above	T	Topic word of this food-and-drink vocabulary skill: gás, in água sem gás (menu phrase).
+food-drink-vocab	açúcar	food-drink-vocab.7	above	T	Topic word of this food-and-drink vocabulary skill: açúcar, menu word in café sem açúcar.
+food-drink-vocab	meio-dia	food-drink-vocab.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental compound meio-dia (not in lexicon, not transparent): sentence replaced by O almoço é em casa (casa, rank withheld). Blank "almoço" unchanged.
+food-drink-vocab	fruta	food-drink-vocab.10	above	T	Topic word of this food-and-drink vocabulary skill: fruta, breakfast item.
+food-drink-vocab	gelo	food-drink-vocab.p3	above	T	Topic word of this food-and-drink vocabulary skill: gelo, in suco sem gelo (drinks menu phrase).
+home-vocab	sofá	home-vocab.1,home-vocab.teaching.examples.1	above	T	Household object, topic word of the home vocabulary skill (item 1 sentence).
+home-vocab	fogão	home-vocab.2,home-vocab.teaching.examples.2	unmatched	T	Household object, topic word of the home vocabulary skill (item 2 sentence).
+home-vocab	bebê	home-vocab.3,home-vocab.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun bebê (not in lexicon) replaced by menino (rank withheld): O menino dorme no quarto. Blank "quarto" unchanged.
+home-vocab	dorme	home-vocab.3,home-vocab.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: dormir (VERB), rank withheld; 3sg present
+home-vocab	corredor	home-vocab.4	above	T	Room/house word taught here (item 4: no fim do corredor).
+home-vocab	arrumei	home-vocab.5	unmatched	B	Contextual lemma and use [I]: arrumar (VERB), rank withheld; 1sg preterite, rank exactly at the A1 cutoff
+home-vocab	geladeira	home-vocab.9,home-vocab.p2	above	T	Household object, blank of item 9.
+home-vocab	louça	home-vocab.10	above	T	Household vocabulary in item 10 (louça/pia kitchen words).
+home-vocab	pia	home-vocab.10	unmatched	T	Household object, blank of item 10.
+home-vocab	anúncio	home-vocab.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun anúncio (rank withheld) replaced: A casa tem três quartos (casa 84). Probe answer "three" unchanged.
+home-vocab	manteiga	home-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun manteiga (rank withheld) replaced by café (rank withheld): O café está na geladeira. Answer "geladeira" unchanged.
+colors-vocab	comprei	colors-vocab.1,colors-vocab.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: comprar (VERB), rank withheld; 1sg preterite
+colors-vocab	caneta	colors-vocab.1,colors-vocab.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun caneta (rank withheld) replaced by bolsa (rank withheld): Comprei uma bolsa preta. Blank "preta" unchanged.
+colors-vocab	preta	colors-vocab.1,colors-vocab.teaching.examples.1	above	T	Colour adjective taught here (blank of item 1; lemma preto rank withheld is above band).
+colors-vocab	sapatos	colors-vocab.2,colors-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun sapato (rank withheld) replaced by livros (livro, rank withheld): Meus livros são pretos. Blank "pretos" unchanged.
+colors-vocab	pretos	colors-vocab.2,colors-vocab.teaching.examples.2	unmatched	T	Colour adjective taught here (blank of item 2; preto rank withheld).
+colors-vocab	blusa	colors-vocab.3,colors-vocab.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun blusa (rank withheld) replaced by casa (rank withheld): A casa é azul. Blank "azul" unchanged.
+colors-vocab	as	colors-vocab.4,colors-vocab.5	mixed	B	Contextual lemma and use [I]: o/a (definite article) (DET), rank withheld
+colors-vocab	folhas	colors-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun folha (rank withheld) replaced by portas (porta, rank withheld): As portas estão verdes. Blank "verdes" unchanged.
+colors-vocab	verdes	colors-vocab.5	above	T	Colour adjective taught here (blank of item 5; verde rank withheld).
+colors-vocab	camisa	colors-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun camisa (rank withheld) replaced by bolsa (rank withheld): Quero a bolsa branca. Blank "branca" unchanged.
+colors-vocab	branca	colors-vocab.6	mixed	B	Contextual lemma and use [I]: branco (ADJ), rank withheld; feminine colour adjective (blank of item 6)
+colors-vocab	os	colors-vocab.7,colors-vocab.p1	mixed	B	Contextual lemma and use [I]: o (definite article) (DET), rank withheld
+colors-vocab	copos	colors-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun copo (rank withheld) replaced by carros (carro, rank withheld): Os carros são vermelhos. Blank "vermelhos" unchanged.
+colors-vocab	vermelhos	colors-vocab.7	above	B	Contextual lemma and use [I]: vermelho (ADJ), rank withheld; masculine plural colour adjective (blank of item 7); the lexicon lists vermelhos only as a plural noun
+colors-vocab	amarela	colors-vocab.8	unmatched	T	Colour adjective taught here (blank of item 8; amarelo rank withheld).
+colors-vocab	duas	colors-vocab.9,colors-vocab.p3	mixed	B	Contextual lemma and use [I]: dois (NUM), rank withheld; feminine form
+colors-vocab	bolsas	colors-vocab.9	mixed	B	Contextual lemma and use [I]: bolsa (NOUN), rank withheld; plural
+colors-vocab	laranja	colors-vocab.9	above	T	Colour word taught here (blank of item 9; rule explains invariable laranja).
+colors-vocab	cinza	colors-vocab.10	above	T	Colour word taught here (blank of item 10; cinza rank withheld).
+colors-vocab	lenços	colors-vocab.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun lenço (rank withheld) replaced by carros (carro, rank withheld): Os dois carros são azuis. Answer "azuis" unchanged.
+colors-vocab	bicicleta	colors-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun bicicleta (rank withheld) replaced by casa (rank withheld) in probe 2: Minha casa é vermelha / A casa vermelha é da Lia.
+colors-vocab	vermelha	colors-vocab.p2	mixed	B	Contextual lemma and use [I]: vermelho (ADJ), rank withheld; feminine colour adjective
+colors-vocab	lia	colors-vocab.p2	unmatched	N	Person name: Lia.
+colors-vocab	saias	colors-vocab.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun saia (form saias not listed) replaced by bolsas (bolsa, rank withheld): duas bolsas brancas. Answer "brancas" unchanged.
+body-vocab	dói	body-vocab.1,body-vocab.7,body-vocab.teaching.examples.1	unmatched	T	Taught form: dói/doem (to hurt) is the pattern of the skill rule (item 1 blank is cabeça, the hurting verb is the practised pattern).
+body-vocab	doem	body-vocab.3,body-vocab.p3,body-vocab.teaching.contrast.1	unmatched	T	Taught form: plural body parts take doem (named in the rule; probe 3 answer).
+body-vocab	lavei	body-vocab.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb lavar (rank withheld) replaced by levantar (rank withheld): Levantei a mão direita. Blank "mão" unchanged.
+body-vocab	machuquei	body-vocab.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb machucar (not in lexicon) replaced: Estou com dor no joelho (dor, estar, joelho). Blank "joelho" unchanged.
+body-vocab	joelho	body-vocab.6,body-vocab.p1	above	T	Body part taught here (blank of item 6, answer of probe 1).
+body-vocab	barriga	body-vocab.7	above	T	Body part taught here (blank of item 7).
+body-vocab	feche	body-vocab.8	unmatched	B	Contextual lemma and use [I]: fechar (VERB), rank withheld; imperative
+body-vocab	os	body-vocab.8	mixed	B	Contextual lemma and use [I]: o (definite article) (DET), rank withheld
+body-vocab	olhos	body-vocab.8	mixed	B	Contextual lemma and use [I]: olho (NOUN), rank withheld; plural (blank of item 8)
+body-vocab	nariz	body-vocab.10,body-vocab.p2	above	T	Body part taught here (blank of item 10; probe 2 answer).
+body-vocab	dele	body-vocab.10	unmatched	B	Contextual lemma and use [I]: de + ele (de ADP rank withheld ele PRON in band) (ADP+PRON), rank withheld; transparent contraction 'dele' = his
+body-vocab	esquerdo	body-vocab.p1	above	T	Taught side word in probe 1 (answer "the left knee": joelho esquerdo).
+clothing-vocab	experimentar	clothing-vocab.1,clothing-vocab.p1,clothing-vocab.teaching.examples.1	above	T	Taught shop verb (rule: experimentar roupa = try on; blank of item 1).
+clothing-vocab	camisa	clothing-vocab.1,clothing-vocab.teaching.examples.1	above	T	Clothing item, topic word of the clothing vocabulary skill (item 1, teaching example 1).
+clothing-vocab	tamanho	clothing-vocab.2,clothing-vocab.p3,clothing-vocab.teaching.examples.2	above	T	Shop word taught here (blank of item 2, probe 3).
+clothing-vocab	menor	clothing-vocab.2,clothing-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental comparative menor (rank withheld) replaced: Quero outro tamanho (outro, rank withheld). Blank "tamanho" unchanged.
+clothing-vocab	calçar	clothing-vocab.3,clothing-vocab.teaching.contrast.1	above	T	Taught verb (rule: calçar applies to shoes; blank of item 3).
+clothing-vocab	as	clothing-vocab.3,clothing-vocab.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: o/a (definite article) (DET), rank withheld
+clothing-vocab	botas	clothing-vocab.3,clothing-vocab.teaching.contrast.1	above	T	Clothing/footwear item, topic word (item 3).
+clothing-vocab	comprei	clothing-vocab.4	unmatched	B	Contextual lemma and use [I]: comprar (VERB), rank withheld; 1sg preterite
+clothing-vocab	jeans	clothing-vocab.4	above	T	Clothing item, topic word (calça jeans, item 4).
+clothing-vocab	camiseta	clothing-vocab.5	above	T	Clothing item, blank of item 5.
+clothing-vocab	rasgou	clothing-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb rasgar (rank withheld) replaced: A camiseta é nova (novo, rank withheld). Blank "camiseta" unchanged.
+clothing-vocab	vestido	clothing-vocab.6,clothing-vocab.p1	mixed	T	Clothing item taught here (blank of item 6; noun rank withheld).
+clothing-vocab	bolsos	clothing-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun bolso (rank withheld) replaced: O vestido é bonito (bonito, rank withheld). Blank "vestido" unchanged.
+clothing-vocab	comprida	clothing-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective comprido (rank withheld) replaced by grande (rank withheld): A saia é grande. Blank "saia" unchanged.
+clothing-vocab	novas	clothing-vocab.8	mixed	B	Contextual lemma and use [I]: novo (ADJ), rank withheld; feminine plural
+clothing-vocab	cadê	clothing-vocab.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental colloquial word (not in lexicon) replaced: Onde está meu casaco? Blank "casaco" unchanged.
+clothing-vocab	casaco	clothing-vocab.9	above	T	Clothing item taught here (blank of item 9).
+clothing-vocab	sapatos	clothing-vocab.10	above	T	Clothing item taught here (blank of item 10).
+clothing-vocab	pares	clothing-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun par (rank withheld form pares) replaced: Comprei meias novas. Probe answer "meias" unchanged.
+weather-vocab	calor	weather-vocab.1,weather-vocab.teaching.examples.1	above	T	Weather word taught here (faz calor in the rule; item 1).
+weather-vocab	nublado	weather-vocab.2,weather-vocab.p3,weather-vocab.teaching.examples.2	unmatched	T	Weather word taught here (blank of item 2).
+weather-vocab	chovendo	weather-vocab.3,weather-vocab.p1,weather-vocab.teaching.contrast.1	unmatched	T	Weather form taught here (rule: está chovendo; blank of item 3).
+weather-vocab	chove	weather-vocab.4	above	T	Weather verb taught here (rule: chove; blank of item 4).
+weather-vocab	vento	weather-vocab.7	above	T	Weather word taught here (item 7).
+weather-vocab	temperatura	weather-vocab.8	above	T	Weather word taught here (item 8).
+weather-vocab	vinte	weather-vocab.8,weather-vocab.p2	above	T	Number word in the taught temperature reading: probe 2 answer 28 °C is read vinte e oito graus; item 8 gives the same degrees pattern.
+weather-vocab	graus	weather-vocab.8,weather-vocab.p2	above	T	Weather word taught here (degrees Celsius; blank of item 8).
+weather-vocab	choveu	weather-vocab.9	unmatched	T	Weather verb form taught here (blank of item 9).
+weather-vocab	seco	weather-vocab.10	above	T	Weather description taught here (blank of item 10).
+weather-vocab	praça	weather-vocab.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun praça (rank withheld) replaced by rua (rank withheld): Olha, está chovendo na rua. Answer unchanged.
+places-town-vocab	padaria	places-town-vocab.1,places-town-vocab.p1,places-town-vocab.teaching.examples.1	unmatched	T	Place word taught here (rule: a padaria sells bread; blank of item 1).
+places-town-vocab	às	places-town-vocab.1,places-town-vocab.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: a + as (a ADP rank withheld + o/a DET rank withheld) (ADP+DET), rank withheld; contraction before clock time
+places-town-vocab	encontrei	places-town-vocab.2,places-town-vocab.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: encontrar (VERB), rank withheld; 1sg preterite
+places-town-vocab	remédio	places-town-vocab.2,places-town-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun remédio (rank withheld) replaced by a person: Encontrei minha mãe na farmácia (mãe …). Blank "farmácia" unchanged.
+places-town-vocab	farmácia	places-town-vocab.2,places-town-vocab.teaching.examples.2	unmatched	T	Place word taught here (rule: a farmácia sells medicines; blank of item 2).
+places-town-vocab	rodoviária	places-town-vocab.4	above	T	Place word taught here (rule: rodoviária names a bus terminal; blank of item 4).
+places-town-vocab	mercado	places-town-vocab.6	above	T	Place word taught here (blank of item 6).
+places-town-vocab	frutas	places-town-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun fruta (rank withheld) replaced by carne (rank withheld): O mercado vende carne. Blank "mercado" unchanged.
+places-town-vocab	as	places-town-vocab.7	mixed	B	Contextual lemma and use [I]: o/a (definite article) (DET), rank withheld
+places-town-vocab	brincam	places-town-vocab.7	unmatched	B	Contextual lemma and use [I]: brincar (VERB), rank withheld; 3pl present
+places-town-vocab	praça	places-town-vocab.7	above	T	Place word taught here (blank of item 7; probe 3 option).
+places-town-vocab	biblioteca	places-town-vocab.9,places-town-vocab.p3	above	T	Place word taught here (blank of item 9; probe 3 answer).
+places-town-vocab	bairro	places-town-vocab.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun bairro (rank withheld) in probe 3 example replaced: A biblioteca da escola tem livros. Answer "a biblioteca" unchanged.
+places-town-vocab	empresta	places-town-vocab.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb emprestar (rank withheld form not listed) replaced with tem in the same example: A biblioteca da escola tem livros.
+directions-vocab	esquina	directions-vocab.1,directions-vocab.5,directions-vocab.teaching.examples.1	above	T	Direction word taught here (rule: na esquina; blank/theme of item 1 and item 5).
+directions-vocab	siga	directions-vocab.2,directions-vocab.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: seguir (VERB), rank withheld; imperative 'siga em frente' (named in the rule)
+directions-vocab	praça	directions-vocab.2,directions-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun praça (rank withheld) replaced by escola (rank withheld): Siga em frente até a escola. Blank "frente" unchanged.
+directions-vocab	esquerda	directions-vocab.3,directions-vocab.p1,directions-vocab.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: esquerda (NOUN), rank withheld; also taught in the rule (vire à esquerda)
+directions-vocab	ande	directions-vocab.4	unmatched	B	Contextual lemma and use [I]: andar (VERB), rank withheld; imperative 'ande'
+directions-vocab	quadra	directions-vocab.4	above	T	Direction word taught here (rule: uma quadra is one city block; blank of item 4).
+directions-vocab	daqui	directions-vocab.6	unmatched	B	Contextual lemma and use [I]: de + aqui (de ADP rank withheld aqui ADV rank withheld) (ADP+ADV), rank withheld; transparent contraction of in-band parts
+directions-vocab	estádio	directions-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun estádio (rank withheld) replaced by escola (rank withheld): A escola fica longe. Blank "longe" unchanged.
+directions-vocab	cruze	directions-vocab.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb cruzar (rank withheld imperative not listed) replaced by virar (rank withheld): Vire na rua aqui. Blank "rua" unchanged.
+directions-vocab	ponte	directions-vocab.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun ponte (rank withheld) replaced by escola (rank withheld): Depois da escola, entre à esquerda. Answer "left" unchanged.
+directions-vocab	padaria	directions-vocab.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun padaria (not in lexicon) replaced by loja (rank withheld): A loja também fica ao lado da escola. Answer unchanged.
+directions-vocab	andei	directions-vocab.p3	unmatched	B	Contextual lemma and use [I]: andar (VERB), rank withheld; 1sg preterite
+directions-vocab	duas	directions-vocab.p3	mixed	B	Contextual lemma and use [I]: dois (NUM), rank withheld; feminine form
+directions-vocab	quadras	directions-vocab.p3	above	T	Direction word taught here (plural of quadra, answer "two blocks" in probe 3).
+jobs-vocab	professora	jobs-vocab.1,jobs-vocab.teaching.examples.1	above	T	Profession word taught here (blank or answer of the jobs vocabulary items; professora).
+jobs-vocab	jornalista	jobs-vocab.3,jobs-vocab.p3,jobs-vocab.teaching.contrast.1	above	T	Profession word taught here (blank or answer of the jobs vocabulary items; jornalista).
+jobs-vocab	lia	jobs-vocab.4	unmatched	N	Person name: Lia.
+jobs-vocab	engenheira	jobs-vocab.4	unmatched	T	Profession word taught here (blank or answer of the jobs vocabulary items; engenheira).
+jobs-vocab	motorista	jobs-vocab.5,jobs-vocab.p2	above	T	Profession word taught here (blank or answer of the jobs vocabulary items; motorista).
+jobs-vocab	dentista	jobs-vocab.6	unmatched	T	Profession word taught here (blank or answer of the jobs vocabulary items; dentista).
+jobs-vocab	cozinheira	jobs-vocab.7	above	T	Profession word taught here (blank or answer of the jobs vocabulary items; cozinheira).
+jobs-vocab	vendedor	jobs-vocab.8	above	T	Profession word taught here (blank or answer of the jobs vocabulary items; vendedor).
+jobs-vocab	enfermeiro	jobs-vocab.9	above	T	Profession word taught here (blank or answer of the jobs vocabulary items; enfermeiro).
+jobs-vocab	rui	jobs-vocab.10	above	N	Person name: Rui.
+jobs-vocab	dele	jobs-vocab.p1	unmatched	B	Contextual lemma and use [I]: de + ele (de ADP rank withheld ele PRON in band) (ADP+PRON), rank withheld; transparent contraction 'dele' = his
+jobs-vocab	médica	jobs-vocab.p1	mixed	B	Contextual lemma and use [I]: médico (NOUN), rank withheld; feminine (taught gender pair médico/médica)
+jobs-vocab	rota	jobs-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun rota (rank withheld) replaced by rua (rank withheld): O motorista conhece a rua. Answer "o motorista" unchanged.
+days-months-seasons	segunda-feira	days-months-seasons.1,days-months-seasons.teaching.examples.1	unmatched	T	Weekday taught here (blank of item 1).
+days-months-seasons	terça-feira	days-months-seasons.2,days-months-seasons.teaching.examples.2	unmatched	T	Weekday taught here (blank of item 2).
+days-months-seasons	quarta-feira	days-months-seasons.3,days-months-seasons.teaching.contrast.1	unmatched	T	Weekday taught here (blank of item 3).
+days-months-seasons	quinta-feira	days-months-seasons.4,days-months-seasons.p1	unmatched	T	Weekday taught here (blank of item 4).
+days-months-seasons	sexta-feira	days-months-seasons.5	unmatched	T	Weekday taught here (blank of item 5).
+days-months-seasons	sábado	days-months-seasons.6	above	T	Weekday taught here (blank of item 6).
+days-months-seasons	fico	days-months-seasons.6	unmatched	B	Contextual lemma and use [I]: ficar (VERB), rank withheld; 1sg present
+days-months-seasons	parque	days-months-seasons.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun parque (rank withheld) replaced by loja (rank withheld): A loja abre no domingo. Blank "domingo" unchanged.
+days-months-seasons	domingo	days-months-seasons.7	above	T	Weekday taught here (blank of item 7).
+days-months-seasons	janeiro	days-months-seasons.8	above	T	Month taught here (blank of item 8).
+days-months-seasons	calor	days-months-seasons.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun calor (rank withheld) replaced by sol (rank withheld): Em janeiro, faz sol aqui. Blank "janeiro" unchanged.
+days-months-seasons	inverno	days-months-seasons.10,days-months-seasons.9	above	T	Season taught here (blank of item 9).
+days-months-seasons	começa	days-months-seasons.9,days-months-seasons.p2,days-months-seasons.p3	mixed	B	Contextual lemma and use [I]: começar (VERB), rank withheld; 3sg present
+days-months-seasons	junho	days-months-seasons.9	above	T	Month taught here (item 9).
+days-months-seasons	primavera	days-months-seasons.10	above	T	Season taught here (blank of item 10).
+days-months-seasons	dezembro	days-months-seasons.p2	above	T	Month taught here (rule names December; probe 2).
+days-months-seasons	curso	days-months-seasons.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun curso (rank withheld) replaced by aula (rank withheld): A aula começa em março. Answer "março" unchanged.
+days-months-seasons	março	days-months-seasons.p3	above	T	Month taught here (answer of probe 3).
+common-adjectives	bilhete	common-adjectives.2,common-adjectives.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun bilhete (rank withheld) replaced by livro (rank withheld): O livro é barato. Blank "barato" unchanged.
+common-adjectives	barato	common-adjectives.2,common-adjectives.p1,common-adjectives.teaching.examples.2	above	T	Adjective taught here (rule: caro and barato for price; blank of item 2; rank withheld).
+common-adjectives	pequena	common-adjectives.3,common-adjectives.p3,common-adjectives.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: pequeno (ADJ), rank withheld; feminine
+common-adjectives	jardim	common-adjectives.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun jardim (rank withheld) replaced by quarto (rank withheld): O quarto é grande. Blank "grande" unchanged.
+common-adjectives	portão	common-adjectives.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun portão (rank withheld) replaced by carro (rank withheld): O carro é velho. Blank "velho" unchanged.
+common-adjectives	pão	common-adjectives.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun pão (rank withheld) replaced by carne (rank withheld): A carne está dura; blank updated duro to dura (same adjective agreement point).
+common-adjectives	bolo	common-adjectives.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun bolo (rank withheld) replaced by jantar (rank withheld): O jantar está bom. Blank "bom" unchanged.
+common-adjectives	exercício	common-adjectives.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun exercício (rank withheld) replaced by trabalho (rank withheld): O trabalho é difícil. Blank "difícil" unchanged.
+common-adjectives	cabe	common-adjectives.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb caber (rank withheld) replaced by querer: Eu quero uma mesa pequena. Answer "pequena" unchanged.
+common-verbs	mala	common-verbs.2,common-verbs.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun mala (rank withheld) replaced by loja (rank withheld): Preciso fechar a loja. Blank "fechar" unchanged.
+common-verbs	pasta	common-verbs.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun pasta (rank withheld) replaced by caixa (rank withheld): Vou levar a caixa ao escritório. Blank "levar" unchanged.
+common-verbs	pão	common-verbs.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun pão (rank withheld) replaced by café (rank withheld): Ela vai comprar café. Blank "comprar" unchanged.
+common-verbs	sofá	common-verbs.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun sofá (rank withheld) replaced by carro (rank withheld): Vamos vender o carro. Blank "vender" unchanged.
+common-verbs	lembre	common-verbs.p1	unmatched	B	Contextual lemma and use [I]: lembrar (VERB), rank withheld; imperative 'lembre de'
+common-verbs	às	common-verbs.p2	unmatched	B	Contextual lemma and use [I]: a + as (a ADP rank withheld + o/a DET rank withheld) (ADP+DET), rank withheld; contraction before clock time
+common-verbs	caneta	common-verbs.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun caneta (rank withheld) replaced by bolsa (rank withheld): Pode trazer uma bolsa para mim? Answer "trazer" unchanged.
+nasal-vowels-and-diphthongs	pão	nasal-vowels-and-diphthongs.1,nasal-vowels-and-diphthongs.teaching.examples.1	above	T	Nasal-diphthong word taught here (rule names pão; blank of item 1).
+nasal-vowels-and-diphthongs	blusa	nasal-vowels-and-diphthongs.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun blusa (rank withheld) replaced by bolsa (rank withheld): A bolsa é de lã. Blank "lã" unchanged.
+nasal-vowels-and-diphthongs	lã	nasal-vowels-and-diphthongs.5,nasal-vowels-and-diphthongs.p1	unmatched	T	Nasal-vowel word taught here (rule: tilde marks nasality, as in lã; blank of item 5).
+nasal-vowels-and-diphthongs	verde	nasal-vowels-and-diphthongs.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective verde (rank withheld) replaced by bonito (rank withheld): O campo está bonito. Blank "campo" unchanged.
+nasal-vowels-and-diphthongs	comi	nasal-vowels-and-diphthongs.7	unmatched	B	Contextual lemma and use [I]: comer (VERB), rank withheld; 1sg preterite
+nasal-vowels-and-diphthongs	maçã	nasal-vowels-and-diphthongs.7	unmatched	T	Nasal-vowel word (tilde) taught here: blank of item 7.
+nasal-vowels-and-diphthongs	tinta	nasal-vowels-and-diphthongs.8	above	T	Nasal-vowel pattern word (m/n before a consonant) taught here: blank of item 8.
+nasal-vowels-and-diphthongs	ponte	nasal-vowels-and-diphthongs.9	above	T	Nasal-vowel pattern word (n before a consonant) taught here: blank of item 9.
+nasal-vowels-and-diphthongs	bilhete	nasal-vowels-and-diphthongs.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun bilhete (rank withheld) replaced by livro (rank withheld): Minha mãe leu o livro. Answer "mãe" unchanged.
+nasal-vowels-and-diphthongs	vazio	nasal-vowels-and-diphthongs.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective vazio (rank withheld) replaced: O campo fica longe (longe in band). Answer unchanged.
+unstressed-vowel-reduction	leite	unstressed-vowel-reduction.1,unstressed-vowel-reduction.teaching.examples.1	above	T	Pattern word taught here (final unstressed e; blank of item 1).
+unstressed-vowel-reduction	bolo	unstressed-vowel-reduction.5	above	T	Pattern word taught here (final unstressed o; blank of item 5).
+unstressed-vowel-reduction	ana	unstressed-vowel-reduction.6	above	N	Person name: Ana.
+unstressed-vowel-reduction	mora	unstressed-vowel-reduction.6	mixed	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 3sg present
+unstressed-vowel-reduction	gato	unstressed-vowel-reduction.7,unstressed-vowel-reduction.p2	unmatched	T	Pattern word taught here (final unstressed o; blank of item 7 and probe 2).
+unstressed-vowel-reduction	fruta	unstressed-vowel-reduction.8	above	T	Pattern word taught here (final unstressed a; blank of item 8).
+unstressed-vowel-reduction	madura	unstressed-vowel-reduction.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective maduro (not in lexicon) replaced by boa (bom, rank withheld): A fruta está boa. Blank "fruta" unchanged.
+unstressed-vowel-reduction	ponte	unstressed-vowel-reduction.9	above	T	Pattern word taught here (final unstressed e; blank of item 9).
+unstressed-vowel-reduction	perdi	unstressed-vowel-reduction.p1	unmatched	B	Contextual lemma and use [I]: perder (VERB), rank withheld; 1sg preterite
+t-d-palatalisation	tia	t-d-palatalisation.1,t-d-palatalisation.p3,t-d-palatalisation.teaching.examples.1	above	T	Pattern word taught here (t before i; blank of item 1, probe 3 topic).
+t-d-palatalisation	lindo	t-d-palatalisation.2,t-d-palatalisation.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective lindo (not in lexicon) replaced by bonito (rank withheld): O dia está bonito. Blank "dia" unchanged.
+t-d-palatalisation	saí	t-d-palatalisation.3,t-d-palatalisation.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: sair (VERB), rank withheld; 1sg preterite, form not listed
+t-d-palatalisation	limpo	t-d-palatalisation.6	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective limpo (rank withheld) replaced by bom (rank withheld): O dente está bom. Blank "dente" unchanged.
+t-d-palatalisation	piso	t-d-palatalisation.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun piso (rank withheld) replaced by quarto (rank withheld): O quarto está quente. Blank "quente" unchanged.
+t-d-palatalisation	comi	t-d-palatalisation.9	unmatched	B	Contextual lemma and use [I]: comer (VERB), rank withheld; 1sg preterite
+t-d-palatalisation	leite	t-d-palatalisation.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun leite (rank withheld) removed from the sentence: Comi um doce. Blank "doce" unchanged.
+t-d-palatalisation	dica	t-d-palatalisation.10	above	T	Pattern word taught here (d before i; blank of item 10).
+t-d-palatalisation	calma	t-d-palatalisation.p2	mixed	B	Contextual lemma and use [I]: calmo (ADJ), rank withheld; 'A noite estava calma' uses the adjective
+t-d-palatalisation	mora	t-d-palatalisation.p3	mixed	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 3sg present
+r-sounds-br	moro	r-sounds-br.3,r-sounds-br.teaching.contrast.1	above	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 1sg present, not the noun moro
+r-sounds-br	rato	r-sounds-br.4	above	T	Pattern word taught here (initial r; blank of item 4).
+r-sounds-br	sumiu	r-sounds-br.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb sumir (rank withheld) replaced by sair (rank withheld): O rato saiu. Blank "rato" unchanged.
+r-sounds-br	prato	r-sounds-br.6	above	T	Pattern word taught here (r in a cluster; blank of item 6).
+r-sounds-br	pera	r-sounds-br.7	unmatched	T	Pattern word taught here (single r tap; blank of item 7).
+r-sounds-br	madura	r-sounds-br.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective maduro (not in lexicon) replaced by boa (bom, rank withheld): A pera está boa. Blank "pera" unchanged.
+r-sounds-br	seca	r-sounds-br.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective seco (rank withheld) replaced by boa (bom, rank withheld): A terra é boa. Blank "terra" unchanged.
+r-sounds-br	parque	r-sounds-br.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun parque (rank withheld) replaced by rua (rank withheld): Vou correr na rua. Blank "correr" unchanged.
+r-sounds-br	caderno	r-sounds-br.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun caderno (rank withheld) replaced by livro (rank withheld): Esse livro está caro. Answer "caro" unchanged.
+stress-and-written-accents	avô	stress-and-written-accents.2,stress-and-written-accents.p3,stress-and-written-accents.teaching.examples.2	above	T	Accent word taught here (closed stressed ô; blank of item 2).
+stress-and-written-accents	avó	stress-and-written-accents.3,stress-and-written-accents.p3,stress-and-written-accents.teaching.contrast.1	above	T	Accent word taught here (open stressed ó; blank of item 3).
+stress-and-written-accents	feira	stress-and-written-accents.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun feira (rank withheld) replaced by escola (rank withheld): Vou à escola amanhã. Blank "à" unchanged.
+stress-and-written-accents	sabiá	stress-and-written-accents.6	above	T	Accent word taught here (stressed final á; blank of item 6).
+stress-and-written-accents	lápis	stress-and-written-accents.8	above	T	Accent word taught here (accent on a penultimate stress; blank of item 8).
+stress-and-written-accents	guarde	stress-and-written-accents.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb guardar (rank withheld imperative not listed) replaced by pegar (rank withheld): Pegue o chapéu aqui. Blank "chapéu" unchanged.
+stress-and-written-accents	chapéu	stress-and-written-accents.10	above	T	Accent word taught here (acute accent on éu; blank of item 10).
+stress-and-written-accents	às	stress-and-written-accents.p2	unmatched	B	Contextual lemma and use [I]: a + as (a ADP rank withheld + o/a DET rank withheld) (ADP+DET), rank withheld; contraction; grave accent also taught
+sound-spelling-patterns-pt	chuva	sound-spelling-patterns-pt.1,sound-spelling-patterns-pt.teaching.examples.1	above	T	Spelling-pattern word taught here (ch; blank of item 1).
+sound-spelling-patterns-pt	ninho	sound-spelling-patterns-pt.2,sound-spelling-patterns-pt.teaching.examples.2	above	T	Spelling-pattern word taught here (nh; blank of item 2).
+sound-spelling-patterns-pt	vazio	sound-spelling-patterns-pt.2,sound-spelling-patterns-pt.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental adjective vazio (rank withheld) replaced by novo (rank withheld): O ninho é novo. Blank "ninho" unchanged.
+sound-spelling-patterns-pt	folha	sound-spelling-patterns-pt.3,sound-spelling-patterns-pt.teaching.contrast.1	above	T	Spelling-pattern word taught here (lh; blank of item 3).
+sound-spelling-patterns-pt	dela	sound-spelling-patterns-pt.4	unmatched	B	Contextual lemma and use [I]: de + ela (de ADP rank withheld ela PRON rank withheld) (ADP+PRON), rank withheld; transparent contraction 'dela' = her
+sound-spelling-patterns-pt	alta	sound-spelling-patterns-pt.4	mixed	B	Contextual lemma and use [I]: alto (ADJ), rank withheld; feminine
+sound-spelling-patterns-pt	massa	sound-spelling-patterns-pt.5	above	T	Spelling-pattern word taught here (ss vs s; blank of item 5, probe 2).
+sound-spelling-patterns-pt	boa	sound-spelling-patterns-pt.5	mixed	B	Contextual lemma and use [I]: bom (ADJ), rank withheld; feminine
+sound-spelling-patterns-pt	comi	sound-spelling-patterns-pt.7	unmatched	B	Contextual lemma and use [I]: comer (VERB), rank withheld; 1sg preterite
+sound-spelling-patterns-pt	exame	sound-spelling-patterns-pt.8	above	T	Spelling-pattern word taught here (x sounding z; blank of item 8).
+sound-spelling-patterns-pt	táxi	sound-spelling-patterns-pt.9	above	T	Spelling-pattern word taught here (x sounding ks; blank of item 9).
+sound-spelling-patterns-pt	lave	sound-spelling-patterns-pt.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb lavar (rank withheld imperative not listed) replaced by pegar (rank withheld): Pegue a taça com cuidado. Blank "taça" unchanged.
+sound-spelling-patterns-pt	taça	sound-spelling-patterns-pt.10	above	T	Spelling-pattern word taught here (ç; blank of item 10).
+sound-spelling-patterns-pt	clara	sound-spelling-patterns-pt.p2	mixed	B	Contextual lemma and use [I]: claro (ADJ), rank withheld; feminine
+alphabet-and-spelling-aloud	começa	alphabet-and-spelling-aloud.1,alphabet-and-spelling-aloud.p2,alphabet-and-spelling-aloud.teaching.examples.1	mixed	B	Contextual lemma and use [I]: começar (VERB), rank withheld; 3sg present
+alphabet-and-spelling-aloud	eme	alphabet-and-spelling-aloud.1,alphabet-and-spelling-aloud.teaching.examples.1	unmatched	T	Spelling-aloud vocabulary taught here: eme (letter name or address/spelling term from the rule and items).
+alphabet-and-spelling-aloud	ene	alphabet-and-spelling-aloud.2,alphabet-and-spelling-aloud.teaching.examples.2	unmatched	T	Spelling-aloud vocabulary taught here: ene (letter name or address/spelling term from the rule and items).
+alphabet-and-spelling-aloud	arroba	alphabet-and-spelling-aloud.3,alphabet-and-spelling-aloud.p1,alphabet-and-spelling-aloud.teaching.contrast.1	unmatched	T	Spelling-aloud vocabulary taught here: arroba (letter name or address/spelling term from the rule and items).
+alphabet-and-spelling-aloud	endereço	alphabet-and-spelling-aloud.3,alphabet-and-spelling-aloud.4,alphabet-and-spelling-aloud.teaching.contrast.1	above	T	Spelling-aloud vocabulary taught here: endereço (letter name or address/spelling term from the rule and items).
+alphabet-and-spelling-aloud	ana	alphabet-and-spelling-aloud.4	above	N	Name being spelled aloud (the example name "ana" in the address).
+alphabet-and-spelling-aloud	hífen	alphabet-and-spelling-aloud.5	unmatched	T	Spelling-aloud vocabulary taught here: hífen (letter name or address/spelling term from the rule and items).
+alphabet-and-spelling-aloud	cê	alphabet-and-spelling-aloud.6	unmatched	T	Spelling-aloud vocabulary taught here: cê (letter name or address/spelling term from the rule and items).
+alphabet-and-spelling-aloud	cedilha	alphabet-and-spelling-aloud.6	unmatched	T	Spelling-aloud vocabulary taught here: cedilha (letter name or address/spelling term from the rule and items).
+alphabet-and-spelling-aloud	jota	alphabet-and-spelling-aloud.7,alphabet-and-spelling-aloud.p2	unmatched	T	Spelling-aloud vocabulary taught here: jota (letter name or address/spelling term from the rule and items).
+alphabet-and-spelling-aloud	erre	alphabet-and-spelling-aloud.8	unmatched	T	Spelling-aloud vocabulary taught here: erre (letter name or address/spelling term from the rule and items).
+alphabet-and-spelling-aloud	agá	alphabet-and-spelling-aloud.9	unmatched	T	Spelling-aloud vocabulary taught here: agá (letter name or address/spelling term from the rule and items).
+alphabet-and-spelling-aloud	letra	alphabet-and-spelling-aloud.9	above	T	Spelling-aloud vocabulary taught here: letra (letter name or address/spelling term from the rule and items).
+alphabet-and-spelling-aloud	til	alphabet-and-spelling-aloud.10,alphabet-and-spelling-aloud.p3	unmatched	T	Spelling-aloud vocabulary taught here: til (letter name or address/spelling term from the rule and items).
+question-intonation	curso	question-intonation.7,question-intonation.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun curso (rank withheld) replaced by aula (rank withheld): A aula começa amanhã? Blank "começa" unchanged.
+question-intonation	começa	question-intonation.7,question-intonation.8	mixed	B	Contextual lemma and use [I]: começar (VERB), rank withheld; 3sg present
+question-intonation	ana	question-intonation.p2	above	N	Person name: Ana.
+introducing-yourself	bia	introducing-yourself.1,introducing-yourself.teaching.examples.1	unmatched	N	Person name: Bia.
+introducing-yourself	vinte	introducing-yourself.2,introducing-yourself.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental number vinte (rank withheld) replaced by dez (rank withheld): Tenho dez anos. Blank "anos" unchanged.
+introducing-yourself	moro	introducing-yourself.4,introducing-yourself.p1	above	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 1sg present, not the noun moro
+introducing-yourself	campinas	introducing-yourself.4	above	N	Place name: the city of Campinas.
+introducing-yourself	língua	introducing-yourself.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun língua (rank withheld) removed: Eu falo português. Blank "português" unchanged.
+introducing-yourself	português	introducing-yourself.5	above	T	Language word taught here: stating the language you speak (blank of item 5).
+introducing-yourself	numa	introducing-yourself.6	unmatched	B	Contextual lemma and use [I]: em + uma (em ADP rank withheld um DET in band) (ADP+DET), rank withheld; contraction 'numa'
+introducing-yourself	brasileiro	introducing-yourself.7	above	T	Nationality taught here (rule: ser for origin or nationality; blank of item 7).
+introducing-yourself	davi	introducing-yourself.8	unmatched	N	Person name: Davi.
+introducing-yourself	estudo	introducing-yourself.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb estudar/noun estudo (rank withheld) replaced: Moro com minha mãe. Blank updated to Moro.
+introducing-yourself	belém	introducing-yourself.p1	above	N	Place name: the city of Belém.
+introducing-yourself	maio	introducing-yourself.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental month name maio (rank withheld) replaced: Moro em Belém há um ano (ano rank withheld). Answer unchanged.
+introducing-yourself	dezenove	introducing-yourself.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental number dezenove (not in lexicon) replaced by dez (rank withheld): Tenho dez anos hoje. Answer "Tenho" unchanged.
+introducing-yourself	chama	introducing-yourself.p3	mixed	B	Contextual lemma and use [I]: chamar (VERB), rank withheld; reflexive 'se chama'
+introducing-yourself	lia	introducing-yourself.p3	unmatched	N	Person name: Lia.
+likes-and-dislikes	odeio	likes-and-dislikes.4	unmatched	T	Taught verb (rule: adorar and odiar take the object directly; blank of item 4).
+likes-and-dislikes	fila	likes-and-dislikes.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun fila (rank withheld) replaced by ônibus (rank withheld): Odeio esperar o ônibus. Blank "Odeio" unchanged.
+likes-and-dislikes	cozinhar	likes-and-dislikes.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb cozinhar (rank withheld) replaced by viajar (rank withheld): A gente adora viajar. Blank "adora" unchanged.
+likes-and-dislikes	suporto	likes-and-dislikes.9	unmatched	T	Taught dislike verb (não suporto = I can't stand; blank of item 9).
+likes-and-dislikes	barulho	likes-and-dislikes.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun barulho (rank withheld) replaced by esperar (rank withheld): Não suporto esperar. Blank "suporto" unchanged.
+likes-and-dislikes	amigos	likes-and-dislikes.p2	mixed	B	Contextual lemma and use [I]: amigo (NOUN), rank withheld; plural
+likes-and-dislikes	calor	likes-and-dislikes.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun calor (rank withheld) replaced by rua (rank withheld): Não gosto de correr na rua. Answer "running" unchanged.
+everyday-transactions	pix	everyday-transactions.3,everyday-transactions.teaching.contrast.1	unmatched	N	Brand/payment-system name: Pix (named in the rule; blank of item 3).
+everyday-transactions	fiscal	everyday-transactions.6,everyday-transactions.p3	above	T	Taught phrase nota fiscal (tax receipt), blank of item 6 and probe 3 answer.
+everyday-transactions	custa	everyday-transactions.7,everyday-transactions.p1	mixed	B	Contextual lemma and use [I]: custar (VERB), rank withheld; 3sg present (taught: Quanto custa?)
+everyday-transactions	pão	everyday-transactions.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun pão (rank withheld) replaced by livro (rank withheld): Quanto custa este livro? Blank "custa" unchanged.
+everyday-transactions	troco	everyday-transactions.8	above	T	Taught transaction word (blank of item 8).
+everyday-transactions	vinte	everyday-transactions.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental number vinte (rank withheld) replaced by dez (rank withheld): Tem troco para dez? Blank "troco" unchanged.
+everyday-transactions	embrulhar	everyday-transactions.9	unmatched	T	Taught transaction verb (blank of item 9).
+everyday-transactions	suco	everyday-transactions.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun suco (not in lexicon) replaced by café (rank withheld) in probe 1.
+simple-online-posts	visitei	simple-online-posts.2,simple-online-posts.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: visitar (VERB), rank withheld; 1sg preterite
+simple-online-posts	avó	simple-online-posts.2,simple-online-posts.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun avó (rank withheld) replaced by mãe (rank withheld): Hoje visitei minha mãe. Blank "visitei" unchanged.
+simple-online-posts	amei	simple-online-posts.4	unmatched	B	Contextual lemma and use [I]: amar (VERB), rank withheld; 1sg preterite
+simple-online-posts	digite	simple-online-posts.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental imperative digitar (not in lexicon) replaced by escrever (rank withheld): Escreva seu nome. Blank "nome" unchanged.
+simple-online-posts	sua	simple-online-posts.6,simple-online-posts.7	mixed	B	Contextual lemma and use [I]: seu (DET), rank withheld; feminine possessive
+simple-online-posts	informe	simple-online-posts.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental imperative informar (adjective informe rank withheld) replaced by escrever (rank withheld): Escreva sua data de nascimento. Blank unchanged.
+simple-online-posts	data	simple-online-posts.7,simple-online-posts.p1	above	T	Form-label vocabulary taught here: data de nascimento (rule names it).
+simple-online-posts	nascimento	simple-online-posts.7,simple-online-posts.p1	above	T	Form-label vocabulary taught here: data de nascimento (blank of item 7).
+simple-online-posts	sobrenome	simple-online-posts.8	above	T	Form-label vocabulary taught here (blank of item 8).
+simple-online-posts	silva	simple-online-posts.8	above	N	Surname Silva (a name in the item).
+simple-online-posts	convite	simple-online-posts.10	above	T	Online-post vocabulary taught here (blank of item 10).
+simple-online-posts	confira	simple-online-posts.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental imperative conferir (rank withheld) replaced by escrever (rank withheld) in probe 1: Escreva a data de nascimento.
+simple-online-posts	moro	simple-online-posts.p3	above	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 1sg present
+simple-online-posts	santos	simple-online-posts.p3	above	N	Place name: the city of Santos.
+relaying-simple-information	às	relaying-simple-information.1,relaying-simple-information.6,relaying-simple-information.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: a + as (a ADP rank withheld + o/a DET rank withheld) (ADP+DET), rank withheld; contraction before clock time
+relaying-simple-information	custa	relaying-simple-information.2,relaying-simple-information.teaching.examples.2	mixed	B	Contextual lemma and use [I]: custar (VERB), rank withheld; 3sg present
+relaying-simple-information	reais	relaying-simple-information.2,relaying-simple-information.teaching.examples.2	mixed	B	Contextual lemma and use [I]: real (NOUN), rank withheld; plural, currency
+relaying-simple-information	sexta	relaying-simple-information.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental weekday sexta (rank withheld) replaced by amanhã (rank withheld): A reunião mudou para amanhã. Blank updated to amanhã.
+relaying-simple-information	trem	relaying-simple-information.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun trem (rank withheld) replaced: O jantar é na mesa dois (jantar …, mesa …). Blank "dois" unchanged.
+relaying-simple-information	plataforma	relaying-simple-information.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun plataforma (rank withheld) replaced: O jantar é na mesa dois. Blank "dois" unchanged.
+relaying-simple-information	médica	relaying-simple-information.7	mixed	B	Contextual lemma and use [I]: médico (NOUN), rank withheld; feminine
+relaying-simple-information	chama	relaying-simple-information.7	mixed	B	Contextual lemma and use [I]: chamar (VERB), rank withheld; reflexive 'se chama'
+relaying-simple-information	lia	relaying-simple-information.7	unmatched	N	Person name: Lia.
+relaying-simple-information	começa	relaying-simple-information.8,relaying-simple-information.p1	mixed	B	Contextual lemma and use [I]: começar (VERB), rank withheld; 3sg present
+relaying-simple-information	dura	relaying-simple-information.9	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental verb durar (rank withheld) replaced: A aula é às duas horas. Blank "duas" unchanged.
+relaying-simple-information	duas	relaying-simple-information.9	mixed	B	Contextual lemma and use [I]: dois (NUM), rank withheld; feminine form
+relaying-simple-information	horas	relaying-simple-information.9	mixed	B	Contextual lemma and use [I]: hora (NOUN), rank withheld; plural
+relaying-simple-information	térreo	relaying-simple-information.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun térreo (not in lexicon) replaced: A saída fica no quarto andar (quarto, rank withheld); blank updated to quarto.
+relaying-simple-information	palestra	relaying-simple-information.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun palestra (rank withheld) replaced by aula (rank withheld): A aula começa às três da tarde. Answer unchanged.
+relaying-simple-information	senha	relaying-simple-information.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun senha (rank withheld) replaced by número: O número da Bia é vinte e oito. Answer "vinte e oito" unchanged.
+relaying-simple-information	bia	relaying-simple-information.p2	unmatched	N	Person name: Bia.
+relaying-simple-information	vinte	relaying-simple-information.p2	above	T	Number relayed in the answer of probe 2 (vinte e oito): keeping the number intact is what the skill teaches.
+relaying-simple-information	lateral	relaying-simple-information.p3	above	T	Word tested for comprehension in probe 3 (porta lateral = pela porta do lado).
+greetings-politeness	dona	greetings-politeness.1,greetings-politeness.teaching.examples.1	unmatched	N	Title in context: dona Ana (courtesy title before a name).
+greetings-politeness	ana	greetings-politeness.1,greetings-politeness.teaching.examples.1	above	N	Person name: Ana.
+greetings-politeness	boa	greetings-politeness.2,greetings-politeness.teaching.contrast.1,greetings-politeness.teaching.examples.2	mixed	B	Contextual lemma and use [I]: bom (ADJ), rank withheld; 'Boa tarde' greeting
+greetings-politeness	bia	greetings-politeness.5,greetings-politeness.p2	unmatched	N	Person name: Bia.
+greetings-politeness	davi	greetings-politeness.6	unmatched	N	Person name: Davi.
+greetings-politeness	repetir	greetings-politeness.7,greetings-politeness.p3	above	T	Polite request phrase taught here (Pode repetir, por favor? is the answer of probe 3).
+greetings-politeness	vizinha	greetings-politeness.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun vizinha (rank withheld) replaced by amiga (rank withheld): Até logo, amiga. Blank "Até logo" unchanged.
+greetings-politeness	tchau	greetings-politeness.9	unmatched	T	Greeting taught here (blank of item 9).
+greetings-politeness	segunda	greetings-politeness.9	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental weekday segunda (rank withheld) replaced by amanhã (rank withheld): Tchau, até amanhã. Blank "Tchau" unchanged.
+greetings-politeness	léo	greetings-politeness.10	unmatched	N	Person name: Léo.
+voce-and-o-senhor	mora	voce-and-o-senhor.4	mixed	B	Contextual lemma and use [I]: morar (VERB), rank withheld; 3sg present
+voce-and-o-senhor	recibo	voce-and-o-senhor.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): Incidental noun recibo (rank withheld) replaced by livro (rank withheld): O senhor tem o livro? Answer unchanged.
+preterite-regular	comeram	preterite-regular.5	unmatched	B	Lemma and use in this sentence [I]: comer VERB
+preterite-regular	às	preterite-regular.6	unmatched	B	Lemma and use in this sentence [I]: a ADP + as (o DET 1), contraction
+preterite-regular	bebi	preterite-regular.7	unmatched	B	Lemma and use in this sentence [I]: beber VERB
+preterite-regular	pouca	preterite-regular.7	mixed	B	Lemma and use in this sentence [I]: pouco DET/ADV
+preterite-regular	moraram	preterite-regular.8	unmatched	B	Lemma and use in this sentence [I]: morar VERB
+preterite-regular	dividimos	preterite-regular.10	unmatched	B	Lemma and use in this sentence [I]: dividir VERB
+preterite-regular	visitei	preterite-regular.p1	unmatched	B	Lemma and use in this sentence [I]: visitar VERB
+preterite-regular	as	preterite-regular.p3	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article as)
+preterite-irregular	estive	preterite-irregular.5	unmatched	B	Lemma and use in this sentence [I]: estar AUX 8
+preterite-irregular	maio	preterite-irregular.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "em maio" -> "ontem" (ontem ADV) in item 5
+preterite-irregular	cachorro	preterite-irregular.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "ao cachorro" -> "ao menino" (menino NOUN) in item 10; blank dei kept
+imperfect-tense	naquela	imperfect-tense.2,imperfect-tense.7,imperfect-tense.teaching.examples.2	unmatched	B	Lemma and use in this sentence [I]: em ADP + aquele DET (contraction em+aquela)
+imperfect-tense	vinha	imperfect-tense.4,imperfect-tense.p2	mixed	B	Lemma and use in this sentence [I]: vir VERB
+imperfect-tense	punha	imperfect-tense.5	unmatched	B	Lemma and use in this sentence [I]: pôr VERB
+imperfect-tense	falávamos	imperfect-tense.6	unmatched	B	Lemma and use in this sentence [I]: falar VERB
+imperfect-tense	dormiam	imperfect-tense.7	unmatched	B	Lemma and use in this sentence [I]: dormir VERB
+imperfect-tense	vazia	imperfect-tense.9	unmatched	B	Lemma and use in this sentence [I]: vazio ADJ (feminine)
+imperfect-tense	andávamos	imperfect-tense.10	unmatched	B	Lemma and use in this sentence [I]: andar VERB
+reflexive-verbs-pt	sentamos	reflexive-verbs-pt.3,reflexive-verbs-pt.teaching.contrast.1	unmatched	B	Lemma and use in this sentence [I]: sentar VERB
+reflexive-verbs-pt	levantam	reflexive-verbs-pt.4	unmatched	B	Lemma and use in this sentence [I]: levantar VERB
+reflexive-verbs-pt	às	reflexive-verbs-pt.4,reflexive-verbs-pt.p1,reflexive-verbs-pt.p3	unmatched	B	Lemma and use in this sentence [I]: a ADP + as (o DET 1), contraction
+reflexive-verbs-pt	cortei	reflexive-verbs-pt.5	unmatched	B	Lemma and use in this sentence [I]: cortar VERB
+reflexive-verbs-pt	penteou	reflexive-verbs-pt.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "se penteou" -> "se lavou" (lavar VERB) in item 8; blank se kept
+reflexive-verbs-pt	vestiram	reflexive-verbs-pt.10	unmatched	B	Lemma and use in this sentence [I]: vestir VERB
+reflexive-verbs-pt	vesti	reflexive-verbs-pt.p1	unmatched	B	Lemma and use in this sentence [I]: vestir VERB
+reflexive-verbs-pt	olhamos	reflexive-verbs-pt.p2	unmatched	B	Lemma and use in this sentence [I]: olhar VERB
+object-pronouns-spoken-br	encontrei	object-pronouns-spoken-br.4,object-pronouns-spoken-br.6	unmatched	B	Lemma and use in this sentence [I]: encontrar VERB
+object-pronouns-spoken-br	feira	object-pronouns-spoken-br.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "na feira" -> "no parque" (parque NOUN) in item 4; blank ele kept
+object-pronouns-spoken-br	diretora	object-pronouns-spoken-br.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "a diretora" -> "a professora" (professora NOUN) in item 5; blank o kept
+object-pronouns-spoken-br	naquela	object-pronouns-spoken-br.6	unmatched	B	Lemma and use in this sentence [I]: em ADP + aquele DET (contraction em+aquela)
+object-pronouns-spoken-br	bia	object-pronouns-spoken-br.8	unmatched	N	Proper name (person or place) [I].
+object-pronouns-spoken-br	ajudo	object-pronouns-spoken-br.9,object-pronouns-spoken-br.p3	unmatched	B	Lemma and use in this sentence [I]: ajudar VERB
+proclitic-pronoun-placement	conte	proclitic-pronoun-placement.2,proclitic-pronoun-placement.p3,proclitic-pronoun-placement.teaching.examples.2	unmatched	B	Lemma and use in this sentence [I]: contar VERB
+proclitic-pronoun-placement	atrasa	proclitic-pronoun-placement.6	unmatched	B	Lemma and use in this sentence [I]: atrasar VERB
+proclitic-pronoun-placement	avisaram	proclitic-pronoun-placement.7	unmatched	B	Lemma and use in this sentence [I]: avisar VERB
+imperative-spoken-and-standard	senha	imperative-spoken-and-standard.2,imperative-spoken-and-standard.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "Pegue uma senha" -> "Pegue uma cadeira" (cadeira NOUN) in item 2 and teaching example; blank Pegue kept
+imperative-spoken-and-standard	bia	imperative-spoken-and-standard.6	unmatched	N	Proper name (person or place) [I].
+imperative-spoken-and-standard	autorização	imperative-spoken-and-standard.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "sem autorização" -> "sem avisar" (avisar VERB) in probe p1
+imperative-spoken-and-standard	envelope	imperative-spoken-and-standard.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "o envelope" -> "a carta" (carta NOUN) in probe p3 (fr, ask, ex, exEn)
+demonstratives-esse-aquele	bia	demonstratives-esse-aquele.1,demonstratives-esse-aquele.teaching.examples.1	unmatched	N	Proper name (person or place) [I].
+demonstratives-esse-aquele	esses	demonstratives-esse-aquele.2,demonstratives-esse-aquele.teaching.examples.2	mixed	B	Lemma and use in this sentence [I]: esse DET
+demonstratives-esse-aquele	moro	demonstratives-esse-aquele.6	above	B	Lemma and use in this sentence [I]: morar VERB (lexicon noun reading moro/… not used)
+demonstratives-esse-aquele	naquela	demonstratives-esse-aquele.6	unmatched	B	Lemma and use in this sentence [I]: em ADP + aquele DET (contraction em+aquela)
+demonstratives-esse-aquele	embaixo	demonstratives-esse-aquele.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "lá embaixo" -> "lá longe" (longe ADV) in item 6; blank naquela kept
+demonstratives-esse-aquele	guarde	demonstratives-esse-aquele.10	unmatched	B	Lemma and use in this sentence [I]: guardar VERB
+demonstratives-esse-aquele	os	demonstratives-esse-aquele.10	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article os)
+demonstratives-esse-aquele	papéis	demonstratives-esse-aquele.10	mixed	B	Lemma and use in this sentence [I]: papel NOUN (plural)
+demonstratives-esse-aquele	pasta	demonstratives-esse-aquele.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "nesta pasta" -> "nesta caixa" (caixa NOUN) in item 10; blank nesta kept
+demonstratives-esse-aquele	vazia	demonstratives-esse-aquele.p1	unmatched	B	Lemma and use in this sentence [I]: vazio ADJ (feminine)
+comparatives-superlatives-pt	bia	comparatives-superlatives-pt.2,comparatives-superlatives-pt.teaching.examples.2	unmatched	N	Proper name (person or place) [I].
+comparatives-superlatives-pt	lia	comparatives-superlatives-pt.2,comparatives-superlatives-pt.p1,comparatives-superlatives-pt.teaching.examples.2	unmatched	N	Proper name (person or place) [I].
+comparatives-superlatives-pt	trânsito	comparatives-superlatives-pt.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "O trânsito" -> "O tempo" (tempo NOUN) in item 6; blank pior kept
+comparatives-superlatives-pt	quentíssima	comparatives-superlatives-pt.8	unmatched	T	-íssimo form is the skill target; blank of the item / probe answer
+comparatives-superlatives-pt	ana	comparatives-superlatives-pt.p1	above	N	Proper name (person or place) [I].
+comparatives-superlatives-pt	ingresso	comparatives-superlatives-pt.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "O ingresso" -> "O hotel" (hotel, matches the probe prompt "um hotel ___") in probe p2
+comparatives-superlatives-pt	caríssimo	comparatives-superlatives-pt.p2	unmatched	T	-íssimo form is the skill target; blank of the item / probe answer
+comparatives-superlatives-pt	daqui	comparatives-superlatives-pt.p3	unmatched	B	Lemma and use in this sentence [I]: de ADP + aqui ADV, contraction
+noun-plurals-ao-and-l	os	noun-plurals-ao-and-l.1,noun-plurals-ao-and-l.4,noun-plurals-ao-and-l.teaching.examples.1	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article os)
+noun-plurals-ao-and-l	limões	noun-plurals-ao-and-l.1,noun-plurals-ao-and-l.teaching.examples.1	unmatched	T	-ão plural forms are exactly what this skill teaches (rule: limões, pães, mãos); blank of the item
+noun-plurals-ao-and-l	verdes	noun-plurals-ao-and-l.1,noun-plurals-ao-and-l.teaching.examples.1	above	B	Lemma and use in this sentence [I]: verde ADJ (plural)
+noun-plurals-ao-and-l	lave	noun-plurals-ao-and-l.3,noun-plurals-ao-and-l.teaching.contrast.1	unmatched	B	Lemma and use in this sentence [I]: lavar VERB
+noun-plurals-ao-and-l	as	noun-plurals-ao-and-l.3,noun-plurals-ao-and-l.7,noun-plurals-ao-and-l.teaching.contrast.1	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article as)
+noun-plurals-ao-and-l	guarde	noun-plurals-ao-and-l.4	unmatched	B	Lemma and use in this sentence [I]: guardar VERB
+noun-plurals-ao-and-l	papéis	noun-plurals-ao-and-l.4,noun-plurals-ao-and-l.p2	mixed	B	Lemma and use in this sentence [I]: papel NOUN (plural)
+noun-plurals-ao-and-l	balões	noun-plurals-ao-and-l.5	unmatched	T	-ão plural forms are exactly what this skill teaches (rule: limões, pães, mãos); blank of the item
+noun-plurals-ao-and-l	animais	noun-plurals-ao-and-l.6	mixed	B	Lemma and use in this sentence [I]: animal NOUN (plural)
+noun-plurals-ao-and-l	comprei	noun-plurals-ao-and-l.9	unmatched	B	Lemma and use in this sentence [I]: comprar VERB
+noun-plurals-ao-and-l	irmãos	noun-plurals-ao-and-l.10	mixed	B	Lemma and use in this sentence [I]: irmão NOUN (plural)
+noun-plurals-ao-and-l	pasta	noun-plurals-ao-and-l.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "na pasta" -> "na mesa" (mesa NOUN) in probe p2
+noun-plurals-ao-and-l	limpas	noun-plurals-ao-and-l.p3	unmatched	B	Lemma and use in this sentence [I]: limpo ADJ (feminine plural)
+contractions-pelo-num-neste	atravessamos	contractions-pelo-num-neste.2,contractions-pelo-num-neste.teaching.examples.2	unmatched	B	Lemma and use in this sentence [I]: atravessar VERB
+contractions-pelo-num-neste	moro	contractions-pelo-num-neste.3,contractions-pelo-num-neste.teaching.contrast.1	above	B	Lemma and use in this sentence [I]: morar VERB (lexicon noun reading moro/… not used)
+contractions-pelo-num-neste	num	contractions-pelo-num-neste.3,contractions-pelo-num-neste.teaching.contrast.1	unmatched	T	contraction taught by the skill (em+um, de+aquele, etc.); blank of the item
+contractions-pelo-num-neste	daquele	contractions-pelo-num-neste.5	unmatched	T	contraction taught by the skill (em+um, de+aquele, etc.); blank of the item
+contractions-pelo-num-neste	numa	contractions-pelo-num-neste.7	unmatched	T	contraction taught by the skill (em+um, de+aquele, etc.); blank of the item
+contractions-pelo-num-neste	dessa	contractions-pelo-num-neste.8	unmatched	T	contraction taught by the skill (em+um, de+aquele, etc.); blank of the item
+contractions-pelo-num-neste	daquela	contractions-pelo-num-neste.9	unmatched	T	contraction taught by the skill (em+um, de+aquele, etc.); blank of the item
+contractions-pelo-num-neste	voltei	contractions-pelo-num-neste.10	unmatched	B	Lemma and use in this sentence [I]: voltar VERB
+contractions-pelo-num-neste	andamos	contractions-pelo-num-neste.p1	unmatched	B	Lemma and use in this sentence [I]: andar VERB
+contractions-pelo-num-neste	pelas	contractions-pelo-num-neste.p1	unmatched	B	Lemma and use in this sentence [I]: por ADP + as (o DET 1), contraction
+contractions-pelo-num-neste	ruas	contractions-pelo-num-neste.p1	mixed	B	Lemma and use in this sentence [I]: rua NOUN (plural)
+contractions-pelo-num-neste	bia	contractions-pelo-num-neste.p2	unmatched	N	Proper name (person or place) [I].
+contractions-pelo-num-neste	naquele	contractions-pelo-num-neste.p2	unmatched	B	Lemma and use in this sentence [I]: em ADP + aquele DET (contraction em+aquele)
+acabar-de-recent-past	bebê	acabar-de-recent-past.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "O bebê" -> "A criança" (criança NOUN) in item 5; blank a kept
+acabar-de-recent-past	acabamos	acabar-de-recent-past.7	unmatched	B	Lemma and use in this sentence [I]: acabar VERB
+acabar-de-recent-past	esquina	acabar-de-recent-past.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "na esquina" -> "na rua" (rua NOUN) in item 10; blank correr kept
+time-expressions-faz-ha-desde	moro	time-expressions-faz-ha-desde.1,time-expressions-faz-ha-desde.p2,time-expressions-faz-ha-desde.teaching.examples.1	above	B	Lemma and use in this sentence [I]: morar VERB (lexicon noun reading moro/… not used)
+time-expressions-faz-ha-desde	março	time-expressions-faz-ha-desde.1,time-expressions-faz-ha-desde.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "desde março" -> "desde sábado" (sábado NOUN) in item 1, teaching example, rule and every note that quotes it
+time-expressions-faz-ha-desde	esperei	time-expressions-faz-ha-desde.5	unmatched	B	Lemma and use in this sentence [I]: esperar VERB
+time-expressions-faz-ha-desde	vejo	time-expressions-faz-ha-desde.7	unmatched	B	Lemma and use in this sentence [I]: ver VERB
+time-expressions-faz-ha-desde	português	time-expressions-faz-ha-desde.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "Estudo português desde janeiro" -> "Estudo inglês desde domingo" (inglês NOUN, domingo NOUN) in probe p1
+time-expressions-faz-ha-desde	janeiro	time-expressions-faz-ha-desde.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): janeiro -> domingo (NOUN) in probe p1 (fr, ask, ex)
+time-expressions-faz-ha-desde	daqui	time-expressions-faz-ha-desde.p3	unmatched	B	Lemma and use in this sentence [I]: de ADP + aqui ADV, contraction
+time-expressions-faz-ha-desde	duas	time-expressions-faz-ha-desde.p3	mixed	B	Lemma and use in this sentence [I]: dois NUM (feminine)
+por-vs-para	paguei	por-vs-para.1,por-vs-para.teaching.examples.1	unmatched	B	Lemma and use in this sentence [I]: pagar VERB
+por-vs-para	reais	por-vs-para.1,por-vs-para.p1,por-vs-para.teaching.examples.1	mixed	B	Lemma and use in this sentence [I]: real NOUN (currency plural)
+por-vs-para	comprei	por-vs-para.2,por-vs-para.teaching.examples.2	unmatched	B	Lemma and use in this sentence [I]: comprar VERB
+por-vs-para	flores	por-vs-para.2,por-vs-para.teaching.examples.2	mixed	B	Lemma and use in this sentence [I]: flor NOUN (plural)
+por-vs-para	andei	por-vs-para.3,por-vs-para.teaching.contrast.1	unmatched	B	Lemma and use in this sentence [I]: andar VERB
+por-vs-para	troquei	por-vs-para.5	unmatched	B	Lemma and use in this sentence [I]: trocar VERB
+por-vs-para	saí	por-vs-para.6	unmatched	B	Lemma and use in this sentence [I]: sair VERB
+por-vs-para	trem	por-vs-para.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "O trem" -> "O ônibus" (ônibus NOUN) in item 7; blank para kept
+por-vs-para	recife	por-vs-para.7	above	N	Proper name (person or place) [I].
+por-vs-para	vendi	por-vs-para.p1	unmatched	B	Lemma and use in this sentence [I]: vender VERB
+por-vs-para	guardei	por-vs-para.p3	unmatched	B	Lemma and use in this sentence [I]: guardar VERB
+por-vs-para	fruta	por-vs-para.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "uma fruta" -> "uma carta" (carta NOUN) in probe p3
+indefinites-todo-tudo	limpei	indefinites-todo-tudo.2,indefinites-todo-tudo.teaching.examples.2	unmatched	B	Lemma and use in this sentence [I]: limpar VERB
+indefinites-todo-tudo	os	indefinites-todo-tudo.10,indefinites-todo-tudo.4	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article os)
+indefinites-todo-tudo	alunos	indefinites-todo-tudo.4	mixed	B	Lemma and use in this sentence [I]: aluno NOUN (plural)
+indefinites-todo-tudo	todas	indefinites-todo-tudo.5	mixed	B	Lemma and use in this sentence [I]: todo DET (feminine plural)
+indefinites-todo-tudo	as	indefinites-todo-tudo.5	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article as)
+indefinites-todo-tudo	mesas	indefinites-todo-tudo.5	unmatched	B	Lemma and use in this sentence [I]: mesa NOUN (plural)
+indefinites-todo-tudo	cheias	indefinites-todo-tudo.5	above	B	Lemma and use in this sentence [I]: cheio ADJ (feminine plural)
+indefinites-todo-tudo	vazia	indefinites-todo-tudo.8	unmatched	B	Lemma and use in this sentence [I]: vazio ADJ (feminine)
+indefinites-todo-tudo	leio	indefinites-todo-tudo.p3	unmatched	B	Lemma and use in this sentence [I]: ler VERB
+double-negation	bebi	double-negation.6	unmatched	B	Lemma and use in this sentence [I]: beber VERB
+double-negation	comprei	double-negation.7	unmatched	B	Lemma and use in this sentence [I]: comprar VERB
+double-negation	bia	double-negation.p2	unmatched	N	Proper name (person or place) [I].
+adverbs-mente	lentamente	adverbs-mente.4	unmatched	T	-mente adverb is the skill target; blank of the item
+adverbs-mente	dormi	adverbs-mente.5	unmatched	B	Lemma and use in this sentence [I]: dormir VERB
+adverbs-mente	trem	adverbs-mente.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "esse trem" -> "esse ônibus" (ônibus NOUN) in item 8; blank sempre kept
+adverbs-mente	voltamos	adverbs-mente.9	unmatched	B	Lemma and use in this sentence [I]: voltar VERB
+adverbs-mente	calmamente	adverbs-mente.10	above	T	-mente adverb is the skill target; blank of the item
+adverbs-mente	moro	adverbs-mente.p2	above	B	Lemma and use in this sentence [I]: morar VERB (lexicon noun reading moro/… not used)
+adverbs-mente	cantam	adverbs-mente.p3	unmatched	B	Lemma and use in this sentence [I]: cantar VERB
+adverbs-mente	juntas	adverbs-mente.p3	mixed	B	Lemma and use in this sentence [I]: junto ADV/ADJ (feminine plural, "together") [I]
+relative-que-onde	moro	relative-que-onde.2,relative-que-onde.teaching.examples.2	above	B	Lemma and use in this sentence [I]: morar VERB (lexicon noun reading moro/… not used)
+relative-que-onde	tia	relative-que-onde.3,relative-que-onde.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "minha tia" -> "minha irmã" (irmã NOUN) in item 3 and teaching contrast; blank que kept
+relative-que-onde	perdi	relative-que-onde.5	unmatched	B	Lemma and use in this sentence [I]: perder VERB
+relative-que-onde	pequena	relative-que-onde.6	mixed	B	Lemma and use in this sentence [I]: pequeno ADJ (feminine)
+relative-que-onde	esta	relative-que-onde.8	mixed	B	Lemma and use in this sentence [I]: este DET (feminine)
+relative-que-onde	praça	relative-que-onde.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "a praça" -> "a rua" (rua NOUN) in item 8; blank onde kept
+relative-que-onde	jogamos	relative-que-onde.8	unmatched	B	Lemma and use in this sentence [I]: jogar VERB
+relative-que-onde	mandei	relative-que-onde.9	unmatched	B	Lemma and use in this sentence [I]: mandar VERB
+relative-que-onde	antiga	relative-que-onde.9	mixed	B	Lemma and use in this sentence [I]: antigo ADJ (feminine)
+relative-que-onde	joão	relative-que-onde.p1	above	N	Proper name (person or place) [I].
+relative-que-onde	comprei	relative-que-onde.p2	unmatched	B	Lemma and use in this sentence [I]: comprar VERB
+relative-que-onde	começa	relative-que-onde.p3	mixed	B	Lemma and use in this sentence [I]: começar VERB
+relative-que-onde	às	relative-que-onde.p3	unmatched	B	Lemma and use in this sentence [I]: a ADP + as (o DET 1), contraction
+diminutives-and-augmentatives	cafezinho	diminutives-and-augmentatives.1,diminutives-and-augmentatives.p3,diminutives-and-augmentatives.teaching.examples.1	unmatched	T	diminutive/augmentative form is the skill target (-inho, -zinho, -ão); blank of the item
+diminutives-and-augmentatives	minutinho	diminutives-and-augmentatives.2,diminutives-and-augmentatives.p1,diminutives-and-augmentatives.teaching.examples.2	unmatched	T	diminutive/augmentative form is the skill target (-inho, -zinho, -ão); blank of the item
+diminutives-and-augmentatives	casinha	diminutives-and-augmentatives.3,diminutives-and-augmentatives.teaching.contrast.1	unmatched	T	diminutive/augmentative form is the skill target (-inho, -zinho, -ão); blank of the item
+diminutives-and-augmentatives	duas	diminutives-and-augmentatives.3,diminutives-and-augmentatives.teaching.contrast.1	mixed	B	Lemma and use in this sentence [I]: dois NUM (feminine)
+diminutives-and-augmentatives	portas	diminutives-and-augmentatives.3,diminutives-and-augmentatives.teaching.contrast.1	mixed	B	Lemma and use in this sentence [I]: porta NOUN (plural)
+diminutives-and-augmentatives	cachorrinho	diminutives-and-augmentatives.4	unmatched	T	diminutive/augmentative form is the skill target (-inho, -zinho, -ão); blank of the item
+diminutives-and-augmentatives	livrinho	diminutives-and-augmentatives.5	unmatched	T	diminutive/augmentative form is the skill target (-inho, -zinho, -ão); blank of the item
+diminutives-and-augmentatives	carrão	diminutives-and-augmentatives.6	unmatched	T	diminutive/augmentative form is the skill target (-inho, -zinho, -ão); blank of the item
+diminutives-and-augmentatives	comprei	diminutives-and-augmentatives.7	unmatched	B	Lemma and use in this sentence [I]: comprar VERB
+diminutives-and-augmentatives	pãozinho	diminutives-and-augmentatives.7	unmatched	T	diminutive/augmentative form is the skill target (-inho, -zinho, -ão); blank of the item
+diminutives-and-augmentatives	irmãzinha	diminutives-and-augmentatives.8	unmatched	T	diminutive/augmentative form is the skill target (-inho, -zinho, -ão); blank of the item
+diminutives-and-augmentatives	pertinho	diminutives-and-augmentatives.9	unmatched	T	diminutive/augmentative form is the skill target (-inho, -zinho, -ão); blank of the item
+diminutives-and-augmentatives	num	diminutives-and-augmentatives.10,diminutives-and-augmentatives.p2	unmatched	B	Lemma and use in this sentence [I]: em ADP + um DET (contraction), both in band
+diminutives-and-augmentatives	casarão	diminutives-and-augmentatives.10,diminutives-and-augmentatives.p2	above	T	diminutive/augmentative form is the skill target (-inho, -zinho, -ão); blank of the item
+diminutives-and-augmentatives	dá	diminutives-and-augmentatives.p1	mixed	B	Lemma and use in this sentence [I]: dar VERB
+diminutives-and-augmentatives	mora	diminutives-and-augmentatives.p2	mixed	B	Lemma and use in this sentence [I]: morar VERB
+estar-com-expressions	bia	estar-com-expressions.8	unmatched	N	Proper name (person or place) [I].
+present-stem-changing-verbs	durmo	present-stem-changing-verbs.1,present-stem-changing-verbs.p1,present-stem-changing-verbs.teaching.examples.1	unmatched	B	Lemma and use in this sentence [I]: dormir VERB
+present-stem-changing-verbs	dormimos	present-stem-changing-verbs.2,present-stem-changing-verbs.teaching.examples.2	unmatched	B	Lemma and use in this sentence [I]: dormir VERB
+present-stem-changing-verbs	ouço	present-stem-changing-verbs.5,present-stem-changing-verbs.p3	unmatched	B	Lemma and use in this sentence [I]: ouvir VERB
+present-stem-changing-verbs	perco	present-stem-changing-verbs.8	unmatched	B	Lemma and use in this sentence [I]: perder VERB
+present-stem-changing-verbs	cachorro	present-stem-changing-verbs.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "com o cachorro" -> "com minha filha" (filha NOUN) in item 9; blank passeio kept
+present-stem-changing-verbs	passeia	present-stem-changing-verbs.10	unmatched	T	verb form is the blank of item 10 and illustrates the eu/ela present-tense stem pattern the skill drills
+present-stem-changing-verbs	segunda	present-stem-changing-verbs.p1	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "de segunda a sexta" -> "todo dia" in probe p1
+present-stem-changing-verbs	sexta	present-stem-changing-verbs.p1	mixed	B	Lemma and use in this sentence [I]: sexta NOUN (in band)
+present-stem-changing-verbs	sino	present-stem-changing-verbs.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "o sino" -> "o vento" (vento NOUN) in probe p3
+present-stem-changing-verbs	ouvimos	present-stem-changing-verbs.p3	unmatched	B	Lemma and use in this sentence [I]: ouvir VERB
+verb-spelling-changes	praça	verb-spelling-changes.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "a praça" -> "a cidade" (cidade NOUN) in item 4; blank conheço kept
+verb-spelling-changes	protejo	verb-spelling-changes.5,verb-spelling-changes.p3	unmatched	B	Lemma and use in this sentence [I]: proteger VERB
+verb-spelling-changes	paguei	verb-spelling-changes.6	unmatched	B	Lemma and use in this sentence [I]: pagar VERB
+verb-spelling-changes	toquei	verb-spelling-changes.7	unmatched	B	Lemma and use in this sentence [I]: tocar VERB
+verb-spelling-changes	campainha	verb-spelling-changes.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "a campainha" -> "a mão dele" (mão NOUN) in item 7; blank Toquei kept
+verb-spelling-changes	almocei	verb-spelling-changes.8	unmatched	B	Lemma and use in this sentence [I]: almoçar VERB
+verb-spelling-changes	lia	verb-spelling-changes.8	unmatched	N	Proper name (person or place) [I].
+verb-spelling-changes	busquei	verb-spelling-changes.9	unmatched	B	Lemma and use in this sentence [I]: buscar VERB
+verb-spelling-changes	dirijo	verb-spelling-changes.10	unmatched	B	Lemma and use in this sentence [I]: dirigir VERB
+verb-spelling-changes	sexta	verb-spelling-changes.p1	mixed	B	Lemma and use in this sentence [I]: sexta NOUN (in band)
+verb-spelling-changes	bebê	verb-spelling-changes.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "o bebê" -> "o menino" (menino NOUN) in probe p3
+prepositional-pronouns-mim-comigo	comigo	prepositional-pronouns-mim-comigo.2,prepositional-pronouns-mim-comigo.p2,prepositional-pronouns-mim-comigo.teaching.examples.2	unmatched	T	comigo/conosco (com + pronoun) are exactly what the skill teaches; blank of the item
+prepositional-pronouns-mim-comigo	flores	prepositional-pronouns-mim-comigo.6	mixed	B	Lemma and use in this sentence [I]: flor NOUN (plural)
+prepositional-pronouns-mim-comigo	conosco	prepositional-pronouns-mim-comigo.8	unmatched	T	comigo/conosco (com + pronoun) are exactly what the skill teaches; blank of the item
+prepositional-pronouns-mim-comigo	separei	prepositional-pronouns-mim-comigo.10	unmatched	B	Lemma and use in this sentence [I]: separar VERB
+prepositional-pronouns-mim-comigo	esta	prepositional-pronouns-mim-comigo.p1	mixed	B	Lemma and use in this sentence [I]: este DET (feminine)
+prepositional-pronouns-mim-comigo	texto	prepositional-pronouns-mim-comigo.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "um texto" -> "um livro" (livro NOUN) in probe p3
+shopping-money-vocab	desconto	shopping-money-vocab.1,shopping-money-vocab.teaching.examples.1	above	T	shopping/money vocabulary: topic word of this vocabulary skill and blank of the item
+shopping-money-vocab	duas	shopping-money-vocab.2,shopping-money-vocab.teaching.examples.2	mixed	B	Lemma and use in this sentence [I]: dois NUM (feminine)
+shopping-money-vocab	parcelas	shopping-money-vocab.2,shopping-money-vocab.p1,shopping-money-vocab.teaching.examples.2	above	T	shopping/money vocabulary: topic word of this vocabulary skill and blank of the item
+shopping-money-vocab	troco	shopping-money-vocab.3,shopping-money-vocab.p3,shopping-money-vocab.teaching.contrast.1	above	T	shopping/money vocabulary: topic word of this vocabulary skill and blank of the item
+shopping-money-vocab	pix	shopping-money-vocab.4	unmatched	T	shopping/money vocabulary: topic word of this vocabulary skill and blank of the item
+shopping-money-vocab	débito	shopping-money-vocab.6	above	T	shopping/money vocabulary: topic word of this vocabulary skill and blank of the item
+shopping-money-vocab	comprei	shopping-money-vocab.7	unmatched	B	Lemma and use in this sentence [I]: comprar VERB
+shopping-money-vocab	quilo	shopping-money-vocab.7	above	T	shopping/money vocabulary: topic word of this vocabulary skill and blank of the item
+shopping-money-vocab	litro	shopping-money-vocab.8	above	T	shopping/money vocabulary: topic word of this vocabulary skill and blank of the item
+shopping-money-vocab	guarde	shopping-money-vocab.10	unmatched	B	Lemma and use in this sentence [I]: guardar VERB
+shopping-money-vocab	recibo	shopping-money-vocab.10	above	T	shopping/money vocabulary: topic word of this vocabulary skill and blank of the item
+shopping-money-vocab	custa	shopping-money-vocab.p2	mixed	B	Lemma and use in this sentence [I]: custar VERB
+shopping-money-vocab	noventa	shopping-money-vocab.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "noventa reais" -> "cem reais" (cem NUM) in probe p2
+shopping-money-vocab	reais	shopping-money-vocab.p2,shopping-money-vocab.p3	mixed	B	Lemma and use in this sentence [I]: real NOUN (currency plural)
+travel-transport-vocab	comprei	travel-transport-vocab.1,travel-transport-vocab.teaching.examples.1	unmatched	B	Lemma and use in this sentence [I]: comprar VERB
+travel-transport-vocab	embarque	travel-transport-vocab.2,travel-transport-vocab.p1,travel-transport-vocab.teaching.examples.2	above	T	travel/transport vocabulary: topic word of this vocabulary skill and blank of the item
+travel-transport-vocab	começa	travel-transport-vocab.2,travel-transport-vocab.teaching.examples.2	mixed	B	Lemma and use in this sentence [I]: começar VERB
+travel-transport-vocab	desembarque	travel-transport-vocab.3,travel-transport-vocab.teaching.contrast.1	above	T	travel/transport vocabulary: topic word of this vocabulary skill and blank of the item
+travel-transport-vocab	rodoviária	travel-transport-vocab.4,travel-transport-vocab.p2	above	T	travel/transport vocabulary: topic word of this vocabulary skill and blank of the item
+travel-transport-vocab	plataforma	travel-transport-vocab.6,travel-transport-vocab.p3	above	T	travel/transport vocabulary: topic word of this vocabulary skill and blank of the item
+travel-transport-vocab	voo	travel-transport-vocab.7	unmatched	T	travel/transport vocabulary: topic word of this vocabulary skill and blank of the item
+travel-transport-vocab	metrô	travel-transport-vocab.8	above	T	travel/transport vocabulary: topic word of this vocabulary skill and blank of the item
+travel-transport-vocab	aplicativo	travel-transport-vocab.9	unmatched	T	travel/transport vocabulary: topic word of this vocabulary skill and blank of the item
+travel-transport-vocab	confira	travel-transport-vocab.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "Confira" -> "Veja" (ver VERB) in item 10; blank horário kept
+travel-transport-vocab	será	travel-transport-vocab.p1	mixed	B	Lemma and use in this sentence [I]: ser AUX 2 (future)
+health-vocab	febre	health-vocab.1,health-vocab.teaching.examples.1	above	T	health vocabulary: topic word of this vocabulary skill and blank of the item
+health-vocab	tosse	health-vocab.2,health-vocab.p2,health-vocab.teaching.examples.2	unmatched	T	health vocabulary: topic word of this vocabulary skill and blank of the item
+health-vocab	marquei	health-vocab.3,health-vocab.teaching.contrast.1	unmatched	B	Lemma and use in this sentence [I]: marcar VERB
+health-vocab	consulta	health-vocab.3,health-vocab.p2,health-vocab.teaching.contrast.1	above	T	health vocabulary: topic word of this vocabulary skill and blank of the item
+health-vocab	médica	health-vocab.4	mixed	B	Lemma and use in this sentence [I]: médico NOUN (feminine)
+health-vocab	comprei	health-vocab.5	unmatched	B	Lemma and use in this sentence [I]: comprar VERB
+health-vocab	remédio	health-vocab.5,health-vocab.9	above	T	health vocabulary: topic word of this vocabulary skill and blank of the item
+health-vocab	farmácia	health-vocab.5,health-vocab.p1	unmatched	T	health vocabulary: topic word of this vocabulary skill and blank of the item
+health-vocab	costas	health-vocab.7	mixed	B	Lemma and use in this sentence [I]: costa NOUN (plural, back)
+health-vocab	seca	health-vocab.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "seca" -> "ruim" (ruim ADJ) in item 8; blank garganta kept
+daily-routine-vocab	às	daily-routine-vocab.1,daily-routine-vocab.6,daily-routine-vocab.teaching.examples.1	unmatched	B	Lemma and use in this sentence [I]: a ADP + as (o DET 1), contraction
+daily-routine-vocab	escovar	daily-routine-vocab.3,daily-routine-vocab.teaching.contrast.1	above	T	daily-routine vocabulary: topic verb (escovar os dentes / deitar) of this vocabulary skill
+daily-routine-vocab	os	daily-routine-vocab.3,daily-routine-vocab.p3,daily-routine-vocab.teaching.contrast.1	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article os)
+daily-routine-vocab	tomo	daily-routine-vocab.4	unmatched	B	Lemma and use in this sentence [I]: tomar VERB
+daily-routine-vocab	preparo	daily-routine-vocab.5	above	B	Lemma and use in this sentence [I]: preparar VERB (first-person verb; noun reading preparo/… not used)
+daily-routine-vocab	saio	daily-routine-vocab.6	unmatched	B	Lemma and use in this sentence [I]: sair VERB
+daily-routine-vocab	esquina	daily-routine-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "na esquina" -> "perto de casa" (perto ADV, casa NOUN) in item 7; blank Pego kept
+daily-routine-vocab	deitar	daily-routine-vocab.10	above	T	daily-routine vocabulary: topic verb (escovar os dentes / deitar) of this vocabulary skill
+daily-routine-vocab	acordei	daily-routine-vocab.p1	unmatched	B	Lemma and use in this sentence [I]: acordar VERB
+daily-routine-vocab	bia	daily-routine-vocab.p2	unmatched	N	Proper name (person or place) [I].
+daily-routine-vocab	segundas	daily-routine-vocab.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "às segundas" -> "todo sábado" (sábado NOUN) in probe p2
+daily-routine-vocab	escovou	daily-routine-vocab.p3	unmatched	T	daily-routine vocabulary: topic verb (escovar os dentes / deitar) of this vocabulary skill
+leisure-sports-vocab	violão	leisure-sports-vocab.2,leisure-sports-vocab.teaching.examples.2	above	T	leisure/sports vocabulary: topic word of this vocabulary skill (instrument, practice, sport, result)
+leisure-sports-vocab	treino	leisure-sports-vocab.3,leisure-sports-vocab.p2,leisure-sports-vocab.teaching.contrast.1	above	T	leisure/sports vocabulary: topic word of this vocabulary skill (instrument, practice, sport, result)
+leisure-sports-vocab	quarta	leisure-sports-vocab.3,leisure-sports-vocab.teaching.contrast.1	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "na quarta" -> "no sábado" (sábado NOUN) in item 3 and teaching contrast; blank treino kept
+leisure-sports-vocab	empatada	leisure-sports-vocab.4,leisure-sports-vocab.p3	above	T	leisure/sports vocabulary: topic word of this vocabulary skill (instrument, practice, sport, result)
+leisure-sports-vocab	nadar	leisure-sports-vocab.6	unmatched	T	leisure/sports vocabulary: topic word of this vocabulary skill (instrument, practice, sport, result)
+leisure-sports-vocab	as	leisure-sports-vocab.8	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article as)
+leisure-sports-vocab	foram	leisure-sports-vocab.8	mixed	B	Lemma and use in this sentence [I]: ir AUX
+leisure-sports-vocab	caminhada	leisure-sports-vocab.9	above	T	leisure/sports vocabulary: topic word of this vocabulary skill (instrument, practice, sport, result)
+leisure-sports-vocab	toca	leisure-sports-vocab.p1	mixed	B	Lemma and use in this sentence [I]: tocar VERB
+leisure-sports-vocab	piano	leisure-sports-vocab.p1	above	T	leisure/sports vocabulary: topic word of this vocabulary skill (instrument, practice, sport, result)
+leisure-sports-vocab	começa	leisure-sports-vocab.p2	mixed	B	Lemma and use in this sentence [I]: começar VERB
+leisure-sports-vocab	às	leisure-sports-vocab.p2	unmatched	B	Lemma and use in this sentence [I]: a ADP + as (o DET 1), contraction
+describing-people	bia	describing-people.2,describing-people.teaching.examples.2	unmatched	N	Proper name (person or place) [I].
+describing-people	quieto	describing-people.3,describing-people.teaching.contrast.1	unmatched	T	describing-people vocabulary: topic word of this vocabulary skill and blank of the item
+describing-people	rui	describing-people.5	above	N	Proper name (person or place) [I].
+describing-people	castanhos	describing-people.5	unmatched	T	describing-people vocabulary: topic word of this vocabulary skill and blank of the item
+describing-people	tímida	describing-people.6	above	T	describing-people vocabulary: topic word of this vocabulary skill and blank of the item
+describing-people	gentil	describing-people.7	unmatched	T	describing-people vocabulary: topic word of this vocabulary skill and blank of the item
+describing-people	usa	describing-people.8,describing-people.p3	mixed	B	Lemma and use in this sentence [I]: usar VERB
+describing-people	barba	describing-people.9	above	T	describing-people vocabulary: topic word of this vocabulary skill and blank of the item
+describing-people	ser	describing-people.p1	mixed	B	Lemma and use in this sentence [I]: ser AUX 2
+describing-people	dele	describing-people.p2	unmatched	B	Lemma and use in this sentence [I]: de ADP + ele PRON, contraction
+describing-people	rafael	describing-people.p3	above	N	Proper name (person or place) [I].
+feelings-vocab	triste	feelings-vocab.2,feelings-vocab.teaching.examples.2	above	T	feelings vocabulary: topic adjective of this vocabulary skill
+feelings-vocab	rui	feelings-vocab.4	above	N	Proper name (person or place) [I].
+feelings-vocab	animado	feelings-vocab.6	mixed	T	feelings vocabulary: topic adjective of this vocabulary skill
+feelings-vocab	bia	feelings-vocab.7	unmatched	N	Proper name (person or place) [I].
+feelings-vocab	aliviada	feelings-vocab.7	unmatched	T	feelings vocabulary: topic adjective of this vocabulary skill
+feelings-vocab	aliviado	feelings-vocab.p2	above	T	feelings vocabulary: topic adjective of this vocabulary skill
+nature-and-animals-vocab	pássaro	nature-and-animals-vocab.4	above	T	nature/animals vocabulary: topic word of this vocabulary skill and blank of the item
+nature-and-animals-vocab	pulou	nature-and-animals-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "pulou na água" -> "vive na água" (viver) in item 5; blank peixe kept
+nature-and-animals-vocab	muita	nature-and-animals-vocab.7	mixed	B	Lemma and use in this sentence [I]: muito DET (feminine)
+nature-and-animals-vocab	cerca	nature-and-animals-vocab.9	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "da cerca" -> "da casa" (casa NOUN) in item 9; blank vaca kept (the lexicon only knows cerca ADV/cercar, not the noun "fence")
+ficar-uses	caneta	ficar-uses.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "a caneta" -> "a chave" (chave NOUN) in item 4; blank ficar kept
+ficar-uses	ingresso	ficar-uses.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "o ingresso" -> "a bolsa" (bolsa NOUN) in item 10; blank ficar kept
+ficar-uses	exemplar	ficar-uses.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "este exemplar" -> "este livro" (livro NOUN) in probe p3
+saber-vs-conhecer	recife	saber-vs-conhecer.2,saber-vs-conhecer.teaching.examples.2	above	N	Proper name (person or place) [I].
+saber-vs-conhecer	nadar	saber-vs-conhecer.3,saber-vs-conhecer.teaching.contrast.1	unmatched	T	saber + infinitive of an ability is what the skill teaches (rule: sei nadar); nadar is the object of the contrast
+saber-vs-conhecer	endereço	saber-vs-conhecer.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "o endereço" -> "a resposta" (resposta NOUN) in item 5; blank sei kept
+saber-vs-conhecer	sexta	saber-vs-conhecer.9	mixed	B	Lemma and use in this sentence [I]: sexta NOUN (in band)
+saber-vs-conhecer	bia	saber-vs-conhecer.10	unmatched	N	Proper name (person or place) [I].
+open-closed-e-o	usa	open-closed-e-o.1,open-closed-e-o.teaching.examples.1	mixed	B	Lemma and use in this sentence [I]: usar VERB
+open-closed-e-o	prato	open-closed-e-o.3,open-closed-e-o.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "no prato" -> "na mesa" (mesa NOUN) in item 3 and teaching contrast; blank ovo kept
+open-closed-e-o	os	open-closed-e-o.10,open-closed-e-o.4	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article os)
+open-closed-e-o	cozidos	open-closed-e-o.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "cozidos" -> "frios" (frio …) in item 4; blank ovos kept
+open-closed-e-o	dói	open-closed-e-o.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "dói" -> "está cansado" (cansado ADJ) in item 5; blank pé kept
+open-closed-e-o	comprei	open-closed-e-o.6	unmatched	B	Lemma and use in this sentence [I]: comprar VERB
+open-closed-e-o	as	open-closed-e-o.9	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article as)
+open-closed-e-o	avós	open-closed-e-o.9	unmatched	T	avó/avô accent contrast is the rule of the skill; blank of the item
+open-closed-e-o	avôs	open-closed-e-o.10	unmatched	T	avó/avô accent contrast is the rule of the skill; blank of the item
+open-closed-e-o	conversaram	open-closed-e-o.10	unmatched	B	Lemma and use in this sentence [I]: conversar VERB
+open-closed-e-o	outros	open-closed-e-o.p3	mixed	B	Lemma and use in this sentence [I]: outro DET (plural)
+coda-l-vocalisation	sal	coda-l-vocalisation.2,coda-l-vocalisation.teaching.examples.2	unmatched	T	coda-l word is the pronunciation target (blank of the item)
+coda-l-vocalisation	pasta	coda-l-vocalisation.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "na pasta" -> "na mesa" (mesa NOUN) in item 5; blank papel kept
+coda-l-vocalisation	anel	coda-l-vocalisation.6	above	T	coda-l word is the pronunciation target (blank of the item)
+coda-l-vocalisation	gol	coda-l-vocalisation.7	above	T	coda-l word is the pronunciation target (blank of the item)
+coda-l-vocalisation	lindo	coda-l-vocalisation.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "lindo" -> "bonito" (bonito ADJ) in item 7; blank gol kept
+coda-l-vocalisation	dobrei	coda-l-vocalisation.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "Dobrei" -> "Cortei" (cortar VERB) in probe p2
+coda-s-variation	as	coda-s-variation.2,coda-s-variation.teaching.contrast.1,coda-s-variation.teaching.examples.2	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article as)
+coda-s-variation	casas	coda-s-variation.2,coda-s-variation.teaching.examples.2	mixed	B	Lemma and use in this sentence [I]: casa NOUN (plural)
+coda-s-variation	os	coda-s-variation.7,coda-s-variation.p2	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article os)
+coda-s-variation	frios	coda-s-variation.8	unmatched	B	Lemma and use in this sentence [I]: frio ADJ/NOUN (plural) [I]
+coda-s-variation	novas	coda-s-variation.9	mixed	B	Lemma and use in this sentence [I]: novo ADJ (feminine plural)
+coda-s-variation	esperei	coda-s-variation.10	unmatched	B	Lemma and use in this sentence [I]: esperar VERB
+coda-s-variation	alunos	coda-s-variation.p1	mixed	B	Lemma and use in this sentence [I]: aluno NOUN (plural)
+coda-s-variation	gatos	coda-s-variation.p2	above	T	coda-s example word the probe asks about (os gatos / os patos)
+coda-s-variation	dormem	coda-s-variation.p2	unmatched	B	Lemma and use in this sentence [I]: dormir VERB
+am-ao-endings	chegarão	am-ao-endings.2,am-ao-endings.p1,am-ao-endings.teaching.examples.2	unmatched	B	Lemma and use in this sentence [I]: chegar VERB
+am-ao-endings	comigo	am-ao-endings.3,am-ao-endings.teaching.contrast.1	unmatched	B	Lemma and use in this sentence [I]: com ADP + eu (contraction com+migo); [I] first-person comitative pronoun, not in lexicon as its own entry
+am-ao-endings	os	am-ao-endings.4,am-ao-endings.5	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article os)
+am-ao-endings	guias	am-ao-endings.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "Os guias" -> "Os alunos" (aluno NOUN) in item 4; blank falarão kept
+am-ao-endings	primos	am-ao-endings.6	unmatched	B	Lemma and use in this sentence [I]: primo NOUN (plural)
+am-ao-endings	voltarão	am-ao-endings.6	unmatched	B	Lemma and use in this sentence [I]: voltar VERB
+am-ao-endings	julho	am-ao-endings.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "em julho" -> "no domingo" (domingo NOUN) in item 6; blank voltarão kept
+am-ao-endings	amigos	am-ao-endings.7	mixed	B	Lemma and use in this sentence [I]: amigo NOUN (plural)
+am-ao-endings	mandaram	am-ao-endings.7	unmatched	B	Lemma and use in this sentence [I]: mandar VERB
+am-ao-endings	mandarão	am-ao-endings.8	unmatched	B	Lemma and use in this sentence [I]: mandar VERB
+am-ao-endings	alunos	am-ao-endings.10	mixed	B	Lemma and use in this sentence [I]: aluno NOUN (plural)
+am-ao-endings	passarão	am-ao-endings.10	unmatched	B	Lemma and use in this sentence [I]: passar VERB
+am-ao-endings	sexta	am-ao-endings.p1	mixed	B	Lemma and use in this sentence [I]: sexta NOUN (in band)
+am-ao-endings	portões	am-ao-endings.p3	unmatched	B	Lemma and use in this sentence [I]: portão NOUN (plural)
+am-ao-endings	fecharão	am-ao-endings.p3	unmatched	B	Lemma and use in this sentence [I]: fechar VERB
+epenthetic-vowel-br	advogada	epenthetic-vowel-br.2,epenthetic-vowel-br.teaching.examples.2	above	T	consonant-cluster / loanword example word that is the pronunciation target (blank of the item)
+epenthetic-vowel-br	pneu	epenthetic-vowel-br.10,epenthetic-vowel-br.3,epenthetic-vowel-br.teaching.contrast.1	above	T	consonant-cluster / loanword example word that is the pronunciation target (blank of the item)
+epenthetic-vowel-br	furou	epenthetic-vowel-br.3,epenthetic-vowel-br.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "O pneu furou" -> "O pneu está velho" (velho ADJ) in item 3 and teaching contrast; blank pneu kept
+epenthetic-vowel-br	troquei	epenthetic-vowel-br.4	unmatched	B	Lemma and use in this sentence [I]: trocar VERB
+epenthetic-vowel-br	pneus	epenthetic-vowel-br.4	above	T	consonant-cluster / loanword example word that is the pronunciation target (blank of the item)
+epenthetic-vowel-br	piscina	epenthetic-vowel-br.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "uma piscina" -> "um parque" (parque NOUN) in item 7; blank clube kept
+epenthetic-vowel-br	rap	epenthetic-vowel-br.9	above	T	consonant-cluster / loanword example word that is the pronunciation target (blank of the item)
+epenthetic-vowel-br	comigo	epenthetic-vowel-br.p2	unmatched	B	Lemma and use in this sentence [I]: com ADP + eu (contraction com+migo); [I] first-person comitative pronoun, not in lexicon as its own entry
+oral-diphthongs-pt	guarde	oral-diphthongs-pt.3,oral-diphthongs-pt.teaching.contrast.1	unmatched	B	Lemma and use in this sentence [I]: guardar VERB
+oral-diphthongs-pt	papéis	oral-diphthongs-pt.3,oral-diphthongs-pt.teaching.contrast.1	mixed	B	Lemma and use in this sentence [I]: papel NOUN (plural)
+oral-diphthongs-pt	assembleia	oral-diphthongs-pt.6	above	T	word with the oral diphthong the skill teaches (ei / ói), blank of the item
+oral-diphthongs-pt	começa	oral-diphthongs-pt.6	mixed	B	Lemma and use in this sentence [I]: começar VERB
+oral-diphthongs-pt	às	oral-diphthongs-pt.6	unmatched	B	Lemma and use in this sentence [I]: a ADP + as (o DET 1), contraction
+oral-diphthongs-pt	comprei	oral-diphthongs-pt.7	unmatched	B	Lemma and use in this sentence [I]: comprar VERB
+oral-diphthongs-pt	boi	oral-diphthongs-pt.7	unmatched	T	word with the oral diphthong the skill teaches (ei / ói), blank of the item
+oral-diphthongs-pt	vazia	oral-diphthongs-pt.8	unmatched	B	Lemma and use in this sentence [I]: vazio ADJ (feminine)
+spoken-reductions-br	tô	spoken-reductions-br.1,spoken-reductions-br.7,spoken-reductions-br.teaching.examples.1	unmatched	T	spoken reduction is the skill target (rule: tô, né, cê); blank of the item
+spoken-reductions-br	ana	spoken-reductions-br.2,spoken-reductions-br.teaching.examples.2	above	N	Proper name (person or place) [I].
+spoken-reductions-br	né	spoken-reductions-br.10,spoken-reductions-br.5	unmatched	T	spoken reduction is the skill target (rule: tô, né, cê); blank of the item
+spoken-reductions-br	cê	spoken-reductions-br.6	unmatched	T	spoken reduction is the skill target (rule: tô, né, cê); blank of the item
+everyday-connectors	choveu	everyday-connectors.1,everyday-connectors.teaching.examples.1,everyday-connectors.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "mas choveu" -> "mas não pude" (poder VERB) in item 1/teaching, "porque choveu" -> "porque estava cansado" (cansado ADJ) in item 2/teaching; blanks kept
+everyday-connectors	perdi	everyday-connectors.3,everyday-connectors.teaching.contrast.1	unmatched	B	Lemma and use in this sentence [I]: perder VERB
+everyday-connectors	voltei	everyday-connectors.5	unmatched	B	Lemma and use in this sentence [I]: voltar VERB
+everyday-connectors	peguei	everyday-connectors.7	unmatched	B	Lemma and use in this sentence [I]: pegar VERB
+everyday-connectors	abri	everyday-connectors.7	unmatched	B	Lemma and use in this sentence [I]: abrir VERB
+everyday-connectors	moro	everyday-connectors.9	above	B	Lemma and use in this sentence [I]: morar VERB (lexicon noun reading moro/… not used)
+everyday-connectors	febre	everyday-connectors.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "com febre" -> "cansado" (cansado ADJ) in probe p1
+everyday-connectors	saí	everyday-connectors.p2	unmatched	B	Lemma and use in this sentence [I]: sair VERB
+everyday-connectors	encontrei	everyday-connectors.p2	unmatched	B	Lemma and use in this sentence [I]: encontrar VERB
+everyday-connectors	lia	everyday-connectors.p2	unmatched	N	Proper name (person or place) [I].
+invitations-and-arrangements	combinado	invitations-and-arrangements.3,invitations-and-arrangements.p1,invitations-and-arrangements.teaching.contrast.1	unmatched	T	fixed acceptance phrase the skill teaches (blank of the item)
+invitations-and-arrangements	às	invitations-and-arrangements.3,invitations-and-arrangements.9,invitations-and-arrangements.teaching.contrast.1	unmatched	B	Lemma and use in this sentence [I]: a ADP + as (o DET 1), contraction
+invitations-and-arrangements	ser	invitations-and-arrangements.8,invitations-and-arrangements.p2	mixed	B	Lemma and use in this sentence [I]: ser AUX 2
+invitations-and-arrangements	fechado	invitations-and-arrangements.9	mixed	T	fixed acceptance phrase the skill teaches (blank of the item)
+invitations-and-arrangements	sexta	invitations-and-arrangements.p1	mixed	B	Lemma and use in this sentence [I]: sexta NOUN (in band)
+online-transactions	adicionei	online-transactions.1,online-transactions.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "Adicionei o livro ao carrinho" -> "Coloquei o livro no carrinho" (colocar VERB) in item 1/teaching; blank carrinho kept
+online-transactions	carrinho	online-transactions.1,online-transactions.teaching.examples.1	unmatched	T	online-shopping vocabulary: topic word of this vocabulary skill and blank of the item
+online-transactions	confira	online-transactions.2,online-transactions.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "Confira o endereço de entrega" -> "Veja o dia de entrega" (ver VERB) in item 2/teaching; blank entrega kept
+online-transactions	endereço	online-transactions.2,online-transactions.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "endereço" -> "dia" in "Veja o dia de entrega" (dia NOUN) in item 2/teaching; blank entrega kept
+online-transactions	entrega	online-transactions.2,online-transactions.p1,online-transactions.teaching.examples.2	mixed	T	online-shopping vocabulary: topic word of this vocabulary skill and blank of the item
+online-transactions	enviado	online-transactions.4	mixed	B	Lemma and use in this sentence [I]: enviar VERB (participle) [I]
+online-transactions	retirada	online-transactions.5	above	T	online-shopping vocabulary: topic word of this vocabulary skill and blank of the item
+online-transactions	cupom	online-transactions.6	above	T	online-shopping vocabulary: topic word of this vocabulary skill and blank of the item
+online-transactions	desconto	online-transactions.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "cupom de desconto" -> "cupom na compra" (compra NOUN) in item 6; blank cupom kept
+online-transactions	frete	online-transactions.7	above	T	online-shopping vocabulary: topic word of this vocabulary skill and blank of the item
+online-transactions	custa	online-transactions.7	mixed	B	Lemma and use in this sentence [I]: custar VERB
+online-transactions	reais	online-transactions.7	mixed	B	Lemma and use in this sentence [I]: real NOUN (currency plural)
+online-transactions	digite	online-transactions.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "Digite" -> "Coloque" (colocar VERB) in item 8; blank senha kept
+online-transactions	senha	online-transactions.8	above	T	online-shopping vocabulary: topic word of this vocabulary skill and blank of the item
+online-transactions	salvei	online-transactions.9	unmatched	B	Lemma and use in this sentence [I]: salvar VERB
+online-transactions	comprovante	online-transactions.9	unmatched	T	online-shopping vocabulary: topic word of this vocabulary skill and blank of the item
+online-transactions	pix	online-transactions.9	unmatched	N	Pix: brand name of the Brazilian instant-payment system [I].
+relaying-the-main-point	adiado	relaying-the-main-point.2,relaying-the-main-point.teaching.examples.2	above	T	key word of the notice; it is the blank of the item and must be kept for the practice
+relaying-the-main-point	terça	relaying-the-main-point.2,relaying-the-main-point.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "para terça" -> "para sábado" (sábado NOUN) in item 2/teaching; blank adiado kept
+relaying-the-main-point	ingresso	relaying-the-main-point.3,relaying-the-main-point.teaching.contrast.1	above	T	key word of the notice; it is the blank of the item and must be kept for the practice
+relaying-the-main-point	fechada	relaying-the-main-point.4	unmatched	B	Lemma and use in this sentence [I]: fechar VERB (participle used as adjective) [I]
+relaying-the-main-point	lateral	relaying-the-main-point.5,relaying-the-main-point.p2	above	T	key word of the notice; it is the blank of the item and must be kept for the practice
+relaying-the-main-point	guarde	relaying-the-main-point.9	unmatched	B	Lemma and use in this sentence [I]: guardar VERB
+relaying-the-main-point	senha	relaying-the-main-point.9	above	T	key word of the notice; it is the blank of the item and must be kept for the practice
+relaying-the-main-point	painel	relaying-the-main-point.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "no painel" -> "na tela" (tela NOUN) in item 9; blank senha kept
+relaying-the-main-point	traga	relaying-the-main-point.10	unmatched	B	Lemma and use in this sentence [I]: trazer VERB
+relaying-the-main-point	será	relaying-the-main-point.p1	mixed	B	Lemma and use in this sentence [I]: ser AUX 2 (future)
+relaying-the-main-point	atendimento	relaying-the-main-point.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "Para o atendimento, leve" -> "Para entrar, leve" in probe p3 (fr, ask, ex, exEn updated consistently)
+group-task-language	anotar	group-task-language.2,group-task-language.teaching.examples.2	above	T	group-task role/proposal verb or noun taught by the skill and blank of the item (rule: posso anotar as ideias)
+group-task-language	as	group-task-language.2,group-task-language.4,group-task-language.teaching.examples.2	mixed	B	Lemma and use in this sentence [I]: o DET 1 (plural article as)
+group-task-language	enunciado	group-task-language.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "o enunciado" -> "a pergunta" (pergunta NOUN) in item 5; blank ler kept
+group-task-language	cuido	group-task-language.6	unmatched	B	Lemma and use in this sentence [I]: cuidar VERB
+group-task-language	concordo	group-task-language.7	unmatched	B	Lemma and use in this sentence [I]: concordar VERB
+group-task-language	bia	group-task-language.7	unmatched	N	Proper name (person or place) [I].
+group-task-language	sugestão	group-task-language.8	above	T	group-task role/proposal verb or noun taught by the skill and blank of the item (rule: posso anotar as ideias)
+group-task-language	rever	group-task-language.9	above	T	group-task role/proposal verb or noun taught by the skill and blank of the item (rule: posso anotar as ideias)
+group-task-language	texto	group-task-language.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "o texto" -> "o trabalho" (trabalho NOUN) in item 9; blank rever kept
+group-task-language	anoto	group-task-language.p1	unmatched	T	group-task role/proposal verb or noun taught by the skill and blank of the item (rule: posso anotar as ideias)
+group-task-language	rui	group-task-language.p3	above	N	Proper name (person or place) [I].
+polite-requests	emprestar	polite-requests.9	above	T	request verb is the blank of the item / probe answer
+polite-requests	caneta	polite-requests.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see pt-BR-proposed-rewrites.jsonl): "uma caneta" -> "um livro" (livro NOUN) in item 9; blank emprestar kept
+polite-requests	baixar	polite-requests.p2	above	T	request verb is the blank of the item / probe answer
+informal-messages	vc	informal-messages.1,informal-messages.teaching.examples.1	unmatched	T	message abbreviation (or key noun, blank of the item) taught by the skill
+informal-messages	tb	informal-messages.2,informal-messages.teaching.examples.2	unmatched	T	message abbreviation (or key noun, blank of the item) taught by the skill
+informal-messages	tbm	informal-messages.3,informal-messages.teaching.contrast.1	unmatched	T	message abbreviation (or key noun, blank of the item) taught by the skill
+informal-messages	tô	informal-messages.4	unmatched	B	Lemma and use in this sentence [I]: estar AUX 8 (colloquial spoken/written reduction of estou) [I]
+informal-messages	localização	informal-messages.5	above	T	message abbreviation (or key noun, blank of the item) taught by the skill
+informal-messages	bia	informal-messages.10	unmatched	N	Proper name (person or place) [I].
+informal-messages	ana	informal-messages.p2	above	N	Proper name (person or place) [I].
+tu-regional-variety	gostas	tu-regional-variety.4,tu-regional-variety.p2	unmatched	T	tu verb form is the skill target; blank of the item
+tu-regional-variety	mora	tu-regional-variety.5,tu-regional-variety.p1	mixed	B	Lemma and use in this sentence [I]: morar VERB
+tu-regional-variety	moras	tu-regional-variety.6	unmatched	T	tu verb form is the skill target; blank of the item
+tu-regional-variety	sabes	tu-regional-variety.8	unmatched	T	tu verb form is the skill target; blank of the item

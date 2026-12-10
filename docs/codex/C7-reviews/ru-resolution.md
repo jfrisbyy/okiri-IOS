@@ -1,0 +1,5 @@
+# Russian resolution
+
+[V] Both reviewers inspected the same 33-letter frozen draft and compared it with the language plan. A's у correction now covers initial use and the spellings чу/щу. The learner-facing Latin aid explicitly warns that it does not encode stress, vowel reduction or final devoicing. The рука gloss now includes hand and arm. The note about paired consonants in the ё entry remains scoped; initial ю and ё and the Latin aid use distinct fields from IPA. B's three reverse-prompt leaks were removed. Both silent-sign prompts explicitly ask about independent sound, and the other forward questions now ask about phonetics without conflating IPA and ISO 9. The date, source rights, and optional stroke source are in content/scripts/ru/SOURCE.md.
+
+[V] The final public candidate contains 6 units and 33 symbols with 66 word examples, 66 direction-specific drills and six cumulative readings. The word/sequence validator passed in strict mode against the private C1 rank/form build. These tests exercise the data on Linux. Native audio and handwriting remain separate.

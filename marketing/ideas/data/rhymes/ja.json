@@ -1,0 +1,519 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "ja",
+ "items": [
+  {
+   "id": "a-brief-summer-night",
+   "kind": "game_verse",
+   "title": "Natsu no yo wa",
+   "title_en": "A brief summer night",
+   "author": "Kiyowara no Fuka-yabu (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n85.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 36. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/a-brief-summer-night.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "autumn-paddy",
+   "kind": "game_verse",
+   "title": "Aki no ta no",
+   "title_en": "Autumn paddy",
+   "author": "Tenchi Tennō (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n15.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 1. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/autumn-paddy.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "beads-of-dew",
+   "kind": "game_verse",
+   "title": "Shira tsuyu ni",
+   "title_en": "Beads of dew",
+   "author": "Bunya no Asayasu (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n87.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 37. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/beads-of-dew.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "brocade-on-the-river",
+   "kind": "game_verse",
+   "title": "Arashi fuku",
+   "title_en": "Brocade on the river",
+   "author": "Nō-in Hōshi (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n151.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 69. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/brocade-on-the-river.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "cherries-on-the-ridge",
+   "kind": "game_verse",
+   "title": "Takasago no",
+   "title_en": "Cherries on the ridge",
+   "author": "Gon Chū-nagon Masafusa (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n159.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 73. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/cherries-on-the-ridge.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "dawn-at-yoshino",
+   "kind": "game_verse",
+   "title": "Asaborake",
+   "title_en": "Dawn at yoshino",
+   "author": "Saka-no-uye no Korenori (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n75.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 31. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/dawn-at-yoshino.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "fragrance-at-home",
+   "kind": "game_verse",
+   "title": "Hito wa iza",
+   "title_en": "Fragrance at home",
+   "author": "Kino Tsura-yuki (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n83.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 35. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/fragrance-at-home.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "leaves-in-the-stream",
+   "kind": "game_verse",
+   "title": "Yama gawa ni",
+   "title_en": "Leaves in the stream",
+   "author": "Harumichi no Tsuraki (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n77.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 32. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/leaves-in-the-stream.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "moon-over-mikasa",
+   "kind": "game_verse",
+   "title": "Ama no hara",
+   "title_en": "Moon over mikasa",
+   "author": "Abe no Nakamaro (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n27.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 7. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/moon-over-mikasa.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "mount-kagu",
+   "kind": "game_verse",
+   "title": "Haru sugite",
+   "title_en": "Mount kagu",
+   "author": "Jitō Tennō (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n17.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 2. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/mount-kagu.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "restless-blossoms",
+   "kind": "game_verse",
+   "title": "Hisakata no",
+   "title_en": "Restless blossoms",
+   "author": "Kino Tomonori (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n79.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 33. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/restless-blossoms.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "snow-on-fuji",
+   "kind": "game_verse",
+   "title": "Tago no ura ni",
+   "title_en": "Snow on fuji",
+   "author": "Yamabe no Akahito (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n21.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 4. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/snow-on-fuji.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "spring-herbs",
+   "kind": "game_verse",
+   "title": "Kimi ga tame",
+   "title_en": "Spring herbs",
+   "author": "Kwōkō Tennō (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n43.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 15. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/spring-herbs.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-barrier-of-meeting",
+   "kind": "game_verse",
+   "title": "Kore ya kono",
+   "title_en": "The barrier of meeting",
+   "author": "Semi Maru (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n33.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 10. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/the-barrier-of-meeting.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-frosted-bridge",
+   "kind": "game_verse",
+   "title": "Kasasagi no",
+   "title_en": "The frosted bridge",
+   "author": "Chū-nagon Yakamochi (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n25.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 6. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/the-frosted-bridge.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-mountain-wind",
+   "kind": "game_verse",
+   "title": "Fuku kara ni",
+   "title_en": "The mountain wind",
+   "author": "Bunya no Yasuhide (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n57.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 22. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/the-mountain-wind.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-stags-cry",
+   "kind": "game_verse",
+   "title": "Oku yama ni",
+   "title_en": "The stags cry",
+   "author": "Saru Maru Taiu (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n23.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 5. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/the-stags-cry.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "white-chrysanthemums",
+   "kind": "game_verse",
+   "title": "Kokoro-ate ni",
+   "title_en": "White chrysanthemums",
+   "author": "Ōshi-kōchi no Mitsune (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n71.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 29. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/white-chrysanthemums.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "wind-at-the-reed-hut",
+   "kind": "game_verse",
+   "title": "Yūsareba",
+   "title_en": "Wind at the reed hut",
+   "author": "Dai-nagon Tsune-nobu (traditional anthology attribution); period Roman lettering by William N. Porter",
+   "source": {
+    "url": "https://archive.org/download/hundredversesfro00fujiuoft/page/n155.jpg",
+    "edition": "William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Hyaku-nin-isshiu verse 71. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "classical Japanese waka",
+    "historical romanization as printed",
+    "traditional karuta verse-matching",
+    "not a source of modern kana or kanji spellings"
+   ],
+   "note_en": "Traditional card-game verse. Read the exact text and literal gloss in content/rhymes/ja/wind-at-the-reed-hut.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

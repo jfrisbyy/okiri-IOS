@@ -1,0 +1,407 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "nb",
+ "items": [
+  {
+   "id": "andresen-riddle-15",
+   "kind": "riddle",
+   "title": "Gaade 15",
+   "title_en": "Riddle 15",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0009/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 15; printed pp. 9; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-15.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-16",
+   "kind": "riddle",
+   "title": "Gaade 16",
+   "title_en": "Riddle 16",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0009/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 16; printed pp. 9; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-16.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-17",
+   "kind": "riddle",
+   "title": "Gaade 17",
+   "title_en": "Riddle 17",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0010/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 17; printed pp. 10; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-17.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-18",
+   "kind": "riddle",
+   "title": "Gaade 18",
+   "title_en": "Riddle 18",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0010/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 18; printed pp. 10; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-18.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-20",
+   "kind": "riddle",
+   "title": "Gaade 20",
+   "title_en": "Riddle 20",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0010/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 20; printed pp. 10; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-20.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-21",
+   "kind": "riddle",
+   "title": "Gaade 21",
+   "title_en": "Riddle 21",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0011/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 21; printed pp. 11; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-21.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-23",
+   "kind": "riddle",
+   "title": "Gaade 23",
+   "title_en": "Riddle 23",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0011/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 23; printed pp. 11; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-23.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-26",
+   "kind": "riddle",
+   "title": "Gaade 26",
+   "title_en": "Riddle 26",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0012/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 26; printed pp. 12; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-26.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-27",
+   "kind": "riddle",
+   "title": "Gaade 27",
+   "title_en": "Riddle 27",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0012/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 27; printed pp. 12, 13; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). Continued on https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0013/full/980,/0/native.jpg. [Continued print page](https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0013/full/980,/0/native.jpg)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay",
+    "Biblical ark allusion"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-27.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-29",
+   "kind": "riddle",
+   "title": "Gaade 29",
+   "title_en": "Riddle 29",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0013/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 29; printed pp. 13; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-29.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-39",
+   "kind": "riddle",
+   "title": "Gaade 39",
+   "title_en": "Riddle 39",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0019/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 39; printed pp. 19; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-39.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-41",
+   "kind": "riddle",
+   "title": "Gaade 41",
+   "title_en": "Riddle 41",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0020/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 41; printed pp. 20; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-41.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-45",
+   "kind": "riddle",
+   "title": "Gaade 45",
+   "title_en": "Riddle 45",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0021/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 45; printed pp. 21; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-45.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-46",
+   "kind": "riddle",
+   "title": "Gaade 46",
+   "title_en": "Riddle 46",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0021/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 46; printed pp. 21; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-46.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-49",
+   "kind": "riddle",
+   "title": "Gaade 49",
+   "title_en": "Riddle 49",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0022/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 49; printed pp. 22; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-49.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "andresen-riddle-50",
+   "kind": "riddle",
+   "title": "Gaade 50",
+   "title_en": "Riddle 50",
+   "author": "Peter Rasmussen Andresen (1814–1853)",
+   "source": {
+    "url": "https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0022/full/980,/0/native.jpg",
+    "edition": "P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 50; printed pp. 22; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). "
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1848 Dano-Norwegian spelling; predecessor to present Bokmål",
+    "Historical wordplay"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/nb/andresen-riddle-50.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

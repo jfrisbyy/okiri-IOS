@@ -1,0 +1,1275 @@
+{
+  "version": 1,
+  "language": "el",
+  "direction": "ltr",
+  "system": "ELOT 743 (Modern Greek transcription)",
+  "source_refs": [
+    {
+      "id": "phonology",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/phonology/el.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    },
+    {
+      "id": "inventory",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/el.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    },
+    {
+      "id": "allowed-words",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/c3899f8e5461f4815db8bd620e2f5190768e7d2d/backend/tools/lexicon/languages/el/BUILD-REPORT.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    }
+  ],
+  "units": [
+    {
+      "id": "el-01",
+      "title": "Read your first six letters",
+      "symbols": [
+        {
+          "id": "el-03b1",
+          "forms": [
+            "α",
+            "Α",
+            "ά",
+            "Ά"
+          ],
+          "name": "άλφα",
+          "romanisation": "a",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "a",
+          "hint": "An open a as in Spanish casa. A written accent identifies the stressed syllable.",
+          "examples": [
+            {
+              "word": "θα",
+              "meaning": "future particle",
+              "reading": "tha",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "θα",
+                "rank": 7
+              }
+            },
+            {
+              "word": "αν",
+              "meaning": "if",
+              "reading": "an",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "αν",
+                "rank": 28
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03bc",
+          "forms": [
+            "μ",
+            "Μ"
+          ],
+          "name": "μι",
+          "romanisation": "m",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "m",
+          "hint": "Close your lips for an m sound.",
+          "examples": [
+            {
+              "word": "με",
+              "meaning": "with (preposition)",
+              "reading": "me",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "με",
+                "rank": 2
+              }
+            },
+            {
+              "word": "μα",
+              "meaning": "but",
+              "reading": "ma",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "μα",
+                "rank": 118
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03bd",
+          "forms": [
+            "ν",
+            "Ν"
+          ],
+          "name": "νι",
+          "romanisation": "n",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "n",
+          "hint": "Touch the tongue near the upper teeth.",
+          "examples": [
+            {
+              "word": "δεν",
+              "meaning": "not",
+              "reading": "den",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "δεν",
+                "rank": 5
+              }
+            },
+            {
+              "word": "ένα",
+              "meaning": "one",
+              "reading": "éna",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "ένα",
+                "rank": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03bf",
+          "forms": [
+            "ο",
+            "Ο",
+            "ό",
+            "Ό"
+          ],
+          "name": "όμικρον",
+          "romanisation": "o",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "o",
+          "hint": "A rounded o. Omicron and omega represent the same vowel in Modern Greek.",
+          "examples": [
+            {
+              "word": "το",
+              "meaning": "the",
+              "reading": "to",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "το",
+                "rank": 1
+              }
+            },
+            {
+              "word": "από",
+              "meaning": "from",
+              "reading": "apó",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "από",
+                "rank": 16
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03c4",
+          "forms": [
+            "τ",
+            "Τ"
+          ],
+          "name": "ταυ",
+          "romanisation": "t",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "t",
+          "hint": "Touch the upper teeth and release without a strong puff.",
+          "examples": [
+            {
+              "word": "τι",
+              "meaning": "what",
+              "reading": "ti",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "τι",
+                "rank": 14
+              }
+            },
+            {
+              "word": "ήταν",
+              "meaning": "was",
+              "reading": "ítan",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "ήταν",
+                "rank": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03b5",
+          "forms": [
+            "ε",
+            "Ε",
+            "έ",
+            "Έ"
+          ],
+          "name": "έψιλον",
+          "romanisation": "e",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "e",
+          "hint": "A single clear e, without the English y glide.",
+          "examples": [
+            {
+              "word": "εγώ",
+              "meaning": "I",
+              "reading": "egó",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "εγώ",
+                "rank": 2
+              }
+            },
+            {
+              "word": "έχω",
+              "meaning": "I have",
+              "reading": "écho",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "έχω",
+                "rank": 11
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03b1",
+          "prompt": "What sound or sounds does Modern Greek α normally represent?",
+          "answer": "a"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03b1",
+          "prompt": "Select lowercase alpha. Its main Modern Greek vowel is /a/.",
+          "answer": "α"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03bc",
+          "prompt": "What sound or sounds does Modern Greek μ normally represent?",
+          "answer": "m"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03bc",
+          "prompt": "Choose the Greek letter for /m/ under this consonant rule: Close your lips for an m sound.",
+          "answer": "μ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03bd",
+          "prompt": "What sound or sounds does Modern Greek ν normally represent?",
+          "answer": "n"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03bd",
+          "prompt": "Choose the Greek letter for /n/ under this consonant rule: Touch the tongue near the upper teeth.",
+          "answer": "ν"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03bf",
+          "prompt": "What sound or sounds does Modern Greek ο normally represent?",
+          "answer": "o"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03bf",
+          "prompt": "Select lowercase omicron. Its main Modern Greek vowel is /o/.",
+          "answer": "ο"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03c4",
+          "prompt": "What sound or sounds does Modern Greek τ normally represent?",
+          "answer": "t"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03c4",
+          "prompt": "Choose the Greek letter for /t/ under this consonant rule: Touch the upper teeth and release without a strong puff.",
+          "answer": "τ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03b5",
+          "prompt": "What sound or sounds does Modern Greek ε normally represent?",
+          "answer": "e"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03b5",
+          "prompt": "Select lowercase epsilon. Its main Modern Greek vowel is /e/.",
+          "answer": "ε"
+        }
+      ],
+      "reading": {
+        "text": "ένα",
+        "tokens": [
+          {
+            "id": "el-03b5",
+            "form": "έ"
+          },
+          {
+            "id": "el-03bd",
+            "form": "ν"
+          },
+          {
+            "id": "el-03b1",
+            "form": "α"
+          }
+        ],
+        "reading": "éna",
+        "meaning": "one"
+      }
+    },
+    {
+      "id": "el-02",
+      "title": "The final form of sigma and five more consonants or vowels",
+      "symbols": [
+        {
+          "id": "el-03ba",
+          "forms": [
+            "κ",
+            "Κ"
+          ],
+          "name": "κάππα",
+          "romanisation": "k",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "k ~ c",
+          "hint": "Before e and i sounds, its closure moves forward toward the hard palate.",
+          "examples": [
+            {
+              "word": "και",
+              "meaning": "and",
+              "reading": "kai",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "και",
+                "rank": 6
+              },
+              "sound_note": "Pronounced /ce/. The ELOT spelling kai keeps the written vowel pair; αι sounds like e, so the preceding kappa is palatal."
+            },
+            {
+              "word": "καλή",
+              "meaning": "good",
+              "reading": "kalí",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "καλή",
+                "rank": 41
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03b9",
+          "forms": [
+            "ι",
+            "Ι",
+            "ί",
+            "Ί",
+            "ϊ",
+            "ΐ",
+            "Ϊ"
+          ],
+          "name": "γιώτα",
+          "romanisation": "i",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "i",
+          "hint": "A sound near English ee. This letter is iota and can also participate in glides.",
+          "examples": [
+            {
+              "word": "για",
+              "meaning": "for",
+              "reading": "gia",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "για",
+                "rank": 9
+              }
+            },
+            {
+              "word": "όχι",
+              "meaning": "no",
+              "reading": "óchi",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "όχι",
+                "rank": 23
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03c3",
+          "forms": [
+            "σ",
+            "Σ",
+            "ς"
+          ],
+          "name": "σίγμα",
+          "romanisation": "s",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "s ~ z",
+          "hint": "A voiceless hiss, often voiced before another voiced consonant. Use final sigma at the end of a word.",
+          "examples": [
+            {
+              "word": "φως",
+              "meaning": "light",
+              "reading": "fos",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "φως",
+                "rank": 424
+              }
+            },
+            {
+              "word": "πίσω",
+              "meaning": "behind",
+              "reading": "píso",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "πίσω",
+                "rank": 85
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03c1",
+          "forms": [
+            "ρ",
+            "Ρ"
+          ],
+          "name": "ρο",
+          "romanisation": "r",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "ɾ",
+          "hint": "Tap the tongue tip behind the upper teeth.",
+          "examples": [
+            {
+              "word": "ώρα",
+              "meaning": "hour",
+              "reading": "óra",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ώρα",
+                "rank": 91
+              }
+            },
+            {
+              "word": "ξέρω",
+              "meaning": "I know",
+              "reading": "xéro",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ξέρω",
+                "rank": 21
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03bb",
+          "forms": [
+            "λ",
+            "Λ"
+          ],
+          "name": "λάμδα",
+          "romanisation": "l",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "l",
+          "hint": "A clear l with the tongue tip raised; combinations with i can be palatal.",
+          "examples": [
+            {
+              "word": "λέω",
+              "meaning": "I say",
+              "reading": "léo",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "λέω",
+                "rank": 17
+              }
+            },
+            {
+              "word": "θέλω",
+              "meaning": "I want",
+              "reading": "thélo",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "θέλω",
+                "rank": 22
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03c0",
+          "forms": [
+            "π",
+            "Π"
+          ],
+          "name": "πι",
+          "romanisation": "p",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "p",
+          "hint": "A short unaspirated p, with both lips closing.",
+          "examples": [
+            {
+              "word": "πολύ",
+              "meaning": "very",
+              "reading": "polý",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "πολύ",
+                "rank": 31
+              }
+            },
+            {
+              "word": "ποτέ",
+              "meaning": "never",
+              "reading": "poté",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ποτέ",
+                "rank": 63
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03ba",
+          "prompt": "What sound or sounds does Modern Greek κ normally represent?",
+          "answer": "k ~ c"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03ba",
+          "prompt": "Choose the Greek letter for /k ~ c/ under this consonant rule: Before e and i sounds, its closure moves forward toward the hard palate.",
+          "answer": "κ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03b9",
+          "prompt": "What sound or sounds does Modern Greek ι normally represent?",
+          "answer": "i"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03b9",
+          "prompt": "Select lowercase iota. Its main Modern Greek vowel is /i/.",
+          "answer": "ι"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03c3",
+          "prompt": "What sound or sounds does Modern Greek σ normally represent?",
+          "answer": "s ~ z"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03c3",
+          "prompt": "Select the lowercase s letter used at the start or in the middle of a Greek word. The end-of-word spelling is different.",
+          "answer": "σ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03c1",
+          "prompt": "What sound or sounds does Modern Greek ρ normally represent?",
+          "answer": "ɾ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03c1",
+          "prompt": "Choose the Greek letter for /ɾ/ under this consonant rule: Tap the tongue tip behind the upper teeth.",
+          "answer": "ρ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03bb",
+          "prompt": "What sound or sounds does Modern Greek λ normally represent?",
+          "answer": "l"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03bb",
+          "prompt": "Choose the Greek letter for /l/ under this consonant rule: A clear l with the tongue tip raised; combinations with i can be palatal.",
+          "answer": "λ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03c0",
+          "prompt": "What sound or sounds does Modern Greek π normally represent?",
+          "answer": "p"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03c0",
+          "prompt": "Choose the Greek letter for /p/ under this consonant rule: A short unaspirated p, with both lips closing.",
+          "answer": "π"
+        }
+      ],
+      "reading": {
+        "text": "νερό",
+        "tokens": [
+          {
+            "id": "el-03bd",
+            "form": "ν"
+          },
+          {
+            "id": "el-03b5",
+            "form": "ε"
+          },
+          {
+            "id": "el-03c1",
+            "form": "ρ"
+          },
+          {
+            "id": "el-03bf",
+            "form": "ό"
+          }
+        ],
+        "reading": "neró",
+        "meaning": "water"
+      }
+    },
+    {
+      "id": "el-03",
+      "title": "Distinguish voiced and voiceless sounds",
+      "symbols": [
+        {
+          "id": "el-03b2",
+          "forms": [
+            "β",
+            "Β"
+          ],
+          "name": "βήτα",
+          "romanisation": "v",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "v",
+          "hint": "Touch the lower lip to the upper teeth and use your voice, as in very.",
+          "examples": [
+            {
+              "word": "βάζω",
+              "meaning": "I put",
+              "reading": "vázo",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "βάζω",
+                "rank": 142
+              }
+            },
+            {
+              "word": "βήμα",
+              "meaning": "step",
+              "reading": "víma",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "βήμα",
+                "rank": 513
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03b3",
+          "forms": [
+            "γ",
+            "Γ"
+          ],
+          "name": "γάμμα",
+          "romanisation": "g",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "ɣ ~ ʝ",
+          "hint": "Use a voiced friction sound at the back of the mouth, moving it forward before e or i sounds.",
+          "examples": [
+            {
+              "word": "γιατί",
+              "meaning": "why",
+              "reading": "giatí",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "γιατί",
+                "rank": 33
+              }
+            },
+            {
+              "word": "λόγος",
+              "meaning": "reason",
+              "reading": "lógos",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "λόγος",
+                "rank": 148
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03b4",
+          "forms": [
+            "δ",
+            "Δ"
+          ],
+          "name": "δέλτα",
+          "romanisation": "d",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "ð",
+          "hint": "A voiced th, as in this. The spelling convention d is not the sound in English day.",
+          "examples": [
+            {
+              "word": "εδώ",
+              "meaning": "here",
+              "reading": "edó",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "εδώ",
+                "rank": 25
+              }
+            },
+            {
+              "word": "δύο",
+              "meaning": "two",
+              "reading": "dýo",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "δύο",
+                "rank": 61
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03b8",
+          "forms": [
+            "θ",
+            "Θ"
+          ],
+          "name": "θήτα",
+          "romanisation": "th",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "θ",
+          "hint": "A voiceless th, as in thin.",
+          "examples": [
+            {
+              "word": "θέση",
+              "meaning": "position",
+              "reading": "thési",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "θέση",
+                "rank": 209
+              }
+            },
+            {
+              "word": "θεός",
+              "meaning": "god",
+              "reading": "theós",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "θεός",
+                "rank": 231
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03b6",
+          "forms": [
+            "ζ",
+            "Ζ"
+          ],
+          "name": "ζήτα",
+          "romanisation": "z",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "z",
+          "hint": "A buzzing z as in zero.",
+          "examples": [
+            {
+              "word": "ζω",
+              "meaning": "I live",
+              "reading": "zo",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ζω",
+                "rank": 303
+              }
+            },
+            {
+              "word": "ζωή",
+              "meaning": "life",
+              "reading": "zoí",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ζωή",
+                "rank": 89
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03b2",
+          "prompt": "What sound or sounds does Modern Greek β normally represent?",
+          "answer": "v"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03b2",
+          "prompt": "Choose the Greek letter for /v/ under this consonant rule: Touch the lower lip to the upper teeth and use your voice, as in very.",
+          "answer": "β"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03b3",
+          "prompt": "What sound or sounds does Modern Greek γ normally represent?",
+          "answer": "ɣ ~ ʝ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03b3",
+          "prompt": "Choose the Greek letter for /ɣ ~ ʝ/ under this consonant rule: Use a voiced friction sound at the back of the mouth, moving it forward before e or i sounds.",
+          "answer": "γ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03b4",
+          "prompt": "What sound or sounds does Modern Greek δ normally represent?",
+          "answer": "ð"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03b4",
+          "prompt": "Choose the Greek letter for /ð/ under this consonant rule: A voiced th, as in this. The spelling convention d is not the sound in English day.",
+          "answer": "δ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03b8",
+          "prompt": "What sound or sounds does Modern Greek θ normally represent?",
+          "answer": "θ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03b8",
+          "prompt": "Which lowercase Greek letter has the unvoiced th sound in English thin?",
+          "answer": "θ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03b6",
+          "prompt": "What sound or sounds does Modern Greek ζ normally represent?",
+          "answer": "z"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03b6",
+          "prompt": "Choose the Greek letter for /z/ under this consonant rule: A buzzing z as in zero.",
+          "answer": "ζ"
+        }
+      ],
+      "reading": {
+        "text": "γάλα",
+        "tokens": [
+          {
+            "id": "el-03b3",
+            "form": "γ"
+          },
+          {
+            "id": "el-03b1",
+            "form": "ά"
+          },
+          {
+            "id": "el-03bb",
+            "form": "λ"
+          },
+          {
+            "id": "el-03b1",
+            "form": "α"
+          }
+        ],
+        "reading": "gála",
+        "meaning": "milk"
+      }
+    },
+    {
+      "id": "el-04",
+      "title": "Recognise different spellings for familiar sounds",
+      "symbols": [
+        {
+          "id": "el-03be",
+          "forms": [
+            "ξ",
+            "Ξ"
+          ],
+          "name": "ξι",
+          "romanisation": "x",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "ks",
+          "hint": "The two-consonant sequence at the end of English box.",
+          "examples": [
+            {
+              "word": "έξω",
+              "meaning": "outside",
+              "reading": "éxo",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "έξω",
+                "rank": 106
+              }
+            },
+            {
+              "word": "ξανά",
+              "meaning": "again",
+              "reading": "xaná",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ξανά",
+                "rank": 207
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03c6",
+          "forms": [
+            "φ",
+            "Φ"
+          ],
+          "name": "φι",
+          "romanisation": "f",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "f",
+          "hint": "Blow air between the lower lip and upper teeth, as in fine.",
+          "examples": [
+            {
+              "word": "φωνή",
+              "meaning": "voice",
+              "reading": "foní",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "φωνή",
+                "rank": 405
+              }
+            },
+            {
+              "word": "φίλος",
+              "meaning": "friend",
+              "reading": "fílos",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "φίλος",
+                "rank": 149
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03c7",
+          "forms": [
+            "χ",
+            "Χ"
+          ],
+          "name": "χι",
+          "romanisation": "ch",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "x ~ ç",
+          "hint": "Strong friction, like Scottish loch. Before front vowels the friction moves forward.",
+          "examples": [
+            {
+              "word": "χέρι",
+              "meaning": "hand",
+              "reading": "chéri",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "χέρι",
+                "rank": 139
+              }
+            },
+            {
+              "word": "χαρά",
+              "meaning": "joy",
+              "reading": "chará",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "χαρά",
+                "rank": 193
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03c8",
+          "forms": [
+            "ψ",
+            "Ψ"
+          ],
+          "name": "ψι",
+          "romanisation": "ps",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "ps",
+          "hint": "Say p and s in a single sequence without adding a vowel.",
+          "examples": [
+            {
+              "word": "ψηλά",
+              "meaning": "high up",
+              "reading": "psilá",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ψηλά",
+                "rank": 464
+              }
+            },
+            {
+              "word": "ψωμί",
+              "meaning": "bread",
+              "reading": "psomí",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ψωμί",
+                "rank": 820
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03b7",
+          "forms": [
+            "η",
+            "Η",
+            "ή",
+            "Ή"
+          ],
+          "name": "ήτα",
+          "romanisation": "i",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "i",
+          "hint": "Near English ee. This letter is eta, distinct in writing from iota and upsilon.",
+          "examples": [
+            {
+              "word": "κόρη",
+              "meaning": "daughter",
+              "reading": "kóri",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "κόρη",
+                "rank": 242
+              }
+            },
+            {
+              "word": "πόλη",
+              "meaning": "city",
+              "reading": "póli",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "πόλη",
+                "rank": 1035
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03c9",
+          "forms": [
+            "ω",
+            "Ω",
+            "ώ",
+            "Ώ"
+          ],
+          "name": "ωμέγα",
+          "romanisation": "o",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "o",
+          "hint": "A rounded o; omega and omicron sound alike in the modern language.",
+          "examples": [
+            {
+              "word": "βλέπω",
+              "meaning": "I see",
+              "reading": "vlépo",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "βλέπω",
+                "rank": 32
+              }
+            },
+            {
+              "word": "χωρίς",
+              "meaning": "without",
+              "reading": "chorís",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "χωρίς",
+                "rank": 121
+              }
+            }
+          ]
+        },
+        {
+          "id": "el-03c5",
+          "forms": [
+            "υ",
+            "Υ",
+            "ύ",
+            "Ύ",
+            "ϋ",
+            "ΰ",
+            "Ϋ"
+          ],
+          "name": "ύψιλον",
+          "romanisation": "y",
+          "system": "ELOT 743 (Modern Greek transcription)",
+          "ipa": "i",
+          "hint": "This single letter is upsilon, pronounced like ee. It plays a different role in vowel combinations.",
+          "examples": [
+            {
+              "word": "κυρία",
+              "meaning": "lady",
+              "reading": "kyría",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "κυρία",
+                "rank": 51
+              }
+            },
+            {
+              "word": "βράδυ",
+              "meaning": "evening",
+              "reading": "vrády",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "βράδυ",
+                "rank": 189
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03be",
+          "prompt": "What sound or sounds does Modern Greek ξ normally represent?",
+          "answer": "ks"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03be",
+          "prompt": "Choose the Greek letter for /ks/ under this consonant rule: The two-consonant sequence at the end of English box.",
+          "answer": "ξ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03c6",
+          "prompt": "What sound or sounds does Modern Greek φ normally represent?",
+          "answer": "f"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03c6",
+          "prompt": "Choose the Greek letter for /f/ under this consonant rule: Blow air between the lower lip and upper teeth, as in fine.",
+          "answer": "φ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03c7",
+          "prompt": "What sound or sounds does Modern Greek χ normally represent?",
+          "answer": "x ~ ç"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03c7",
+          "prompt": "Choose the Greek letter for /x ~ ç/ under this consonant rule: Strong friction, like Scottish loch. Before front vowels the friction moves forward.",
+          "answer": "χ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03c8",
+          "prompt": "What sound or sounds does Modern Greek ψ normally represent?",
+          "answer": "ps"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03c8",
+          "prompt": "Choose the Greek letter for /ps/ under this consonant rule: Say p and s in a single sequence without adding a vowel.",
+          "answer": "ψ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03b7",
+          "prompt": "What sound or sounds does Modern Greek η normally represent?",
+          "answer": "i"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03b7",
+          "prompt": "Select lowercase eta. Its main Modern Greek vowel is /i/.",
+          "answer": "η"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03c9",
+          "prompt": "What sound or sounds does Modern Greek ω normally represent?",
+          "answer": "o"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03c9",
+          "prompt": "Select lowercase omega. Its main Modern Greek vowel is /o/.",
+          "answer": "ω"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "el-03c5",
+          "prompt": "What sound or sounds does Modern Greek υ normally represent?",
+          "answer": "i"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "el-03c5",
+          "prompt": "Select lowercase upsilon. Its main Modern Greek vowel is /i/.",
+          "answer": "υ"
+        }
+      ],
+      "reading": {
+        "text": "φωνή",
+        "tokens": [
+          {
+            "id": "el-03c6",
+            "form": "φ"
+          },
+          {
+            "id": "el-03c9",
+            "form": "ω"
+          },
+          {
+            "id": "el-03bd",
+            "form": "ν"
+          },
+          {
+            "id": "el-03b7",
+            "form": "ή"
+          }
+        ],
+        "reading": "foní",
+        "meaning": "voice"
+      }
+    }
+  ],
+  "reading_system": "ELOT 743-style letter transcription with pedagogical stress marks, not phonetic transcription."
+}

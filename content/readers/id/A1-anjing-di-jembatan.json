@@ -1,0 +1,81 @@
+{
+  "id": "id:A1:anjing-di-jembatan",
+  "language": "id",
+  "level": "A1",
+  "title": "Makan siang di atas air",
+  "source": {
+    "work": "Koira ja varjo",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KOIRA%20JA%20VARJO",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Seekor anjing membawa daging. Ia ingin makan di tempat yang tenang. Ada air di depan dan sebuah jembatan kecil di atas air. Anjing berjalan ke sana. Di tengah jembatan ia berhenti. Ada anjing lain di bawah! Anjing itu juga membawa daging di mulut. Dari atas, daging yang di bawah terlihat besar.",
+    "Anjing itu ingin punya dua potong daging. Ia melihat ke kiri dan ke kanan. Tidak ada orang di jalan. Ia membuka mulut untuk mengambil daging yang di bawah. Saat itu juga dagingnya sendiri jatuh ke air.",
+    "Anjing melihat lagi. Air bergerak dan gambar di bawah hilang. Tadi ia hanya melihat dirinya sendiri di dalam air. Sekarang ia tidak punya apa-apa untuk dimakan. Ia sampai di tempat yang tenang itu dengan mulut kosong."
+  ],
+  "glossary": [
+    {
+      "term": "jembatan",
+      "meaning_en": "bridge"
+    },
+    {
+      "term": "daging",
+      "meaning_en": "meat"
+    },
+    {
+      "term": "potong",
+      "meaning_en": "piece"
+    },
+    {
+      "term": "kosong",
+      "meaning_en": "empty"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa yang dibawa anjing di mulutnya?",
+      "options": [
+        "Daging",
+        "Roti",
+        "Batu",
+        "Kayu"
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Di mana anjing berhenti?",
+      "options": [
+        "Di dalam rumah",
+        "Di tengah jembatan",
+        "Di bawah pohon",
+        "Di depan pintu"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Mengapa ia membuka mulut?",
+      "options": [
+        "Ia ingin memanggil orang.",
+        "Ia ingin minum susu.",
+        "Ia ingin mengambil daging yang lain.",
+        "Ia ingin tidur."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Apa yang sebenarnya ia lihat di air?",
+      "options": [
+        "Anjing milik temannya",
+        "Seekor ikan besar",
+        "Makanan di dasar air",
+        "Dirinya sendiri"
+      ],
+      "answer": 3
+    }
+  ],
+  "discussion": "Pernahkah kamu mengira sesuatu di dalam air itu nyata?"
+}

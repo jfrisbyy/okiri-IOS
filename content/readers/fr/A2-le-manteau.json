@@ -1,0 +1,90 @@
+{
+  "id": "fr:A2:le-manteau",
+  "language": "fr",
+  "level": "A2",
+  "title": "Le manteau du voyageur",
+  "source": {
+    "work": "The North Wind and the Sun",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20North%20Wind%20and%20the%20Sun.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rights_url": "https://www.gutenberg.org/ebooks/18732"
+  },
+  "paragraphs": [
+    "Comment savoir qui est le plus fort ? Le vent du nord et le soleil discutent depuis le matin. Le vent parle des arbres qu’il fait bouger. Le soleil répond que, sans lui, personne ne voudrait rester longtemps dehors. En bas, un voyageur marche le long d’une rivière. Il porte un manteau sur les épaules. Le soleil propose une épreuve : « Celui qui lui fera enlever son manteau aura gagné. »",
+    "Le vent demande à commencer. Il souffle une première fois. Un coin du manteau se soulève. Le voyageur s’arrête pour le remettre en place. Le vent souffle plus fort et la poussière monte du chemin. Cette fois, l’homme ferme son manteau et le serre contre lui avec ses deux mains. Le vent essaie encore. Le voyageur baisse la tête et continue à marcher sans rien enlever.",
+    "Quand le vent s’arrête enfin, on entend de nouveau l’eau de la rivière. Le soleil sort de derrière un nuage. Au début, le voyageur semble heureux de sentir un peu de chaleur sur son visage. Puis il ouvre son manteau. Quelques pas plus loin, il l’enlève et le pose sur son bras. Bientôt il a si chaud qu’il descend jusqu’à la rivière pour se baigner.",
+    "Le vent ne demande pas une nouvelle épreuve. Il a vu le même homme garder son manteau de toutes ses forces, puis l’enlever de son plein gré."
+  ],
+  "glossary": [
+    {
+      "term": "manteau",
+      "meaning_en": "coat"
+    },
+    {
+      "term": "épaules",
+      "meaning_en": "shoulders"
+    },
+    {
+      "term": "épreuve",
+      "meaning_en": "contest or test"
+    },
+    {
+      "term": "poussière",
+      "meaning_en": "dust"
+    },
+    {
+      "term": "serre",
+      "meaning_en": "holds tightly"
+    },
+    {
+      "term": "de son plein gré",
+      "meaning_en": "of his own free will"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Quel objet les deux personnages observent-ils ?",
+      "options": [
+        "Le bateau sur la rivière.",
+        "Le manteau du voyageur.",
+        "Le chapeau du fermier.",
+        "Le sac d’un enfant."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Que fait le voyageur quand le vent devient plus fort ?",
+      "options": [
+        "Il pose son manteau dans l’eau.",
+        "Il enlève ses chaussures.",
+        "Il serre son manteau contre lui.",
+        "Il se couche sur le chemin."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Pourquoi descend-il vers l’eau ?",
+      "options": [
+        "Il cherche un manteau tombé.",
+        "Il attend le retour du vent.",
+        "Il cherche un pont pour traverser.",
+        "Il veut se baigner parce qu’il a chaud."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Qui réussit à faire enlever le manteau ?",
+      "options": [
+        "Le soleil, en réchauffant le voyageur.",
+        "Le vent, au premier essai.",
+        "Le vent et le soleil en même temps.",
+        "La rivière, quand elle déborde."
+      ],
+      "answer": 0
+    }
+  ],
+  "discussion": "Quand quelqu’un veut te faire changer d’avis, qu’est-ce qui t’aide à l’écouter ?"
+}

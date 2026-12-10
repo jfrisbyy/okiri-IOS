@@ -1,0 +1,381 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "it",
+ "items": [
+  {
+   "id": "bohn-3793",
+   "kind": "proverb",
+   "title": "Acqua passata non macina più.",
+   "title_en": "Water that has passed no longer grinds.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 3793"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-3793.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-3795",
+   "kind": "proverb",
+   "title": "Acqua torbida non fa specchio.",
+   "title_en": "Cloudy water makes no mirror.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 3795"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-3795.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-3823",
+   "kind": "proverb",
+   "title": "Ad ogni uccello suo nido par bello.",
+   "title_en": "To every bird its own nest seems beautiful.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 3823"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-3823.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-3859",
+   "kind": "proverb",
+   "title": "A goccia à goccia s’incava la pietra.",
+   "title_en": "Drop by drop the stone is hollowed out.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 3859"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-3859.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-3875",
+   "kind": "proverb",
+   "title": "Albero spesso trapiantato mai di frutti è caricato.",
+   "title_en": "A tree often transplanted is never laden with fruit.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 3875"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-3875.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-3923",
+   "kind": "proverb",
+   "title": "All’opera si conosce il maestro.",
+   "title_en": "From the work you recognize the master.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 3923"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-3923.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-3957",
+   "kind": "proverb",
+   "title": "Ama l’amico tuo col vizio suo.",
+   "title_en": "Love your friend with their fault.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 3957"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-3957.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-4039",
+   "kind": "proverb",
+   "title": "Anch’io so menar le oche a bere quando piove.",
+   "title_en": "I too can lead the geese to drink when it rains.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 4039"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-4039.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-4103",
+   "kind": "proverb",
+   "title": "Assai acqua passa per il molino, che il molinaio non se n’accorge.",
+   "title_en": "Much water passes through the mill without the miller noticing.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 4103"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-4103.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-4275",
+   "kind": "proverb",
+   "title": "Buon principio fa buon fine.",
+   "title_en": "A good beginning makes a good ending.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 4275"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-4275.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-4454",
+   "kind": "proverb",
+   "title": "Chi dà, insegna a rendere.",
+   "title_en": "Whoever gives teaches others to give back.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 4454"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-4454.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-4473",
+   "kind": "proverb",
+   "title": "Chi divide il miele con l’orso ha la minor parte.",
+   "title_en": "Whoever shares the honey with the bear gets the smaller share.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 4473"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-4473.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-4643",
+   "kind": "proverb",
+   "title": "Chi molte cose comincia, poche ne finisce.",
+   "title_en": "Whoever starts many things finishes few.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 4643"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-4643.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-4775",
+   "kind": "proverb",
+   "title": "Chi pinge il fiore, non gli dà l’odore.",
+   "title_en": "Whoever paints a flower does not give it its scent.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 4775"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-4775.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-4915",
+   "kind": "proverb",
+   "title": "Chi vuol dell’acqua chiara, vada alla fonte.",
+   "title_en": "Whoever wants clear water should go to the spring.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at it section, plain-text line 4915"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/it/bohn-4915.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

@@ -272,13 +272,14 @@ nonisolated extension TargetLanguageConfig {
     /// Source and news copy is left empty (never authored here); speech locales stay nil and
     /// capabilities empty until the data and services exist. Region codes and YouTube relevance
     /// languages are planning values [I], checked when the language is promoted.
-    static let gated: [TargetLanguageConfig] = [.spanish, .portugueseBrazil, .italian, .catalan, .galician, .romanian, .german, .dutch, .swedish, .norwegianBokmal, .danish, .finnish, .afrikaans, .english, .hungarian]
+    static let gated: [TargetLanguageConfig] = [.spanish, .portugueseBrazil, .italian, .catalan, .galician, .romanian, .german, .dutch, .swedish, .norwegianBokmal, .danish, .finnish, .afrikaans, .english, .hungarian] + codexGated
 
     /// A gated language's config: shared support table and vocabulary targets (curriculum-map D5),
     /// no sources, no speech, no capabilities.
     private static func gatedConfig(code: String, displayName: String, variety: String, regionCode: String,
                                     regionName: String, relevanceLanguage: String, tokenizerId: String,
-                                    bandEdges: [Int]) -> TargetLanguageConfig {
+                                    bandEdges: [Int], capabilities: Set<LanguageCapability> = [],
+                                    profile: TargetLanguageProfile? = nil) -> TargetLanguageConfig {
         TargetLanguageConfig(
             code: code,
             displayName: displayName,
@@ -298,13 +299,18 @@ nonisolated extension TargetLanguageConfig {
             vocabularyTargets: [.A1: 1_000, .A2: 2_000, .B1: 3_000, .B2: 5_000, .C1: 8_000, .C2: 12_000],
             supportByLevel: sharedSupportDefaults,
             coverageWindows: nil,
-            capabilities: []
+            capabilities: capabilities,
+            profile: profile
         )
     }
 
+    // Codex integration: Spanish has an authored, AI-reviewed A1–A2 pack in the bundle
+    // (`FoundationContent.es.latin-american-general.json`), so it declares the concept map and
+    // carries the pack's admission profile (`spanishPackProfile`, below the generated block).
     static let spanish = gatedConfig(code: "es", displayName: "Spanish", variety: "latin-american-general", regionCode: "MX",
                                  regionName: "Mexico", relevanceLanguage: "es", tokenizerId: "es-pending-v0",
-                                 bandEdges: [500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000])
+                                 bandEdges: [500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000],
+                                 capabilities: [.conceptMap], profile: spanishPackProfile)
 
     static let portugueseBrazil = gatedConfig(code: "pt", displayName: "Portuguese (Brazil)", variety: "brazilian", regionCode: "BR",
                                  regionName: "Brazil", relevanceLanguage: "pt", tokenizerId: "pt-pending-v0",
@@ -362,6 +368,58 @@ nonisolated extension TargetLanguageConfig {
                                  regionName: "Hungary", relevanceLanguage: "hu", tokenizerId: "hu-pending-v0",
                                  bandEdges: [500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000])
     // MARK: - Gated languages (END generated)
+
+    // MARK: - Codex integration: content-pack languages behind the gate
+    //
+    // How a language becomes learnable (docs/languages/pack-languages.md):
+    //   1. its runtime gate R1–R7 is green in `ios/tools/languages/acceptance.py`
+    //      (R7 needs the bundled pack; R3 needs the lexicon loaded by the deploy steward);
+    //   2. every surface `TargetSurface.activationRequirements` names is measured `ready` in its
+    //      pack's admission profile (a device run; today none is);
+    //   3. the owner moves it from `gated` to `shipped` here and from `gatedLanguages` to
+    //      `languages` in config.ts. Nothing below does that.
+
+    /// Polish, Turkish and Indonesian: authored A1–A2 packs exist in `content/foundation/`
+    /// (not bundled until their vocabulary-level review closes). Region codes, relevance
+    /// languages and varieties are planning values [I], checked at promotion.
+    static let codexGated: [TargetLanguageConfig] = [.polish, .turkish, .indonesian]
+
+    static let polish = gatedConfig(code: "pl", displayName: "Polish", variety: "standard-polish", regionCode: "PL",
+                                 regionName: "Poland", relevanceLanguage: "pl", tokenizerId: "pl-pending-v0",
+                                 bandEdges: [500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000])
+
+    static let turkish = gatedConfig(code: "tr", displayName: "Turkish", variety: "standard-turkish", regionCode: "TR",
+                                 regionName: "Türkiye", relevanceLanguage: "tr", tokenizerId: "tr-pending-v0",
+                                 bandEdges: [500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000])
+
+    static let indonesian = gatedConfig(code: "id", displayName: "Indonesian", variety: "standard-indonesian", regionCode: "ID",
+                                 regionName: "Indonesia", relevanceLanguage: "id", tokenizerId: "id-pending-v0",
+                                 bandEdges: [500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000])
+
+    /// The admission profile of the Spanish pack, as `backend/tools/target-pack/import_pack.py
+    /// admission-profile` writes it for the pack built by `content/foundation/tools/build_target_pack.py`.
+    /// Evidence as it stands: authored and AI-reviewed, nothing measured on a device, so no surface is
+    /// `ready` and `TargetAdmission` keeps Spanish blocked even in a registry that names it.
+    static let spanishPackProfile = TargetLanguageProfile(
+        code: "es",
+        displayName: "Spanish",
+        configVersion: "1-80aa6d7528622eeacf857eada03d0962b9f67865298b171666908242ece927cc",
+        packVersion: "2",
+        provenance: .reviewed,
+        textLanguageTag: "es-419",
+        rightToLeft: false,
+        analyzerID: nil,
+        capabilities: [.conceptMap],
+        surfaces: [
+            "content": SurfaceEvidence(status: .limited, reason: "A1, A2 and B1 Foundation skills are authored and AI-reviewed. No starter media yet"),
+            "grading": SurfaceEvidence(status: .unverified, reason: "Typed-answer grading rules for this language are not measured yet"),
+            "imeTiles": SurfaceEvidence(status: .unverified, reason: "System keyboard for this language. Accented input not checked on a device yet"),
+            "layout": SurfaceEvidence(status: .unverified, reason: "Latin script, left to right. Not checked on a device yet"),
+            "placement": SurfaceEvidence(status: .unverified, reason: "Probes are authored and AI-reviewed. No placement run on a device yet"),
+            "review": SurfaceEvidence(status: .unverified, reason: "Practice items are authored. Spaced review not run on a device yet"),
+            "sourceSelection": SurfaceEvidence(status: .unverified, reason: "No reviewed source text to select from yet"),
+        ]
+    )
 
     /// The shipped config for an ISO code, nil when there is none.
     static func config(code: String) -> TargetLanguageConfig? {

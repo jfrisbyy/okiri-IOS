@@ -1,0 +1,85 @@
+{
+  "id": "id:A1:teman-di-lubang",
+  "language": "id",
+  "level": "A1",
+  "title": "Jalan keluar dari lubang",
+  "source": {
+    "work": "Der Zwerghirsch im Loch, episode 17 in the mouse-deer cycle",
+    "author": "Traditional tale; collected or retold by Paul Hambruch",
+    "edition": "Malaiische Märchen aus Madagaskar und Insulinde, 1922 · printed p. 59",
+    "year": 1922,
+    "url": "https://archive.org/details/malaiischemarchen/page/n90/mode/1up",
+    "rights": "The Archive metadata marks this edition “http://creativecommons.org/publicdomain/mark/1.0/”. The Indiana University digitization identifies the 1922 edition and its compiler Paul Hambruch (1882–1933). The adaptation is original Indonesian prose. The rights determination covers the period text in the United States.",
+    "rights_url": "https://archive.org/metadata/malaiischemarchen"
+  },
+  "paragraphs": [
+    "Kancil jatuh ke lubang yang dalam. Ia mencoba naik, tetapi kakinya tidak sampai ke atas. Seekor sapi liar lewat. “Sedang apa kamu di sana?” tanyanya. Kancil punya ide. “Aku datang untuk melihat ayah dan ibuku,” jawabnya. “Keluargaku ada di sini.”",
+    "Sapi ingin melihat keluarganya juga. Kancil mula-mula menyuruhnya menunggu, tetapi Sapi sudah ingin turun. Hewan lain datang. Satu per satu mereka bertanya kepada Kancil, lalu ikut masuk ke lubang itu. Setelah masuk, mereka tidak menemukan keluarga mereka. Yang ada hanya hewan lain dan tempat yang semakin sempit.",
+    "Sapi berada paling bawah. Hewan berikutnya berdiri di atas punggung Sapi. Kancil naik dari satu punggung ke punggung yang lain. Kini kakinya bisa sampai ke atas. Ia keluar dan berlari pergi. Hewan-hewan yang percaya pada ceritanya masih di dalam lubang."
+  ],
+  "glossary": [
+    {
+      "term": "kancil",
+      "meaning_en": "mouse-deer"
+    },
+    {
+      "term": "lubang",
+      "meaning_en": "pit"
+    },
+    {
+      "term": "sapi",
+      "meaning_en": "cow or ox"
+    },
+    {
+      "term": "punggung",
+      "meaning_en": "back of a person or animal"
+    },
+    {
+      "term": "sempit",
+      "meaning_en": "cramped"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa masalah Kancil pada awal cerita?",
+      "options": [
+        "Ia kehilangan makanan.",
+        "Ia tidak bisa keluar dari lubang.",
+        "Ia tidak bisa melihat karena malam.",
+        "Ia mencari petani."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Menurut Kancil, siapa yang ada di dalam lubang?",
+      "options": [
+        "Seorang guru",
+        "Seorang petani",
+        "Keluarganya",
+        "Seekor anjing"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Apa yang terjadi ketika hewan lain masuk?",
+      "options": [
+        "Kancil langsung tidur.",
+        "Mereka menemukan rumah Kancil.",
+        "Sapi bisa langsung keluar.",
+        "Lubang menjadi penuh."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Bagaimana Kancil bisa naik?",
+      "options": [
+        "Ia naik lewat punggung hewan lain.",
+        "Ia memanggil petani.",
+        "Ia menunggu hujan.",
+        "Ia menggali jalan baru."
+      ],
+      "answer": 0
+    }
+  ],
+  "discussion": "Apa yang bisa dilakukan Kancil supaya hewan lain juga bisa keluar?"
+}

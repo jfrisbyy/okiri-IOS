@@ -1,0 +1,459 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "af",
+ "items": [
+  {
+   "id": "a-full-heart",
+   "kind": "proverb",
+   "title": "Wat die hart van vol is, loop die mond van oo'r",
+   "title_en": "A full heart",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 212, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "A full heart as a vessel."
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/af/a-full-heart.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-handful-of-flies",
+   "kind": "proverb",
+   "title": "Dis so seker as 'n hand vol vlie'e",
+   "title_en": "A handful of flies",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 212, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "Joking comparison with something hard to hold."
+   ],
+   "note_en": "Traditional saying. Read the exact text and literal gloss in content/rhymes/af/a-handful-of-flies.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-lid-for-the-pot",
+   "kind": "proverb",
+   "title": "Daar is gen pot so skeef of daar pas wel 'n deksel op",
+   "title_en": "A lid for the pot",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 212, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "Kitchen image."
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/af/a-lid-for-the-pot.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-small-start",
+   "kind": "proverb",
+   "title": "Klein begin, anhou win",
+   "title_en": "A small start",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php#p213",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "Persistence."
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/af/a-small-start.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "apple-and-tree",
+   "kind": "proverb",
+   "title": "Die appel val nie ver van die boom nie",
+   "title_en": "Apple and tree",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 212, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "Familiar tree image."
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/af/apple-and-tree.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "keeping-a-promise",
+   "kind": "proverb",
+   "title": "Belofte maak skuld",
+   "title_en": "A promise makes a debt",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php#p213",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "The first saying on its own; Francken identifies the following clause as an optional later addition."
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/af/keeping-a-promise.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "little-mice",
+   "kind": "proverb",
+   "title": "Klein muise het groot ore",
+   "title_en": "The little mice",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 212, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "Animal image for children who hear what people say."
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/af/little-mice.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "old-wagon-track",
+   "kind": "proverb",
+   "title": "So oud as die waa'npad",
+   "title_en": "The old wagon track",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php#p213",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "Traditional age comparison."
+   ],
+   "note_en": "Traditional saying. Read the exact text and literal gloss in content/rhymes/af/old-wagon-track.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "over-the-stones",
+   "kind": "proverb",
+   "title": "Stadig oo'r die klippe",
+   "title_en": "Over the stones",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php#p213",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "A short caution from farm travel."
+   ],
+   "note_en": "Traditional saying. Read the exact text and literal gloss in content/rhymes/af/over-the-stones.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "rhyme-of-the-ostrich",
+   "kind": "proverb",
+   "title": "Ik is 'n voo'lstruis, waar ik kom daar is ik thuis",
+   "title_en": "The ostrich’s home",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php#p213",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "Rhymed saying about feeling at home."
+   ],
+   "note_en": "Traditional saying. Read the exact text and literal gloss in content/rhymes/af/rhyme-of-the-ostrich.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "sour-grapes",
+   "kind": "proverb",
+   "title": "die druiwe is suur, seh jakkals",
+   "title_en": "The jackal and the grapes",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php#p213",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "Animal-fable saying. An older local form of the trickster image.",
+    "Traditional jackal trickster motif"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/af/sour-grapes.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-falling-porridge",
+   "kind": "proverb",
+   "title": "Tusse die hand en die mond, val die pap op die grond",
+   "title_en": "The falling porridge",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php#p213",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "A meal and a rhyme, with no injury."
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/af/the-falling-porridge.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-full-mouse",
+   "kind": "proverb",
+   "title": "As die muis vol is, is die meel bitter",
+   "title_en": "The full mouse",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 212, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "A small animal and its appetite."
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/af/the-full-mouse.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-jackals-tail",
+   "kind": "proverb",
+   "title": "Jakhals prijs sij ij'e stert",
+   "title_en": "The jackal’s tail",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php#p213",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "Animal-fable saying about self-praise.",
+    "Traditional jackal trickster motif"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/af/the-jackals-tail.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-last-laugh",
+   "kind": "proverb",
+   "title": "Wie die laaste lag, lag die lekkerste",
+   "title_en": "The last laugh",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 212, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "A playful comparison."
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/af/the-last-laugh.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-last-ox",
+   "kind": "proverb",
+   "title": "Achteros kom ook in die kraal",
+   "title_en": "The last ox",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php#p213",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "A slow ox reaches its destination."
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/af/the-last-ox.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "today-child",
+   "kind": "proverb",
+   "title": "Hij is nie vandag sij kind nie",
+   "title_en": "A child of today",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php#p213",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "The words suggest experience.",
+    "The literal wording conveys experience or shrewdness"
+   ],
+   "note_en": "Traditional saying. Read the exact text and literal gloss in content/rhymes/af/today-child.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "water-for-the-mill",
+   "kind": "proverb",
+   "title": "dis water op sij meule",
+   "title_en": "Water for the mill",
+   "author": "Anonymous Afrikaans saying, recorded by Adriaan Francken (1860–1949)",
+   "source": {
+    "url": "https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php#p213",
+    "edition": "Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Afrikaans spelling exactly as recorded by Francken in Bloemfontein",
+    "A waterwheel image."
+   ],
+   "note_en": "Traditional saying. Read the exact text and literal gloss in content/rhymes/af/water-for-the-mill.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

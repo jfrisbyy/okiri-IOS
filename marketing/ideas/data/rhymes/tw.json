@@ -1,0 +1,456 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "tw",
+ "items": [
+  {
+   "id": "a-dog-s-thoughts",
+   "kind": "proverb",
+   "title": "O̱krãmãṅ ne atiremse̱m da ne bo, na e̱nna ne tirim",
+   "title_en": "A Dog's Thoughts",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/87.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 87, numbered proverb 253. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/a-dog-s-thoughts.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "following-the-sheep",
+   "kind": "proverb",
+   "title": "Nea oguaṅ gyinae na ne ba gyinae",
+   "title_en": "Following the Sheep",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/90.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 90, numbered proverb 270. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/following-the-sheep.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "roosting-together",
+   "kind": "proverb",
+   "title": "Anõma ne nua ne nea o̱ nè no da",
+   "title_en": "Roosting Together",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/86.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 86, numbered proverb 248. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/roosting-together.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-bird-s-nest",
+   "kind": "proverb",
+   "title": "Anõma bone na o̱se̱e ne berebuw",
+   "title_en": "The Bird's Nest",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/85.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 85, numbered proverb 242. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-bird-s-nest.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-brave-ram",
+   "kind": "proverb",
+   "title": "Odw̌ennini ye̱ asisi a, efiri ne kõma emfiri ne mme̱ṅ",
+   "title_en": "The Brave Ram",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/91.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 91, numbered proverb 277. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-brave-ram.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-cat-and-the-gourd",
+   "kind": "proverb",
+   "title": "Obi ṅkyere̱ agyinamoa apákyi mù fw̌é̱",
+   "title_en": "The Cat and the Gourd",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/89.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 89, numbered proverb 266. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-cat-and-the-gourd.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-cat-s-agility",
+   "kind": "proverb",
+   "title": "Aboa agyinamoa nni biribi, nanso o̱wo̱ ahõo̱hare̱",
+   "title_en": "The Cat's Agility",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/89.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 89, numbered proverb 267. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-cat-s-agility.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-cow-s-horn",
+   "kind": "proverb",
+   "title": "Nantw̌i mme̱ṅ ani awo, nso ase ye̱ mono",
+   "title_en": "The Cow's Horn",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/91.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 91, numbered proverb 283. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-cow-s-horn.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-dog-and-the-egg",
+   "kind": "proverb",
+   "title": "O̱krãmãṅ fa kesua a, e̱be̱bo̱ wo̱ n’ anom’",
+   "title_en": "The Dog and the Egg",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/88.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 88, numbered proverb 257. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-dog-and-the-egg.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-dog-s-promise",
+   "kind": "proverb",
+   "title": "Wo krãmãṅ se o̱be̱kyere sóno amã wo a, o̱dādā wo",
+   "title_en": "The Dog's Promise",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/87.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 87, numbered proverb 251. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-dog-s-promise.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-footprint",
+   "kind": "proverb",
+   "title": "Obi nto̱ nantw̌i nammo̱ṅ",
+   "title_en": "The Footprint",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/91.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 91, numbered proverb 284. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-footprint.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-grain-for-one",
+   "kind": "proverb",
+   "title": "Anõma koro di aw̌i a, otiatia so",
+   "title_en": "The Grain for One",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/85.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 85, numbered proverb 245. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-grain-for-one.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-hungry-bird",
+   "kind": "proverb",
+   "title": "Anõma ke̱se antu a, obua da",
+   "title_en": "The Hungry Bird",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/85.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 85, numbered proverb 244. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-hungry-bird.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-long-beak",
+   "kind": "proverb",
+   "title": "Anõma ano ware a, o̱de didi asuogya na o̱mfá ntw̌a asu",
+   "title_en": "The Long Beak",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/86.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 86, numbered proverb 249. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-long-beak.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-sheep-and-the-goat",
+   "kind": "proverb",
+   "title": "Oguanteṅ ṅwo aberekyi",
+   "title_en": "The Sheep and the Goat",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/90.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 90, numbered proverb 269. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-sheep-and-the-goat.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-taste-of-salt",
+   "kind": "proverb",
+   "title": "Oguaṅ ano kã ṅkyene a, onnyae w̌e",
+   "title_en": "The Taste of Salt",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/90.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 90, numbered proverb 273. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/the-taste-of-salt.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "two-different-animals",
+   "kind": "proverb",
+   "title": "Obi mfa aberekyi nto guanteṅ hõ",
+   "title_en": "Two Different Animals",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/90.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 90, numbered proverb 271. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/two-different-animals.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "weaving-a-nest",
+   "kind": "proverb",
+   "title": "Anõma de ako̱-nè-aba na e̱ṅwene berebuw",
+   "title_en": "Weaving a Nest",
+   "author": "Traditional Asante saying; R. Sutherland Rattray, collector",
+   "source": {
+    "url": "https://archive.org/download/ashantiproverbst00rattuoft/page/85.jpg",
+    "edition": "R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 85, numbered proverb 243. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Asante Twi transcription",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/tw/weaving-a-nest.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

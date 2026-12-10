@@ -1,0 +1,90 @@
+{
+  "id": "id:A2:musik-di-tepi-air",
+  "language": "id",
+  "level": "A2",
+  "title": "Musik di tepi air",
+  "source": {
+    "work": "Pillinpuhaltaja ja kalat",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=PILLINPUHALTAJA%20JA%20KALAT",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Seorang nelayan membawa dua benda ke tepi air. Yang pertama adalah jaring yang biasa ia pakai untuk menangkap ikan. Yang kedua adalah seruling kecil. Hari itu ia ingin mencoba sesuatu yang baru. Ia akan bermain musik untuk ikan-ikan. Dalam pikirannya, ikan-ikan itu akan menyukai musiknya, lalu menari keluar dari air dan masuk ke jaring.",
+    "Ia membuka jaring di tepi air dan memilih tempat yang enak untuk berdiri. Lalu ia mulai memainkan lagu. Sesudah beberapa saat ia melihat ke dalam jaring. Belum ada seekor ikan pun. Mungkin permainannya kurang lama. Ia mencoba lagi sambil melihat permukaan air. Tidak ada ikan yang melompat mengikuti lagunya. Jaring itu tetap kosong.",
+    "Akhirnya ia meletakkan seruling dan mengambil jaring. Ia kembali bekerja dengan cara yang biasa ia lakukan. Kali ini saat menarik jaring, ia mendapat banyak ikan. Tangan yang tadi sibuk memainkan seruling sekarang sibuk menahan jaring supaya ikan-ikan tidak lepas.",
+    "Anehnya, justru saat itulah ia melihat ikan-ikan bergerak seperti sedang menari. “Tadi waktu aku bermain musik, kalian diam saja,” katanya. “Sekarang aku sudah berhenti, mengapa kalian baru mau menari?” Ikan-ikan tidak menjawab. Mereka tidak mendengar musik apa pun sekarang. Mereka hanya ingin bergerak keluar dari jaring yang membuat mereka tidak bisa bebas berenang seperti tadi."
+  ],
+  "glossary": [
+    {
+      "term": "nelayan",
+      "meaning_en": "fisherman"
+    },
+    {
+      "term": "seruling",
+      "meaning_en": "flute"
+    },
+    {
+      "term": "jaring",
+      "meaning_en": "net"
+    },
+    {
+      "term": "menari",
+      "meaning_en": "to dance"
+    },
+    {
+      "term": "melompat",
+      "meaning_en": "to jump"
+    },
+    {
+      "term": "permukaan",
+      "meaning_en": "surface"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa yang biasanya dipakai nelayan itu untuk menangkap ikan?",
+      "options": [
+        "Seruling",
+        "Batu",
+        "Tali dari pohon",
+        "Jaring"
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Apa yang ia harapkan ketika memainkan lagu?",
+      "options": [
+        "Ikan melompat masuk ke jaring.",
+        "Ikan membawanya ke tempat dalam.",
+        "Ikan membawa serulingnya pergi.",
+        "Ikan menunggu sampai malam."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Kapan ia berhasil menangkap ikan?",
+      "options": [
+        "Begitu memainkan lagu pertama",
+        "Sesudah memakai jaring dengan cara biasa",
+        "Saat seruling jatuh ke air",
+        "Sebelum ia membuka jaring"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Mengapa gerakan ikan terlihat seperti tarian pada akhir cerita?",
+      "options": [
+        "Ikan mengikuti bunyi seruling.",
+        "Ikan ingin mengajak nelayan masuk ke air.",
+        "Ikan sedang berusaha keluar dari jaring.",
+        "Ikan menunggu lagu yang lebih cepat."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Jika kamu bisa menjawab sebagai seekor ikan, apa yang akan kamu katakan kepada nelayan itu?"
+}

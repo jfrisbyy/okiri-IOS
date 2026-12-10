@@ -1,0 +1,822 @@
+skill	authored_example_surface	example_ids	machine_flag	disposition	reason
+no-verb-inflection	kemarin	no-verb-inflection.3,no-verb-inflection.p3,no-verb-inflection.teaching.contrast.1	unmatched	T	Skill teaches this: time word marking the past reading in the contrast example (kemarin 'yesterday')
+no-verb-inflection	ini	no-verb-inflection.8,no-verb-inflection.9	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+svo-word-order	rani	svo-word-order.1,svo-word-order.teaching.contrast.1,svo-word-order.teaching.examples.1,svo-word-order.teaching.examples.2	unmatched	N	Named referent: personal name in the example
+svo-word-order	dita	svo-word-order.1,svo-word-order.teaching.examples.1,svo-word-order.teaching.examples.2	unmatched	N	Named referent: personal name in the example
+svo-word-order	ini	svo-word-order.3,svo-word-order.5,svo-word-order.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+svo-word-order	doni	svo-word-order.7	unmatched	N	Named referent: personal name in the example
+svo-word-order	ani	svo-word-order.8,svo-word-order.9	above	N	Named referent: personal name in the example
+svo-word-order	rudi	svo-word-order.8,svo-word-order.9	above	N	Named referent: personal name in the example
+svo-word-order	sari	svo-word-order.p2	above	N	Named referent: personal name in the example
+head-first-noun-phrase	ini	head-first-noun-phrase.1,head-first-noun-phrase.4,head-first-noun-phrase.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+head-first-noun-phrase	rina	head-first-noun-phrase.2,head-first-noun-phrase.p2,head-first-noun-phrase.teaching.examples.2	unmatched	N	Named referent: personal name in the example
+head-first-noun-phrase	ayu	head-first-noun-phrase.7	above	N	Named referent: personal name in the example
+personal-pronouns	indonesia	personal-pronouns.1,personal-pronouns.teaching.examples.1	above	N	Named referent: place name (country, city or island) in the example
+personal-pronouns	dik	personal-pronouns.2,personal-pronouns.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, dik -> Rani; lemma rank checked with lookup.py; tested blank kept [I]
+personal-pronouns	apakah	personal-pronouns.4	unmatched	B	Contextual lemma and use [I]: apakah = apa (PRON, rank withheld) + question particle -kah; both parts in band and the compound is transparent
+personal-pronouns	rina	personal-pronouns.6,personal-pronouns.p3	unmatched	N	Named referent: personal name in the example
+personal-pronouns	ini	personal-pronouns.7	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+personal-pronouns	gue	personal-pronouns.9	unmatched	T	Skill teaches this: gue, informal Jakarta first-person pronoun (the blank, 'recognition only')
+personal-pronouns	duluan	personal-pronouns.9	unmatched	B	Contextual lemma and use [I]: duluan = dulu (NOUN/ADV, rank withheld) + -an, colloquial 'first, ahead'; transparent
+kami-vs-kita	ayo	kami-vs-kita.1,kami-vs-kita.10,kami-vs-kita.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, ayo -> mari; lemma rank checked with lookup.py; tested blank kept [I]
+kami-vs-kita	ini	kami-vs-kita.3,kami-vs-kita.6,kami-vs-kita.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+zero-copula	rani	zero-copula.1,zero-copula.teaching.examples.1	unmatched	N	Named referent: personal name in the example
+zero-copula	ini	zero-copula.2,zero-copula.7,zero-copula.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+zero-copula	bandung	zero-copula.6	above	N	Named referent: place name (country, city or island) in the example
+ada-existential	rina	ada-existential.5,ada-existential.p3	unmatched	N	Named referent: personal name in the example
+ada-existential	nggak	ada-existential.6,ada-existential.p1	unmatched	T	Skill teaches this: conversational negative nggak / nggak ada (named in the skill rule and the blank)
+ada-existential	bukunya	ada-existential.p1	unmatched	B	Contextual lemma and use [I]: bukunya = buku (NOUN, rank withheld) + -nya (possessive/definite clitic)
+negation-tidak-nggak-bukan	nggak	negation-tidak-nggak-bukan.3,negation-tidak-nggak-bukan.8,negation-tidak-nggak-bukan.teaching.contrast.1	unmatched	T	Skill teaches this: conversational negative nggak / nggak ada (named in the skill rule and the blank)
+negation-tidak-nggak-bukan	ini	negation-tidak-nggak-bukan.3,negation-tidak-nggak-bukan.9,negation-tidak-nggak-bukan.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+negation-tidak-nggak-bukan	enggak	negation-tidak-nggak-bukan.5	unmatched	T	Skill teaches this: enggak, conversational negative (the blank)
+time-words-not-tense	kemarin	time-words-not-tense.3,time-words-not-tense.p1,time-words-not-tense.teaching.contrast.1	unmatched	T	Skill teaches this: time word marking the past reading in the contrast example (kemarin 'yesterday')
+time-words-not-tense	rani	time-words-not-tense.6	unmatched	N	Named referent: personal name in the example
+time-words-not-tense	udah	time-words-not-tense.6	unmatched	T	Skill teaches this: udah, spoken partner of sudah (the blank)
+yes-no-questions	rina	yes-no-questions.4	unmatched	N	Named referent: personal name in the example
+yes-no-questions	ini	yes-no-questions.5,yes-no-questions.6	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+yes-no-questions	apakah	yes-no-questions.6	unmatched	T	Skill teaches this: apakah, question marker named in the skill rule (recognition only)
+yes-no-questions	kopinya	yes-no-questions.8	unmatched	B	Contextual lemma and use [I]: kopinya = kopi (NOUN, rank withheld) + -nya
+yes-no-questions	nggak	yes-no-questions.9	unmatched	T	Skill teaches this: conversational negative nggak / nggak ada (named in the skill rule and the blank)
+yes-no-questions	sudahkah	yes-no-questions.10	unmatched	T	Skill teaches this: sudahkah (-kah attached to sudah), the blank, recognition only
+question-words	paket	question-words.3,question-words.p2,question-words.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, paket -> surat; lemma rank checked with lookup.py; tested blank kept [I]
+question-words	ini	question-words.3,question-words.7,question-words.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+question-words	menelepon	question-words.4	unmatched	B	Contextual lemma and use [I]: menelepon = me- + telepon (NOUN, rank withheld), prefix me- forming the verb
+question-words	tokonya	question-words.6	unmatched	B	Contextual lemma and use [I]: tokonya = toko (NOUN, rank withheld) + -nya
+question-words	roti	question-words.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, roti -> kue; lemma rank checked with lookup.py; tested blank kept [I]
+question-words	gimana	question-words.10	mixed	T	Skill teaches this: gimana, conversational question word (the blank)
+question-words	makanannya	question-words.10	unmatched	B	Contextual lemma and use [I]: makanannya = makan (VERB, rank withheld) + -an (noun suffix) + -nya
+no-plural-and-reduplication	pasar	no-plural-and-reduplication.7,no-plural-and-reduplication.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, pasar -> toko; lemma rank checked with lookup.py; tested blank kept [I]
+no-plural-and-reduplication	rina	no-plural-and-reduplication.8	unmatched	N	Named referent: personal name in the example
+no-plural-and-reduplication	tiket	no-plural-and-reduplication.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, tiket -> buku; lemma rank checked with lookup.py; tested blank kept [I]
+no-plural-and-reduplication	ini	no-plural-and-reduplication.9	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+numeral-classifiers	seorang	numeral-classifiers.1,numeral-classifiers.8,numeral-classifiers.teaching.examples.1	mixed	T	Skill teaches this: se- numeral seorang ('one person') named in the skill rule
+numeral-classifiers	ekor	numeral-classifiers.5	above	T	Skill teaches this: ekor, animal classifier (the blank)
+numeral-classifiers	kemarin	numeral-classifiers.10,numeral-classifiers.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, kemarin -> tadi; lemma rank checked with lookup.py; tested blank kept [I]
+demonstratives-ini-itu	gelas	demonstratives-ini-itu.1,demonstratives-ini-itu.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, gelas -> tas; lemma rank checked with lookup.py; tested blank kept [I]
+demonstratives-ini-itu	ini	demonstratives-ini-itu.1,demonstratives-ini-itu.teaching.contrast.1,demonstratives-ini-itu.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+demonstratives-ini-itu	ali	demonstratives-ini-itu.4	above	N	Named referent: personal name in the example
+demonstratives-ini-itu	roti	demonstratives-ini-itu.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, roti -> kue; lemma rank checked with lookup.py; tested blank kept [I]
+demonstratives-ini-itu	jaket	demonstratives-ini-itu.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, jaket -> baju; lemma rank checked with lookup.py; tested blank kept [I]
+demonstratives-ini-itu	nih	demonstratives-ini-itu.7	above	T	Skill teaches this: nih, casual demonstrative named in the skill rule
+demonstratives-ini-itu	tuh	demonstratives-ini-itu.8,demonstratives-ini-itu.p2	above	T	Skill teaches this: tuh, casual pointing word (the blank)
+demonstratives-ini-itu	bus	demonstratives-ini-itu.8,demonstratives-ini-itu.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, bus -> mobil; lemma rank checked with lookup.py; tested blank kept [I]
+possession-and-nya	ini	possession-and-nya.1,possession-and-nya.6,possession-and-nya.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+possession-and-nya	sepeda	possession-and-nya.2,possession-and-nya.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, sepeda -> mobil; lemma rank checked with lookup.py; tested blank kept [I]
+possession-and-nya	rani	possession-and-nya.2,possession-and-nya.p1,possession-and-nya.teaching.examples.2	unmatched	N	Named referent: personal name in the example
+possession-and-nya	budi	possession-and-nya.3,possession-and-nya.teaching.contrast.1	above	N	Named referent: personal name in the example
+possession-and-nya	tasnya	possession-and-nya.3,possession-and-nya.p2,possession-and-nya.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: tasnya = tas (NOUN, rank withheld) + -nya
+possession-and-nya	rina	possession-and-nya.4	unmatched	N	Named referent: personal name in the example
+possession-and-nya	kuncinya	possession-and-nya.4	unmatched	B	Contextual lemma and use [I]: kuncinya = kunci (NOUN, rank withheld) + -nya
+possession-and-nya	payung	possession-and-nya.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, payung -> tas; lemma rank checked with lookup.py; tested blank kept [I]
+possession-and-nya	matanya	possession-and-nya.7,possession-and-nya.p3	unmatched	B	Contextual lemma and use [I]: matanya = mata (NOUN, rank withheld) + -nya
+possession-and-nya	sari	possession-and-nya.8	above	N	Named referent: personal name in the example
+modal-words-mau-bisa-harus	dina	modal-words-mau-bisa-harus.2,modal-words-mau-bisa-harus.teaching.examples.2	unmatched	N	Named referent: personal name in the example
+modal-words-mau-bisa-harus	ini	modal-words-mau-bisa-harus.5	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+modal-words-mau-bisa-harus	memasak	modal-words-mau-bisa-harus.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, memasak -> berenang; lemma rank checked with lookup.py; tested blank kept [I]
+modal-words-mau-bisa-harus	busnya	modal-words-mau-bisa-harus.7,modal-words-mau-bisa-harus.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, busnya -> keretanya; lemma rank checked with lookup.py; tested blank kept [I]
+modal-words-mau-bisa-harus	rani	modal-words-mau-bisa-harus.p2	unmatched	N	Named referent: personal name in the example
+imperatives-and-ayo	bukunya	imperatives-and-ayo.1,imperatives-and-ayo.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: bukunya = buku (NOUN, rank withheld) + -nya (possessive/definite clitic)
+imperatives-and-ayo	ayo	imperatives-and-ayo.4	unmatched	T	Skill teaches this: ayo, imperative particle named in the skill (the blank)
+imperatives-and-ayo	yuk	imperatives-and-ayo.5,imperatives-and-ayo.p3	unmatched	T	Skill teaches this: yuk, casual suggestion particle (the blank)
+imperatives-and-ayo	rapat	imperatives-and-ayo.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, rapat -> acara; lemma rank checked with lookup.py; tested blank kept [I]
+imperatives-and-ayo	ini	imperatives-and-ayo.7	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+imperatives-and-ayo	payung	imperatives-and-ayo.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, payung -> tas; lemma rank checked with lookup.py; tested blank kept [I]
+imperatives-and-ayo	ambilkan	imperatives-and-ayo.10	unmatched	B	Contextual lemma and use [I]: ambilkan = ambil (VERB, rank withheld) + benefactive -kan (imperative)
+basic-prepositions-di-ke-dari	bus	basic-prepositions-di-ke-dari.2,basic-prepositions-di-ke-dari.p2,basic-prepositions-di-ke-dari.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, bus -> mobil; lemma rank checked with lookup.py; tested blank kept [I]
+basic-prepositions-di-ke-dari	rani	basic-prepositions-di-ke-dari.4	unmatched	N	Named referent: personal name in the example
+basic-prepositions-di-ke-dari	ini	basic-prepositions-di-ke-dari.6,basic-prepositions-di-ke-dari.8	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+basic-prepositions-di-ke-dari	pasar	basic-prepositions-di-ke-dari.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, pasar -> toko; lemma rank checked with lookup.py; tested blank kept [I]
+basic-prepositions-di-ke-dari	bandung	basic-prepositions-di-ke-dari.9	above	N	Named referent: place name (country, city or island) in the example
+particle-ya-and-tags	hati-hati	particle-ya-and-tags.4	unmatched	B	Contextual lemma and use [I]: hati-hati = reduplication of hati (NOUN, rank withheld), lexicalised 'careful'; base in band
+particle-ya-and-tags	ini	particle-ya-and-tags.5	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+particle-ya-and-tags	tokonya	particle-ya-and-tags.p2	unmatched	B	Contextual lemma and use [I]: tokonya = toko (NOUN, rank withheld) + -nya
+verbs-as-whole-words	alamat	verbs-as-whole-words.3,verbs-as-whole-words.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, alamat -> nama; lemma rank checked with lookup.py; tested blank kept [I]
+verbs-as-whole-words	rani	verbs-as-whole-words.5	unmatched	N	Named referent: personal name in the example
+verbs-as-whole-words	memasak	verbs-as-whole-words.7	unmatched	T	Skill teaches this: memasak, the full verb form contrasted with short masak (the blank)
+verbs-as-whole-words	sayur	verbs-as-whole-words.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, sayur -> ikan; lemma rank checked with lookup.py; tested blank kept [I]
+adjective-predicates	ini	adjective-predicates.1,adjective-predicates.5,adjective-predicates.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+adjective-predicates	kamarnya	adjective-predicates.2,adjective-predicates.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: kamarnya = kamar (NOUN, rank withheld) + -nya
+adjective-predicates	mahal	adjective-predicates.3,adjective-predicates.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, mahal -> bagus; lemma rank checked with lookup.py; tested blank kept [I]
+adjective-predicates	banget	adjective-predicates.6	unmatched	T	Skill teaches this: banget, conversational intensifier named in the skill rule
+adjective-predicates	lebar	adjective-predicates.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, lebar -> besar; lemma rank checked with lookup.py; tested blank kept [I]
+adjective-predicates	ringan	adjective-predicates.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, ringan -> baru; lemma rank checked with lookup.py; tested blank kept [I]
+yang-the-one	ini	yang-the-one.4	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+yang-the-one	murah	yang-the-one.5,yang-the-one.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, murah -> baru; lemma rank checked with lookup.py; tested blank kept [I]
+yang-the-one	pedas	yang-the-one.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, pedas -> besar; lemma rank checked with lookup.py; tested blank kept [I]
+everyday-vocab	rini	everyday-vocab.6,everyday-vocab.p2	unmatched	N	Named referent: personal name in the example
+everyday-vocab	bapak	everyday-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, bapak -> Ibu; lemma rank checked with lookup.py; tested blank kept [I]
+everyday-vocab	tiket	everyday-vocab.8	above	T	Vocabulary skill topic word: tiket 'ticket' (the blank, named in the skill rule)
+everyday-vocab	ini	everyday-vocab.8	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+numbers-time	rotinya	numbers-time.1,numbers-time.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, rotinya -> kuenya; lemma rank checked with lookup.py; tested blank kept [I]
+numbers-time	seribu	numbers-time.1,numbers-time.teaching.examples.1	above	T	Vocabulary skill topic word: number/price words (seribu, rupiah, belas, puluh, seratus, sembilan, Rp) taught by the numbers skill
+numbers-time	rupiah	numbers-time.1,numbers-time.teaching.examples.1,numbers-time.teaching.examples.2	above	T	Vocabulary skill topic word: number/price words (seribu, rupiah, belas, puluh, seratus, sembilan, Rp) taught by the numbers skill
+numbers-time	totalnya	numbers-time.2,numbers-time.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, totalnya -> harganya; lemma rank checked with lookup.py; tested blank kept [I]
+numbers-time	belas	numbers-time.2,numbers-time.9,numbers-time.teaching.examples.2	above	T	Vocabulary skill topic word: number/price words (seribu, rupiah, belas, puluh, seratus, sembilan, Rp) taught by the numbers skill
+numbers-time	ini	numbers-time.3,numbers-time.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+numbers-time	puluh	numbers-time.3,numbers-time.teaching.contrast.1	above	T	Vocabulary skill topic word: number/price words (seribu, rupiah, belas, puluh, seratus, sembilan, Rp) taught by the numbers skill
+numbers-time	seratus	numbers-time.4	above	T	Vocabulary skill topic word: number/price words (seribu, rupiah, belas, puluh, seratus, sembilan, Rp) taught by the numbers skill
+numbers-time	sepeda	numbers-time.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, sepeda -> tas; lemma rank checked with lookup.py; tested blank kept [I]
+numbers-time	sembilan	numbers-time.7,numbers-time.p2	above	T	Vocabulary skill topic word: number/price words (seribu, rupiah, belas, puluh, seratus, sembilan, Rp) taught by the numbers skill
+numbers-time	label	numbers-time.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, label -> di sini; lemma rank checked with lookup.py; tested blank kept [I]
+numbers-time	rp	numbers-time.8,numbers-time.p1	above	T	Vocabulary skill topic word: number/price words (seribu, rupiah, belas, puluh, seratus, sembilan, Rp) taught by the numbers skill
+numbers-time	rumahnya	numbers-time.9,numbers-time.p3	unmatched	B	Contextual lemma and use [I]: rumahnya = rumah (NOUN, rank withheld) + -nya
+numbers-time	harganya	numbers-time.p1	unmatched	B	Contextual lemma and use [I]: harganya = harga (NOUN, rank withheld) + -nya
+family-vocab	solo	family-vocab.1,family-vocab.teaching.examples.1	above	N	Named referent: personal name in the example
+family-vocab	dedi	family-vocab.3,family-vocab.teaching.contrast.1	unmatched	N	Named referent: personal name in the example
+family-vocab	bibi	family-vocab.9	unmatched	T	Vocabulary skill topic word: bibi 'aunt', kinship term (the blank)
+food-drink-vocab	nasi	food-drink-vocab.1,food-drink-vocab.p1,food-drink-vocab.teaching.examples.1	above	T	Vocabulary skill topic word: food and drink (nasi, telur, beras, mi goreng, porsi, gula, susu, sambal); several named in the skill rule or common mistake
+food-drink-vocab	telur	food-drink-vocab.1,food-drink-vocab.10,food-drink-vocab.teaching.examples.1	above	T	Vocabulary skill topic word: food and drink (nasi, telur, beras, mi goreng, porsi, gula, susu, sambal); several named in the skill rule or common mistake
+food-drink-vocab	beras	food-drink-vocab.2,food-drink-vocab.teaching.examples.2	above	T	Vocabulary skill topic word: food and drink (nasi, telur, beras, mi goreng, porsi, gula, susu, sambal); several named in the skill rule or common mistake
+food-drink-vocab	pasar	food-drink-vocab.2,food-drink-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, pasar -> toko; lemma rank checked with lookup.py; tested blank kept [I]
+food-drink-vocab	mi	food-drink-vocab.3,food-drink-vocab.teaching.contrast.1	above	T	Vocabulary skill topic word: food and drink (nasi, telur, beras, mi goreng, porsi, gula, susu, sambal); several named in the skill rule or common mistake
+food-drink-vocab	goreng	food-drink-vocab.3,food-drink-vocab.teaching.contrast.1	above	T	Vocabulary skill topic word: food and drink (nasi, telur, beras, mi goreng, porsi, gula, susu, sambal); several named in the skill rule or common mistake
+food-drink-vocab	porsi	food-drink-vocab.3,food-drink-vocab.teaching.contrast.1	above	T	Vocabulary skill topic word: food and drink (nasi, telur, beras, mi goreng, porsi, gula, susu, sambal); several named in the skill rule or common mistake
+food-drink-vocab	buatkan	food-drink-vocab.4	unmatched	B	Contextual lemma and use [I]: buatkan = buat (VERB, rank withheld) + benefactive -kan (imperative)
+food-drink-vocab	gula	food-drink-vocab.4,food-drink-vocab.8	above	T	Vocabulary skill topic word: food and drink (nasi, telur, beras, mi goreng, porsi, gula, susu, sambal); several named in the skill rule or common mistake
+food-drink-vocab	susu	food-drink-vocab.5	above	T	Vocabulary skill topic word: food and drink (nasi, telur, beras, mi goreng, porsi, gula, susu, sambal); several named in the skill rule or common mistake
+food-drink-vocab	ini	food-drink-vocab.5	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+food-drink-vocab	jeruknya	food-drink-vocab.8,food-drink-vocab.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, jeruknya -> tehnya; lemma rank checked with lookup.py; tested blank kept [I]
+food-drink-vocab	sambal	food-drink-vocab.9,food-drink-vocab.p3	above	T	Vocabulary skill topic word: food and drink (nasi, telur, beras, mi goreng, porsi, gula, susu, sambal); several named in the skill rule or common mistake
+food-drink-vocab	sarapan	food-drink-vocab.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, sarapan -> untuk Ibu; lemma rank checked with lookup.py; tested blank kept [I]
+home-vocab	handuk	home-vocab.2,home-vocab.p1,home-vocab.teaching.examples.2	unmatched	T	Vocabulary skill topic word: household word (handuk, dapur, lemari)
+home-vocab	dapur	home-vocab.3,home-vocab.p2,home-vocab.teaching.contrast.1	above	T	Vocabulary skill topic word: household word (handuk, dapur, lemari)
+home-vocab	nyalakan	home-vocab.7,home-vocab.p3	unmatched	B	Contextual lemma and use [I]: nyalakan = nyala (VERB, rank withheld) + -kan (imperative); nyala is colloquial for menyala/nyalakan base
+home-vocab	menaruh	home-vocab.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, menaruh -> menyimpan; lemma rank checked with lookup.py; tested blank kept [I]
+home-vocab	lemari	home-vocab.8	above	T	Vocabulary skill topic word: household word (handuk, dapur, lemari)
+home-vocab	menghadap	home-vocab.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, menghadap -> reworded: Jendela kamar itu besar; lemma rank checked with lookup.py; tested blank kept [I]
+home-vocab	taman	home-vocab.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, taman -> reworded sentence and option replaced by ruang tamu; lemma rank checked with lookup.py; tested blank kept [I]
+colors-vocab	basah	colors-vocab.2,colors-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, basah -> baru; lemma rank checked with lookup.py; tested blank kept [I]
+colors-vocab	hijau	colors-vocab.5	above	T	Vocabulary skill topic word: colour word taught by the skill (hijau, kuning, cokelat, abu-abu, ungu); the blank
+colors-vocab	payung	colors-vocab.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, payung -> tas; lemma rank checked with lookup.py; tested blank kept [I]
+colors-vocab	kuning	colors-vocab.6	above	T	Vocabulary skill topic word: colour word taught by the skill (hijau, kuning, cokelat, abu-abu, ungu); the blank
+colors-vocab	jaket	colors-vocab.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, jaket -> baju; lemma rank checked with lookup.py; tested blank kept [I]
+colors-vocab	cokelat	colors-vocab.7	above	T	Vocabulary skill topic word: colour word taught by the skill (hijau, kuning, cokelat, abu-abu, ungu); the blank
+colors-vocab	topi	colors-vocab.8,colors-vocab.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, topi -> sepatu; lemma rank checked with lookup.py; tested blank kept [I]
+colors-vocab	abu-abu	colors-vocab.8,colors-vocab.p3	above	T	Vocabulary skill topic word: colour word taught by the skill (hijau, kuning, cokelat, abu-abu, ungu); the blank
+colors-vocab	ini	colors-vocab.8,colors-vocab.p3	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+colors-vocab	ungu	colors-vocab.9	above	T	Vocabulary skill topic word: colour word taught by the skill (hijau, kuning, cokelat, abu-abu, ungu); the blank
+colors-vocab	pita	colors-vocab.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, pita -> tas; lemma rank checked with lookup.py; tested blank kept [I]
+body-vocab	cuci	body-vocab.2,body-vocab.p1,body-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, cuci -> makan pakai tangan kanan; lemma rank checked with lookup.py; tested blank kept [I]
+body-vocab	telinga	body-vocab.4	above	T	Vocabulary skill topic word: body part taught by the skill (telinga, hidungnya, perut, bahu)
+body-vocab	hidungnya	body-vocab.5,body-vocab.p2	unmatched	T	Vocabulary skill topic word: body part taught by the skill (telinga, hidungnya, perut, bahu)
+body-vocab	sikat	body-vocab.7,body-vocab.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, sikat -> sakit gigi; lemma rank checked with lookup.py; tested blank kept [I]
+body-vocab	perut	body-vocab.8	above	T	Vocabulary skill topic word: body part taught by the skill (telinga, hidungnya, perut, bahu)
+body-vocab	kenyang	body-vocab.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, kenyang -> sakit; lemma rank checked with lookup.py; tested blank kept [I]
+body-vocab	bahu	body-vocab.10	above	T	Vocabulary skill topic word: body part taught by the skill (telinga, hidungnya, perut, bahu)
+clothing-vocab	kemeja	clothing-vocab.1,clothing-vocab.7,clothing-vocab.teaching.examples.1	above	T	Vocabulary skill topic word: garment taught by the skill (kemeja, kaus, celana, rok, jaket, kebaya, batik, topi)
+clothing-vocab	kaus	clothing-vocab.10,clothing-vocab.2,clothing-vocab.teaching.examples.2	above	T	Vocabulary skill topic word: garment taught by the skill (kemeja, kaus, celana, rok, jaket, kebaya, batik, topi)
+clothing-vocab	celana	clothing-vocab.3,clothing-vocab.teaching.contrast.1	above	T	Vocabulary skill topic word: garment taught by the skill (kemeja, kaus, celana, rok, jaket, kebaya, batik, topi)
+clothing-vocab	ini	clothing-vocab.3,clothing-vocab.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+clothing-vocab	rina	clothing-vocab.4,clothing-vocab.p1	unmatched	N	Named referent: personal name in the example
+clothing-vocab	rok	clothing-vocab.4,clothing-vocab.p1	above	T	Vocabulary skill topic word: garment taught by the skill (kemeja, kaus, celana, rok, jaket, kebaya, batik, topi)
+clothing-vocab	jaket	clothing-vocab.5	unmatched	T	Vocabulary skill topic word: garment taught by the skill (kemeja, kaus, celana, rok, jaket, kebaya, batik, topi)
+clothing-vocab	kebaya	clothing-vocab.6,clothing-vocab.p2	unmatched	T	Vocabulary skill topic word: garment taught by the skill (kemeja, kaus, celana, rok, jaket, kebaya, batik, topi)
+clothing-vocab	batik	clothing-vocab.7	unmatched	T	Vocabulary skill topic word: garment taught by the skill (kemeja, kaus, celana, rok, jaket, kebaya, batik, topi)
+clothing-vocab	topi	clothing-vocab.9	above	T	Vocabulary skill topic word: garment taught by the skill (kemeja, kaus, celana, rok, jaket, kebaya, batik, topi)
+weather-vocab	ini	weather-vocab.1,weather-vocab.5,weather-vocab.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+weather-vocab	sore-sore	weather-vocab.2,weather-vocab.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, sore-sore -> pada malam hari; lemma rank checked with lookup.py; tested blank kept [I]
+weather-vocab	banjir	weather-vocab.3,weather-vocab.p1,weather-vocab.teaching.contrast.1	above	T	Vocabulary skill topic word: weather word taught by the skill (banjir, awan, cerah, kencang, kemarau, deras, sejuk)
+weather-vocab	awan	weather-vocab.4	above	T	Vocabulary skill topic word: weather word taught by the skill (banjir, awan, cerah, kencang, kemarau, deras, sejuk)
+weather-vocab	cerah	weather-vocab.5	above	T	Vocabulary skill topic word: weather word taught by the skill (banjir, awan, cerah, kencang, kemarau, deras, sejuk)
+weather-vocab	kencang	weather-vocab.6	above	T	Vocabulary skill topic word: weather word taught by the skill (banjir, awan, cerah, kencang, kemarau, deras, sejuk)
+weather-vocab	payung	weather-vocab.7,weather-vocab.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, payung -> tinggal di rumah; lemma rank checked with lookup.py; tested blank kept [I]
+weather-vocab	kemarau	weather-vocab.8	above	T	Vocabulary skill topic word: weather word taught by the skill (banjir, awan, cerah, kencang, kemarau, deras, sejuk)
+weather-vocab	deras	weather-vocab.9,weather-vocab.p3	above	T	Vocabulary skill topic word: weather word taught by the skill (banjir, awan, cerah, kencang, kemarau, deras, sejuk)
+weather-vocab	udaranya	weather-vocab.10	unmatched	B	Contextual lemma and use [I]: udaranya = udara (NOUN, rank withheld) + -nya
+weather-vocab	sejuk	weather-vocab.10	above	T	Vocabulary skill topic word: weather word taught by the skill (banjir, awan, cerah, kencang, kemarau, deras, sejuk)
+places-town-vocab	warung	places-town-vocab.1,places-town-vocab.teaching.examples.1	above	T	Vocabulary skill topic word: town place or sign word taught by the skill (warung, pasar, puskesmas, apotek, minimarket, masjid, taman, pos, keamanan)
+places-town-vocab	pasar	places-town-vocab.2,places-town-vocab.p2,places-town-vocab.teaching.examples.2	above	T	Vocabulary skill topic word: town place or sign word taught by the skill (warung, pasar, puskesmas, apotek, minimarket, masjid, taman, pos, keamanan)
+places-town-vocab	puskesmas	places-town-vocab.3,places-town-vocab.p2,places-town-vocab.teaching.contrast.1	unmatched	T	Vocabulary skill topic word: town place or sign word taught by the skill (warung, pasar, puskesmas, apotek, minimarket, masjid, taman, pos, keamanan)
+places-town-vocab	apotek	places-town-vocab.4,places-town-vocab.p1	unmatched	T	Vocabulary skill topic word: town place or sign word taught by the skill (warung, pasar, puskesmas, apotek, minimarket, masjid, taman, pos, keamanan)
+places-town-vocab	minimarket	places-town-vocab.5	unmatched	T	Vocabulary skill topic word: town place or sign word taught by the skill (warung, pasar, puskesmas, apotek, minimarket, masjid, taman, pos, keamanan)
+places-town-vocab	masjid	places-town-vocab.7	above	T	Vocabulary skill topic word: town place or sign word taught by the skill (warung, pasar, puskesmas, apotek, minimarket, masjid, taman, pos, keamanan)
+places-town-vocab	ujung	places-town-vocab.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, ujung -> dekat rumah; lemma rank checked with lookup.py; tested blank kept [I]
+places-town-vocab	taman	places-town-vocab.9,places-town-vocab.p3	above	T	Vocabulary skill topic word: town place or sign word taught by the skill (warung, pasar, puskesmas, apotek, minimarket, masjid, taman, pos, keamanan)
+places-town-vocab	pos	places-town-vocab.10	above	T	Vocabulary skill topic word: town place or sign word taught by the skill (warung, pasar, puskesmas, apotek, minimarket, masjid, taman, pos, keamanan)
+places-town-vocab	keamanan	places-town-vocab.10	mixed	T	Vocabulary skill topic word: town place or sign word taught by the skill (warung, pasar, puskesmas, apotek, minimarket, masjid, taman, pos, keamanan)
+directions-vocab	belok	directions-vocab.1,directions-vocab.teaching.examples.1,directions-vocab.teaching.examples.2	above	T	Vocabulary skill topic word: direction word taught by the skill (belok, lurus, seberangi)
+directions-vocab	lurus	directions-vocab.3,directions-vocab.p3,directions-vocab.teaching.contrast.1	above	T	Vocabulary skill topic word: direction word taught by the skill (belok, lurus, seberangi)
+directions-vocab	jembatan	directions-vocab.3,directions-vocab.p3,directions-vocab.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, jembatan -> sekolah; lemma rank checked with lookup.py; tested blank kept [I]
+directions-vocab	pasarnya	directions-vocab.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, pasarnya -> tokonya; lemma rank checked with lookup.py; tested blank kept [I]
+directions-vocab	stasiunnya	directions-vocab.5	unmatched	B	Contextual lemma and use [I]: stasiunnya = stasiun (NOUN, rank withheld) + -nya
+directions-vocab	seberangi	directions-vocab.6	unmatched	T	Vocabulary skill topic word: direction word taught by the skill (belok, lurus, seberangi)
+directions-vocab	rumahnya	directions-vocab.7	unmatched	B	Contextual lemma and use [I]: rumahnya = rumah (NOUN, rank withheld) + -nya
+directions-vocab	lewati	directions-vocab.8	above	B	Contextual lemma and use [I]: lewati = lewat (ADP/VERB, rank withheld) + -i (imperative)
+jobs-vocab	sari	jobs-vocab.1,jobs-vocab.p1,jobs-vocab.teaching.examples.1	above	N	Named referent: personal name in the example
+jobs-vocab	sopir	jobs-vocab.2,jobs-vocab.teaching.examples.2	above	T	Vocabulary skill topic word: job name taught by the skill (sopir, petani, pelukis, koki, karyawan)
+jobs-vocab	bus	jobs-vocab.2,jobs-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, bus -> mobil; lemma rank checked with lookup.py; tested blank kept [I]
+jobs-vocab	ani	jobs-vocab.3,jobs-vocab.p2,jobs-vocab.teaching.contrast.1	above	N	Named referent: personal name in the example
+jobs-vocab	petani	jobs-vocab.5,jobs-vocab.p3	above	T	Vocabulary skill topic word: job name taught by the skill (sopir, petani, pelukis, koki, karyawan)
+jobs-vocab	menanam	jobs-vocab.5,jobs-vocab.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, menanam -> bekerja; lemma rank checked with lookup.py; tested blank kept [I]
+jobs-vocab	padi	jobs-vocab.5,jobs-vocab.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, padi -> removed (Petani bekerja di sana); lemma rank checked with lookup.py; tested blank kept [I]
+jobs-vocab	roti	jobs-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, roti -> kue; lemma rank checked with lookup.py; tested blank kept [I]
+jobs-vocab	tetangga	jobs-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, tetangga -> teman; lemma rank checked with lookup.py; tested blank kept [I]
+jobs-vocab	pelukis	jobs-vocab.7	above	T	Vocabulary skill topic word: job name taught by the skill (sopir, petani, pelukis, koki, karyawan)
+jobs-vocab	bali	jobs-vocab.7	above	N	Named referent: place name (country, city or island) in the example
+jobs-vocab	koki	jobs-vocab.8	above	T	Vocabulary skill topic word: job name taught by the skill (sopir, petani, pelukis, koki, karyawan)
+jobs-vocab	memasak	jobs-vocab.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, memasak -> bekerja; lemma rank checked with lookup.py; tested blank kept [I]
+jobs-vocab	sup	jobs-vocab.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, sup -> removed (Koki itu bekerja di sini); lemma rank checked with lookup.py; tested blank kept [I]
+jobs-vocab	karyawan	jobs-vocab.10	above	T	Vocabulary skill topic word: job name taught by the skill (sopir, petani, pelukis, koki, karyawan)
+days-months-seasons	senin	days-months-seasons.1,days-months-seasons.teaching.examples.1	above	T	Vocabulary skill topic word: day, month or season name taught by the skill (Senin, Jumat, Mei, Juni, Januari, Selasa, Rabu, Juli, April, musim kemarau)
+days-months-seasons	jumat	days-months-seasons.2,days-months-seasons.teaching.examples.2	above	T	Vocabulary skill topic word: day, month or season name taught by the skill (Senin, Jumat, Mei, Juni, Januari, Selasa, Rabu, Juli, April, musim kemarau)
+days-months-seasons	pasar	days-months-seasons.3,days-months-seasons.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, pasar -> toko; lemma rank checked with lookup.py; tested blank kept [I]
+days-months-seasons	rapatnya	days-months-seasons.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, rapatnya -> acaranya; lemma rank checked with lookup.py; tested blank kept [I]
+days-months-seasons	mei	days-months-seasons.5	above	T	Vocabulary skill topic word: day, month or season name taught by the skill (Senin, Jumat, Mei, Juni, Januari, Selasa, Rabu, Juli, April, musim kemarau)
+days-months-seasons	juni	days-months-seasons.6	above	T	Vocabulary skill topic word: day, month or season name taught by the skill (Senin, Jumat, Mei, Juni, Januari, Selasa, Rabu, Juli, April, musim kemarau)
+days-months-seasons	januari	days-months-seasons.7	above	T	Vocabulary skill topic word: day, month or season name taught by the skill (Senin, Jumat, Mei, Juni, Januari, Selasa, Rabu, Juli, April, musim kemarau)
+days-months-seasons	selasa	days-months-seasons.8,days-months-seasons.p3	unmatched	T	Vocabulary skill topic word: day, month or season name taught by the skill (Senin, Jumat, Mei, Juni, Januari, Selasa, Rabu, Juli, April, musim kemarau)
+days-months-seasons	rabu	days-months-seasons.8,days-months-seasons.p3	above	T	Vocabulary skill topic word: day, month or season name taught by the skill (Senin, Jumat, Mei, Juni, Januari, Selasa, Rabu, Juli, April, musim kemarau)
+days-months-seasons	juli	days-months-seasons.9	above	T	Vocabulary skill topic word: day, month or season name taught by the skill (Senin, Jumat, Mei, Juni, Januari, Selasa, Rabu, Juli, April, musim kemarau)
+days-months-seasons	kemarau	days-months-seasons.10	above	T	Vocabulary skill topic word: day, month or season name taught by the skill (Senin, Jumat, Mei, Juni, Januari, Selasa, Rabu, Juli, April, musim kemarau)
+days-months-seasons	ini	days-months-seasons.10	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+days-months-seasons	berdebu	days-months-seasons.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, berdebu -> panas; lemma rank checked with lookup.py; tested blank kept [I]
+days-months-seasons	april	days-months-seasons.p1	above	T	Vocabulary skill topic word: day, month or season name taught by the skill (Senin, Jumat, Mei, Juni, Januari, Selasa, Rabu, Juli, April, musim kemarau)
+common-adjectives	belanja	common-adjectives.1,common-adjectives.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, belanja -> removed (Tas saya besar); lemma rank checked with lookup.py; tested blank kept [I]
+common-adjectives	ini	common-adjectives.2,common-adjectives.teaching.contrast.1,common-adjectives.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+common-adjectives	tali	common-adjectives.3,common-adjectives.p1,common-adjectives.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, tali -> baju; lemma rank checked with lookup.py; tested blank kept [I]
+common-adjectives	nina	common-adjectives.4	above	N	Named referent: personal name in the example
+common-adjectives	pendek	common-adjectives.4	above	T	Vocabulary skill topic word: adjective taught in the paired-adjective skill (pendek, lambat, ringan)
+common-adjectives	bus	common-adjectives.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, bus -> kereta; lemma rank checked with lookup.py; tested blank kept [I]
+common-adjectives	koneksi	common-adjectives.6,common-adjectives.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, koneksi -> mobil; lemma rank checked with lookup.py; tested blank kept [I]
+common-adjectives	lambat	common-adjectives.6,common-adjectives.p2	above	T	Vocabulary skill topic word: adjective taught in the paired-adjective skill (pendek, lambat, ringan)
+common-adjectives	ringan	common-adjectives.10,common-adjectives.p3	above	T	Vocabulary skill topic word: adjective taught in the paired-adjective skill (pendek, lambat, ringan)
+common-verbs	bikin	common-verbs.2,common-verbs.teaching.examples.2	unmatched	T	Vocabulary skill topic word: bikin, colloquial verb contrasted with membuat in the skill rule
+common-verbs	dita	common-verbs.4	unmatched	N	Named referent: personal name in the example
+common-verbs	pasar	common-verbs.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, pasar -> sekolah; lemma rank checked with lookup.py; tested blank kept [I]
+common-verbs	sarapan	common-verbs.7,common-verbs.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, sarapan -> makan malam; lemma rank checked with lookup.py; tested blank kept [I]
+common-verbs	rika	common-verbs.8,common-verbs.p3	above	N	Named referent: personal name in the example
+common-verbs	rudi	common-verbs.9	above	N	Named referent: personal name in the example
+common-verbs	bus	common-verbs.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, bus -> kereta; lemma rank checked with lookup.py; tested blank kept [I]
+common-verbs	budi	common-verbs.p1	above	N	Named referent: personal name in the example
+six-vowels	sate	six-vowels.3,six-vowels.teaching.contrast.1	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+six-vowels	gelas	six-vowels.4,six-vowels.p3	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+six-vowels	teras	six-vowels.5	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+six-vowels	ini	six-vowels.6	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+six-vowels	ular	six-vowels.8	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+full-final-a	sepeda	full-final-a.2,full-final-a.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, sepeda -> mobil; lemma rank checked with lookup.py; tested blank kept [I]
+full-final-a	ini	full-final-a.2,full-final-a.4,full-final-a.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+full-final-a	alamatnya	full-final-a.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, alamatnya -> namanya; lemma rank checked with lookup.py; tested blank kept [I]
+full-final-a	dini	full-final-a.p3	above	N	Named referent: personal name in the example
+final-k-glottal-stop	masak	final-k-glottal-stop.3,final-k-glottal-stop.teaching.contrast.1	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+final-k-glottal-stop	mengajak	final-k-glottal-stop.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, mengajak -> bermain dengan; lemma rank checked with lookup.py; tested blank kept [I]
+final-k-glottal-stop	bus	final-k-glottal-stop.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, bus -> mobil; lemma rank checked with lookup.py; tested blank kept [I]
+final-k-glottal-stop	pasar	final-k-glottal-stop.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, pasar -> toko; lemma rank checked with lookup.py; tested blank kept [I]
+final-k-glottal-stop	botolnya	final-k-glottal-stop.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, botolnya -> pintunya; lemma rank checked with lookup.py; tested blank kept [I]
+final-k-glottal-stop	sempat	final-k-glottal-stop.8	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+final-k-glottal-stop	singgah	final-k-glottal-stop.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, singgah -> makan; lemma rank checked with lookup.py; tested blank kept [I]
+final-k-glottal-stop	ini	final-k-glottal-stop.9	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+final-k-glottal-stop	supnya	final-k-glottal-stop.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, supnya -> tehnya; lemma rank checked with lookup.py; tested blank kept [I]
+final-k-glottal-stop	hangat	final-k-glottal-stop.10	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+final-k-glottal-stop	pintunya	final-k-glottal-stop.p3	unmatched	B	Contextual lemma and use [I]: pintunya = pintu (NOUN, rank withheld) + -nya
+digraphs-ng-ny-kh-sy	menanam	digraphs-ng-ny-kh-sy.1,digraphs-ng-ny-kh-sy.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, menanam -> membeli; lemma rank checked with lookup.py; tested blank kept [I]
+digraphs-ng-ny-kh-sy	ngobrol	digraphs-ng-ny-kh-sy.3,digraphs-ng-ny-kh-sy.teaching.contrast.1	unmatched	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+digraphs-ng-ny-kh-sy	ini	digraphs-ng-ny-kh-sy.4,digraphs-ng-ny-kh-sy.p3	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+digraphs-ng-ny-kh-sy	kencang	digraphs-ng-ny-kh-sy.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, kencang -> dingin; lemma rank checked with lookup.py; tested blank kept [I]
+digraphs-ng-ny-kh-sy	nyalakan	digraphs-ng-ny-kh-sy.5	unmatched	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+digraphs-ng-ny-kh-sy	lampunya	digraphs-ng-ny-kh-sy.5	unmatched	B	Contextual lemma and use [I]: lampunya = lampu (NOUN, rank withheld) + -nya
+digraphs-ng-ny-kh-sy	syarat	digraphs-ng-ny-kh-sy.8	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+digraphs-ng-ny-kh-sy	terpenuhi	digraphs-ng-ny-kh-sy.8	unmatched	B	Contextual lemma and use [I]: terpenuhi = ter- + penuh (ADJ, rank withheld) + -i; transparent passive-stative
+digraphs-ng-ny-kh-sy	nyamuk	digraphs-ng-ny-kh-sy.10,digraphs-ng-ny-kh-sy.p2	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+digraphs-ng-ny-kh-sy	bunganya	digraphs-ng-ny-kh-sy.p1	unmatched	B	Contextual lemma and use [I]: bunganya = bunga (NOUN, rank withheld) + -nya
+digraphs-ng-ny-kh-sy	mekar	digraphs-ng-ny-kh-sy.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, mekar -> merah; lemma rank checked with lookup.py; tested blank kept [I]
+r-sound	pasar	r-sound.1,r-sound.p3,r-sound.teaching.examples.1	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+r-sound	sore	r-sound.1,r-sound.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, sore -> hari ini; lemma rank checked with lookup.py; tested blank kept [I]
+r-sound	ini	r-sound.1,r-sound.5,r-sound.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+r-sound	roti	r-sound.2,r-sound.p1,r-sound.teaching.examples.2	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+r-sound	hangat	r-sound.2,r-sound.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, hangat -> tadi; lemma rank checked with lookup.py; tested blank kept [I]
+r-sound	butir	r-sound.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, butir -> removed (satu telur); lemma rank checked with lookup.py; tested blank kept [I]
+r-sound	telur	r-sound.4,r-sound.p2	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+r-sound	roda	r-sound.5	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+r-sound	layar	r-sound.6	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+r-sound	ponselnya	r-sound.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, ponselnya -> teleponnya; lemma rank checked with lookup.py; tested blank kept [I]
+r-sound	beras	r-sound.8	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+r-sound	kemarin	r-sound.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, kemarin -> tadi; lemma rank checked with lookup.py; tested blank kept [I]
+r-sound	ular	r-sound.9	above	T	Pronunciation skill practice word: the word carrying the sound under study (the blank or the demonstrating example): sate, gelas, teras, ular, masak, sempat, hangat, ngobrol, nyalakan, syarat, nyamuk, pasar, roti, telur, roda, layar, beras
+r-sound	segar	r-sound.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, segar -> besar; lemma rank checked with lookup.py; tested blank kept [I]
+even-stress	ini	even-stress.4	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+even-stress	nasi	even-stress.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, nasi -> kue; lemma rank checked with lookup.py; tested blank kept [I]
+alphabet-and-spelling-aloud	huruf	alphabet-and-spelling-aloud.1,alphabet-and-spelling-aloud.teaching.contrast.1,alphabet-and-spelling-aloud.teaching.examples.1	above	T	Spelling skill topic word: letter names and spelling aloud (huruf, letters c j h y b k q x z, mengeja, alfabet)
+alphabet-and-spelling-aloud	cici	alphabet-and-spelling-aloud.1,alphabet-and-spelling-aloud.teaching.examples.1	above	N	Named referent: personal name in the example
+alphabet-and-spelling-aloud	c	alphabet-and-spelling-aloud.1,alphabet-and-spelling-aloud.teaching.examples.1	above	T	Spelling skill topic word: letter names and spelling aloud (huruf, letters c j h y b k q x z, mengeja, alfabet)
+alphabet-and-spelling-aloud	joko	alphabet-and-spelling-aloud.2,alphabet-and-spelling-aloud.teaching.examples.2	unmatched	N	Named referent: personal name in the example
+alphabet-and-spelling-aloud	j	alphabet-and-spelling-aloud.2,alphabet-and-spelling-aloud.teaching.examples.2	above	T	Spelling skill topic word: letter names and spelling aloud (huruf, letters c j h y b k q x z, mengeja, alfabet)
+alphabet-and-spelling-aloud	mengeja	alphabet-and-spelling-aloud.3,alphabet-and-spelling-aloud.teaching.contrast.1	above	T	Spelling skill topic word: letter names and spelling aloud (huruf, letters c j h y b k q x z, mengeja, alfabet)
+alphabet-and-spelling-aloud	h	alphabet-and-spelling-aloud.3,alphabet-and-spelling-aloud.p2,alphabet-and-spelling-aloud.teaching.contrast.1	above	T	Spelling skill topic word: letter names and spelling aloud (huruf, letters c j h y b k q x z, mengeja, alfabet)
+alphabet-and-spelling-aloud	berakhir	alphabet-and-spelling-aloud.4	mixed	B	Contextual lemma and use [I]: berakhir = ber- + akhir (ADJ/NOUN, rank withheld)
+alphabet-and-spelling-aloud	y	alphabet-and-spelling-aloud.4	above	T	Spelling skill topic word: letter names and spelling aloud (huruf, letters c j h y b k q x z, mengeja, alfabet)
+alphabet-and-spelling-aloud	b	alphabet-and-spelling-aloud.5	above	T	Spelling skill topic word: letter names and spelling aloud (huruf, letters c j h y b k q x z, mengeja, alfabet)
+alphabet-and-spelling-aloud	dini	alphabet-and-spelling-aloud.6	above	N	Named referent: personal name in the example
+alphabet-and-spelling-aloud	k	alphabet-and-spelling-aloud.7	above	T	Spelling skill topic word: letter names and spelling aloud (huruf, letters c j h y b k q x z, mengeja, alfabet)
+alphabet-and-spelling-aloud	q	alphabet-and-spelling-aloud.8	above	T	Spelling skill topic word: letter names and spelling aloud (huruf, letters c j h y b k q x z, mengeja, alfabet)
+alphabet-and-spelling-aloud	tombol	alphabet-and-spelling-aloud.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, tombol -> reworded: Tulis huruf X di sini; lemma rank checked with lookup.py; tested blank kept [I]
+alphabet-and-spelling-aloud	x	alphabet-and-spelling-aloud.9	above	T	Spelling skill topic word: letter names and spelling aloud (huruf, letters c j h y b k q x z, mengeja, alfabet)
+alphabet-and-spelling-aloud	terakhir	alphabet-and-spelling-aloud.10	mixed	B	Contextual lemma and use [I]: terakhir = ter- + akhir (ADJ, rank withheld), 'last'
+alphabet-and-spelling-aloud	alfabet	alphabet-and-spelling-aloud.10	above	T	Spelling skill topic word: letter names and spelling aloud (huruf, letters c j h y b k q x z, mengeja, alfabet)
+alphabet-and-spelling-aloud	z	alphabet-and-spelling-aloud.10	above	T	Spelling skill topic word: letter names and spelling aloud (huruf, letters c j h y b k q x z, mengeja, alfabet)
+alphabet-and-spelling-aloud	kodenya	alphabet-and-spelling-aloud.p1	unmatched	B	Contextual lemma and use [I]: kodenya = kode (NOUN, rank withheld) + -nya
+question-intonation	tehnya	question-intonation.7	unmatched	B	Contextual lemma and use [I]: tehnya = teh (NOUN, rank withheld) + -nya
+question-intonation	jeruknya	question-intonation.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, jeruknya -> kuenya; lemma rank checked with lookup.py; tested blank kept [I]
+question-intonation	rina	question-intonation.9	unmatched	N	Named referent: personal name in the example
+introducing-yourself	rina	introducing-yourself.1,introducing-yourself.teaching.examples.1	unmatched	N	Named referent: personal name in the example
+introducing-yourself	medan	introducing-yourself.2,introducing-yourself.teaching.examples.2	above	N	Named referent: place name (country, city or island) in the example
+introducing-yourself	depok	introducing-yourself.3,introducing-yourself.p3,introducing-yourself.teaching.contrast.1	unmatched	N	Named referent: place name (country, city or island) in the example
+introducing-yourself	indonesia	introducing-yourself.5	above	N	Named referent: place name (country, city or island) in the example
+introducing-yourself	berkenalan	introducing-yourself.6,introducing-yourself.p2	unmatched	B	Contextual lemma and use [I]: berkenalan = ber- + kenal (VERB, rank withheld) + -an
+introducing-yourself	asalnya	introducing-yourself.7	unmatched	B	Contextual lemma and use [I]: asalnya = asal (VERB/NOUN, rank withheld) + -nya
+introducing-yourself	dita	introducing-yourself.8	unmatched	N	Named referent: personal name in the example
+introducing-yourself	bapak	introducing-yourself.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, bapak -> Ibu; lemma rank checked with lookup.py; tested blank kept [I]
+introducing-yourself	solo	introducing-yourself.p1	above	N	Named referent: place name (country, city or island) in the example
+introducing-yourself	bali	introducing-yourself.p1	above	N	Named referent: place name (country, city or island) in the example
+likes-and-dislikes	ini	likes-and-dislikes.1,likes-and-dislikes.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+likes-and-dislikes	nggak	likes-and-dislikes.2,likes-and-dislikes.teaching.examples.2	unmatched	T	Skill teaches this: conversational negative nggak / nggak ada (named in the skill rule and the blank)
+likes-and-dislikes	pahit	likes-and-dislikes.2,likes-and-dislikes.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, pahit -> dingin; lemma rank checked with lookup.py; tested blank kept [I]
+likes-and-dislikes	banget	likes-and-dislikes.5,likes-and-dislikes.p2	unmatched	T	Skill teaches this: banget, conversational intensifier named in the skill rule
+likes-and-dislikes	rani	likes-and-dislikes.7	unmatched	N	Named referent: personal name in the example
+likes-and-dislikes	pedas	likes-and-dislikes.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, pedas -> manis; lemma rank checked with lookup.py; tested blank kept [I]
+everyday-transactions	mangga	everyday-transactions.1,everyday-transactions.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, mangga -> kue; lemma rank checked with lookup.py; tested blank kept [I]
+everyday-transactions	ini	everyday-transactions.1,everyday-transactions.teaching.examples.1,everyday-transactions.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+everyday-transactions	nasi	everyday-transactions.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, nasi -> Kuenya; lemma rank checked with lookup.py; tested blank kept [I]
+everyday-transactions	ayamnya	everyday-transactions.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, ayamnya -> removed (Kuenya bungkus); lemma rank checked with lookup.py; tested blank kept [I]
+everyday-transactions	bungkus	everyday-transactions.4,everyday-transactions.p1	above	T	Skill teaches this: transaction word (bungkus, tunai, porsi, kembalian, kilo, lihat-lihat)
+everyday-transactions	bayarnya	everyday-transactions.6,everyday-transactions.p3	unmatched	B	Contextual lemma and use [I]: bayarnya = bayar (VERB, rank withheld) + -nya
+everyday-transactions	tunai	everyday-transactions.6,everyday-transactions.p3	above	T	Skill teaches this: transaction word (bungkus, tunai, porsi, kembalian, kilo, lihat-lihat)
+everyday-transactions	porsi	everyday-transactions.7	above	T	Skill teaches this: transaction word (bungkus, tunai, porsi, kembalian, kilo, lihat-lihat)
+everyday-transactions	kembalian	everyday-transactions.8	unmatched	T	Skill teaches this: transaction word (bungkus, tunai, porsi, kembalian, kilo, lihat-lihat)
+everyday-transactions	kilo	everyday-transactions.9	unmatched	T	Skill teaches this: transaction word (bungkus, tunai, porsi, kembalian, kilo, lihat-lihat)
+everyday-transactions	jeruk	everyday-transactions.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, jeruk -> ikan; lemma rank checked with lookup.py; tested blank kept [I]
+everyday-transactions	lihat-lihat	everyday-transactions.10	unmatched	T	Skill teaches this: transaction word (bungkus, tunai, porsi, kembalian, kilo, lihat-lihat)
+everyday-transactions	nasinya	everyday-transactions.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, nasinya -> kuenya; lemma rank checked with lookup.py; tested blank kept [I]
+simple-online-posts	lengkap	simple-online-posts.1,simple-online-posts.teaching.examples.1	above	T	Skill teaches this: form-field label or form word (lengkap, paspor, alamat, email, kode pos)
+simple-online-posts	paspor	simple-online-posts.1,simple-online-posts.4,simple-online-posts.teaching.examples.1	unmatched	T	Skill teaches this: form-field label or form word (lengkap, paspor, alamat, email, kode pos)
+simple-online-posts	alamat	simple-online-posts.2,simple-online-posts.teaching.contrast.1,simple-online-posts.teaching.examples.2	above	T	Skill teaches this: form-field label or form word (lengkap, paspor, alamat, email, kode pos)
+simple-online-posts	email	simple-online-posts.2,simple-online-posts.p2,simple-online-posts.teaching.examples.2	unmatched	T	Skill teaches this: form-field label or form word (lengkap, paspor, alamat, email, kode pos)
+simple-online-posts	aktif	simple-online-posts.2,simple-online-posts.p2,simple-online-posts.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, aktif -> removed (alamat email kamu); lemma rank checked with lookup.py; tested blank kept [I]
+simple-online-posts	pos	simple-online-posts.3,simple-online-posts.p1,simple-online-posts.teaching.contrast.1	above	T	Skill teaches this: form-field label or form word (lengkap, paspor, alamat, email, kode pos)
+simple-online-posts	ketik	simple-online-posts.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, ketik -> tulis; lemma rank checked with lookup.py; tested blank kept [I]
+simple-online-posts	spasi	simple-online-posts.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, spasi -> removed (di sini); lemma rank checked with lookup.py; tested blank kept [I]
+simple-online-posts	ini	simple-online-posts.5,simple-online-posts.7	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+simple-online-posts	masak	simple-online-posts.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, masak -> makan; lemma rank checked with lookup.py; tested blank kept [I]
+simple-online-posts	taman	simple-online-posts.6,simple-online-posts.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, taman -> rumah; lemma rank checked with lookup.py; tested blank kept [I]
+simple-online-posts	banget	simple-online-posts.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, banget -> sekali; lemma rank checked with lookup.py; tested blank kept [I]
+relaying-simple-information	papan	relaying-simple-information.1,relaying-simple-information.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, papan -> di sini; lemma rank checked with lookup.py; tested blank kept [I]
+relaying-simple-information	rina	relaying-simple-information.2,relaying-simple-information.teaching.examples.2	unmatched	N	Named referent: personal name in the example
+relaying-simple-information	tempatnya	relaying-simple-information.2,relaying-simple-information.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: tempatnya = tempat (NOUN, rank withheld) + -nya
+relaying-simple-information	tiket	relaying-simple-information.3,relaying-simple-information.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, tiket -> buku; lemma rank checked with lookup.py; tested blank kept [I]
+relaying-simple-information	harganya	relaying-simple-information.3,relaying-simple-information.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: harganya = harga (NOUN, rank withheld) + -nya
+relaying-simple-information	rupiah	relaying-simple-information.3,relaying-simple-information.teaching.contrast.1	above	T	Vocabulary skill topic word: number/price words (seribu, rupiah, belas, puluh, seratus, sembilan, Rp) taught by the numbers skill
+relaying-simple-information	busnya	relaying-simple-information.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, busnya -> keretanya; lemma rank checked with lookup.py; tested blank kept [I]
+relaying-simple-information	katanya	relaying-simple-information.6	unmatched	B	Contextual lemma and use [I]: katanya = kata (NOUN/VERB, rank withheld) + -nya, 'they say'
+relaying-simple-information	apotek	relaying-simple-information.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, apotek -> toko; lemma rank checked with lookup.py; tested blank kept [I]
+relaying-simple-information	alamatnya	relaying-simple-information.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, alamatnya -> rumahnya; lemma rank checked with lookup.py; tested blank kept [I]
+relaying-simple-information	belas	relaying-simple-information.10	above	T	Vocabulary skill topic word: number/price words (seribu, rupiah, belas, puluh, seratus, sembilan, Rp) taught by the numbers skill
+greetings-politeness	rina	greetings-politeness.1,greetings-politeness.teaching.examples.1	unmatched	N	Named referent: personal name in the example
+greetings-politeness	sore	greetings-politeness.3,greetings-politeness.teaching.contrast.1	above	T	Skill teaches this: greeting or politeness word (sore, permisi, halo)
+greetings-politeness	dita	greetings-politeness.4	unmatched	N	Named referent: personal name in the example
+greetings-politeness	nak	greetings-politeness.5,greetings-politeness.p2	unmatched	B	Contextual lemma and use [I]: nak = clipped vocative of anak (NOUN, rank withheld)
+greetings-politeness	bantuannya	greetings-politeness.6	unmatched	B	Contextual lemma and use [I]: bantuannya = bantu (VERB, rank withheld) + -an + -nya
+greetings-politeness	deni	greetings-politeness.7	unmatched	N	Named referent: personal name in the example
+greetings-politeness	permisi	greetings-politeness.8,greetings-politeness.p3	unmatched	T	Skill teaches this: greeting or politeness word (sore, permisi, halo)
+greetings-politeness	halo	greetings-politeness.10	unmatched	T	Skill teaches this: greeting or politeness word (sore, permisi, halo)
+address-terms	bus	address-terms.1,address-terms.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, bus -> kereta; lemma rank checked with lookup.py; tested blank kept [I]
+address-terms	ini	address-terms.1,address-terms.teaching.examples.1,address-terms.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+address-terms	pasar	address-terms.1,address-terms.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, pasar -> kota; lemma rank checked with lookup.py; tested blank kept [I]
+address-terms	apakah	address-terms.2,address-terms.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: apakah = apa (PRON, rank withheld) + question particle -kah; both parts in band and the compound is transparent
+address-terms	pesanannya	address-terms.3,address-terms.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: pesanannya = pesan (NOUN/VERB, rank withheld) + -an + -nya
+address-terms	kak	address-terms.3,address-terms.p2,address-terms.teaching.contrast.1	above	T	Skill teaches this: address term (Kak, Mbak, Mas, Dik, Om, Tante, Bang)
+address-terms	mbak	address-terms.4	unmatched	T	Skill teaches this: address term (Kak, Mbak, Mas, Dik, Om, Tante, Bang)
+address-terms	mas	address-terms.5	above	T	Skill teaches this: address term (Kak, Mbak, Mas, Dik, Om, Tante, Bang)
+address-terms	kopinya	address-terms.5	unmatched	B	Contextual lemma and use [I]: kopinya = kopi (NOUN, rank withheld) + -nya
+address-terms	dik	address-terms.6	unmatched	T	Skill teaches this: address term (Kak, Mbak, Mas, Dik, Om, Tante, Bang)
+address-terms	tasnya	address-terms.6	unmatched	B	Contextual lemma and use [I]: tasnya = tas (NOUN, rank withheld) + -nya
+address-terms	om	address-terms.7	above	T	Skill teaches this: address term (Kak, Mbak, Mas, Dik, Om, Tante, Bang)
+address-terms	anton	address-terms.7	above	N	Named referent: personal name in the example
+address-terms	tante	address-terms.8	above	T	Skill teaches this: address term (Kak, Mbak, Mas, Dik, Om, Tante, Bang)
+address-terms	mira	address-terms.8	above	N	Named referent: personal name in the example
+address-terms	bang	address-terms.10	above	T	Skill teaches this: address term (Kak, Mbak, Mas, Dik, Om, Tante, Bang)
+address-terms	ongkosnya	address-terms.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, ongkosnya -> harganya; lemma rank checked with lookup.py; tested blank kept [I]
+address-terms	permisi	address-terms.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, permisi -> maaf; lemma rank checked with lookup.py; tested blank kept [I]
+formal-and-colloquial-pairs	payung	formal-and-colloquial-pairs.1,formal-and-colloquial-pairs.teaching.examples.1,formal-and-colloquial-pairs.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, payung -> tas; lemma rank checked with lookup.py; tested blank kept [I]
+formal-and-colloquial-pairs	nggak	formal-and-colloquial-pairs.2,formal-and-colloquial-pairs.teaching.examples.2	unmatched	T	Skill teaches this: conversational negative nggak / nggak ada (named in the skill rule and the blank)
+formal-and-colloquial-pairs	ini	formal-and-colloquial-pairs.2,formal-and-colloquial-pairs.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+formal-and-colloquial-pairs	udah	formal-and-colloquial-pairs.4	unmatched	T	Skill teaches this: udah, spoken partner of sudah (the blank)
+formal-and-colloquial-pairs	aja	formal-and-colloquial-pairs.6	above	T	Skill teaches this: conversational pair partner aja / kayak (named in the skill rule)
+formal-and-colloquial-pairs	gimana	formal-and-colloquial-pairs.8,formal-and-colloquial-pairs.p2	mixed	T	Skill teaches this: gimana, conversational question word (the blank)
+formal-and-colloquial-pairs	bentuknya	formal-and-colloquial-pairs.9	unmatched	B	Contextual lemma and use [I]: bentuknya = bentuk (NOUN, rank withheld) + -nya
+formal-and-colloquial-pairs	warnanya	formal-and-colloquial-pairs.10,formal-and-colloquial-pairs.p3	unmatched	B	Contextual lemma and use [I]: warnanya = warna (NOUN, rank withheld) + -nya
+formal-and-colloquial-pairs	kayak	formal-and-colloquial-pairs.10,formal-and-colloquial-pairs.p3	unmatched	T	Skill teaches this: conversational pair partner aja / kayak (named in the skill rule)
+formal-and-colloquial-pairs	daun	formal-and-colloquial-pairs.10,formal-and-colloquial-pairs.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, daun -> bunga; lemma rank checked with lookup.py; tested blank kept [I]
+formal-and-colloquial-pairs	hasilnya	formal-and-colloquial-pairs.p2	unmatched	B	Contextual lemma and use [I]: hasilnya = hasil (NOUN, rank withheld) + -nya
+place-nouns-atas-bawah-dalam	piringnya	place-nouns-atas-bawah-dalam.1,place-nouns-atas-bawah-dalam.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, piringnya -> bukunya; lemma rank checked with lookup.py; tested blank kept [I]
+place-nouns-atas-bawah-dalam	lemari	place-nouns-atas-bawah-dalam.1,place-nouns-atas-bawah-dalam.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, lemari -> meja; lemma rank checked with lookup.py; tested blank kept [I]
+place-nouns-atas-bawah-dalam	uangnya	place-nouns-atas-bawah-dalam.3,place-nouns-atas-bawah-dalam.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: uangnya = uang (NOUN, rank withheld) + -nya
+place-nouns-atas-bawah-dalam	dompet	place-nouns-atas-bawah-dalam.3,place-nouns-atas-bawah-dalam.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, dompet -> tas; lemma rank checked with lookup.py; tested blank kept [I]
+place-nouns-atas-bawah-dalam	kebun	place-nouns-atas-bawah-dalam.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, kebun -> pohon; lemma rank checked with lookup.py; tested blank kept [I]
+place-nouns-atas-bawah-dalam	samping	place-nouns-atas-bawah-dalam.7	above	T	Skill teaches this: samping, place noun (the blank)
+place-nouns-atas-bawah-dalam	kursinya	place-nouns-atas-bawah-dalam.8,place-nouns-atas-bawah-dalam.p2	unmatched	B	Contextual lemma and use [I]: kursinya = kursi (NOUN, rank withheld) + -nya
+place-nouns-atas-bawah-dalam	ayo	place-nouns-atas-bawah-dalam.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, ayo -> mari; lemma rank checked with lookup.py; tested blank kept [I]
+unaspirated-stops-and-final-h	pita	unaspirated-stops-and-final-h.1,unaspirated-stops-and-final-h.p1,unaspirated-stops-and-final-h.teaching.examples.1	above	T	Pronunciation skill practice word with initial/final stop or h under study (pita, pahit, dahulu, murah, tegak, kain, kuning, basah)
+unaspirated-stops-and-final-h	ini	unaspirated-stops-and-final-h.3,unaspirated-stops-and-final-h.6,unaspirated-stops-and-final-h.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative 'this')
+unaspirated-stops-and-final-h	tehnya	unaspirated-stops-and-final-h.4	unmatched	B	Contextual lemma and use [I]: tehnya = teh (NOUN, rank withheld) + -nya
+unaspirated-stops-and-final-h	pahit	unaspirated-stops-and-final-h.4	above	T	Pronunciation skill practice word with initial/final stop or h under study (pita, pahit, dahulu, murah, tegak, kain, kuning, basah)
+unaspirated-stops-and-final-h	biarkan	unaspirated-stops-and-final-h.5	unmatched	B	Contextual lemma and use [I]: biarkan = biar (NOUN/VERB, rank withheld) + -kan (imperative)
+unaspirated-stops-and-final-h	kopinya	unaspirated-stops-and-final-h.5	unmatched	B	Contextual lemma and use [I]: kopinya = kopi (NOUN, rank withheld) + -nya
+unaspirated-stops-and-final-h	dahulu	unaspirated-stops-and-final-h.5	above	T	Pronunciation skill practice word with initial/final stop or h under study (pita, pahit, dahulu, murah, tegak, kain, kuning, basah)
+unaspirated-stops-and-final-h	murah	unaspirated-stops-and-final-h.6,unaspirated-stops-and-final-h.p2	above	T	Pronunciation skill practice word with initial/final stop or h under study (pita, pahit, dahulu, murah, tegak, kain, kuning, basah)
+unaspirated-stops-and-final-h	kampus	unaspirated-stops-and-final-h.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): Fixed: incidental word above the band replaced by an in-band word, kampus -> sekolah; lemma rank checked with lookup.py; tested blank kept [I]
+unaspirated-stops-and-final-h	tegak	unaspirated-stops-and-final-h.9	above	T	Pronunciation skill practice word with initial/final stop or h under study (pita, pahit, dahulu, murah, tegak, kain, kuning, basah)
+unaspirated-stops-and-final-h	kain	unaspirated-stops-and-final-h.10	above	T	Pronunciation skill practice word with initial/final stop or h under study (pita, pahit, dahulu, murah, tegak, kain, kuning, basah)
+unaspirated-stops-and-final-h	kuning	unaspirated-stops-and-final-h.p1	above	T	Pronunciation skill practice word with initial/final stop or h under study (pita, pahit, dahulu, murah, tegak, kain, kuning, basah)
+unaspirated-stops-and-final-h	harganya	unaspirated-stops-and-final-h.p2	unmatched	B	Contextual lemma and use [I]: harganya = harga (NOUN, rank withheld) + -nya
+unaspirated-stops-and-final-h	basah	unaspirated-stops-and-final-h.p3	above	T	Pronunciation skill practice word with initial/final stop or h under study (pita, pahit, dahulu, murah, tegak, kain, kuning, basah)
+men-prefix	dita	men-prefix.1,men-prefix.teaching.examples.1	unmatched	N	Personal or place name [I]
+men-prefix	rani	men-prefix.3,men-prefix.teaching.contrast.1	unmatched	N	Personal or place name [I]
+men-prefix	menyapu	men-prefix.3,men-prefix.p1,men-prefix.teaching.contrast.1	unmatched	T	Explicit teaching target of men-prefix (blank/note/description) [I]
+men-prefix	mengecat	men-prefix.7,men-prefix.p3	unmatched	T	Explicit teaching target of men-prefix (blank/note/description) [I]
+men-prefix	pagar	men-prefix.7,men-prefix.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): men-prefix.7, men-prefix.p3: pagar → rumah / pintu (fence not in lexicon)
+men-prefix	rina	men-prefix.9	unmatched	N	Personal or place name [I]
+men-prefix	memasak	men-prefix.10	unmatched	T	Explicit teaching target of men-prefix (blank/note/description) [I]
+men-prefix	ini	men-prefix.10	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+ber-prefix	bersepeda	ber-prefix.2,ber-prefix.p1,ber-prefix.teaching.examples.2	unmatched	T	Explicit teaching target of ber-prefix (blank/note/description) [I]
+ber-prefix	rina	ber-prefix.7,ber-prefix.p2	unmatched	N	Personal or place name [I]
+ber-prefix	berkacamata	ber-prefix.7,ber-prefix.p2	unmatched	T	Explicit teaching target of ber-prefix (blank/note/description) [I]
+ber-prefix	doni	ber-prefix.10	unmatched	N	Personal or place name [I]
+ber-prefix	mengejar	ber-prefix.10	mixed	B	kejar (VERB) rank withheld meN- form (reading VERB, in band)
+di-passive	dita	di-passive.1,di-passive.teaching.examples.1	unmatched	N	Personal or place name [I]
+di-passive	pesanan	di-passive.4,di-passive.p3	unmatched	B	pesan (NOUN/VERB order) … + -an, transparent noun for thing ordered [I]
+di-passive	ini	di-passive.6,di-passive.9	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+di-passive	dimasak	di-passive.6,di-passive.p2	unmatched	T	Explicit teaching target of di-passive (blank/note/description) [I]
+di-passive	ani	di-passive.p1	above	N	Personal or place name [I]
+di-passive	nasi	di-passive.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): di-passive.p2: nasi → ikan (nasi rank withheld)
+di-passive	rina	di-passive.p2	unmatched	N	Personal or place name [I]
+di-joined-or-apart	ini	di-joined-or-apart.1,di-joined-or-apart.5,di-joined-or-apart.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+di-joined-or-apart	peserta	di-joined-or-apart.3,di-joined-or-apart.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): di-joined-or-apart.3 + teaching.contrast.1: peserta → murid (rank withheld)
+di-joined-or-apart	jaketnya	di-joined-or-apart.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): di-joined-or-apart.4: jaketnya → tasnya (jaket not in lexicon)
+di-joined-or-apart	tertinggal	di-joined-or-apart.4	unmatched	B	ter- + tinggal (VERB) …, resultative [I]
+di-joined-or-apart	sayurnya	di-joined-or-apart.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): di-joined-or-apart.p1: sayurnya → ikannya (sayur rank withheld)
+suffix-kan	ambilkan	suffix-kan.1,suffix-kan.teaching.examples.1	unmatched	T	Explicit teaching target of suffix-kan (blank/note/description) [I]
+suffix-kan	nyalakan	suffix-kan.4,suffix-kan.p3	unmatched	T	Explicit teaching target of suffix-kan (blank/note/description) [I]
+suffix-kan	kipasnya	suffix-kan.4,suffix-kan.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): suffix-kan.4, p3: kipasnya → lampunya (kipas rank withheld)
+suffix-kan	menyiapkan	suffix-kan.5	unmatched	T	Explicit teaching target of suffix-kan (blank/note/description) [I]
+suffix-kan	belikan	suffix-kan.6	unmatched	T	Explicit teaching target of suffix-kan (blank/note/description) [I]
+suffix-kan	koper	suffix-kan.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): suffix-kan.8: koper → tas (rank withheld)
+suffix-kan	dita	suffix-kan.9	unmatched	N	Personal or place name [I]
+suffix-kan	mengeringkan	suffix-kan.9	unmatched	T	Explicit teaching target of suffix-kan (blank/note/description) [I]
+suffix-kan	panaskan	suffix-kan.10,suffix-kan.p2	unmatched	T	Explicit teaching target of suffix-kan (blank/note/description) [I]
+suffix-kan	sup	suffix-kan.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): suffix-kan.10, p2: sup → kopi (not in lexicon)
+suffix-kan	ini	suffix-kan.10	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+suffix-kan	dina	suffix-kan.p1	unmatched	N	Personal or place name [I]
+suffix-kan	rani	suffix-kan.p1	unmatched	N	Personal or place name [I]
+suffix-kan	supnya	suffix-kan.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): suffix-kan.p2: supnya → kopinya
+ter-prefix	kamarnya	ter-prefix.1,ter-prefix.teaching.examples.1	unmatched	B	kamar (NOUN) … + -nya
+ter-prefix	tertinggal	ter-prefix.2,ter-prefix.p3,ter-prefix.teaching.examples.2	unmatched	T	Explicit teaching target of ter-prefix (blank/note/description) [I]
+ter-prefix	ini	ter-prefix.4,ter-prefix.p2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+ter-prefix	terciprat	ter-prefix.7	unmatched	T	Explicit teaching target of ter-prefix (blank/note/description) [I]
+ter-prefix	peserta	ter-prefix.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): ter-prefix.8: peserta → murid
+ter-prefix	tulisannya	ter-prefix.9	unmatched	B	tulis (VERB) … + -an + -nya; tulisan is a regular result noun, listed as a form of tulis [I]
+ter-prefix	terbaca	ter-prefix.9	unmatched	T	Explicit teaching target of ter-prefix (blank/note/description) [I]
+ter-prefix	terpendek	ter-prefix.10	unmatched	T	Explicit teaching target of ter-prefix (blank/note/description) [I]
+belum-pernah-masih	bogor	belum-pernah-masih.2,belum-pernah-masih.teaching.examples.2	above	N	Personal or place name [I]
+belum-pernah-masih	sepatunya	belum-pernah-masih.6	unmatched	B	sepatu (NOUN) … + -nya
+belum-pernah-masih	ini	belum-pernah-masih.7	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+yang-relative-clauses	rani	yang-relative-clauses.3,yang-relative-clauses.teaching.contrast.1	unmatched	N	Personal or place name [I]
+yang-relative-clauses	ini	yang-relative-clauses.5,yang-relative-clauses.p2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+yang-relative-clauses	dita	yang-relative-clauses.7	unmatched	N	Personal or place name [I]
+yang-relative-clauses	menelepon	yang-relative-clauses.10	unmatched	B	meN- + telepon (VERB), rank withheld [I]
+yang-relative-clauses	dina	yang-relative-clauses.p1	unmatched	N	Personal or place name [I]
+comparatives	ini	comparatives.1,comparatives.teaching.contrast.1,comparatives.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+comparatives	koper	comparatives.1,comparatives.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): comparatives.1 + teaching.examples.1: koper → kotak (rank withheld)
+comparatives	sari	comparatives.2,comparatives.teaching.examples.2	above	N	Personal or place name [I]
+comparatives	dita	comparatives.2,comparatives.teaching.examples.2	unmatched	N	Personal or place name [I]
+comparatives	setinggi	comparatives.10	above	T	Explicit teaching target of comparatives (blank/note/description) [I]
+conjunctions-and-sequence	capek	conjunctions-and-sequence.3,conjunctions-and-sequence.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): conjunctions-and-sequence.3 + contrast.1: capek → sakit
+conjunctions-and-sequence	nggak	conjunctions-and-sequence.6	unmatched	B	colloquial nggak = tidak (rank withheld), taught in A1 negation-tidak-nggak-bukan [I]
+conjunctions-and-sequence	soalnya	conjunctions-and-sequence.6	unmatched	T	Explicit teaching target of conjunctions-and-sequence (blank/note/description) [I]
+conjunctions-and-sequence	ia	conjunctions-and-sequence.9	mixed	B	ia is the written variant of dia (PRON), lemma dia rank withheld [I]
+kalau-and-waktu	ini	kalau-and-waktu.1,kalau-and-waktu.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+kalau-and-waktu	menelepon	kalau-and-waktu.2,kalau-and-waktu.p2,kalau-and-waktu.teaching.examples.2	unmatched	B	meN- + telepon (VERB), rank withheld [I]
+kalau-and-waktu	tersedia	kalau-and-waktu.3,kalau-and-waktu.p3,kalau-and-waktu.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): kalau-and-waktu.3, p3, contrast.1: tersedia → kosong
+kalau-and-waktu	pas	kalau-and-waktu.5	above	T	Explicit teaching target of kalau-and-waktu (blank/note/description) [I]
+kalau-and-waktu	busnya	kalau-and-waktu.5	unmatched	B	bus (NOUN) … + -nya
+kalau-and-waktu	bantuan	kalau-and-waktu.6	mixed	B	bantu (VERB) … + -an, transparent [I]
+kalau-and-waktu	ayo	kalau-and-waktu.8	unmatched	B	ayo is a target of A1 imperatives-and-ayo; not in lexicon [I]
+kalau-and-waktu	mampir	kalau-and-waktu.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): kalau-and-waktu.8: ayo mampir → ayo datang ke rumah
+kalau-and-waktu	tersenyum	kalau-and-waktu.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): kalau-and-waktu.9: tersenyum → senang
+nya-functions	rini	nya-functions.1,nya-functions.teaching.examples.1	unmatched	N	Personal or place name [I]
+nya-functions	membacanya	nya-functions.1,nya-functions.p1,nya-functions.teaching.examples.1	unmatched	B	meN- + baca (VERB) … + -nya
+nya-functions	adi	nya-functions.2,nya-functions.p3,nya-functions.teaching.examples.2	above	N	Personal or place name [I]
+nya-functions	sepedanya	nya-functions.2,nya-functions.p3,nya-functions.teaching.examples.2	unmatched	B	sepeda (NOUN) … + -nya
+nya-functions	pintunya	nya-functions.3,nya-functions.teaching.contrast.1	unmatched	B	pintu (NOUN) … + -nya
+nya-functions	katanya	nya-functions.4	unmatched	T	Explicit teaching target of nya-functions (blank/note/description) [I]
+nya-functions	kuenya	nya-functions.6	unmatched	B	kue (NOUN) … + -nya
+nya-functions	ini	nya-functions.7	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+nya-functions	menyimpannya	nya-functions.7	unmatched	B	meN- + simpan (VERB) … + -nya
+nya-functions	budi	nya-functions.8	above	N	Personal or place name [I]
+nya-functions	tangannya	nya-functions.8	unmatched	B	tangan (NOUN) … + -nya
+nya-functions	kayaknya	nya-functions.9	unmatched	T	Explicit teaching target of nya-functions (blank/note/description) [I]
+nya-functions	warnanya	nya-functions.10	unmatched	B	warna (NOUN) … + -nya
+nya-functions	lelah	nya-functions.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): nya-functions.p2: lelah → sakit
+doubling-for-meaning	pelan-pelan	doubling-for-meaning.1,doubling-for-meaning.p3,doubling-for-meaning.teaching.examples.1	unmatched	T	Explicit teaching target of doubling-for-meaning (blank/note/description) [I]
+doubling-for-meaning	ini	doubling-for-meaning.2,doubling-for-meaning.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+doubling-for-meaning	kupu-kupu	doubling-for-meaning.4,doubling-for-meaning.p1	above	T	Explicit teaching target of doubling-for-meaning (blank/note/description) [I]
+doubling-for-meaning	hinggap	doubling-for-meaning.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): doubling-for-meaning.4: hinggap di daun → terbang di taman
+doubling-for-meaning	daun	doubling-for-meaning.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): doubling-for-meaning.4: same rewrite removes daun (rank withheld)
+doubling-for-meaning	tiba-tiba	doubling-for-meaning.5	mixed	T	Explicit teaching target of doubling-for-meaning (blank/note/description) [I]
+doubling-for-meaning	laba-laba	doubling-for-meaning.7	unmatched	T	Explicit teaching target of doubling-for-meaning (blank/note/description) [I]
+doubling-for-meaning	jelaskan	doubling-for-meaning.8	unmatched	B	jelas (ADJ) … + -kan
+doubling-for-meaning	baik-baik	doubling-for-meaning.8	unmatched	T	Explicit teaching target of doubling-for-meaning (blank/note/description) [I]
+juga-and-pun	tulislah	juga-and-pun.6	unmatched	B	tulis (VERB) … + imperative -lah [I]
+juga-and-pun	alamatnya	juga-and-pun.6	unmatched	B	alamat (NOUN) … + -nya
+juga-and-pun	jawa	juga-and-pun.7	above	N	Personal or place name [I]
+juga-and-pun	maupun	juga-and-pun.8	above	T	Explicit teaching target of juga-and-pun (blank/note/description) [I]
+juga-and-pun	lelah	juga-and-pun.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): juga-and-pun.p2: Walaupun lelah, ia tersenyum → Walaupun sakit, ia tetap datang
+juga-and-pun	ia	juga-and-pun.p2	mixed	B	ia is the written variant of dia (PRON), lemma dia rank withheld [I]
+juga-and-pun	tersenyum	juga-and-pun.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): juga-and-pun.p2: same rewrite removes tersenyum
+purpose-untuk-and-biar	beras	purpose-untuk-and-biar.1,purpose-untuk-and-biar.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): purpose-untuk-and-biar.1 + examples.1: beras → ikan
+purpose-untuk-and-biar	ini	purpose-untuk-and-biar.2,purpose-untuk-and-biar.p1,purpose-untuk-and-biar.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+purpose-untuk-and-biar	rina	purpose-untuk-and-biar.2,purpose-untuk-and-biar.teaching.examples.2	unmatched	N	Personal or place name [I]
+purpose-untuk-and-biar	ulangi	purpose-untuk-and-biar.4	unmatched	B	ulang (NOUN/VERB) … + -i [I]
+purpose-untuk-and-biar	peserta	purpose-untuk-and-biar.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): purpose-untuk-and-biar.5: peserta → murid
+purpose-untuk-and-biar	payung	purpose-untuk-and-biar.7	unmatched	B	payung taught in A1 weather-vocab; not in lexicon [I]
+purpose-untuk-and-biar	kehujanan	purpose-untuk-and-biar.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): purpose-untuk-and-biar.7: tidak kehujanan → tidak basah (basah …)
+purpose-untuk-and-biar	besar-besar	purpose-untuk-and-biar.10	unmatched	B	besar (ADJ) … reduplicated for manner, taught in doubling-for-meaning [I]
+purpose-untuk-and-biar	pesannya	purpose-untuk-and-biar.10	unmatched	B	pesan (NOUN) … + -nya
+purpose-untuk-and-biar	rudi	purpose-untuk-and-biar.p1	above	N	Personal or place name [I]
+purpose-untuk-and-biar	pelan	purpose-untuk-and-biar.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): purpose-untuk-and-biar.p2: Bicara pelan → Bicara lebih jelas
+pe-and-an-nouns	solo	pe-and-an-nouns.1,pe-and-an-nouns.teaching.examples.1	above	N	Personal or place name [I]
+pe-and-an-nouns	bacaan	pe-and-an-nouns.3,pe-and-an-nouns.teaching.contrast.1	unmatched	T	Explicit teaching target of pe-and-an-nouns (blank/note/description) [I]
+pe-and-an-nouns	masakan	pe-and-an-nouns.5	mixed	T	Explicit teaching target of pe-and-an-nouns (blank/note/description) [I]
+pe-and-an-nouns	pembeli	pe-and-an-nouns.6	unmatched	T	Explicit teaching target of pe-and-an-nouns (blank/note/description) [I]
+pe-and-an-nouns	kembalian	pe-and-an-nouns.6	unmatched	B	kembali (VERB) 72 + -an, established noun for change [I]
+pe-and-an-nouns	penghapus	pe-and-an-nouns.7,pe-and-an-nouns.p3	unmatched	T	Explicit teaching target of pe-and-an-nouns (blank/note/description) [I]
+pe-and-an-nouns	pensil	pe-and-an-nouns.7,pe-and-an-nouns.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): pe-and-an-nouns.7, p3: pensil → papan tulis (papan …, tulis …)
+pe-and-an-nouns	kulkas	pe-and-an-nouns.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): pe-and-an-nouns.8: kulkas → dapur
+pe-and-an-nouns	rini	pe-and-an-nouns.10,pe-and-an-nouns.9	unmatched	N	Personal or place name [I]
+pe-and-an-nouns	lukisan	pe-and-an-nouns.10,pe-and-an-nouns.p2	mixed	T	Explicit teaching target of pe-and-an-nouns (blank/note/description) [I]
+pe-and-an-nouns	penulisnya	pe-and-an-nouns.p1	unmatched	T	Explicit teaching target of pe-and-an-nouns (blank/note/description) [I]
+nasal-prefix-colloquial	nulis	nasal-prefix-colloquial.1,nasal-prefix-colloquial.teaching.examples.1	unmatched	T	Explicit teaching target of nasal-prefix-colloquial (blank/note/description) [I]
+nasal-prefix-colloquial	rina	nasal-prefix-colloquial.2,nasal-prefix-colloquial.p3,nasal-prefix-colloquial.teaching.examples.2	unmatched	N	Personal or place name [I]
+nasal-prefix-colloquial	nyari	nasal-prefix-colloquial.2,nasal-prefix-colloquial.p3,nasal-prefix-colloquial.teaching.examples.2	unmatched	T	Explicit teaching target of nasal-prefix-colloquial (blank/note/description) [I]
+nasal-prefix-colloquial	motornya	nasal-prefix-colloquial.2,nasal-prefix-colloquial.p3,nasal-prefix-colloquial.teaching.examples.2	unmatched	B	motor (NOUN) … + -nya
+nasal-prefix-colloquial	udah	nasal-prefix-colloquial.3,nasal-prefix-colloquial.teaching.contrast.1	unmatched	B	colloquial udah = sudah (AUX rank withheld), taught in A1 time-words-not-tense and formal-and-colloquial-pairs [I]
+nasal-prefix-colloquial	ngirim	nasal-prefix-colloquial.3,nasal-prefix-colloquial.teaching.contrast.1	unmatched	T	Explicit teaching target of nasal-prefix-colloquial (blank/note/description) [I]
+nasal-prefix-colloquial	fotonya	nasal-prefix-colloquial.3,nasal-prefix-colloquial.teaching.contrast.1	unmatched	B	foto (NOUN) … + -nya
+nasal-prefix-colloquial	ngobrol	nasal-prefix-colloquial.4	unmatched	T	Explicit teaching target of nasal-prefix-colloquial (blank/note/description) [I]
+nasal-prefix-colloquial	nyapu	nasal-prefix-colloquial.5	unmatched	T	Explicit teaching target of nasal-prefix-colloquial (blank/note/description) [I]
+nasal-prefix-colloquial	rani	nasal-prefix-colloquial.6	unmatched	N	Personal or place name [I]
+nasal-prefix-colloquial	nonton	nasal-prefix-colloquial.7	unmatched	T	Explicit teaching target of nasal-prefix-colloquial (blank/note/description) [I]
+nasal-prefix-colloquial	lengkapnya	nasal-prefix-colloquial.8	unmatched	B	lengkap (ADJ) … + -nya
+nasal-prefix-colloquial	ngambil	nasal-prefix-colloquial.10	unmatched	T	Explicit teaching target of nasal-prefix-colloquial (blank/note/description) [I]
+nasal-prefix-colloquial	payung	nasal-prefix-colloquial.10	unmatched	B	payung taught in A1 weather-vocab; not in lexicon [I]
+shopping-money-vocab	ini	shopping-money-vocab.1,shopping-money-vocab.4,shopping-money-vocab.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+shopping-money-vocab	diskon	shopping-money-vocab.1,shopping-money-vocab.p1,shopping-money-vocab.teaching.examples.1	unmatched	T	Explicit teaching target of shopping-money-vocab (blank/note/description) [I]
+shopping-money-vocab	tunai	shopping-money-vocab.2,shopping-money-vocab.teaching.examples.2	above	T	Explicit teaching target of shopping-money-vocab (blank/note/description) [I]
+shopping-money-vocab	struk	shopping-money-vocab.3,shopping-money-vocab.teaching.contrast.1	unmatched	T	Explicit teaching target of shopping-money-vocab (blank/note/description) [I]
+shopping-money-vocab	belanja	shopping-money-vocab.3,shopping-money-vocab.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): shopping-money-vocab.3 + contrast.1: struk belanja → struk
+shopping-money-vocab	pindai	shopping-money-vocab.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): shopping-money-vocab.4: pindai → gunakan (guna …)
+shopping-money-vocab	qr	shopping-money-vocab.4	unmatched	T	Explicit teaching target of shopping-money-vocab (blank/note/description) [I]
+shopping-money-vocab	saldo	shopping-money-vocab.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): shopping-money-vocab.5: Saldo → Uang di (uang …)
+shopping-money-vocab	dompet	shopping-money-vocab.5	above	T	Explicit teaching target of shopping-money-vocab (blank/note/description) [I]
+shopping-money-vocab	digital	shopping-money-vocab.5	above	T	Explicit teaching target of shopping-money-vocab (blank/note/description) [I]
+shopping-money-vocab	cek	shopping-money-vocab.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): shopping-money-vocab.6: cek → periksa
+shopping-money-vocab	celananya	shopping-money-vocab.7	unmatched	B	celana (clothing item of A1 clothing-vocab) + -nya [I]
+shopping-money-vocab	kekecilan	shopping-money-vocab.8,shopping-money-vocab.p2	unmatched	T	Explicit teaching target of shopping-money-vocab (blank/note/description) [I]
+shopping-money-vocab	kemahalan	shopping-money-vocab.9	unmatched	T	Explicit teaching target of shopping-money-vocab (blank/note/description) [I]
+shopping-money-vocab	kembalian	shopping-money-vocab.10,shopping-money-vocab.p3	unmatched	T	Explicit teaching target of shopping-money-vocab (blank/note/description) [I]
+travel-transport-vocab	peron	travel-transport-vocab.1,travel-transport-vocab.p2,travel-transport-vocab.teaching.examples.1	unmatched	T	Explicit teaching target of travel-transport-vocab (blank/note/description) [I]
+travel-transport-vocab	ojek	travel-transport-vocab.2,travel-transport-vocab.p1,travel-transport-vocab.teaching.examples.2	unmatched	T	Explicit teaching target of travel-transport-vocab (blank/note/description) [I]
+travel-transport-vocab	aplikasi	travel-transport-vocab.2,travel-transport-vocab.p1,travel-transport-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): travel-transport-vocab.2, p1, examples.2: aplikasi → telepon
+travel-transport-vocab	ini	travel-transport-vocab.3,travel-transport-vocab.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+travel-transport-vocab	antarkota	travel-transport-vocab.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): travel-transport-vocab.4: antarkota → ini
+travel-transport-vocab	terminal	travel-transport-vocab.4	above	T	Explicit teaching target of travel-transport-vocab (blank/note/description) [I]
+travel-transport-vocab	menyeberang	travel-transport-vocab.5	unmatched	B	meN- + seberang (ADP) … [I]
+travel-transport-vocab	feri	travel-transport-vocab.5	unmatched	T	Explicit teaching target of travel-transport-vocab (blank/note/description) [I]
+travel-transport-vocab	pengemudi	travel-transport-vocab.7,travel-transport-vocab.p3	unmatched	B	pe- + kemudi (VERB) …, transparent agent noun [I]
+travel-transport-vocab	jemput	travel-transport-vocab.7,travel-transport-vocab.p3	above	T	Explicit teaching target of travel-transport-vocab (blank/note/description) [I]
+travel-transport-vocab	kedatangan	travel-transport-vocab.9	mixed	T	Explicit teaching target of travel-transport-vocab (blank/note/description) [I]
+travel-transport-vocab	halte	travel-transport-vocab.10	above	T	Explicit teaching target of travel-transport-vocab (blank/note/description) [I]
+health-vocab	kemarin	health-vocab.1,health-vocab.p1,health-vocab.teaching.examples.1	unmatched	B	kemarin not in lexicon but taught as a target in A1 time-words-not-tense and A2 telling-what-you-did [I]
+health-vocab	demam	health-vocab.2,health-vocab.teaching.examples.2	above	T	Explicit teaching target of health-vocab (blank/note/description) [I]
+health-vocab	ini	health-vocab.10,health-vocab.2,health-vocab.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+health-vocab	batuk	health-vocab.3,health-vocab.teaching.contrast.1	unmatched	T	Explicit teaching target of health-vocab (blank/note/description) [I]
+health-vocab	tenggorokan	health-vocab.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): health-vocab.4: Tenggorokan saya sakit kalau menelan → Perut saya sakit kalau makan
+health-vocab	menelan	health-vocab.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): health-vocab.4: same rewrite removes menelan
+health-vocab	berobat	health-vocab.5	unmatched	B	ber- + obat (NOUN) …, established verb [I]
+health-vocab	puskesmas	health-vocab.5	unmatched	T	Explicit teaching target of health-vocab (blank/note/description) [I]
+health-vocab	apotek	health-vocab.6,health-vocab.p2	unmatched	T	Explicit teaching target of health-vocab (blank/note/description) [I]
+health-vocab	klinik	health-vocab.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): health-vocab.6: dekat klinik → dekat rumah
+health-vocab	label	health-vocab.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): health-vocab.8: pada label → di sini
+health-vocab	mual	health-vocab.9	unmatched	T	Explicit teaching target of health-vocab (blank/note/description) [I]
+health-vocab	obatnya	health-vocab.p2	unmatched	B	obat (NOUN) … + -nya
+daily-routine-vocab	sarapan	daily-routine-vocab.2,daily-routine-vocab.teaching.contrast.1,daily-routine-vocab.teaching.examples.2	unmatched	T	Explicit teaching target of daily-routine-vocab (blank/note/description) [I]
+daily-routine-vocab	berolahraga	daily-routine-vocab.6	unmatched	T	Explicit teaching target of daily-routine-vocab (blank/note/description) [I]
+daily-routine-vocab	pagi-pagi	daily-routine-vocab.p3	unmatched	B	pagi (NOUN) … reduplicated for manner, taught in doubling-for-meaning [I]
+leisure-sports-vocab	dina	leisure-sports-vocab.1,leisure-sports-vocab.p1,leisure-sports-vocab.teaching.examples.1	unmatched	N	Personal or place name [I]
+leisure-sports-vocab	tangkis	leisure-sports-vocab.1,leisure-sports-vocab.p1,leisure-sports-vocab.teaching.examples.1	unmatched	T	Explicit teaching target of leisure-sports-vocab (blank/note/description) [I]
+leisure-sports-vocab	sepak	leisure-sports-vocab.2,leisure-sports-vocab.p2,leisure-sports-vocab.teaching.examples.2	above	T	Explicit teaching target of leisure-sports-vocab (blank/note/description) [I]
+leisure-sports-vocab	nongkrong	leisure-sports-vocab.4,leisure-sports-vocab.p3	unmatched	T	Explicit teaching target of leisure-sports-vocab (blank/note/description) [I]
+leisure-sports-vocab	warung	leisure-sports-vocab.4,leisure-sports-vocab.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): leisure-sports-vocab.4, p3: warung → taman
+leisure-sports-vocab	mendaki	leisure-sports-vocab.5	unmatched	T	Explicit teaching target of leisure-sports-vocab (blank/note/description) [I]
+leisure-sports-vocab	bersepeda	leisure-sports-vocab.7	unmatched	T	Explicit teaching target of leisure-sports-vocab (blank/note/description) [I]
+leisure-sports-vocab	rudi	leisure-sports-vocab.8	above	N	Personal or place name [I]
+leisure-sports-vocab	gitar	leisure-sports-vocab.8	above	T	Explicit teaching target of leisure-sports-vocab (blank/note/description) [I]
+leisure-sports-vocab	sepulang	leisure-sports-vocab.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): leisure-sports-vocab.8: sepulang sekolah → setelah pulang sekolah
+leisure-sports-vocab	catur	leisure-sports-vocab.9	above	T	Explicit teaching target of leisure-sports-vocab (blank/note/description) [I]
+leisure-sports-vocab	nonton	leisure-sports-vocab.10,leisure-sports-vocab.p2	unmatched	T	Explicit teaching target of leisure-sports-vocab (blank/note/description) [I]
+leisure-sports-vocab	ini	leisure-sports-vocab.p2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+describing-people	berkacamata	describing-people.1,describing-people.7,describing-people.teaching.examples.1	unmatched	T	Explicit teaching target of describing-people (blank/note/description) [I]
+describing-people	rudi	describing-people.2,describing-people.teaching.examples.2	above	N	Personal or place name [I]
+describing-people	kakaknya	describing-people.2,describing-people.teaching.examples.2	unmatched	B	kakak (NOUN) … + -nya
+describing-people	ia	describing-people.6	mixed	B	ia is the written variant of dia (PRON), lemma dia rank withheld [I]
+describing-people	rina	describing-people.7,describing-people.p3	unmatched	N	Personal or place name [I]
+describing-people	pendiam	describing-people.8	unmatched	T	Explicit teaching target of describing-people (blank/note/description) [I]
+describing-people	rajin	describing-people.10	above	T	Explicit teaching target of describing-people (blank/note/description) [I]
+describing-people	dita	describing-people.p1	unmatched	N	Personal or place name [I]
+feelings-vocab	temannya	feelings-vocab.2,feelings-vocab.teaching.examples.2	unmatched	B	teman (NOUN) … + -nya
+feelings-vocab	rina	feelings-vocab.5	unmatched	N	Personal or place name [I]
+feelings-vocab	kesel	feelings-vocab.6	unmatched	T	Explicit teaching target of feelings-vocab (blank/note/description) [I]
+feelings-vocab	lega	feelings-vocab.8,feelings-vocab.p3	unmatched	T	Explicit teaching target of feelings-vocab (blank/note/description) [I]
+feelings-vocab	bangga	feelings-vocab.9	above	T	Explicit teaching target of feelings-vocab (blank/note/description) [I]
+feelings-vocab	ini	feelings-vocab.9	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+feelings-vocab	kesal	feelings-vocab.p2	above	T	Explicit teaching target of feelings-vocab (blank/note/description) [I]
+nature-and-animals-vocab	berapi	nature-and-animals-vocab.3,nature-and-animals-vocab.p1,nature-and-animals-vocab.teaching.contrast.1	mixed	T	Explicit teaching target of nature-and-animals-vocab (blank/note/description) [I]
+nature-and-animals-vocab	kupu-kupu	nature-and-animals-vocab.5	above	T	Explicit teaching target of nature-and-animals-vocab (blank/note/description) [I]
+nature-and-animals-vocab	kura-kura	nature-and-animals-vocab.6,nature-and-animals-vocab.p2	unmatched	T	Explicit teaching target of nature-and-animals-vocab (blank/note/description) [I]
+nature-and-animals-vocab	tanaman	nature-and-animals-vocab.10	mixed	T	Explicit teaching target of nature-and-animals-vocab (blank/note/description) [I]
+two-e-sounds	teras	two-e-sounds.1,two-e-sounds.teaching.examples.1,two-e-sounds.teaching.examples.2	above	T	Explicit teaching target of two-e-sounds (blank/note/description) [I]
+two-e-sounds	ia	two-e-sounds.2,two-e-sounds.teaching.examples.2	mixed	B	ia is the written variant of dia (PRON), lemma dia rank withheld [I]
+two-e-sounds	rani	two-e-sounds.3,two-e-sounds.8,two-e-sounds.teaching.contrast.1	unmatched	N	Personal or place name [I]
+two-e-sounds	sup	two-e-sounds.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): two-e-sounds.6: sup → makanan
+two-e-sounds	ini	two-e-sounds.6	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+two-e-sounds	mengupas	two-e-sounds.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): two-e-sounds.8: mengupas nanas → membaca buku
+two-e-sounds	nanas	two-e-sounds.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): two-e-sounds.8: same rewrite removes nanas
+two-e-sounds	sate	two-e-sounds.10	above	T	Explicit teaching target of two-e-sounds (blank/note/description) [I]
+diphthongs-ai-au-ei-oi	survei	diphthongs-ai-au-ei-oi.3,diphthongs-ai-au-ei-oi.p2,diphthongs-ai-au-ei-oi.teaching.contrast.1	above	T	Explicit teaching target of diphthongs-ai-au-ei-oi (blank/note/description) [I]
+diphthongs-ai-au-ei-oi	amboi	diphthongs-ai-au-ei-oi.4	unmatched	T	Explicit teaching target of diphthongs-ai-au-ei-oi (blank/note/description) [I]
+diphthongs-ai-au-ei-oi	katanya	diphthongs-ai-au-ei-oi.4	unmatched	B	kata (VERB/NOUN) 47 + -nya, fixed expression [I]
+diphthongs-ai-au-ei-oi	pake	diphthongs-ai-au-ei-oi.5	unmatched	T	Explicit teaching target of diphthongs-ai-au-ei-oi (blank/note/description) [I]
+diphthongs-ai-au-ei-oi	jaket	diphthongs-ai-au-ei-oi.5,diphthongs-ai-au-ei-oi.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): diphthongs-ai-au-ei-oi.5, p1: jaket → topi
+diphthongs-ai-au-ei-oi	mampir	diphthongs-ai-au-ei-oi.7,diphthongs-ai-au-ei-oi.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): diphthongs-ai-au-ei-oi.7, p3: mampir → datang
+diphthongs-ai-au-ei-oi	tasnya	diphthongs-ai-au-ei-oi.10	unmatched	B	tas (NOUN) … + -nya
+loanword-sounds	vitamin	loanword-sounds.3,loanword-sounds.teaching.contrast.1	above	T	Explicit teaching target of loanword-sounds (blank/note/description) [I]
+loanword-sounds	rapatnya	loanword-sounds.4	unmatched	B	rapat (NOUN) … + -nya
+loanword-sounds	visa	loanword-sounds.5	unmatched	T	Explicit teaching target of loanword-sounds (blank/note/description) [I]
+loanword-sounds	festival	loanword-sounds.6	above	T	Explicit teaching target of loanword-sounds (blank/note/description) [I]
+loanword-sounds	rani	loanword-sounds.8	unmatched	N	Personal or place name [I]
+loanword-sounds	stres	loanword-sounds.8	above	T	Explicit teaching target of loanword-sounds (blank/note/description) [I]
+loanword-sounds	ujian	loanword-sounds.8	mixed	B	uji (NOUN) … + -an [I]
+loanword-sounds	klinik	loanword-sounds.9,loanword-sounds.p2	unmatched	T	Explicit teaching target of loanword-sounds (blank/note/description) [I]
+everyday-connectors	busnya	everyday-connectors.3,everyday-connectors.4,everyday-connectors.teaching.contrast.1	unmatched	B	bus (NOUN) … + -nya
+everyday-connectors	kopinya	everyday-connectors.7	unmatched	B	kopi (NOUN) … + -nya
+everyday-connectors	dompetnya	everyday-connectors.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): everyday-connectors.8: dompetnya → tasnya (dompet rank withheld)
+everyday-connectors	tertinggal	everyday-connectors.8	unmatched	B	ter- + tinggal (VERB) …, resultative [I]
+invitations-and-arrangements	yuk	invitations-and-arrangements.1,invitations-and-arrangements.teaching.examples.1	unmatched	T	Explicit teaching target of invitations-and-arrangements (blank/note/description) [I]
+invitations-and-arrangements	bareng	invitations-and-arrangements.1,invitations-and-arrangements.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): invitations-and-arrangements.1 + examples.1: bareng → bersama
+invitations-and-arrangements	ayo	invitations-and-arrangements.2,invitations-and-arrangements.teaching.examples.2	unmatched	T	Explicit teaching target of invitations-and-arrangements (blank/note/description) [I]
+invitations-and-arrangements	ketemu	invitations-and-arrangements.10,invitations-and-arrangements.3,invitations-and-arrangements.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): invitations-and-arrangements.3, .10, contrast.1: ketemu → bertemu (temu 61)
+invitations-and-arrangements	ini	invitations-and-arrangements.4,invitations-and-arrangements.5	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+invitations-and-arrangements	nggak	invitations-and-arrangements.4,invitations-and-arrangements.p2	unmatched	B	colloquial nggak = tidak (rank withheld), taught in A1 negation-tidak-nggak-bukan [I]
+invitations-and-arrangements	menjemput	invitations-and-arrangements.5	unmatched	T	Explicit teaching target of invitations-and-arrangements (blank/note/description) [I]
+invitations-and-arrangements	bioskop	invitations-and-arrangements.7,invitations-and-arrangements.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): invitations-and-arrangements.7 (+blank), p3: depan bioskop → depan sekolah
+invitations-and-arrangements	cek	invitations-and-arrangements.8,invitations-and-arrangements.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): invitations-and-arrangements.8, p1: cek → lihat
+online-transactions	keranjang	online-transactions.1,online-transactions.teaching.examples.1	unmatched	T	Explicit teaching target of online-transactions (blank/note/description) [I]
+online-transactions	pengiriman	online-transactions.2,online-transactions.9,online-transactions.teaching.examples.2	unmatched	T	Explicit teaching target of online-transactions (blank/note/description) [I]
+online-transactions	statusnya	online-transactions.3,online-transactions.teaching.contrast.1	unmatched	B	status (NOUN) … + -nya
+online-transactions	pesanan	online-transactions.5,online-transactions.8	unmatched	T	Explicit teaching target of online-transactions (blank/note/description) [I]
+online-transactions	email	online-transactions.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): online-transactions.5: lewat email → lewat telepon
+online-transactions	pesanannya	online-transactions.7	unmatched	B	pesan … + -an + -nya (thing ordered) [I]
+online-transactions	aplikasi	online-transactions.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): online-transactions.10: Aplikasi → Toko
+online-transactions	konfirmasi	online-transactions.10	above	T	Explicit teaching target of online-transactions (blank/note/description) [I]
+relaying-the-main-point	katanya	relaying-the-main-point.2,relaying-the-main-point.teaching.examples.2	unmatched	T	Explicit teaching target of relaying-the-main-point (blank/note/description) [I]
+relaying-the-main-point	ini	relaying-the-main-point.2,relaying-the-main-point.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+relaying-the-main-point	antre	relaying-the-main-point.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): relaying-the-main-point.6 (+blank): antre → menunggu
+relaying-the-main-point	pesannya	relaying-the-main-point.7	unmatched	B	pesan (NOUN) … + -nya
+relaying-the-main-point	rani	relaying-the-main-point.7	unmatched	N	Personal or place name [I]
+relaying-the-main-point	botol	relaying-the-main-point.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): relaying-the-main-point.9 (+blank): botol → tas
+relaying-the-main-point	kursus	relaying-the-main-point.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): relaying-the-main-point.p1: Kursus → Kelas
+group-task-language	ini	group-task-language.1,group-task-language.p1,group-task-language.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+group-task-language	ayo	group-task-language.2,group-task-language.teaching.examples.2	unmatched	T	Explicit teaching target of group-task-language (blank/note/description) [I]
+group-task-language	petunjuknya	group-task-language.4	unmatched	B	petunjuk (NOUN) … + -nya
+group-task-language	tambahkan	group-task-language.7	unmatched	B	tambah (VERB) … + -kan
+group-task-language	teks	group-task-language.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): group-task-language.9 (+blank): teks → cerita
+group-task-language	hasilnya	group-task-language.10	unmatched	B	hasil (NOUN) … + -nya
+telling-what-you-did	kemarin	telling-what-you-did.1,telling-what-you-did.p1,telling-what-you-did.teaching.examples.1	unmatched	T	Explicit teaching target of telling-what-you-did (blank/note/description) [I]
+telling-what-you-did	bekal	telling-what-you-did.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): telling-what-you-did.4: membuka bekal → makan siang
+telling-what-you-did	udah	telling-what-you-did.6	unmatched	T	Explicit teaching target of telling-what-you-did (blank/note/description) [I]
+telling-what-you-did	dita	telling-what-you-did.8	unmatched	N	Personal or place name [I]
+telling-what-you-did	neneknya	telling-what-you-did.10	unmatched	B	nenek (NOUN) … + -nya
+polite-requests	bukakan	polite-requests.1,polite-requests.teaching.examples.1	unmatched	T	Explicit teaching target of polite-requests (blank/note/description) [I]
+polite-requests	ini	polite-requests.1,polite-requests.5,polite-requests.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+polite-requests	pena	polite-requests.2,polite-requests.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): polite-requests.2 + examples.2: pena → buku
+polite-requests	nggak	polite-requests.4	unmatched	B	colloquial nggak = tidak (rank withheld), taught in A1 negation-tidak-nggak-bukan [I]
+polite-requests	bagian	polite-requests.5	mixed	B	bagi (NOUN) … + -an, reading bagi/NOUN in band [I]
+polite-requests	formulirnya	polite-requests.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): polite-requests.6: Formulirnya → Suratnya (surat …)
+informal-messages	udh	informal-messages.1,informal-messages.teaching.examples.1	unmatched	T	Explicit teaching target of informal-messages (blank/note/description) [I]
+informal-messages	dgn	informal-messages.3,informal-messages.teaching.contrast.1	unmatched	T	Explicit teaching target of informal-messages (blank/note/description) [I]
+informal-messages	rani	informal-messages.3,informal-messages.p2,informal-messages.teaching.contrast.1	unmatched	N	Personal or place name [I]
+informal-messages	bgt	informal-messages.4	unmatched	T	Explicit teaching target of informal-messages (blank/note/description) [I]
+informal-messages	fotonya	informal-messages.4	unmatched	B	foto (NOUN) … + -nya
+informal-messages	gak	informal-messages.5,informal-messages.p3	unmatched	T	Explicit teaching target of informal-messages (blank/note/description) [I]
+informal-messages	ini	informal-messages.5,informal-messages.p3	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+informal-messages	wkwk	informal-messages.6	unmatched	T	Explicit teaching target of informal-messages (blank/note/description) [I]
+informal-messages	ceritanya	informal-messages.6	unmatched	B	cerita (NOUN) … + -nya
+informal-messages	link	informal-messages.7	above	T	Explicit teaching target of informal-messages (blank/note/description) [I]
+informal-messages	acaranya	informal-messages.7	unmatched	B	acara (NOUN) … + -nya
+informal-messages	halte	informal-messages.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): informal-messages.9: halte → rumah
+everyday-religious-formulas	insyaallah	everyday-religious-formulas.1,everyday-religious-formulas.p1,everyday-religious-formulas.teaching.examples.1	unmatched	T	Explicit teaching target of everyday-religious-formulas (blank/note/description) [I]
+everyday-religious-formulas	rani	everyday-religious-formulas.1,everyday-religious-formulas.teaching.examples.1	unmatched	N	Personal or place name [I]
+everyday-religious-formulas	alhamdulillah	everyday-religious-formulas.2,everyday-religious-formulas.p3,everyday-religious-formulas.teaching.examples.2	unmatched	T	Explicit teaching target of everyday-religious-formulas (blank/note/description) [I]
+everyday-religious-formulas	ia	everyday-religious-formulas.3,everyday-religious-formulas.teaching.contrast.1	mixed	B	ia is the written variant of dia (PRON), lemma dia rank withheld [I]
+everyday-religious-formulas	menyapa	everyday-religious-formulas.3,everyday-religious-formulas.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): everyday-religious-formulas.3 + contrast.1: menyapa → berkata
+everyday-religious-formulas	assalamualaikum	everyday-religious-formulas.3,everyday-religious-formulas.teaching.contrast.1	unmatched	T	Explicit teaching target of everyday-religious-formulas (blank/note/description) [I]
+everyday-religious-formulas	temannya	everyday-religious-formulas.4	unmatched	B	teman (NOUN) … + -nya
+everyday-religious-formulas	waalaikumsalam	everyday-religious-formulas.4	unmatched	T	Explicit teaching target of everyday-religious-formulas (blank/note/description) [I]
+everyday-religious-formulas	pemimpin	everyday-religious-formulas.5	mixed	B	pe- + pimpin (VERB) …, transparent agent noun [I]
+everyday-religious-formulas	sejahtera	everyday-religious-formulas.5	above	T	Explicit teaching target of everyday-religious-formulas (blank/note/description) [I]
+everyday-religious-formulas	om	everyday-religious-formulas.6	above	T	Explicit teaching target of everyday-religious-formulas (blank/note/description) [I]
+everyday-religious-formulas	swastiastu	everyday-religious-formulas.6	unmatched	T	Explicit teaching target of everyday-religious-formulas (blank/note/description) [I]
+everyday-religious-formulas	namo	everyday-religious-formulas.7	unmatched	T	Explicit teaching target of everyday-religious-formulas (blank/note/description) [I]
+everyday-religious-formulas	buddhaya	everyday-religious-formulas.7	unmatched	T	Explicit teaching target of everyday-religious-formulas (blank/note/description) [I]
+everyday-religious-formulas	sapaan	everyday-religious-formulas.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): everyday-religious-formulas.9: sapaan removed
+everyday-religious-formulas	semuanya	everyday-religious-formulas.p2	unmatched	B	semua (DET) 43 + -nya
+indonesia-malaysia-differences	pagi-pagi	indonesia-malaysia-differences.2,indonesia-malaysia-differences.teaching.examples.2	unmatched	B	pagi (NOUN) … reduplicated for manner, taught in doubling-for-meaning [I]
+indonesia-malaysia-differences	ini	indonesia-malaysia-differences.3,indonesia-malaysia-differences.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+indonesia-malaysia-differences	bandung	indonesia-malaysia-differences.4	above	N	Personal or place name [I]
+indonesia-malaysia-differences	malaysia	indonesia-malaysia-differences.5,indonesia-malaysia-differences.6	above	N	Personal or place name [I]
+indonesia-malaysia-differences	kantornya	indonesia-malaysia-differences.6	unmatched	B	kantor (NOUN) … + -nya
+indonesia-malaysia-differences	percuma	indonesia-malaysia-differences.7,indonesia-malaysia-differences.9	unmatched	T	Explicit teaching target of indonesia-malaysia-differences (blank/note/description) [I]
+indonesia-malaysia-differences	ia	indonesia-malaysia-differences.8,indonesia-malaysia-differences.p2	mixed	B	ia is the written variant of dia (PRON), lemma dia rank withheld [I]
+indonesia-malaysia-differences	pemerintah	indonesia-malaysia-differences.8,indonesia-malaysia-differences.p2	mixed	B	pe- + perintah (NOUN) …, transparent [I]
+indonesia-malaysia-differences	tokonya	indonesia-malaysia-differences.9,indonesia-malaysia-differences.p3	unmatched	B	toko (NOUN) … + -nya
+jakarta-gue-lo	gue	jakarta-gue-lo.1,jakarta-gue-lo.8,jakarta-gue-lo.teaching.examples.1	unmatched	T	Explicit teaching target of jakarta-gue-lo (blank/note/description) [I]
+jakarta-gue-lo	udah	jakarta-gue-lo.1,jakarta-gue-lo.teaching.examples.1	unmatched	B	colloquial udah = sudah (AUX rank withheld), taught in A1 time-words-not-tense and formal-and-colloquial-pairs [I]
+jakarta-gue-lo	dita	jakarta-gue-lo.1,jakarta-gue-lo.teaching.examples.1	unmatched	N	Personal or place name [I]
+jakarta-gue-lo	lo	jakarta-gue-lo.2,jakarta-gue-lo.8,jakarta-gue-lo.teaching.examples.2	unmatched	T	Explicit teaching target of jakarta-gue-lo (blank/note/description) [I]
+jakarta-gue-lo	jakarta	jakarta-gue-lo.2,jakarta-gue-lo.teaching.examples.2	above	N	Personal or place name [I]
+jakarta-gue-lo	rin	jakarta-gue-lo.4	above	N	Personal or place name [I]
+jakarta-gue-lo	dit	jakarta-gue-lo.5,jakarta-gue-lo.p3	above	N	Personal or place name [I]
+jakarta-gue-lo	katanya	jakarta-gue-lo.8	unmatched	B	kata (VERB/NOUN) 47 + -nya, fixed expression [I]
+jakarta-gue-lo	dosen	jakarta-gue-lo.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): jakarta-gue-lo.9: dosen → guru
+jakarta-gue-lo	menyapa	jakarta-gue-lo.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): jakarta-gue-lo.10: menyapa → bertanya (tanya …)
+jakarta-gue-lo	permisi	jakarta-gue-lo.p2	unmatched	B	permisi is a target of A1 greetings-politeness; not in lexicon [I]
+jakarta-gue-lo	stasiunnya	jakarta-gue-lo.p2	unmatched	B	stasiun (NOUN) … + -nya
+negative-pronouns-and-scope	siapa-siapa	negative-pronouns-and-scope.3,negative-pronouns-and-scope.8,negative-pronouns-and-scope.teaching.contrast.1	unmatched	T	Explicit teaching target of negative-pronouns-and-scope (blank/note/description) [I]
+negative-pronouns-and-scope	rina	negative-pronouns-and-scope.5,negative-pronouns-and-scope.6	unmatched	N	Personal or place name [I]
+negative-pronouns-and-scope	rani	negative-pronouns-and-scope.p1	unmatched	N	Personal or place name [I]
+negative-pronouns-and-scope	menelepon	negative-pronouns-and-scope.p1	unmatched	B	meN- + telepon (VERB), rank withheld [I]
+frequency-and-habit-words	cek	frequency-and-habit-words.1,frequency-and-habit-words.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): frequency-and-habit-words.1 + examples.1: cek → memeriksa (periksa …)
+frequency-and-habit-words	rina	frequency-and-habit-words.3,frequency-and-habit-words.teaching.contrast.1	unmatched	N	Personal or place name [I]
+frequency-and-habit-words	sarapan	frequency-and-habit-words.3,frequency-and-habit-words.teaching.contrast.1	unmatched	B	sarapan taught as A1 food-drink-vocab/common-verbs item; not in lexicon [I]
+frequency-and-habit-words	malam-malam	frequency-and-habit-words.5	unmatched	B	malam reduplicated (in band) [I]
+ordinals-fractions-and-approximates	berkenalan	ordinals-fractions-and-approximates.1,ordinals-fractions-and-approximates.teaching.examples.1	unmatched	B	ber- + kenal (VERB) …, reciprocal [I]
+ordinals-fractions-and-approximates	formulir	ordinals-fractions-and-approximates.3,ordinals-fractions-and-approximates.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): ordinals-fractions-and-approximates.3 + contrast.1: formulir → buku
+ordinals-fractions-and-approximates	botol	ordinals-fractions-and-approximates.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): ordinals-fractions-and-approximates.5: botol → gelas
+ordinals-fractions-and-approximates	seperempat	ordinals-fractions-and-approximates.5,ordinals-fractions-and-approximates.p2	above	T	Explicit teaching target of ordinals-fractions-and-approximates (blank/note/description) [I]
+ordinals-fractions-and-approximates	bagiannya	ordinals-fractions-and-approximates.5	unmatched	B	bagi … + -an + -nya [I]
+ordinals-fractions-and-approximates	mangga	ordinals-fractions-and-approximates.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): ordinals-fractions-and-approximates.6: mangga ... per kilo → kopi ... per gelas
+ordinals-fractions-and-approximates	ini	ordinals-fractions-and-approximates.6,ordinals-fractions-and-approximates.9	mixed	B	Contextual lemma and use [I]: ini (DET), rank withheld (demonstrative)
+ordinals-fractions-and-approximates	kilo	ordinals-fractions-and-approximates.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): ordinals-fractions-and-approximates.6: same rewrite removes kilo
+ordinals-fractions-and-approximates	puluhan	ordinals-fractions-and-approximates.7	mixed	T	Explicit teaching target of ordinals-fractions-and-approximates (blank/note/description) [I]
+ordinals-fractions-and-approximates	ratusan	ordinals-fractions-and-approximates.8,ordinals-fractions-and-approximates.p3	mixed	T	Explicit teaching target of ordinals-fractions-and-approximates (blank/note/description) [I]
+ordinals-fractions-and-approximates	kedua-duanya	ordinals-fractions-and-approximates.9	unmatched	T	Explicit teaching target of ordinals-fractions-and-approximates (blank/note/description) [I]
+ordinals-fractions-and-approximates	ketiganya	ordinals-fractions-and-approximates.10	unmatched	T	Explicit teaching target of ordinals-fractions-and-approximates (blank/note/description) [I]
+ordinals-fractions-and-approximates	bagian	ordinals-fractions-and-approximates.p2	mixed	B	bagi (NOUN) … + -an, reading bagi/NOUN in band [I]
+verb-chains	pesanannya	verb-chains.2,verb-chains.teaching.examples.2	unmatched	B	pesan … + -an + -nya (thing ordered) [I]
+verb-chains	ayo	verb-chains.4	unmatched	B	ayo is a target of A1 imperatives-and-ayo; not in lexicon [I]
+verb-chains	rina	verb-chains.5,verb-chains.p3	unmatched	N	Personal or place name [I]
+verb-chains	adiknya	verb-chains.5,verb-chains.p3	unmatched	B	adik (NOUN) … + -nya
+verb-chains	tasnya	verb-chains.10	unmatched	B	tas (NOUN) … + -nya
+verb-chains	dita	verb-chains.p1	unmatched	N	Personal or place name [I]
+verb-chains	payungnya	verb-chains.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): verb-chains.p1: payungnya → tasnya
+holidays-and-calendar-vocab	lebaran	holidays-and-calendar-vocab.1,holidays-and-calendar-vocab.7,holidays-and-calendar-vocab.teaching.examples.1	unmatched	T	Explicit teaching target of holidays-and-calendar-vocab (blank/note/description) [I]
+holidays-and-calendar-vocab	keluarganya	holidays-and-calendar-vocab.2,holidays-and-calendar-vocab.teaching.examples.2	unmatched	B	keluarga (NOUN) … + -nya
+holidays-and-calendar-vocab	kalender	holidays-and-calendar-vocab.3,holidays-and-calendar-vocab.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): holidays-and-calendar-vocab.3 + contrast.1: Kalender mencantumkan → Teman saya merayakan
+holidays-and-calendar-vocab	mencantumkan	holidays-and-calendar-vocab.3,holidays-and-calendar-vocab.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): holidays-and-calendar-vocab.3: same rewrite removes mencantumkan
+holidays-and-calendar-vocab	nyepi	holidays-and-calendar-vocab.3,holidays-and-calendar-vocab.teaching.contrast.1	unmatched	T	Explicit teaching target of holidays-and-calendar-vocab (blank/note/description) [I]
+holidays-and-calendar-vocab	memasang	holidays-and-calendar-vocab.4	unmatched	B	meN- + pasang (NOUN/VERB) … [I]
+holidays-and-calendar-vocab	waisak	holidays-and-calendar-vocab.4	unmatched	T	Explicit teaching target of holidays-and-calendar-vocab (blank/note/description) [I]
+holidays-and-calendar-vocab	imlek	holidays-and-calendar-vocab.5	unmatched	T	Explicit teaching target of holidays-and-calendar-vocab (blank/note/description) [I]
+holidays-and-calendar-vocab	puasa	holidays-and-calendar-vocab.6	above	T	Explicit teaching target of holidays-and-calendar-vocab (blank/note/description) [I]
+holidays-and-calendar-vocab	ramadan	holidays-and-calendar-vocab.6	unmatched	T	Explicit teaching target of holidays-and-calendar-vocab (blank/note/description) [I]
+holidays-and-calendar-vocab	mudik	holidays-and-calendar-vocab.7,holidays-and-calendar-vocab.p2	unmatched	T	Explicit teaching target of holidays-and-calendar-vocab (blank/note/description) [I]
+holidays-and-calendar-vocab	menjelang	holidays-and-calendar-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): holidays-and-calendar-vocab.7: menjelang → sebelum
+holidays-and-calendar-vocab	cuti	holidays-and-calendar-vocab.8,holidays-and-calendar-vocab.p1	above	T	Explicit teaching target of holidays-and-calendar-vocab (blank/note/description) [I]
+holidays-and-calendar-vocab	thr	holidays-and-calendar-vocab.9,holidays-and-calendar-vocab.p3	unmatched	T	Explicit teaching target of holidays-and-calendar-vocab (blank/note/description) [I]
+holidays-and-calendar-vocab	mengibarkan	holidays-and-calendar-vocab.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): holidays-and-calendar-vocab.10: mengibarkan bendera → merayakan ... di sekolah
+holidays-and-calendar-vocab	bendera	holidays-and-calendar-vocab.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): holidays-and-calendar-vocab.10: same rewrite removes bendera (rank withheld)
+holidays-and-calendar-vocab	kemerdekaan	holidays-and-calendar-vocab.10	above	T	Explicit teaching target of holidays-and-calendar-vocab (blank/note/description) [I]
+tahu-kenal-and-confusable-verbs	pena	tahu-kenal-and-confusable-verbs.3,tahu-kenal-and-confusable-verbs.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): tahu-kenal-and-confusable-verbs.3 + contrast.1: pena → buku
+tahu-kenal-and-confusable-verbs	dita	tahu-kenal-and-confusable-verbs.4,tahu-kenal-and-confusable-verbs.p2	unmatched	N	Personal or place name [I]
+tahu-kenal-and-confusable-verbs	meminjamkan	tahu-kenal-and-confusable-verbs.4,tahu-kenal-and-confusable-verbs.p2	unmatched	T	Explicit teaching target of tahu-kenal-and-confusable-verbs (blank/note/description) [I]
+tahu-kenal-and-confusable-verbs	jaketnya	tahu-kenal-and-confusable-verbs.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): tahu-kenal-and-confusable-verbs.4: jaketnya → bukunya
+tahu-kenal-and-confusable-verbs	rina	tahu-kenal-and-confusable-verbs.4	unmatched	N	Personal or place name [I]
+tahu-kenal-and-confusable-verbs	payung	tahu-kenal-and-confusable-verbs.5	unmatched	B	payung taught in A1 weather-vocab; not in lexicon [I]
+tahu-kenal-and-confusable-verbs	nina	tahu-kenal-and-confusable-verbs.9	above	N	Personal or place name [I]
+tahu-kenal-and-confusable-verbs	barunya	tahu-kenal-and-confusable-verbs.9	unmatched	B	baru (ADJ, in band) + -nya [I]
+beliau-and-respectful-reference	rina	beliau-and-respectful-reference.1,beliau-and-respectful-reference.teaching.examples.1	unmatched	N	Personal or place name [I]
+beliau-and-respectful-reference	arif	beliau-and-respectful-reference.2,beliau-and-respectful-reference.teaching.examples.2	above	N	Personal or place name [I]
+beliau-and-respectful-reference	sari	beliau-and-respectful-reference.3,beliau-and-respectful-reference.teaching.contrast.1	above	N	Personal or place name [I]
+beliau-and-respectful-reference	dedi	beliau-and-respectful-reference.4	unmatched	N	Personal or place name [I]
+beliau-and-respectful-reference	dina	beliau-and-respectful-reference.8	unmatched	N	Personal or place name [I]
+beliau-and-respectful-reference	sekelas	beliau-and-respectful-reference.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see id-proposed-rewrites.jsonl): beliau-and-respectful-reference.8: teman sekelas saya → teman saya
+beliau-and-respectful-reference	rahman	beliau-and-respectful-reference.9	unmatched	N	Personal or place name [I]
+beliau-and-respectful-reference	hasan	beliau-and-respectful-reference.10	above	N	Personal or place name [I]

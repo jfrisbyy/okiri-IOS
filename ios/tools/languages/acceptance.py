@@ -37,6 +37,7 @@ STANDARD = DOCS / "languages" / "STANDARD.md"
 VALIDATE = DOCS / "curriculum" / "validate.py"
 CANDO = DOCS / "curriculum" / "can-do.md"
 SWIFT_MODELS = ROOT / "ios" / "Okiri" / "Models"
+BUNDLED_PACKS = SWIFT_MODELS.parent / "Resources"
 SWIFT_TAXONOMY = SWIFT_MODELS / "ConceptTaxonomy.swift"
 TS_CONFIG = ROOT / "backend" / "supabase" / "functions" / "_shared" / "config.ts"
 SEEDS = ROOT / "backend" / "seed" / "content_seeds"
@@ -248,12 +249,13 @@ def swift_configs() -> dict[str, dict]:
             names[m.group(1)] = c
     for path in sorted(SWIFT_MODELS.glob("*.swift")):
         text = read(path) or ""
-        for kind in ("shipped", "gated"):
+        # `codexGated` is the second half of `gated` (the content-pack languages; `gated = [...] + codexGated`).
+        for kind, flag in (("shipped", "shipped"), ("gated", "gated"), ("codexGated", "gated")):
             mm = re.search(r"static let " + kind + r":\s*\[TargetLanguageConfig\]\s*=\s*\[([^\]]*)\]", text)
             if mm:
                 for n in re.findall(r"\.(\w+)", mm.group(1)):
                     if n in names:
-                        out[names[n]][kind] = True
+                        out[names[n]][flag] = True
     return out
 
 
@@ -606,7 +608,24 @@ def check_r(ctx: Context, code: str) -> dict[str, Result]:
     out["R6"] = Result(ok, [] if ok else [f"seeds: {ch} channels (need {SEED_MIN_CHANNELS}), {nw} outlets (need {SEED_MIN_OUTLETS})"])
     caps = sw["capabilities"] if sw else set()
     ok = bool(caps & {"conceptMap", "starterSet"})
-    out["R7"] = Result(ok, [] if ok else ["no conceptMap or starterSet capability"])
+    msgs = [] if ok else ["no conceptMap or starterSet capability"]
+    # Codex integration: outside the bundled French curriculum, a declared concept map must be backed by
+    # the language's own pack in the app bundle (FoundationContent.<code>.<variety>.json, non-synthetic).
+    if ok and "conceptMap" in caps and "starterSet" not in caps and cc != "fr":
+        packs = []
+        for path in sorted(BUNDLED_PACKS.glob(f"FoundationContent.{cc}.*.json")):
+            try:
+                pack = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            target = pack.get("target") or {}
+            if target.get("code") == cc and pack.get("synthetic") is False and pack.get("skills") \
+                    and path.name == f"FoundationContent.{cc}.{target.get('variety')}.json":
+                packs.append(path)
+        if len(packs) != 1:
+            ok = False
+            msgs.append(f"conceptMap declared but {len(packs)} bundled packs for {cc} (need exactly one)")
+    out["R7"] = Result(ok, msgs)
     return out
 
 

@@ -503,3 +503,8 @@ Migration numbers: 0071 and 0072 were free on `main` and on every `claude/p24-*`
     container): `run_item_prior_check.sh` (new, 60 assertions, 0072 applied twice on the deployed chain without the
     Kids, school and HQ ranges), `run_full_chain_check.sh` (0002→0080 with 0072, nothing uncovered), and the feed v2,
     follows, availability and first-open checks with 0072 applied on top. Not run on Postgres 17.
+- HANDOVER claude/p24-engine-v3-backend @ ce6fd340: engine v3 item 2, content-derived item priors (backend only:
+  migration 0072, `enrich`/`refresh`/`ingest` steps, `feed` orders and wire priors, config block `ENGINE_V3_CONFIG`),
+  checks run: deno test 939/0, `deno task check` clean, Node shim 938/0 and smoke, backend goldens 43/43, registries,
+  pg-checks on local Postgres 16 (item prior, full chain, feed v2, follows, availability, first open). No Swift run.
+  Nothing deployed.

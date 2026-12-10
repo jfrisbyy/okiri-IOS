@@ -1046,7 +1046,7 @@ private struct FeedScreen: View {
         let generation = model.playbackGeneration
         await model.load()
         guard !Task.isCancelled, model.acceptsPlayback(generation) else { return }
-        let position = home.flatMap { $0.scope?.loadPosition(for: $0.selection) }
+        let position = savedPosition()
         if let position {
             await model.restorePosition(itemID: position.itemID)
         }
@@ -1062,6 +1062,15 @@ private struct FeedScreen: View {
         await model.prepareAhead(currentIndex: currentIndex)
         guard !Task.isCancelled, isVisible, model.acceptsPlayback(generation) else { return }
         preloadRetained()
+    }
+
+    /// Where this feed was left, to open there again.
+    private func savedPosition() -> FeedSelectionPosition? {
+        #if DEBUG
+        // The screenshot fixture opens at the top of its feed on every launch, so each walk is the same.
+        if NativeKitFixture.isOn { return nil }
+        #endif
+        return home.flatMap { $0.scope?.loadPosition(for: $0.selection) }
     }
 
     private func setPage(_ id: String?, caller: String = #function) {

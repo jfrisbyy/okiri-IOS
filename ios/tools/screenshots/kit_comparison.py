@@ -22,8 +22,8 @@ PAIRS = {
     "03-feed-picker": ("navigation/menus.jpg", (937, 118, 1353, 970), "03-feed-picker", "Feed menu"),
     "04-my-learning": ("navigation/profiles.jpg", (46, 119, 554, 1163), "04-my-learning", "Personal learning"),
     "05-filter-label": ("navigation/classroom.jpg", (491, 118, 907, 970), "05-filter-label", "Class and filter label"),
-    "10-post-picture": ("motion/portrait.jpg", None, "10-post-picture", "Picture post"),
-    "10-post-wide": ("motion/wide.jpg", None, "10-post-wide", "Wide post and the next post's peek"),
+    "10-post-picture": ("motion/portrait.jpg", None, "10-post-07", "Picture post, captions on the picture"),
+    "10-post-wide": ("motion/wide.jpg", None, "10-post-05", "Wide post and the next post's peek"),
     "20-creator-page": ("navigation/profiles.jpg", (585, 119, 1095, 1163), "20-creator-page", "Creator catalogue"),
     "30-reader": ("interaction/reading.jpg", (832, 162, 1202, 921), "30-reader", "Reader"),
     "40-player-portrait": ("interaction/player.jpg", (45, 170, 481, 1064), "40-player-portrait", "Player, portrait"),
@@ -32,19 +32,19 @@ PAIRS = {
     "42-player-landscape": ("interaction/player.jpg", (45, 1147, 942, 1585), "42-player-landscape", "Player, landscape"),
     "50-speech-incoming-call": ("interaction/speaking.jpg", (43, 162, 413, 921), "50-speech-incoming-call", "Incoming call"),
     "51-speech-live-call": ("interaction/speaking.jpg", (437, 162, 807, 921), "51-speech-live-call", "Live conversation"),
-    "52-speak-prompt": ("interaction/speaking.jpg", (832, 162, 1202, 921), "52-speak-prompt", "Open speaking prompt"),
-    "61-practice": ("formats/lessons-scenarios.jpg", (28, 100, 402, 867), "61-practice", "Micro lesson"),
+    "52-speak-prompt": ("interaction/speaking.jpg", (832, 162, 1202, 921), "53-speak-prompt", "Open speaking prompt"),
+    "61-practice": ("formats/lessons-scenarios.jpg", (28, 100, 402, 867), "10-post-04", "Micro practice in the feed"),
     "62-scenario": ("formats/lessons-scenarios.jpg", (808, 100, 1182, 867), "62-scenario", "Scenario"),
     "70-news-photo": ("formats/news-discovery.jpg", (28, 100, 402, 867), "70-news-photo", "News, photo-led"),
     "71-news-brief": ("formats/news-discovery.jpg", (418, 100, 792, 867), "71-news-brief", "News brief"),
-    "72-discovery": ("formats/news-discovery.jpg", (1198, 100, 1572, 867), "72-discovery", "Discovery field note"),
-    "73-story": ("interaction/reading.jpg", (832, 162, 1202, 921), "73-story", "Illustrated excerpt"),
+    "72-discovery": ("formats/news-discovery.jpg", (1198, 100, 1572, 867), "10-post-06", "Discovery field note"),
+    "73-story": ("interaction/reading.jpg", (832, 162, 1202, 921), "10-post-12", "Illustrated excerpt"),
 }
 
 HEIGHT = 900
 GAP = 28
 MARGIN = 24
-LABEL = 44
+LABEL = 72
 
 
 def fit(image, height):
@@ -63,8 +63,10 @@ def compose(board, shot, caption, out):
     except OSError:
         font = ImageFont.load_default()
     y = MARGIN + HEIGHT + 12
-    draw.text((MARGIN, y), "Kit board: " + caption, fill="#25382f", font=font)
+    # The column labels on one line, the screen's name under them (a long name ran into the right label).
+    draw.text((MARGIN, y), "Kit board", fill="#25382f", font=font)
     draw.text((MARGIN + left.width + GAP, y), "Okiri iOS (simulator)", fill="#25382f", font=font)
+    draw.text((MARGIN, y + 28), caption, fill="#5f655b", font=font)
     canvas.save(out, "JPEG", quality=84)
 
 

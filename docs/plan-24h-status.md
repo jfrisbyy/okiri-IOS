@@ -250,6 +250,22 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   FAILING: `NativeHomeUITests.testGuestSlowDragAndSwipe`. Its recording shows the feed snapping back after a short
   drag and then moving one post on about a third of a second later while the starting post stays current. Cause not
   yet found; a DEBUG-only state trail (`-okiri-feed-debug`) is in the next run. Not verified on a device.
+- 10 Dec ~01:40 UTC · HANDOVER claude/p24-native-ui @ 1dfa50d: `main` (`b43f31d`, batch 4 and store phase B) merged
+  into the branch, on top of the second round above plus: captions underline only saved words, a lyric's marks stay
+  with their words, the quote mark clears its line; the store session's guest rule carried into the restyled word
+  sheet (a guest's lookup on a video shows the sign-in line) and applied to the in-feed call's notices and the
+  in-feed Speak result. Checks run on `1dfa50d`: Apple build gate green on all three configurations (run
+  48445115107); Backend tests green (run 48445117713); simulator UI tests 13 of 13 passed (run 48445117838:
+  `NativeHomeUITests` both, `NativeKitScreenshotTests` all eleven); Linux harness 1943 tests, exit 0; the six iOS
+  lints clean; feed fixtures in step. Every caption look was captured in the simulator from DEBUG stand-in videos
+  (`NativeKitFixture.videoItems`; the bundled curated list is empty, so without them the fixture feed has no video).
+  Side-by-side comparisons with the kit boards: `design/native-kit/comparison/` (18 pairs; no capture for the
+  scenario and the two news boards in this walk).
+  `testGuestSlowDragAndSwipe` passed on the last three runs (`1d1f1c2`, `27f543c`, `1dfa50d`). Its earlier failure
+  (the feed one post on about a third of a second after a short drag settled back) was only seen while the fixture
+  feed opened on an article and has not been reproduced since; the cause was not established. A DEBUG-only state
+  trail (`-okiri-feed-debug`, `FeedDebugTrail` in FeedView.swift) stays in for the next occurrence. Not verified
+  on a device.
 - For session F2 (engine): (1) the English line under captions asks `TranslationService` per line and is off until
   the learner turns it on (`Tuning.feedCaptionTranslationDefaultOn`); only French and English are translated today.
   (2) "Match the pairs" only shows when every pair tap maps onto an item's own options, which real lessons rarely

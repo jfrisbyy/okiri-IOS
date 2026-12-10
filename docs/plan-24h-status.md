@@ -427,3 +427,14 @@ privacy page + App Store kit) was fast-forwarded into `main`'s copy of this file
     out, unlink, delete the family account; the privacy text says exactly what leaves the device once linked.
   - Not done inside this item: Sign in with Apple (needs an entitlement on the Kids target, owner decision); the
     device cannot revoke itself server-side (no device id in the claim; the parent removes it under Devices).
+- 13:20 · **Suitability judge + review queue** (`0cb91c4`): `_shared/kids_suitability.ts` (rules + model layer),
+  `judge_kids_pack.ts` → `ios/tools/kids/review/` (human block pending), publisher gated on an approved report. The
+  judge found and removed "avoir peur" (fear) from the French pack; `KidsContent-fr.json` is now `2026-12-10.1` (147
+  words). `deno check` clean, 12 kids backend tests green.
+- 13:35 · **Guided talk** (`ebb30c2`): `Engine/KidsGuidedTalk.swift` + `Views/Games/GuidedTalkView.swift`; the recipe
+  gives every band one guided talk (memory match in its slot when the parent turns it off); 9 scripted fox lines added
+  to the pack. Harness 155/155 in 17 suites, lint clean.
+- Not done from the list, with reasons: **recorded audio** (needs our own recordings; the on-device voice stays);
+  **es/ln/sw content**: the checked Spanish Foundation content is sentence-based (about twenty single picture words,
+  no colours, no rhymes without a Wikisource fetch), Lingala and Swahili have no checked Foundation content; a pack
+  for them needs a checked kid word list and reviewed public-domain rhymes first (rule 4: never invent target text).

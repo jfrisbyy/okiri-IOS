@@ -65,6 +65,7 @@ The Kids target has **no package dependencies** (the lint checks the project fil
 | `KidsProgressStore.swift` | Codable family state (profiles, evidence, rewards, controls, minutes) + a file store protocol |
 | `ParentSummary.swift` | What a parent sees: words proven, songs learned, stories finished, minutes per day |
 | `KidsLearnTogether.swift` | Learn-together (spec §5.7): the session flag, the turn-taking state machine (`KidsTurns`: child first; a grown-up's answers are never recorded), the grown-up's hint line and heritage "use these at home" words from pack data, and a weekly count of starts |
+| `KidsGuidedTalk.swift` | Guided talk (spec §3.1): a fixed, seeded script. The fox asks a bundled question line, the child taps one of 2–3 pictures (any answer is fine and never recorded), the fox names the pick in the target language, then the check: tap it when the fox says it (recognition) or say it on device (recall). The pick steers the next question's distractors; the parent toggle puts memory match back in its slot |
 | `KidsFamilySync.swift` | The view-free half of the parent sync (spec §5.9): the backend's JSON (profiles with avatar names, controls, device snapshot, pack items), `KidsFamilyLink` (link state in the family file; tokens live in the keychain), controls ↔ settings mapping (server wins on controls, device wins on children's details), the counts-only progress post (`KidsProgressSync.days`: minutes, words proven, songs learned, stories finished per day, 14 days), profile reconciliation, weekly-pack rules (`KidsPackSync`: fetch when the manifest's `pack.<lang>` revision differs, lease = earliest expiry, 7-day cap) and pairing-code normalisation |
 
 ## 4. Backend (main project, Kids-only schema, decision K1 noted)
@@ -88,6 +89,12 @@ The Kids target has **no package dependencies** (the lint checks the project fil
   password, no SDK, no third party. The project must have the email provider with OTP codes enabled (the
   "Magic Link" template must include `{{ .Token }}`). Sign in with Apple needs an entitlement on the Kids target
   (not added; owner decision).
+- **Suitability judge and review queue** (spec §3.2): `_shared/kids_suitability.ts` judges OUR pack text (never a
+  child's anything): rules (sources, topic allowlist, fear / violence / romance / money / illness / brands / ads /
+  calls to action, reading level per band) then the model layer (the shared `judge` task, JSON in and out, zero
+  retention; a failure is "unjudged", never a pass). `backend/tools/kids/judge_kids_pack.ts` writes the report into
+  `ios/tools/kids/review/` (the queue); a reviewer sets `human.status` to approved with initials and a date;
+  `publish_kids_pack.ts` refuses a pack whose report for that exact version is not approved.
 - K1 (separate Supabase project) stays an owner decision; the schema is self-contained so it can move.
 
 ## 5. Owner decisions this build assumes (reversible)

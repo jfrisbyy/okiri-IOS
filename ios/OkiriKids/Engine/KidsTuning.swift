@@ -281,4 +281,26 @@ nonisolated enum KidsTuning {
     /// Per-day minutes are kept this long, then dropped (privacy retention).
     static let minutesRetentionDays = 90
     static let summaryDays = 7
+
+    // MARK: - Parent sync (spec §5.9; the `kids` function, backend KIDS_CONFIG). Parent-only; off until a parent signs in.
+
+    /// The parent notice version `create_profile` records (KIDS_PARENT_NOTICE_VERSION on the backend).
+    static let parentNoticeVersion = 1
+    /// Pairing codes as the backend makes them (KIDS_CONFIG.pairing): 8 letters from an unambiguous alphabet.
+    static let pairingCodeLength = 8
+    static let pairingCodeAlphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
+    /// The one-time sign-in code the parent gets by email.
+    static let parentEmailCodeLength = 6
+    /// Two syncs are never closer than this unless a parent asks ("Sync now").
+    static let syncMinInterval: TimeInterval = 15 * 60
+    /// Days of counts one progress post carries (KIDS_CONFIG.progress.maxDaysPerPost; the backend keeps the larger value).
+    static let syncProgressDays = 14
+    /// A cached weekly pack is dropped when it has been this long since the device last synced, whatever its lease says.
+    static let packCacheMaxAgeDays = 7
+    /// A parent session is refreshed when it has less than this long to live.
+    static let sessionRefreshLead: TimeInterval = 120
+    /// Request timeout for every call to our backend.
+    static let syncRequestTimeout: TimeInterval = 20
+    /// Pack files larger than this are refused (KIDS_CONFIG.packs.maxBytes).
+    static let packMaxBytes = 4_000_000
 }

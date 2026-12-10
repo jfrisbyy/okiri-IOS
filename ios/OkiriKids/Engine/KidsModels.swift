@@ -148,8 +148,23 @@ nonisolated struct KidProfile: Codable, Hashable, Identifiable, Sendable {
 }
 
 nonisolated enum KidsAvatars {
-    /// Our own picture set. No photos.
-    static let all = ["🦊", "🐼", "🐯", "🐸", "🐙", "🦉", "🐢", "🦄"]
+    /// Our own picture set, in the parent's order. No photos. Each picture has a plain name the family
+    /// backend stores (KIDS_CONFIG.profiles.avatars); the app keeps the picture, sync maps between them.
+    static let named: [(picture: String, name: String)] = [
+        ("🦊", "fox"), ("🦉", "owl"), ("🐻", "bear"), ("🐰", "rabbit"), ("🐱", "cat"), ("🐶", "dog"),
+        ("🐼", "panda"), ("🐸", "frog"), ("🐧", "penguin"), ("🦁", "lion"), ("🐢", "turtle"), ("🦔", "hedgehog"),
+    ]
+    static let all: [String] = named.map(\.picture)
+
+    /// The backend's name for a picture; an unknown picture (an older save) syncs as the fox.
+    static func name(for picture: String) -> String {
+        named.first { $0.picture == picture }?.name ?? named[0].name
+    }
+
+    /// The picture for a backend name; an unknown name shows as the fox.
+    static func picture(for name: String) -> String {
+        named.first { $0.name == name }?.picture ?? named[0].picture
+    }
 }
 
 // MARK: - Activities

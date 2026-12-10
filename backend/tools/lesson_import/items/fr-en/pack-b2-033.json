@@ -1,0 +1,159 @@
+{
+ "case": "pack-b2-033",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "f0568838-d0d3-42d9-8cc2-6bfb3f12d60e",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "certains",
+   "rejoindre",
+   "amoureux",
+   "reconnaître",
+   "lumière"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Light, Love and Joining Friends",
+  "intro": null,
+  "entries": [
+   {
+    "form": "certains",
+    "meaning": "some, certain (ones)",
+    "example": "Certains jours sont longs.",
+    "exampleMeaning": "Some days are long."
+   },
+   {
+    "form": "rejoindre",
+    "meaning": "to join, to meet up with",
+    "example": "Je peux te rejoindre ?",
+    "exampleMeaning": "Can I join you?"
+   },
+   {
+    "form": "amoureux",
+    "meaning": "in love",
+    "example": "Ils sont amoureux.",
+    "exampleMeaning": "They are in love."
+   },
+   {
+    "form": "reconnaître",
+    "meaning": "to recognize",
+    "example": "Je sais reconnaître sa voix.",
+    "exampleMeaning": "I can recognize his voice."
+   },
+   {
+    "form": "lumière",
+    "meaning": "light",
+    "example": "La lumière est belle.",
+    "exampleMeaning": "The light is beautiful."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means “light” (the light you turn on in a room)?",
+    "statement": null,
+    "options": [
+     "lumière",
+     "amoureux",
+     "certains"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "lumière",
+    "meaning": "light",
+    "hint": null,
+    "explanation": "“Lumière” is the French word for light.",
+    "conceptId": null,
+    "targets": [
+     "lumière"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Amoureux » means “in love”.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "amoureux",
+    "meaning": null,
+    "hint": null,
+    "explanation": "“Amoureux” describes someone who is in love.",
+    "conceptId": null,
+    "targets": [
+     "amoureux"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je peux te _____ ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "rejoindre",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "rejoindre",
+    "meaning": "to join",
+    "hint": "Can I join you?",
+    "explanation": "After “je peux”, the verb stays in its infinitive form: “rejoindre”.",
+    "conceptId": null,
+    "targets": [
+     "rejoindre"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:667.668.669.670.671"
+ }
+}

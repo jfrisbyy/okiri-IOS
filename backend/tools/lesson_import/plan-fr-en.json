@@ -1,0 +1,5060 @@
+{
+ "about": "Needs of the offline French import (O-LES1): bands 1-2 core packs and the A1-A2 concepts, learner's language en. Built by plan.ts; do not edit by hand.",
+ "skippedPronunciationConcepts": [
+  "accent-marks",
+  "alphabet-and-spelling-aloud",
+  "e-muet",
+  "elision",
+  "guttural-r",
+  "liaison",
+  "nasal-vowels",
+  "question-intonation",
+  "rhythm-and-stress",
+  "silent-final-consonants",
+  "sound-spelling-patterns",
+  "vowel-contrasts"
+ ],
+ "sources": {},
+ "cases": [
+  {
+   "id": "pack-b1-000",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "être",
+     "je",
+     "de",
+     "avoir",
+     "le"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:1.2.3.4.5"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-001",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "que",
+     "ce",
+     "pas",
+     "ne",
+     "la"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:6.7.8.9.10"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-002",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "vous",
+     "tu",
+     "et",
+     "à",
+     "un"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:11.12.13.14.15"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-003",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "il",
+     "aller",
+     "les",
+     "ça",
+     "en"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:16.17.18.19.20"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-004",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "faire",
+     "une",
+     "on",
+     "me",
+     "pour"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:21.22.23.24.25"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-005",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "te",
+     "pouvoir",
+     "dire",
+     "tout",
+     "se"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:26.27.28.29.30"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-006",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "des",
+     "vouloir",
+     "qui",
+     "mais",
+     "savoir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:31.32.33.34.35"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-007",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "nous",
+     "dans",
+     "elle",
+     "bien",
+     "si"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:36.37.38.39.40"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-008",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "du",
+     "y",
+     "non",
+     "avec",
+     "devoir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:41.42.43.44.45"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-009",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "plus",
+     "mon",
+     "voir",
+     "au",
+     "moi"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:46.47.48.49.50"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-010",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "oui",
+     "sur",
+     "ils",
+     "quoi",
+     "comme"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:51.52.53.54.55"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-011",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "venir",
+     "ici",
+     "bon",
+     "ma",
+     "toi"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:56.57.58.59.60"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-012",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "lui",
+     "votre",
+     "chose",
+     "penser",
+     "pourquoi"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:61.62.63.64.65"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-013",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "parler",
+     "là",
+     "où",
+     "cette",
+     "rien"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:66.67.68.69.70"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-014",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "prendre",
+     "quand",
+     "son",
+     "alors",
+     "ton"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:71.72.73.74.75"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-015",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "comment",
+     "par",
+     "croire",
+     "aimer",
+     "ou"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:76.77.78.79.80"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-016",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "juste",
+     "passer",
+     "autre",
+     "trouver",
+     "merci"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:81.82.83.84.85"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-017",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "très",
+     "oh",
+     "jamais",
+     "laisser",
+     "vraiment"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:86.87.88.89.90"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-018",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "aussi",
+     "même",
+     "attendre",
+     "sa",
+     "deux"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:91.92.93.94.95"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-019",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "ces",
+     "arriver",
+     "maintenant",
+     "falloir",
+     "donner"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:96.97.98.99.100"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-020",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "ta",
+     "est-ce que",
+     "quelque",
+     "appeler",
+     "temps"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:101.102.103.104.105"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-021",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "peu",
+     "regarder",
+     "petit",
+     "toujours",
+     "besoin"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:106.107.108.109.110"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-022",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "encore",
+     "partir",
+     "notre",
+     "homme",
+     "mes"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:111.112.113.114.115"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-023",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "vie",
+     "sûr",
+     "arrêter",
+     "personne",
+     "accord"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:116.117.118.119.120"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-024",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "tuer",
+     "peut-être",
+     "mettre",
+     "fois",
+     "seul"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:121.122.123.124.125"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-025",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "femme",
+     "sortir",
+     "demander",
+     "rester",
+     "jour"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:126.127.128.129.130"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-026",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "donc",
+     "monde",
+     "parce que",
+     "sans",
+     "ami"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:131.132.133.134.135"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-027",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "vrai",
+     "fille",
+     "avant",
+     "connaître",
+     "mourir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:136.137.138.139.140"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-028",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "quelqu'un",
+     "essayer",
+     "comprendre",
+     "trop",
+     "ouais"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:141.142.143.144.145"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-029",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "an",
+     "père",
+     "aider",
+     "dieu",
+     "ok"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:146.147.148.149.150"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-030",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "après",
+     "aux",
+     "ses",
+     "leur",
+     "entendre"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:151.152.153.154.155"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-031",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "nouveau",
+     "mal",
+     "chez",
+     "déjà",
+     "beaucoup"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:156.157.158.159.160"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-032",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "depuis",
+     "vos",
+     "grand",
+     "mère",
+     "monsieur"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:161.162.163.164.165"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-033",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "chercher",
+     "mieux",
+     "enfant",
+     "gens",
+     "tes"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:166.167.168.169.170"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-034",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "heure",
+     "quel",
+     "maison",
+     "fait",
+     "dernier"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:171.172.173.174.175"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-035",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "problème",
+     "revenir",
+     "voilà",
+     "cela",
+     "écouter"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:176.177.178.179.180"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-036",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "aucun",
+     "soir",
+     "premier",
+     "nom",
+     "perdre"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:181.182.183.184.185"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-037",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "sentir",
+     "finir",
+     "raison",
+     "jouer",
+     "nuit"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:186.187.188.189.190"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-038",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "travailler",
+     "moment",
+     "commencer",
+     "nos",
+     "salut"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:191.192.193.194.195"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-039",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "cet",
+     "beau",
+     "rendre",
+     "argent",
+     "truc"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:196.197.198.199.200"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-040",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "désoler",
+     "bonjour",
+     "moins",
+     "plaire",
+     "maman"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:201.202.203.204.205"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-041",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "rentrer",
+     "air",
+     "mort",
+     "tenir",
+     "papa"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:206.207.208.209.210"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-042",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "affaire",
+     "vivre",
+     "désolé",
+     "gars",
+     "famille"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:211.212.213.214.215"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-043",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "ah",
+     "main",
+     "mec",
+     "peur",
+     "question"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:216.217.218.219.220"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-044",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "devenir",
+     "jusque",
+     "eh",
+     "changer",
+     "idée"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:221.222.223.224.225"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-045",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "travail",
+     "voiture",
+     "tête",
+     "oublier",
+     "assez"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:226.227.228.229.230"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-046",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "fils",
+     "chance",
+     "coup",
+     "trois",
+     "quelques"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:231.232.233.234.235"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-047",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "minute",
+     "meilleur",
+     "manger",
+     "entre",
+     "quelle"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:236.237.238.239.240"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-048",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "envoyer",
+     "prêt",
+     "hé",
+     "souvenir",
+     "entrer"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:241.242.243.244.245"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-049",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "merde",
+     "occuper",
+     "oeil",
+     "pendant",
+     "vite"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:246.247.248.249.250"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-050",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "garder",
+     "tomber",
+     "aujourd'hui",
+     "elles",
+     "hein"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:251.252.253.254.255"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-051",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "année",
+     "payer",
+     "demain",
+     "excuser",
+     "tard"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:256.257.258.259.260"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-052",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "histoire",
+     "combien",
+     "marcher",
+     "tant",
+     "tirer"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:261.262.263.264.265"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-053",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "frère",
+     "vieux",
+     "puis",
+     "super",
+     "apprendre"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:266.267.268.269.270"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-054",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "espérer",
+     "montrer",
+     "importer",
+     "ouvrir",
+     "ensemble"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:271.272.273.274.275"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-055",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "semaine",
+     "revoir",
+     "gros",
+     "amour",
+     "part"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:276.277.278.279.280"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-056",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "contre",
+     "porter",
+     "sang",
+     "utiliser",
+     "chéri"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:281.282.283.284.285"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-057",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "cas",
+     "rencontrer",
+     "suivre",
+     "fou",
+     "porte"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:286.287.288.289.290"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-058",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "mauvais",
+     "genre",
+     "seulement",
+     "bébé",
+     "gagner"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:291.292.293.294.295"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-059",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "sous",
+     "sembler",
+     "droit",
+     "mois",
+     "type"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:296.297.298.299.300"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-060",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "ville",
+     "police",
+     "point",
+     "foutre",
+     "rappeler"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:301.302.303.304.305"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-061",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "putain",
+     "car",
+     "continuer",
+     "endroit",
+     "coeur"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:306.307.308.309.310"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-062",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "eux",
+     "côté",
+     "jeune",
+     "chaque",
+     "retrouver"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:311.312.313.314.315"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-063",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "sauver",
+     "façon",
+     "place",
+     "longtemps",
+     "dormir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:316.317.318.319.320"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-064",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "train",
+     "plein",
+     "boire",
+     "retourner",
+     "asseoir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:321.322.323.324.325"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-065",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "acheter",
+     "leurs",
+     "arme",
+     "dont",
+     "mot"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:326.327.328.329.330"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-066",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "corps",
+     "garçon",
+     "attention",
+     "tellement",
+     "écrire"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:331.332.333.334.335"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-067",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "lire",
+     "madame",
+     "important",
+     "ni",
+     "fort"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:336.337.338.339.340"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-068",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "matin",
+     "chambre",
+     "voici",
+     "quitter",
+     "heureux"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:341.342.343.344.345"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-069",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "partie",
+     "servir",
+     "terre",
+     "manquer",
+     "emmener"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:346.347.348.349.350"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-070",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "fin",
+     "adorer",
+     "vers",
+     "voler",
+     "eau"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:351.352.353.354.355"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-071",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "là-bas",
+     "battre",
+     "inquiéter",
+     "répondre",
+     "suite"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:356.357.358.359.360"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-072",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "euh",
+     "marier",
+     "bureau",
+     "mari",
+     "dur"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:361.362.363.364.365"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-073",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "enfin",
+     "aide",
+     "toucher",
+     "soeur",
+     "pardon"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:366.367.368.369.370"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-074",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "photo",
+     "devant",
+     "loin",
+     "prier",
+     "monter"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:371.372.373.374.375"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-075",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "possible",
+     "boulot",
+     "docteur",
+     "cause",
+     "mme"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:376.377.378.379.380"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-076",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "plutôt",
+     "compter",
+     "poser",
+     "chef",
+     "jeu"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:381.382.383.384.385"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-077",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "propos",
+     "école",
+     "celui",
+     "d'autres",
+     "prochain"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:386.387.388.389.390"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-078",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "mentir",
+     "hier",
+     "feu",
+     "dehors",
+     "confiance"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:391.392.393.394.395"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-079",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "vérité",
+     "cacher",
+     "imaginer",
+     "journée",
+     "fermer"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:396.397.398.399.400"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-080",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "reste",
+     "propre",
+     "génial",
+     "agir",
+     "téléphone"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:401.402.403.404.405"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-081",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "équipe",
+     "plan",
+     "amener",
+     "film",
+     "joli"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:406.407.408.409.410"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-082",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "parent",
+     "passé",
+     "dessus",
+     "vendre",
+     "décider"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:411.412.413.414.415"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-083",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "bouger",
+     "mariage",
+     "agent",
+     "guerre",
+     "choisir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:416.417.418.419.420"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-084",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "exactement",
+     "expliquer",
+     "cher",
+     "jeter",
+     "recevoir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:421.422.423.424.425"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-085",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "supposer",
+     "sécurité",
+     "promettre",
+     "chien",
+     "près"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:426.427.428.429.430"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-086",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "ramener",
+     "long",
+     "valoir",
+     "fête",
+     "préparer"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:431.432.433.434.435"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-087",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "gentil",
+     "derrière",
+     "presque",
+     "numéro",
+     "noir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:436.437.438.439.440"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-088",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "secret",
+     "capitaine",
+     "ben",
+     "raconter",
+     "accepter"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:441.442.443.444.445"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-089",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "service",
+     "tourner",
+     "ressembler",
+     "ceux",
+     "livre"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:446.447.448.449.450"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-090",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "moyen",
+     "apporter",
+     "ordre",
+     "lieu",
+     "pied"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:451.452.453.454.455"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-091",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "content",
+     "haut",
+     "protéger",
+     "coucher",
+     "enlever"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:456.457.458.459.460"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-092",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "pays",
+     "retour",
+     "certain",
+     "suffire",
+     "découvrir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:461.462.463.464.465"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-093",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "bas",
+     "prison",
+     "bientôt",
+     "envie",
+     "instant"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:466.467.468.469.470"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-094",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "tour",
+     "ainsi",
+     "sérieux",
+     "peine",
+     "détester"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:471.472.473.474.475"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-095",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "disparaître",
+     "ignorer",
+     "autant",
+     "cinq",
+     "carte"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:477.478.479.480.481"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-096",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "terminer",
+     "facile",
+     "difficile",
+     "présenter",
+     "meurtre"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:482.483.484.485.486"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-097",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "descendre",
+     "route",
+     "frapper",
+     "différent",
+     "compte"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:487.488.489.490.491"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-098",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "offrir",
+     "pièce",
+     "sujet",
+     "faute",
+     "conduire"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:492.493.494.495.496"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b1-099",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "choix",
+     "pire",
+     "esprit",
+     "seconde",
+     "quatre"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:497.498.499.500.501"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-000",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "vérifier",
+     "bizarre",
+     "dollar",
+     "parfois",
+     "flic"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:502.503.504.505.506"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-001",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "plaisir",
+     "ensuite",
+     "verre",
+     "cours",
+     "d'abord"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:507.508.509.510.511"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-002",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "état",
+     "réveiller",
+     "lâcher",
+     "humain",
+     "drôle"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:512.513.514.515.516"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-003",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "tiens",
+     "l'un",
+     "faux",
+     "permettre",
+     "lever"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:517.518.519.520.521"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-004",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "victime",
+     "rapport",
+     "appel",
+     "idiot",
+     "préférer"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:522.523.524.525.526"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-005",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "erreur",
+     "malade",
+     "blanc",
+     "dîner",
+     "rêve"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:527.528.529.530.531"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-006",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "lit",
+     "preuve",
+     "message",
+     "ceci",
+     "pauvre"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:532.533.534.535.536"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-007",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "réussir",
+     "avocat",
+     "assurer",
+     "remettre",
+     "sorte"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:537.538.539.540.541"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-008",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "million",
+     "rire",
+     "client",
+     "simple",
+     "impossible"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:542.543.544.545.546"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-009",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "obtenir",
+     "café",
+     "tôt",
+     "hôpital",
+     "couper"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:547.548.549.550.551"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-010",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "chemin",
+     "visage",
+     "détruire",
+     "dès",
+     "salle"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:552.553.554.555.556"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-011",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "président",
+     "clair",
+     "sauf",
+     "amuser",
+     "abandonner"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:557.558.559.560.561"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-012",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "nul",
+     "cool",
+     "force",
+     "plait",
+     "rue"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:562.563.564.565.566"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-013",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "musique",
+     "balle",
+     "courir",
+     "sûrement",
+     "seigneur"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:567.568.569.570.571"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-014",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "courant",
+     "sac",
+     "cul",
+     "roi",
+     "soirée"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:572.573.574.575.576"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-015",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "jack",
+     "refuser",
+     "avis",
+     "effet",
+     "celle"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:577.578.579.580.581"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-016",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "chanter",
+     "sens",
+     "attraper",
+     "groupe",
+     "intérieur"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:582.583.584.585.586"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-017",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "mlle",
+     "maintenir",
+     "casser",
+     "pleurer",
+     "face"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:587.588.589.590.591"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-018",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "six",
+     "réfléchir",
+     "gamin",
+     "partout",
+     "bras"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:592.593.594.595.596"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-019",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "retard",
+     "crime",
+     "calmer",
+     "calme",
+     "lettre"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:597.598.599.600.601"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-020",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "général",
+     "garde",
+     "tromper",
+     "apprécier",
+     "grave"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:602.603.604.605.606"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-021",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "blesser",
+     "intéresser",
+     "patron",
+     "maître",
+     "pousser"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:607.608.609.610.611"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-022",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "surtout",
+     "honneur",
+     "vivant",
+     "normal",
+     "réponse"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:612.613.614.615.616"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-023",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "ancien",
+     "clé",
+     "médecin",
+     "reprendre",
+     "déranger"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:617.618.619.620.621"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-024",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "loi",
+     "sinon",
+     "remercier",
+     "empêcher",
+     "pareil"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:622.623.624.625.626"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-025",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "mériter",
+     "cadeau",
+     "jurer",
+     "début",
+     "stupide"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:627.628.629.630.631"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-026",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "libre",
+     "récupérer",
+     "sale",
+     "baiser",
+     "souvent"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:632.633.634.635.636"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-027",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "inviter",
+     "exister",
+     "pardonner",
+     "taire",
+     "accident"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:637.638.639.640.641"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-028",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "rouge",
+     "probablement",
+     "ligne",
+     "relation",
+     "cheveu"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:642.643.644.645.646"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-029",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "chaud",
+     "pote",
+     "parfaire",
+     "dossier",
+     "scène"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:647.648.649.650.651"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-030",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "américain",
+     "avion",
+     "con",
+     "incroyable",
+     "situation"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:652.653.654.655.656"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-031",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "recherche",
+     "système",
+     "voix",
+     "âge",
+     "grâce"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:657.658.659.660.661"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-032",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "créer",
+     "noël",
+     "prix",
+     "bateau",
+     "bonsoir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:662.663.664.665.666"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-033",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "certains",
+     "rejoindre",
+     "amoureux",
+     "reconnaître",
+     "lumière"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:667.668.669.670.671"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-034",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "bout",
+     "spécial",
+     "présent",
+     "attaquer",
+     "simplement"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:672.673.674.675.676"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-035",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "prévenir",
+     "prouver",
+     "patient",
+     "est",
+     "conseil"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:677.678.679.680.681"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-036",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "cheval",
+     "parfait",
+     "réaliser",
+     "voyage",
+     "embrasser"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:682.683.684.685.686"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-037",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "arranger",
+     "sauter",
+     "danser",
+     "habitude",
+     "ressentir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:687.688.689.690.691"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-038",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "traiter",
+     "craindre",
+     "liste",
+     "rendez-vous",
+     "froid"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:692.693.694.695.696"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-039",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "mener",
+     "bienvenue",
+     "ferme",
+     "magnifique",
+     "dix"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:697.698.699.700.701"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-040",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "anniversaire",
+     "ailleurs",
+     "hôtel",
+     "oncle",
+     "neuf"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:702.703.704.705.706"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-041",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "épouser",
+     "table",
+     "complètement",
+     "doute",
+     "signer"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:707.708.709.710.711"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-042",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "sympa",
+     "approcher",
+     "éviter",
+     "lancer",
+     "discuter"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:712.713.714.715.716"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-043",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "virer",
+     "fier",
+     "dos",
+     "ficher",
+     "inspecteur"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:717.718.719.720.721"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-044",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "dangereux",
+     "public",
+     "espèce",
+     "bordel",
+     "chanson"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:722.723.724.725.726"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-045",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "impression",
+     "personnel",
+     "censé",
+     "tueur",
+     "autour"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:727.728.729.730.731"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-046",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "paix",
+     "règle",
+     "témoin",
+     "absolument",
+     "journal"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:732.733.734.735.736"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-047",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "prévoir",
+     "dégager",
+     "hors",
+     "mission",
+     "souhaiter"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:737.739.740.741.742"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-048",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "surveiller",
+     "colère",
+     "risquer",
+     "arrière",
+     "signifier"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:743.744.745.746.747"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-049",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "décision",
+     "ennemi",
+     "soin",
+     "proche",
+     "retirer"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:748.749.751.752.753"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-050",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "exact",
+     "faim",
+     "manière",
+     "papier",
+     "coin"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:754.755.756.757.758"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-051",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "bois",
+     "ravir",
+     "armée",
+     "camp",
+     "paraître"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:759.760.761.762.763"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-052",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "club",
+     "prince",
+     "dedans",
+     "jambe",
+     "boîte"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:764.765.766.767.768"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-053",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "information",
+     "professeur",
+     "tranquille",
+     "vol",
+     "or"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:769.770.771.772.773"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-054",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "fond",
+     "vaisseau",
+     "tenter",
+     "gauche",
+     "régler"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:774.775.776.777.778"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-055",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "plusieurs",
+     "soldat",
+     "bar",
+     "âme",
+     "gosse"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:779.780.781.782.783"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-056",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "déjeuner",
+     "diriger",
+     "compris",
+     "échapper",
+     "partager"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:784.785.786.787.788"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-057",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "avancer",
+     "mur",
+     "vue",
+     "moitié",
+     "brûler"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:789.790.791.792.793"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-058",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "étrange",
+     "marché",
+     "soleil",
+     "crier",
+     "visite"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:794.795.796.797.798"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-059",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "poste",
+     "intérêt",
+     "souffrir",
+     "sentiment",
+     "laquelle"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:799.800.801.802.803"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-060",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "lorsque",
+     "drogue",
+     "couvrir",
+     "trou",
+     "pari"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:804.805.806.807.808"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-061",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "forme",
+     "dame",
+     "responsable",
+     "capable",
+     "allô"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:809.810.811.812.813"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-062",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "obliger",
+     "contrôle",
+     "rêver",
+     "danger",
+     "animal"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:814.815.816.817.818"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-063",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "remarquer",
+     "traverser",
+     "selon",
+     "intéressant",
+     "bleu"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:819.820.821.822.823"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-064",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "triste",
+     "entier",
+     "doucement",
+     "mignon",
+     "charger"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:824.825.826.827.828"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-065",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "blague",
+     "second",
+     "dépêcher",
+     "répéter",
+     "appartenir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:829.830.831.832.833"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-066",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "parole",
+     "réunion",
+     "parier",
+     "opération",
+     "compagnie"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:834.835.836.837.838"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-067",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "classe",
+     "reposer",
+     "tom",
+     "douter",
+     "test"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:839.840.841.842.843"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-068",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "bord",
+     "contact",
+     "merveilleux",
+     "plaisanter",
+     "but"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:844.845.846.847.848"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-069",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "deviner",
+     "signe",
+     "surprise",
+     "travers",
+     "projet"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:849.850.851.852.853"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-070",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "héros",
+     "libérer",
+     "coupable",
+     "moi-même",
+     "centre"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:854.855.856.857.858"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-071",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "pute",
+     "rater",
+     "engager",
+     "gueule",
+     "chat"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:859.860.861.862.863"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-072",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "appartement",
+     "doux",
+     "excuse",
+     "respirer",
+     "debout"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:864.865.866.867.868"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-073",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "survivre",
+     "naître",
+     "bière",
+     "horrible",
+     "doigt"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:869.870.871.872.873"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-074",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "intelligent",
+     "riche",
+     "télé",
+     "cerveau",
+     "santé"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:874.875.876.877.878"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-075",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "contrôler",
+     "pourtant",
+     "sourire",
+     "fonctionner",
+     "enfer"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:879.880.881.882.883"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-076",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "ciel",
+     "combat",
+     "course",
+     "excellent",
+     "bête"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:884.885.886.887.888"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-077",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "bruit",
+     "risque",
+     "membre",
+     "enquête",
+     "bosser"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:889.890.891.892.893"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-078",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "chacun",
+     "officier",
+     "dommage",
+     "lieutenant",
+     "base"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:894.895.896.897.898"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-079",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "diable",
+     "expérience",
+     "attaque",
+     "habiter",
+     "supporter"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:899.900.901.902.903"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-080",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "bombe",
+     "juge",
+     "vidéo",
+     "directeur",
+     "retenir"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:904.905.906.907.908"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-081",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "dingue",
+     "connerie",
+     "milieu",
+     "caméra",
+     "filer"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:909.910.911.912.913"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-082",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "méchant",
+     "machine",
+     "suspect",
+     "enfuir",
+     "fleur"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:914.915.916.917.918"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-083",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "cuisine",
+     "construire",
+     "fenêtre",
+     "bouche",
+     "société"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:919.920.921.922.923"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-084",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "grandir",
+     "image",
+     "là-dedans",
+     "environ",
+     "banque"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:924.925.926.927.928"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-085",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "monstre",
+     "proposer",
+     "nettoyer",
+     "terrible",
+     "urgence"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:929.930.931.932.933"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-086",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "forcer",
+     "gérer",
+     "atteindre",
+     "étranger",
+     "gouvernement"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:934.935.936.937.938"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-087",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "honte",
+     "don",
+     "nouvelle",
+     "fuir",
+     "poursuivre"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:939.940.941.942.943"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-088",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "copain",
+     "niveau",
+     "bain",
+     "rose",
+     "anglais"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:944.945.946.947.948"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-089",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "position",
+     "profiter",
+     "action",
+     "remonter",
+     "hum"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:949.950.951.952.953"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-090",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "futur",
+     "pierre",
+     "peuple",
+     "époque",
+     "mer"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:954.955.956.957.958"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-091",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "surprendre",
+     "impliquer",
+     "peau",
+     "magasin",
+     "tel"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:959.960.961.962.963"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-092",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "quartier",
+     "toilette",
+     "silence",
+     "radio",
+     "recommencer"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:964.965.966.967.969"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-093",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "exemple",
+     "tort",
+     "vin",
+     "trace",
+     "regretter"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:970.971.972.973.974"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-094",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "soit",
+     "coincer",
+     "demande",
+     "copine",
+     "laisse"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:975.976.977.978.979"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-095",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "inutile",
+     "lequel",
+     "arrivé",
+     "code",
+     "félicitation"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:980.981.982.983.984"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-096",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "convaincre",
+     "ennui",
+     "résultat",
+     "commandant",
+     "paul"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:985.986.987.988.989"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-097",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "enceinte",
+     "réparer",
+     "vide",
+     "max",
+     "rôle"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:990.991.992.993.994"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-098",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "zone",
+     "débarrasser",
+     "séparer",
+     "espoir",
+     "oser"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:995.996.997.998.999"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "pack-b2-099",
+   "need": {
+    "type": "word_pack",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": null,
+    "targets": [
+     "adresse",
+     "morceau",
+     "causer",
+     "douleur",
+     "honnête"
+    ],
+    "theme": null,
+    "source": null,
+    "packId": "core:fr:1000.1001.1002.1003.1004"
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-adjective-agreement",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "adjective-agreement",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-adjective-placement",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "adjective-placement",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-adverb-formation",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "adverb-formation",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-avoir-expressions",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "avoir-expressions",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-basic-prepositions",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "basic-prepositions",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-body-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "body-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-c-est-il-y-a",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "c-est-il-y-a",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-clothing-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "clothing-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-colors-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "colors-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-common-adjectives",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "common-adjectives",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-common-verbs",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "common-verbs",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-comparatives-superlatives",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "comparatives-superlatives",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-contractions-au-du",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "contractions-au-du",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-countries-prepositions",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "countries-prepositions",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-daily-routine-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "daily-routine-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-days-months-seasons",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "days-months-seasons",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-de-after-negation",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "de-after-negation",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-definite-articles",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "definite-articles",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-demonstrative-adjectives",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "demonstrative-adjectives",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-depuis-pendant-il-y-a",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "depuis-pendant-il-y-a",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-describing-people",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "describing-people",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-directions-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "directions-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-dropped-ne-in-speech",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "dropped-ne-in-speech",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-etre-en-train-de",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "etre-en-train-de",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-everyday-connectors",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "everyday-connectors",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-everyday-transactions",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "everyday-transactions",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-everyday-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "everyday-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-family-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "family-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-feelings-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "feelings-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-food-drink-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "food-drink-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-futur-simple",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "futur-simple",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-greetings-politeness",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "greetings-politeness",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-group-task-language",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "group-task-language",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-health-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "health-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-home-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "home-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-il-faut-necessity",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "il-faut-necessity",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-imparfait",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "imparfait",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-imperative",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "imperative",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-indefinite-articles",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "indefinite-articles",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-informal-messages",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "informal-messages",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-introducing-yourself",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "introducing-yourself",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-invitations-and-arrangements",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "invitations-and-arrangements",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-jobs-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "jobs-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-leisure-sports-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "leisure-sports-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-likes-and-dislikes",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "likes-and-dislikes",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-modal-verbs",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "modal-verbs",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-nature-and-animals-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "nature-and-animals-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-near-future",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "near-future",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-negation",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "negation",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-noun-gender",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "noun-gender",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-numbers-time",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "numbers-time",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-object-pronouns",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "object-pronouns",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-on-pronoun",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "on-pronoun",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-online-transactions",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "online-transactions",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-partitive-articles",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "partitive-articles",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-passe-compose-avoir",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "passe-compose-avoir",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-passe-compose-etre",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "passe-compose-etre",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-places-town-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "places-town-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-plurals",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "plurals",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-polite-requests",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "polite-requests",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-possessive-adjectives",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "possessive-adjectives",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-prepositions-place-time",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "prepositions-place-time",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-present-er-verbs",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "present-er-verbs",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-present-ir-re-verbs",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "present-ir-re-verbs",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-present-irregular",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "present-irregular",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-quantity-expressions",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "quantity-expressions",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-questions",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "questions",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-reflexive-verbs",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "reflexive-verbs",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-relative-qui-que",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "relative-qui-que",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-relaying-simple-information",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "relaying-simple-information",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-relaying-the-main-point",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "relaying-the-main-point",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-savoir-vs-connaitre",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "savoir-vs-connaitre",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-shopping-money-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "shopping-money-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-simple-online-posts",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "simple-online-posts",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-stressed-pronouns",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "stressed-pronouns",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-subject-pronouns",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "subject-pronouns",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-travel-transport-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "travel-transport-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-tu-vs-vous",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "tu-vs-vous",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-venir-de-recent-past",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A2",
+    "conceptId": "venir-de-recent-past",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  },
+  {
+   "id": "ml-weather-vocab",
+   "need": {
+    "type": "micro_lesson",
+    "language": "fr",
+    "level": "A1",
+    "conceptId": "weather-vocab",
+    "targets": [],
+    "theme": null,
+    "source": null
+   },
+   "nativeLanguage": "en"
+  }
+ ]
+}

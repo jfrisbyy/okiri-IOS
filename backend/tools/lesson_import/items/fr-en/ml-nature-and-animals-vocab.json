@@ -1,0 +1,141 @@
+{
+ "case": "ml-nature-and-animals-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "c722a7ad-acfa-4eca-8100-a3cfaa6b3024",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "nature-and-animals-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Nature and animals",
+  "intro": {
+   "rule": "Learn animals and countryside words together with their article (\"le\" or \"la\"), and use them in short sentences about where things are or what they do.",
+   "example": "Nous marchons dans la forêt.",
+   "exampleMeaning": "We are walking in the forest.",
+   "commonMistake": "Reading \"la campagne\" as \"campaign\"; it means the countryside."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which animal is \"une vache\"?",
+    "statement": null,
+    "options": [
+     "A cow",
+     "A horse",
+     "A sheep"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "une vache",
+    "meaning": "a cow",
+    "hint": null,
+    "explanation": "\"Une vache\" is a cow; a horse is \"un cheval\" and a sheep is \"un mouton\".",
+    "conceptId": "nature-and-animals-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Un mouton\" means a goat.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "un mouton",
+    "meaning": "a sheep",
+    "hint": null,
+    "explanation": "\"Un mouton\" is a sheep; a goat is \"une chèvre\".",
+    "conceptId": "nature-and-animals-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Les oiseaux volent dans le _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "ciel",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ciel",
+    "meaning": "The birds fly in the sky.",
+    "hint": "The birds fly in the sky.",
+    "explanation": "\"Le ciel\" is the sky, where birds fly.",
+    "conceptId": "nature-and-animals-vocab",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "The horse is in the field.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Le cheval est dans le champ.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Le cheval est dans le champ.",
+    "meaning": "The horse is in the field.",
+    "hint": null,
+    "explanation": "\"Un cheval\" is a horse and \"un champ\" is a field.",
+    "conceptId": "nature-and-animals-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

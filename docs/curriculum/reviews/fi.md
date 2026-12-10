@@ -11,6 +11,12 @@ applied: 48
 rejected: 0
 owner: 1
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 11
+evidence_sources_unreachable: 5
+evidence_tags_upgraded: 32
+evidence_claims_corrected: 1
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviewer passes over the four Finnish files (`docs/curriculum/fi.md`,
@@ -105,3 +111,49 @@ resolver agrees with the reviewer from its own knowledge but did not read a gram
 | D5 | `vowel-harmony` and written endings (B6) | Not raised | Add a grammar concept `harmony-in-endings`, or make harmony part of the ending concepts' proofs | The second option applied; no new concept | Same effect without a new id, coverage row and notes entry: the ending concepts already prove the endings, and a harmony error is an error in that ending. The sound side stays a D8 pronunciation concept | resolved |
 | D6 | Connector overlap (B14, part) | Not raised | Let `everyday-connectors` own only *kun*, *koska*, *jos* and *sitten* at A2 | Not applied as written; instead the description says the forms are owned by the two grammar concepts and the grading notes add a one-owner evidence rule (the task's target decides which concept is credited) | *kun*, *koska* and *jos* are also the forms of `subordinators-etta-kun-koska-jos` (A2), so the suggestion would move the overlap rather than remove it. A phrasing concept about linking sentences naturally uses grammar forms; the evidence rule removes the double count | resolved |
 | D7 | Is the frequency plan ready? | Accurate: every [V computed] figure and licence claim checks out; two small fixes (A9, A23) | Accurate, but lessons cannot use it: no vulgar flag, no band ownership, no topic assignment, band numbering out of step with the notes (B1–B3) | Both accepted: A's corrections and B's additions applied | The reviews answer different questions (are the facts right; can a lesson writer use it). Nothing in B's additions changes a fact A verified | resolved |
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 under `docs/languages/STANDARD.md` §2.6. Every upgrade below is traceable to a passage read on that date. A fetched page that did not state a claim left the claim at [I].
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| S1 | Wikipedia, Finnish grammar (raw wikitext) | https://en.wikipedia.org/wiki/Finnish_grammar | fetched 2026-12-09 | 45: pronoun, demonstrative, interrogative, relative, reflexive and indefinite tables; tense-aspect forms; imperative; potential; passive; negation; infinitives; participles; plural; adpositions; marginal cases | 25 (notes) + 1 (map, *mä oon*) + 1 (phonology, *oon*) | 0 |
+| S2 | Wikipedia, Finnish phonology (raw wikitext) | https://en.wikipedia.org/w/index.php?title=Finnish_phonology&action=raw | fetched 2026-12-09 | 30 existing [V WP] tags re-checked (inventory, allophones, gemination, glottal stop, stress, diphthongs, syllable structure) | 0 | 1 (timing wording) |
+| S3 | Korpela, Pronunciation of Finnish in a nutshell | https://jkorpela.fi/suomi/fon.html | fetched 2026-12-09 | 18 existing [V KORP] tags re-checked; 8 [I] claims asked about (schwa, intonation, å, alphabetical order, hyphenation, half-long vowel, glottal stop): not stated, left [I] | 0 | 0 |
+| S4 | Puhutsä suomee? course page | https://sites.google.com/view/puhekielikurssi/puhekielen-verkkokurssi/for-students | fetched 2026-12-09 | colloquial forms in module titles | 5 (phonology) + 1 (notes) + 1 (map) | 0 |
+| S5 | IPA, list of Illustrations of the IPA in JIPA since 1998 | https://www.internationalphoneticassociation.org/content/audio-files-illustrations-ipa-public | fetched 2026-12-09 | whether a JIPA Finnish Illustration exists (Suomi, Toivanen & Ylitalo 2008 is a book, not a JIPA Illustration): none listed | 1 | 0 |
+| S6 | FrequencyWords README and LICENSE | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | licence "CC-by-sa-4.0 for content", MIT for code, OpenSubtitles 2018 pointer: match the gate block | 0 (already [V]) | 0 |
+| S7 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | title, no NonCommercial element, §3(a) attribution, §3(b) ShareAlike: match `commercial_use: yes`, `share_alike: yes` | 0 (already [V]) | 0 |
+| S8 | taajuussanasto9996 README | https://www.kielipankki.fi/download/taajuussanasto9996/README.txt | fetched 2026-12-09 | CC BY-ND-NC 1.0, 9,996 lemmas, 43,999,826 words, 2004 | 0 (already [V]) | 0 |
+| S9 | YKI test (Wikipedia) | https://en.wikipedia.org/wiki/YKI_test | fetched 2026-12-09 | six levels = CEFR A1-C2, numbered 1-6 | 0 (already [V]) | 0 |
+| S10 | Omorfi COPYING, Turku parser LICENSE, wordfreq README, Wikimedia dumps legal page, Stanza and libvoikko PyPI JSON, UD Finnish-TDT page | URLs as cited in `frequency/fi.md` Sources rows 4-9 | fetched 2026-12-09 | GPL-3.0; Apache-2.0; wordfreq `fi` row and the sunset and CSV statements; GFDL + CC BY-SA 4.0; Stanza 1.15.1 Apache-2.0; libvoikko 4.3 classifiers; 201,949 tokens, 15,136 sentences, CC BY-SA 4.0 | 0 (already [V]) | 0 |
+| S11 | OPUS OpenSubtitles API (v2018, latest), Kielipankki Parole list page, Wikimedia fiwiki dump listing, Kielipankki Suomi24 page | URLs as cited in `frequency/fi.md` Sources rows 1, 2, 10, 12, 14 | fetched 2026-12-09 | 64,439 and 139,983 documents; 17 million tokens; 995,405,825 bytes dated 01-Dec-2026; PUB and ACA versions | 0 (already [V]) | 0 |
+| S12 | Iso suomen kielioppi (VISK) | https://scripta.kotus.fi/visk/ (also kaino.kotus.fi) | unreachable: HTTP 403 on every attempt | all VISK-based [I] claims | 0 | 0 |
+| S13 | Suomi, Toivanen & Ylitalo (2008) | https://jultika.oulu.fi (open PDF) | unreachable: HTTP 403 (recorded in the phonology gate block; not retried) | STY-based [I] claims | 0 | 0 |
+| S14 | Migri YKI page | https://migri.fi/en/national-certificate-of-language-proficiency-yki- | unreachable: HTTP 403 | YKI level placement beyond the Wikipedia article | 0 | 0 |
+| S15 | Kotus open data and licensing | https://kotus.fi/en/corpora_and_other_material/about_the_corpora_and_other_material/open_data_and_licensing | unreachable: HTTP 404 (Kotus "page not found") | claim "CC BY 4.0" stays [I] | 0 | 0 |
+| S16 | Kotus Parole licence record | http://urn.fi/urn:nbn:fi:lb-20140730146 | unreachable: HTTP 403 | licence stays unverified | 0 | 0 |
+
+Counts: 11 source rows fetched (S10 and S11 each group several pages that were all read), 5 unreachable (S12 to S16; the VISK host kaino.kotus.fi is counted with S12). The YKI levels, the licence text of the frequency plan's primary source and its README were read and match the gate block; `licence_checked` is unchanged (2026-12-09 [V]). The English Wikipedia articles are secondary sources for Iivonen & Harnud (2005) and Suomi et al. (2008); the primary texts were not read.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| C1 | phonology | Prosody, Rhythm and timing | "Finnish is not truly syllable-timed or stress-timed [V WP]" | "not really isochronic at any level" (the source does not use the terms syllable-timed or stress-timed) [V WP] | S2 |
+
+No existing [V] tag was downgraded. No claim was contradicted by a fetched source; C1 narrows a paraphrase to what the source says. Notes: `verb-types-present` keeps the six-type scheme as [I]; the Wikipedia article says verbs are "usually divided into seven groups", a counting difference that is now recorded in that entry's Sources line and is not resolved.
+
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (40 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-fi-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 4 | `notes/fi.md:27` | [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_… | hold | Finnish grammar raw: mä oon, sä oot, me ollaan, te ootte, ne on |
+| 12 | `notes/fi.md:356` | [V-att PSK]… | hold | puhekielikurssi page: module titles Mä ja sä, Sul on flunssa!, Onks, Meneeks, Mennäänks, Ootsä jo muuttanu? |
+| 14 | `notes/fi.md:435` | [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_… | hold | raw: imperfect formed with -i- plus personal suffixes, e.g. otin |
+| 33 | `phonology/fi.md:27` | [V-att PSK]… | hold | as [12] |
+| 36 | `phonology/fi.md:229` | [V-att PSK]… | hold | raw table: mä oon |

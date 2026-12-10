@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-081",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "6c4356de-a19f-42a8-8b5a-56eeef9467b2",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "équipe",
+   "plan",
+   "amener",
+   "film",
+   "joli"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Team, Plan and Film",
+  "intro": null,
+  "entries": [
+   {
+    "form": "équipe",
+    "meaning": "team",
+    "example": "Mon équipe est bonne.",
+    "exampleMeaning": "My team is good."
+   },
+   {
+    "form": "plan",
+    "meaning": "plan; map",
+    "example": "J'ai un plan.",
+    "exampleMeaning": "I have a plan."
+   },
+   {
+    "form": "amener",
+    "meaning": "to bring (someone along)",
+    "example": "J'amène mon frère.",
+    "exampleMeaning": "I am bringing my brother."
+   },
+   {
+    "form": "film",
+    "meaning": "film, movie",
+    "example": "Ce film est long.",
+    "exampleMeaning": "This film is long."
+   },
+   {
+    "form": "joli",
+    "meaning": "pretty, nice",
+    "example": "C'est joli.",
+    "exampleMeaning": "It is pretty."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"team\"?",
+    "statement": null,
+    "options": [
+     "plan",
+     "équipe",
+     "film"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "équipe",
+    "meaning": "team",
+    "hint": null,
+    "explanation": "Équipe means \"team\". Plan means \"plan\" or \"map\" and film means \"film\".",
+    "conceptId": null,
+    "targets": [
+     "équipe",
+     "plan",
+     "film"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Joli\" means \"ugly\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "joli",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Joli means \"pretty\" or \"nice\", the opposite of ugly.",
+    "conceptId": null,
+    "targets": [
+     "joli"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "the film",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "le film",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "film",
+    "meaning": "film, movie",
+    "hint": null,
+    "explanation": "Film is masculine, so \"the\" is le.",
+    "conceptId": null,
+    "targets": [
+     "film"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:406.407.408.409.410"
+ }
+}

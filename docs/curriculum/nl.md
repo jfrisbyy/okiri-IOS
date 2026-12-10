@@ -53,7 +53,7 @@ decision, 8 December 2026, mapping round 3). The readiness brief is `docs/langua
 (hi), Brazilian Portuguese (pt-BR), French (fr). Contrast notes are in §5.
 
 **Reference descriptions** (full entries in §7):
-- **ANS:** *Algemene Nederlandse Spraakkunst* (2nd ed., 1997), online as the e-ANS of the
+- **ANS:** *Algemene Nederlandse Spraakkunst* (the online e-ANS is the third edition, version 3.1.7 of March 2026; the 1997 second edition is archived on the site [V e-ANS home page, e-ans.ivdnt.org, read 2026-12-09]), online as the e-ANS of the
   Instituut voor de Nederlandse Taal, https://e-ans.ivdnt.org (site reachable 8 December 2026; the notes file read its table of
   contents on 9 December [V-doc `notes/nl.md`]). Its grammar and phonology chapters are the reference for every grammar concept; I did
   not read the relevant sections in this pass, so each ANS citation is [I].
@@ -67,7 +67,7 @@ decision, 8 December 2026, mapping round 3). The readiness brief is `docs/langua
   page read 8 December 2026 [V]). Exam tasks are cited from my knowledge [I].
 - **CNaVT:** the *Certificaat Nederlands als Vreemde Taal*, the Taalunie's exam for learners
   abroad (listed on taalunie.org [I; site reachable, page not read]); its profiles are cited from my knowledge [I].
-- **NT2Lex:** a CEFR-graded lexicon of Dutch as a foreign language (A1–C1): frequency
+- **NT2Lex:** a CEFR-graded lexicon of Dutch as a foreign language (A1–C1 [V NT2Lex page, cental.uclouvain.be/cefrlex/nt2lex/, read 2026-12-09]): frequency
   distributions of 17,743 words and expressions; 11,999 senses and 8,934 synsets linked to Open
   Dutch WordNet; Tack et al. 2018 [V https://aclanthology.org/W18-0514/, abstract read
   2026-12-09].
@@ -765,7 +765,7 @@ In rough order of impact:
 
 ## 7. Sources
 
-- Algemene Nederlandse Spraakkunst (ANS), 2nd ed. (Haeseryn et al., 1997); e-ANS,
+- Algemene Nederlandse Spraakkunst (ANS), e-ANS is the 3rd ed., version 3.1.7, March 2026 (2nd ed. Haeseryn et al., 1997, archived on the site) [V e-ANS home page, e-ans.ivdnt.org, read 2026-12-09]; e-ANS,
   https://e-ans.ivdnt.org (site reachable 8 December 2026; table of contents read 9 December by
   the notes pass [V-doc `notes/nl.md`]; content I)
 - Nederlandse Taalunie. *Woordenlijst Nederlandse Taal*, https://woordenlijst.org (site reachable

@@ -1,0 +1,170 @@
+{
+ "case": "pack-b1-019",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [
+   {
+    "question": null,
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [
+    {
+     "question": null,
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "f7f45096-9cd8-4c52-855a-08e614e37d8d",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "ces",
+   "arriver",
+   "maintenant",
+   "falloir",
+   "donner"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "These, now and giving",
+  "intro": null,
+  "entries": [
+   {
+    "form": "ces",
+    "meaning": "these, those",
+    "example": "Ces pommes sont bonnes.",
+    "exampleMeaning": "These apples are good."
+   },
+   {
+    "form": "arriver",
+    "meaning": "to arrive, to come",
+    "example": "Le train arrive à huit heures.",
+    "exampleMeaning": "The train arrives at eight."
+   },
+   {
+    "form": "maintenant",
+    "meaning": "now",
+    "example": "Maintenant, je suis à la maison.",
+    "exampleMeaning": "Now I am at home."
+   },
+   {
+    "form": "falloir",
+    "meaning": "to be necessary (used as il faut)",
+    "example": "Il faut un euro pour le café.",
+    "exampleMeaning": "You need one euro for the coffee."
+   },
+   {
+    "form": "donner",
+    "meaning": "to give",
+    "example": "Je te donne mon numéro.",
+    "exampleMeaning": "I give you my number."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means 'now'?",
+    "statement": null,
+    "options": [
+     "donner",
+     "maintenant",
+     "ces",
+     "arriver"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "maintenant",
+    "meaning": "now",
+    "hint": null,
+    "explanation": "Maintenant means 'now'.",
+    "conceptId": null,
+    "targets": [
+     "maintenant"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Il faut » is used to say that something is necessary.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "falloir",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Falloir only appears as il faut, meaning 'it is necessary' or 'you need'.",
+    "conceptId": null,
+    "targets": [
+     "falloir"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Elle _____ chez nous à midi.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "arrive",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "arrive",
+    "meaning": "arrives",
+    "hint": "She arrives at our place at noon.",
+    "explanation": "With elle, the verb arriver takes the form arrive.",
+    "conceptId": null,
+    "targets": [
+     "arriver"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:96.97.98.99.100"
+ }
+}

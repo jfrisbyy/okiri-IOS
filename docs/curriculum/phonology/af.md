@@ -246,8 +246,8 @@ All items below concern recognition first; production is taught from A2 (`weak-f
 - **n-deletion with nasalisation before s**: *dans* [dãːs] is the norm in monosyllables; *mens*
   [mɛ̃ːs]; *spons* [spɔ̃ːs]; common words such as *Afrikaans* vary, rarer words keep [n]; *guns*
   more often keeps [n] [V, secondary: WP]. Also before *f* (MAP), not checked [I].
-- **Hiatus and g-loss**: historic intervocalic *g* has dropped in many words (spelling
-  alternations such as *dag* – *dae*, *oog* – *oë*, *hoog* – *hoë*) [I]; the hiatus is filled by a
+- **Hiatus and g-loss**: historic intervocalic *g* has dropped in many words [I] (spelling
+  alternations such as *dag* – *dae*, *oog* – *oë*, *hoog* – *hoë* are listed on the grammar page: [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]); the hiatus is filled by a
   weak [ɦ] or glide in some sequences (*ae*, *ûe*, *wîe*) [V, secondary: WP].
 - **Diminutive diphthongisation** before *-tjie* / *-ie* (see Inventory) [V, secondary: WP].
 - **Vowel shortening** of long *aa* in frequent words (*aan* with short /a/ is standard) [V,

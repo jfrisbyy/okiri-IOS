@@ -1,0 +1,149 @@
+{
+ "case": "ml-online-transactions",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "a4289735-7bd2-4784-8538-30a647a4efca",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "online-transactions",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Ordering and booking online",
+  "intro": {
+   "rule": "Shopping and booking sites guide you with short buttons and polite instructions, often with the imperative (cliquez, entrez, choisissez). Learn the key phrases and what they mean in context.",
+   "example": "Cliquez sur le bouton pour payer en ligne.",
+   "exampleMeaning": "Click the button to pay online.",
+   "commonMistake": "Reading commander as 'to command' instead of 'to order'."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "You want to put a jacket in your online shopping cart. Which button do you click?",
+    "statement": null,
+    "options": [
+     "Ajouter au panier",
+     "Supprimer mon compte",
+     "Annuler la commande",
+     "Mot de passe oublié"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Ajouter au panier",
+    "meaning": "Add to cart",
+    "hint": null,
+    "explanation": "Ajouter au panier means 'add to cart'. The other buttons delete an account, cancel an order or reset a password.",
+    "conceptId": "online-transactions",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The button 'Valider la commande' means 'Confirm the order'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Valider la commande",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Valider means to confirm, and la commande is the order.",
+    "conceptId": "online-transactions",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "A shop's page says 'Livraison gratuite dès 50 euros.' What does it mean?",
+    "statement": null,
+    "options": [
+     "Delivery is free from 50 euros.",
+     "Delivery takes 50 days.",
+     "Delivery costs 50 euros."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Livraison gratuite dès 50 euros",
+    "meaning": "Free delivery from 50 euros",
+    "hint": null,
+    "explanation": "Gratuite means free and dès means 'from', so delivery is free once you spend 50 euros.",
+    "conceptId": "online-transactions",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I would like to book a room.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je voudrais réserver une chambre.",
+    "accepted": [
+     "J'aimerais réserver une chambre.",
+     "Je souhaiterais réserver une chambre."
+    ],
+    "closeEnough": [],
+    "form": "Je voudrais réserver une chambre.",
+    "meaning": "I would like to book a room.",
+    "hint": null,
+    "explanation": "Je voudrais is the polite way to ask for something, and réserver means to book.",
+    "conceptId": "online-transactions",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

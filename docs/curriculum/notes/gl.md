@@ -306,7 +306,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** The open/closed distinction distinguishes some words and verb forms and is a large part of a native-sounding accent.
 - **Pitfalls:** Spanish speakers have five vowels and say every e and o mid. English speakers reduce unstressed vowels. Portuguese speakers reduce unstressed vowels (European more than Brazilian) and nasalise. French speakers have the open/closed pairs, a positive transfer, but different distributions.
 - **Teach and prove:** Listening discrimination, Say-it with feedback. Pronunciation is excluded from level-up; open/closed vowels are feedback only, never scored.
-- **Sources:** Normas §2.7.1 (diacritic accent marks the open vowel) and §17.2.5.1 (open/closed alternation) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; Regueira, "Galician", *JIPA* (1996) [I]; scoring policy `docs/curriculum/gl.md` §4 [V-doc].
+- **Sources:** Normas §2.7.1 (diacritic accent marks the open vowel) and §17.2.5.1 (open/closed alternation) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; Regueira, "Galician", *JIPA* (1996), vowel chart and word list with ter, berro, corro, nos [V JIPA 1996, https://doi.org/10.1017/S0025100300006162, read 2026-12-09]; scoring policy `docs/curriculum/gl.md` §4 [V-doc].
 
 ### `x-and-sh-sound`
 - **Form:** x is /ʃ/ (sh) in native words (xente, xaneiro, eixe); in learned words it is [ks] (sexo, taxativo), with a general tendency to [s] (exame, éxito), especially before a consonant (exterior).
@@ -719,9 +719,9 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Sources:** Normas §17.1 (pospretérito) and §17.3 (diría, faría, podería, querería, sabería, tería, viría) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `imperfect-subjunctive`
-- **Form:** Third person plural preterite stem plus -se: andase, andases, andase, andásemos, andásedes, andasen; varrese; partise; fose (ser and ir), tivese, estivese, fixese, dixese, puidese, quixese, soubese, viñese, dese, houbese. Only the -se form exists; the -ra form is the indicative pluperfect (`pluperfect-simple`).
+- **Form:** Third person plural preterite stem plus -se: andase, andases, andase, andásemos, andásedes, andasen; varrese; partise; fose (ser and ir), tivese, estivese, fixese, dixese, puidese, quixese, soubese, viñese, dese, houbese. The -se form is the norm's subjunctive preterite; the -ra form is the indicative pluperfect (`pluperfect-simple`), but the norm also lets -ra serve as a subjunctive preterite in a few constructions (its example: a counterfactual with fixéralo) and recommends keeping the two tenses apart [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09].
 - **Use:** Unreal conditions with se (`if-clauses`), past wishes and requests (quería que), como se.
-- **Pitfalls:** Spanish speakers use the -ra form (*tivera for tivese), which in Galician means had had: the single most misleading Spanish transfer at B1. Portuguese speakers write tivesse with double s. English speakers use the simple past.
+- **Pitfalls:** Spanish speakers use the -ra form (*tivera for tivese), which in Galician is normally the pluperfect (had had), although the norm tolerates -ra as a subjunctive in a few constructions: the most misleading Spanish transfer at B1 [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09]. Portuguese speakers write tivesse with double s. English speakers use the simple past.
 - **Teach and prove:** Choose -se or -ra in context, typed fill-blank, transform from present to past wish. One productive use: a correct -se form in an unreal condition or past wish.
 - **Sources:** Normas §17.1 (pretérito de subxuntivo in -se; antepretérito in -ra) and §17.3 (irregular forms) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
@@ -963,7 +963,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Marks events as not asserted: aims, conditions, concessions about the unknown, and future time in subordinate clauses. *aínda que* with the indicative concedes a known fact, with the subjunctive a hypothetical or irrelevant one, a meaning contrast to teach explicitly [I]. Neutral across registers; the *-se* form is fully alive in speech [I].
 - **Pitfalls:** Spanish speakers use the *-ra* form as an imperfect subjunctive; in Galician *cantara* is the simple pluperfect indicative (or a conditional in some speech), so the subjunctive must be *cantase* [I]. Brazilian Portuguese speakers carry over the future subjunctive after *cando* and *se* (*quando eu chegar* type), where Galician speech and the standard use the present subjunctive *cando chegue* [I]. French speakers put the future indicative after *cando* (French *quand* + future) [I]. English, Chinese and Hindi speakers lack a productive subjunctive and default to the indicative [I].
 - **Teach and prove:** Choose-the-form in context (indicative or subjunctive, present or *-se*), typed fill-blank of the verb after a trigger, transform a main clause from present to past so the subordinate verb shifts tense. One productive use = a correct subjunctive form, correctly chosen tense, typed or said after a trigger in a free or semi-free answer.
-- **Sources:** GLG Gramática, verb mood chapters [I]; Normas, verb morphology [I]; map B2 table [V-doc map].
+- **Sources:** GLG Gramática, verb mood chapters [I]; Normas §17.1 (paradigms of the moods and tenses) [V Normas 23rd ed., https://publicacions.academia.gal/index.php/rag/catalog/download/252/248/152?inline=1, read 2026-12-09]; map B2 table [V-doc map].
 
 ### `inflected-infinitive-advanced`
 - **Form:** Endings on the infinitive: zero, *-es*, zero, *-mos*, *-des*, *-en* (cantar, cantares, cantar, cantarmos, cantardes, cantaren) [V, gl.wikipedia Infinitivo_conxugado, 9 Dec 2026]. In regular verbs the forms coincide with the future subjunctive [V, same page]. Frames: preposition + inflected infinitive (*para*, *ao*, *antes de*, *despois de*, *sen*), and impersonal frames *é mellor*, *convén* + inflected infinitive [I].
@@ -977,21 +977,21 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** The dense style of news headlines, reports and administrative text, where a clause becomes a noun phrase; learners must read it at B2 and produce it in reports, not in speech [I]. Speech and informal writing prefer verbs [I].
 - **Pitfalls:** Spanish speakers write *-ciones* for the plural (Galician *-cións*), *-dad* for *-dade* and make *-axe* nouns masculine (Galician *a viaxe*, *a paisaxe*, *a reportaxe*) [I]. Portuguese speakers write *-ção*/*-ções* [I]. English speakers overuse *de*-chains literally; Chinese and Hindi speakers find the noun-stacking hard to parse and need unpacking exercises [I].
 - **Teach and prove:** Transform a verb into its action noun (typed), unpack a headline noun phrase into a clause (choose the paraphrase), spot the gender of *-axe* nouns. One productive use = a correctly formed and gendered action noun with its plural, typed in a report-style answer.
-- **Sources:** GLG Gramática, word formation and noun phrase [I]; Normas, plural rules [I].
+- **Sources:** GLG Gramática, word formation and noun phrase [I]; Normas §11 (plural rules) [V Normas 23rd ed., https://publicacions.academia.gal/index.php/rag/catalog/download/252/248/152?inline=1, read 2026-12-09].
 
 ### `relative-cuxo`
 - **Form:** *cuxo*, *cuxa*, *cuxos*, *cuxas*, agreeing in gender and number with the thing possessed, not the possessor [I]. *o cal*, *a cal*, *os cales*, *as cales* after prepositions and in formal writing; neuter *o cal* / *o que* referring to a whole clause [I].
 - **Use:** *cuxo* expresses possession in a relative clause (whose) and belongs to formal and written registers; *o cal* after longer prepositions (*segundo o cal*, *sen os cales*) and to avoid ambiguity [I]. In speech both are rare [I].
 - **Pitfalls:** The spoken workaround *que* + possessive (*que o seu*) appears in natives' speech and in Spanish and Portuguese speakers' writing; teach it for recognition and *cuxo* for writing [I]. Spanish speakers write *lo cual* or *cuyo* spellings (Galician *o cal*, *cuxo* with *x*) [I]. English speakers make *cuxo* agree with the possessor, as English *whose* gives no cue [I]. Chinese and Hindi speakers, whose relative clauses work differently (pre-nominal *de*, *jo… vo*), need the structure built step by step [I].
 - **Teach and prove:** Choose the form of *cuxo* by the possessed noun; combine two clauses with *cuxo* (choose the correct combination); typed fill-blank of *o cal*/*a cal* after a preposition. One productive use = a correctly agreeing *cuxo* or *o cal* form in a written answer.
-- **Sources:** GLG Gramática, relatives [I]; Normas, relatives [I].
+- **Sources:** GLG Gramática, relatives [I]; Normas §15.5 (que, quen, cal, canto, cuxo) [V Normas 23rd ed., https://publicacions.academia.gal/index.php/rag/catalog/download/252/248/152?inline=1, read 2026-12-09].
 
 ### `clitic-placement-advanced`
 - **Form:** Default enclisis (pronoun after the verb), proclisis after triggers (negation *non*, many adverbs such as *xa*, *tamén*, *aínda*, *só*, quantifiers, wh-words, subordinators) [I]. In verb groups the pronoun goes on the auxiliary or on the infinitive (pronoun on the infinitive or on the auxiliary) and before the auxiliary when a trigger precedes [I]. With an infinitive after a preposition both positions occur; proclisis is common with the inflected infinitive (proclisis with an inflected infinitive after *para*) [I]. Allomorphs: *lo*/*la* after verb forms in *-r* and *-s* (*facelo*), *no*/*na* after forms ending in a diphthong (*deuno*) [I].
 - **Use:** Placement is grammatical, not stylistic, in plain clauses; in longer groups the choice of host is free, with written texts preferring the pronoun on the auxiliary [I]. Fronted focus elements trigger proclisis [I].
 - **Pitfalls:** Spanish and French speakers put the pronoun before the conjugated verb in every plain clause (Spanish-style proclisis), the commonest error at all levels [I]. Brazilian Portuguese speakers do the same (Brazilian proclisis) [I]. Splitting the pronoun from the group or placing it after a gerund-auxiliary group wrongly is common for English, Chinese and Hindi speakers, who have no clitic model [I]. Learners forget the *-r* loss with *lo* (*facer* + *o* → *facelo*) [I].
 - **Teach and prove:** Choose the pronoun position in sentences with and without triggers; typed fill-blank of verb + pronoun with allomorphs; transform a positive group into a negative one (pronoun moves). One productive use = a verb group with the pronoun correctly placed and spelled, typed or said, in a context that needs a placement decision.
-- **Sources:** GLG Gramática, pronoun placement chapter [I]; Normas, clitic allomorphs and hyphen-free writing [I]; map contrast notes es, pt-BR, fr [V-doc map §5].
+- **Sources:** GLG Gramática, pronoun placement chapter [I]; Normas §15.1.2 (clitic allomorphs o/lo/no) [V Normas 23rd ed., https://publicacions.academia.gal/index.php/rag/catalog/download/252/248/152?inline=1, read 2026-12-09]; hyphen-free writing [I]; map contrast notes es, pt-BR, fr [V-doc map §5].
 
 ### `aspectual-periphrases`
 - **Form:** *andar a* + infinitive (going around doing, repeatedly), *poñerse a* + infinitive and *botar a* + infinitive (start; *botar a* for sudden starts), *deixar de* + infinitive (stop), *volver* + infinitive, with or without *a* (again), *levar* + gerund (duration up to now), *levar* + participle (accumulated result, participle agreeing), *ir* + gerund (gradual change), *chegar a* + infinitive (culmination), *acabar de* + infinitive (just done) [I].
@@ -1124,7 +1124,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Disagreeing without offence; Galician conversational style values indirectness (see `irony-and-understatement`) [I].
 - **Pitfalls:** *mais* (but) vs *máis* (more) is a diacritic pair [I]. Spanish speakers say *estar de acuerdo*; Galician *estar de acordo* [I]. English speakers are too blunt with a bare *non* [I].
 - **Teach and prove:** Scene target: disagree with a character's opinion; choose the softest acceptable reply. One productive use = a reply that contains a Form marker of partial agreement or softening (*en parte*, *si, pero*, conditional), the scene's address form, and meets the LLM-rubric criterion "states the disagreement and a reason without a bare *non*".
-- **Sources:** CEFR shared id [V-doc can-do.md]; Normas, diacritic accents [I].
+- **Sources:** CEFR shared id [V-doc can-do.md]; Normas §2.7.1 (diacritic accents) [V Normas 23rd ed., https://publicacions.academia.gal/index.php/rag/catalog/download/252/248/152?inline=1, read 2026-12-09].
 
 ### `reformulating`
 - **Form:** *ou sexa*, *é dicir*, *mellor dito*, *isto é*, *quero dicir* [I].
@@ -1182,7 +1182,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** In Galician it has been displaced by other subjunctive forms and by the present indicative; it survives weakly in speech, in nineteenth-century literature, in formal language, and in fixed sayings and popular songs [V, same page]. Legal and administrative texts are where a learner most likely meets it [I].
 - **Pitfalls:** Learners read *puxer*-type forms as misprints or infinitives; Spanish speakers know the category only from fossil legal phrases [I]. Brazilian Portuguese speakers know it as a living form and may produce it, where Galician speech uses the present subjunctive (see `subjunctive-in-all-clauses`) [I]. English, French, Chinese and Hindi speakers have no equivalent [I].
 - **Teach and prove:** Reading items: identify the form in a cited legal or literary passage and choose its present-subjunctive equivalent. Recognition only.
-- **Sources:** https://gl.wikipedia.org/wiki/Futuro_de_subxuntivo [V, read 9 Dec 2026]; Normas, verb morphology [I].
+- **Sources:** https://gl.wikipedia.org/wiki/Futuro_de_subxuntivo [V, read 9 Dec 2026]; Normas §17.1 (futuro de subxuntivo "desaparecido da fala viva", kept in legal language; forms in the paradigm) [V Normas 23rd ed., https://publicacions.academia.gal/index.php/rag/catalog/download/252/248/152?inline=1, read 2026-12-09].
 
 ### `formal-written-syntax`
 - **Form:** Absolute participle clauses (participle agreeing with its noun, placed first); inflected infinitive clauses after *ao*, *logo de*, *despois de*, *tras*; proclisis after fronted elements; long noun phrases with *o devandito*, *o referido*, *conforme a*, *nos termos de*, *mediante* [I].
@@ -1359,7 +1359,7 @@ oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency
 - **Use:** Carrying fine distinctions of focus and contrast in speech [I].
 - **Pitfalls:** Chinese and Hindi speakers produce flat or syllable-timed contours; English speakers reduce unstressed vowels, which Galician does not [V-doc map §4]. French speakers put phrase-final stress everywhere [V-doc map §5 fr]. Not counted for level-up [V-doc map §1].
 - **Teach and prove:** Listen and choose the focused word; Say-it imitation. Feedback only, never scored [V-doc map §4].
-- **Sources:** Normas, diacritic accents [I]; map §4 [V-doc map].
+- **Sources:** Normas §2.7.1 (diacritic accents) [V Normas 23rd ed., https://publicacions.academia.gal/index.php/rag/catalog/download/252/248/152?inline=1, read 2026-12-09]; map §4 [V-doc map].
 
 ### `regional-accents`
 - **Form:** The gheada (a breathy h-like sound for *g*), seseo, open and closed vowel differences, and the melodies of the western, central and eastern blocs, coast and inland [I]. Galician is also spoken in western Asturias, El Bierzo and Sanabria [I].

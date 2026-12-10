@@ -12,6 +12,18 @@ private enum Layout {
     /// Room below the top buttons for a banner.
     static let bannerTop: CGFloat = 64
     static let bannerIcon: CGFloat = 36
+    /// The kit's toolbar: side inset, top inset, the scrim behind it, and the disclosure badge on the avatar.
+    static let toolbarInset: CGFloat = 10
+    static let toolbarTop: CGFloat = 6
+    static let toolbarScrim: CGFloat = 96
+    static let disclosure: CGFloat = 14
+    static let feedTitle: CGFloat = 19
+    static let feedContext: CGFloat = 11
+    /// A menu card: its distance below the status bar and from the sides (account, feed).
+    static let menuTop: CGFloat = 55
+    static let accountMenuInset: CGFloat = 11
+    static let feedMenuInset: CGFloat = 14
+    static let menuShade: Double = 0.28
 }
 
 /// A short banner over the feed: a start with nothing to practise (C23) or the
@@ -160,6 +172,7 @@ private struct AppHomeScreen: View {
             activation: feedActivation,
             openPicker: { open(.feed) },
             resetFormats: { applySelection(FeedSelection(stream: selection.stream), nil) },
+            showForYou: { showForYou() },
             start: { start($0) },
             overlayChanged: { feedOverlay = $0 }
         )
@@ -201,67 +214,112 @@ private struct AppHomeScreen: View {
         }
     }
 
+    // MARK: Toolbar (native kit: avatar with a disclosure, the centred feed selector, one Search)
+
     private var toolbar: some View {
         ZStack {
             HStack(spacing: 0) {
-                Button {
-                    open(.account)
-                } label: {
-                    HStack(spacing: Space.xs) {
-                        NativeAccountAvatar(identity: identity, size: 30)
-                        Image(systemName: "chevron.down")
-                            .font(.system(size: 9, weight: .semibold))
-                    }
-                    .padding(.horizontal, Space.sm)
-                    .frame(minHeight: Theme.minimumHitTarget)
-                    .glassSurface(in: Capsule(), interactive: true)
-                    .contentShape(Capsule())
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(.white)
-                .accessibilityLabel("Account menu")
-                .accessibilityIdentifier("home-account")
-                .accessibilityFocused($toolbarFocus, equals: .account)
-                Spacer(minLength: 8)
-                if classroom == nil, RemoteConfigStore.shared.isOn(.smartSearch) {
-                    SmartSearchTopButton(isOpen: $searchOpen)
-                } else {
-                    Color.clear.frame(width: SmartSearchChrome.iconSize)
-                        .accessibilityHidden(true)
-                }
+                accountButton
+                Spacer(minLength: Space.sm)
+                searchSlot
             }
-            Button {
-                open(.feed)
-            } label: {
-                VStack(spacing: 1) {
-                    Text(classroom?.title ?? (selection.stream == .following ? "Following" : "For you"))
-                        .font(.subheadline.weight(.semibold))
-                        .lineLimit(1)
-                    if !selection.formats.isEmpty || classroom != nil {
-                        Text(formatLabel).font(.caption2).lineLimit(1)
-                    }
-                }
-                .overlay(alignment: .trailing) {
-                    Image(systemName: "chevron.down")
-                        .font(.system(size: 9, weight: .semibold))
-                        .offset(x: 14)
-                        .accessibilityHidden(true)
-                }
-                .frame(minHeight: Theme.minimumHitTarget)
-                .padding(.horizontal, Space.xl)
-                .frame(maxWidth: 185)
-                .glassSurface(in: Capsule(), interactive: true)
-                .contentShape(Capsule())
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(.white)
-            .accessibilityIdentifier("home-feed-picker")
-            .accessibilityLabel("Feed picker")
-            .accessibilityValue("\(classroom?.title ?? (selection.stream == .following ? "Following" : "For you")), \(formatLabel)")
-            .accessibilityFocused($toolbarFocus, equals: .feed)
+            feedButton
         }
-        .padding(.horizontal, Space.lg)
-        .padding(.top, Space.xs)
+        .padding(.horizontal, Layout.toolbarInset)
+        .padding(.top, Layout.toolbarTop)
+        .frame(maxWidth: .infinity)
+        .background(alignment: .top) {
+            Theme.kitToolbarScrim
+                .ignoresSafeArea(edges: .top)
+                .frame(height: Layout.toolbarScrim)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var accountButton: some View {
+        Button {
+            open(.account)
+        } label: {
+            NativeAccountAvatar(identity: identity, size: KitMetrics.toolbarAvatar)
+                .overlay(Circle().strokeBorder(Color.white, lineWidth: 1.5))
+                .overlay(alignment: .bottomTrailing) {
+                    disclosureBadge.offset(x: 4, y: 2)
+                }
+                .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Account menu")
+        .accessibilityIdentifier("home-account")
+        .accessibilityFocused($toolbarFocus, equals: .account)
+    }
+
+    private var disclosureBadge: some View {
+        Image(systemName: "chevron.down")
+            .font(.system(size: 7, weight: .heavy))
+            .foregroundStyle(Theme.kitForest)
+            .frame(width: Layout.disclosure, height: Layout.disclosure)
+            .background(Theme.kitCream, in: Circle())
+            .overlay(Circle().strokeBorder(Theme.kitMoss, lineWidth: 1))
+            .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private var searchSlot: some View {
+        if classroom == nil, RemoteConfigStore.shared.isOn(.smartSearch) {
+            SmartSearchTopButton(isOpen: $searchOpen, plain: true)
+        } else {
+            Color.clear.frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var feedButton: some View {
+        Button {
+            open(.feed)
+        } label: {
+            VStack(spacing: 1) {
+                if let context = feedContext {
+                    Text(context)
+                        .kitSans(Layout.feedContext, weight: .medium)
+                        .lineLimit(1)
+                }
+                HStack(spacing: 6) {
+                    Text(feedTitle)
+                        .kitSans(Layout.feedTitle, weight: .semibold, tight: true)
+                        .lineLimit(1)
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 11, weight: .bold))
+                        .accessibilityHidden(true)
+                }
+            }
+            .foregroundStyle(.white)
+            .shadow(color: Color(hex: "162B22").opacity(0.45), radius: 5, y: 1)
+            .frame(minWidth: Theme.minimumHitTarget, minHeight: Theme.minimumHitTarget)
+            .frame(maxWidth: 220)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("home-feed-picker")
+        .accessibilityLabel("Feed picker")
+        .accessibilityValue("\(classroom?.title ?? selection.stream.title), \(formatLabel)")
+        .accessibilityFocused($toolbarFocus, equals: .feed)
+    }
+
+    /// The selector's large line: the chosen format (or "Mixed" for a blend), else the stream; a class shows its feed.
+    private var feedTitle: String {
+        if classroom != nil { return "Class feed" }
+        if selection.formats.count == 1, let format = selection.formats.first { return format.title }
+        if selection.formats.count > 1 { return "Mixed" }
+        return selection.stream.title
+    }
+
+    /// The selector's small line above: the class name, or "Following" when a format is the large line.
+    private var feedContext: String? {
+        if let classroom { return classroom.title }
+        if !selection.formats.isEmpty, selection.stream == .following { return selection.stream.title }
+        return nil
     }
 
     private var formatLabel: String {
@@ -270,50 +328,58 @@ private struct AppHomeScreen: View {
         return selection.formats.count == 1 ? selection.formats.first?.title ?? "All formats" : "Mixed formats"
     }
 
+    // MARK: Menus
+
     private func menuOverlay(_ menu: HomeMenu, maxHeight: CGFloat) -> some View {
-        ZStack(alignment: menu == .account ? .topLeading : .top) {
-            Color.black.opacity(0.35)
+        let alignment: Alignment = menu == .account ? .topLeading : .top
+        let inset = menu == .account ? Layout.accountMenuInset : Layout.feedMenuInset
+        return ZStack(alignment: alignment) {
+            Color(hex: "111714").opacity(Layout.menuShade)
                 .ignoresSafeArea()
                 .contentShape(Rectangle())
                 .onTapGesture { closeMenu() }
                 .accessibilityHidden(true)
-            Group {
-                switch menu {
-                case .account:
-                    NativeAccountMenu(identity: identity, context: classroom?.title ?? "Personal",
-                                      target: classroom?.targetName ?? store.currentTargetLanguage.displayName,
-                                      actions: accountActions,
-                                      languages: classroom == nil ? store.languageSwitcherMenu.rows : [],
-                                      onLanguage: { code in
-                                          closeMenu()
-                                          _ = store.switchTargetLanguage(to: code)
-                                      },
-                                      onClose: closeMenu)
-                case .feed:
-                    VStack(spacing: 0) {
-                        NativeFeedPicker(selection: selection, activeClass: classroom, classes: classes,
-                                         formats: FeedFormat.allCases,
-                                         onApply: applySelection, onRetry: { directoryRefresh += 1 },
-                                         onClose: closeMenu)
-                        if let pickerNotice {
-                            Text(pickerNotice)
-                                .font(.footnote)
-                                .multilineTextAlignment(.center)
-                                .padding(Space.sm)
-                                .frame(maxWidth: .infinity)
-                                .foregroundStyle(Theme.feedInk)
-                                .background(Theme.feedPaper, in: RoundedRectangle(cornerRadius: 12))
-                        }
-                    }
+            menuCard(menu)
+                .frame(maxWidth: .infinity, maxHeight: max(110, maxHeight - Layout.menuTop - Space.md), alignment: alignment)
+                .padding(.top, Layout.menuTop)
+                .padding(.horizontal, inset)
+                .accessibilityAction(.escape) { closeMenu() }
+                .onKeyPress(.escape) {
+                    closeMenu()
+                    return .handled
                 }
-            }
-            .frame(maxWidth: 400, maxHeight: max(110, maxHeight - Layout.bannerTop - Space.md), alignment: .top)
-            .padding(.top, Layout.bannerTop)
-            .padding(.horizontal, Space.lg)
-            .accessibilityAction(.escape) { closeMenu() }
-            .onKeyPress(.escape) {
-                closeMenu()
-                return .handled
+        }
+        .transition(.opacity)
+    }
+
+    @ViewBuilder
+    private func menuCard(_ menu: HomeMenu) -> some View {
+        switch menu {
+        case .account:
+            NativeAccountMenu(identity: identity, context: classroom?.title ?? "Personal",
+                              target: classroom?.targetName ?? store.currentTargetLanguage.displayName,
+                              actions: accountActions,
+                              languages: classroom == nil ? store.languageSwitcherMenu.rows : [],
+                              onLanguage: { code in
+                                  closeMenu()
+                                  _ = store.switchTargetLanguage(to: code)
+                              },
+                              onClose: closeMenu)
+        case .feed:
+            VStack(spacing: Space.sm) {
+                NativeFeedPicker(selection: selection, activeClass: classroom, classes: classes,
+                                 formats: FeedFormat.allCases,
+                                 onApply: applySelection, onRetry: { directoryRefresh += 1 },
+                                 onClose: closeMenu)
+                if let pickerNotice {
+                    Text(pickerNotice)
+                        .kitSans(13, weight: .medium)
+                        .multilineTextAlignment(.center)
+                        .padding(Space.sm)
+                        .frame(maxWidth: 345)
+                        .foregroundStyle(Theme.kitInk)
+                        .background(Theme.kitMenuPaper, in: RoundedRectangle(cornerRadius: 12))
+                }
             }
         }
     }
@@ -329,8 +395,15 @@ private struct AppHomeScreen: View {
             }))
             return actions
         }
+        // Native kit: Today's "next practice" and due reviews live here and in My learning, not pinned in the feed.
+        let due = store.personalLearningSummary()?.reviewsDue ?? 0
+        let dueDetail: String? = due > 0 ? "\(due) due" : nil
         var actions: [NativeAccountAction] = [
-            .init(title: "My learning", symbol: "graduationcap", action: { present(.learning) }),
+            .init(title: "My learning", symbol: "chart.bar", detail: dueDetail, action: { present(.learning) }),
+            .init(title: "Next practice", symbol: "arrow.right.circle", detail: due > 0 ? "Review" : nil, action: {
+                closeMenu()
+                start(due > 0 ? .review : .continueLesson)
+            }),
             .init(title: "Learn", symbol: "book", action: { closeMenu(); showLearn = true }),
             .init(title: "Library", symbol: "books.vertical", action: { present(.library) })
         ]
@@ -362,7 +435,7 @@ private struct AppHomeScreen: View {
 
     private func open(_ value: HomeMenu) {
         Haptics.tap()
-        menu = value
+        withAnimation(Theme.motion(.easeOut(duration: 0.14), reduceMotion: reduceMotion)) { menu = value }
         if value == .feed { directoryRefresh += 1 }
     }
 
@@ -371,7 +444,14 @@ private struct AppHomeScreen: View {
         applyTask = nil
         pickerNotice = nil
         toolbarFocus = menu
-        menu = nil
+        withAnimation(Theme.motion(.easeOut(duration: 0.14), reduceMotion: reduceMotion)) { menu = nil }
+    }
+
+    /// An empty Following leads back to For you, keeping the chosen formats.
+    private func showForYou() {
+        var next = selection
+        next.selectStream(.forYou)
+        applySelection(next, nil)
     }
 
     private func present(_ route: HomeDestination) {

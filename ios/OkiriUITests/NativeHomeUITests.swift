@@ -7,7 +7,9 @@ final class NativeHomeUITests: XCTestCase {
         let app = launchGuest()
         let account = app.buttons["home-account"]
         XCTAssertEqual(app.buttons.matching(identifier: "Search").count, 1)
-        XCTAssertTrue(app.staticTexts["Today"].waitForExistence(timeout: 20))
+        // Native kit: the feed opens on a post. Today's "next practice" is in the account menu and My learning.
+        XCTAssertTrue(firstPost(in: app).waitForExistence(timeout: 30), app.debugDescription)
+        XCTAssertFalse(app.staticTexts["Today"].exists)
         capture(app, "Guest Home")
 
         account.tap()
@@ -18,6 +20,7 @@ final class NativeHomeUITests: XCTestCase {
         XCTAssertTrue(identity.exists, app.debugDescription)
         XCTAssertEqual(identity.label, "Guest learner")
         XCTAssertTrue(app.buttons["Library"].exists, app.debugDescription)
+        XCTAssertTrue(app.buttons["Next practice"].exists, app.debugDescription)
         closeMenu.tap()
 
         let picker = app.buttons["home-feed-picker"]
@@ -57,8 +60,8 @@ final class NativeHomeUITests: XCTestCase {
             if !apply.isHittable { app.swipeUp() }
             apply.tap()
         }
-        let today = app.staticTexts["Today"]
-        XCTAssertTrue(today.waitForExistence(timeout: 20))
+        let today = firstPost(in: app)
+        XCTAssertTrue(today.waitForExistence(timeout: 30))
         let dragOrigin = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.64))
         let dragEnd = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.60))
         dragOrigin.press(forDuration: 0.05, thenDragTo: dragEnd, withVelocity: .slow, thenHoldForDuration: 0.2)
@@ -73,9 +76,18 @@ final class NativeHomeUITests: XCTestCase {
         XCTAssertTrue(today.waitForExistence(timeout: 5))
     }
 
+    /// The first post's own chrome: its creator byline, or a practice card's "more" control.
+    @MainActor
+    private func firstPost(in app: XCUIApplication) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "identifier == %@ OR identifier == %@",
+                                         "feed-post-creator", "feed-post-more")).firstMatch
+    }
+
+    /// The bundled feed fixture keeps the walk off the network (NativeKitFixture.swift, DEBUG only).
     @MainActor
     private func launchGuest() -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchArguments = ["-okiri-native-kit-fixture"]
         app.launch()
         let account = app.buttons["home-account"]
         if !account.exists {

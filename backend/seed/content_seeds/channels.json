@@ -1304,6 +1304,17 @@
       "source": "docs/content-sources/by-language: germanic §6.2"
     },
     {
+      "language": "da",
+      "handle_or_url": "@DRP3",
+      "name": "DR P3",
+      "kind": "broadcaster",
+      "audience": "main",
+      "made_for_kids_expected": false,
+      "note": "DR's P3 radio/youth station channel; page title read at youtube.com/@DRP3 on 9 Dec 2026 (page body not served to the fetcher); 115K subscribers per vidIQ on 9 Dec 2026; Danish-language content and ownership to confirm at import",
+      "verified": true,
+      "source": "session 7 evidence pass, 9 Dec 2026 (STANDARD R6: third da channel)"
+    },
+    {
       "language": "fi",
       "handle_or_url": "@Yle_Uutiset",
       "name": "Yle Uutiset",

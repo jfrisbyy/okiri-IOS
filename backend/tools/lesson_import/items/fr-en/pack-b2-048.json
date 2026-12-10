@@ -1,0 +1,159 @@
+{
+ "case": "pack-b2-048",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "0e3f7a2d-9937-48b7-8dc1-4ab6c7eaa45c",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "surveiller",
+   "colère",
+   "risquer",
+   "arrière",
+   "signifier"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Anger, Risk and Watching Over",
+  "intro": null,
+  "entries": [
+   {
+    "form": "surveiller",
+    "meaning": "to watch over, to keep an eye on",
+    "example": "Je surveille les enfants.",
+    "exampleMeaning": "I am watching the children."
+   },
+   {
+    "form": "colère",
+    "meaning": "anger",
+    "example": "Il est en colère.",
+    "exampleMeaning": "He is angry."
+   },
+   {
+    "form": "risquer",
+    "meaning": "to risk, to be likely to",
+    "example": "Tu risques de tomber.",
+    "exampleMeaning": "You might fall."
+   },
+   {
+    "form": "arrière",
+    "meaning": "back, rear",
+    "example": "Les enfants sont à l'arrière.",
+    "exampleMeaning": "The children are in the back."
+   },
+   {
+    "form": "signifier",
+    "meaning": "to mean",
+    "example": "Que signifie ce mot ?",
+    "exampleMeaning": "What does this word mean?"
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"to watch over\"?",
+    "statement": null,
+    "options": [
+     "risquer",
+     "surveiller",
+     "signifier"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "surveiller",
+    "meaning": "to watch over, to keep an eye on",
+    "hint": null,
+    "explanation": "Surveiller means to watch over: \"Je surveille les enfants.\"",
+    "conceptId": null,
+    "targets": [
+     "surveiller"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word signifier means to sign a paper.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "signifier",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Signifier means to mean, not to sign. Be careful: it looks like the English word sign.",
+    "conceptId": null,
+    "targets": [
+     "signifier"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il est en _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "colère",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "colère",
+    "meaning": "anger",
+    "hint": "He is angry.",
+    "explanation": "Être en colère means to be angry. Colère is a noun, so you say \"en colère\".",
+    "conceptId": null,
+    "targets": [
+     "colère"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:743.744.745.746.747"
+ }
+}

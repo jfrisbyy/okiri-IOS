@@ -1,0 +1,153 @@
+{
+ "case": "ml-avoir-expressions",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [
+   {
+    "question": "q2",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [
+    {
+     "question": "q2",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "589eec60-3bb5-4dc5-801c-5879db89641b",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "avoir-expressions",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Avoir where English says 'to be'",
+  "intro": {
+   "rule": "For hunger, thirst, cold, heat, fear, sleepiness and age, French uses avoir (to have), not être (to be). English says 'I am cold'; French says 'I have cold'.",
+   "example": "Elle a froid.",
+   "exampleMeaning": "She is cold.",
+   "commonMistake": "Translating word for word with être, as in 'Je suis chaud' for 'I am hot'."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "How do you say 'I am hungry'?",
+    "statement": null,
+    "options": [
+     "Je suis faim.",
+     "J'ai faim.",
+     "Je fais faim."
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "J'ai faim",
+    "meaning": "I am hungry",
+    "hint": null,
+    "explanation": "Hunger is expressed with avoir: j'ai faim.",
+    "conceptId": "avoir-expressions",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Mon frère est douze ans. is correct French for 'My brother is twelve.'",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Mon frère a douze ans",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Age uses avoir, so the sentence is Mon frère a douze ans.",
+    "conceptId": "avoir-expressions",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'ai très _____, je veux de l'eau.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "soif",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "soif",
+    "meaning": "thirst",
+    "hint": "I am very thirsty, I want some water.",
+    "explanation": "Being thirsty is avoir soif.",
+    "conceptId": "avoir-expressions",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I am twenty years old.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'ai vingt ans.",
+    "accepted": [
+     "J'ai 20 ans."
+    ],
+    "closeEnough": [],
+    "form": "J'ai vingt ans",
+    "meaning": "I am twenty years old",
+    "hint": null,
+    "explanation": "French gives age with avoir plus ans: j'ai vingt ans.",
+    "conceptId": "avoir-expressions",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-028",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "7547f453-0ab1-4f51-8c93-f69cdca3418c",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "quelqu'un",
+   "essayer",
+   "comprendre",
+   "trop",
+   "ouais"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Someone, Too Much and Yeah",
+  "intro": null,
+  "entries": [
+   {
+    "form": "quelqu'un",
+    "meaning": "someone, somebody",
+    "example": "Il y a quelqu'un ?",
+    "exampleMeaning": "Is anyone there?"
+   },
+   {
+    "form": "essayer",
+    "meaning": "to try",
+    "example": "Je veux essayer ça.",
+    "exampleMeaning": "I want to try that."
+   },
+   {
+    "form": "comprendre",
+    "meaning": "to understand",
+    "example": "Je veux comprendre.",
+    "exampleMeaning": "I want to understand."
+   },
+   {
+    "form": "trop",
+    "meaning": "too, too much",
+    "example": "C'est trop cher.",
+    "exampleMeaning": "It is too expensive."
+   },
+   {
+    "form": "ouais",
+    "meaning": "yeah (informal \"oui\")",
+    "example": "Ouais, d'accord !",
+    "exampleMeaning": "Yeah, okay!"
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word is a casual way to say \"yeah\"?",
+    "statement": null,
+    "options": [
+     "trop",
+     "quelqu'un",
+     "ouais",
+     "essayer"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ouais",
+    "meaning": "yeah (informal)",
+    "hint": null,
+    "explanation": "\"Ouais\" is the relaxed, spoken version of \"oui\", used with friends.",
+    "conceptId": null,
+    "targets": [
+     "ouais"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Quelqu'un » means \"nobody\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "quelqu'un",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Quelqu'un\" means someone or somebody, not nobody.",
+    "conceptId": null,
+    "targets": [
+     "quelqu'un"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "C'est _____ petit.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "trop",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "trop",
+    "meaning": "too, too much",
+    "hint": "It is too small.",
+    "explanation": "\"Trop\" before an adjective means too, so \"trop petit\" is too small.",
+    "conceptId": null,
+    "targets": [
+     "trop"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:141.142.143.144.145"
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-053",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.9,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "2233bf19-7bbc-42ee-8725-24fbf36e595c",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "frère",
+   "vieux",
+   "puis",
+   "super",
+   "apprendre"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Brother, Old, Learn",
+  "intro": null,
+  "entries": [
+   {
+    "form": "frère",
+    "meaning": "brother",
+    "example": "Mon frère a un chien.",
+    "exampleMeaning": "My brother has a dog."
+   },
+   {
+    "form": "vieux",
+    "meaning": "old",
+    "example": "Mon père est vieux.",
+    "exampleMeaning": "My father is old."
+   },
+   {
+    "form": "puis",
+    "meaning": "then, next",
+    "example": "Je mange, puis je dors.",
+    "exampleMeaning": "I eat, then I sleep."
+   },
+   {
+    "form": "super",
+    "meaning": "great, super",
+    "example": "C'est super !",
+    "exampleMeaning": "That's great!"
+   },
+   {
+    "form": "apprendre",
+    "meaning": "to learn",
+    "example": "J'apprends le français.",
+    "exampleMeaning": "I am learning French."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"frère\" mean?",
+    "statement": null,
+    "options": [
+     "brother",
+     "sister",
+     "father"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "frère",
+    "meaning": "brother",
+    "hint": null,
+    "explanation": "\"Frère\" means brother; a sister is \"sœur\" and a father is \"père\".",
+    "conceptId": null,
+    "targets": [
+     "frère"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Puis\" means \"then\" or \"next\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "puis",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Puis\" links two actions in order, as in \"Je mange, puis je dors.\"",
+    "conceptId": null,
+    "targets": [
+     "puis"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I learn French.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'apprends le français.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "apprendre",
+    "meaning": "to learn",
+    "hint": null,
+    "explanation": "With \"je\", \"apprendre\" becomes \"j'apprends\".",
+    "conceptId": null,
+    "targets": [
+     "apprendre"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:266.267.268.269.270"
+ }
+}

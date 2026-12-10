@@ -1,0 +1,146 @@
+{
+ "case": "ml-everyday-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "e2120208-9f92-4235-8982-f8e0a37a8aa5",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "everyday-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Everyday words",
+  "intro": {
+   "rule": "Learn everyday nouns together with their little word: le or un for masculine words, la or une for feminine ones.",
+   "example": "Il y a une table dans le salon.",
+   "exampleMeaning": "There is a table in the living room.",
+   "commonMistake": "Learning a noun without its article, then guessing whether it is le or la."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"bedroom\"?",
+    "statement": null,
+    "options": [
+     "la chambre",
+     "la cuisine",
+     "la salle à manger"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "la chambre",
+    "meaning": "the bedroom",
+    "hint": null,
+    "explanation": "La chambre is the bedroom; la cuisine is the kitchen.",
+    "conceptId": "everyday-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Le lait\" is something you can drink.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "le lait",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Le lait means milk.",
+    "conceptId": "everyday-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which of these is a family member?",
+    "statement": null,
+    "options": [
+     "la porte",
+     "la sœur",
+     "la fenêtre",
+     "le pain"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "la sœur",
+    "meaning": "the sister",
+    "hint": null,
+    "explanation": "La sœur is a sister; the others are a door, a window and bread.",
+    "conceptId": "everyday-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je dors dans mon _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "lit",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "lit",
+    "meaning": "bed",
+    "hint": "I sleep in my bed.",
+    "explanation": "Un lit is a bed, the place where you sleep.",
+    "conceptId": "everyday-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

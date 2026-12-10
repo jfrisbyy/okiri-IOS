@@ -78,7 +78,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Use:** intonation is everyday speech, est-ce que neutral, inversion formal or written (and fixed in some set phrases). Quel agrees with the noun. A space precedes ? in typeset French.
 - **Pitfalls:** inventing a do-support word (en); inverting a noun subject directly in yes/no questions and after pourquoi, where complex inversion (noun + pronoun copy) is required; after où/quand/comment/que simple inversion of a noun subject is possible when the verb has no direct object (en, es, pt-BR; es allows free inversion) [I]; answering oui to a negative question where French uses the contradicting si (en, es sí, pt-BR sim: all use their ordinary yes) [I]; zh-Hans speakers adding a sentence-final particle equivalent and not rising; hi speakers placing the question word mid-sentence by SOV habit, which French speech tolerates only for in-situ patterns; forgetting -t- (all).
 - **Teach and prove:** transform statement to question in each of the three patterns, choose-the-question-word, Say-it with rising intonation, scene target (ask a question). Choose-the-answer item: oui / si / non after a negative question. Productive use = a typed or spoken question that is grammatical in any of the three patterns, or the correct oui/si/non to a negative question.
-- **Sources:** intonation, est-ce que, inversion, question words at beginning or end [V] §Question formation; -t- insertion and register ranking [I]; [V-doc FC `questions`].
+- **Sources:** intonation, est-ce que, inversion, question words at beginning or end [V] §Question formation; -t- insertion and the formality attached to each yes/no pattern [V WP French grammar, en.wikipedia.org/wiki/French_grammar §Question formation, read 2026-12-09]; [V-doc FC `questions`].
 
 ### `possessive-adjectives`
 - **Form:** mon/ma/mes, ton/ta/tes, son/sa/ses, notre/nos, votre/vos, leur/leurs. Before a feminine noun beginning with a vowel sound, mon/ton/son replace ma/ta/sa (mon amie).
@@ -190,7 +190,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Use:** describing things and people; a small set precedes the noun (`adjective-placement`, A2), the rest follow; all agree.
 - **Pitfalls:** placing all adjectives before the noun (en, zh-Hans, hi); bel/nouvel/vieil forms (all); bon vs bien (all; formal split in `irregular-comparatives`).
 - **Teach and prove:** picture choose, typed recall with agreement, antonym pairs. Productive use = a correctly agreeing adjective in a typed or spoken description.
-- **Sources:** [V-doc FC `common-adjectives`]; position and BAGS group [V] §Adjectives; bel/nouvel/vieil [I].
+- **Sources:** [V-doc FC `common-adjectives`]; position and BAGS group [V] §Adjectives; *beau*/*bel* [V WP French grammar, en.wikipedia.org/wiki/French_grammar §Adjectives, read 2026-12-09]; nouvel/vieil [I].
 
 ### `common-verbs`
 - **Form:** the most frequent verbs beyond être/avoir/aller/faire: dire, pouvoir, vouloir, savoir, voir, venir, prendre, mettre, devoir, parler, aimer, manger, partir, sortir, lire, écrire; frequency bands 1–2 (top 1,000), pinned lists first [V-doc frequency/fr.md §Lessons and feed]. Learnt with infinitive and je form.

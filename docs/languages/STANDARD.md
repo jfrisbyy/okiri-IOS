@@ -99,7 +99,9 @@ list:
 `docs/curriculum-map.md`. For the gate, `fr.md` is generated from the Swift taxonomy with every id,
 name, category, level and prerequisite **identical** (ids and levels are owned by the Swift file;
 the markdown adds can-do ids, the coverage block and the sections). The suite checks the two agree
-(check C1-fr).
+(check C1-fr). `python3 ios/tools/languages/fr_map.py` checks the implementation list against the
+Swift file and `--write` regenerates it (the can-do ids are kept per concept); the Swift file is
+never written.
 
 **Recognition-only concepts** keep the `ln.md` §12 convention: the description ends with
 "recognition only". They count for level-up only after the owner's FE-21 exemption.
@@ -173,7 +175,7 @@ surface first, in lessons and in the feed (owner decision D4).
 language: <code>
 primary_source: <name and version, e.g. "FrequencyWords 2018 (OpenSubtitles 2018), xx_full.txt">
 primary_url: <download or landing URL>
-primary_licence: <SPDX-like: CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, ODbL-1.0, PDDL-1.0, MIT, Apache-2.0, public-domain, okiri-own>
+primary_licence: <SPDX-like: CC0-1.0, CC-BY-4.0, CC-BY-3.0, CC-BY-2.5-ZA, CC-BY-SA-4.0, CC-BY-SA-3.0, ODbL-1.0, ODC-By-1.0, PDDL-1.0, KOGL-1, MIT, Apache-2.0, public-domain, okiri-own>
 licence_url: <the URL of the licence text that was read>
 licence_checked: <YYYY-MM-DD [V]>
 commercial_use: <yes | no>
@@ -188,6 +190,12 @@ and must not be NoDerivatives: allowed values are the ones listed in the `primar
 NonCommercial, NoDerivatives, "research only", "free with a signed licence" and "unknown" fail.
 Such sources may still appear in the source table as **cross-checks used internally**, marked as
 such, never as the primary.
+Added on 9 December 2026 at session 8's request, after the licence texts were read that day:
+**ODC-By 1.0** (opendatacommons.org/licenses/by/1-0/, §3.1 "These rights explicitly include
+commercial use", attribution notice for a publicly used Produced Work, no share-alike) [V];
+**KOGL type 1** (kogl.or.kr/info/licenseTypeInfo.do: 출처표시, 상업적·비상업적 이용 가능, 2차적
+저작물 작성 가능: attribution, commercial use and derivatives allowed) [V]; **CC BY 2.5 ZA**
+(creativecommons.org/licenses/by/2.5/za/: "even commercially", attribution, no share-alike) [V].
 **`licence_checked` must carry [V] and a date**: the licence text was read at `licence_url` in the
 session that wrote the file.
 
@@ -253,6 +261,25 @@ Required sections:
 
 A **blocker** finding can never end as `rejected` without a log row, and can never end as `owner`
 unless the map marks the affected concept as pending (the gate then reports it).
+
+**The evidence pass (added 9 December 2026).** A pass by two reviewers who read nothing is
+agreement, not evidence (roadmap §10.2 item 5). After the reviews, an **evidence pass** fetches the
+sources the four content files cite, reads them, and turns `[I]` tags into `[V <source>, <URL or
+host>, read <date>]` or `[V-att ...]` only where the fetched text supports the claim; a claim the
+source contradicts is corrected and logged; a source that cannot be reached is recorded as such and
+its tags stay `[I]`. The pass adds to the reviews gate block:
+
+```
+evidence_pass: <YYYY-MM-DD>
+evidence_sources_fetched: <count>
+evidence_sources_unreachable: <count>
+evidence_tags_upgraded: <count>
+evidence_claims_corrected: <count>
+```
+
+and a section `## Evidence pass (sources fetched)` with a table per source (`# | source | URL |
+result | claims checked | upgraded | corrected`) and a table of corrections (`# | file | concept or
+section | before | after | source`). The suite reports the result as the **evidence grade** (§4.1).
 
 ---
 
@@ -431,6 +458,7 @@ R1–R7 also passes and the owner turns it on. Nothing in this push makes a new 
 | C4 | Phonology complete | `phonology/<code>.md` exists with the gate keys, the seven sections, and a concept entry with the five fields for every pronunciation concept of the map |
 | C5 | Frequency plan licensed | `frequency/<code>.md` exists with every gate key; the primary licence is in the allowed set; `commercial_use: yes`; `licence_checked` has a date and [V]; the six sections are present |
 | C6 | Reviewed | `reviews/<code>.md` exists with two distinct reviewers, `independent: yes`, the three sections, no log row with status `open`, and the gate's `open: 0` |
+| E | Evidence grade (informative, not gating) | Reported next to C6. The share of the external evidence tags of the four content files that are `[V]` or `[V-att]` rather than `[I]` (`[V-doc]` and `[V computed]` are not counted), plus whether an evidence pass (§2.6) is recorded: **A** pass recorded and ≥ 50 %; **B** pass recorded and ≥ 25 %; **C** pass recorded, or ≥ 25 % without one; **D** neither (the reviewers read nothing). The report prints the grade and the share |
 
 ### 4.2 Runtime gate (wiring; this push reports, later pushes fix)
 
@@ -498,3 +526,4 @@ python3 -m unittest ios/tools/languages/test_acceptance.py
 | Date | Change |
 |---|---|
 | 2026-12-09 | First version (session 7). |
+| 2026-12-09 | Session 7, later: licence set gains ODC-By-1.0, KOGL-1, CC-BY-2.5-ZA (§2.4); the evidence pass and its gate keys (§2.6); the evidence grade column E (§4.1); `ios/tools/languages/fr_map.py` generates and checks `fr.md` from the Swift taxonomy (§2.1). |

@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-017",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "a55a8f0f-365d-4532-8cab-63ac860ab397",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "très",
+   "oh",
+   "jamais",
+   "laisser",
+   "vraiment"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Very, oh, never, leave, really",
+  "intro": null,
+  "entries": [
+   {
+    "form": "très",
+    "meaning": "very",
+    "example": "Le café est très chaud.",
+    "exampleMeaning": "The coffee is very hot."
+   },
+   {
+    "form": "oh",
+    "meaning": "oh (a small cry of surprise)",
+    "example": "Oh, c'est beau !",
+    "exampleMeaning": "Oh, it is beautiful!"
+   },
+   {
+    "form": "jamais",
+    "meaning": "never",
+    "example": "Je ne mange jamais de viande.",
+    "exampleMeaning": "I never eat meat."
+   },
+   {
+    "form": "laisser",
+    "meaning": "to leave (something), to let",
+    "example": "Je laisse mon sac ici.",
+    "exampleMeaning": "I am leaving my bag here."
+   },
+   {
+    "form": "vraiment",
+    "meaning": "really",
+    "example": "C'est vraiment bon.",
+    "exampleMeaning": "It is really good."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"never\"?",
+    "statement": null,
+    "options": [
+     "vraiment",
+     "jamais",
+     "oh"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "jamais",
+    "meaning": "never",
+    "hint": null,
+    "explanation": "\"Jamais\" means \"never\" and goes with \"ne\", as in \"Je ne mange jamais\".",
+    "conceptId": null,
+    "targets": [
+     "jamais"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "In French, \"laisser\" can mean \"to leave something somewhere\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "laisser",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Laisser\" means \"to leave (something)\" or \"to let\".",
+    "conceptId": null,
+    "targets": [
+     "laisser"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Le café est _____ chaud.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "très",
+    "accepted": [
+     "vraiment"
+    ],
+    "closeEnough": [],
+    "form": "très",
+    "meaning": "very",
+    "hint": "The coffee is very hot.",
+    "explanation": "\"Très\" means \"very\" and goes before the adjective \"chaud\".",
+    "conceptId": null,
+    "targets": [
+     "très"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:86.87.88.89.90"
+ }
+}

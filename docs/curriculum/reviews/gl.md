@@ -11,6 +11,12 @@ applied: 44
 rejected: 0
 owner: 1
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 10
+evidence_sources_unreachable: 0
+evidence_tags_upgraded: 42
+evidence_claims_corrected: 1
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviewers read the four Galician files: `docs/curriculum/gl.md`,
@@ -142,3 +148,51 @@ the frequency author.
 | 5 | Owner decisions raised by the review (B1, B21) | — | FE-21 exemption for recognition-only concepts; an interim citable source for idioms and proverbs. | Nine concepts are marked "recognition only" and excluded from the 176 level-up count until FE-21. Idiom and proverb items wait for an owner-chosen source whose licence has been read. | Both need an owner decision: FE-21 is the owner's exemption, and the source needs a licence acceptance. They are map §6 items 10 and 11. | owner |
 | 6 | Map §3 frequency sources (A17 vs B15) | Correct the Common Voice figure (about 335 hours) and the §7 tags. | Replace the §3 table and ranking rule with a summary pointing to frequency/gl.md. | Both applied together: the new §3 summary carries the 335-hour figure [V API], and §7 is re-tagged. | The two findings overlap and are consistent with each other. | resolved |
 | 7 | Interim idiom source licence (B21, detail of row 5) | — | Name an interim licensed source. | Candidates named [I]; no source adopted. | No candidate's licence was read today, so adopting one would be a false licence claim. | owner |
+| 8 | Whether -ra forms can be subjunctive (evidence pass, pluperfect-simple and imperfect-subjunctive) | — | — | Notes and map corrected: -se is the norm's subjunctive preterite and -ra the indicative antepretérito, but the Normas §17.1 also let -ra serve as a subjunctive preterite in a few constructions and advise keeping the two apart. | The earlier text said only -se exists as a subjunctive; the 23rd edition (read 2026-12-09) says otherwise. The pitfall for Spanish speakers stays valid in the usual case. | resolved |
+
+## Evidence pass (sources fetched)
+
+Run 2026-12-09 by an evidence-pass agent. AI only; no native speaker. Every upgrade below rests on a passage read in the fetched text.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | RAG/ILG Normas, 23rd ed. (2012) | https://publicacions.academia.gal/index.php/rag/catalog/download/252/248/152?inline=1 | fetched 2026-12-09 (PDF, text extracted) | 40 (paradigms §17.1, pronouns §15, articles §14, plural §11, numerals §16, comparatives §13, prepositions §19, negation §18.6, accents §2) | 41 | 1 |
+| 2 | Regueira (1996), JIPA Illustration of Galician | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/12F7CB857C4D8CD3B8634FBD250580CF/S0025100300006162a.pdf/galician.pdf | fetched 2026-12-09 | 3 (seven stressed vowels with example words, seseo, gheada) | 1 | 0 |
+| 3 | DOG order of 16 July 2007 (Celga) | https://www.xunta.gal/dog/Publicados/2007/20070730/Anuncio2AF8E_gl.html | fetched 2026-12-09 | 5 (art. 2: Celga 1 to 5 = A2 to C2) | 0 (already [V]) | 0 |
+| 4 | gl.wikipedia, Infinitivo conxugado | https://gl.wikipedia.org/wiki/Infinitivo_conxugado | fetched 2026-12-09 (wikitext) | 2 (endings, preposition use) | 0 (already [V]) | 0 |
+| 5 | gl.wikipedia, Futuro de subxuntivo | https://gl.wikipedia.org/wiki/Futuro_de_subxuntivo | fetched 2026-12-09 (wikitext) | 1 | 0 | 0 |
+| 6 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | 1 (MIT for code, CC-by-sa-4.0 for content) | 0 (already [V]) | 0 |
+| 7 | Linguakit LICENSE | https://raw.githubusercontent.com/citiususc/Linguakit/master/LICENSE | fetched 2026-12-09 | 1 (GNU GPL version 3) | 0 (already [V]) | 0 |
+| 8 | Common Voice language stats | https://commonvoice.mozilla.org/api/v1/stats/languages | fetched 2026-12-09 | 2 (gl: 335 validated hours, 6,904 speakers) | 0 (already [V]) | 0 |
+| 9 | RAG/ILG Normas, 2005 extract (normative part only) | https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101 | fetched 2026-12-09; it is only the normative part and lacks the explanatory passage on -ra forms found in the 23rd edition | 1 | 0 | 0 |
+| 10 | Cadernos de Lingua summary of the 2003 changes | https://publicacionsperiodicas.academia.gal/index.php/Cadernos/article/download/74/73 | fetched 2026-12-09; not used for any claim | 0 | 0 | 0 |
+
+Not fetched: the CORILGA, CORGA, Leipzig and Proxecto Nós pages (not part of this pass's budget; their tags stay as they were), and the Hugging Face dataset cards.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | notes/gl.md | `imperfect-subjunctive` form line | "Only the -se form exists; the -ra form is the indicative pluperfect" | -se is the norm's subjunctive preterite; -ra is the indicative pluperfect but may also serve as a subjunctive preterite in a few constructions, and the norm advises keeping the two apart | Normas 23rd ed. §17.1 (the "Andase, andara" paragraph) |
+| 2 | notes/gl.md | `imperfect-subjunctive` pitfalls | -ra "in Galician means had had" | normally the pluperfect, with the norm tolerating -ra as a subjunctive in a few constructions | same |
+| 3 | gl.md | `pluperfect-simple` (concept table, machine block, §5 note) | "not a subjunctive, unlike Spanish" / "is an indicative pluperfect" | indicative antepretérito in the norm, with the same -ra caveat | same |
+
+No downgrade of an existing [V] tag was needed.
+
+### Upgrades in brief
+
+- Map (`gl.md`): 34 concept rows had "RAG/ILG Normas [I]" in the source column; each now names the Normas section it was checked against and is tagged [V]. The scope is narrowed where the Normas cover only forms (for example `negation-non`: the forms non, nin, tampouco; the pronoun-pull is not claimed).
+- Notes (`notes/gl.md`): 8 source lines upgraded (verb moods §17.1, plural §11, relatives §15.5, clitic allomorphs §15.1.2, diacritic accents §2.7.1 twice, future subjunctive §17.1, the JIPA vowel chart).
+- Left [I] on purpose: learner-error claims by native language, spoken frequency, uses and placement rules, the GLG Gramática placements, and anything about vostede beyond the courtesy line.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (47 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-gl-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 10 | `gl.md:181` | [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-… | hold | Normas PDF: 15.3.1 paradigma dos demostrativos; 15.3.3 contraccións deste, neste |
+| 14 | `gl.md:201` | [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-… | hold | Normas PDF: 1.1 (b/v) to 1.9 (x) |
+| 20 | `gl.md:247` | [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-… | hold | Normas PDF 15.1.2: lo after -r/-s, no after a diphthong |
+| 22 | `gl.md:251` | [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-… | hold | Normas PDF 17.1: IMPERATIVO anda, andade |
+| 30 | `gl.md:318` | [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-… | hold | Normas 2013 PDF (the notes' URL): fixéralo example; 'recoméndase manter ben discriminados os usos dos dous tempos' |

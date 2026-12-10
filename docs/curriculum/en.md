@@ -556,8 +556,10 @@ floors; the populations were classroom learners; the test is a yes/no checklist.
 
 **English Vocabulary Profile.** The EVP assigns each word *sense* (not each word) a CEFR level,
 from learner production in the Cambridge Learner Corpus and from other sources. A search
-snippet attributes to Capel (2012) about 4,700 headwords up to B2 and about 6,970 from A1 to C2
-[I, from a search result; verify in the article]. Per-level counts were not read; they can be
+snippet attributed to Capel (2012) about 4,700 headwords up to B2 and about 6,970 from A1 to C2;
+the article itself says "around 4,700 headwords included up to B2 level" and "6,970 headwords in the
+EVP resource from A1 to C2 levels", with "around 15,000 senses and phrases" [V Capel 2012,
+English Profile Journal 3, e1, cambridge.org, read 2026-12-09]. Per-level counts were not read; they can be
 exported from the EVP's online search by level (verify the terms of use first). The EVP is the
 natural source for tagging each word sense with a level in content; it is not a frequency list.
 
@@ -608,7 +610,7 @@ order for intelligibility between non-native speakers. A secondary summary of Je
 syllable-final *r*, non-flapped intervocalic *t*, aspiration of word-initial *p t k*,
 pre-fortis clipping (shorter vowel before a voiceless consonant), no deletion in initial
 clusters, the checked–free vowel contrast kept by length, the NURSE vowel quality, and
-contrastive (nuclear) stress; and as **non-core**: *th*, dark *l*, finer vowel quality, weak
+contrastive stress (Jenkins's own term for the placement is nuclear stress [I]); and as **non-core**: *th*, dark *l*, finer vowel quality, weak
 forms, some connected-speech features, pitch movement for attitude, lexical (word) stress and
 stress-timed rhythm. This map uses that order for the scored card where it can, and departs from
 it by judgement where GA listeners need more, while still teaching everything:
@@ -908,7 +910,9 @@ hypothesis about frequent errors to check against learner data once it exists.
 - Capel, A. (2010). "A1–B2 vocabulary: insights and issues arising from the English Profile
   Wordlists project." *English Profile Journal* 1, e3.
 - Capel, A. (2012). "Completing the English Vocabulary Profile: C1 and C2 vocabulary." *English
-  Profile Journal* 3, e1. (A search result attributes the headword totals in §3 to it; verify.)
+  Profile Journal* 3, e1. https://doi.org/10.1017/S2041536212000013 (redirects to
+  https://www.cambridge.org/core/product/identifier/S2041536212000013/type/journal_article; read
+  2026-12-09: it gives the headword totals in §3).)
 - Hawkins, J. A. & Filipović, L. (2012). *Criterial Features in L2 English: Specifying the
   Reference Levels of the Common European Framework.* English Profile Studies 1. Cambridge
   University Press.

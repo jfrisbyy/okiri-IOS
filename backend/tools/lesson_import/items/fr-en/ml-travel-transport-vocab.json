@@ -1,0 +1,144 @@
+{
+ "case": "ml-travel-transport-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "b92a40df-cb56-4c13-8cea-9cee64a57c03",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "travel-transport-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Travel and transport words",
+  "intro": {
+   "rule": "Travel has its own everyday vocabulary: tickets (un billet, un aller simple, un aller-retour), places (la gare, le quai), luggage (une valise, un sac) and delays (un retard).",
+   "example": "J'ai une grosse valise et un petit sac.",
+   "exampleMeaning": "I have a big suitcase and a small bag.",
+   "commonMistake": "Asking for a ticket without saying whether it is one-way or return; French tickets are un aller simple or un aller-retour."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "At the ticket office you want a train ticket to Lyon for going there and coming back. What do you ask for?",
+    "statement": null,
+    "options": [
+     "Un aller simple pour Lyon, s'il vous plaît.",
+     "Un aller-retour pour Lyon, s'il vous plaît.",
+     "Une valise pour Lyon, s'il vous plaît."
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "un aller-retour",
+    "meaning": "a return ticket",
+    "hint": null,
+    "explanation": "An aller-retour covers both the trip there and the trip back; an aller simple is one-way only.",
+    "conceptId": "travel-transport-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Un quai is the place in a station where you wait for the train.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "un quai",
+    "meaning": "platform",
+    "hint": null,
+    "explanation": "True: le quai is the platform, where passengers wait and get on the train.",
+    "conceptId": "travel-transport-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Mon train a vingt minutes de _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "retard",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "retard",
+    "meaning": "delay",
+    "hint": "My train is twenty minutes late.",
+    "explanation": "Avoir du retard is how French says a train is late; un retard is a delay.",
+    "conceptId": "travel-transport-vocab",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "Where is the platform?",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Où est le quai",
+    "accepted": [
+     "C'est où, le quai",
+     "Où se trouve le quai"
+    ],
+    "closeEnough": [],
+    "form": "le quai",
+    "meaning": "the platform",
+    "hint": null,
+    "explanation": "Le quai is the platform; Où est...? is the basic way to ask where something is.",
+    "conceptId": "travel-transport-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

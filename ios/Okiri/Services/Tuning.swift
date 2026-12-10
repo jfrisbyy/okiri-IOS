@@ -2970,3 +2970,22 @@ nonisolated extension Tuning {
     /// Milliseconds between two playback-position checks while a script cue plays.
     static let scriptTeachingCuePollMilliseconds: Int = 60
 }
+
+// MARK: - Native kit (session F3: the feed's post chrome, menus and profiles; Views/FeedPostChrome.swift)
+nonisolated extension Tuning {
+    /// Most "Show again later" requests kept per learner and target; the oldest go first.
+    static let feedShowAgainMaxPending: Int = 50
+    /// Lines a post's caption may take under its picture before it is cut.
+    static let feedPostCaptionMaxLines: Int = 3
+    /// Caption lengths (characters) up to which a post's caption is set large, then medium; longer ones are small.
+    static let feedPostCaptionLargeMaxCharacters: Int = 34
+    static let feedPostCaptionMediumMaxCharacters: Int = 64
+}
+
+// MARK: - Store readiness (guest feed fallback; PoolFeedService, GuestFeedFallback)
+nonisolated extension Tuning {
+    /// Extra asks a guest's feed request makes after a passing pool failure (timeout, network, 5xx) before the bundled starter set answers.
+    static let feedPoolGuestRetries: Int = 1
+    /// Seconds the pool rests after failing a guest; shorter than `feedPoolRetryAfterSeconds` because a guest has no direct path.
+    static let feedPoolGuestRetryAfterSeconds: Double = 30
+}

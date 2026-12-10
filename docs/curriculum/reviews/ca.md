@@ -10,6 +10,12 @@ findings_b: 24
 applied: 48
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 9
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 26
+evidence_claims_corrected: 3
+q2_check: 7 sampled, 1 errors, re-checked in full
 ```
 
 Two independent AI reviewer passes over the four Catalan files (`docs/curriculum/ca.md`,
@@ -106,3 +112,72 @@ concepts, and the notes gate to 225. No id was renamed or removed; `validate.py`
 | 4 | Formal written *vós* (B21) | Not raised | Conflicting guidance between A1 and B2 notes | vós recognition-only at every level; B2 produces vostè/vostès; whether Valencian learners should produce administrative vós is map judgement call 15 | Removes the conflict now; the Valencian policy is an owner decision (judgement call 3) | owner |
 | 5 | Invented example clauses (A19) | Several invented short clauses in map and notes | Found no invented target-language example sentences | A's reading accepted: each clause replaced by a pattern of labels | The ground rules allow labels and single forms only; a two-to-five-word clause not quoted from a source is an invented example | resolved |
 | 6 | Level placement of A2 notes (B13) | Nothing wrongly levelled | A2 notes depend on B1 material | No concept re-levelled; the B1 material inside A2 notes is marked as fixed chunks and excluded from A2 mastery | Both are right: the concept levels hold, but the notes leaked B1 analysis into A2 items | resolved |
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 (`docs/languages/STANDARD.md` §2.6). Every upgrade below rests on a
+passage read in the fetched source. "Upgraded" counts `[I]` claims turned into `[V ...]` or
+`[V-att ...]`; where a claim already carried `[V, secondary]` and the primary source now confirms it,
+the primary tag was added next to it and is not counted as an upgrade. AI only: no native speaker or
+Catalan linguist has checked any of this.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Carbonell & Llisterri (1992), "Catalan", JIPA 22(1-2): 53-56 (Illustration of the IPA) | https://doi.org/10.1017/S0025100300004618 | fetched 2026-12-09 (Cambridge Core PDF, 4 pages, read in full; page images checked against the text layer) | 19: seven stressed vowels and their word list; unstressed reduction (Eastern) and no reduction (Western); consonant inventory (no /ts dz/, no /v/ in Central); affricates /tʃ dʒ/; /ŋ/; lenition of /b d g/; final devoicing; velarised /l/; geminates; final /r/ and cluster loss; stops voiceless before a vowel; diphthongs; stress placement, compounds and -ment adverbs, stress contrast; letter-to-sound word list | 9 (phonology 2, map 7) | 0 |
+| 2 | Wikipedia, "Catalan grammar" (raw wikitext) | https://en.wikipedia.org/wiki/Catalan_grammar | fetched 2026-12-09 | 24: articles and contractions, personal article, noun plural rules, adjective patterns, possessives, personal pronouns, unstressed pronouns, perfect with haver and participle agreement, periphrases (haver de, caldre, pensar, estar + gerund, acabar de, soler, tenir que), comparison, -íssim, -ment | 16 | 3 |
+| 3 | Wikipedia, "Valencian language" (raw wikitext) | https://en.wikipedia.org/wiki/Valencian_language | fetched 2026-12-09 | 3: meua against meva, three-way demonstratives este, eixe, aquell, lo and los in some Valencian dialects | 1 | 0 |
+| 4 | FrequencyWords README (licence) | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | 2: "MIT License for code. CC-by-sa-4.0 for content."; 2018 lists from OpenSubtitles2018 | 0 (already [V]; confirmed) | 0 |
+| 5 | FrequencyWords `ca_full.txt` | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/ca/ca_full.txt | fetched 2026-12-09 | 4 [V computed] figures recomputed: 71,184 lines, 810,300 bytes, sha256 af4cc4d9…8c5f, 3,267,645 tokens; all match | 0 (already computed; confirmed) | 0 |
+| 6 | Creative Commons, CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | 1: text is Attribution-ShareAlike 4.0 International, with a ShareAlike condition in Section 3 | 0 (already [V]; confirmed) | 0 |
+| 7 | OPUS API, OpenSubtitles v2018 `ca` mono | https://opus.nlpl.eu/opusapi/?corpus=OpenSubtitles&source=ca&preprocessing=mono&version=v2018 | fetched 2026-12-09 | 3: 832 documents, 612,276 lines, 4,645,371 tokens; all match | 0 (already [V]; confirmed) | 0 |
+| 8 | Boada et al. (2020), SUBTLEX-CAT, Behavior Research Methods 52 | https://link.springer.com/article/10.3758/s13428-019-01233-1 | fetched 2026-12-09 | 5: 84,141 subtitle files, 278.6 million word occurrences, volume 52 (2020), no licence named; the URV supplementary URL returns 404 (checked by direct request) | 0 (already [V]; confirmed) | 0 |
+| 9 | Microsoft Learn, Speech language support | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support | fetched 2026-12-09 (pronunciation-assessment tab, read at offset 200000) | 1: 33 pronunciation-assessment locales, ca-ES among them | 0 (already [V]; confirmed) | 0 |
+| 10 | IEC, Gramàtica de la llengua catalana (GIEC) | https://giec.iec.cat/ | unreachable: the page answers HTTP 200 but carries only a title and a JavaScript shell; the chapter text is loaded by script from a separate service, so no grammar text could be read | 0 | 0 | 0 |
+| 11 | IEC, Gramàtica essencial de la llengua catalana (GEIEC) | https://geiec.iec.cat/ | unreachable: same cause as row 10 | 0 | 0 | 0 |
+
+Not fetched: Optimot and the CPNL level programmes (*Nivell llindar*) are cited in the notes by name
+only, with no URL, so nothing was fetched; the claims that cite them (and the many that cite the GIEC)
+stay `[I]`. Wikipedia "Catalan phonology", "Catalan orthography" and "Catalan dialects" were already
+read in the resolution pass; their existing `[V, secondary]` tags were not re-checked here.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | notes | `definite-articles` Form | "A colloquial masculine lo (and los) is heard in North-Western speech [I]" | "A dialectal masculine lo (and los) is used in Western Catalonia", tagged [V] | Wikipedia "Catalan grammar", Dialectal variation: "In Western Catalonia the dialectal versions lo and los are used" |
+| 2 | notes | `perfet-compost` Form | participle agreement only "with a preceding third-person la or les (l'he vista)" | agreement with a preceding third-person direct-object pronoun el or l', la, els, les (l'he vist, l'he vista, els he vistos, les he vistes); no agreement with ho or en/ne; optionality in the GIEC stays [I] | Wikipedia "Catalan grammar", the passage on the participle in compound tenses with haver |
+| 3 | notes | `personal-article` Sources | "the Central la is not described there" | the page lists el, la and l' as the ordinary forms and en, na and n' as alternatives, naming no variety | Wikipedia "Catalan grammar", Articles for personal names |
+
+Not corrected, noted for the owner:
+- `participle-agreement-with-pronouns` (notes, B2): the entry says the participle agrees with the
+  quantified noun after partitive *en*; the same Wikipedia passage says agreement "does not occur
+  with the pronouns ho and en/ne". The entry now carries this as an unresolved `[I: ...]` conflict
+  and asks for a GIEC check; the source is secondary, and the claim was not changed.
+- `vowel-system` (phonology): the JIPA glosses /ɔ/ *soc* as 'log' and gives *cec* for /e/; the file
+  keeps Wikipedia's 'clog' and *sec* 'fold' and now also quotes the JIPA set beside them.
+- Phonology consonant table: the JIPA lists no /ts/ and no /dz/; the table keeps Wikipedia's analysis
+  and now says so.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 7 sampled, 1 errors, re-checked in full.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (65 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-ca-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 7 | `ca.md:618` | [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.101… | error | JIPA PDF: plosives voiceless before a vowel, fricatives assimilate voicing before a vowel; affricates are not mentioned. Affricate clause retagged [I] |
+| 20 | `notes/ca.md:135` | [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_… | hold | Catalan grammar raw: Estar + gerund |
+| 28 | `notes/ca.md:174` | [V, secondary, read 2026-12-09]… | hold | raw: Possessives section |
+| 38 | `notes/ca.md:494` | [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_… | hold | raw: Haver de, Caldre, Haver-se de |
+| 40 | `notes/ca.md:501` | [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_… | hold | raw: Més ... que, El més ... de |
+| 41 | `notes/ca.md:515` | [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_… | hold | raw: Acabar de, Soler |
+| 57 | `phonology/ca.md:350` | [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.101… | hold | JIPA PDF: stressed vowels and word list |
+
+Full re-check of the remaining 43 upgrades (gate failed on the sample): 1 further error(s).
+
+| # | file:line | result | note |
+|---|---|---|---|
+| 9 | `notes/ca.md:37` | error | Catalan grammar raw has the rules (-os after a sibilant, -ns after a stressed vowel) but not the examples pa/pans, gas/gasos, braç/braços, llapis that the tag claimed as the source's own. Note corrected, examples [I] |
+
+Corrections applied (claims reworded to what the source states or the unsupported part retagged `[I]`):
+- ca.md voicing line: 'final sibilants and affricates voice before a vowel' -> 'fricatives assimilate voicing before a vowel'; affricates [I]
+- notes/ca.md `plural-formation` tag note: the page has the rules, not the examples pa/pans, gas/gasos, braç/braços, llapis

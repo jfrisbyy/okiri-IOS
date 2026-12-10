@@ -1,0 +1,170 @@
+{
+ "case": "pack-b2-021",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [
+   {
+    "question": null,
+    "code": "level"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [
+    {
+     "question": null,
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "5ac935ed-3087-42f8-8a00-58e907dce6d6",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "blesser",
+   "intéresser",
+   "patron",
+   "maître",
+   "pousser"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Boss, Teacher, Push and Hurt",
+  "intro": null,
+  "entries": [
+   {
+    "form": "blesser",
+    "meaning": "to hurt; to wound",
+    "example": "Le chien ne veut pas blesser l'enfant.",
+    "exampleMeaning": "The dog does not want to hurt the child."
+   },
+   {
+    "form": "intéresser",
+    "meaning": "to interest",
+    "example": "Ce livre intéresse mon frère.",
+    "exampleMeaning": "This book interests my brother."
+   },
+   {
+    "form": "patron",
+    "meaning": "boss",
+    "example": "Mon patron est très gentil.",
+    "exampleMeaning": "My boss is very kind."
+   },
+   {
+    "form": "maître",
+    "meaning": "teacher (of a young class); master",
+    "example": "Le maître parle aux élèves.",
+    "exampleMeaning": "The teacher speaks to the pupils."
+   },
+   {
+    "form": "pousser",
+    "meaning": "to push",
+    "example": "Je pousse la porte.",
+    "exampleMeaning": "I push the door."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"boss\"?",
+    "statement": null,
+    "options": [
+     "maître",
+     "patron",
+     "pousser",
+     "blesser"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "patron",
+    "meaning": "boss",
+    "hint": null,
+    "explanation": "Patron means boss. Maître is a teacher or a master.",
+    "conceptId": null,
+    "targets": [
+     "patron"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Pousser\" means \"to push\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "pousser",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Pousser means to push, as in \"Je pousse la porte.\"",
+    "conceptId": null,
+    "targets": [
+     "pousser"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je _____ la porte.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "pousse",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "pousse",
+    "meaning": "push (I push)",
+    "hint": "I push the door.",
+    "explanation": "With \"je\", the verb pousser ends in -e: je pousse.",
+    "conceptId": null,
+    "targets": [
+     "pousser"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:607.608.609.610.611"
+ }
+}

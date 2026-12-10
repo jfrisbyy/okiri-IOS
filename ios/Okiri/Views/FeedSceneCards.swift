@@ -17,18 +17,42 @@
 //  card stops the microphone and the voice when it leaves the screen. Every
 //  French line is the scenario's own or the conversation service's.
 //
+//  Looks: the native kit's "Speaking in the feed" board (incoming call, open
+//  speaking prompt) and the in-feed scenario of "Micro lessons & scenarios".
+//
 
 import Foundation
 import SwiftUI
 
 private enum Layout {
-    /// Trailing room text keeps clear of the action rail.
-    static let railClearance: CGFloat = 76
-    static let bubbleRadius: CGFloat = 18
-    static let titleSize: CGFloat = 26
-    static let emojiSize: CGFloat = 34
-    static let sendSize: CGFloat = 44
+    /// Side margins of a scene or prompt page.
+    static let margin: CGFloat = 24
+    /// The call ground's soft highlight.
+    static let glowRadius: CGFloat = 320
+    /// The caller's name and "is calling." lines.
+    static let callerSize: CGFloat = 54
+    static let declinedSize: CGFloat = 34
+    /// The round call controls and the room between them.
+    static let declineSize: CGFloat = 52
+    static let pickUpSize: CGFloat = 56
+    static let pickUpRing: CGFloat = 4
+    static let controlGap: CGFloat = 64
+    static let controlWidth: CGFloat = 64
+    static let controlHeight: CGFloat = 76
+    /// Text scenario: bubbles, reply rows, the field and the send button.
+    static let bubbleRadius: CGFloat = 14
+    static let bubbleVertical: CGFloat = 14
+    static let bubbleHorizontal: CGFloat = 18
     static let bubbleInset: CGFloat = 48
+    static let partnerLineSize: CGFloat = 24
+    static let choiceHeight: CGFloat = 52
+    static let choiceRing: CGFloat = 18
+    static let fieldRadius: CGFloat = 22
+    static let sendSize: CGFloat = 44
+    /// Speak prompt: the prompt line and the action.
+    static let promptSize: CGFloat = 42
+    static let actionHeight: CGFloat = 48
+    static let actionRadius: CGFloat = 11
 }
 
 // MARK: - Talk
@@ -46,81 +70,205 @@ struct FeedTalkSceneCard: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Theme.feedForest.opacity(0.88), Color(hex: "102921")],
-                           startPoint: .top, endPoint: .bottom)
-                .onTapGesture(count: 2, perform: onDoubleTap)
+            FeedCallGround()
+                .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
                 .accessibilityHidden(true)
             ViewThatFits(in: .vertical) {
-                invitation
-                    .frame(maxHeight: .infinity, alignment: .center)
-                ScrollView { invitation }
+                page
+                    .frame(maxHeight: .infinity, alignment: .bottom)
+                ScrollView { page }
                     .scrollIndicators(.hidden)
             }
-            .padding(.leading, Space.lg)
-            .padding(.trailing, Layout.railClearance)
+            .padding(.horizontal, Layout.margin)
             .padding(.top, insets.top)
             .padding(.bottom, insets.bottom)
         }
     }
 
+    @ViewBuilder
+    private var page: some View {
+        if declined {
+            declinedPage
+        } else {
+            invitation
+        }
+    }
+
+    /// The scenario's own title: where the call happens.
+    private var place: String { scene.title }
+
+    /// The app's conversation partner (the Talk feature's own name, as in "Talk with Kiri").
+    private var caller: String { "Kiri" }
+
     private var invitation: some View {
-        VStack(alignment: .leading, spacing: Space.lg) {
-            Text(scene.emoji)
-                .font(.system(.largeTitle))
-                .padding(Space.lg)
-                .background(.white.opacity(0.14), in: Circle())
-                .accessibilityHidden(true)
-            Label(declined ? "Call declined" : "Incoming practice call", systemImage: "phone")
-                .scaledFont(13, weight: .semibold)
-                .foregroundStyle(Theme.feedPeach)
+        VStack(alignment: .leading, spacing: Space.md) {
+            Label("Incoming practice call", systemImage: "phone")
+                .kitSans(12, weight: .semibold)
+                .foregroundStyle(.white.opacity(0.9))
                 .accessibilityIdentifier("feed-talk-invitation")
-            Text(scene.title)
-                .scaledSerifDisplay(38, weight: .semibold)
-                .foregroundStyle(Theme.feedPaper)
-                .accessibilityAddTraits(.isHeader)
+            callerLines
             Text(scene.situation)
-                .scaledFont(17)
-                .foregroundStyle(Theme.feedPaper.opacity(0.9))
+                .kitSans(16)
+                .foregroundStyle(.white.opacity(0.92))
+                .lineLimit(4)
                 .fixedSize(horizontal: false, vertical: true)
-            if !declined {
-                if let notice = FeedTalkCallView.unavailability(for: item, store: store, audio: audio) {
-                    Text(notice)
-                        .scaledFont(14)
-                        .foregroundStyle(Theme.feedPeach)
-                } else {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: Space.md) { actions }
-                        VStack(alignment: .leading, spacing: Space.md) { actions }
-                    }
-                }
-            }
+            placeLine
+            KitRule(color: .white.opacity(0.25))
+                .padding(.top, Space.xs)
+            controlsOrNotice
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    private var callerLines: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(caller)
+                .kitDisplay(Layout.callerSize)
+                .foregroundStyle(.white)
+            Text("is calling.")
+                .kitDisplay(Layout.callerSize, italic: true)
+                .foregroundStyle(Theme.kitCream)
+        }
+        .lineLimit(2)
+        .minimumScaleFactor(0.6)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(caller) is calling")
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    private var placeLine: some View {
+        HStack(spacing: Space.xs) {
+            Image(systemName: "leaf")
+                .accessibilityHidden(true)
+            Text("\(place) · \(store.currentTargetLanguage.displayName)")
+        }
+        .kitSans(13)
+        .foregroundStyle(.white.opacity(0.8))
+    }
+
     @ViewBuilder
-    private var actions: some View {
+    private var controlsOrNotice: some View {
+        if let notice = FeedTalkCallView.unavailability(for: item, store: store, audio: audio) {
+            Text(notice)
+                .kitSans(14)
+                .foregroundStyle(Theme.kitPeach)
+                .fixedSize(horizontal: false, vertical: true)
+        } else {
+            VStack(spacing: Space.md) {
+                HStack(alignment: .top, spacing: Layout.controlGap) {
+                    declineButton
+                    pickUpButton
+                }
+                .frame(maxWidth: .infinity)
+                Text("Your microphone stays off until you pick up.")
+                    .kitSans(11)
+                    .foregroundStyle(.white.opacity(0.75))
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    private var declineButton: some View {
         Button {
             Haptics.tap()
             declined = true
         } label: {
-            Label("Decline", systemImage: "phone.down")
-                .padding(.horizontal, Space.md)
-                .minimumHitTarget()
-                .foregroundStyle(Theme.feedPaper)
-                .background(.white.opacity(0.13), in: Capsule())
+            FeedCallControl(title: "Decline", systemImage: "phone.down.fill", glyphSize: 18,
+                            diameter: Layout.declineSize, fill: .white.opacity(0.16), glyph: .white,
+                            stroke: Color.white.opacity(0.35), ring: nil)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("Decline")
         .accessibilityIdentifier("feed-talk-decline")
+    }
+
+    private var pickUpButton: some View {
         Button(action: onPickUp) {
-            Label("Pick up", systemImage: "phone.fill")
-                .padding(.horizontal, Space.md)
-                .minimumHitTarget()
-                .foregroundStyle(Theme.feedForest)
-                .background(Theme.feedPaper, in: Capsule())
+            FeedCallControl(title: "Pick up", systemImage: "phone.fill", glyphSize: 20,
+                            diameter: Layout.pickUpSize, fill: Theme.kitLime, glyph: Theme.kitForest,
+                            stroke: nil, ring: Theme.kitLime.opacity(0.35))
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("Pick up")
         .accessibilityIdentifier("feed-talk-pick-up")
+    }
+
+    private var declinedPage: some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            Text("Call declined")
+                .kitDisplay(Layout.declinedSize)
+                .foregroundStyle(Theme.kitCream)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("feed-talk-invitation")
+            Text(scene.title)
+                .kitSans(16, weight: .semibold)
+                .foregroundStyle(.white.opacity(0.92))
+            Text(scene.situation)
+                .kitSans(16)
+                .foregroundStyle(.white.opacity(0.85))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// The incoming call's deep green ground with a soft lime glow at the top trailing corner.
+private struct FeedCallGround: View {
+    var body: some View {
+        ZStack {
+            LinearGradient(stops: [.init(color: Theme.kitMoss, location: 0),
+                                   .init(color: Theme.kitForest, location: 0.55),
+                                   .init(color: Theme.kitPine, location: 1)],
+                           startPoint: .top, endPoint: .bottom)
+            RadialGradient(colors: [Theme.kitLime.opacity(0.14), .clear], center: .topTrailing,
+                           startRadius: 0, endRadius: Layout.glowRadius)
+        }
+    }
+}
+
+/// A round call control with its caption under it (the label of one button).
+private struct FeedCallControl: View {
+    let title: String
+    let systemImage: String
+    let glyphSize: CGFloat
+    let diameter: CGFloat
+    let fill: Color
+    let glyph: Color
+    let stroke: Color?
+    let ring: Color?
+
+    var body: some View {
+        VStack(spacing: Space.sm) {
+            circle
+                .accessibilityHidden(true)
+            Text(title)
+                .kitSans(13, weight: .semibold)
+                .foregroundStyle(.white)
+        }
+        .frame(minWidth: Layout.controlWidth, minHeight: Layout.controlHeight)
+        .contentShape(Rectangle())
+    }
+
+    private var circle: some View {
+        ZStack {
+            if let ring {
+                Circle()
+                    .stroke(ring, lineWidth: Layout.pickUpRing)
+                    .frame(width: diameter + Layout.pickUpRing * 2, height: diameter + Layout.pickUpRing * 2)
+            }
+            Circle()
+                .fill(fill)
+                .frame(width: diameter, height: diameter)
+            if let stroke {
+                Circle()
+                    .stroke(stroke, lineWidth: 1)
+                    .frame(width: diameter, height: diameter)
+            }
+            Image(systemName: systemImage)
+                .font(.system(size: glyphSize, weight: .semibold))
+                .foregroundStyle(glyph)
+        }
     }
 }
 
@@ -144,12 +292,11 @@ struct FeedTextSceneCard: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            FeedCardGround(family: .text, variant: FeedCardCover.variant(for: item.id))   // wave 5: the Text ground
-                .contentShape(Rectangle())
-                .onTapGesture(count: 2, perform: onDoubleTap)
+            Theme.kitPine
+                .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Space.md) {
-                FeedSceneHeader(scene: scene, why: item.why, systemImage: "message.fill")
+                FeedSceneHeader(scene: scene, why: item.why, learnerTurns: state?.learnerTurns ?? 0)
                 Spacer(minLength: Space.sm)
                 FeedSceneThread(state: state, opening: scene, conceptName: scene.conceptName, speakable: false)
                 FeedSceneStatusLine(state: state, onRetry: { _ = scenes.retry(item) })
@@ -157,8 +304,7 @@ struct FeedTextSceneCard: View {
                 if state?.status.isOver != true { replyArea }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .padding(.leading, Space.lg)
-            .padding(.trailing, Layout.railClearance)
+            .padding(.horizontal, Layout.margin)
             .padding(.top, insets.top)
             .padding(.bottom, insets.bottom)
         }
@@ -179,37 +325,74 @@ struct FeedTextSceneCard: View {
 
     private var suggestions: [String] { state?.suggestions ?? [scene.starter] }
 
+    private var canSendDraft: Bool {
+        canReply && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     private var replyArea: some View {
-        VStack(alignment: .leading, spacing: Space.sm) {
-            ForEach(suggestions, id: \.self) { suggestion in
-                Button {
-                    guard canReply else { return }
-                    Haptics.tap()
-                    scenes.start(item)
-                    scenes.send(item, reply: suggestion, source: .suggestion)
-                } label: {
-                    Text(suggestion)
-                        .multilineTextAlignment(.leading)
+        VStack(alignment: .leading, spacing: Space.md) {
+            VStack(spacing: 0) {
+                ForEach(Array(suggestions.enumerated()), id: \.offset) { index, suggestion in
+                    if index > 0 { KitRule(color: .white.opacity(0.2)) }
+                    suggestionRow(suggestion, index: index)
                 }
-                .buttonStyle(.okiriGlass)
-                .disabled(!canReply)
-                .accessibilityHint("Sends this suggested reply")
             }
-            HStack(spacing: Space.sm) {
-                TextField(FeedSceneFlow.typePlaceholder(language), text: $draft)
-                    .textInputAutocapitalization(.sentences)
-                    .autocorrectionDisabled()
-                    .focused($fieldFocused)
-                    .submitLabel(.send)
-                    .onSubmit(sendDraft)
-                    .padding(.horizontal, Space.md)
-                    .frame(minHeight: Theme.minimumHitTarget)
-                    .glassSurface(in: Capsule())
-                GlassCircleButton(systemImage: "arrow.up", accessibilityLabel: FeedSceneFlow.textAction,
-                                  size: Layout.sendSize, tint: Theme.primary, action: sendDraft)
-                    .disabled(!canReply || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            }
+            replyField
         }
+    }
+
+    private func suggestionRow(_ suggestion: String, index: Int) -> some View {
+        Button {
+            send(suggestion)
+        } label: {
+            FeedSceneChoiceRow(letter: Self.letter(index), text: suggestion)
+        }
+        .buttonStyle(.plain)
+        .disabled(!canReply)
+        .opacity(canReply ? 1 : 0.5)
+        .accessibilityLabel(suggestion)
+        .accessibilityHint("Sends this suggested reply")
+    }
+
+    /// "A", "B", "C"… for a reply row.
+    private static func letter(_ index: Int) -> String {
+        let letters = Array("ABCDEFGHIJ")
+        return index < letters.count ? String(letters[index]) : String(index + 1)
+    }
+
+    private var replyField: some View {
+        HStack(spacing: Space.sm) {
+            TextField(FeedSceneFlow.typePlaceholder(language), text: $draft)
+                .textInputAutocapitalization(.sentences)
+                .autocorrectionDisabled()
+                .focused($fieldFocused)
+                .submitLabel(.send)
+                .onSubmit(sendDraft)
+                .kitSans(16)
+                .foregroundStyle(Theme.kitInk)
+                .padding(.horizontal, Space.md)
+                .frame(minHeight: Layout.sendSize)
+                .background(Theme.kitCream, in: RoundedRectangle(cornerRadius: Layout.fieldRadius, style: .continuous))
+                .environment(\.colorScheme, .light)
+            Button(action: sendDraft) {
+                Image(systemName: "arrow.up")
+                    .font(.system(size: 17, weight: .bold))
+                    .foregroundStyle(Theme.kitForest)
+                    .frame(width: Layout.sendSize, height: Layout.sendSize)
+                    .background(Theme.kitLime, in: Circle())
+            }
+            .buttonStyle(.plain)
+            .disabled(!canSendDraft)
+            .opacity(canSendDraft ? 1 : 0.5)
+            .accessibilityLabel(FeedSceneFlow.textAction)
+        }
+    }
+
+    private func send(_ suggestion: String) {
+        guard canReply else { return }
+        Haptics.tap()
+        scenes.start(item)
+        scenes.send(item, reply: suggestion, source: .suggestion)
     }
 
     private func sendDraft() {
@@ -224,40 +407,76 @@ struct FeedTextSceneCard: View {
     }
 }
 
+/// One suggested reply: its letter, the line and an empty ring.
+private struct FeedSceneChoiceRow: View {
+    let letter: String
+    let text: String
+
+    var body: some View {
+        HStack(spacing: Space.md) {
+            Text(letter)
+                .kitSans(11, weight: .semibold)
+                .foregroundStyle(.white.opacity(0.65))
+                .accessibilityHidden(true)
+            Text(text)
+                .kitSans(17)
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: Space.sm)
+            Circle()
+                .stroke(.white.opacity(0.5), lineWidth: 1)
+                .frame(width: Layout.choiceRing, height: Layout.choiceRing)
+                .accessibilityHidden(true)
+        }
+        .frame(minHeight: Layout.choiceHeight)
+        .contentShape(Rectangle())
+    }
+}
+
 // MARK: - Shared pieces
 
-/// The pill, the situation and what the scene gives a chance to practise.
+/// "Scenario · title" with the reply count, the situation, what the scene gives a
+/// chance to practise, and why it is in the feed.
 private struct FeedSceneHeader: View {
     let scene: FeedScene
     let why: String?
-    let systemImage: String
+    let learnerTurns: Int
+
+    private var maxTurns: Int { max(1, Tuning.feedSceneMaxLearnerTurns) }
+    private var shownTurns: Int { min(learnerTurns, maxTurns) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            FeedKickerChip(family: scene.mode == .talk ? .talk : .text, label: FeedSceneFlow.modeLabel(scene.mode))
-            HStack(alignment: .firstTextBaseline, spacing: Space.sm) {
-                Text(scene.emoji)
-                    .font(.system(size: Layout.emojiSize))
-                    .accessibilityHidden(true)
-                Text(scene.title)
-                    .scaledFont(Layout.titleSize, weight: .heavy)
-                    .foregroundStyle(.white)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.75)
-                    .accessibilityAddTraits(.isHeader)
-            }
+            headRow
             Text(scene.situation)
-                .scaledFont(15)
-                .foregroundStyle(.white.opacity(0.8))
+                .kitSans(15)
+                .foregroundStyle(.white.opacity(0.9))
                 .fixedSize(horizontal: false, vertical: true)
             Text(FeedSceneFlow.practiceLine(scene))
-                .scaledFont(13, weight: .semibold)
-                .foregroundStyle(Theme.primaryText)
+                .kitSans(13, weight: .semibold)
+                .foregroundStyle(Theme.kitLime)
             if let why {
                 Text(why)
-                    .scaledFont(13)
+                    .kitSans(13)
                     .foregroundStyle(.white.opacity(0.6))
             }
+        }
+    }
+
+    private var headRow: some View {
+        HStack(alignment: .firstTextBaseline, spacing: Space.sm) {
+            Text("Scenario  ·  \(scene.title)")
+                .kitSans(12, weight: .semibold)
+                .foregroundStyle(Theme.kitApricot)
+                .lineLimit(2)
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: Space.sm)
+            Text("\(shownTurns) / \(maxTurns)")
+                .kitSans(11)
+                .monospacedDigit()
+                .foregroundStyle(.white.opacity(0.7))
+                .accessibilityLabel("\(shownTurns) of \(maxTurns) replies")
         }
     }
 }
@@ -295,30 +514,41 @@ private struct FeedSceneThread: View {
     }
 
     private func tutorBubble(_ turn: ChatTurn) -> some View {
-        HStack(alignment: .top, spacing: Space.sm) {
-            VStack(alignment: .leading, spacing: Space.xs) {
-                Text(turn.french)
-                    .scaledFont(17, weight: .semibold)
-                    .foregroundStyle(.white)
-                    .fixedSize(horizontal: false, vertical: true)
-                if !turn.english.isEmpty {
-                    Text(turn.english)
-                        .scaledFont(13)
-                        .foregroundStyle(.white.opacity(0.6))
-                        .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: Space.xs) {
+            Text(opening.title)
+                .kitSans(11)
+                .foregroundStyle(.white.opacity(0.75))
+                .accessibilityHidden(true)
+            HStack(alignment: .top, spacing: Space.sm) {
+                tutorLine(turn)
+                if speakable {
+                    GlassCircleButton(systemImage: "speaker.wave.2.fill", accessibilityLabel: "Hear it again") {
+                        NaturalVoice.shared.speak(turn.french, surface: .sceneLine)
+                    }
                 }
+                Spacer(minLength: Layout.bubbleInset)
             }
-            .padding(Space.md)
-            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.bubbleRadius, style: .continuous))
-            .accessibilityElement(children: .combine)
-            .contextMenu { AIReportMenuItem { reportReply = turn } }   // AS-2: "Report this reply"
-            if speakable {
-                GlassCircleButton(systemImage: "speaker.wave.2.fill", accessibilityLabel: "Hear it again") {
-                    NaturalVoice.shared.speak(turn.french, surface: .sceneLine)
-                }
-            }
-            Spacer(minLength: Layout.bubbleInset)
         }
+    }
+
+    private func tutorLine(_ turn: ChatTurn) -> some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            Text(turn.french)
+                .kitDisplay(Layout.partnerLineSize)
+                .foregroundStyle(Theme.kitInk)
+                .fixedSize(horizontal: false, vertical: true)
+            if !turn.english.isEmpty {
+                Text(turn.english)
+                    .kitSans(13)
+                    .foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.vertical, Layout.bubbleVertical)
+        .padding(.horizontal, Layout.bubbleHorizontal)
+        .background(Theme.kitCream, in: RoundedRectangle(cornerRadius: Layout.bubbleRadius, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .contextMenu { AIReportMenuItem { reportReply = turn } }   // AS-2: "Report this reply"
     }
 
     private func learnerBubble(_ turn: ChatTurn) -> some View {
@@ -326,17 +556,18 @@ private struct FeedSceneThread: View {
             HStack {
                 Spacer(minLength: Layout.bubbleInset)
                 Text(turn.french)
-                    .scaledFont(16, weight: .semibold)
+                    .kitSans(16)
                     .foregroundStyle(.white)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(Space.md)
-                    .glassSurface(in: RoundedRectangle(cornerRadius: Layout.bubbleRadius, style: .continuous),
-                                  tint: Theme.primary.opacity(0.45))
+                    .padding(.vertical, Layout.bubbleVertical)
+                    .padding(.horizontal, Layout.bubbleHorizontal)
+                    .background(Theme.kitMoss,
+                                in: RoundedRectangle(cornerRadius: Layout.bubbleRadius, style: .continuous))
             }
             if let judgement = state?.judgements[turn.id],
                let line = FeedSceneFlow.judgementLine(judgement, conceptName: conceptName) {
                 Text(line)
-                    .scaledFont(13, weight: .bold)
+                    .kitSans(13, weight: .bold)
                     .foregroundStyle(isCorrect(judgement) ? Theme.successText : Theme.warningText)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
@@ -353,6 +584,7 @@ private struct FeedSceneThread: View {
 private struct FeedSceneStatusLine: View {
     let state: FeedSceneState?
     let onRetry: () -> Void
+    @Environment(AppStore.self) private var store
 
     var body: some View {
         switch state?.status {
@@ -360,26 +592,130 @@ private struct FeedSceneStatusLine: View {
             HStack(spacing: Space.sm) {
                 ProgressView().tint(.white)
                 Text(FeedSceneFlow.replyingLine)
-                    .scaledFont(14, weight: .semibold)
+                    .kitSans(13, weight: .semibold)
                     .foregroundStyle(.white.opacity(0.75))
             }
         case .failed(let failure)?:
-            VStack(alignment: .leading, spacing: Space.xs) {
-                Text(failure.message)
-                    .scaledFont(14, weight: .semibold)
+            VStack(alignment: .leading, spacing: Space.sm) {
+                // A guest's reply was never sent (no session): say what signing in opens, not "not available".
+                Text(failure == .noKey && store.guestAccess(on: .card).asksToSignIn
+                     ? GuestAccessCopy.hint(.kiri) : failure.message)
+                    .kitSans(13, weight: .semibold)
                     .foregroundStyle(Theme.warningText)
                     .fixedSize(horizontal: false, vertical: true)
                 if failure.isRetryable {
-                    Button("Try again", action: onRetry)
-                        .buttonStyle(.okiriGlass)
+                    Button(action: onRetry) {
+                        Text("Try again")
+                            .kitSans(13, weight: .semibold)
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, Space.md)
+                            .minimumHitTarget()
+                            .overlay(Capsule().stroke(.white.opacity(0.6), lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         case .finished?, .left?:
             Text(FeedSceneFlow.overLine)
-                .scaledFont(14, weight: .semibold)
+                .kitSans(13, weight: .semibold)
                 .foregroundStyle(.white.opacity(0.75))
         case .waiting?, nil:
             EmptyView()
         }
+    }
+}
+
+// MARK: - Speak prompt
+
+/// A bundled speaking prompt: the French large, the challenge in English, the
+/// words to use, and a mic that opens Speak with it.
+struct FeedSpeakPromptCard: View {
+    let item: FeedItem
+    let targetName: String
+    let insets: FeedChromeInsets
+    let onDoubleTap: () -> Void
+    let onSpeak: () -> Void
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            Theme.kitForest
+                .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
+                .accessibilityHidden(true)
+            Theme.kitCream
+                .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
+                .padding(.bottom, insets.bottom)
+                .accessibilityHidden(true)
+            if let prompt = item.speakPrompt {
+                ViewThatFits(in: .vertical) {
+                    content(prompt)
+                        .frame(maxHeight: .infinity, alignment: .top)
+                    ScrollView { content(prompt) }
+                        .scrollIndicators(.hidden)
+                }
+                .padding(.horizontal, Layout.margin)
+                .padding(.top, insets.top)
+                .padding(.bottom, insets.bottom + Space.lg)
+                .environment(\.colorScheme, .light)
+            }
+        }
+    }
+
+    private func content(_ prompt: SpeakingPrompt) -> some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            kicker
+            Text(prompt.text)
+                .kitDisplay(Layout.promptSize)
+                .foregroundStyle(Theme.kitForest)
+                .minimumScaleFactor(0.6)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            if !prompt.challenge.isEmpty {
+                Text(prompt.challenge)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if !prompt.vocabularyFocus.isEmpty {
+                Text(prompt.vocabularyFocus.joined(separator: " · "))
+                    .kitSans(14)
+                    .foregroundStyle(Theme.kitInk)
+                    .accessibilityLabel("Suggested words: \(prompt.vocabularyFocus.joined(separator: ", "))")
+            }
+            Spacer(minLength: Space.lg)
+            speakButton
+            Text("Opens your private journal. The microphone starts only when you tap record.")
+                .kitSans(11)
+                .foregroundStyle(Theme.kitSoft)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var kicker: some View {
+        Label("Speak · Free expression", systemImage: "waveform")
+            .kitSans(12, weight: .semibold)
+            .foregroundStyle(Theme.kitMoss)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Private Speak, free expression")
+    }
+
+    private var speakButton: some View {
+        Button(action: onSpeak) {
+            HStack(spacing: Space.sm) {
+                Image(systemName: "mic")
+                    .accessibilityHidden(true)
+                Text("Start speaking")
+            }
+            .kitSans(15, weight: .semibold)
+            .foregroundStyle(Theme.kitCream)
+            .frame(maxWidth: .infinity, minHeight: Layout.actionHeight)
+            .background(Theme.kitForest,
+                        in: RoundedRectangle(cornerRadius: Layout.actionRadius, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Open Speak")
+        .accessibilityHint("Opens this \(targetName) prompt in your private journal")
+        .accessibilityIdentifier("feed-open-speak")
     }
 }

@@ -1,0 +1,180 @@
+{
+ "case": "pack-b2-037",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [
+   {
+    "question": null,
+    "code": "level"
+   },
+   {
+    "question": null,
+    "code": "level"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [
+    {
+     "question": null,
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [
+    {
+     "question": null,
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "00df4fdf-3a80-4921-8009-011007ab3e21",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "arranger",
+   "sauter",
+   "danser",
+   "habitude",
+   "ressentir"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Dance, Jump and Feel",
+  "intro": null,
+  "entries": [
+   {
+    "form": "arranger",
+    "meaning": "to arrange, to fix, to suit",
+    "example": "Je peux arranger ça.",
+    "exampleMeaning": "I can fix that."
+   },
+   {
+    "form": "sauter",
+    "meaning": "to jump",
+    "example": "Les enfants aiment sauter.",
+    "exampleMeaning": "The children like to jump."
+   },
+   {
+    "form": "danser",
+    "meaning": "to dance",
+    "example": "Nous aimons danser.",
+    "exampleMeaning": "We like to dance."
+   },
+   {
+    "form": "habitude",
+    "meaning": "habit",
+    "example": "C'est une bonne habitude.",
+    "exampleMeaning": "It is a good habit."
+   },
+   {
+    "form": "ressentir",
+    "meaning": "to feel (an emotion or sensation)",
+    "example": "Je ressens beaucoup de joie.",
+    "exampleMeaning": "I feel a lot of joy."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means “to jump”?",
+    "statement": null,
+    "options": [
+     "sauter",
+     "danser",
+     "arranger"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sauter",
+    "meaning": "to jump",
+    "hint": null,
+    "explanation": "“Sauter” is the French verb for to jump.",
+    "conceptId": null,
+    "targets": [
+     "sauter"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Habitude » means “habit”.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "habitude",
+    "meaning": null,
+    "hint": null,
+    "explanation": "“Habitude” is a habit, something you do often.",
+    "conceptId": null,
+    "targets": [
+     "habitude"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "We like to dance.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Nous aimons danser.",
+    "accepted": [
+     "On aime danser."
+    ],
+    "closeEnough": [],
+    "form": "danser",
+    "meaning": "to dance",
+    "hint": null,
+    "explanation": "After “aimons”, the verb stays in the infinitive: “danser”. “On” is the everyday way to say “we”.",
+    "conceptId": null,
+    "targets": [
+     "danser"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:687.688.689.690.691"
+ }
+}

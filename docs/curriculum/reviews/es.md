@@ -10,6 +10,12 @@ findings_b: 26
 applied: 50
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 16
+evidence_sources_unreachable: 4
+evidence_tags_upgraded: 152
+evidence_claims_corrected: 40
+q2_check: 21 sampled, 2 errors, re-checked in full
 ```
 
 This file records two independent AI reviews of the four Spanish curriculum files
@@ -109,3 +115,148 @@ the other's findings. The process is AI only: no native speaker has checked any 
 | 6 | Size of N in the vocabulary-field proof (B10) | (not raised) | N distinct lemmas, "for example 8 at A1–A2, 10 at B1+". | B's example values adopted and tagged [I, a proposal] in both files. | Beta data can tune N. The values are a proposal, not a verified threshold. | resolved |
 | 7 | How to tag the B2–C2 claims (A10, B5) | Tag each normative or distributional claim. | Tag inline in every field; a tag in Sources does not cover the claims. | A tag at the end of every untagged Form, Use or Pitfalls field, with a header rule that it covers the field. Claims backed by the PCIC or JIPA get [V]. | This meets B's per-field requirement and A's per-claim aim at the granularity the evidence supports, and leaves no factual clause untagged. | resolved |
 | 8 | PCIC placements kept as judgement (A4, A23): `estar-gerund-progressive` A1 (PCIC A2), `leismo-recognition` B1 (PCIC B2) | Keep them if wanted, but declare them *(judgement)*. | (B16 only: re-level `si-clauses-real`) | Kept and declared, each with its PCIC level, in the map rows, the Placement paragraphs, Judgement call 1 and the notes. | The map's reasons still hold: "what are you doing" is an A1 exchange, and the B1 feed reaches Peninsular media. A asked only that the departures be declared. | resolved |
+| 9 | PCIC departures kept by judgement after the evidence pass (extends row 8) | A4, A23 asked for each departure to be declared | (B16 only) | The map level is kept and the row states the PCIC level for 18 concepts: A1 `ir-a-future`, `querer-poder-infinitive` (poder); A2 `tener-que-hay-que`, `muy-vs-mucho`, `prepositional-pronouns` (PCIC level corrected, map level equal or earlier), `reflexive-verbs`, `relative-que-donde`, `apocope-adjectives`, `pero-vs-sino`; B1 `neuter-lo`, `ser-estar-meaning-shift`, `relative-lo-que-el-que`, `accidental-se`; B2 `si-clauses-past-unreal` (PCIC level corrected), `como-si`, `relatives-formal-cuyo`; pronunciation `spirant-b-d-g`, `emphatic-stress-and-focus`. Listed in map Judgement call 1 | The PCIC inventories (Gramática C1–C2 and Pronunciación read today) place these items at another level than the map. The map's sequencing reasons (what a learner needs first) are unchanged, and ids and levels are not moved without the owner (log row 8 applies) | resolved |
+| 10 | Murcian (2015) and Eastern Andalusian (2020) JIPA illustrations (A, `phonology/es.md` Inventory and Sources) | Reported them as listed in the English Wikipedia article "Spanish phonology" | (not raised) | The statement is no longer made as a fact: the article's reference list, read today, shows Castilian (2003), Argentine (2018) and Martínez Celdrán (2004) and no Murcian or Eastern Andalusian JIPA entry in the part of the page that was visible | The tail of the page (further reading) was not visible, so the claim is neither confirmed nor refuted; no curriculum claim rests on it | resolved |
+| 11 | Glottal stops before vowel-initial words (`linking-and-synalepha`) | (not raised) | (not raised) | The note "no glottal stops before word-initial vowels [I]" is replaced by Avelino 2018's statement that a glottal stop is non-phonemic but may be inserted as the onset of an onsetless syllable [V] | The Mexico City illustration transcribes one such insertion in its passage; the learner target (no strong break between words) is unchanged | resolved |
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 (one language, one agent): the sources the four curriculum files cite
+were fetched and read, and evidence tags were changed only where a passage supported (or
+contradicted) the claim. The PCIC inventories are banded in two levels per page for Pronunciación
+(A1–A2, B1–B2, C1–C2) and listed per level column for Gramática. Files touched: `es.md`,
+`notes/es.md`, `phonology/es.md`, `frequency/es.md` and this file. No concept id was renamed or
+removed and no map level was changed; still 243 concepts.
+
+### Sources
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | PCIC Gramática A1–A2 | https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm | fetched 2026-12-09, level columns parsed | 40 concept placements (map rows) | 59 tags (map and notes) | 10 |
+| 2 | PCIC Gramática B1–B2 | https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_b1-b2.htm | fetched 2026-12-09, level columns parsed | 35 concept placements | 58 tags | 6 |
+| 3 | PCIC Gramática C1–C2 | https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_c1-c2.htm | fetched 2026-12-09, level columns parsed | 8 concept placements | 12 tags | 2 |
+| 4 | PCIC Pronunciación y prosodia A1–A2 | https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_a1-a2.htm | fetched 2026-12-09 | 5 concept placements and the seseo, yeísmo and ll/y distinction regions | 12 tags plus 2 region claims | 0 |
+| 5 | PCIC Pronunciación y prosodia B1–B2 | https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_b1-b2.htm | fetched 2026-12-09 | 3 concept placements and the coda s regions | 3 tags plus 1 region claim | 1 |
+| 6 | PCIC Pronunciación y prosodia C1–C2 | https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_c1-c2.htm | fetched 2026-12-09 | 3 concept placements and the n, r/l and [h] regions | 3 tags plus 3 region claims | 1 |
+| 7 | PCIC index page | https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/ | fetched 2026-12-09 | inventory names; no publication year given on the page | 0 | 0 |
+| 8 | JIPA "Castilian Spanish" (Martínez-Celdrán et al. 2003) | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/39B1C556856D62AF8FC53D3F22435750/S0025100303001373a.pdf/castilian-spanish.pdf (via https://doi.org/10.1017/S0025100303001373) | fetched 2026-12-09, all five pages | existing [V] quotations and page numbers re-checked (vowels, consonants, conventions, prosody, dialectal differences) | 0 | 1 downgrade (table 2) |
+| 9 | JIPA "Mexico City Spanish" (Avelino 2018) | https://doi.org/10.1017/S0025100316000232 | fetched 2026-12-09, full text | existing [V] claims (no [θ], /ʝ/ continuum, flap and trill distribution) re-checked; glottal-stop passage | 0 | 1 |
+| 10 | JIPA "Argentine Spanish" (Coloma 2018) | https://doi.org/10.1017/S0025100317000275 | fetched 2026-12-09, full text | existing [V] claims (merger of /ɟʝ/ and /ʎ/, [ʃ]) re-checked | 0 | 0 |
+| 11 | FrequencyWords README, LICENSE and `es_full.txt` | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09; file re-downloaded | licence line, MIT code licence, 1,202,520 lines, 423,290,924 tokens, sha256 (all equal the version pin) | 0 (already [V]) | 0 |
+| 12 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | "Share", "Adapted Material", the grant; no NonCommercial term | 0 (already [V]) | 0 |
+| 13 | ODbL 1.0 text | https://opendatacommons.org/licenses/odbl/1-0/ | fetched 2026-12-09 | §4.3 Produced Work notice, §4.4 share alike, definitions | 1 (share-alike clause) | 0 |
+| 14 | CC list of BY-SA compatible licences | https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/ | fetched 2026-12-09 | BY-SA 4.0 and GPLv3 only; ODbL not listed | 1 | 0 |
+| 15 | Lemmatization lists (Měchura) README and `lemmatization-es.txt` | https://github.com/michmech/lemmatization-lists | fetched 2026-12-09 (README through WebFetch, file by raw download) | "Available under the Open Database License", file `LICENCE`; 497,560 lines, sha256 equal to the version pin; 811 of the top 5,000 forms missing from the list re-computed | 0 (already [V]) | 0 |
+| 16 | English Wikipedia "Spanish phonology" | https://en.wikipedia.org/wiki/Spanish_phonology | fetched 2026-12-09, final part not fully visible | the reported Murcian and Eastern Andalusian JIPA illustrations | 0 | 1 (log row 10) |
+| 17 | ELELex download page | https://cental.uclouvain.be/cefrlex/elelex/download/ | unreachable: HTTP 503 (WebFetch) and no response (curl) | licence and item count (stay as recorded earlier today) | 0 | 0 |
+| 18 | CORPES XXI (RAE) | https://www.rae.es/banco-de-datos/corpes-xxi | unreachable: HTTP 403 | terms of use | 0 | 0 |
+| 19 | DPD entry *seseo* (RAE) | https://www.rae.es/dpd/seseo | unreachable: HTTP 403 | every DPD and OLE claim stays [I] | 0 | 0 |
+| 20 | Leipzig Corpora Collection download page | https://wortschatz.uni-leipzig.de/en/download/Spanish | unreachable: bot-check page (Anubis), no content | licence of the news lists | 0 | 0 |
+
+Rows 1–16 are the 16 sources fetched; rows 17–20 are the four unreachable. In the PCIC
+Pronunciación rows the "region claims" are the upgraded [I] clauses of the Varieties table of
+`phonology/es.md` (coda s, word-final n, merged r and l, the ll/y distinction regions) and of the
+map's pronunciation notes. Tags counted: 152 upgraded in total: 143 PCIC source-cell tags in the
+map, the notes and the phonology concept notes (an entry that cites two inventories is counted
+under each in the table, so the column sums are larger than 143), and 9 clauses elsewhere (3 region
+clauses of the Varieties table, 2 ll/y region clauses in `phonology/es.md`, the consonant block and
+the ll/y regions of the map's pronunciation notes, the ODbL share-alike clause and the CC
+compatibility clause in `frequency/es.md`).
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | es.md | `ir-a-future` | PCIC A1 [I] | A1 -> A2 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 12.1, ir a; 9.1.1, programmed future with the present |
+| 2 | es.md | `querer-poder-infinitive` | PCIC A1 [I] | A1 -> A1/A2; Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 9.4.1, 15.1.1 |
+| 3 | es.md | `tener-que-hay-que` | PCIC A1-A2 [I] | A1-A2 -> A2; Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 12.1, 9.4.1 |
+| 4 | es.md | `muy-vs-mucho` | PCIC A1-A2 [I] | A1-A2 -> A1; Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 2.5 and 8.2, muy; 6.1, mucho |
+| 5 | es.md | `prepositional-pronouns` | PCIC A1-A2 [I] | A1-A2 -> A2; Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 7.1.6 |
+| 6 | es.md | `reflexive-verbs` | PCIC A2 [I] | A2 -> A1 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 7.1.4, reflexive pronoun |
+| 7 | es.md | `relative-que-donde` | PCIC A2 [I] | A2 -> A1 for que (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 7.2 and 15.2, relative que |
+| 8 | es.md | `apocope-adjectives` | PCIC A2 [I] | A2 -> B1 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática B1–B2, 2.4, buen, mal, gran |
+| 9 | es.md | `pero-vs-sino` | PCIC A2-B1 [I] | A2-B1 -> pero A1, sino B2; Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 14.3 |
+| 10 | es.md | `ser-estar-meaning-shift` | PCIC B1 [I] | B1 -> B2 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática B1–B2, 12.1, adjectives with ser and estar: change of meaning |
+| 11 | es.md | `relative-lo-que-el-que` | PCIC B1 [I] | B1 -> B2 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática B1–B2, 7.2, el que and lo que |
+| 12 | es.md | `neuter-lo` | PCIC B1 [I] | B1 -> A2 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 7.1.2, neuter lo; 2.6, nominalisation with neuter lo |
+| 13 | es.md | `accidental-se` | PCIC B1-B2 [I] | B1-B2 -> B2 (B1 judgement); Source cell now cites the PCIC item [V] | PCIC Gramática B1–B2, 7.1.4, se me + verb |
+| 14 | es.md | `si-clauses-past-unreal` | PCIC B2-C1 [I] | B2-C1 -> B2; Source cell now cites the PCIC item [V] | PCIC Gramática B1–B2, 15.3.6 and 9.1.10, past unreal conditions |
+| 15 | es.md | `como-si` | PCIC B2 [I] | B2 -> C1 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática C1–C2, 15.3.3, como si + subjunctive |
+| 16 | es.md | `relatives-formal-cuyo` | PCIC B2 [I] | B2 -> C1 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática C1–C2, 2.1.3 cuyo; 7.2 |
+| 17 | notes/es.md | `ir-a-future` | PCIC A1 [I] | A1 -> A2 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 12.1, ir a; 9.1.1, programmed future with the present |
+| 18 | notes/es.md | `querer-poder-infinitive` | PCIC A1 [I] | A1 -> A1/A2; Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 9.4.1, 15.1.1 |
+| 19 | notes/es.md | `tener-que-hay-que` | PCIC A2 [I] | A1-A2 -> A2; Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 12.1, 9.4.1 |
+| 20 | notes/es.md | `muy-vs-mucho` | PCIC A2 [I] | A1-A2 -> A1; Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 2.5 and 8.2, muy; 6.1, mucho |
+| 21 | notes/es.md | `prepositional-pronouns` | PCIC A2 [I] | A1-A2 -> A2; Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 7.1.6 |
+| 22 | notes/es.md | `reflexive-verbs` | PCIC A2 [I] | A2 -> A1 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 7.1.4, reflexive pronoun |
+| 23 | notes/es.md | `relative-que-donde` | PCIC A2 [I] | A2 -> A1 for que (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 7.2 and 15.2, relative que |
+| 24 | notes/es.md | `apocope-adjectives` | PCIC A2 [I] | A2 -> B1 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática B1–B2, 2.4, buen, mal, gran |
+| 25 | notes/es.md | `pero-vs-sino` | PCIC A2 [I] | A2-B1 -> pero A1, sino B2; Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 14.3 |
+| 26 | notes/es.md | `ser-estar-meaning-shift` | PCIC B1 [I] | B1 -> B2 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática B1–B2, 12.1, adjectives with ser and estar: change of meaning |
+| 27 | notes/es.md | `relative-lo-que-el-que` | PCIC B1 [I] | B1 -> B2 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática B1–B2, 7.2, el que and lo que |
+| 28 | notes/es.md | `neuter-lo` | PCIC B1 [I] | B1 -> A2 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática A1–A2, 7.1.2, neuter lo; 2.6, nominalisation with neuter lo |
+| 29 | notes/es.md | `accidental-se` | PCIC B1 [I] | B1-B2 -> B2 (B1 judgement); Source cell now cites the PCIC item [V] | PCIC Gramática B1–B2, 7.1.4, se me + verb |
+| 30 | notes/es.md | `si-clauses-past-unreal` | PCIC B2-C1 [I] | B2-C1 -> B2; Source cell now cites the PCIC item [V] | PCIC Gramática B1–B2, 15.3.6 and 9.1.10, past unreal conditions |
+| 31 | notes/es.md | `como-si` | PCIC B2 [I] | B2 -> C1 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática C1–C2, 15.3.3, como si + subjunctive |
+| 32 | notes/es.md | `relatives-formal-cuyo` | PCIC B2 [I] | B2 -> C1 (judgement); Source cell now cites the PCIC item [V] | PCIC Gramática C1–C2, 2.1.3 cuyo; 7.2 |
+| 33 | es.md | `spirant-b-d-g` | PCIC A2 [I] | A2 -> B1-B2 (judgement); Source cell now cites the PCIC item [V] | PCIC Pronunciación y prosodia B1–B2, 5.2.2, fricative or approximant allophones alternating with stops |
+| 34 | es.md | `emphatic-stress-and-focus` | PCIC B2 [I] | B2 -> C1-C2 (judgement); Source cell now cites the PCIC item [V] | PCIC Pronunciación y prosodia C1–C2, 3.2.3, stress for emphasis |
+| 35 | notes/es.md | `spirant-b-d-g` | PCIC A2 [I] | A2 -> B1-B2 (judgement); Source cell now cites the PCIC item [V] | PCIC Pronunciación y prosodia B1–B2, 5.2.2, fricative or approximant allophones alternating with stops |
+| 36 | notes/es.md | `emphatic-stress-and-focus` | PCIC y prosodia B2 [I] | B2 -> C1-C2 (judgement); Source cell now cites the PCIC item [V] | PCIC Pronunciación y prosodia C1–C2, 3.2.3, stress for emphasis |
+| 37 | phonology/es.md | `spirant-b-d-g` | PCIC A2 [I] | A2 -> B1-B2 (judgement); Source cell now cites the PCIC item [V] | PCIC Pronunciación y prosodia B1–B2, 5.2.2, fricative or approximant allophones alternating with stops |
+| 38 | phonology/es.md | `emphatic-stress-and-focus` | PCIC B2 [I] | B2 -> C1-C2 (judgement); Source cell now cites the PCIC item [V] | PCIC Pronunciación y prosodia C1–C2, 3.2.3, stress for emphasis |
+| 39 | phonology/es.md | `linking-and-synalepha` Target | no glottal stops before word-initial vowels [I] | a glottal stop is non-phonemic but may be inserted before a vowel-initial syllable (Mexico City passage) [V] | Avelino 2018, https://doi.org/10.1017/S0025100316000232 |
+| 40 | phonology/es.md | Inventory and Sources, Murcian and Eastern Andalusian JIPA illustrations | "also exist according to reviewer A" [I] | reported, not confirmed: not in the article's visible reference list [V] | https://en.wikipedia.org/wiki/Spanish_phonology |
+| 41 | phonology/es.md | Inventory, Vowels (downgrade) | no phonemic length [V JIPA 2003, pp. 256–257] | no phonemic length [I]; the vowel quality and no-outstanding-reduction clauses keep [V] | JIPA 2003 p. 256 and p. 257 (the illustration does not state it) |
+
+Table 2 holds 40 corrections (rows 1–38 are the map, notes and phonology Source cells whose PCIC
+level the inventory contradicted: the same concept can appear once per file; rows 39–40 are the
+glottal-stop note and the reported Wikipedia listing) and 1 downgrade (row 41). The map levels of
+the 18 concepts in rows 1–38 are unchanged; the Source cell now states the PCIC level and the
+row says *(judgement)* for the map's placement (log row 9, map Judgement call 1).
+
+Checked and left unchanged: the existing [V] PCIC tags (personal a, the three past tenses, the
+future, the conditional, the pluperfect, the present, imperfect and perfect subjunctive, "Leísmo
+de persona", si + present at A2) were re-read in the inventories and hold; the existing [V] JIPA
+2003, Avelino 2018 and Coloma 2018 quotations were re-checked and hold apart from row 41.
+Unchanged [I]: Gramática rows with no matching inventory item (`tener-expressions`,
+`basic-prepositions`, `saber-vs-conocer`, `adjective-position-meaning`, `motion-verbs-deixis`,
+`diminutives-ito`, `mood-contrast-meaning`, `verbs-of-change`, `cleft-sentences`,
+`causative-hacer-dejar`, `word-building`), all Funciones, Nociones, Ortografía rows, every RAE
+(NGLE, OLE, DPD, CORPES) claim, Hualde 2005 and Sosa 1999 claims, and the learner-transfer
+(pitfall) clauses.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 21 sampled, 2 errors, re-checked in full.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (205 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-es-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `es.md:21` | [V]… | hold | meta |
+| 17 | `es.md:188` | [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cerva… | hold | PCIC Pron A1-A2 §5.1 fonemas vocálicos |
+| 32 | `es.md:250` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | PCIC Gram A2 §6.1 nada, nadie; §8.2 nunca |
+| 35 | `es.md:253` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | §8.1 Adverbios en -mente |
+| 44 | `es.md:271` | [V, PCIC Pronunciación y prosodia B1–B2 inventory, cvc.cerva… | hold | PCIC Pron B1-B2 §5.2.2 fricativas sonoras en alternancia con oclusivas |
+| 52 | `es.md:315` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B1 §9.2.1 para que + subjuntivo; §15.3.5 Finales |
+| 54 | `es.md:319` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B1 §9.1.2, §9.1.3 |
+| 56 | `es.md:321` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | error | B1 §15.3.5 is Finales (para only); por causal is §15.3.4 Causales. Section description corrected |
+| 59 | `es.md:324` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | error | A1-A2 inventory has no §2.6; 'sustantivación mediante el neutro lo' is B1 §2.6 in the B1-B2 inventory. Reference corrected |
+| 60 | `es.md:325` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B1 §9.1.2 estilo indirecto |
+| 95 | `notes/es.md:37` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | A1 §1.3 |
+| 98 | `notes/es.md:58` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | A1 §7.1.1 |
+| 115 | `notes/es.md:466` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | A2 §7.1.2 |
+| 123 | `notes/es.md:522` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | A2 §15.3.1 desde |
+| 127 | `notes/es.md:550` | [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2… | hold | A2 §8.1 |
+| 139 | `notes/es.md:762` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B1 §9.2.1, §15.1.2 |
+| 147 | `notes/es.md:832` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B1 §7.1.4, §7.1.5 |
+| 159 | `notes/es.md:986` | [V, PCIC Pronunciación y prosodia B1–B2 inventory, cvc.cerva… | hold | Pron B1-B2 §2.2.4, §2.3 |
+| 168 | `notes/es.md:1170` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B2 §9.2.1, §15.3.1, §15.3.9 |
+| 171 | `notes/es.md:1198` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | B2 §12.1, §9.4.3 |
+| 175 | `notes/es.md:1289` | [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2… | hold | §12.2.5 |
+
+All 197 PCIC-tagged claims were checked by script against the six inventory pages (section number exists in the cited level's inventory) and by eye for topic: all exist except the two 'A2 2.6' instances; every heading matches the concept. Non-PCIC upgrades: Avelino 2018 PDF confirms the glottal-stop onset claim; JIPA 2003 PDF reachable; the Creative Commons compatible-licences page also names the Free Art License 1.3, which the frequency file omitted (wording corrected, verdict unchanged).
+
+Corrections applied (claims reworded to what the source states or the unsupported part retagged `[I]`):
+- es.md and notes/es.md `por-vs-para`: §15.3.5 described as por and para -> §15.3.4 causales (por), §15.3.5 finales (para)
+- es.md and notes/es.md `neuter-lo`: 'A2 (2.6)' -> B1 §2.6 of the B1-B2 inventory, tagged to that inventory
+- frequency/es.md: BY-SA 4.0 compatible list also names the Free Art License 1.3

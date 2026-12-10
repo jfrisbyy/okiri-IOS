@@ -1,0 +1,169 @@
+{
+ "case": "pack-b2-013",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.8,
+  "issues": [
+   {
+    "question": null,
+    "code": "level"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.8,
+   "issues": [
+    {
+     "question": null,
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "b62f5935-73ae-4162-8537-ee5704106554",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "musique",
+   "balle",
+   "courir",
+   "sûrement",
+   "seigneur"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Music, Balls and Running",
+  "intro": null,
+  "entries": [
+   {
+    "form": "musique",
+    "meaning": "music",
+    "example": "J'aime la musique.",
+    "exampleMeaning": "I like music."
+   },
+   {
+    "form": "balle",
+    "meaning": "ball (small)",
+    "example": "Le chien aime la balle.",
+    "exampleMeaning": "The dog likes the ball."
+   },
+   {
+    "form": "courir",
+    "meaning": "to run",
+    "example": "Je veux courir.",
+    "exampleMeaning": "I want to run."
+   },
+   {
+    "form": "sûrement",
+    "meaning": "surely, probably",
+    "example": "Il est sûrement chez lui.",
+    "exampleMeaning": "He is surely at home."
+   },
+   {
+    "form": "seigneur",
+    "meaning": "lord",
+    "example": "Le seigneur est riche.",
+    "exampleMeaning": "The lord is rich."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does the French verb « courir » mean?",
+    "statement": null,
+    "options": [
+     "to eat",
+     "to run",
+     "to sleep"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "courir",
+    "meaning": "to run",
+    "hint": null,
+    "explanation": "Courir means to run.",
+    "conceptId": null,
+    "targets": [
+     "courir"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word « sûrement » means « never ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sûrement",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Sûrement means surely or probably, not never.",
+    "conceptId": null,
+    "targets": [
+     "sûrement"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'aime la _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "musique",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "musique",
+    "meaning": "music",
+    "hint": "I like music.",
+    "explanation": "Musique means music, and it is feminine, so we say \"la musique\".",
+    "conceptId": null,
+    "targets": [
+     "musique"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:567.568.569.570.571"
+ }
+}

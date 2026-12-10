@@ -599,23 +599,23 @@ inflected, so counts are of lemmas. Three Catalan-specific tokenising rules:
 
 ## Pronunciation inventory notes (for the pronunciation card)
 
-**Vowels (Central)** [I]: seven stressed vowels, /i e ɛ a ɔ o u/; open and closed e and o
-distinguish words (`vowel-system`). In unstressed syllables a and e reduce to [ə] and o to
-[u] (`vowel-reduction`) [V, secondary: Wikipedia, Catalan phonology]. Valencian keeps unstressed a, e
+**Vowels (Central)**: seven stressed vowels, /i e ɛ a ɔ o u/; open and closed e and o
+distinguish words (`vowel-system`) [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]. In unstressed syllables a and e reduce to [ə] and o to
+[u] (`vowel-reduction`) [V, secondary: Wikipedia, Catalan phonology] [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]. Valencian keeps unstressed a, e
 and o apart and distributes open and closed e differently; Balearic has a stressed [ə]
 (`dialect-vowel-differences`). The written accent shows the quality of e and o only on
-stressed vowels that carry an accent anyway (`stress-and-written-accent`).
+stressed vowels that carry an accent anyway (`stress-and-written-accent`) [I].
 
-**Consonants** [I]:
-- voiceless /p t k/ unaspirated; /b d g/ softened between vowels; final stops devoiced;
+**Consonants** [I unless marked]:
+- voiceless /p t k/ unaspirated; /b d g/ softened between vowels; final stops devoiced [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09];
 - voiced and voiceless sibilants: /s z ʃ ʒ/ and the affricates /ts dz tʃ dʒ/, with spelling
-  s, ss, ç, z, x, ix, j, g, tx, tj, tg, ig (`s-z-voicing`, `letter-sound-correspondences`);
-- /ɲ/ (ny), /ʎ/ (ll), the geminate l of l·l (often said as a single l);
+  s, ss, ç, z, x, ix, j, g, tx, tj, tg, ig (`s-z-voicing`, `letter-sound-correspondences`); the JIPA lists /s z ʃ ʒ tʃ dʒ/ but not /ts dz/ [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09];
+- /ɲ/ (ny), /ʎ/ (ll), the geminate l of l·l (often said as a single l) [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09];
 - the tap and the trill; final r silent in most infinitives and many nouns in Central speech
-  (`tap-and-trill-r`, `silent-final-consonants`);
-- the dark l of Central speech;
+  (`tap-and-trill-r`, `silent-final-consonants`) [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09];
+- the dark l of Central speech [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09];
 - voicing across word boundaries: final s before a vowel becomes [z]; final sibilants and
-  affricates voice before a vowel, final stops only before a voiced consonant [I for the stops]
+  fricatives assimilate voicing before a vowel, final stops only before a voiced consonant [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]; final affricates before a vowel [I] (the JIPA does not state it: Q2 2026-12-09)
   (`voicing-across-words`).
 
 **Stress and rhythm.** Lexical stress, mostly predictable from spelling. Rhythm is more
@@ -847,6 +847,9 @@ Notes on concepts, keyed by id, not new concepts. All are [I] unless marked.
   for the same language; the 1982 Statute names it Valencian [V, secondary].
 - **Catalan phonology** (Wikipedia, https://en.wikipedia.org/wiki/Catalan_phonology): vowel
   reduction differs by dialect [V, secondary].
+- **Carbonell & Llisterri (1992), "Catalan", JIPA 22(1-2): 53-56** (https://doi.org/10.1017/S0025100300004618,
+  Cambridge Core PDF, read in full on 9 December 2026): the Central Catalan consonant and
+  vowel inventory, vowel reduction, voicing and final consonants [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09].
 - **SUBTLEX-CAT:** Crossref record, DOI 10.3758/s13428-019-01233-1 (Boada, Guasch, Haro,
   Demestre & Ferré; *Behavior Research Methods*; online 20 March 2019) [V].
 - **COC:** Crossref records for Oller, Alturo, Bladas, Payà & Torres, "El COC del CUB",

@@ -1,0 +1,141 @@
+{
+ "case": "ml-possessive-adjectives",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "cdb764f6-dba3-4f9a-8694-17fd24d13c23",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "possessive-adjectives",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Mon, ma, mes: my, your, his, her",
+  "intro": {
+   "rule": "A possessive adjective agrees with the noun that follows it, not with the owner: mon/ton/son go with a masculine noun, ma/ta/sa with a feminine noun, mes/tes/ses with a plural.",
+   "example": "Mon frère habite à Lyon.",
+   "exampleMeaning": "My brother lives in Lyon.",
+   "commonMistake": "Choosing son or sa by the owner's gender, as English does with his and her; in French the form follows the noun."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Choose the word that means 'my' in front of mère (mother).",
+    "statement": null,
+    "options": [
+     "mon",
+     "ma",
+     "mes"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ma mère",
+    "meaning": "my mother",
+    "hint": null,
+    "explanation": "Mère is feminine singular, so 'my' is ma.",
+    "conceptId": "possessive-adjectives",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "A man talking about his sister says « mon sœur ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ma sœur",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Sœur is feminine, so the form is ma sœur, even when the speaker is a man.",
+    "conceptId": "possessive-adjectives",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Tu as _____ livres ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "tes",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tes",
+    "meaning": "your (plural nouns, with tu)",
+    "hint": "Do you have your books?",
+    "explanation": "Livres is plural and the owner is tu, so 'your' is tes.",
+    "conceptId": "possessive-adjectives",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "Her house is big.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Sa maison est grande.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sa maison",
+    "meaning": "her house",
+    "hint": null,
+    "explanation": "Maison is feminine singular, so 'her' is sa, not son.",
+    "conceptId": "possessive-adjectives",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

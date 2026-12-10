@@ -1211,6 +1211,9 @@ struct GlossSheet: View {
 
     @State private var deviceTranslation: TranslationSession.Configuration?
     @State private var legacyLookup: LookupState = .loading
+    /// Why Okiri's own lookup gave nothing, kept while the on-device translation is tried: if that fails too, the
+    /// card shows this reason (a guest's "no session" becomes the sign-in call to action), not a generic error.
+    @State private var serviceLookupFailure: TranslationFailure?
 
     private var currentReviewedGloss: ReviewedCaptureGloss? {
         guard let selection else { return nil }
@@ -1301,11 +1304,11 @@ struct GlossSheet: View {
             do {
                 let result = try await session.translate(term)
                 guard !Task.isCancelled else { return }
-                guard !result.targetText.isEmpty else { legacyLookup = .failed(.serviceError); return }
+                guard !result.targetText.isEmpty else { legacyLookup = .failed(serviceLookupFailure ?? .serviceError); return }
                 legacyLookup = .loaded(WordGloss(term: term, translation: result.targetText, explanation: "",
                                            example: "", exampleTranslation: ""))
             } catch {
-                if !Task.isCancelled { legacyLookup = .failed(.serviceError) }
+                if !Task.isCancelled { legacyLookup = .failed(serviceLookupFailure ?? .serviceError) }
             }
         }
     }
@@ -1426,8 +1429,10 @@ struct GlossSheet: View {
         let source = store.activeLanguageCode
         let target = store.currentLanguagePair.native.code
         let result: GlossLookup
+        serviceLookupFailure = nil
         if source == "fr", target == "en" {
             result = await TranslationService.lookup(term: term, context: context)
+            if case .unavailable(let failure) = result { serviceLookupFailure = failure }
         } else {
             result = .unavailable(.notConfigured)
         }

@@ -1,0 +1,142 @@
+{
+ "case": "ml-de-after-negation",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.9,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "b0af9c07-b321-40d7-82fe-6e1175c534f9",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "de-after-negation",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "De after a negative",
+  "intro": {
+   "rule": "After a negative such as ne ... pas or ne ... jamais, un, une, du, de la and des all become de (d' before a vowel).",
+   "example": "Je ne bois jamais de thé.",
+   "exampleMeaning": "I never drink tea.",
+   "commonMistake": "Keeping the article from the positive sentence, as in 'Je n'ai pas un frère', instead of switching to de."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which sentence means 'She doesn't eat any meat'?",
+    "statement": null,
+    "options": [
+     "Elle ne mange pas de la viande.",
+     "Elle ne mange pas une viande.",
+     "Elle ne mange pas de viande.",
+     "Elle ne mange pas des viandes."
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "pas de viande",
+    "meaning": "She doesn't eat any meat.",
+    "hint": null,
+    "explanation": "After ne ... pas, de la, une and des all become de: pas de viande.",
+    "conceptId": "de-after-negation",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "'Nous n'avons pas des amis ici' is correct French.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "pas d'amis",
+    "meaning": null,
+    "hint": null,
+    "explanation": "False. After a negative, des becomes d' before a vowel: nous n'avons pas d'amis ici.",
+    "conceptId": "de-after-negation",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il n'y a pas _____ lait dans le frigo.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "de",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "de",
+    "meaning": "There is no milk in the fridge.",
+    "hint": "There is no milk in the fridge.",
+    "explanation": "After a negative, du becomes de: pas de lait.",
+    "conceptId": "de-after-negation",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "She doesn't have a dog.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Elle n'a pas de chien.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "pas de chien",
+    "meaning": "She doesn't have a dog.",
+    "hint": null,
+    "explanation": "After n'a pas, the article un becomes de: pas de chien.",
+    "conceptId": "de-after-negation",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "seed": 20261209,
+ "population": {
+  "micro_lesson": 66,
+  "word_pack": 156
+ },
+ "sample": {
+  "micro_lesson": [
+   "ml-clothing-vocab.json",
+   "ml-common-adjectives.json",
+   "ml-countries-prepositions.json",
+   "ml-directions-vocab.json",
+   "ml-indefinite-articles.json",
+   "ml-informal-messages.json",
+   "ml-likes-and-dislikes.json",
+   "ml-modal-verbs.json",
+   "ml-partitive-articles.json",
+   "ml-possessive-adjectives.json",
+   "ml-present-ir-re-verbs.json",
+   "ml-present-irregular.json",
+   "ml-relaying-simple-information.json",
+   "ml-stressed-pronouns.json"
+  ],
+  "word_pack": [
+   "pack-b1-011.json",
+   "pack-b1-018.json",
+   "pack-b1-021.json",
+   "pack-b1-032.json",
+   "pack-b1-036.json",
+   "pack-b1-039.json",
+   "pack-b1-043.json",
+   "pack-b1-046.json",
+   "pack-b1-047.json",
+   "pack-b1-054.json",
+   "pack-b1-056.json",
+   "pack-b1-077.json",
+   "pack-b1-078.json",
+   "pack-b1-086.json",
+   "pack-b1-097.json",
+   "pack-b2-001.json",
+   "pack-b2-013.json",
+   "pack-b2-018.json",
+   "pack-b2-019.json",
+   "pack-b2-020.json",
+   "pack-b2-022.json",
+   "pack-b2-050.json",
+   "pack-b2-052.json",
+   "pack-b2-054.json",
+   "pack-b2-055.json",
+   "pack-b2-063.json",
+   "pack-b2-064.json",
+   "pack-b2-066.json",
+   "pack-b2-072.json",
+   "pack-b2-084.json",
+   "pack-b2-085.json",
+   "pack-b2-099.json"
+  ]
+ }
+}

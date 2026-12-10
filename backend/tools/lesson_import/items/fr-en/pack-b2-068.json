@@ -1,0 +1,159 @@
+{
+ "case": "pack-b2-068",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.84,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "81fb81b4-cd88-4ed2-8991-f06859c2049b",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "bord",
+   "contact",
+   "merveilleux",
+   "plaisanter",
+   "but"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Goals, Contact and Jokes",
+  "intro": null,
+  "entries": [
+   {
+    "form": "bord",
+    "meaning": "edge, side",
+    "example": "Le verre est au bord de la table.",
+    "exampleMeaning": "The glass is at the edge of the table."
+   },
+   {
+    "form": "contact",
+    "meaning": "contact",
+    "example": "Nous restons en contact.",
+    "exampleMeaning": "We stay in contact."
+   },
+   {
+    "form": "merveilleux",
+    "meaning": "wonderful",
+    "example": "C'est un jour merveilleux.",
+    "exampleMeaning": "It is a wonderful day."
+   },
+   {
+    "form": "plaisanter",
+    "meaning": "to joke",
+    "example": "Tu plaisantes, Paul ?",
+    "exampleMeaning": "Are you joking, Paul?"
+   },
+   {
+    "form": "but",
+    "meaning": "goal (in sport), aim",
+    "example": "Il marque un but.",
+    "exampleMeaning": "He scores a goal."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"wonderful\"?",
+    "statement": null,
+    "options": [
+     "but",
+     "merveilleux",
+     "contact"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "merveilleux",
+    "meaning": "wonderful",
+    "hint": null,
+    "explanation": "\"Merveilleux\" means wonderful or marvellous.",
+    "conceptId": null,
+    "targets": [
+     "merveilleux"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Plaisanter\" means \"to joke\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "plaisanter",
+    "meaning": "to joke",
+    "hint": null,
+    "explanation": "Yes, \"plaisanter\" is \"to joke\"; \"tu plaisantes\" means \"you are joking\".",
+    "conceptId": null,
+    "targets": [
+     "plaisanter"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il marque un _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "but",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "but",
+    "meaning": "goal (in sport)",
+    "hint": "He scores a goal.",
+    "explanation": "\"Marquer un but\" means to score a goal.",
+    "conceptId": null,
+    "targets": [
+     "but"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:844.845.846.847.848"
+ }
+}

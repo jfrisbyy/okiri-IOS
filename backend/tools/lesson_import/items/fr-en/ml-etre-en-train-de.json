@@ -1,0 +1,155 @@
+{
+ "case": "ml-etre-en-train-de",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [
+   {
+    "question": "q4",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [
+    {
+     "question": "q4",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "e707de5c-48e5-4c54-8ba9-271c66153a83",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "etre-en-train-de",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Ongoing actions",
+  "intro": {
+   "rule": "French has no -ing tense. The ordinary present already covers 'I am doing it', and être en train de plus an infinitive insists that it is happening right now.",
+   "example": "Nous sommes en train de ranger la chambre.",
+   "exampleMeaning": "We are in the middle of tidying the room.",
+   "commonMistake": "Building an English-style form with être and a verb ending in -ant, such as 'je suis mangeant'."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "A friend phones while you are in the middle of cooking dinner. How do you stress that you are busy cooking right now?",
+    "statement": null,
+    "options": [
+     "Je suis en train de cuisiner.",
+     "Je vais cuisiner.",
+     "J'ai cuisiné.",
+     "Je cuisinais."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Je suis en train de cuisiner",
+    "meaning": "I am in the middle of cooking.",
+    "hint": null,
+    "explanation": "Être en train de plus an infinitive stresses an action in progress at this moment.",
+    "conceptId": "etre-en-train-de",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "French has a separate '-ing' tense, like 'I am eating' in English.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "je mange",
+    "meaning": null,
+    "hint": null,
+    "explanation": "French uses the ordinary present for 'I am eating', or être en train de to insist.",
+    "conceptId": "etre-en-train-de",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Chut ! Le bébé _____ en train de dormir.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "est",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "est",
+    "meaning": "Shh! The baby is sleeping right now.",
+    "hint": "Shh! The baby is sleeping right now.",
+    "explanation": "Être en train de uses a form of être, and le bébé takes est.",
+    "conceptId": "etre-en-train-de",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "He is eating right now.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Il est en train de manger.",
+    "accepted": [
+     "Il mange en ce moment.",
+     "Il mange maintenant."
+    ],
+    "closeEnough": [],
+    "form": "Il est en train de manger",
+    "meaning": "He is eating right now.",
+    "hint": null,
+    "explanation": "Être en train de plus an infinitive says the action is in progress; the plain present with en ce moment also works.",
+    "conceptId": "etre-en-train-de",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

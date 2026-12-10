@@ -10,6 +10,12 @@ findings_b: 26
 applied: 37
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 9
+evidence_sources_unreachable: 1
+evidence_tags_upgraded: 6
+evidence_claims_corrected: 4
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviews of the four French curriculum files (`docs/curriculum/fr.md`,
@@ -114,3 +120,60 @@ the resolution (`python3 ios/tools/languages/acceptance.py --lang fr -v`); `vali
 | 10 | Asterisk on *je suis d'accord avec* | A11 | B23 (same point) | Applied once, also in `polite-disagreement` | Both reviewers agree | resolved |
 | 11 | Invented French strings | A17: three short clauses (near-future, imperative, possessive) | B19: ten pitfall sentences | All thirteen replaced by labels | Same ground rule, different entries; no overlap in conflict | resolved |
 | 12 | Map completeness | Map accurate; C1/C2 pass | Gaps (consonants, h aspiré, *si*, ordinals) | Gaps closed in notes where no new id is needed (*si*, ordinals); new ids to owner (rows 1–2) | C2 checks domain mapping, which passes; B's gaps are below the domain level | resolved |
+| 13 | Devoiced [χ] context (A5 outcome) | A5: [χ] after voiceless obstruents tagged [I] | Not raised | Evidence pass: WP French phonology says "before or after a voiceless obstruent or at the end of a sentence"; phonology `guttural-r` corrected and tagged [V] | The earlier [I] wording ("after") was narrower than the source; the examples *très*, *quatre* stay [I] | resolved |
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 under `docs/languages/STANDARD.md` ground rules: each external source the
+French files cite was fetched and read, and tags changed only where a passage supports the claim.
+`fr.md` (the map) was not changed: it has no external source other than the CEFR Companion Volume
+(unreachable), and its ids, names, categories, levels and prerequisites belong to
+`ConceptTaxonomy.swift`. The existing [V] tags that cite the fetched sources were re-checked (the
+section-level [V] tags of `notes/fr.md` against the French grammar page, the [V JIPA] and [V WP-phon]
+tags of `phonology/fr.md`, the licence and size facts in `frequency/fr.md`); those that held are
+unchanged and not counted as upgrades.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Fougeron & Smith 1993, "French", *JIPA* 23(2) 73-76 | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E2BC8B1DD975FE4B272B088B8345B933/S0025100300004874a.pdf/div-class-title-french-div.pdf | fetched 2026-12-09 (PDF saved, text layer read with pdftotext; the page-fetch summary could not read it) | inventory counts (11 oral, 3 nasal, 17 consonants plus /ŋ/, 3 approximants), key words, mid-vowel contrast, length, rhotic, /w ɥ j/, enchaînement, liaison, prosody, abstract quotation | 0 | 2 (see below) |
+| 2 | Wikipedia, French phonology (raw wikitext) | https://en.wikipedia.org/w/index.php?title=French_phonology&action=raw | fetched 2026-12-09 | 13 oral and 4 nasal vowels, /œ̃/, ses/sait and southern France, Belgium /o ɔ/, rhotic and [χ], lengthening, intonation, emphatic stress, Quebec vowels, [æ̃] (Wells) | 1 ([χ] context) | 1 (Quebec affrication downgraded) |
+| 3 | Wikipedia, Liaison (French) (raw wikitext) | https://en.wikipedia.org/w/index.php?title=Liaison_(French)&action=raw | fetched 2026-12-09 | mandatory, impossible, optional, *h aspiré*, *héros*, *onze*, imperative + *en*/*y*, consonant list, enchaînement | 1 ([ʁ] and [p] liaison) | 1 (enchaînement scope) |
+| 4 | Wikipedia, French grammar (raw wikitext) | https://en.wikipedia.org/w/index.php?title=French_grammar&action=raw | fetched 2026-12-09 | all 28 bare [V] tags of `notes/fr.md` (nouns, number, articles, adjectives and BAGS, negation, word order and pronoun order, question formation, existential clauses, prepositions, verbs) | 2 (-t- insertion and formality; *beau*/*bel*) | 0 |
+| 5 | Lexique 4 homepage (licence, size, citation) | https://www.lexique.org/ | fetched 2026-12-09 | "Lexique est distribuée sous une licence CC BY-SA 4.0", 316M words, version 4.15, New et al. 2026 citation | 0 (already [V]; `licence_checked` kept) | 0 |
+| 6 | Lexique415.zip (README, CC.BY.SA.txt, data) | https://www.lexique.org/databases/Lexique/Lexique415.zip | fetched 2026-12-09 (44,086,774 bytes) | sha256 of zip and of `Lexique4.15.txt` match the gate block; 34,029,308 bytes; 189,863 rows, 170,783 distinct forms, 37 columns; README "CC BY SA40.0" and "316M-word subtitle corpus ... 190,000 French word forms"; licence file Section 4 | 0 (already [V]) | 0 |
+| 7 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | licence identity; Adapted Material definition; Section 4 "all or a substantial portion" | 0 (already [V]) | 0 |
+| 8 | FLELex download page | https://cental.uclouvain.be/cefrlex/flelex/download/ | fetched 2026-12-09 (first attempt 503, second fetch succeeded) | CC BY-NC-SA 4.0; 14,236 lemmas (TreeTagger versions), 17,871 (CRF Tagger) | 1 (lemma counts, were [V-doc]) | 0 |
+| 9 | FrequencyWords (hermitdave) README and `fr_full.txt` | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md ; .../content/2018/fr/fr_full.txt | fetched 2026-12-09 | "MIT License for code. CC-by-sa-4.0 for content"; file 10,161,151 bytes; 834,768 lines | 1 (line count, was [V-doc]) | 0 |
+| 10 | CEFR Companion Volume | https://rm.coe.int/16809ea0d4 | unreachable: HTTP 403 Forbidden from WebFetch and from a plain `curl`; not retried by other means | map level claims, `can-do.md` paraphrases | 0 | 0 |
+
+Not re-fetched: Lexique 3.83, wordfreq, Leipzig Corpora and Lonsdale & Le Bras rows of the frequency
+source table (no URL cited; their tags stay [V-doc] or "not verified at the source").
+
+Upgrade detail: (1) `phonology` `guttural-r`, [χ] before or after a voiceless obstruent or at the end of
+a sentence; (2) `phonology` `liaison`, [ʁ] from *-er* and [p] only after *trop*, *beaucoup*; (3) `notes`
+`questions`, -t- insertion and register ranking; (4) `notes` `common-adjectives`, *beau*/*bel*; (5)
+`frequency` FrequencyWords 834,768 lines; (6) `frequency` FLELex lemma counts.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| E1 | phonology | Inventory, oral vowels, Length | "Vowels are lengthened before /ʁ/ [V JIPA p. 75]" | "often lengthened" (JIPA: "Vowels are often lengthened before this segment") | JIPA p. 75 |
+| E2 | phonology | Connected speech, Enchaînement | "It happens across most word boundaries within an utterance [V WP-liaison]" | liaison consonants and pronounced final consonants before a vowel-initial word (*cher ami*) are resyllabified; the extent is [I] | WP Liaison (French), "Realization of liaison" |
+| E3 | phonology | Varieties, Quebec | "/t d/ affricated to [ts dz] before /i y/" inside a [V WP-phon] sentence | split: /ɛ̃/ → [ẽ], /ɑ̃/ → [ã] stay [V]; affrication rule [I] (the page transcribes only *petit* [pə.t͡si]) | WP French phonology, "Close vowels", "Nasal vowels" |
+| E4 | phonology | `nasal-vowels` Target | "No nasal consonant follows the vowel [V JIPA p. 74]" | [I] (JIPA p. 74 says nothing on a following nasal consonant) | JIPA p. 74 |
+
+Also: `guttural-r` [χ] context was narrower than the source ("after"); corrected as upgrade (1) and
+logged as disagreement-log row 13.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (7 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-fr-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 2 | `phonology/fr.md:221` | [V WP Liaison (French), en.wikipedia.org/wiki/Liaison_(Frenc… | hold | Liaison (French) raw: enchaînement for pronounced final consonants, *cher ami* |
+| 3 | `phonology/fr.md:225` | [V WP Liaison (French), en.wikipedia.org/wiki/Liaison_(Frenc… | hold | Liaison (French) raw: [p] only after *trop*, *beaucoup*; -er liaison /ʁ/ |
+| 4 | `phonology/fr.md:297` | [V WP French phonology, en.wikipedia.org/wiki/French_phonolo… | hold | French phonology raw: [χ] 'before or after a voiceless obstruent or at the end of a sentence' |
+| 5 | `frequency/fr.md:46` | [V computed: `wc -l` of the file fetched 2026-12-09, matchin… | hold | fr_full.txt re-downloaded: 834,768 lines |
+| 6 | `frequency/fr.md:47` | [V cental.uclouvain.be/cefrlex/flelex/download/, read 2026-1… | hold | FLELex download page: 14,236 / 17,871 lemmas, CC BY-NC-SA 4.0 |

@@ -34,21 +34,21 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 ## A1
 
 ### `noun-gender-three`
-- **Form:** Three genders shown by the indefinite article: masculine *en*, feminine *ei*, neuter *et*. Bokmål lets every feminine noun take masculine forms instead (*ei bok* or *en bok*; *boka* or *boken*), and both are official. Okiri content uses the feminine for the everyday feminine nouns of Eastern speech (*jente*, *dør*, *bok*, *mor*) and grades both sets as correct. [I]
+- **Form:** Three genders shown by the indefinite article: masculine *en*, feminine *ei*, neuter *et*. Bokmål lets every feminine noun take masculine forms instead (*ei bok* or *en bok*; *boka* or *boken* [V Bokmålsordboka, https://ord.uib.no/bm/article/6790.json, /27603.json, /11557.json, /39034.json, read 2026-12-09]), and both are official. Okiri content uses the feminine for the everyday feminine nouns of Eastern speech (*jente*, *dør*, *bok*, *mor*) and grades both sets as correct. [I]
 - **Use:** Gender decides the article, the definite ending, adjective agreement (`adjective-agreement-indefinite`), the possessive form and the pronoun *den* or *det* for a thing. It is learnt with each noun, not deduced: there are only weak tendencies (nouns in *-het* masculine, many nouns in unstressed *-e* for female persons feminine). [I]
 - **Pitfalls:** Speakers of es, pt-BR, fr and hi transfer their own two-gender system and expect it to map (it does not: biological and grammatical gender often differ, and neuter is new to them). zh-Hans speakers drop articles altogether. en speakers learn the noun without its article and then guess; everyone over-corrects by refusing *en* with a feminine noun, which is never wrong in Bokmål. [I]
 - **Teach and prove:** Present every noun with its article (card front shows *ei jente*, not *jente*). Items: choose-the-article, typed fill-blank of *en/ei/et*, sort-by-gender. One productive use = a correct article (either official form for a feminine noun) typed or said with a noun in a fill-blank, translate or Say-it item.
 - **Sources:** NRG, noun gender chapter [I]; feminine-or-masculine pairs checked in Bokmålsordboka: *jente* (jenta/jenten), *dør* (døra/døren), *bok* (boka/boken) [V, https://ord.uib.no/bm/article/27603.json, /11557.json, /6790.json, read 2026-12-09]; content norm *(judgement)* [V-doc: docs/curriculum/nb.md, Variety and orthography].
 
 ### `definite-suffix`
-- **Form:** "The" is a suffix: masculine *-en*, feminine *-a* (or *-en*), neuter *-et*, plural *-ene* for all genders. Neuter plurals also allow *-a* (*barna* or *barnene*, *husa* or *husene*). A noun in unstressed *-e* adds only *-n*, *-t* or the *-a* replaces the *e* (*jente*, *jenta*; *eple*, *eplet*). [I]
+- **Form:** "The" is a suffix: masculine *-en*, feminine *-a* (or *-en*), neuter *-et*, plural *-ene* for all genders. Neuter plurals also allow *-a* (*barna* or *barnene*, *husa* or *husene*). A noun in unstressed *-e* adds only *-n*, *-t* or the *-a* replaces the *e* (*jente*, *jenta*; *eple*, *eplet*). [V Bokmålsordboka, https://ord.uib.no/bm/article/4546.json, /24627.json, /12946.json, /27603.json, /36912.json, read 2026-12-09]
 - **Use:** The suffix marks known, unique or previously mentioned things, much like English *the*; the indefinite article marks a first mention. With an adjective, a separate front article is added as well (`double-definiteness`, A2). Spoken Eastern Norwegian pronounces the neuter *-et* without the *t* (`sound-spelling-patterns`). [I]
 - **Pitfalls:** en, es, pt-BR and fr speakers put a separate word in front instead of the suffix (a transfer of their article position); zh-Hans and hi speakers, with no article system, omit definiteness entirely. Learners who know Danish or Swedish may expect *-a* to be wrong or the neuter plural to end in *-ene* only. [I]
 - **Teach and prove:** Present as a pair table (indefinite, definite) per gender. Items: transform indefinite to definite, typed fill-blank, choose-the-form with a picture showing first versus second mention. One productive use = a correct definite form (any official variant) typed or said in context.
 - **Sources:** NRG, noun inflection [I]; definite and plural forms checked in Bokmålsordboka: *barn* (barnet, barna/barnene), *hus* (huset, husa/husene), *eple* (eplet, epla/eplene) [V, https://ord.uib.no/bm/article/4546.json, /24627.json, /12946.json, read 2026-12-09].
 
 ### `plural-patterns`
-- **Form:** Most nouns add *-er* (*-r* after unstressed *-e*: *jenter*). Many one-syllable neuter nouns take no ending in the indefinite plural (*hus*, *barn*) but *-ene* or *-a* in the definite. A small set of frequent irregulars changes the vowel or adds *-e*/*-r*: *mann*/*menn*, *bok*/*bøker*, *bror*/*brødre*, *far*/*fedre*, *mor*/*mødre*, *datter*/*døtre*, *tå*/*tær*, *øye*/*øyne* (also *øyer*). Some masculines are also unchanged (*sko*, *ting*). [I]
+- **Form:** Most nouns add *-er* (*-r* after unstressed *-e*: *jenter* [V Bokmålsordboka, https://ord.uib.no/bm/article/27603.json, read 2026-12-09]). Many one-syllable neuter nouns take no ending in the indefinite plural (*hus*, *barn*) but *-ene* or *-a* in the definite [V Bokmålsordboka, https://ord.uib.no/bm/article/24627.json, /4546.json, read 2026-12-09]. A small set of frequent irregulars changes the vowel or adds *-e*/*-r*: *mann*/*menn*, *bok*/*bøker*, *bror*/*brødre*, *far*/*fedre*, *mor*/*mødre*, *datter*/*døtre*, *tå*/*tær*, *øye*/*øyne* (also *øyer*) [V Bokmålsordboka, https://ord.uib.no/bm/article/36912.json, /6790.json, /7635.json, /13845.json, /39034.json, /9356.json, /63487.json, /42942.json, read 2026-12-09]. Some masculines are also unchanged (*sko*, *ting*) [V Bokmålsordboka, https://ord.uib.no/bm/article/53208.json, /61047.json, read 2026-12-09]. The general statement that most nouns add *-er* is [I].
 - **Use:** Plural forms are learnt with each noun alongside gender; the definite plural *-ene* is the most regular form in the system and a useful anchor. [I]
 - **Pitfalls:** en, es, pt-BR and fr speakers add a plural ending to the unchanged neuter nouns (a regular-*s* habit becomes over-use of *-er*). zh-Hans speakers omit plural marking because Mandarin has no obligatory plural. hi speakers manage marking but confuse which nouns are unchanged. [I]
 - **Teach and prove:** Table of the four slots (singular and plural, indefinite and definite) per noun; frequent irregulars as their own set. Items: transform singular to plural, typed fill-blank, choose-the-form with picture counts. One productive use = a correct plural (indefinite or definite) typed or said.
@@ -62,21 +62,21 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 - **Sources:** NRG, pronoun chapter [I]; *dem* as subject in Eastern speech [I].
 
 ### `present-tense-one-form`
-- **Form:** The present is the infinitive plus *-r* (*bo*, *bor*; *spise*, *spiser*), the same for every person. A few frequent verbs are irregular: *er* (være), *gjør* (gjøre), *vet* or *veit* (vite), *sier* (si), and the modal presents *kan*, *vil*, *skal*, *må*, *bør*. [I]
+- **Form:** The present is the infinitive plus *-r* (*bo*, *bor*; *spise*, *spiser*), the same for every person [V Bokmålsordboka, https://ord.uib.no/bm/article/6740.json, /56144.json, read 2026-12-09]. A few frequent verbs are irregular: *er* (være), *gjør* (gjøre), *vet* or *veit* (vite), *sier* (si), and the modal presents *kan*, *vil*, *skal*, *må*, *bør* [V Bokmålsordboka, https://ord.uib.no/bm/article/69211.json, /20054.json, /68826.json, /51264.json, /32751.json, /68339.json, /53801.json, /40055.json, /8158.json, read 2026-12-09].
 - **Use:** One present covers the simple and the ongoing meaning (English "I eat" and "I am eating") and, with a time word, the future (`future-expressions`). [I]
 - **Pitfalls:** es, pt-BR, fr and hi speakers expect a person ending and may vary the verb by subject. en speakers look for a progressive form and translate "am eating" with *er* plus a verb. zh-Hans speakers drop the *-r* because Mandarin verbs do not inflect. [I]
 - **Teach and prove:** Introduce with the pronoun table so the "one form" point is visible. Items: typed fill-blank, transform infinitive to present, Say-it. One productive use = a correctly formed present verb typed or said.
 - **Sources:** NRG, verb inflection [I]; presents checked in Bokmålsordboka: *bor*, *spiser*, *er*, *gjør*, *vet*/*veit*, *sier*, *bør* [V, https://ord.uib.no/bm/article/6740.json, /56144.json, /69211.json, /20054.json, /68826.json, /51264.json, /8158.json, read 2026-12-09].
 
 ### `infinitive-with-aa`
-- **Form:** Infinitives end in unstressed *-e* (*spise*, *kaste*); verbs whose stem ends in a stressed vowel have no *-e* (*bo*, *gå*, *se*, *ha*, *si*). The infinitive marker is *å*, left out after the modals *kan*, *vil*, *skal*, *må*, *bør* and after *la*. [I]
+- **Form:** Infinitives end in unstressed *-e* (*spise*, *kaste*); verbs whose stem ends in a stressed vowel have no *-e* (*bo*, *gå*, *se*, *ha*, *si*) [V Bokmålsordboka, https://ord.uib.no/bm/article/6740.json, /21740.json, /50315.json, /21804.json, /51264.json, read 2026-12-09]. The infinitive marker is *å*, left out after the modals *kan*, *vil*, *skal*, *må*, *bør* and after *la*. [I]
 - **Use:** *å* plus infinitive follows most verbs and expressions of liking, starting and trying (*liker å*, *begynner å*, *prøver å*) and adjectives and nouns (`infinitive-clauses-and-purpose`, B1). In speech *å* and *og* (and) are pronounced alike, so natives confuse them in writing; the learner must learn the written choice from structure. [I]
 - **Pitfalls:** All learners add *å* after modals (from en "to", es/pt-BR/fr infinitive habits applied wrongly). en speakers write *og* for *å* once they hear speech. zh-Hans and hi speakers omit *å* after full verbs. [I]
 - **Teach and prove:** Contrast two frames: modal plus bare infinitive, other verb plus *å*. Items: choose *å*/*og*/nothing, typed fill-blank, transform. One productive use = a correct *å* or its correct absence in a typed item.
 - **Sources:** NRG, infinitive [I]; infinitive forms checked in Bokmålsordboka (*bo*, *gå*, *se*, *ha*, *si*) [V, https://ord.uib.no/bm/article/6740.json, /21740.json, /50315.json, /21804.json, /51264.json, read 2026-12-09]; *å*/*og* confusion among natives [I].
 
 ### `vaere-and-ha`
-- **Form:** *være*: present *er*, past *var*, participle *vært*, imperative *vær*. *ha*: present *har*, past *hadde*, participle *hatt*. [I]
+- **Form:** *være*: present *er*, past *var*, participle *vært*, imperative *vær*. *ha*: present *har*, past *hadde*, participle *hatt*. [V Bokmålsordboka, https://ord.uib.no/bm/article/69211.json, /21804.json, read 2026-12-09]
 - **Use:** *være* for identity, origin, profession, state and location; *ha* for possession, family and some physical states. Age uses *være* with *år gammel*. Both are auxiliaries later (`present-perfect`, `pluperfect`). [I]
 - **Pitfalls:** es and pt-BR speakers use *ha* for age, hunger and cold (calques of *tener*/*ter*); fr speakers likewise from *avoir*. es and pt-BR also look for a ser/estar split that does not exist. zh-Hans speakers omit the copula before adjectives. [I]
 - **Teach and prove:** Present with `introducing-yourself`. Items: choose *er*/*har*, typed fill-blank, translate short phrases. One productive use = a correct form of *være* or *ha* in a typed or spoken item.
@@ -111,21 +111,21 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 - **Sources:** NRG, answer particles [I].
 
 ### `modal-verbs`
-- **Form:** Presents *kan*, *vil*, *skal*, *må*, *bør*; infinitives *kunne*, *ville*, *skulle*, *måtte*, *burde*. All take a bare infinitive. Fixed chunks: *vil gjerne ha* (ordering), *har lyst til* (want to, often with *å*). [I]
+- **Form:** Presents *kan*, *vil*, *skal*, *må*, *bør*; infinitives *kunne*, *ville*, *skulle*, *måtte*, *burde* [V Bokmålsordboka, https://ord.uib.no/bm/article/32751.json, /68339.json, /53801.json, /40055.json, /8158.json, read 2026-12-09]. All take a bare infinitive. Fixed chunks: *vil gjerne ha* (ordering), *har lyst til* (want to, often with *å*). [I]
 - **Use:** *kan* ability and permission; *vil* want (not future in the first place); *skal* plans and arrangements; *må* must; *bør* should. *vil gjerne ha* is the polite ordering formula. [I]
 - **Pitfalls:** en speakers read *vil* as "will" (future) and *skal* as "shall"; they also add *å*. es, pt-BR and fr speakers add *å* by analogy with infinitive markers. *må ikke* is "must not", not "need not" (`necessity-and-trenger-ikke`). [I]
 - **Teach and prove:** Items: choose-the-modal from situation pictures, typed fill-blank, Say-it ordering in a café scene. One productive use = a modal with a correct bare infinitive in a produced item.
-- **Sources:** NRG, modal verbs [I]; forms of *kunne*, *burde* checked in Bokmålsordboka [V, https://ord.uib.no/bm/article/32751.json, /8158.json, read 2026-12-09]; HK-dir A1 learning goals [I].
+- **Sources:** NRG, modal verbs [I]; forms of *kunne*, *burde* checked in Bokmålsordboka [V, https://ord.uib.no/bm/article/32751.json, /8158.json, read 2026-12-09]; *ville* (https://ord.uib.no/bm/article/68339.json), *skulle* (https://ord.uib.no/bm/article/53801.json) and *måtte* (https://ord.uib.no/bm/article/40055.json) read 2026-12-09 [V]; HK-dir A1 learning goals [I].
 
 ### `det-er-existential`
-- **Form:** *det er*, *det var*, *det finnes* (also *det fins*); *det* is a dummy subject and the real subject follows, usually indefinite. [I]
+- **Form:** *det er*, *det var*, *det finnes* (also *det fins* [V Bokmålsordboka, https://ord.uib.no/bm/article/14771.json, read 2026-12-09]); *det* is a dummy subject and the real subject follows, usually indefinite. [I]
 - **Use:** Saying what exists or is available (there is, there are). *det finnes* is slightly more formal and general. Location of objects often prefers posture verbs (`posture-verbs-for-location`, A2). [I]
 - **Pitfalls:** es and pt-BR speakers use *har* (from *hay*/*tem*); fr speakers use *det har* from *il y a*. zh-Hans speakers use *har* from *yǒu*. All learners put the real subject first, which is grammatical but less natural for new information. [I]
 - **Teach and prove:** Items: typed fill-blank, choose *det er*/*har*, describe a picture with a scene target. One productive use = a correct existential frame produced in writing or speech.
 - **Sources:** NRG, presentation sentences [I]; *finnes*/*fins* in Bokmålsordboka [V, https://ord.uib.no/bm/article/14771.json, read 2026-12-09].
 
 ### `adjective-agreement-indefinite`
-- **Form:** Base form for masculine and feminine singular; *-t* with neuter singular; *-e* in the plural. Applies before an indefinite noun and after *er* (predicative). Exceptions met at A1: adjectives in *-ig* and *-sk* take no *-t* (*billig*, *norsk*); a stressed final vowel doubles the *t* (*blå*, *blått*); a long vowel before *t* gives *-tt* (*hvit*, *hvitt*). [I]
+- **Form:** Base form for masculine and feminine singular; *-t* with neuter singular; *-e* in the plural. Applies before an indefinite noun and after *er* (predicative). Exceptions met at A1: adjectives in *-ig* and *-sk* take no *-t* (*billig*, *norsk* [V Bokmålsordboka, https://ord.uib.no/bm/article/5977.json, /41120.json, read 2026-12-09]); a stressed final vowel doubles the *t* (*blå*, *blått* [V Bokmålsordboka, https://ord.uib.no/bm/article/6678.json, read 2026-12-09]); a long vowel before *t* gives *-tt* (*hvit*, *hvitt* [V Bokmålsordboka, https://ord.uib.no/bm/article/24830.json, read 2026-12-09]). The plurals in *-e* are shown by *billige*, *norske*, *hvite*, *gode* [V Bokmålsordboka, https://ord.uib.no/bm/article/5977.json, /41120.json, /24830.json, /20435.json, read 2026-12-09]; the general rules are [I].
 - **Use:** Agreement follows the noun the adjective describes, including after *er* in predicative position. [I]
 - **Pitfalls:** zh-Hans and hi speakers omit agreement; en speakers forget *-t* and *-e*. es, pt-BR and fr speakers agree by their own gender (wrongly feminine forms). Everyone adds *-t* to *-ig* and *-sk* adjectives. [I]
 - **Teach and prove:** Table of the three forms; exceptions as small sets. Items: choose-the-form, typed fill-blank, transform singular to plural. One productive use = a correctly agreeing adjective typed or said.
@@ -139,14 +139,14 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 - **Sources:** NRG, possessive pronouns [I]; frequency-first placement *(judgement)*, to verify against NoTa-Oslo counts [V-doc: docs/curriculum/nb.md §6].
 
 ### `past-frequent-verbs`
-- **Form:** Fixed past forms learnt as words: *var* (være), *hadde* (ha), *gikk* (gå), *så* (se), *kom* (komme), *gjorde* (gjøre), and optionally *dro* (dra), *fikk* (få), *tok* (ta), *sa* (si). [I]
+- **Form:** Fixed past forms learnt as words: *var* (være), *hadde* (ha), *gikk* (gå), *så* (se), *kom* (komme), *gjorde* (gjøre), and optionally *dro* (dra), *fikk* (få), *tok* (ta), *sa* (si) [V Bokmålsordboka, https://ord.uib.no/bm/article/69211.json, /21804.json, /21740.json, /50315.json, /30960.json, /20054.json, /10697.json, /18820.json, /59502.json, /51264.json, read 2026-12-09].
 - **Use:** Enough to say what one did in short posts; the system of weak and strong pasts comes at A2. [I]
 - **Pitfalls:** en speakers confuse *så* (saw) with *så* (so). es, pt-BR and fr speakers expect person endings. zh-Hans speakers omit past marking and rely on a time word. [I]
 - **Teach and prove:** Items: choose present or past from a time word, typed fill-blank, Say-it in a weekend scene. One productive use = one of these past forms correctly produced.
 - **Sources:** Past forms checked in Bokmålsordboka [V, https://ord.uib.no/bm/article/69211.json, /21804.json, /21740.json, /50315.json, /30960.json, /20054.json, /10697.json, /18820.json, /59502.json, /51264.json, read 2026-12-09]; selection by frequency [I].
 
 ### `imperative`
-- **Form:** The stem: the infinitive minus unstressed *-e* (*spise* → *spis*); verbs without *-e* are unchanged (*gå*, *se*); a double consonant is simplified at the end (*komme* → *kom*) [I]; *være* → *vær*.
+- **Form:** The stem: the infinitive minus unstressed *-e* (*spise* → *spis* [V Bokmålsordboka, https://ord.uib.no/bm/article/56144.json, read 2026-12-09]); verbs without *-e* are unchanged (*gå*, *se* [V Bokmålsordboka, https://ord.uib.no/bm/article/21740.json, /50315.json, read 2026-12-09]); a double consonant is simplified at the end (*komme* → *kom* [V Bokmålsordboka, https://ord.uib.no/bm/article/30960.json, read 2026-12-09]) [I]; *være* → *vær* [V Bokmålsordboka, https://ord.uib.no/bm/article/69211.json, read 2026-12-09].
 - **Use:** Instructions, directions and recipes. In speech an imperative is softened with *bare* and sentence-final *da* (`softening-with-da-and-bare`); a bare imperative to a stranger can sound abrupt. [I]
 - **Pitfalls:** All learners keep the *-e* or use the present (*spiser*). en speakers add *vær så snill* everywhere as "please", which is far less frequent in Norwegian. es, pt-BR and fr speakers look for a polite plural form. [I]
 - **Teach and prove:** Items: transform infinitive to imperative, typed fill-blank, choose-the-form in a directions scene. One productive use = a correct imperative form produced.
@@ -321,11 +321,11 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 - **Sources:** Kristoffersen (2000), tonal accents [I].
 
 ### `retroflex-clusters`
-- **Form:** In Eastern speech *r* plus *t*, *d*, *n*, *l* or *s* merges into one retroflex sound; *rs* sounds like the sh-sound; this happens across word boundaries too. [I]
+- **Form:** In Eastern speech *r* plus *t*, *d*, *n*, *l* or *s* merges into one retroflex sound; *rs* sounds like the sh-sound [V WP-NP, secondary, https://en.wikipedia.org/w/index.php?title=Norwegian_phonology&action=raw, read 2026-12-09]; this happens across word boundaries too: the WP-NP sample transcription has [ɖ] across the boundary in *var den* [V-att WP-NP sample transcription of *The North Wind and the Sun*, https://en.wikipedia.org/w/index.php?title=Norwegian_phonology&action=raw], although WP-NP also says /rd/ across word boundaries may stay [ɾd] [V WP-NP, secondary, https://en.wikipedia.org/w/index.php?title=Norwegian_phonology&action=raw, read 2026-12-09]; the across-boundary claim for the other clusters is [I].
 - **Use:** Needed to recognise very common words; production is feedback only. [I]
 - **Pitfalls:** hi speakers have retroflex consonants (strong positive transfer). en, es, pt-BR, fr and zh-Hans speakers pronounce *r* plus consonant separately (understood, but non-Eastern); learners misread the sh-sound in *rs* as a separate word. [I]
 - **Teach and prove:** Items: listen-and-choose, Say-it with feedback only. Recognition counts; production not scored as error.
-- **Sources:** Kristoffersen (2000), retroflexion [I].
+- **Sources:** Kristoffersen (2000), retroflexion [I]; WP-NP, https://en.wikipedia.org/w/index.php?title=Norwegian_phonology&action=raw, read 2026-12-09 [V, secondary].
 
 ### `sj-and-kj-sounds`
 - **Form:** The sh-sound spelt *sj*, *skj*, and *sk* before *i*, *y* (and *ei*, *øy*); the kj-sound spelt *kj*, *tj*, and *k* before *i*, *y* (and *ei*, *øy*) [I]. Many younger speakers merge them; the merger is accepted.
@@ -435,21 +435,21 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 ## A2
 
 ### `past-tense-weak`
-- **Form:** Four weak classes: *-et* or *-a* (*kaste*: *kastet*/*kasta*, participle the same); *-te* (*spise*: *spiste*, *spist*); *-de* (*leve*: *levde*, *levd*); *-dde* after a stressed vowel (*bo*: *bodde*, *bodd*). Both *-et* and *-a* are official in the first class; Okiri content uses *-et* and grades both as correct. [I]
+- **Form:** Four weak classes: *-et* or *-a* (*kaste*: *kastet*/*kasta*, participle the same); *-te* (*spise*: *spiste*, *spist*); *-de* (*leve*: *levde*, *levd*); *-dde* after a stressed vowel (*bo*: *bodde*, *bodd*) [V Bokmålsordboka, https://ord.uib.no/bm/article/28932.json, /56144.json, /35002.json, /6740.json, read 2026-12-09]. Both *-et* and *-a* are official in the first class [V Bokmålsordboka, https://ord.uib.no/bm/article/28932.json, read 2026-12-09]; Okiri content uses *-et* and grades both as correct [V-doc: docs/curriculum/nb.md, Variety and orthography].
 - **Use:** The regular past for most verbs; which class a verb takes is partly predictable from the stem (a stem in a single consonant after a long vowel often *-te*; in *-v*, *-g* often *-de*) but is learnt with the verb. [I]
 - **Pitfalls:** Learners over-apply one class (*-et* everywhere). en speakers add *-ed*-like *-et* to strong verbs. es, pt-BR and fr speakers expect person endings. Writing *-a* is never wrong and must not be marked so. [I]
 - **Teach and prove:** Class tables with frequent members. Items: transform present to past, typed fill-blank, choose-the-form. One productive use = a correctly formed weak past (any official ending) typed or said.
 - **Sources:** NRG, weak verbs [I]; forms checked in Bokmålsordboka: *kaste* (kastet/kasta), *spise* (spiste, spist), *leve* (levde, levd), *bo* (bodde, bodd) [V, https://ord.uib.no/bm/article/28932.json, /56144.json, /35002.json, /6740.json, read 2026-12-09].
 
 ### `past-tense-strong`
-- **Form:** Vowel-change and irregular verbs learnt as triples (infinitive, past, participle): *gå* *gikk* *gått*; *se* *så* *sett*; *komme* *kom* *kommet*; *ta* *tok* *tatt*; *få* *fikk* *fått*; *si* *sa* *sagt*; *gjøre* *gjorde* *gjort*; *gi* *ga*/*gav* *gitt*; *bli* *ble*/*blei* *blitt*; *dra* *dro*/*drog* *dratt*/*dradd*; *ligge* *lå* *ligget*; *sitte* *satt* *sittet*; *legge* *la* *lagt*; *vite* *visste* *visst*. [I]
+- **Form:** Vowel-change and irregular verbs learnt as triples (infinitive, past, participle): *gå* *gikk* *gått*; *se* *så* *sett*; *komme* *kom* *kommet*; *ta* *tok* *tatt*; *få* *fikk* *fått*; *si* *sa* *sagt*; *gjøre* *gjorde* *gjort*; *gi* *ga*/*gav* *gitt*; *bli* *ble*/*blei* *blitt*; *dra* *dro*/*drog* *dratt*/*dradd*; *ligge* *lå* *ligget*; *sitte* *satt* *sittet*; *legge* *la* *lagt*; *vite* *visste* *visst* [V Bokmålsordboka, https://ord.uib.no/bm/article/21740.json, /50315.json, /30960.json, /59502.json, /18820.json, /51264.json, /20054.json, /19580.json, /6390.json, /10697.json, /35113.json, /51758.json, /34290.json, /68826.json, read 2026-12-09].
 - **Use:** Strong pasts are few but among the most frequent verbs; they are ranked by frequency and learnt in sets. [I]
 - **Pitfalls:** All learners regularise (*gået*-type forms). en speakers transfer English irregulars that look alike but differ. Forms with two official variants (*ga*/*gav*, *ble*/*blei*) must both be accepted. [I]
 - **Teach and prove:** Frequency-ranked sets of five to eight verbs. Items: typed fill-blank, transform, choose-the-form, Say-it narration. One productive use = a correctly formed strong past or participle produced.
 - **Sources:** NRG, strong verbs [I]; all forms listed checked in Bokmålsordboka [V, https://ord.uib.no/bm/article/21740.json, /50315.json, /30960.json, /59502.json, /18820.json, /51264.json, /20054.json, /19580.json, /6390.json, /10697.json, /35113.json, /51758.json, /34290.json, /68826.json, read 2026-12-09].
 
 ### `present-perfect`
-- **Form:** *har* plus perfect participle (*har spist*, *har bodd*, *har gått*). With some verbs of movement and change of state (*komme*, *gå*, *bli*, *reise*) *er* is an alternative auxiliary; *har* is always accepted. [I]
+- **Form:** *har* plus perfect participle (*har spist*, *har bodd*, *har gått*; the participles *spist*, *bodd*, *gått* [V Bokmålsordboka, https://ord.uib.no/bm/article/56144.json, /6740.json, /21740.json, read 2026-12-09]). With some verbs of movement and change of state (*komme*, *gå*, *bli*, *reise*) *er* is an alternative auxiliary; *har* is always accepted. [I]
 - **Use:** Experience, result relevant now, and continuing states with *siden* or *i* (`time-expressions`). [I]
 - **Pitfalls:** fr speakers over-use *er* (from *être* verbs). es and pt-BR speakers choose wrongly between past and perfect (`preterite-vs-perfect`). Participle forms of strong verbs are often regularised. [I]
 - **Teach and prove:** Items: transform past to perfect, typed fill-blank, Say-it experience questions. One productive use = a correct auxiliary plus participle produced.
@@ -470,14 +470,14 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 - **Sources:** NRG, future reference [I].
 
 ### `double-definiteness`
-- **Form:** Front article *den* (masculine/feminine), *det* (neuter), *de* (plural), plus adjective in *-e*, plus noun with its definite ending. *liten* becomes *lille* (or *vesle*) in the definite singular and *små* in the plural. [I]
+- **Form:** Front article *den* (masculine/feminine), *det* (neuter), *de* (plural), plus adjective in *-e*, plus noun with its definite ending. *liten* becomes *lille* (or *vesle*) in the definite singular and *små* in the plural [V Bokmålsordboka, https://ord.uib.no/bm/article/35408.json, read 2026-12-09]. The front-article pattern itself is [I].
 - **Use:** Any definite noun with an adjective. The front article may be dropped in fixed names and some set phrases (recognised). Frequent words break the three-slot pattern: *hele* takes the definite noun with no front article [I]; *neste* and *forrige* take the bare noun (*neste uke*, *forrige uke*: Bokmålsordboka [V, https://ord.uib.no/bm/article/40705.json, read 2026-12-09], [V, https://ord.uib.no/bm/article/16748.json, read 2026-12-09]); *samme* takes either the bare or the definite noun, with or without *den* (Bokmålsordboka [V, https://ord.uib.no/bm/article/49935.json, read 2026-12-09]); *selve* takes the definite noun [I]. The demonstratives *denne*, *dette*, *disse* take the definite noun (`demonstratives-spoken`; Bokmålsordboka [V, https://ord.uib.no/bm/article/9740.json, read 2026-12-09]).
 - **Pitfalls:** Learners who know Danish or Swedish drop the noun ending (Danish) or the front article; en, es, pt-BR and fr speakers use only one marker. zh-Hans and hi speakers omit both. Learners drilled on the three slots over-apply them to *hele*, *neste*, *forrige* and *samme* [I].
 - **Teach and prove:** Three-slot pattern (article, adjective, noun). Items: transform indefinite to definite with an adjective, typed fill-blank, choose-the-form. One productive use = all three markers correctly produced, or the correct exception pattern after *hele*, *neste*, *forrige*, *samme* or *selve*.
 - **Sources:** NRG, definite noun phrases [I]; *liten* definite *lille*/*vesle*, plural *små* in Bokmålsordboka [V, https://ord.uib.no/bm/article/35408.json, read 2026-12-09].
 
 ### `comparative-superlative`
-- **Form:** *-ere*, *-est* (*billig*, *billigere*, *billigst*); *mer*, *mest* with long adjectives and participles; irregulars *god* *bedre* *best*, *gammel* *eldre* *eldst*, *ung* *yngre* *yngst*, *stor* *større* *størst*, *lang* *lengre* *lengst*, *liten* *mindre* *minst*, *mye* *mer* *mest*, *mange* *flere* *flest*; *enn* for "than". Definite superlative adds *-e* (*beste*). [I]
+- **Form:** *-ere*, *-est* (*billig*, *billigere*, *billigst* [V Bokmålsordboka, https://ord.uib.no/bm/article/5977.json, read 2026-12-09]); *mer*, *mest* with long adjectives and participles [I]; irregulars *god* *bedre* *best*, *gammel* *eldre* *eldst*, *ung* *yngre* *yngst*, *stor* *større* *størst*, *lang* *lengre* *lengst*, *liten* *mindre* *minst*, *mye* *mer* *mest*, *mange* *flere* *flest* [V Bokmålsordboka, https://ord.uib.no/bm/article/20435.json, /18979.json, /64476.json, /57372.json, /33770.json, /35408.json, /39680.json, /36844.json, read 2026-12-09]; *enn* for "than" [I]. Definite superlative adds *-e* (*beste* [V Bokmålsordboka, https://ord.uib.no/bm/article/20435.json, read 2026-12-09]).
 - **Use:** Comparing things and people; *som* for equality with *like*. [I]
 - **Pitfalls:** en speakers use *mer* with short adjectives. es, pt-BR and fr speakers use *mer* everywhere (from *más*/*mais*/*plus*). Learners use *som* or *enn* the wrong way round. [I]
 - **Teach and prove:** Items: transform, typed fill-blank, compare two pictures. One productive use = a correct comparative or superlative form produced.
@@ -519,11 +519,11 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 - **Sources:** NRG, reflexive possessive [I]; Hindi *apnā* [I].
 
 ### `s-verbs`
-- **Form:** Verbs always in *-s*: *synes* (also *syns*), *finnes* (also *fins*), *lykkes*, *trives*; reciprocal *møtes*, *sees*; past *syntes*, *fantes*, *lyktes*, *møttes*. [I]
+- **Form:** Verbs always in *-s*: *synes* (also *syns*), *finnes* (also *fins*), *lykkes*, *trives*; reciprocal *møtes*, *sees*; past *syntes*, *fantes*, *lyktes*, *møttes* [V Bokmålsordboka, https://ord.uib.no/bm/article/59064.json, /14771.json, /36242.json, /62329.json, /39922.json, /50315.json, read 2026-12-09].
 - **Use:** *synes* for opinion from experience, *tror* for belief or guess, *mener* for a considered position. [I]
 - **Pitfalls:** en speakers use *tenker* for "think" (opinion). Learners drop the *-s*. Confusing *synes* and *tror* is common for all. [I]
 - **Teach and prove:** Items: choose *synes*/*tror*/*mener*, typed fill-blank, transform tense. One productive use = a correct *s*-verb form in context.
-- **Sources:** NRG [I]; forms checked in Bokmålsordboka: *synes*, *finnes*, *lykkes*, *møtes* [V, https://ord.uib.no/bm/article/59064.json, /14771.json, /36242.json, /39922.json, read 2026-12-09].
+- **Sources:** NRG [I]; forms checked in Bokmålsordboka: *synes*, *finnes*, *lykkes*, *møtes* [V, https://ord.uib.no/bm/article/59064.json, /14771.json, /36242.json, /39922.json, read 2026-12-09]; *trives* [V, https://ord.uib.no/bm/article/62329.json, read 2026-12-09].
 
 ### `demonstratives-spoken`
 - **Form:** Speech: *den her*, *det her*, *de her* (this/these) and *den der*, *det der*, *de der* (that/those), with a definite noun. Writing: *denne*, *dette*, *disse* with the definite noun (*denne kniven*, *denne gangen* in Bokmålsordboka [V, https://ord.uib.no/bm/article/9740.json, read 2026-12-09]; corrected 9 December 2026, an earlier version said "indefinite-looking"); *den*, *det*, *de* plus definite noun for "that".
@@ -562,7 +562,7 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 - **Sources:** NRG, temporal prepositions [I].
 
 ### `modal-past-and-polite-forms`
-- **Form:** Past modals *kunne*, *ville*, *skulle*, *måtte*, *burde* (same as their infinitives); polite chunks *kunne du*, *kunne jeg få*, and the ordering formula labelled as *skulle* + *gjerne* + perfect infinitive (*hatt*) [I].
+- **Form:** Past modals *kunne*, *ville*, *skulle*, *måtte*, *burde* (same as their infinitives) [V Bokmålsordboka, https://ord.uib.no/bm/article/32751.json, /68339.json, /53801.json, /40055.json, /8158.json, read 2026-12-09]; polite chunks *kunne du*, *kunne jeg få*, and the ordering formula labelled as *skulle* + *gjerne* + perfect infinitive (*hatt*) [I].
 - **Use:** Past ability, intention, plans and obligation; the past forms also soften requests in the present. [I]
 - **Pitfalls:** en speakers use *vil* for "would". All learners add *å* after the modal. Learners read *skulle* only as "should" and miss its "was going to" meaning. [I]
 - **Teach and prove:** Items: typed fill-blank, transform a bare imperative into a polite request, scene target in a shop. One productive use = a polite past-modal request produced.
@@ -604,7 +604,7 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 - **Sources:** NRG, adverbs [I].
 
 ### `quantity-words`
-- **Form:** *mye*, *lite* with mass nouns; *mange*, *få* with plurals; comparatives *mer*, *flere* (or *fler*), *færre*; *litt*; measure phrases without a word for "of" (*en kopp kaffe*, *en kilo epler*). [I]
+- **Form:** *mye*, *lite* with mass nouns; *mange*, *få* with plurals; comparatives *mer*, *flere* (or *fler*), *færre* [V Bokmålsordboka, https://ord.uib.no/bm/article/39680.json, /36844.json, /18819.json, read 2026-12-09]; *litt*; measure phrases without a word for "of" (*en kopp kaffe*, *en kilo epler*). [I]
 - **Use:** Shopping, cooking and quantities. [I]
 - **Pitfalls:** en speakers confuse *mye*/*mange* and *mer*/*flere*. es, pt-BR and fr speakers insert *av* in measure phrases (calque of *de*). *få* (few) is a homograph of the verb *få*. [I]
 - **Teach and prove:** Items: choose-the-word by noun type, typed fill-blank, shopping scene. One productive use = a correct quantity word with the right noun type.
@@ -774,21 +774,21 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 ## B1
 
 ### `s-passive`
-- **Form:** *-s* added to the infinitive (*kastes*, *spises*) and used in the present after *-r* is dropped (*kastes* for *kaster*); after modals the infinitive passive (*må kastes*). The past s-passive is rare in speech and mostly restricted to set verbs and formal writing [I].
+- **Form:** *-s* added to the infinitive (*kastes*, *spises* [V Bokmålsordboka, https://ord.uib.no/bm/article/28932.json, /56144.json, read 2026-12-09]) and used in the present after *-r* is dropped (*kastes* for *kaster*); after modals the infinitive passive (*må kastes*). The past s-passive is rare in speech and mostly restricted to set verbs and formal writing [I].
 - **Use:** Rules, instructions, recipes, signs and general statements; the agent is usually not named. [I]
 - **Pitfalls:** en, es, pt-BR and fr speakers build every passive with *bli* or with *er* plus participle. Learners confuse passive *-s* with the deponent *s*-verbs (`s-verbs`). [I]
 - **Teach and prove:** Items: transform active to passive, read-a-sign comprehension, typed fill-blank. One productive use = a correct s-passive in present or after a modal.
 - **Sources:** NRG, passive [I]; passive forms in Bokmålsordboka (*kastes*, *spises*) [V, https://ord.uib.no/bm/article/28932.json, /56144.json, read 2026-12-09].
 
 ### `bli-passive`
-- **Form:** *bli*/*blir*/*ble* (or *blei*)/*har blitt* plus perfect participle; the agent with *av*. [I]
+- **Form:** *bli*/*blir*/*ble* (or *blei*)/*har blitt* [V Bokmålsordboka, https://ord.uib.no/bm/article/6390.json, read 2026-12-09] plus perfect participle; the agent with *av*. [I]
 - **Use:** Events and processes, particularly in the past and perfect; news reports. [I]
 - **Pitfalls:** es and pt-BR speakers use *er* plus participle (*ser*/*estar* passive), which in Norwegian often means a resulting state. Learners forget the participle form of strong verbs. [I]
 - **Teach and prove:** Items: transform active to passive, typed fill-blank, choose *s*-passive or *bli*-passive. One productive use = a correct bli-passive.
 - **Sources:** NRG, passive [I]; *bli* forms in Bokmålsordboka [V, https://ord.uib.no/bm/article/6390.json, read 2026-12-09].
 
 ### `pluperfect`
-- **Form:** *hadde* plus perfect participle (*hadde spist*, *hadde gått*); the participles are those of `present-perfect`. *var* plus participle is an option with the same movement verbs that allow *er* in the perfect; *hadde* is always accepted. [I]
+- **Form:** *hadde* plus perfect participle (*hadde spist*, *hadde gått*; *hadde*, *spist*, *gått* [V Bokmålsordboka, https://ord.uib.no/bm/article/21804.json, /56144.json, /21740.json, read 2026-12-09]); the participles are those of `present-perfect`. *var* plus participle is an option with the same movement verbs that allow *er* in the perfect; *hadde* is always accepted. [I]
 - **Use:** An event before another past event, especially after *etter at* and in stories; also in unreal past conditions (B2). [I]
 - **Pitfalls:** zh-Hans and hi speakers mark sequence with time words and omit the pluperfect. es and pt-BR speakers use the plain past where Norwegian narration expects the pluperfect after *etter at*. en speakers transfer well (positive). [I]
 - **Teach and prove:** Items: order two events on a timeline and produce the earlier one, typed fill-blank, transform perfect to pluperfect in a past frame. One productive use = a correct *hadde* plus participle in a narrative context.
@@ -858,7 +858,7 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 - **Sources:** NRG, formal subject [I].
 
 ### `adjective-irregularities`
-- **Form:** *liten*: feminine *lita* (optional), neuter *lite*, definite *lille* (or *vesle*), plural *små*. *annen*: feminine *anna* (optional), neuter *annet*, plural and definite *andre*. *egen*: neuter *eget*, plural and definite *egne*. *gammel*: neuter *gammelt*, plural and definite *gamle*. Adjectives in *-sk* and *-ig* take no *-t*. Indeclinable adjectives: *bra*, *gratis*, *moderne*, colour loans *rosa*, *lilla*. [I]
+- **Form:** *liten*: feminine *lita* (optional), neuter *lite*, definite *lille* (or *vesle*), plural *små*. *annen*: feminine *anna* (optional), neuter *annet*, plural and definite *andre*. *egen*: neuter *eget*, plural and definite *egne*. *gammel*: neuter *gammelt*, plural and definite *gamle* [V Bokmålsordboka, https://ord.uib.no/bm/article/35408.json, /1973.json, /11725.json, /18979.json, read 2026-12-09]. Adjectives in *-sk* and *-ig* take no *-t*. Indeclinable adjectives: *bra*, *gratis*, *moderne*, colour loans *rosa*, *lilla*. [I]
 - **Use:** These are among the most frequent adjectives, so their irregular forms matter for accuracy. [I]
 - **Pitfalls:** All learners regularise (*små* used in the singular, *liten* in the plural). Adding *-t* to *-ig*/*-sk*. Learners inflect *bra*. [I]
 - **Teach and prove:** Items: choose-the-form, typed fill-blank, transform singular to plural or definite. One productive use = an irregular adjective form correctly produced.
@@ -925,7 +925,7 @@ A1–B1 were tagged [I]. Pronunciation concepts are feedback only and never coun
 - **Sources:** NRG [I].
 
 ### `confusable-verbs`
-- **Form:** *vite* (know a fact: *vet*/*veit*, *visste*), *kjenne* (know a person, feel: *kjente*), *kunne* (know a skill or language); *ligge*/*legge* (*lå*/*la*), *sitte*/*sette* (*satt*/*satte*); *gå* (on foot) versus *kjøre* (drive, by vehicle) and *dra* (leave, go); *låne* (both borrow and lend); *hente* (fetch), *ta med* (bring along), *bringe* (deliver). [I]
+- **Form:** *vite* (know a fact: *vet*/*veit*, *visste*), *kjenne* (know a person, feel: *kjente*), *kunne* (know a skill or language); *ligge*/*legge* (*lå*/*la*), *sitte*/*sette* (*satt*/*satte*) [V Bokmålsordboka, https://ord.uib.no/bm/article/68826.json, /29527.json, /35113.json, /34290.json, /51758.json, /51169.json, read 2026-12-09]; *gå* (on foot) versus *kjøre* (drive, by vehicle) and *dra* (leave, go); *låne* (both borrow and lend, as the two definitions of the article [V Bokmålsordboka, https://ord.uib.no/bm/article/34687.json, read 2026-12-09]); *hente* (fetch), *ta med* (bring along), *bringe* (deliver). [I]
 - **Use:** These are high-frequency verbs where one en, es, pt-BR, fr, hi or zh-Hans verb covers several Norwegian ones, or the reverse. [I]
 - **Pitfalls:** es and pt-BR speakers (*saber*/*conocer*) and fr speakers (*savoir*/*connaître*) distinguish *vite*/*kjenne* already (positive) but miss *kunne*. en speakers confuse *legge* and *ligge* (as with lay/lie), and use *gå* for going by car. es and pt-BR speakers look for separate verbs for borrow and lend. The past forms *la* (legge) and *lå* (ligge), and *satt* (sitte) and *satte* (sette), look alike. [I]
 - **Teach and prove:** Items: choose-the-verb from a picture, typed fill-blank with tense, translate. One productive use = the correct verb and form in context.

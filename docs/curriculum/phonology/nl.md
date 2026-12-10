@@ -146,8 +146,8 @@ spelling (woordenlijst.org) is the reference for spellings [V-doc `nl.md` header
 
 **Diphthongs and spelling pairs** (`diphthongs-ui-eu-ij`) [I]:
 - *ij* and *ei* are the same sound /ɛi/; *ou* and *au* are the same sound /ʌu/. The choice is
-  lexical and must be learnt with the word (*wij*, *wei*; *rouw*, *rauw*).
-- *ui* = /œy/; *eu* = /øː/; neither has an English model.
+  lexical and must be learnt with the word (*wij*, *wei*; *rouw*, *rauw*). P1 transcribes *ei* and *ij* (in *zijn*) as /ɛi/ and *ou* (in *zout*) as /ʌu/ [V-att P1, cambridge.org, read 2026-12-09]; the *au* spelling is not in P1 [I].
+- *ui* = /œy/ and *eu* = /øː/ (P1 key words *ui* 'onion', *neus* 'nose') [V Gussenhoven 1992 JIPA (P1), cambridge.org, read 2026-12-09]; neither has an English model [I].
 - *ij* is one letter in Dutch: capitalised together (*IJ*), and said as "lange ij" when spelling
   aloud; *y* in native words is an old variant of *ij*, in loans it is /i/ or /j/
   (`alphabet-and-spelling-aloud`).
@@ -188,7 +188,7 @@ spelling (woordenlijst.org) is the reference for spellings [V-doc `nl.md` header
 - Compounds stress the first element (P3 gives *appeltaart*, *luidspreker*) [V P3 (Wikipedia)].
   Verb pairs differ by particle vs stem stress: *voorkomen* (to occur, particle stressed) vs
   *voorkomen* (to prevent, stem stressed) [I].
-- Loanwords keep their source stress (French final: *cadeau*; Latinate *-iteit*, *-tie*, *-eur*
+- Loanwords keep their source stress [V P3 (Wikipedia), en.wikipedia.org, read 2026-12-09] (French final: *cadeau*; Latinate *-iteit*, *-tie*, *-eur*
   stress-bearing) [I; P4 lists "stress-bearing suffixes", TOC only].
 
 **Rhythm** (`sentence-stress-and-rhythm`): stress-timed with a trochaic preference; unstressed
@@ -403,7 +403,7 @@ Processes heard in the feed, with their status for Okiri:
   a vowel added after the final consonant [V-doc `nl.md` §5]; zh-Hans: final stops unreleased or
   dropped [I]. Unaspirated *p*, *t*, *k* (concept widened, review B8): en speakers aspirate
   them [V-doc `nl.md` §5]; hi and zh-Hans speakers, whose languages contrast aspiration, may
-  hear Dutch *p*/*t*/*k* as *b*/*d*/*g* [I]. Dutch voiceless stops are unaspirated [I].
+  hear Dutch *p*/*t*/*k* as *b*/*d*/*g* [I]. Dutch voiceless stops are unaspirated ("/p, t, k/ are voiceless unaspirated") [V Gussenhoven 1992 JIPA (P1), cambridge.org, read 2026-12-09].
 - **Minimal pairs:** homophones show the rule: *rat*–*rad*, *hard*–*hart* [I]; *dak*, *bed* in
   P1's key words end in written *k*, *d* both voiceless [V-att P1].
 - **Scoring:** Transcript matching cannot catch a voiced final *d*: the word is written the same

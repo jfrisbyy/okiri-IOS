@@ -22,6 +22,8 @@ xcuserdata/
 .build/
 .swiftpm/
 Package.resolved
+# The app's resolved package versions are committed, so a release build pins supabase-swift (checklist A18).
+!Okiri.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
 
 # macOS
 .DS_Store

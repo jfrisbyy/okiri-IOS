@@ -1,0 +1,163 @@
+{
+ "case": "pack-b1-083",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.84,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "40ca8467-4ba2-4a71-843a-800a8f483b55",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "bouger",
+   "mariage",
+   "agent",
+   "guerre",
+   "choisir"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Weddings, war and choices",
+  "intro": null,
+  "entries": [
+   {
+    "form": "bouger",
+    "meaning": "to move",
+    "example": "Il ne bouge pas.",
+    "exampleMeaning": "He is not moving."
+   },
+   {
+    "form": "mariage",
+    "meaning": "wedding, marriage",
+    "example": "Le mariage est samedi.",
+    "exampleMeaning": "The wedding is on Saturday."
+   },
+   {
+    "form": "agent",
+    "meaning": "officer, agent",
+    "example": "L'agent est là.",
+    "exampleMeaning": "The officer is there."
+   },
+   {
+    "form": "guerre",
+    "meaning": "war",
+    "example": "La guerre est finie.",
+    "exampleMeaning": "The war is over."
+   },
+   {
+    "form": "choisir",
+    "meaning": "to choose",
+    "example": "Je choisis le bleu.",
+    "exampleMeaning": "I choose the blue one."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does 'guerre' mean?",
+    "statement": null,
+    "options": [
+     "peace",
+     "war",
+     "wedding"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "guerre",
+    "meaning": "war",
+    "hint": null,
+    "explanation": "'Guerre' means war; a wedding is a 'mariage'.",
+    "conceptId": null,
+    "targets": [
+     "guerre",
+     "mariage"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« mariage » means « war ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mariage",
+    "meaning": null,
+    "hint": null,
+    "explanation": "'Mariage' means wedding or marriage; war is 'guerre'.",
+    "conceptId": null,
+    "targets": [
+     "mariage",
+     "guerre"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "Don't move!",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Ne bouge pas !",
+    "accepted": [
+     "Ne bougez pas !"
+    ],
+    "closeEnough": [],
+    "form": "bouger",
+    "meaning": "to move",
+    "hint": null,
+    "explanation": "'Ne bouge pas' is for one friend; 'Ne bougez pas' is polite or for several people.",
+    "conceptId": null,
+    "targets": [
+     "bouger"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:416.417.418.419.420"
+ }
+}

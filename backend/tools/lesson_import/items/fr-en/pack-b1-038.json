@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-038",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "18d139fe-5831-4c90-8b2e-1b138766d7b8",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "travailler",
+   "moment",
+   "commencer",
+   "nos",
+   "salut"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Work, Time and Saying Hi",
+  "intro": null,
+  "entries": [
+   {
+    "form": "travailler",
+    "meaning": "to work",
+    "example": "Je travaille ici.",
+    "exampleMeaning": "I work here."
+   },
+   {
+    "form": "moment",
+    "meaning": "moment, time",
+    "example": "Un moment, s'il vous plaît.",
+    "exampleMeaning": "Just a moment, please."
+   },
+   {
+    "form": "commencer",
+    "meaning": "to start, to begin",
+    "example": "Le cours commence à huit heures.",
+    "exampleMeaning": "The class starts at eight o'clock."
+   },
+   {
+    "form": "nos",
+    "meaning": "our (before plural nouns)",
+    "example": "Nos amis arrivent.",
+    "exampleMeaning": "Our friends are arriving."
+   },
+   {
+    "form": "salut",
+    "meaning": "hi, bye (informal)",
+    "example": "Salut, Paul !",
+    "exampleMeaning": "Hi, Paul!"
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word is an informal way to say \"hi\"?",
+    "statement": null,
+    "options": [
+     "moment",
+     "nos",
+     "salut",
+     "commencer"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "salut",
+    "meaning": "hi, bye (informal)",
+    "hint": null,
+    "explanation": "Salut is a friendly, informal greeting, as in Salut, Paul !",
+    "conceptId": null,
+    "targets": [
+     "salut"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Nos means \"our\" before a plural noun.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "nos",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Nos is the plural form of \"our\", as in nos amis (our friends).",
+    "conceptId": null,
+    "targets": [
+     "nos"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je _____ ici.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "travaille",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "travaille",
+    "meaning": "work (I work)",
+    "hint": "I work here.",
+    "explanation": "With je, the verb travailler becomes travaille.",
+    "conceptId": null,
+    "targets": [
+     "travailler"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:191.192.193.194.195"
+ }
+}

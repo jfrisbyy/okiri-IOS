@@ -10,6 +10,12 @@ findings_b: 20
 applied: 40
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 14
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 11
+evidence_claims_corrected: 3
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviewer passes (STANDARD.md §2.6) over the four pt-BR files: the map
@@ -99,3 +105,59 @@ judgement calls added (§6, items 11–14).
 | 7 | Level-up counts with recognition-only concepts (B2) | Not raised | Recount, or note the FE-21 dependency | Counted row now excludes nine recognition-only concepts (203); the 212 figure with FE-21 is stated; map judgement call 14 | STANDARD §2.1: recognition-only concepts count only after the owner's FE-21 exemption | owner |
 | 8 | Idiom selection threshold (B17) | Not raised | Name a source or procedure with a threshold | Clip-transcript mining with a provisional threshold of 3 distinct clips and a two-reviewer check; map judgement call 13 | The threshold is a content-policy number the owner should confirm | owner |
 | 9 | Re-level of `spoken-reductions-br` (B4) | Not raised; A's frequency check confirmed the high ranks of pra, tá, né | B2 to A2 | Re-levelled to A2, id unchanged | High frequency and A1 input; the concept is pronunciation (outside level-up), so counts for level-up do not change | resolved |
+| 10 | Licence statements for simplemma's non-ODbL data and for SUBTLEX-PT-BR (evidence pass) | Row 2 restricted the fallback to "non-ODbL sources (CC BY 4.0 Wikinflection/UniMorph)" | Not raised | The restriction stays; the parenthesis is corrected: the simplemma README gives CC BY 4.0 only for Wikinflection and no licence for UniMorph, Kaikki, FreeLing or spaCy lookups. The map's "SUBTLEX-PT-BR licence unclear" is corrected to CC BY-NC-ND 4.0 | Both facts were read at the sources on 2026-12-09 (github.com/adbar/simplemma; kevintang.org/code/); the owner decision on ODbL (map judgement call 12) is unchanged and the licences folder of simplemma is still unread | resolved |
+
+## Evidence pass (sources fetched)
+
+Date 2026-12-09. Fetched with WebFetch; the JIPA PDF was fetched from Cambridge Core and its text
+extracted locally and read in full. Reading is by a summarising fetch tool except for the JIPA
+PDF and `pt_br_full.txt`, which were read or computed from the files.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Barbosa & Albano 2004, JIPA (page and PDF) | https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/brazilian-portuguese/8EE69D52AE2D06C1EDA2841EA2E14FEC | fetched 2026-12-09 (page: abstract only; PDF text read in full) | about 40 existing [V] claims in the phonology file (inventory, vowels, diphthongs, coda archiphonemes, epenthesis, speaker) | 0 (every claim it covers was already [V]; none contradicted) | 0 |
+| 2 | FrequencyWords README at pinned commit | https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md | fetched 2026-12-09 | licence (MIT code, CC-by-sa-4.0 content), format, no pt_br mention | 1 (map candidate row) | 0 |
+| 3 | FrequencyWords `pt_br_full.txt` at pinned commit | https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt_br/pt_br_full.txt | downloaded 2026-12-09, data only | size, lines, sha256, token sum, ranks of lo/la/los/las, no hyphens in top 20,000 | 0 (already [V]/[V computed]; all match) | 0 |
+| 4 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt | fetched 2026-12-09 | clauses 1(a), 1(k), 3(b), 4 | 0 (already [V]) | 0 |
+| 5 | simplemma README | https://github.com/adbar/simplemma | fetched 2026-12-09 | MIT code, data sources and licences, `pt` supported | 1 | 1 |
+| 6 | MorphoBr README | https://github.com/LR-POR/MorphoBr | fetched 2026-12-09 | Apache-2.0, lemma counts, 10,885,906 pairs | 0 (already [V]; match) | 0 |
+| 7 | OPUS OpenSubtitles2018 page | https://opus.nlpl.eu/legacy/OpenSubtitles2018.php | fetched 2026-12-09 (first 100,000 of 761,059 characters) | link request, Lison & Tiedemann citation, no licence stated | 0 (already [V]) | 0 |
+| 8 | spaCy `pt_core_news_sm` model card | https://huggingface.co/spacy/pt_core_news_sm | fetched 2026-12-09 | CC BY-SA 4.0, 3.7.0, Bosque v2.8 and WikiNER | 0 (already [V]) | 0 |
+| 9 | UD Portuguese Bosque | https://github.com/UniversalDependencies/UD_Portuguese-Bosque | fetched 2026-12-09 | licence CC BY-SA 4.0; texts CETEMPúblico and CETENFolha, news | 1 | 0 |
+| 10 | SUBTLEX-PT-BR (Tang) | https://www.kevintang.org/code/ | fetched 2026-12-09 | licence CC BY-NC-ND 4.0; 61-million-word corpus; no type count | 2 (frequency file size; map size) | 1 (map licence) |
+| 11 | wordfreq README | https://github.com/rspeer/wordfreq | fetched 2026-12-09 | single `pt` row, Apache code, CC BY-SA 4.0 data, no update, no CSV | 0 (already [V]) | 0 |
+| 12 | Celpe-Bras exam page | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/celpe-bras | fetched 2026-12-09 (first 100,000 of 104,903 characters) | single exam, written and oral parts, integrated assessment | 1 (map header) | 0 |
+| 13 | Celpe-Bras FAQ | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/celpe-bras/perguntas-frequentes | fetched 2026-12-09 | four levels, score bands, certification from 2.00; no CEFR mention | 1 (map §7) | 0 |
+| 14 | Wikipedia, Portuguese phonology | https://en.wikipedia.org/wiki/Portuguese_phonology | fetched 2026-12-09 (first 100,000 of 149,687 characters) | caipira coda r, postalveolar coda s in Rio, velarised l in the extreme south | 4 | 1 |
+| 15 | Linguateca AC/DC and token lists | https://www.linguateca.pt/ACDC/ ; https://www.linguateca.pt/acesso/tokens/ | unreachable: HTTP 503 | none | 0 | 0 |
+| 16 | QuaREPE page at the DGE | https://www.dge.mec.pt/quarepe | unreachable: HTTP 404 (the guessed URL; the real location was not found) | none | 0 | 0 |
+
+Not attempted: Leipzig Corpora, Corpus do Português, the Routledge frequency dictionary page,
+UD PetroGold, and the grammars (Perini, Bagno, Castilho, Azevedo), which are books with no
+open text. Their tags are unchanged. The notes file cites only books and the map, so none of
+its [I] tags could be upgraded from a fetched source. The simplemma `licenses` folder was
+listed (7 files) but not read.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | `pt-BR.md` | §3 candidate resources, SUBTLEX-PT-BR | "tens of millions of words [I]"; "Licence unclear [I]" | 61 million words; licence CC BY-NC-ND 4.0 [V] | https://www.kevintang.org/code/ |
+| 2 | `frequency/pt-BR.md` | gate `lemmatiser`, §Sources simplemma row | non-ODbL sources "(CC BY 4.0 Wikinflection/UniMorph)" | README states CC BY 4.0 for Wikinflection only; no licence stated for UniMorph, Kaikki, FreeLing, spaCy lookups | https://github.com/adbar/simplemma |
+| 3 | `phonology/pt-BR.md` | Varieties table, velarised coda l | "parts of the South [I]" | the extreme South, mainly along the border dialects | https://en.wikipedia.org/wiki/Portuguese_phonology |
+
+No existing [V] tag was downgraded: every [V] claim checked against a fetched source held.
+Eleven tags were upgraded (map 4, frequency 3, phonology 4); the two regional rows of the
+phonology table were upgraded only for the part the source states.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (17 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-pt-BR-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `pt-BR.md:530` | [V Tang SUBTLEX-PT-BR page, kevintang.org/code/, read 2026-1… | hold | kevintang.org/code: 61-million-word corpus of conversational Brazilian film subtitles |
+| 1 | `pt-BR.md:530` | [V, same page; corrected from "unclear" in the 2026-12-09 ev… | hold | same page: License CC BY-NC-ND 4.0 |
+| 4 | `pt-BR.md:532` | [V computed: lines are `form count`]… | hold | pt_br_full.txt re-downloaded: `form count` lines, 848,043 lines |
+| 8 | `phonology/pt-BR.md:272` | [V Wikipedia Portuguese phonology, en.wikipedia.org/wiki/Por… | hold | Portuguese phonology raw: [ɹ ~ ɻ] in São Paulo, Mato Grosso do Sul, southern Goiás, bordering Minas Gerais |
+| 11 | `frequency/pt-BR.md:40` | [V simplemma README, github.com/adbar/simplemma, read 2026-1… | hold | simplemma README: Měchura ODbL, Wikinflection CC BY 4.0, UD CC BY/BY-SA, grc/la CC BY-NC-SA; no licence for Kaikki, FreeLing, spaCy, UniMorph |

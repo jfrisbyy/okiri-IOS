@@ -1,0 +1,144 @@
+{
+ "case": "ml-present-er-verbs",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.9,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.92,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "8136cff3-aaba-442c-808a-7d30b4a622e7",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "present-er-verbs",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Present tense: -er verbs",
+  "intro": {
+   "rule": "Take off -er and add the ending: -e (je), -es (tu), -e (il/elle), -ons (nous), -ez (vous), -ent (ils/elles).",
+   "example": "Marie travaille à Paris.",
+   "exampleMeaning": "Marie works in Paris.",
+   "commonMistake": "Leaving the verb in the infinitive after the subject, for example saying « je danser » instead of changing the ending."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Choose the correct form of parler (to speak) with nous.",
+    "statement": null,
+    "options": [
+     "parlons",
+     "parlez",
+     "parlent",
+     "parles"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "nous parlons",
+    "meaning": "we speak",
+    "hint": null,
+    "explanation": "With nous, the -er ending is -ons: nous parlons.",
+    "conceptId": "present-er-verbs",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "With tu, the verb manger ends in -e: « tu mange ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tu manges",
+    "meaning": null,
+    "hint": null,
+    "explanation": "With tu, -er verbs end in -es: tu manges.",
+    "conceptId": "present-er-verbs",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Ils _____ au football le dimanche.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "jouent",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "jouent",
+    "meaning": "they play",
+    "hint": "They play football on Sundays.",
+    "explanation": "With ils, the -er ending is -ent: ils jouent (the -ent is silent).",
+    "conceptId": "present-er-verbs",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I love chocolate.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'aime le chocolat.",
+    "accepted": [
+     "J'adore le chocolat."
+    ],
+    "closeEnough": [],
+    "form": "j'aime",
+    "meaning": "I like, I love",
+    "hint": null,
+    "explanation": "With je, the ending is -e, and je becomes j' before a vowel: j'aime.",
+    "conceptId": "present-er-verbs",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

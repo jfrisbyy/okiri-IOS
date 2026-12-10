@@ -1,0 +1,147 @@
+{
+ "case": "ml-partitive-articles",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "fce7fdc1-7a54-4744-8411-43570c9627b7",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "partitive-articles",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Some: du and de la",
+  "intro": {
+   "rule": "To say 'some' of something you cannot count, use du before a masculine noun and de la before a feminine noun.",
+   "example": "Il boit du thé.",
+   "exampleMeaning": "He drinks tea. (some tea)",
+   "commonMistake": "Dropping the article, as in 'Je bois lait'. French needs a partitive article where English leaves out 'some'."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means 'some' in: Je mange ___ pain.",
+    "statement": null,
+    "options": [
+     "du",
+     "de la",
+     "des"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "du pain",
+    "meaning": "some bread",
+    "hint": null,
+    "explanation": "Pain is masculine and uncountable here, so it takes du.",
+    "conceptId": "partitive-articles",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "You use de la with masculine nouns, such as fromage.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "du fromage",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Fromage is masculine, so it takes du. De la goes with feminine nouns.",
+    "conceptId": "partitive-articles",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which one is correct?",
+    "statement": null,
+    "options": [
+     "du viande",
+     "de la viande",
+     "des viande"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "de la viande",
+    "meaning": "some meat",
+    "hint": null,
+    "explanation": "Viande is feminine, so 'some' is de la.",
+    "conceptId": "partitive-articles",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I want some soup.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je veux de la soupe.",
+    "accepted": [
+     "Je voudrais de la soupe."
+    ],
+    "closeEnough": [],
+    "form": "de la soupe",
+    "meaning": "some soup",
+    "hint": null,
+    "explanation": "Soupe is feminine and uncountable, so 'some soup' is de la soupe.",
+    "conceptId": "partitive-articles",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-080",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "3c1359f4-80d5-414c-81ed-21ad4a023f05",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "reste",
+   "propre",
+   "génial",
+   "agir",
+   "téléphone"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Clean, great and calling",
+  "intro": null,
+  "entries": [
+   {
+    "form": "reste",
+    "meaning": "the rest, what is left",
+    "example": "Le reste est ici.",
+    "exampleMeaning": "The rest is here."
+   },
+   {
+    "form": "propre",
+    "meaning": "clean",
+    "example": "Ma chambre est propre.",
+    "exampleMeaning": "My room is clean."
+   },
+   {
+    "form": "génial",
+    "meaning": "great, brilliant",
+    "example": "Ce jeu est génial.",
+    "exampleMeaning": "This game is great."
+   },
+   {
+    "form": "agir",
+    "meaning": "to act",
+    "example": "Il faut agir vite.",
+    "exampleMeaning": "We have to act fast."
+   },
+   {
+    "form": "téléphone",
+    "meaning": "phone",
+    "example": "Mon téléphone est sur la table.",
+    "exampleMeaning": "My phone is on the table."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does 'propre' mean?",
+    "statement": null,
+    "options": [
+     "great",
+     "clean",
+     "to act"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "propre",
+    "meaning": "clean",
+    "hint": null,
+    "explanation": "'Propre' means clean, as in a clean room.",
+    "conceptId": null,
+    "targets": [
+     "propre"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« téléphone » means « television ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "téléphone",
+    "meaning": null,
+    "hint": null,
+    "explanation": "'Téléphone' means phone, not television.",
+    "conceptId": null,
+    "targets": [
+     "téléphone"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Mon _____ est ici.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "téléphone",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "téléphone",
+    "meaning": "phone",
+    "hint": "My phone is here.",
+    "explanation": "'Mon' goes with the masculine noun 'téléphone', which means phone.",
+    "conceptId": null,
+    "targets": [
+     "téléphone"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:401.402.403.404.405"
+ }
+}

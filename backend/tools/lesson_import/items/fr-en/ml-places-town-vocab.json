@@ -1,0 +1,146 @@
+{
+ "case": "ml-places-town-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "45bdeaeb-a7b3-4d12-89cd-8eb251b09233",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "places-town-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Places around town",
+  "intro": {
+   "rule": "Learn the names of everyday places together with their article (le, la or l'). They tell you where to go to do things like buy bread, take a train or get medicine.",
+   "example": "La poste est près du parc.",
+   "exampleMeaning": "The post office is near the park.",
+   "commonMistake": "Thinking la librairie is a library. It is a bookshop."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Where do you go to buy bread?",
+    "statement": null,
+    "options": [
+     "la boulangerie",
+     "la pharmacie",
+     "la banque",
+     "la gare"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "la boulangerie",
+    "meaning": "the bakery",
+    "hint": null,
+    "explanation": "La boulangerie is the bakery, where bread is sold.",
+    "conceptId": "places-town-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Une école is a place where children go to learn.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "une école",
+    "meaning": null,
+    "hint": null,
+    "explanation": "École means school.",
+    "conceptId": "places-town-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "You are ill and need some medicine. Where do you go?",
+    "statement": null,
+    "options": [
+     "la pharmacie",
+     "la banque",
+     "le cinéma"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "la pharmacie",
+    "meaning": "the pharmacy",
+    "hint": null,
+    "explanation": "You buy medicine at la pharmacie, the pharmacy.",
+    "conceptId": "places-town-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Le train part de la _____ à huit heures.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "gare",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "gare",
+    "meaning": "station (train station)",
+    "hint": "The train leaves from the station at eight o'clock.",
+    "explanation": "La gare is the train station, where trains arrive and leave.",
+    "conceptId": "places-town-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

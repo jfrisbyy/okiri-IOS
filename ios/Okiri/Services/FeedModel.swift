@@ -223,6 +223,9 @@ final class FeedModel {
     @ObservationIgnored private var watchedSecondsFromEarlierCards: TimeInterval = 0
     /// Today's card, built once per load from the store.
     @ObservationIgnored private var todayCard: FeedItem? = nil
+    /// Native kit hook (session F3, views): false when the home keeps Today's "next practice" out of the
+    /// feed (My learning and the account menu carry it). Set before the first load.
+    @ObservationIgnored var pinsTodayCard = true
     /// Micro lessons prepared for this load (the selector's top concepts).
     @ObservationIgnored private var microPool: [FeedItem] = []
     /// The micro lessons' seeded shuffles (distractor order).
@@ -728,7 +731,11 @@ final class FeedModel {
         let readiness = language.readiness
         let targets = readiness.offersConceptCards ? store.feedProvingTargets(now: now) : []
         let recall = store.feedRecallChecks(targets: targets, now: now, language: language, rng: &insertRandom)
-        let sayIts = readiness.offersProduction ? store.feedSayItCards(targets: targets, now: now, language: language) : []
+        // Store phase B: Say-it and scene cards need a session (speech recognition, the tutor), so they are not
+        // composed for a guest; the surfaces themselves show the sign-in call to action.
+        let needsSignIn = guestAccess.asksToSignIn
+        let sayIts = readiness.offersProduction && !needsSignIn
+            ? store.feedSayItCards(targets: targets, now: now, language: language) : []
         // FE-13: graded checks on pack words; FE-15: grouped into graded review cards (a remainder stays single).
         let day = store.vocabularyDay(now)
         var due = store.feedPackWordChecks(now: now, language: language, limit: Tuning.packReviewPoolWords)
@@ -749,7 +756,7 @@ final class FeedModel {
             : [])
         let progress = progressCards(now: now)
         // Talk and Text scenes on the same proving targets (pass 3).
-        let sceneCards = store.feedSceneCards(targets: targets, now: now, language: language)
+        let sceneCards = needsSignIn ? [] : store.feedSceneCards(targets: targets, now: now, language: language)
         let conceptTargets = readiness.offersConceptCards ? store.feedConceptTargets(now: now) : [:]
         return FeedComposeInputs(quick: quick, speak: speak, progress: progress, scenes: sceneCards,
                                  conceptTargets: conceptTargets, reviews: packWords.cards, dayKey: store.dayKey(now))
@@ -778,6 +785,17 @@ final class FeedModel {
         let candidates = RemoteKillSwitches.candidates(OfficialShare.candidates(available, shown: items, follows: follows), config: remote)
         let microLessons = (firstOpenLearningCards() + inputs.reviews).filter(eligible)
         if !selection.isDefault && selection.includesLocalPractice && candidates.isEmpty && !sourceHasMore {
+            composePracticeOnly(inputs: inputs, lessons: microLessons, plan: plan, eligible: eligible)
+            return
+        }
+        // Store phase B, the bundled starter set: the pool failed and nothing stood in (a guest has no direct
+        // path), so Today and Okiri's own practice cards are the page instead of Today alone.
+        if selection.isDefault && firstPagePoolFailure != nil && candidates.isEmpty
+            && !items.contains(where: { $0.kind.isContent }) {
+            if !cadence.todayPlaced, let todayCard {
+                items.append(todayCard)
+                cadence.todayPlaced = true
+            }
             composePracticeOnly(inputs: inputs, lessons: microLessons, plan: plan, eligible: eligible)
             return
         }
@@ -849,6 +867,13 @@ final class FeedModel {
             cadence.insertCards += 1
         }
         practiceHasMore = offered.contains { LearningSlotPlanner.isEligible($0.1, targets: plan.targets) }
+    }
+
+    /// Store phase B: what a guest gets for the cards that need a session (`FeatureGate.guestAccess`). Tests of
+    /// those cards on a store with no account set `guestAccessOverride = .open`.
+    @ObservationIgnored var guestAccessOverride: GuestAccess? = nil
+    private var guestAccess: GuestAccess {
+        guestAccessOverride ?? FeatureGate.guestAccess(isGuest: store.isGuest, surface: .card)
     }
 
     private var readsActiveLearningTarget: Bool {
@@ -1131,7 +1156,8 @@ final class FeedModel {
     private func preparePracticeCards(now: Date) {
         guard readsActiveLearningTarget else { return }
         let snapshot = store.feedPracticeSnapshot(now: now)
-        todayCard = FeedPractice.todayItem(snapshot, language: language)
+        // Native kit (session F3): Home shows "next practice" in My learning and the account menu instead.
+        todayCard = pinsTodayCard ? FeedPractice.todayItem(snapshot, language: language) : nil
         if store.feedTaste.levelBaseline == nil {
             var taste = store.feedTaste
             taste.levelBaseline = snapshot.level

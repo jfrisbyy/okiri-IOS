@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-050",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "04e9fa06-e3d4-420d-8bfd-76a41f557d49",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "garder",
+   "tomber",
+   "aujourd'hui",
+   "elles",
+   "hein"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Keep, Fall, Today",
+  "intro": null,
+  "entries": [
+   {
+    "form": "garder",
+    "meaning": "to keep",
+    "example": "Je garde ce livre.",
+    "exampleMeaning": "I keep this book."
+   },
+   {
+    "form": "tomber",
+    "meaning": "to fall",
+    "example": "Le verre tombe.",
+    "exampleMeaning": "The glass falls."
+   },
+   {
+    "form": "aujourd'hui",
+    "meaning": "today",
+    "example": "Aujourd'hui, il fait beau.",
+    "exampleMeaning": "Today, the weather is nice."
+   },
+   {
+    "form": "elles",
+    "meaning": "they (a group of women or feminine things)",
+    "example": "Elles sont ici.",
+    "exampleMeaning": "They are here."
+   },
+   {
+    "form": "hein",
+    "meaning": "right? / huh? (asks for agreement)",
+    "example": "C'est bon, hein ?",
+    "exampleMeaning": "It's good, right?"
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"garder\" mean?",
+    "statement": null,
+    "options": [
+     "to keep",
+     "to fall",
+     "to forget"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "garder",
+    "meaning": "to keep",
+    "hint": null,
+    "explanation": "\"Garder\" means to keep, as in \"Je garde ce livre.\"",
+    "conceptId": null,
+    "targets": [
+     "garder"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Elles\" means \"they\" for a group of women.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "elles",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Elles\" is the feminine \"they\", used for women or feminine things.",
+    "conceptId": null,
+    "targets": [
+     "elles"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Attention, tu vas _____ !",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "tomber",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tomber",
+    "meaning": "to fall",
+    "hint": "Careful, you are going to fall!",
+    "explanation": "After \"aller\" (going to), the verb stays in its dictionary form: \"tomber\".",
+    "conceptId": null,
+    "targets": [
+     "tomber"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:251.252.253.254.255"
+ }
+}

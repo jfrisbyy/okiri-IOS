@@ -1,0 +1,170 @@
+{
+ "case": "pack-b2-080",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [
+   {
+    "question": "q3",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [
+    {
+     "question": "q3",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "a7bb3051-4e5e-4c44-8f26-3b190fe875b4",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "bombe",
+   "juge",
+   "vidéo",
+   "directeur",
+   "retenir"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Bombs, Judges and Videos",
+  "intro": null,
+  "entries": [
+   {
+    "form": "bombe",
+    "meaning": "bomb",
+    "example": "Il y a une bombe ici.",
+    "exampleMeaning": "There is a bomb here."
+   },
+   {
+    "form": "juge",
+    "meaning": "judge",
+    "example": "Le juge est très gentil.",
+    "exampleMeaning": "The judge is very kind."
+   },
+   {
+    "form": "vidéo",
+    "meaning": "video",
+    "example": "Je regarde une vidéo.",
+    "exampleMeaning": "I am watching a video."
+   },
+   {
+    "form": "directeur",
+    "meaning": "director, manager",
+    "example": "Le directeur est là.",
+    "exampleMeaning": "The director is there."
+   },
+   {
+    "form": "retenir",
+    "meaning": "to remember, to retain",
+    "example": "Je veux retenir ce mot.",
+    "exampleMeaning": "I want to remember this word."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"judge\"?",
+    "statement": null,
+    "options": [
+     "bombe",
+     "juge",
+     "directeur"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "juge",
+    "meaning": "judge",
+    "hint": null,
+    "explanation": "Juge means \"judge\". Bombe is a bomb and directeur is a director or manager.",
+    "conceptId": null,
+    "targets": [
+     "juge"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word \"directeur\" means \"bomb\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "directeur",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Directeur means \"director\" or \"manager\". The word for bomb is bombe.",
+    "conceptId": null,
+    "targets": [
+     "directeur",
+     "bombe"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Le _____ est ici.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "juge",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "juge",
+    "meaning": "judge",
+    "hint": "The judge is here.",
+    "explanation": "Le juge means \"the judge\". The hint tells you it is the judge and not the director.",
+    "conceptId": null,
+    "targets": [
+     "juge"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:904.905.906.907.908"
+ }
+}

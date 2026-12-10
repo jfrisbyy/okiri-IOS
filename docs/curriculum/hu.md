@@ -82,8 +82,7 @@ between careful and casual speech, not between regions [I].
    These are full varieties of Hungarian, never presented as deviations.
 
 **Orthography.** *A magyar helyesírás szabályai*, 12th edition (AkH 12), in force since
-September 2015 and online at helyesiras.mta.hu [I: edition and date seen only in a search
-snippet on 8 December 2026; the site responded that day]. Accented
+September 2015 and online at helyesiras.mta.hu [V AkH 12, helyesiras.mta.hu/helyesiras/default/akh12, read 2026-12-09] (the portal page is headed "12. kiadás" and states 2015 and 1 September 2015). Accented
 vowels are separate letters: *ö* and *ő*, *ü* and *ű*, *o* and *ó* are never folded together in
 grading, because length and rounding change the word. Typed answers with the legacy
 substitutes *õ* and *û* (from old keyboard layouts) are normalised to *ő* and *ű* [I]
@@ -546,7 +545,7 @@ look up *(judgement)*.
 | A1–B2 | Stipendium Hungaricum *magyar mint idegen nyelv* course outcomes | course outcomes | [I: seen only in a search snippet; not read] |
 | all | Hungarian Webcorpus 2.0 (BME HLT) | a little over 9 billion words from Common Crawl and Wikipedia | [V]; Common Crawl terms for the CC part, CC BY-SA 4.0 for Wikipedia and the analysis columns |
 | all | Hungarian National Corpus (MNSZ2, HUN-REN NYTK) | large written corpus with a small informal subcorpus | [I]; research access |
-| spoken | BEA spoken Hungarian database (HUN-REN NYTK); BEA-Base and BEA-Large ASR subsets | BEA-Large 255 h, 433 speakers [I: seen only in a search snippet] | access after registration; licence not stated [I] |
+| spoken | BEA spoken Hungarian database (HUN-REN NYTK); BEA-Base and BEA-Large ASR subsets | BEA-Large 255 h, 433 speakers [V Gedeon et al. BEA-Large and BEA-Dialogue abstract, arxiv.org/abs/2511.13529, read 2026-12-09] | access after registration; licence not stated [I] |
 
 There is no CEFR-graded Hungarian lexicon comparable to Kelly or the *Profile deutsch* lists
 that I know of [I]. Level tags come from Okiri's own frequency ranks plus the topic lists of
@@ -760,12 +759,12 @@ In rough order of impact:
 - Kontra, M. (and colleagues). Work on Hungarian sociolinguistics and the Budapest
   Sociolinguistic Interview. [I]
 - *A magyar helyesírás szabályai*, 12th edition (2015), online: https://helyesiras.mta.hu
-  [I: edition and date seen only in a search snippet; site responded on 8 December 2026]
+  [V AkH 12, helyesiras.mta.hu/helyesiras/default/akh12, read 2026-12-09]
 - BME HLT. *Hungarian Webcorpus 2.0*. https://hlt.bme.hu/en/resources/webcorpus2 [V, read
   8 December 2026]
 - Mihajlik, P., et al. (2022). *BEA-Base: A Benchmark for ASR of Spontaneous Hungarian*.
   LREC 2022. https://aclanthology.org/2022.lrec-1.211 ; BEA-Large and BEA-Dialogue:
-  https://arxiv.org/abs/2511.13529 [I: seen only in search snippets; not read]
+  https://arxiv.org/abs/2511.13529 [V Mihajlik et al. BEA-Base abstract, aclanthology.org/2022.lrec-1.211, read 2026-12-09] [V Gedeon et al. BEA-Large and BEA-Dialogue abstract, arxiv.org/abs/2511.13529, read 2026-12-09]
 - Tempus Public Foundation. Stipendium Hungaricum *magyar mint idegen nyelv* course outcomes.
   https://www.tka.hu/docs/palyazatok/mid_kurzus_kimeneti_kovetelmenyek_0302.pdf [I: seen only
   in a search snippet; not read]
@@ -822,7 +821,7 @@ g-quantity | plural-k, ordinals-and-multiplicatives, indefinite-pronouns | Quant
 g-relative-basic | relative-clauses | late: relative pronouns carry the full case system (akit, amiben, akinek) and pick the conjugation of their clause, so they follow the A1-A2 cases and conjugations; A2 learners join clauses with subordinators-basic, and subject and object aki, akit, ami, amit are taught as A2 chunks in the describing-people note [I] *(judgement)*
 g-necessity-obligation | kell-and-lehet, personal-infinitive | kell and muszáj with a plain or personal infinitive [I]
 g-word-order-clauses | focus-before-verb, prefix-separation, topic-focus-word-order, marked-word-order, stylistic-word-order | Order is set by information structure (topic, focus directly before the verb, then the rest) in main and subordinate clauses alike, not by grammatical role; the verbal prefix moves with focus and negation [I]
-g-case-system | accusative-t, dative-nak-nek, instrumental-val-vel, verb-case-government, inner-local-cases, surface-local-cases, proximity-local-cases, time-expressions-cases, translative-essive-and-ert, rare-cases-recognition | About eighteen case endings; the core ones start at A1, the rare ones are recognition at B2 [I]
+g-case-system | accusative-t, dative-nak-nek, instrumental-val-vel, verb-case-government, inner-local-cases, surface-local-cases, proximity-local-cases, time-expressions-cases, translative-essive-and-ert, rare-cases-recognition | About eighteen case endings [V Wikipedia Hungarian grammar, en.wikipedia.org/wiki/Hungarian_grammar, read 2026-12-09]; the core ones start at A1, the rare ones are recognition at B2 [I]
 g-conditional-hypothesis | conditional-polite, conditional-full, if-clauses-real-unreal | -na/-ne and -ná/-né, polite units at A2, full conditional and ha-clauses at B1 [I]
 g-mood-intro | subjunctive-in-clauses, imperative-basic | The imperative-subjunctive forms after wanting, asking and purpose with hogy [I]
 g-anteriority-past | past-tense-full, aspect-through-prefixes | Modern standard Hungarian has no pluperfect: one past tense, with már, előtte, miután and the completive prefix showing what happened first (taught in the aspect-through-prefixes note); the old past plus volt form is literary only [I]

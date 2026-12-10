@@ -662,8 +662,26 @@ struct LookupUnavailableView: View {
     let failure: TranslationFailure
     var accent: Color = Theme.primary
     var onRetry: (() -> Void)? = nil
+    /// Where the card sits: on a video surface a guest gets the quiet sign-in line, never a button or a sheet.
+    var surface: GateSurface = .screen
+    /// The translator's feature when it stands for a sentence rather than a word.
+    var feature: PaidFeature = .tapToLearn
+    @Environment(AppStore.self) private var store: AppStore?
+
+    /// A guest's lookup was never sent (no session): the sign-in call to action replaces "not available".
+    private var asksToSignIn: Bool {
+        failure == .notConfigured && store?.guestAccess(on: surface).asksToSignIn == true
+    }
 
     var body: some View {
+        if asksToSignIn {
+            GuestSignInCard(feature: feature, surface: surface)
+        } else {
+            failureCard
+        }
+    }
+
+    private var failureCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Image(systemName: icon).font(.subheadline.weight(.bold)).foregroundStyle(Theme.warning)

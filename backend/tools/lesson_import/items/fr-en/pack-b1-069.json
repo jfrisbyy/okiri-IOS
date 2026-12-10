@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-069",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "9689e231-58ad-4d89-8531-c304f8167840",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "partie",
+   "servir",
+   "terre",
+   "manquer",
+   "emmener"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Earth, Serving and Missing",
+  "intro": null,
+  "entries": [
+   {
+    "form": "partie",
+    "meaning": "part, game (a round of a game)",
+    "example": "C'est une partie de la maison.",
+    "exampleMeaning": "It's a part of the house."
+   },
+   {
+    "form": "servir",
+    "meaning": "to serve",
+    "example": "Elle sert le café.",
+    "exampleMeaning": "She serves the coffee."
+   },
+   {
+    "form": "terre",
+    "meaning": "earth, land, ground",
+    "example": "La terre est ronde.",
+    "exampleMeaning": "The Earth is round."
+   },
+   {
+    "form": "manquer",
+    "meaning": "to miss, to lack",
+    "example": "Tu me manques.",
+    "exampleMeaning": "I miss you."
+   },
+   {
+    "form": "emmener",
+    "meaning": "to take (someone somewhere)",
+    "example": "Je t'emmène à la gare.",
+    "exampleMeaning": "I'm taking you to the station."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"earth\" or \"land\"?",
+    "statement": null,
+    "options": [
+     "servir",
+     "terre",
+     "partie"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "terre",
+    "meaning": "earth, land, ground",
+    "hint": null,
+    "explanation": "Terre means earth or land. Partie means part.",
+    "conceptId": null,
+    "targets": [
+     "terre"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French sentence \"Tu me manques\" means \"I miss you\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "manquer",
+    "meaning": null,
+    "hint": null,
+    "explanation": "French turns it around: tu me manques literally means you are missing to me, so I miss you.",
+    "conceptId": null,
+    "targets": [
+     "manquer"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je t'_____ à la gare.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "emmène",
+    "accepted": [
+     "amène"
+    ],
+    "closeEnough": [],
+    "form": "emmène",
+    "meaning": "I take (someone somewhere)",
+    "hint": "I'm taking you to the station.",
+    "explanation": "Emmener means to take someone somewhere; with je it becomes emmène.",
+    "conceptId": null,
+    "targets": [
+     "emmener"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:346.347.348.349.350"
+ }
+}

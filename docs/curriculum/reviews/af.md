@@ -10,6 +10,12 @@ findings_b: 22
 applied: 43
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 16
+evidence_sources_unreachable: 1
+evidence_tags_upgraded: 29
+evidence_claims_corrected: 1
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviews of the four Afrikaans curriculum files (`docs/curriculum/af.md`,
@@ -97,3 +103,55 @@ verify" (§6, calls 11–17).
 | 5 | Re-level `associative-plural`, `posture-verbs-en` (B16) | (not raised) | Re-level to A2 as recognition, or pre-teach at A2 | Kept at B1 for production; pre-taught for recognition from A2 (map A2 placement note, notes) | B offered both; the second needs no re-level and keeps production evidence at B1 | resolved |
 | 6 | A1 repair phrases (B5) | (not raised) | Extend `greetings-politeness` or add a new A1 concept | Extended `greetings-politeness` description and note | No concept added: the counts and ids stay stable and the existing concept fits the scene-target proof | resolved |
 | 7 | Untagged claims and item types (A14, B3) | Tag inline, or add a per-entry rule in the header | Add an existing item type as the counted proof for every tile-based concept | Header rules for both (untagged = [I]; non-existent item types are practice only, counted proof is typed transform or translate), plus inline [I] in entries edited today; tile item types are map §6 call 14 | A header rule covers every entry consistently; the item-type build is an app decision | resolved |
+| 8 | Diminutive after stressed *-ng* and the diminutive plural (A7, evidence pass) | Add the *-ng* rule | (not raised) | Notes `diminutives` now state WP's rule as *-tjie* with the examples *ringetjie*, *dingetjie* (written with *-etjie*); "plural of a diminutive is *-s*" downgraded to [I] | The re-read grammar page gives the *-ng* rule and says nothing about the plural of diminutives, so the earlier blanket [V] did not cover that sentence | resolved |
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 under the evidence brief. Each source was fetched with WebFetch and
+read through the tool's summary of the page (the fetch tool answers a prompt against the page; the
+Wikipedia pages were read in the first 100,000 characters only). Upgrades are limited to claims a
+fetched passage states. Existing `[V, secondary]` tags that cite a fetched page were checked
+against it; one sentence did not hold and was downgraded (second table).
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, Afrikaans grammar | https://en.wikipedia.org/wiki/Afrikaans_grammar | fetched 2026-12-09 | 40 | 26 | 1 |
+| 2 | Wikipedia, Afrikaans phonology | https://en.wikipedia.org/wiki/Afrikaans_phonology | fetched 2026-12-09 | 20 | 0 (inventory, allophone and diphthong tags confirmed as already `[V, secondary]`) | 0 |
+| 3 | Taalportaal, Wissing, segment inventory | https://www.taalportaal.org/taalportaal/topic/pid/topic-14610909940908011 | fetched 2026-12-09; only the navigation outline was readable (vowels, diphthongs /əi œy œu/, consonants incl. /x/ and /ʋ/); the article body, author and version were not visible | 3 | 0 | 0 |
+| 4 | Wikipedia, Arabic Afrikaans | https://en.wikipedia.org/wiki/Arabic_Afrikaans | fetched 2026-12-09 | 1 | 1 | 0 |
+| 5 | Wikipedia, Afrikaanse Woordelys en Spelreëls | https://en.wikipedia.org/wiki/Afrikaanse_Woordelys_en_Spelre%C3%ABls | fetched 2026-12-09 (11th ed. 2017, 457 rules, Academy; Taalkommissie not named for 2017 on this page) | 2 | 0 | 0 |
+| 6 | Lexikos 27 (2017) review of the AWS, 11th ed. | https://lexikos.journals.ac.za/pub/article/view/1419/873 | fetched 2026-12-09 (PDF read with pdftotext: Taalkommissie of the Suid-Afrikaanse Akademie vir Wetenskap en Kuns, 2017, Pharos Woordeboeke, 457 rules) | 2 | 0 (existing V re-confirmed) | 0 |
+| 7 | af.wiktionary, pers | https://af.wiktionary.org/wiki/pers | fetched 2026-12-09 (one pronunciation /pɛrs/ for the entry; no separate IPA per sense) | 1 | 0 | 0 |
+| 8 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 ("MIT License for code", "CC-by-sa-4.0 for content"; 2018 lists from OpenSubtitles2018) | 3 | 0 (existing V re-confirmed; `licence_checked` already 2026-12-09 [V]) | 0 |
+| 9 | FrequencyWords LICENSE | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/LICENSE | fetched 2026-12-09 (MIT, Copyright 2016 Hermit Dave) | 1 | 0 | 0 |
+| 10 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 (no non-commercial term; ShareAlike s.3(b); attribution s.3(a)) | 3 | 0 (existing V re-confirmed) | 0 |
+| 11 | UD Afrikaans-AfriBooms | https://universaldependencies.org/treebanks/af_afribooms/index.html | fetched 2026-12-09 (49,258 tokens, 1,934 sentences, CC BY-SA 4.0, public government documents, based on NCHLT) | 5 | 2 | 0 |
+| 12 | Wikimedia dumps legal page and afwiki listing | https://dumps.wikimedia.org/legal.html ; https://dumps.wikimedia.org/afwiki/latest/ | fetched 2026-12-09 (GFDL and CC BY-SA 4.0, commercial use allowed; 170,192,813 bytes, 01-Dec-2026) | 3 | 0 (existing V re-confirmed) | 0 |
+| 13 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 (no `af`; Apache code, data CC BY-SA 4.0; not updated further) | 3 | 0 (existing V re-confirmed) | 0 |
+| 14 | UWC news, Kaaps Dictionary | https://www.uwc.ac.za/news-and-announcements/news/kaaps-dictionary-launch-at-uwc | fetched 2026-12-09 (dated 5 June 2026; leader Prof Quentin Williams; English title only; Heal the Hood not mentioned; launch month not stated) | 2 | 0 | 0 |
+| 15 | LitNet press release, Trilingual Dictionary of Kaaps | https://www.litnet.co.za/press-release-the-first-trilingual-dictionary-of-kaaps/ | fetched 2026-12-09 (project launched 26 July 2021; UWC CMDR and Heal the Hood) | 1 | 0 (existing V re-confirmed) | 0 |
+| 16 | Cape Argus (IOL) on the Kaaps Woordeboek | https://iol.co.za/capeargus/news/2026-04-24-from-kaalvoet-laaitie-to-codifying-kaaps-williams-journey-meets-woriboek-milestone/ | unreachable: HTTP 403 | 0 | 0 | 0 |
+| 17 | WAT home page | https://www.wat.co.za | fetched 2026-12-09 (site exists; says nothing on pronunciation or spelling) | 1 | 0 | 0 |
+
+Counts in the gate block: 16 of the 17 pages above were fetched (rows 3, 7, 14 gave little or no checkable text; row 12 is two pages of one site); 1 was unreachable (row 16, HTTP 403). Not searched in this pass: a JIPA Illustration of Afrikaans (the earlier Crossref search found none); the Taalkommissie and VivA sites were not fetched because the files give no URL for them.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | notes | `diminutives` Form, stressed *-ng* | "*-etjie* (*ringetjie*) [I, verify: WP's rule for stressed *-ng* is summarised differently]" | WP states the rule as *-tjie* after *-ng* with a stressed vowel, with the examples *ringetjie*, *dingetjie*; written *-etjie* forms kept; tagged `[V WP Afrikaans grammar ...]`; map §6 call 17 updated | Wikipedia, Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar |
+| 2 | notes | `diminutives` Form (downgrade) | "Plural of a diminutive is *-s*" covered by the blanket `[V, secondary: WP ...]` | `[I: the WP page says nothing about the plural of diminutives]` | Wikipedia, Afrikaans grammar (diminutive section read; no plural rule) |
+
+Open points left as they are: the Kaaps dictionary launch month ("April 2026") could not be checked (the UWC page is dated 5 June 2026 and does not give the month; the IOL article was unreachable); the title "Woordeboek/Wordbook/Dictionary" and the Heal the Hood link to the 2026 dictionary are not on the UWC page (Heal the Hood is on the 2021 LitNet release); the *pers* / *pêrs* spelling stays an owner call (A6, log row 1).
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (31 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-af-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 11 | `notes/af.md:69` | [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_gra… | hold | Afrikaans grammar raw: '-ng and a stressed vowel get -tjie, e.g. ringetjie, dingetjie' |
+| 14 | `notes/af.md:408` | [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_gra… | hold | raw: *opgestaan*, -ge- between the two parts |
+| 22 | `notes/af.md:485` | [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_gra… | hold | raw: dummy pronouns with natural phenomena, *Dit reën* |
+| 26 | `notes/af.md:690` | [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_gra… | hold | raw: preposition + wie for a personal antecedent, waar + preposition otherwise; waarmee, waarin |
+| 30 | `frequency/af.md:59` | [V UD Afrikaans-AfriBooms, universaldependencies.org/treeban… | hold | UD af_afribooms page: public government documents; Afrikaans section of the NCHLT Annotated Text Corpora |

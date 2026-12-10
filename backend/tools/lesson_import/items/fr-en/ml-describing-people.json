@@ -1,0 +1,147 @@
+{
+ "case": "ml-describing-people",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "cad9fc11-b9f8-415e-8aab-76211c1e52b7",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "describing-people",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Describing people",
+  "intro": {
+   "rule": "Adjectives describe how a person looks or what they are like, and they agree with the person: a woman usually gets an extra -e (and some adjectives change more, like -il to -ille).",
+   "example": "Ma voisine est petite et très sympa.",
+   "exampleMeaning": "My neighbour is short and very nice.",
+   "commonMistake": "Leaving the adjective in its masculine form when describing a woman, such as saying 'elle est content'."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "You are talking about your kind aunt. Which sentence is correct?",
+    "statement": null,
+    "options": [
+     "Elle est gentil.",
+     "Elle est gentille.",
+     "Elle est gentilles."
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "gentille",
+    "meaning": "kind (feminine)",
+    "hint": null,
+    "explanation": "The aunt is one woman, so the adjective takes the feminine singular form: gentil becomes gentille.",
+    "conceptId": "describing-people",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Ma sœur est paresseuse\" means my sister is hard-working.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "paresseuse",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Paresseuse is the feminine of paresseux and means lazy, the opposite of hard-working.",
+    "conceptId": "describing-people",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Mon père est blond, mais ma mère est _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "brune",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "brune",
+    "meaning": "dark-haired (feminine)",
+    "hint": "My father is blond, but my mother is dark-haired.",
+    "explanation": "The word describes the mother, so it is feminine: brun becomes brune.",
+    "conceptId": "describing-people",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "My sister is tall and funny.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Ma sœur est grande et drôle.",
+    "accepted": [
+     "Ma soeur est grande et drôle.",
+     "Ma sœur est grande et amusante.",
+     "Ma soeur est grande et amusante.",
+     "Ma sœur est grande et marrante.",
+     "Ma soeur est grande et marrante."
+    ],
+    "closeEnough": [],
+    "form": "grande et drôle",
+    "meaning": "tall and funny",
+    "hint": null,
+    "explanation": "Both adjectives describe a sister, so grand takes its feminine form grande; drôle already ends in -e.",
+    "conceptId": "describing-people",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

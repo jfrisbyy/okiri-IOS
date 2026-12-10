@@ -1,0 +1,162 @@
+{
+ "case": "pack-b1-024",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "14509893-b066-4787-8f9d-25299e092e26",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "tuer",
+   "peut-être",
+   "mettre",
+   "fois",
+   "seul"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Maybe, Once and Alone",
+  "intro": null,
+  "entries": [
+   {
+    "form": "tuer",
+    "meaning": "to kill",
+    "example": "Je veux tuer cette mouche.",
+    "exampleMeaning": "I want to kill this fly."
+   },
+   {
+    "form": "peut-être",
+    "meaning": "maybe, perhaps",
+    "example": "Il est peut-être à la maison.",
+    "exampleMeaning": "He is maybe at home."
+   },
+   {
+    "form": "mettre",
+    "meaning": "to put, to place",
+    "example": "Tu peux mettre ça ici ?",
+    "exampleMeaning": "Can you put that here?"
+   },
+   {
+    "form": "fois",
+    "meaning": "time, occasion (une fois = once)",
+    "example": "Je mange deux fois par jour.",
+    "exampleMeaning": "I eat twice a day."
+   },
+   {
+    "form": "seul",
+    "meaning": "alone, only",
+    "example": "Il est seul à la maison.",
+    "exampleMeaning": "He is alone at home."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"fois\" mean, as in \"deux fois\"?",
+    "statement": null,
+    "options": [
+     "times, occasions",
+     "always",
+     "alone",
+     "maybe"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "fois",
+    "meaning": "time, occasion",
+    "hint": null,
+    "explanation": "\"Fois\" counts occasions: \"une fois\" is once and \"deux fois\" is twice.",
+    "conceptId": null,
+    "targets": [
+     "fois"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Peut-être » means \"definitely\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "peut-être",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Peut-être\" means maybe or perhaps, so it is not certain at all.",
+    "conceptId": null,
+    "targets": [
+     "peut-être"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I am alone.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je suis seul.",
+    "accepted": [
+     "Je suis seule."
+    ],
+    "closeEnough": [],
+    "form": "seul",
+    "meaning": "alone, only",
+    "hint": null,
+    "explanation": "\"Seul\" means alone; a woman says \"seule\" with an extra e.",
+    "conceptId": null,
+    "targets": [
+     "seul"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:121.122.123.124.125"
+ }
+}

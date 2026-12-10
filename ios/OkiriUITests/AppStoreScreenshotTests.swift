@@ -44,7 +44,7 @@ final class AppStoreScreenshotTests: XCTestCase {
     @MainActor
     func test01Feed() throws {
         let app = launch()
-        XCTAssertTrue(app.buttons["Learn"].waitForExistence(timeout: Wait.launch), "Home did not open")
+        XCTAssertTrue(app.buttons["home-account"].waitForExistence(timeout: Wait.launch), "Home did not open")
         pause(Wait.liveFeed)
         capture("01-feed")
     }
@@ -142,22 +142,18 @@ final class AppStoreScreenshotTests: XCTestCase {
         capture("07-search")
     }
 
-    /// Profile, from the avatar's menu.
+    /// Profile (Settings), from the home's account menu.
     @MainActor
     func test08Profile() throws {
         let app = launch()
-        let avatar = app.buttons["Languages and profile"]
-        if avatar.waitForExistence(timeout: Wait.launch) {
-            avatar.tap()
-            let open = app.buttons["Open profile"]
-            if open.waitForExistence(timeout: Wait.element) {
-                open.tap()
+        if openAccountMenu(app) {
+            let settings = app.buttons["Settings"]
+            if settings.waitForExistence(timeout: Wait.element) {
+                settings.tap()
                 pause(Wait.settle)
             } else {
-                note("Open profile not found")
+                note("Settings not found in the account menu")
             }
-        } else {
-            note("Avatar menu not found")
         }
         capture("08-profile")
     }
@@ -172,11 +168,24 @@ final class AppStoreScreenshotTests: XCTestCase {
         return app
     }
 
+    /// The home's account menu (top left since R6): My learning, Learn, Library, Talk, Speak, Settings.
+    @MainActor
+    private func openAccountMenu(_ app: XCUIApplication) -> Bool {
+        let account = app.buttons["home-account"]
+        guard account.waitForExistence(timeout: Wait.launch) else {
+            note("Account menu button not found")
+            return false
+        }
+        account.tap()
+        return true
+    }
+
     @MainActor
     private func openLearn(_ app: XCUIApplication) -> Bool {
+        guard openAccountMenu(app) else { return false }
         let learn = app.buttons["Learn"]
-        guard learn.waitForExistence(timeout: Wait.launch) else {
-            note("Learn button not found")
+        guard learn.waitForExistence(timeout: Wait.element) else {
+            note("Learn not found in the account menu")
             return false
         }
         learn.tap()

@@ -11,6 +11,12 @@ applied: 45
 rejected: 0
 owner: 1
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 22
+evidence_sources_unreachable: 4
+evidence_tags_upgraded: 17
+evidence_claims_corrected: 5
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviews of the four English curriculum files (`docs/curriculum/en.md`,
@@ -115,5 +121,77 @@ removed), and `capitals-and-punctuation` moved from A2 to A1 with its id unchang
 | 10 | NGSL rule: counts of moved headwords (B1) | — | Rewrite the rule and list in Checks how many of the 33 move | Rule rewritten; Checks says all 33 are expected to move into the A1 band [I], exact counts at the lemma build | The lemmatiser has not been run, so lemma ranks do not exist; a count today would be invented | resolved |
 | 11 | Unbuilt item types (B3) | — | Per-entry fallbacks, or an engine-needs line | One fallback table in the notes header that applies to every entry, plus inline rewrites of the key proofs; engine needs in map judgement call 13 | One rule keeps the 247 entries consistent and is what a lesson writer reads first; the engine work is an owner scheduling decision | resolved |
 | 12 | Evidence tags in B2–C2 Pitfalls (A16) | Add [I] per field or per Sources entry | — | [I] appended to the 60 untagged B2–C2 Pitfalls fields, and a header rule | The suggested fix; per-claim tagging inside each field would add no information, as all are Swan & Smith or the writers' knowledge | resolved |
+| 13 | GA dark l (A15, evidence pass E1, E2) | Notes and phonology made consistent: GA l dark "in most positions, onsets included" [I: Wells 1982] | — | Corrected in both files to "generally dark, but to varying degrees: before stressed vowels … neutral or only slightly velarized" [V, secondary] | The English phonology page, citing Wells 1982 p. 490, says so; "onsets included" overstated it | resolved |
+| 14 | LFC core stress item (A1, B4, evidence pass E4, E5) | The core prosodic item is "nuclear (contrastive) stress" | Same | Wording narrowed to "contrastive stress", the term in the summary of Jenkins's list that was read; "nuclear" kept only as [I] | The review resolution tagged "nuclear" [V] but the page says "Contrastive stress is present"; the finding itself (word stress non-core) stands | resolved |
 
 No finding was rejected. No row is open.
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 under the evidence brief: the sources the four English files cite were
+fetched and read, and only claims a passage supported were re-tagged. The JIPA PDFs were saved by
+the fetch tool and read as text; the Wikipedia pages were read as raw wikitext; data files were
+re-downloaded and re-computed. `[V ...]` tags added carry the source name, host and date.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | licence "MIT License for code. CC-by-sa-4.0 for content."; 2018 data from OpenSubtitles2018; `en_50k.txt` named | 0 (already [V]; confirmed) | 0 |
+| 2 | FrequencyWords `en_full.txt` and repo HEAD | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_full.txt | fetched 2026-12-09 | HEAD 525f9b56…, 19,977,552 bytes, 1,656,996 lines, sha256 7fea67ab…, 734,777,659 tokens: all reproduced | 0 (already [V computed]; confirmed) | 0 |
+| 3 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | title, §2(a)(1) grant, §3(b) ShareAlike, no NonCommercial or NoDerivatives element | 0 (already [V]; confirmed) | 0 |
+| 4 | NGSL main page | https://www.newgeneralservicelist.com/new-general-service-list | fetched 2026-12-09 | 2,809 words, NGSL 1.2, CC BY-SA 4.0 wording, "released in April of 2023", "daily life for second language learners", "for research purposes", "only official site" | 0 (already [V]; confirmed) | 0 |
+| 5 | NGSL word lists | https://www.newgeneralservicelist.com/word-lists | fetched 2026-12-09 | "All lists are released under Creative Commons and may be used commercially"; NGSL-S 721 words; NGSL-GR to 5,000 | 0 (already [V]; confirmed) | 0 |
+| 6 | NGSL FAQ | https://www.newgeneralservicelist.com/faqs-4 | fetched 2026-12-09 | no commercial-use sentence on this page (only "least restrictive Creative Commons License"); the file's commercial-use evidence is the word-lists page, not this one | 0 | 0 |
+| 7 | NGSL data files | https://www.newgeneralservicelist.com/s/NGSL_12_alphabetized_description.txt (also `NGSL_1.2_stats.csv`, `NGSL_12_lemmatized_for_research.csv`) | fetched 2026-12-09 | "273 million words", 2,809 words and ~92%; stats file 2,809 rows, sha256 2098bab8…; research table says "not for pedagogical purposes" | 0 (already [V]; confirmed) | 0 |
+| 8 | BNC user licence | https://www.natcorp.ox.ac.uk/docs/licence.html | fetched 2026-12-09 | clauses 2(f), 2(g) quoted in the frequency file | 0 (already [V]; confirmed) | 0 |
+| 9 | SUBTLEX-US page | https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus | fetched 2026-12-09 | no licence text; 51 million words; 74,286 words; CD | 0 (already [V]; confirmed) | 0 |
+| 10 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 | CC BY-SA 4.0 data, Apache code, SUBTLEX permission "for any purpose", "unlikely to be updated again", CSV answer "No" | 0 (already [V]; confirmed) | 0 |
+| 11 | wordfrequency.info home | https://www.wordfrequency.info/ | fetched 2026-12-09 | "Purchase data", 60,000 lemmas, top 5,000 | 0 (already [V]; confirmed) | 0 |
+| 12 | LemmInflect LICENSE | https://raw.githubusercontent.com/bjascob/LemmInflect/master/LICENSE | fetched 2026-12-09 | MIT | 0 (already [V]; confirmed) | 0 |
+| 13 | spaCy `en_core_web_sm` card | https://huggingface.co/spacy/en_core_web_sm/raw/main/README.md | fetched 2026-12-09 | version 3.7.1, licence MIT | 0 (already [V]; confirmed) | 0 |
+| 14 | simplemma README and PyPI | https://raw.githubusercontent.com/adbar/simplemma/main/README.md | fetched 2026-12-09 | English 0.97 on UD EN-LinES, LemmInflect named, MIT; PyPI 2.0.0 | 0 (already [V]; confirmed) | 0 |
+| 15 | UD English-EWT LICENSE | https://raw.githubusercontent.com/UniversalDependencies/UD_English-EWT/master/LICENSE.txt | fetched 2026-12-09 | CC BY-SA 4.0 text | 0 (already [V]; confirmed) | 0 |
+| 16 | Hillenbrand 2003, JIPA 33(1) (S1) | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5A8CECE6958DD48F85113A210E6554F4/S0025100303001221a.pdf/american-english-southern-michigan.pdf | fetched 2026-12-09 (PDF text extracted) | consonant keywords, "applies as well" for Ladefoged, /ɑ/ vs /ɔ/ contrast, Northern Cities /æ/ raised and /ɛ/ lowered, table 1 duration ratios, broad and narrow transcriptions | 0 (all existing [V S1] tags confirmed) | 0 |
+| 17 | Roach 2004, JIPA 34(2) (S2) | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/D4AFF0A7118E7081ACF7C7586FF87590/S0025100304001768a.pdf/british-english-received-pronunciation.pdf | fetched 2026-12-09 (PDF text extracted) | consonant chart and keywords, fortis/lenis, aspiration, glottal stop, clear/dark l, syllabic consonants, vowel table, schwa, free and fixed stress, stress-timed rhythm | 0 (all existing [V S2] tags confirmed) | 0 |
+| 18 | Wikipedia, "English phonology" (S3) | https://en.wikipedia.org/w/index.php?title=English_phonology&action=raw | fetched 2026-12-09 | 24 consonants, flap, glottalisation, aspiration, GA /l/, TRAP before nasals, LOT/PALM sets, yod-dropping, clusters, syllabic consonants, Canadian raising | 5 | 2 |
+| 19 | Wikipedia, "Lingua Franca Core" | https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw | fetched 2026-12-09 | core and non-core lists (Jenkins 2002 pp. 96–98) against 17 LFC statements in the map, notes and phonology | 10 | 3 |
+| 20 | Wikipedia, "Academic Word List" | https://en.wikipedia.org/w/index.php?title=Academic_Word_List&action=raw | fetched 2026-12-09 | 570 families, ten sublists, Victoria University of Wellington (notes `academic-lexicon`) | 0 (already [V]; confirmed) | 0 |
+| 21 | Wikipedia, "English Profile" | https://en.wikipedia.org/wiki/English_Profile | fetched 2026-12-09 | EGP built on the Cambridge Learner Corpus; gives no counts | 0 (no count claim can rest on it) | 0 |
+| 22 | Capel 2012, English Profile Journal 3, e1 | https://www.cambridge.org/core/product/identifier/S2041536212000013/type/journal_article | fetched 2026-12-09 | "around 4,700 headwords … up to B2", "6,970 headwords … A1 to C2", "around 15,000 senses and phrases" | 2 (map §3, frequency EVP row) | 0 |
+| 23 | English Grammar Profile and English Vocabulary Profile | https://www.englishprofile.org/ (also /english-grammar-profile, /english-grammar-profile/egp-online, /wordlists/evp, /wordlists, /about-english-profile) | unreachable: the home page is a JavaScript app with no readable text and every content path returned HTTP 404 | every EGP and EVP placement in the map and notes | 0 | 0 |
+| 24 | SUBTLEX-UK | http://crr.ugent.be/programs-data/subtitle-frequencies/subtlex-uk | unreachable: HTTP 404 | licence of SUBTLEX-UK | 0 | 0 |
+| 25 | COCA terms | https://www.wordfrequency.info/terms.asp and https://www.english-corpora.org/coca/ | unreachable: HTTP 404 and HTTP 403 | COCA terms of use | 0 | 0 |
+| 26 | O'Keeffe and Mark 2017, EGP methodology | https://doi.org/10.1075/ijcl.22.4.01oke | unreachable: HTTP 404 | the "about 1,200 can-do statements" figure in the map header | 0 | 0 |
+
+Rows 1–22 are the 22 sources fetched, rows 23–26 the 4 unreachable (counts in the gate block).
+The 17 upgrades are: Capel totals (map §3 and the frequency EVP row; counted as 2), five
+claims from "English phonology" (GA dark l in the rhotic-r entry, TRAP before nasals, LOT/PALM in GA,
+yod-dropping, flap across word boundaries) and ten Lingua Franca Core statements (th substitution
+in phonology and notes; consonant clusters in phonology Target and Sources and in notes Use and
+Sources; vowel-length use and Sources; final-voicing Sources; contrastive stress in notes). The JIPA
+illustrations (S1, S2) needed no change: every [V S1] and [V S2] tag was re-read against the PDF and
+held. Claims that still rest on Wells (1982), Cruttenden (2014), Roach (2009), Celce-Murcia et al.
+(2010), Swan and Smith (2001), the EGP, EVP, PEU, CI and H&F stay [I]: none could be read.
+
+**Corrections and downgrades**
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| E1 | phonology | Inventory, /l/ bullet | "GA: /l/ is dark in most positions, onsets included" [I] | GA /l/ is "generally dark, but to varying degrees: before stressed vowels it is neutral or only slightly velarized" [V] | English phonology (Wikipedia), citing Wells 1982 p. 490 |
+| E2 | notes | `rhotic-r-and-flap-t` Form | same "onsets included" claim | same correction as E1 (keeps the notes in line with the phonology file, as review A15 required) | English phonology (Wikipedia) |
+| E3 | notes | `consonant-clusters-no-added-vowel` Use | "Clusters carry inflections and are a core LFC area" [I] | clusters in general are not core: initial clusters are core, "omission of consonants in clusters is allowed word-medially and finally (but not initially)" and vowel epenthesis is allowed [V]; the inflection claim stays [I] | Lingua Franca Core (Wikipedia), citing Jenkins 2002 pp. 96–98 |
+| E4 | phonology, notes, map | `sentence-stress-and-rhythm` Target; notes `word-stress` Use; map §4 | the LFC's core prosodic item called "nuclear" stress under a [V] tag | "contrastive stress", the term in the summary that was read; Jenkins's own "nuclear stress" wording is kept only as [I] in the map and the notes `contrastive-and-emphatic-stress` Use | Lingua Franca Core (Wikipedia): "Contrastive stress is present." |
+| E5 | notes | `contrastive-and-emphatic-stress` Use | "The Lingua Franca Core counts nuclear stress placement as essential for intelligibility" [I] | split: "contrastive stress is present" among core features [V]; placement on the nuclear syllable and "essential" stay [I] | Lingua Franca Core (Wikipedia) |
+
+No existing [V] tag was downgraded to [I]: every [V] tag citing a source that was fetched (S1, S2, S3, the licence texts, the NGSL, BNC, SUBTLEX-US, wordfreq, spaCy, LemmInflect, simplemma, UD EWT and AWL pages) was re-read and held, apart from the wording corrections E4.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (18 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-en-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 5 | `notes/en.md:711` | [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins… | hold | Lingua Franca Core raw: 'Pre-fortis clipping is present' |
+| 7 | `notes/en.md:1343` | [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins… | hold | raw: 'Contrastive stress is present' |
+| 9 | `phonology/en.md:114` | [V Wikipedia "English phonology" (secondary), en.wikipedia.o… | hold | English phonology raw: /æ/ in American speech tenser and more closed 'such as before a nasal consonant' |
+| 10 | `phonology/en.md:115` | [V Wikipedia "English phonology" (secondary), en.wikipedia.o… | hold | raw: General American /ɑ/ (LOT and PALM) |
+| 15 | `phonology/en.md:504` | [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins… | hold | as [5] |

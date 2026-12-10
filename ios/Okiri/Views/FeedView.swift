@@ -24,6 +24,8 @@ struct FeedHomeActions {
     var activation: FeedHomeActivation? = nil
     var openPicker: () -> Void = {}
     var resetFormats: () -> Void = {}
+    /// Native kit: leave an empty Following for For you.
+    var showForYou: () -> Void = {}
     /// A Today card start: continue the lesson, mix it up, review.
     var start: (LearnStart) -> Void
     /// The feed's own sheets and covers came or went (for `AppStore.setHomePresenting`).
@@ -242,6 +244,10 @@ private struct FeedScreen: View {
     @State private var searchOpen = false
     /// Wave 5 (source pages): the page a card's creator, channel or outlet name opened.
     @State private var sourcePage: SourcePageRequest?
+    /// Native kit: posts asked for again ("Show again later"), and those asked before this feed opened
+    /// (only a later showing answers a request, never the one it was made on).
+    @State private var showAgainIDs: Set<String> = []
+    @State private var showAgainBeforeOpen: Set<String> = []
 
     private let home: FeedHomeActions?
     private let activation: LearnerActivation
@@ -250,10 +256,21 @@ private struct FeedScreen: View {
 
     init(store: AppStore, home: FeedHomeActions? = nil, adaptiveMaterial: AdaptiveMaterialProvider = .unavailable) {
         let homeEpoch = home?.activation?.epoch
-        let model = FeedModel(store: store, selection: home?.selection ?? .init(), scope: home?.scope,
-                              scopeIsCurrent: { home?.activation?.epoch == homeEpoch },
+        var sources = FeedSources.live
+        var seed: UInt64? = nil
+#if DEBUG
+        // The native kit's screenshot run: bundled candidates and a fixed seed (NativeKitFixture.swift).
+        if NativeKitFixture.isOn {
+            sources = NativeKitFixture.sources
+            seed = NativeKitFixture.seed
+        }
+#endif
+        let model = FeedModel(store: store, sources: sources, seed: seed, selection: home?.selection ?? .init(),
+                              scope: home?.scope, scopeIsCurrent: { home?.activation?.epoch == homeEpoch },
                               adaptiveMaterial: adaptiveMaterial)
         model.microPacks = MicroPackService.live(store: store).source()   // FE-13: the core-words track's packs
+        // Native kit: under the home the feed opens on a post; "next practice" lives in My learning and the account menu.
+        model.pinsTodayCard = home == nil
         _model = State(initialValue: model)
         self.home = home
         activation = store.learnerActivation
@@ -329,7 +346,7 @@ private struct FeedScreen: View {
             }
             .frame(width: geo.size.width, height: geo.size.height)
         }
-        .background(Theme.background.ignoresSafeArea())
+        .background(Theme.kitFeedGround.ignoresSafeArea())
         .task { await initialLoad() }
         .task(id: PlaybackTaskKey(generation: model.playbackGeneration, itemID: playbackDeadline)) {
             await recoverMissingFrame()
@@ -343,6 +360,7 @@ private struct FeedScreen: View {
             model.onQualifiedReturn = home?.onQualifiedReturn
             claimPlayers()
             preloadRetained()
+            loadShowAgain()
         }
         .onDisappear {
             isVisible = false
@@ -444,14 +462,28 @@ private struct FeedScreen: View {
                            message: VideoFeedCopy.message(.offline),
                            primary: ("Try again", { refresh() }))
         case .empty:
+            emptyState
+        case .locked:
+            FeedStatusView(systemImage: "lock.fill", title: "Your feed opens soon",
+                           message: "Keep going with your lessons and it unlocks.")
+        }
+    }
+
+    /// An empty feed. Following with nobody followed yet says how to fill it and leads back to For you;
+    /// anything else says what was looked for and offers another try.
+    @ViewBuilder
+    private var emptyState: some View {
+        if model.selection.stream == .following, model.followList.isEmpty {
+            FeedStatusView(systemImage: "person.crop.circle.badge.plus", title: "Follow the voices you like",
+                           message: "Tap Follow on any post in For you. New posts from the creators and outlets you follow gather here.",
+                           primary: home.map { ("Browse For you", $0.showForYou) },
+                           showsArt: true)
+        } else {
             FeedStatusView(systemImage: "rectangle.stack", title: "Nothing to show right now",
                            message: emptyMessage,
                            primary: model.canContinueFilteredLoad ? ("Look for more", { continueFilteredLoad() })
                                : ("Try again", { refresh() }),
                            secondary: emptySecondaryAction)
-        case .locked:
-            FeedStatusView(systemImage: "lock.fill", title: "Your feed opens soon",
-                           message: "Keep going with your lessons and it unlocks.")
         }
     }
 
@@ -466,7 +498,7 @@ private struct FeedScreen: View {
                     page(item, insets: insets, savedKeys: keys)
                         .containerRelativeFrame(.horizontal)
                         .containerRelativeFrame(.vertical) { height, _ in
-                            height * (item.kind == .clip && !typeSize.isAccessibilitySize ? 0.9 : 1)
+                            height * (item.kind == .clip && !typeSize.isAccessibilitySize ? KitMetrics.widePageShare : 1)
                         }
                         .accessibilityHidden(item.id != currentId)
                         .id(item.id)
@@ -524,11 +556,8 @@ private struct FeedScreen: View {
             TodayCardPage(today: today, ring: store.levelRingBadge, showsDueCount: store.showsDueCount,
                           insets: insets, actions: todayActions)
         } else if !model.canShowComprehensionCheck(item) {
-            ZStack {
-                AuraBackground()
-                FeedStatusView(systemImage: "rectangle.stack", title: "Check unavailable",
-                               message: "You can swipe to keep going.")
-            }
+            FeedStatusView(systemImage: "rectangle.stack", title: "Check unavailable",
+                           message: "You can swipe to keep going.")
         } else {
             cardPage(item, insets: insets, savedKeys: savedKeys)
         }
@@ -553,7 +582,6 @@ private struct FeedScreen: View {
 
     private var footer: some View {
         ZStack {
-            AuraBackground()
             if model.isLoading {
                 FeedStatusView(systemImage: "sparkles", title: "Finding more for you",
                                message: "New videos and stories are on their way.", isLoading: true)
@@ -808,7 +836,11 @@ private struct FeedScreen: View {
                 stopWatching()
                 talkItem = item
             },
-            advanceAfterPractice: { item in advanceAfterPractice(item) }
+            advanceAfterPractice: { item in advanceAfterPractice(item) },
+            showAgain: { item in
+                if isActionable(item) { toggleShowAgain(item) }
+            },
+            showAgainState: { item in showAgainState(item) }
         )
     }
 
@@ -825,6 +857,44 @@ private struct FeedScreen: View {
     private var openLearnAction: (() -> Void)? {
         guard let home else { return nil }
         return { home.openLearn() }
+    }
+
+    // MARK: Show again later (native kit)
+
+    /// Requests live with the learner's feed preferences (`FeedSelectionScope`); a feed with no
+    /// personal scope offers none.
+    private func loadShowAgain() {
+        guard let scope = home?.scope else { return }
+        let ids = Set(scope.showAgainRequests().map(\.itemID))
+        showAgainIDs = ids
+        showAgainBeforeOpen = ids
+    }
+
+    private func showAgainState(_ item: FeedItem) -> Bool? {
+        guard home?.scope != nil, item.kind.isContent else { return nil }
+        return showAgainIDs.contains(item.id)
+    }
+
+    private func toggleShowAgain(_ item: FeedItem) {
+        guard let scope = home?.scope, model.acceptsResults, store.isCurrentActivation(activation) else { return }
+        Haptics.select()
+        let requested = scope.toggleShowAgain(FeedShowAgainRequest(item: item))
+        if requested {
+            showAgainIDs.insert(item.id)
+        } else {
+            showAgainIDs.remove(item.id)
+        }
+        showAgainBeforeOpen.remove(item.id)
+        let spoken: String = requested ? "This post will be shown again later" : "Show again later cancelled"
+        AccessibilityNotification.Announcement(spoken).post()
+    }
+
+    /// A qualified showing of a post asked for before this feed opened answers its request once.
+    private func acknowledgeShowAgain(_ id: String) {
+        guard showAgainBeforeOpen.contains(id), let scope = home?.scope,
+              store.isCurrentActivation(activation) else { return }
+        showAgainBeforeOpen.remove(id)
+        if scope.acknowledgeShowAgain(itemID: id) { showAgainIDs.remove(id) }
     }
 
     // MARK: Today
@@ -994,6 +1064,7 @@ private struct FeedScreen: View {
         try? await Task.sleep(for: .milliseconds(Int(Tuning.feedImpressionMinMs)))
         guard !Task.isCancelled, model.acceptsPlayback(generation), visibleItemID == id else { return }
         model.cardVisibilityChanged(item, visibleShare: 1)
+        acknowledgeShowAgain(id)
     }
 
     private func recoverMissingFrame() async {
@@ -1291,7 +1362,8 @@ private struct FeedSheetsModifier: ViewModifier {
 
 // MARK: - Status
 
-/// Loading, offline, empty and end-of-feed states, in the feed's look.
+/// Loading, offline, empty and end-of-feed states, in the kit's look: the feed's deep green ground
+/// (over the bundled editorial artwork where a picture helps), a serif line, and one clear action.
 private struct FeedStatusView: View {
     let systemImage: String
     let title: String
@@ -1299,26 +1371,42 @@ private struct FeedStatusView: View {
     var isLoading: Bool = false
     var primary: (String, () -> Void)? = nil
     var secondary: (String, () -> Void)? = nil
+    /// The bundled editorial artwork, dimmed, behind the message.
+    var showsArt = false
 
     var body: some View {
         ZStack {
-            AuraBackground()
-            VStack(spacing: Space.lg) {
+            ground
+            VStack(alignment: .leading, spacing: Space.md) {
                 icon
-                VStack(spacing: Space.sm) {
-                    Text(title)
-                        .scaledFont(24, weight: .bold)
-                        .foregroundStyle(Theme.text)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(message)
-                        .scaledFont(16)
-                        .foregroundStyle(Theme.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .multilineTextAlignment(.center)
+                Text(title)
+                    .kitDisplay(34)
+                    .foregroundStyle(Theme.kitCream)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                Text(message)
+                    .kitSans(16)
+                    .foregroundStyle(Color.white.opacity(0.84))
+                    .fixedSize(horizontal: false, vertical: true)
                 buttons
             }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: 420, alignment: .leading)
             .padding(.horizontal, Space.xxl)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private var ground: some View {
+        if showsArt {
+            Theme.kitFeedGround
+                .overlay(EditorialCoverArt().accessibilityHidden(true))
+                .overlay(Theme.kitFeedGround.opacity(0.7))
+                .clipped()
+                .ignoresSafeArea()
+        } else {
+            Theme.kitFeedGround.ignoresSafeArea()
         }
     }
 
@@ -1326,16 +1414,13 @@ private struct FeedStatusView: View {
     private var icon: some View {
         if isLoading {
             ProgressView()
-                .tint(.white)
+                .tint(Theme.kitCream)
                 .controlSize(.large)
-                .frame(width: Layout.statusIcon, height: Layout.statusIcon)
-                .glassSurface(in: Circle())
+                .frame(height: Layout.statusIcon * 0.5, alignment: .leading)
         } else {
             Image(systemName: systemImage)
-                .font(.system(size: Layout.statusIcon * 0.4, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: Layout.statusIcon, height: Layout.statusIcon)
-                .glassSurface(in: Circle())
+                .font(.system(size: Layout.statusIcon * 0.42, weight: .regular))
+                .foregroundStyle(Theme.kitCream.opacity(0.85))
                 .accessibilityHidden(true)
         }
     }
@@ -1343,14 +1428,14 @@ private struct FeedStatusView: View {
     @ViewBuilder
     private var buttons: some View {
         if primary != nil || secondary != nil {
-            VStack(spacing: Space.md) {
+            VStack(alignment: .leading, spacing: Space.sm) {
                 if let primary {
                     Button(primary.0, action: primary.1)
-                        .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
+                        .buttonStyle(KitFilledButtonStyle(fill: Theme.kitCream, text: Theme.kitForest))
                 }
                 if let secondary {
                     Button(secondary.0, action: secondary.1)
-                        .buttonStyle(.okiriGlass)
+                        .buttonStyle(KitOutlineButtonStyle(tint: Theme.kitCream))
                 }
             }
             .padding(.top, Space.sm)

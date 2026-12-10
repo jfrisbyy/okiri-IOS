@@ -93,3 +93,18 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
   - News: latest 06:17.
   - French captions: still check against the backlog.
 - **F7:** no push since 02:40.
+
+## Status at 10:45 UTC, 10 Dec (check-in)
+- **main = `e0d27fa`** (deploy record only since 06:45).
+- **All work sessions are idle or done:**
+  - F7: its native-kit rounds are on main; not checked on a device.
+  - F2b: phase B landed.
+  - F6b: deploy done.
+  - F1: repolling.
+- **Waiting on the owner:**
+  - F6b has a leftover Supabase prompt (its "group D2") that it says can be denied;
+  - the Supadata plan (French caption backlog);
+  - the X API route (F10 paused);
+  - TikTok Lab yes/no;
+  - engine D1–D4;
+  - the CLI deploy of lessons, lesson_starter and pack_pregen.

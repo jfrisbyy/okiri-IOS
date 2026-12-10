@@ -508,3 +508,79 @@ Migration numbers: 0071 and 0072 were free on `main` and on every `claude/p24-*`
   checks run: deno test 939/0, `deno task check` clean, Node shim 938/0 and smoke, backend goldens 43/43, registries,
   pg-checks on local Postgres 16 (item prior, full chain, feed v2, follows, availability, first open). No Swift run.
   Nothing deployed.
+- 11 Dec 01:10 · **Item 1 (decision logging), server half, built.**
+  - **Catalogue (`events_v2.json`, both copies, and `events_v2_catalog.ts`).** New events `feed_decision` and
+    `level_belief`. `decisionId` is accepted on `feed_card_view`, `feed_card_exit`, `feed_card_action`, `word_tap`,
+    `feed_difficulty`, `subtitle_toggle` and `learning_card_answer`. The exit gains `pauses`, `deliberateReplay` and
+    `backgroundMs`; the answer gains `predicted`, `predictorVersion`, `independence`, `daysSinceLastPractice`,
+    `itemBand` and `options`; the impression's `slotType` gains `follow` and `script`. The three dropped sources
+    (official, discover, reverse) were already accepted on `main`; a test now pins them. Every addition is optional,
+    so the shipped app's events validate as before. Contract version stays 2.
+  - **The event grammar is flat, so the decision's shape differs from design §6.2 in form only:** the nested groups
+    are maps (`policy`, `item`, `terms`, `pred`, `taste`, `comprehension`, `learner`), the alternatives are three
+    parallel lists (`altItemIds`, `altValues`, `altPropensities`), and topics and band shares are lists beside the
+    `item` map. `_shared/feed_decision.ts` checks what the grammar cannot: 0 < propensity ≤ 1; the chosen card's
+    probability plus the alternatives' ≤ 1; at most five alternatives, on sampled slots only; each map's keys from a
+    fixed list (no title, text, word or lemma id has a key); a content, explore or follow slot must carry `item`,
+    `value`, `terms` and `pred`. A full decision is about 1.4 kB against the 4 kB property limit.
+  - **Serve log.** `feed` writes one `feed_serve_log` row per v2 response in the background: hints as sent (counts,
+    and topic nodes with affinities), planned and filled slots per source, the items in served order with source,
+    score and propensity, config and prior versions, the arm. About 3 kB stored per 150-item page. It holds no
+    lemma id, followed or blocked creator, excluded item, country or install id. `ENGINE_V3_CONFIG.logging.
+    serveLogEnabled` switches it off.
+  - **Migration `0071_feed_serve_log.sql`.** `feed_serve_log` (180 days), `item_feature_snapshot` (filled by
+    `enrich`: level, topics, band shares, duration bucket, the prior), `feed_training_rows` with
+    `feed_training_keys` and `feed_training_state`, an index on the decision id, two cron jobs (build 03:23 UTC,
+    purges 05:13 UTC). Additive. It needs neither 0072 nor the Kids, school or HQ ranges.
+  - **Retention and identity (D2).** Training rows are built nightly, three days after the decision, and kept 24
+    months. A row has no user id, install id, session id, request id, event id or exact time: a pseudonym, the UTC
+    day and hour, and the order of sessions and cards within the day.
+    - Signed-in learner: the pseudonym changes each calendar month and lives in `feed_training_keys`. Account
+      deletion removes the key through the existing `user_id` sweep, and the key's rows cascade.
+      `delete_user_data` and `user_data_coverage` are not redefined (Kids 0044 redefines the first; a second
+      redefinition would have dropped one of the two).
+    - Guest: the pseudonym is drawn inside the build and stored nowhere, so the row cannot be linked to an install
+      or deleted one by one. It changes each day.
+    - Anyone who deletes their data within the three days leaves no training row.
+    - Values pass an allow-list in SQL (numbers, booleans, short tokens under known keys), so no free text reaches
+      a row even from an event the function never validated.
+  - **Never Kids.** Okiri Kids has no telemetry and calls neither `events` nor `feed`. Two guards on top: `events`
+    refuses the decision log from any build whose `platform` or `appVersion` contains "kids", and the build skips
+    such rows. A test checks that no Kids module names the log's tables.
+  - **Differences from design §6.3, on purpose.** `feed_serve_log.subject` became a nullable `user_id` (a guest's
+    row has no identifier; its events carry the request id). `feed_training_rows` is a table, not a materialised
+    view (a view could neither keep rows past the raw events' 180 days nor delete one learner's rows).
+  - **Privacy policy (`docs/legal/privacy-policy.md`).** §3.4 names improving recommendations and what a "card
+    shown" event now says; §8 has the 6-month and 24-month rows; §9 says what deletion does to these records. The
+    lawyer skim should read these three places.
+  - **Tests.** Contract (§6.5): in a simulated week of 700 cards every impression has a decision with all required
+    fields and no sampled slot's probabilities sum above 1. Replay (§6.5): from the logged fields alone, an
+    inverse-propensity estimate lands within three standard errors of another policy's true completion rate, where
+    the naive logged rate is off by more than three. The serve log gives back the served page in order.
+    `run_feed_log_check.sh` (new, 61 assertions, run with and without 0072): the join with outcomes, pseudonyms,
+    the allow-list, a Kids build's event skipped, account deletion through the unchanged `delete_user_data`, the
+    lag, the 24-month purge.
+  - **A finding for whoever builds the device half (E2, F2).** With a slot policy sharp enough that the best card
+    wins nine times in ten, the log answers questions only about policies close to it. In the simulation, replaying
+    a slightly wider policy kept over half of the sampled rows' weight; replaying a clearly flatter one kept under
+    15% (a few hundred effective rows out of 6,000), because the cards it would pick were almost never shown.
+    Mixing a small uniform share over the top five into the slot policy (for example 5%, so no logged probability
+    falls under 0.01) would bound the weights. That is a device-side choice and is not made here.
+  - **Not built.** The device half (`FeedDecisionLog.swift`, the hooks in `FeedModel` and `FeedComposer`): until it
+    ships, no `feed_decision` arrives and the nightly build writes nothing. The "help improve recommendations"
+    switch (design §6.4, "the cautious form"): the policy does not promise one. Snapshots of news and discover
+    items. A decision that arrives more than three days late is not built into a row (a day is built once;
+    `build_feed_training_rows(day)` rebuilds one by hand).
+  - **Open point for the owner or the store session.** `item_feature_snapshot.quality_prior` outlives the video's
+    30-day row, as the design asks. It is a derived number (capped, relative to the channel's median), kept under
+    D3's "only a derived number is kept". If YouTube's 30-day rule is read to cover it, set the column to null for
+    video items; nothing reads it yet.
+  - **For the deploy steward.** Apply 0071 before deploying `feed` (without the table each response logs one
+    error line and is otherwise unaffected). Then deploy `events`, `feed` and `enrich`. With item 2 the full set is
+    0071, 0072, then `events`, `feed`, `enrich`, `refresh`, `ingest`, `search`.
+  - **Checks.** `deno task test` 957 passed, 0 failed. `deno task check` clean. Node shim 956 passed, 0 failed;
+    smoke passed. Backend goldens 43 of 43. Fixtures in step (`sync_feed_fixtures.py --check`), registries clean,
+    web 12/12. pg-checks on local Postgres 16: feed log (new), item prior, full chain 0002→0080 (nothing
+    uncovered), account deletion, privacy retention, measurement. No Swift was compiled or run here: the iOS
+    fixture copy changed, and the Swift tests that read it (`FeedContractTests`, `TelemetryTests`) need the Linux
+    harness.

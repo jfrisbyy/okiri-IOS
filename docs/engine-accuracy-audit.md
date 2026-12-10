@@ -233,6 +233,127 @@ The FE-1 simulator and the headless driver are strong. Some structural limits hi
 
 The EngineEval suites add these. Phase B should fold the remaining goldens from the detailed reports into them as each fix lands.
 
+## 6. Phase B: what was fixed (kept current; last update 10 Dec, batch 3)
+
+Status of every finding in §3. "Met" names the golden that is now asserted (no `withKnownIssue`). The measured scorecard after each batch is in §7.
+
+### Fixed
+
+| # | Finding | What changed | Where | Golden |
+|---|---|---|---|---|
+| 1 | Level ratchets up, never down (C4, C5) | Two parts. **The ability rule** (batch 2): what is expected of a learner depends on where θ sits against the item's band (65 % at the band centre); gain and loss are symmetric around it; a correct answer never carries θ past the centre of the item's own band; an answer counts by how independent it was of teaching. **The level belief** (batch 3): the level READ is a belief over levels, the placement test's own answer model kept running, fed only by cold answers the lessons already ask (a check-in, a blind-spot probe). One fact per skill (its latest cold answer; a miss stands for a week, because the skill is taught next); the read level moves up to band b when P(level ≥ b) reaches 80 % and down when P(level ≤ b) does, on the word of at least two skills. Graded answers that are not cold move θ inside the band read and never across its edge, so a lesson's successes on what it has just taught cannot carry the level back up (the last ratchet: traced on a learner whose θ fell on cold misses and was restored in three days by one re-taught B1 skill). | `Services/AbilityEstimate.swift`, `Services/LevelBelief.swift` (new), `AppStore.recordReview` | `L-rule-*`, `L-belief-*` and **`L-over-down-by14`** met (the real lesson loop: 13 of 16 over-placed learners read ≤ A2 by day 14; it was 1 of 8). `L-under-*` stay deferred, below. |
+| 2 | Unplaced learner reads A2 (C6) | `Tuning.defaultAbilityTheta` −0.8: an unplaced learner reads A1. (C7 is deferred, below.) | `Tuning.swift` | unit tests |
+| 3 | Placement noisy, skips failed bands, B2 certified by B1 items (C1–C3) | The level and each category's band come from a belief over levels built from every answer with the item's own guess rate; at least two correct answers at or above a band; the stop is a confidence margin (0.9), not staircase stability; the next item aims at the most open band; a missed concept counts once and is never asked again; the three "band 4" hand items (B1 concepts) are band 3, so a text placement tops out at B1 until B2 probes exist. | `Services/AssessmentService.swift` | `P-*` met |
+| 4 | Mastery counts guesses; earned inside the first sitting; held at 61 % (B2, B3, B9) | Guess-corrected evidence (a correct pick counts `L/(L+(1−L)g)`, a miss `1/(1−g)`, unbiased at the earn line); the earn line needs 8 answered observations (the engine's belief still 4); "another day" is another sitting, at least 12 h after the last proof; held mastery also slips after 10 graded answers below the engine's own belief line. One or two misses still never take it away. | `Models/Concept.swift`, `Services/MasteryRule.swift`, `AppStore` (guess rate by format) | `M-*` met |
+| 5 | Same-sitting repeats compound the interval (B1) | Growth and the difficulty step scale with how much the item had faded (0 right after the last answer, 1 at the due date); a success is always scheduled later than a miss. On-schedule reviews are unchanged. | `Models/FSRS.swift` | `R-*` met |
+| 6 | Server feed truncates news/official/discover/search/vocab (D1) | Batch 1. | backend | backend eval 33/33 |
+| 7 | Taste depends on event order (A1) | Topic deltas are written raw; the learner's usual delta per kind (watched and read impressions only) is taken off when a node is read. A fast skip is written at its own weight, not centred. | `Models/FeedTaste.swift` | unit tests; `F-taste-lift` met |
+| 8 | Taste depends on video length; idle loops count as likes (A2) | Attention is seconds watched over min(window, 30 s); passive loops no longer produce rewatch signals. | `Models/FeedItem.swift`, `FeedTaste.onExit`, `FeedModel.tasteCardLeft` | unit tests |
+| 9 | Two taps mute a domain for ever; one tap blocks a news outlet (A3, A4) | A domain is muted only while three different sub-topics of it were turned down inside 30 days, and the mute lapses with them; a news tap no longer blocks the outlet. | `Models/FeedTaste.swift` | unit tests |
+| 10–15 | Backend tier 2 (D2–D8, D10) | Batch 1. | backend | backend eval |
+| 16 | Review order; unseen items read as "reviews due" (B6, B13) | Review order: by due date as before, but practised items already due are taken lowest recall first among themselves. Scoped review puts practised items first. "Reviews due" and the reminder count only answered items; the reminder no longer drops items overdue by more than a day (B8). | `Services/ConceptSelector.swift`, `AppStore.dueNowCount`, `dueGaps` | unit tests |
+| 17 | Accent-only grammar answers book proof (B4); right-after-a-miss counts in full (B5) | An accent-only match on a grammar item books as assisted (lesson and feed). B5 was already fixed on the hub (assisted answers). | `Services/LessonSession.swift`, `FeedModel.recordTyped` | unit tests |
+| 18 | Exploration slots do not explore (A5) | A domain is an exploration target only while it is little seen and neither liked nor turned down; the slot goes to the least-seen such domain. | `Services/FeedComposer.swift`, `TasteSnapshot.swift`, `TasteContract.swift` | `F-hidden-interest` (see §7) |
+| 19 | Partial watches read negative; quick leaves invisible to the bandit (A6) | Raw neutral at 30 %; a watch under 15 % is one bandit failure. | `Models/FeedTaste.swift` | unit tests |
+| 20 | Negative tolerance ignored on the target tier (C9); elisions inflate the reading level (C14) | Fixed. | `Services/FeedScorer.swift`, `ReadingLevelEstimator.swift` | unit tests |
+| 21 | Search topics never reach the pool request (E1); typed answers ignored for recognition-only concepts (E3); two activation epochs (E5) | E1 and E3 fixed. E5 was already unified by the integrator (checked by reading: every listed event replaces the on-screen feed model). | `PoolFeedService.swift`, `Concept.swift`, `MasteryRule.swift` | unit tests |
+| 19b | "Too hard" reaches neither the struggle detector nor the flow controller (A7); news reading time counts background time (A8) | A "Too hard" (or "easier") answer on a content card is a hard moment when the card leaves, exactly as three word taps are: the flow controller eases the next cards off and the struggle detector counts it. "Fine" takes the answer back. A8 was already fixed by the feed line (the view reports the card's active time; the clock stops in the background and under a sheet). | `FeedModel.difficultyAnswered`, `contentLeft`, `tasteCardLeft` | `FeedFlowTests.tooHardEasesTheUpcomingCardsOff` |
+| — | The context tilt read a difference where there was none (found through gate G2) | The moment's tilt compared the bucket's rate with an overall rate smoothed toward one half. For a learner with one context the two are the same cards, yet someone who answers most learning cards got 5–10 % more of them everywhere. The learning share's bucket is now compared with the learner's own overall rate: one context does not change it. (The same smoothing gives each kind the learner mostly finishes a small bonus; that half is left as it was, see the code comment.) This was the one learning card too many of gate G2 (it also failed on the tree before phase B at another seed). | `Services/FeedContext.swift` | `FeedContextTests.oneContextDoesNotTiltTheLearningShare`; G2 asserted |
+| — | Impressions of official, discover and reverse items were refused by the `events` function (study, backend map) | The three sources are in the events catalogue (fixture on both sides, runtime copy). | `events_v2.json`, `_shared/events_v2_catalog.ts` | `events_v2_validation_test.ts`, `TelemetryTests.everySourceAnImpressionCanReportIsInTheContract` |
+| — | "Show again later" was stored and never read (native UI line) | The request carries the post (as the feed cache keeps a card), because the shared pool does not send a seen post again. Once a request is six hours old the post leads a tail of the feed, never the first card of a session; a post the learner has since turned down does not come back. The view already answers the request when the post is seen. | `Models/FeedSelection.swift`, `FeedModel.compose` | `FeedShowAgainTests` |
+| — | A locked feed card could change for a learner with no placement (found through C6 in batch 2, diagnosed in batch 3) | Such a learner is asked their level band early. The ask is slotted into the locked cards, which pushed the last locked card into the tail that the swipe recomposes (in the trace a speak prompt moved one card later; a prepared video could have been swapped the same way). The locked cards now grow by the asks slotted among them. | `FeedModel.recomposeTail` | `FeedRecomposeTests.lockedCardsNeverChangeAndTheTailFollowsTheSwipe` runs placed and unplaced |
+| — | Gap badge earned in one sitting (B11); vocabulary gate counts the whole straddling band (B16) | The streak's closing answer must be spaced; the straddling band is prorated. | `AppStore.recordReview`, `Services/LevelProgress.swift` | unit tests |
+
+### Deferred, with the reason
+
+| Finding | Why it is not fixed here | What it needs |
+|---|---|---|
+| **`L-under-A2-by7`, `L-under-B1-by21` (lesson loop)** | Inside Foundation nothing above A1 is ever asked of a learner placed at A1 (engine-10-1), and A1 items answered well are no evidence of a higher level. The belief has nothing to read: 0 of 8 under-placed learners move in 21 days. The over-placed learner is different: placement seeds one or two skills at the level it read, their verification check-ins are cold answers at A2 and B1, and the belief reads them (`L-over-down-by14` met). On cold answers at the level read and one band above, the belief reads the right level for at least 88 % of learners within 30 answers from one band off and within 40 from two bands off (`L-belief-*`, §7). | A **level check**: a few un-taught items a day at the level read and one band above, inside Foundation too. Only the supply of items is missing; the belief and the store's hook are in place. It reverses the earlier decision not to probe above A1 inside Foundation (engine-10-1), so it is the owner's decision (study D1). |
+| **An A1 learner's first days fall under the 85 % rule** (gate G17, three-day suite; found in batch 3) | Phase B reads the simulated A1 learner with about 250 words as A1; before, placement and the ratchet read it as A2. At A1 the comfort window is the dual-subtitle one (plateau from 80 % coverage). The coverage estimate is right (0.90 estimated, 0.90 true on its "comfortable" clips), but at 90 % coverage a long clip draws three or more word taps a third of the time, and three taps count as a hard moment whatever the clip's length. Session success over six seeds: 0.79–0.83 before phase B, 0.69–0.83 now (mean 0.77, floor 0.75); over 60 days it is 80.6 % and the gate holds. No screen draws a native-language line by default (owner rule; the English caption line is opt-in), so the dual window rests on an aid the learner does not have. Tried: the on-tap window at A1. The same learner scores 0.83 and the true beginner 0.70 (from about 0.63), but ease-off windows then run short of comfortable cards (G14 at 7–10 % against 5 %). | A decision by the feed line and the owner: which window an A1 learner gets when no native line is shown, enough material above 88 % coverage for beginners to fill it, and whether three taps on a long clip are a hard moment (a rate per length would not be). |
+| **A feed-only learner's level cannot correct itself** (60-day run, batch 3) | The belief reads cold answers, and a learner who only scrolls gives none: three of nine simulated learners were placed one band low and read the same level on day 60. (Before phase B three learners' levels drifted DOWN over the same 60 days, each away from its true level.) | The level check again (D1), as cold items in the feed's learning slots. |
+| The context tilt's kind bias with one context | The same smoothing that tilted the learning share gives each kind a learner mostly finishes a small bonus. Removing it moved the mix of kinds in the simulation with no measured gain; it is a preference for a kind and belongs in the taste model. | Taste carries kind preference first; then the tilt compares the bucket with the learner's own rate. |
+| **B7** review slots starved by never-asked items | Halving the reservation was tried and stranded never-asked items again in the 60-day run (the engine-4-1 invariant); so did ordering every overdue review ahead of them. Two review slots a lesson cannot serve both queues. | More review capacity per lesson, or an owner choice between the two invariants. |
+| **C7** a declared beginner gets a stronger vocabulary prior than a guest | Giving A1 learners in Foundation the day-one prior was tried and reverted. It under-reads them (estimated coverage 0.69 against a simulated truth of 0.81): no card read as comfortable for two days and the flow gates G14 and G17 failed (one learner's session success fell to 68 %). The A1 prior over-reads the same learner (143 cards predicted comfortable against 85 truly so). | A calibrated beginner prior between the two, fitted against the simulation's truth. |
+| **`F-dislike-abs`** (one simulated beginner) | The old suppression came from the centring artefact (A1), which pushed down every domain the learner had not liked, hidden interests included. With it gone, a beginner's skips are mostly read as "too hard" by design, so a disliked domain falls to about a third of its catalogue share, not a tenth. | A signal that separates "too hard" from "not for me" for beginners. |
+| **`F-taste-rising`** | Two simulated viewers' top nodes are never or barely in the pool they are served in a week; not a ranking effect. | Pool supply by node (server side). |
+| C8 on-device coverage drops out-of-lexicon tokens | The wire `lex` carries no out-of-lexicon count; needs a wire field. | Backend + wire change. |
+| B10, B14, C13, tier 3 | Low or latent. | Backlog. |
+| Signals dropped after an involuntary sign-out (found while checking E5) | The feed model compares a nil account with the store's kept account id. Possibly intended caution. | Sessions 1/2 to decide. |
+
+## 7. Measured after batch 3 (10 Dec, Linux harness)
+
+### The evaluation suites on the real engine
+
+**52 of 58 goldens met** (33 of 46 on `main` at the audit, §2; 45 of 50 at the batch 2 checkpoint as the study measured it; eight `L-belief-*` goldens are new). Placement, review and mastery: every golden met. Level and feed:
+
+| Area | ID | Result | Value | Golden | What |
+|---|---|---|---|---|---|
+| level | L-over-down-by14 | PASS | 0.8125 | >= 0.8 | true A1 placed B1 reads ≤ A2 by day 14 |
+| level | L-rule-over-down-60 | PASS | 1.0000 | >= 0.8 | true A1 read as B1 reads ≤ A2 within 60 cold answers at the level read |
+| level | L-rule-under-up-160 | PASS | 0.9750 | >= 0.8 | true B1 read as A1 reads B1 within 160 cold answers, one in four a band above |
+| level | L-rule-steady-600 | PASS | 1.0000 | >= 0.9 | true A2 still reads A2 after 600 cold answers, one in four a band above |
+| level | L-rule-no-inflation | PASS | 1.0000 | >= 1 | true A2 on A2 items only never reads above A2 in 600 answers |
+| level | L-belief-over-down-8 | PASS | 0.9150 | >= 0.8 | true A1 read as B1 reads ≤ A2 within 8 cold answers on different skills |
+| level | L-belief-over-A1-40 | PASS | 0.9850 | >= 0.8 | true A1 read as B1 reads A1 within 40 |
+| level | L-belief-under-up-8 | PASS | 0.9450 | >= 0.8 | true B1 read as A1 reads ≥ A2 within 8 cold answers on different skills |
+| level | L-belief-under-B1-40 | PASS | 0.8850 | >= 0.8 | true B1 read as A1 reads B1 within 40 |
+| level | L-belief-over1-30 | PASS | 0.9550 | >= 0.8 | true A2 read as B1 reads A2 within 30 |
+| level | L-belief-under1-30 | PASS | 0.8800 | >= 0.8 | true A2 read as A1 reads A2 within 30 |
+| level | L-belief-steady-end | PASS | 0.9950 | >= 0.9 | true A2 read as A2 still reads A2 after 120 cold answers in 120 days |
+| level | L-belief-steady-calm | PASS | 0.9850 | >= 0.9 | the same learner's level changed at most twice |
+| level | L-under-A2-by7 | **FAIL** | 0.0000 | >= 0.8 | true B1 who declared beginner reads ≥ A2 by day 7 |
+| level | L-under-B1-by21 | **FAIL** | 0.0000 | >= 0.8 | true B1 who declared beginner reads B1 by day 21 |
+| level | L-steady-changes | PASS | 1.0000 | <= 2 | most band changes in 30 days for a correctly placed A2 learner |
+| level | L-steady-end | PASS | 1.0000 | >= 1 | ends within one band of A2 |
+| feed | F-taste-lift | PASS | 2.4934 | >= 2 | mean lift of true top-3 nodes, days 3+, over catalogue share |
+| feed | F-taste-rising | **FAIL** | 0.6667 | >= 1 | share of viewers whose top-3 share rose from day 0 to days 3+ |
+| feed | F-dislike-ratio | **FAIL** | 0.3428 | <= 0.34 | disliked-domain share days 2+ over its catalogue share |
+| feed | F-dislike-abs | **FAIL** | 0.0674 | <= 0.03 | worst disliked-domain share of content days 2+ |
+| feed | F-not-interested-node | PASS | 0.0061 | <= 0.05 | worst share of later content from a node the viewer marked not interested |
+| feed | F-not-interested-creator | PASS | 0.0000 | <= 0 | same-creator cards later in the session after not interested |
+| feed | F-repeats | PASS | 0.0000 | <= 0 | content items shown twice in the week (not liked or saved) |
+| feed | F-incomprehensible | PASS | 0.0072 | <= 0.05 | worst share of content truly incomprehensible to the viewer |
+| feed | F-hidden-interest | **FAIL** | 0.1667 | >= 0.5 | share of viewers whose hidden interest is shown above its catalogue share, days 3+ |
+
+- The six misses: the two under-placed goldens (they need the level check, §6) and four feed goldens. The feed goldens read ONE seed of six viewers; the study put the standard error of `F-taste-lift` at about 0.8 on that reading, and `F-dislike-ratio` misses its bar here by 0.003. Read them over three seeds before acting on any of them.
+- The level belief on cold answers, each on a different skill, alternating the band read and one above (200 learners per row; share reading the right level):
+
+| Cold answers | true A1 read as B1 | true B1 read as A1 | true A2 read as B1 | true A2 read as A1 |
+|---|---|---|---|---|
+| 10 | 0.41 | 0.55 | 0.81 | 0.82 |
+| 20 | 0.84 | 0.66 | 0.90 | 0.82 |
+| 30 | 0.97 | 0.84 | 0.96 | 0.88 |
+| 40 | 0.99 | 0.89 | 0.97 | 0.95 |
+| 60 | 1.00 | 0.99 | 1.00 | 1.00 |
+
+  A steady A2 learner over 120 cold answers in 120 days: reads A2 at the end in 99.5 % of runs, at most two level changes in 98.5 %, 0.7 changes on average.
+- On the real lesson loop the over-placed learner (true A1 placed B1) reads at most A2 by day 14 in 13 of 16 runs. Its only cold answers above A1 are the check-ins on the one or two skills placement seeded at A2 and B1.
+
+### The feed gates (FE-1 simulation)
+
+Three trees: **before** = `claude/p24-integrate` (no phase B on the device), **batch 2** = the checkpoint this session started from, **now** = this branch.
+
+| Gate | What was reported | What it is |
+|---|---|---|
+| G2 learning share | failed by 0.001 at batch 2 | A tilt artefact, not phase B: the tree before fails it at seed 3 (0.056) and over 60 days (0.07). Fixed; ten seeds now 0.03–0.04, 60 days 0.04. Asserted. |
+| G9 taste recall | 10.1 % at batch 2 against 12.6 % before | Two draws of one noisy reading (one session per learner). Ten seeds before: 8.7 % (5.6–12.6). This branch: 7.2 % over ten seeds of one build, 8.9 % over six of the next. Bar 10.4 %. Over 60 days: 11.6 % before, 10.6 % now. The three-day suite reports it; the 60-day suite asserts it. |
+| G17 session success | passed at batch 2 (77.3 % for learner 8, floor 75 %) | A real effect of honest levels, see §6. Learner 8 over six seeds: 0.79–0.83 before, 0.73–0.86 at batch 2, 0.69–0.83 now. Over 60 days: 81.3 % before, 80.6 % now. Pending in the three-day suite with a wide guard (G17a) asserted; asserted over 60 days. |
+| Beginner trace pins | three numbers moved | A recorded trace of one seed; re-recorded. The day-one prediction counts did not move. |
+
+The 60-day suite (`--filter FeedSimulationLong`, about 45 minutes here) on the two ends:
+
+| Gate | Before phase B | Now |
+|---|---|---|
+| G2 learning share | **fails** (0.07) | passes (0.04) |
+| G9 recall from session 3 | 11.6 % | 10.6 % (bar 10.4 %) |
+| G14 ease-off windows above comfort | **fails** (7.0 %) | **fails** (5.7 %; bar 5 %) |
+| G11b profile completeness by day 7 | **fails** (9 of 18 runs) | **fails** (9 of 18 runs) |
+| G17 placed learners | 81.3–93.8 % | 80.6–91.5 % |
+| G17b true beginner | 77.8 % | 76.8 % |
+| Levels, first session → last | three learners drift down a band, each away from its true level | no learner moves; three stay one band low (no cold answers in a feed-only run) |
+
+G11b and G14 fail on both trees: they are not phase B's, and nobody has been running this suite.
+
 ## 5. Phase B plan (after "R6 landed")
 
 Phase B runs on the integrated main, each fix with its golden turned from known-issue to asserted:

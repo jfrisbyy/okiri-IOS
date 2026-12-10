@@ -661,8 +661,11 @@ extension AppStore {
             countryCode: Locale.current.region?.identifier,
             seed: PoolFeedRequests.seed(from: requestId),
             newsPrefs: newsPreferences.preferences(language: language.code),   // FE-14
-            // The legacy search history has no account or target identity.
-            searchTopics: []
+            // Engine audit E1: the search → pool route (FE-16). The scoped history is
+            // written by Smart Search for this account and target; nothing read it, so the
+            // request always sent `[]` and the server's `search` source stayed off.
+            searchTopics: SearchHistoryStore().activeTopicIds(
+                for: SearchHistoryScope(accountID: lastSignedInUserId, languageCode: language.code), now: now)
         )
     }
 }

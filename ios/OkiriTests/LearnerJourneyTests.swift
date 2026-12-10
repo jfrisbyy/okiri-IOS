@@ -25,7 +25,7 @@ struct LearnerJourneyTests {
         for id in [grammar, recognition] {
             let index = try #require(store.concepts.firstIndex { $0.id == id })
             store.concepts[index].alpha = 10
-            store.concepts[index].observationCount = 9
+            store.concepts[index].observationCount = Tuning.masteryEarnMinObservations
         }
         #expect(store.concept(recognition)?.productive == false)
     }

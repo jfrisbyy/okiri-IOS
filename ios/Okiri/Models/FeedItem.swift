@@ -618,6 +618,17 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
         guard let length = playWindow?.duration, length > 0 else { return 0 }
         return min(1, max(0, seconds / length))
     }
+
+    /// How much ATTENTION a watch showed, 0…1, for taste (engine audit A2): the
+    /// seconds watched against the window or `Tuning.tasteAttentionFullSeconds`,
+    /// whichever is shorter. The watched fraction of the whole window made the length
+    /// of a video decide taste: the same 35 seconds read as a completion of a 15-second
+    /// Short and as a near-skip of a 3-minute one.
+    func attentionFraction(seconds: Double) -> Double {
+        guard let length = playWindow?.duration, length > 0 else { return 0 }
+        let full = min(length, max(1, Tuning.tasteAttentionFullSeconds))
+        return min(1, max(0, seconds / full))
+    }
 }
 
 // MARK: - Language

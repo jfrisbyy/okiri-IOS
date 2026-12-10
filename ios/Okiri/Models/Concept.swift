@@ -140,31 +140,60 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
     }
 
     /// The estimate stands at or above the rule's earn line (`Tuning.masteryEarnThreshold`)
-    /// on enough answered evidence (`Tuning.minObservations`).
+    /// on enough answered evidence (`Tuning.masteryEarnMinObservations`: more than the
+    /// engine's own belief asks for, because what is earned here is shown to the learner
+    /// and counts toward the level for good; engine audit B2).
     var meetsEarnLine: Bool {
-        mastery >= Tuning.masteryEarnThreshold && testedObservations >= Tuning.minObservations
+        mastery >= Tuning.masteryEarnThreshold && testedObservations >= Tuning.masteryEarnMinObservations
     }
 
     /// Apply one observation to this record's estimate, proof and check-in state.
     /// The caller selects the authorized record and supplies the observation's original day.
+    ///
+    /// `guessRate` (engine audit B2): the chance of answering right WITHOUT knowing, so
+    /// the estimate tracks P(knows) rather than P(answers right). A correct answer on an
+    /// item that can be guessed counts for the share of it that knowledge explains,
+    /// `L / (L + (1 − L)·g)`, read at the earn line L (`Tuning.masteryEarnThreshold`),
+    /// and a miss, which is rarer than not knowing, counts `1 / (1 − g)`. With both, a
+    /// learner who truly knows the earn line's share of a concept settles exactly ON the
+    /// line whatever the format mix: the estimate is unbiased where the decision is made.
+    /// Nil reads the rate off the evidence: an answer that shows recognition only was
+    /// picked among options (`Tuning.masteryRecognitionGuessRate`); anything produced,
+    /// and untested evidence, has no guess floor. A caller that knows the option count
+    /// passes the exact rate.
     mutating func applyMasteryAnswer(correct: Bool, weight: Double, isCheckIn: Bool,
                                      untested: Bool, evidence: Set<MasteryEvidenceKind>,
-                                     at now: Date, dayKey: String) {
+                                     at now: Date, dayKey: String, guessRate: Double? = nil) {
         guard weight.isFinite, weight > 0 else { return }
         let wasMastered = state == .mastered
         let wasProvenMastered = isProvenMastered
+        let guess = untested ? 0 : Tuning.masteryGuessRate(guessRate, evidence: evidence)
+        let line = Tuning.masteryEarnThreshold
         let lambda = Tuning.evidenceRecency
         alpha = 1 + (alpha - 1) * lambda
         beta = 1 + (beta - 1) * lambda
-        let applied = (isCheckIn && !correct) ? weight * Tuning.checkInMissWeight : weight
-        if correct { alpha += applied } else { beta += applied }
+        if correct {
+            alpha += weight * line / (line + (1 - line) * guess)
+        } else {
+            // A check-in miss already counts `checkInMissWeight`; the two do not compound.
+            beta += weight * max(1 / (1 - guess), isCheckIn ? Tuning.checkInMissWeight : 1)
+        }
         observationCount += weight
         if untested { inferredObservations += weight }
         lastTestedAt = max(lastTestedAt ?? now, now)
-        let proofKinds = productive ? evidence : evidence.intersection([.recognition])
+        // A recognition-only concept is proven by recognising it, and PRODUCING a form is
+        // at least recognising it: a correct typed answer books recognition there. It
+        // used to book nothing, so such a concept answered by typing on its second day
+        // stayed unproven until a multiple-choice item happened along (engine audit E3).
+        let proofKinds: Set<MasteryEvidenceKind> = productive ? evidence : (evidence.isEmpty ? [] : [.recognition])
         if correct && !untested && !proofKinds.isEmpty && !dayKey.isEmpty {
-            proof.record(proofKinds, dayKey: dayKey)
-            lastQualifyingEvidenceAt = max(lastQualifyingEvidenceAt ?? now, now)
+            // Engine audit B9: "another day" means another SITTING. A correct answer on a
+            // new calendar day that lands within `Tuning.masteryProofMinSpacing` of the
+            // last proof (23:55, then 00:05) is the same sitting: the kinds it shows are
+            // booked on that earlier day, and no new day is counted.
+            let sitting = proof.sittingDay(for: dayKey, at: now, lastProofAt: lastQualifyingEvidenceAt)
+            proof.record(proofKinds, dayKey: sitting)
+            if sitting == dayKey { lastQualifyingEvidenceAt = max(lastQualifyingEvidenceAt ?? now, now) }
         }
         // Wave 2 hysteresis: mastery the rule counted is held until it really slips.
         settleMasteryHold(wasMastered: wasProvenMastered, graded: !untested, now: now)
@@ -232,9 +261,14 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
     /// (a model's opinion moves the estimate but never counts toward slipping).
     ///  • A provisional seed holds nothing: the rule never counts a placement guess.
     ///  • At the earn line: held (count 0) once the proof is complete.
-    ///  • Below it: a held concept counts the answer, and slips only when the estimate
+    ///  • Below it: a held concept counts the answer, and slips when the estimate
     ///    is under `Tuning.masterySlipThreshold` after `Tuning.masterySlipMinAnswers`;
     ///    the slip is stamped (`slippedAt`) for the "Needs a refresh" card.
+    ///  • Engine audit B3: the hold is not for ever. A concept the engine itself has
+    ///    stopped believing in (estimate under `Tuning.masteryThreshold`) for
+    ///    `Tuning.masteryHoldPatienceAnswers` graded answers slips too: before,
+    ///    "Mastered" stood for months at 61 % accuracy while the selector was
+    ///    re-teaching the concept as lapsed. One or two misses still never take it away.
     mutating func settleMasteryHold(wasMastered: Bool, graded: Bool, now: Date) {
         if isProvisional {
             holdsMastery = false
@@ -253,7 +287,8 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
             return
         }
         let answers = answersSinceEarnLine + (graded ? 1 : 0)
-        let slips = mastery < Tuning.masterySlipThreshold && answers >= Tuning.masterySlipMinAnswers
+        let slips = (mastery < Tuning.masterySlipThreshold && answers >= Tuning.masterySlipMinAnswers)
+            || (mastery < Tuning.masteryThreshold && answers >= Tuning.masteryHoldPatienceAnswers)
         holdsMastery = !slips
         answersSinceEarnLine = slips ? 0 : answers
         if slips { slippedAt = now }

@@ -80,6 +80,8 @@ final class FeedModel {
     @ObservationIgnored private let cacheOwnerID: String
     private(set) var playbackGeneration = UUID()
     @ObservationIgnored private var pendingReturn: FeedScopedReturn?
+    /// Content cards the learner called "Too hard" (or asked for easier) and has not left yet.
+    @ObservationIgnored private var saidTooHard: Set<String> = []
     @ObservationIgnored private var consumedReturnIDs: Set<UUID> = []
     @ObservationIgnored private var returnImpression = FeedImpressionTracker()
     @ObservationIgnored private var returnFrame: (itemID: String, playback: FeedReturnPlaybackTarget, presentedAt: Date)?
@@ -829,6 +831,19 @@ final class FeedModel {
                 returned = trial
             }
         }
+        // "Show again later" (engine phase B): a post asked for long enough ago leads a tail the
+        // same way, once the feed has shown something else first. Its request is answered by the
+        // view when the post is seen (`FeedView.acknowledgeShowAgain`).
+        if returned == nil, maxContent > 0, readsActiveLearningTarget,
+           let candidate = showAgainCandidate(offered: offered, eligible: eligible, now: now) {
+            var attempt = ranker
+            let trial = rankedPage(using: &attempt, candidates: [candidate], shown: items,
+                                   cadence: cadence, limit: 1, afterContent: afterContent)
+            if trial.items.contains(where: { $0.id == candidate.id }) {
+                ranker = attempt
+                returned = trial
+            }
+        }
         let prefix = returned?.items ?? []
         let composition = rankedPage(using: &ranker, candidates: offered, shown: items + prefix,
                                      cadence: returned?.cadence ?? cadence, limit: maxContent - (returned == nil ? 0 : 1),
@@ -841,6 +856,23 @@ final class FeedModel {
         let used = Set(composed.map { $0.id })
         pool.removeAll { used.contains($0.id) }
         microPool.removeAll { used.contains($0.id) }
+    }
+
+    /// The post of the oldest "Show again later" request that is due and can be shown now:
+    /// from the pool when the pool sent it again, else from the request's own copy. Nothing
+    /// while the feed has shown no content yet (a session never opens on it), for a post
+    /// already in this feed, or for one the learner's selection or taste no longer allows.
+    private func showAgainCandidate(offered: [FeedItem], eligible: (FeedItem) -> Bool, now: Date) -> FeedItem? {
+        guard let scope, isCurrentActivation, items.contains(where: { $0.kind.isContent }) else { return nil }
+        // The requests are where the view wrote them: the store's own defaults domain.
+        for request in scope.showAgainRequests(defaults: store.feedCache.defaults ?? .standard) where request.isDue(now: now) {
+            guard !items.contains(where: { $0.id == request.itemID }) else { continue }
+            let pooled = offered.first { $0.id == request.itemID && (request.window == nil || $0.playWindow == request.window) }
+            guard let candidate = pooled ?? request.card?.item, candidate.id == request.itemID,
+                  eligible(candidate), taste.allows(candidate), preparation[candidate.id] != .unavailable else { continue }
+            return candidate
+        }
+        return nil
     }
 
     /// A learner who explicitly chooses practice can scroll practice without
@@ -1093,7 +1125,7 @@ final class FeedModel {
         let zone = zones.zone(for: item)
         let fastSkip = signal == .skippedFast
         let watched: Double? = item.kind.isVideo ? watchedSeconds.map { item.watchedFraction(seconds: $0) } : nil
-        let hard = (tapsOnCard[item.id] ?? 0) >= Tuning.feedFlowHardWordTaps
+        let hard = (tapsOnCard[item.id] ?? 0) >= Tuning.feedFlowHardWordTaps || saidTooHard.remove(item.id) != nil
         let outcome = FeedFlowOutcome.content(zone: zone, fastSkip: fastSkip, hard: hard, watchedFraction: watched)
         // The check (if any) goes in first, as the very next card; the flow then
         // adjusts the tail after it.
@@ -1612,6 +1644,7 @@ final class FeedModel {
         guard let appeared = appearedAt.removeValue(forKey: item.id) else { return }
         defer {
             videoExposureNeedsImpression.remove(item.id)
+            saidTooHard.remove(item.id)
             if returnFrame?.itemID == item.id { returnFrame = nil }
         }
         guard awaitingFirstFrame.remove(item.id) == nil else { return }
@@ -1836,9 +1869,15 @@ final class FeedModel {
         emit(TelemetryEvents.difficulty(answer: answer.rawValue, itemId: item.id), now: now)
         // FE-9: τ moves; taste does not (a hard card is not a disliked one).
         switch answer {
-        case .tooHard, .easier: record(.tooHard, for: item, now: now)
-        case .tooEasy: record(.tooEasy, for: item, now: now)
-        case .fine: break
+        case .tooHard, .easier:
+            record(.tooHard, for: item, now: now)
+            // Engine audit A7: the answer is also a hard moment for the flow controller and
+            // the struggle detector, read when the card leaves (as three word taps are).
+            if acceptsResults, item.kind.isContent { saidTooHard.insert(item.id) }
+        case .tooEasy:
+            record(.tooEasy, for: item, now: now)
+            saidTooHard.remove(item.id)
+        case .fine: saidTooHard.remove(item.id)
         }
     }
 
@@ -1962,11 +2001,12 @@ final class FeedModel {
     /// A content card left: replays (the window looping or caption lines gone back
     /// to), heavy word taps (τ, never taste), and the session's detectors.
     private func tasteCardLeft(_ item: FeedItem, signal: FeedSignal?, watchedSeconds: Double?, now: Date) {
-        var loops = lineReplays.removeValue(forKey: item.id) ?? 0
-        if item.kind.isVideo, let length = item.playWindow?.duration, length > 0, let watchedSeconds,
-           watchedSeconds.isFinite, signal != .skippedFast {
-            loops += max(0, Int((watchedSeconds / length) - Tuning.tasteRewatchCountsFrom))
-        }
+        // Engine audit A2: only replays the learner ASKED for count (a caption line gone
+        // back to). The window looping by itself used to count too, each loop worth a
+        // like: a 15-second Short left playing while its subtitles were read scored
+        // more than a like plus a save, and the length of a video decided taste. A
+        // card watched to the end already books its completion on exit.
+        let loops = lineReplays.removeValue(forKey: item.id) ?? 0
         if loops > 0 { record(.rewatched(loops: loops), for: item, now: now) }
         let fit = TasteFitClass(zone: zones.zone(for: item))
         let taps = tapsOnCard[item.id] ?? 0
@@ -1981,6 +2021,7 @@ final class FeedModel {
             persist()
         }
         let tooHard = (signal == .skippedFast && fit.isBelowWindow) || taps >= Tuning.feedFlowHardWordTaps
+            || saidTooHard.contains(item.id)
         tasteSession.contentCardLeft(FeedSessionOutcome(fastSkip: signal == .skippedFast, tooHard: tooHard), now: now)
     }
 
@@ -2050,7 +2091,12 @@ final class FeedModel {
     private func recordTyped(_ verdict: AnswerVerdict, prompt: FeedTypedPrompt, gap: GapItem, text: String, now: Date) {
         let format = prompt.kind.answerFormat
         if verdict.isNearMiss {
-            store.recordGradedAnswer(gapId: gap.id, grade: .hard, format: format, isCheckIn: false, now: now)
+            // Engine audit B4: an accent-only slip on a grammar item ("parle" for
+            // "parlé") is not independent proof of the form; it books as assisted.
+            var accentOnGrammar = false
+            if case .closeAccents = verdict { accentOnGrammar = gap.category == .grammar }
+            store.recordGradedAnswer(gapId: gap.id, grade: .hard, format: format, isCheckIn: false, now: now,
+                                     firstTry: !accentOnGrammar)
         } else {
             store.recordAnswer(gapId: gap.id, correct: verdict.countsAsCorrect, format: format,
                                firstTry: true, isCheckIn: false, now: now)
@@ -2400,7 +2446,12 @@ extension FeedModel {
         swipesSinceInputs += 1
         // Everything after the locked cards is recomposed; a tail the flow controller (or a
         // prune) left short is filled back up to `feedRecomposeMinContent` content cards.
-        let start = min(items.count, max(lastShownIndex + 1, max(leftIndex, currentIndex) + 1 + max(0, Tuning.feedLockedAhead)))
+        var start = min(items.count, max(lastShownIndex + 1, max(leftIndex, currentIndex) + 1 + max(0, Tuning.feedLockedAhead)))
+        // A profiling ask slotted into the locked cards (FE-23) is an extra card there: the
+        // locked card it pushed along stays locked instead of falling into the recomposed
+        // tail (it happened to learners with no placement, who get the level-band ask early).
+        let lockedFrom = min(start, max(lastShownIndex + 1, max(leftIndex, currentIndex) + 1))
+        start = min(items.count, start + items[lockedFrom..<start].filter(ProfilingCards.isAskCard).count)
         let started = ContinuousClock.now
         let tail = Array(items[start...])
         let removedContent = tail.filter { $0.kind.isContent }.count

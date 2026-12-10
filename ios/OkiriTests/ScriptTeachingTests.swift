@@ -193,7 +193,9 @@ struct ScriptTeachingTests {
         progress.recordEncounteredWords(ScriptTeachingFixture.encounteredWords(for: "ru"))
         let items = engine.pack.items.filter { $0.kind.isRecognition || $0.kind == .typed }
 
-        for offset in 0..<3 {
+        // The rule's earn line asks for `Tuning.masteryEarnMinObservations` of answered weight, and
+        // the Russian pack has concepts with a single graded item: one sitting a day for that many days.
+        for offset in 0..<Int(Tuning.masteryEarnMinObservations) {
             let time = dayZero.addingTimeInterval(Double(offset) * day)
             for item in items {
                 let attempt = try #require(engine.open(item, now: time))

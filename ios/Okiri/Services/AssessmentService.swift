@@ -308,7 +308,12 @@ nonisolated struct PlacementEngine {
         // clear the band — so a learner who knows A1 vocabulary read as a true
         // beginner in 3 of 24 runs. A true beginner still stops early: a category
         // that bottoms out is no longer unread, and `maxItems` bounds the rest.
-        if asked.count >= minItems && hasStabilized() && !isMidProbe && !hasUnreadCategory { return nil }
+        // Engine audit C2: the stop is a CONFIDENCE margin, not staircase stability.
+        // "The last four concepts sat within one band" stopped a B1 learner who had
+        // slipped twice on A2 items before a single B1 item was shown (half of the
+        // under-placed runs); now the test goes on until one level holds
+        // `Tuning.placementStopConfidence` of the belief, or the item budget ends.
+        if asked.count >= minItems && isConfident && !isMidProbe && !hasUnreadCategory { return nil }
 
         // Pick an unused item closest to the current band, alternating category
         // so we gather evidence on both vocab and grammar. Among equally good
@@ -341,7 +346,11 @@ nonisolated struct PlacementEngine {
             guard let cid = q.conceptId else { return true }
             return !missedConcepts.contains(cid) && askedCount(for: cid) < probesPerConcept
         }
-        let candidates = open.isEmpty ? pool : open
+        // Nothing left but concepts already missed or fully probed: asking them again
+        // says nothing new about the level (`levelBelief` counts a missed concept once),
+        // so the test ends here.
+        guard !open.isEmpty else { return nil }
+        let candidates = open
 
         let preferredCategory: GapCategory? = {
             let vocabAsked = asked.filter { $0.category == .vocabulary }.count
@@ -355,10 +364,25 @@ nonisolated struct PlacementEngine {
             if let c = preferredCategory, let m = atBand.filter({ $0.category == c }).randomElement(using: &random) { return m }
             return atBand.randomElement(using: &random)
         }
-        // Search outward from the target band.
+        // Search outward from the most informative band: the level boundary the
+        // answers so far leave most open (engine audit C2). Before any answer that is
+        // the start band. The staircase position (`currentBand`) is still kept by
+        // `record`, but it steps down on one miss and up only after three clean items,
+        // so asking AT it settled a band low and noise dragged it lower.
+        // A category that has missed something and cleared nothing is asked at the
+        // bottom band: aimed at the overall boundary, an A1 learner's vocabulary was
+        // only ever asked a band up, and read as zero in a third of the runs.
+        let target: Int
+        if asked.isEmpty {
+            target = band
+        } else if let c = preferredCategory, missed.contains(where: { $0.category == c }), clearedBand(for: c) == 0 {
+            target = minBand
+        } else {
+            target = mostOpenBand
+        }
         for delta in 0...maxBand {
-            if let m = pick(in: band + delta) { return m.presented(using: &random) }
-            if delta > 0, let m = pick(in: band - delta) { return m.presented(using: &random) }
+            if let m = pick(in: target + delta) { return m.presented(using: &random) }
+            if delta > 0, let m = pick(in: target - delta) { return m.presented(using: &random) }
         }
         return candidates.randomElement(using: &random)?.presented(using: &random)
     }
@@ -395,28 +419,84 @@ nonisolated struct PlacementEngine {
     /// Route straight to full Foundation.
     mutating func declareBeginner() { declaredBeginner = true }
 
-    /// Bands of the last `n` DISTINCT concepts asked (most recent first). Repeats
-    /// of one concept are one entry, so probing a concept three times never
-    /// counts as three stable readings.
-    private func recentConceptBands(_ n: Int) -> [Int] {
-        var seen = Set<String>()
-        var bands: [Int] = []
-        for q in asked.reversed() {
-            let key = q.conceptId ?? q.id.uuidString
-            guard !seen.contains(key) else { continue }
-            seen.insert(key)
-            bands.append(q.band)
-            if bands.count == n { break }
+    // MARK: The level the answers support (engine audit C1–C3)
+
+    /// The highest band the bank can tell apart: levels above its top item are one level
+    /// to this test (a bank that stops at band 3 can never separate B1 from B2, and
+    /// waiting for it to meant no strong learner ever reached the stop confidence).
+    private var topBand: Int { min(maxBand, max(minBand, bank.map { $0.band }.max() ?? maxBand)) }
+
+    /// P(level = L | answers) for L in 0…`maxBand` (0: below A1), over every answer or
+    /// one category's. The model of one answer: a learner knows an item at or below
+    /// their level with `Tuning.placementKnownRate`, one band above with
+    /// `placementNextBandRate`, further up with `placementFarBandRate`, and otherwise
+    /// guesses among the item's options. Every answer counts, a miss as much as a hit
+    /// and with the item's own guess rate, where the old rule read each band alone
+    /// against a 50 % line and skipped a band it had asked and seen fail: a guessing
+    /// beginner cleared A2 in 9 % of runs, in most of them having MISSED the one A1
+    /// item asked.
+    private func levelBelief(category: GapCategory? = nil) -> [Double] {
+        var weight = [Double](repeating: 1, count: maxBand + 1)
+        let missedIds = Set(missed.map { $0.id })
+        var missedConcepts = Set<String>()
+        for q in asked where category == nil || q.category == category {
+            let guess = 1 / Double(max(2, q.options.count))
+            let wasRight = !missedIds.contains(q.id)
+            // A concept already missed tells nothing new when a bank with nothing else
+            // left asks it again: its items are one fact, not three.
+            if let cid = q.conceptId {
+                if missedConcepts.contains(cid) { continue }
+                if !wasRight { missedConcepts.insert(cid) }
+            }
+            for level in 0...maxBand {
+                let known = q.band <= level ? Tuning.placementKnownRate
+                    : q.band == level + 1 ? Tuning.placementNextBandRate : Tuning.placementFarBandRate
+                let p = known + (1 - known) * guess
+                weight[level] *= wasRight ? p : 1 - p
+            }
         }
-        return bands
+        let total = weight.reduce(0, +)
+        guard total > 0, total.isFinite else { return weight.map { _ in 1 / Double(weight.count) } }
+        return weight.map { $0 / total }
     }
 
-    /// Stable once the staircase is bouncing within one band of itself across the
-    /// last four DISTINCT concepts.
-    private func hasStabilized() -> Bool {
-        let bands = recentConceptBands(4)
-        guard bands.count >= 4, let lo = bands.min(), let hi = bands.max() else { return false }
-        return hi - lo <= 1
+    /// The highest band b whose every band up to it is supported: P(level ≥ b) is at
+    /// least `confidence`, AND at least `Tuning.placementThinBandMinItems` correct
+    /// answers were given at b or above (one lucky answer, or none, clears nothing).
+    private func supportedBand(category: GapCategory?, confidence: Double) -> Int {
+        let belief = levelBelief(category: category)
+        let missedIds = Set(missed.map { $0.id })
+        var best = 0
+        for b in stride(from: topBand, through: minBand, by: -1) {
+            let hits = asked.filter { (category == nil || $0.category == category) && $0.band >= b && !missedIds.contains($0.id) }.count
+            guard hits >= Tuning.placementThinBandMinItems else { continue }
+            if (minBand...b).allSatisfy({ belief[$0...].reduce(0, +) >= confidence }) { best = b; break }
+        }
+        return best
+    }
+
+    /// The level every answer together supports: what the learner is placed at.
+    private var overallBand: Int { supportedBand(category: nil, confidence: Tuning.placementLevelConfidence) }
+
+    /// One level holds enough of the belief to stop asking.
+    private var isConfident: Bool {
+        let belief = levelBelief()
+        let top = topBand
+        // Every level the bank cannot tell apart from its top band counts as that band.
+        let merged = Array(belief[..<top]) + [belief[top...].reduce(0, +)]
+        return (merged.max() ?? 0) >= Tuning.placementStopConfidence
+    }
+
+    /// The band whose "at or above it?" question is most open: P(level ≥ b) nearest
+    /// one half (the lower band on a tie).
+    private var mostOpenBand: Int {
+        let belief = levelBelief()
+        var best = minBand, bestGap = Double.infinity
+        for b in minBand...topBand {
+            let gap = abs(belief[b...].reduce(0, +) - 0.5)
+            if gap < bestGap - 1e-12 { best = b; bestGap = gap }
+        }
+        return best
     }
 
     /// `items` is the Foundation content lookup used to seed a real headword for a
@@ -438,9 +518,12 @@ nonisolated struct PlacementEngine {
         }
         let vocab = clearedBand(for: .vocabulary)
         let grammar = clearedBand(for: .grammar)
-        let topBand = max(vocab, grammar)
-        let beginner = topBand == 0
-        let level = beginner ? .A1 : AssessmentService.level(forBand: topBand)
+        // A true beginner cleared nothing in either category. The LEVEL is read from
+        // every answer together (engine audit C2): the higher of two category bands,
+        // each cleared on three items, gave an A1 learner two chances to guess into A2.
+        let beginner = max(vocab, grammar) == 0
+        let levelBand = overallBand
+        let level = beginner || levelBand == 0 ? .A1 : AssessmentService.level(forBand: levelBand)
 
         let missedConcepts = missedConceptIds
         let fullyProbed = fullyProbedConceptIds
@@ -516,51 +599,11 @@ nonisolated struct PlacementEngine {
         }.sorted()
     }
 
-    /// Highest band b such that every tested band ≤ b was answered ≥50% correctly.
-    /// A band with fewer than `probesPerConcept` items asked is inconclusive on its
-    /// own (one lucky answer is not a cleared band) — unless a concept of this
-    /// category was fully probed clean at or above it: three clean items on one
-    /// concept are a trusted read of that concept's band even when its items were
-    /// spread over two bands (a band-2 hand item plus two band-1 content probes),
-    /// so a learner who demonstrably knows a concept never reads as a true beginner.
-    /// How many items the BANK holds at a category/band — the ceiling on how much
-    /// evidence the staircase could ever gather there.
-    private func bankSupply(category: GapCategory, band: Int) -> Int {
-        bank.filter { $0.category == category && $0.band == band }.count
-    }
-
+    /// The band a category has cleared: the highest band its own answers support with
+    /// `Tuning.placementCategoryConfidence` (`supportedBand`). It decides what is seeded
+    /// and whether the learner is a true beginner.
     private func clearedBand(for category: GapCategory) -> Int {
-        let fullyProbed = fullyProbedConceptIds
-        // The band a fully probed concept vouches for: the LOWEST band among its
-        // items (conservative — a frequency-banded hand item never inflates it).
-        var vouchedBand = 0
-        for cid in fullyProbed {
-            let bands = asked.filter { $0.category == category && $0.conceptId == cid }.map { $0.band }
-            if let low = bands.min() { vouchedBand = max(vouchedBand, low) }
-        }
-        var cleared = 0
-        for b in minBand...maxBand {
-            let pool = asked.filter { $0.category == category && $0.band == b }
-            let hit = pool.filter { !missed.contains($0) }.count
-            guard pool.count >= probesPerConcept else {
-                if b <= vouchedBand {
-                    cleared = b                                             // a trusted concept read covers this band
-                } else if bankSupply(category: category, band: b) < probesPerConcept,
-                          hit == pool.count, hit >= Tuning.placementThinBandMinItems {
-                    // A band the BANK ITSELF cannot probe in full — the top band holds
-                    // only a couple of hand-written items (no taxonomy concept reaches
-                    // B2), so `probesPerConcept` of them can never be asked and the band
-                    // could never be cleared however well the learner answers: the
-                    // placement could only ever report B1. A CLEAN sweep of at least
-                    // `placementThinBandMinItems` of them clears it. One lucky answer
-                    // still does not, and a band the bank CAN probe in full is unaffected.
-                    cleared = b
-                }
-                continue                                                    // otherwise untested / thin — skip, keep going
-            }
-            if Double(hit) / Double(pool.count) >= Tuning.placementBandClearRatio || b <= vouchedBand { cleared = b } else { break }
-        }
-        return cleared
+        supportedBand(category: category, confidence: Tuning.placementCategoryConfidence)
     }
 }
 
@@ -898,14 +941,19 @@ nonisolated enum AssessmentService {
           ["la", "lui", "le", "leur"], "la",
           "Direct object (her) → la.", "Je la vois.", "I see her.", "object-pronouns"),
 
-        // MARK: Band 4 — top ~2000 / B2
-        q(4, .grammar, "Subjunctive: “Il faut que tu ___.” (go)", "que tu ailles", "that you go",
+        // MARK: Band 3 (were filed at band 4) — B1 concepts in the taxonomy
+        // Engine audit C3: these three test B1 concepts (`subjunctive-intro`,
+        // `idioms`, `imparfait-vs-pc`), yet as the only band-4 items they certified B2
+        // on two answers: 44 % of simulated B1 learners were placed B2, for good. Until
+        // B2 concepts have probes of their own, a text placement tops out at B1 and
+        // B2 is reached through lessons.
+        q(3, .grammar, "Subjunctive: “Il faut que tu ___.” (go)", "que tu ailles", "that you go",
           ["ailles", "vas", "allé", "iras"], "ailles",
           "“Il faut que” triggers the subjunctive.", "Il faut que tu ailles.", "You must go.", "subjunctive-intro"),
-        q(4, .vocabulary, "What does “avoir le cafard” mean?", "avoir le cafard", "to feel down",
+        q(3, .vocabulary, "What does “avoir le cafard” mean?", "avoir le cafard", "to feel down",
           ["to feel down", "to be hungry", "to be lucky", "to be late"], "to feel down",
           "Idiom — literally 'have the cockroach'.", "J'ai le cafard.", "I feel down.", "idioms"),
-        q(4, .grammar, "Imparfait vs passé composé: “Je dormais quand il ___.” (arrived)", "il est arrivé", "he arrived",
+        q(3, .grammar, "Imparfait vs passé composé: “Je dormais quand il ___.” (arrived)", "il est arrivé", "he arrived",
           ["est arrivé", "arrivait", "arrive", "arrivera"], "est arrivé",
           "Completed event interrupts the background.", "Il est arrivé.", "He arrived.", "imparfait-vs-pc"),
     ]

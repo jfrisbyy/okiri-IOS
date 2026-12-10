@@ -157,6 +157,18 @@ nonisolated struct TasteSnapshot: TasteScoring {
         return b.alpha + b.beta < Tuning.tasteBanditLowEvidence
     }
 
+    /// Engine audit A5: a domain is worth an exploration slot while its bandit evidence
+    /// is low AND its long-term read is neither already positive
+    /// (`Tuning.tasteExploreLikedAbove`: what the learner demonstrably likes is shown
+    /// for its value, not as "something new") nor already negative
+    /// (`tasteExploreDislikedBelow`: the least-seen domain is often the one being skipped). The answer is how much of it they have seen.
+    func explorationNovelty(domain: Int) -> Double? {
+        let read = longTermBackOff(domain)
+        guard hasLowEvidence(domain: domain), read <= Tuning.tasteExploreLikedAbove,
+              read >= Tuning.tasteExploreDislikedBelow else { return nil }
+        return nodeWeights[domain] ?? 0
+    }
+
     func domainSamples<G: RandomNumberGenerator>(using rng: inout G) -> [Int: Double] {
         var out: [Int: Double] = [:]
         for root in tree.roots where tree.isTaste(root) && !mutedDomains.contains(root) {

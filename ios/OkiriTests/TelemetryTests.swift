@@ -349,6 +349,16 @@ struct TelemetryTests {
         }
     }
 
+    /// The server refuses an impression whose `source` is outside the contract's list, so every
+    /// source the app can report (official, discover and reverse included) must be in it.
+    @Test func everySourceAnImpressionCanReportIsInTheContract() throws {
+        let contract = try FeedContractFixtures.eventsContract()
+        let type = try #require(contract.catalog[TelemetryEventName.feedCardView.rawValue]?.optional?["source"])
+        for source in FeedCandidateSource.allCases {
+            #expect(TelemetryContractCheck.matches(type, .string(source.rawValue)), "\(source.rawValue)")
+        }
+    }
+
     @Test(arguments: TargetLanguageConfig.testRuns)
     func everyBuilderMakesAContractEvent(_ language: TargetLanguageConfig) async throws {
         let contract = try FeedContractFixtures.eventsContract()

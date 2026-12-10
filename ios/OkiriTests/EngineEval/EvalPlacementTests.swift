@@ -78,7 +78,7 @@ struct EvalPlacementTests {
             let displayGap = EvalStats.share(outcomes) { abs($0.certified.order - $0.learnerLevel.order) >= 2 }
             EvalScorecard.atMost(area, "P-\(label)-display-gap", displayGap, 0.0, "displayed (certified) level two+ bands from the ranking level after placement")
         }
-        evalExpect(failures.isEmpty, known: "ENG-PLACE", "placement goldens missed for: \(failures)")
+        evalExpect(failures.isEmpty, "placement goldens missed for: \(failures)")
     }
 
     @Test("A false beginner (A2 vocabulary, beginner grammar) is not read as a true beginner")
@@ -91,6 +91,6 @@ struct EvalPlacementTests {
         EvalScorecard.detail(area: "placement", id: "P-false-beginner", "learnerLevel: \(Self.matrixRow(outcomes) { $0.learnerLevel })")
         let ok = EvalScorecard.atMost("placement", "P-false-beginner", readAsBeginner, 0.05,
                                       "false beginner (knows vocabulary, not grammar) read as a true beginner")
-        evalExpect(ok, known: "ENG-PLACE", "false beginner read as true beginner in \(readAsBeginner)")
+        evalExpect(ok, "false beginner read as true beginner in \(readAsBeginner)")
     }
 }

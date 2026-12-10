@@ -197,6 +197,11 @@ nonisolated struct FeedShowAgainRequest: Codable, Equatable, Sendable {
     let window: ClipWindow?
     let title: String
     let requestedAt: Date
+    /// The post itself, as the feed cache keeps a card (engine phase B): the shared pool does
+    /// not send a seen post again, so the request carries what the feed needs to show it.
+    /// Nil on requests saved before this existed; those are answered only if the pool sends
+    /// the post again.
+    let card: CachedFeedCard?
 
     init(item: FeedItem, now: Date = Date()) {
         itemID = item.id
@@ -204,6 +209,12 @@ nonisolated struct FeedShowAgainRequest: Codable, Equatable, Sendable {
         window = item.playWindow
         title = item.title
         requestedAt = now
+        card = CachedFeedCard(item: item)
+    }
+
+    /// Whether `now` is late enough to show the post again (`Tuning.feedShowAgainAfterHours`).
+    func isDue(now: Date) -> Bool {
+        now.timeIntervalSince(requestedAt) >= Tuning.feedShowAgainAfterHours * 3_600
     }
 }
 

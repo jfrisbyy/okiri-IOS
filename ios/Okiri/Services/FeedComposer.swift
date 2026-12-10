@@ -50,6 +50,9 @@ nonisolated struct FeedComposerFacts: Hashable, Sendable {
     /// May fill an exploration slot: nominated as explore or adjacent, or its domain has
     /// little bandit evidence.
     var explorable: Bool = false
+    /// How much the learner has already seen of the card's domain (decayed impressions):
+    /// an exploration slot takes the explorable card whose domain is the newest to them.
+    var exploreSeen: Double = 0
     var isNews: Bool = false
     /// The card's creator key, worked out once (creator spacing reads it on every check).
     var creatorKey: String = ""
@@ -122,11 +125,18 @@ nonisolated enum FeedComposer {
             domainKey = "d:\(root)"
         }
         let source = item.origin?.candidateSource
+        // Engine audit A5: "little bandit evidence" alone made EVERY domain explorable
+        // while taste was cold, the one the learner already loved included, so each
+        // exploration slot showed the best card by value under "Something new". A domain
+        // is an exploration target only while it is little seen AND not already liked
+        // (`TasteScoring.explorationNovelty`).
         var explorable = source == .explore || source == .adjacent
-        if !explorable, let domainId, let taste { explorable = taste.hasLowEvidence(domain: domainId) }
+        let novelty = domainId.flatMap { taste?.explorationNovelty(domain: $0) }
+        if !explorable, novelty != nil { explorable = true }
         return FeedComposerFacts(nodeKey: nodeKey, domainKey: domainKey,
                                  coverageClass: value?.comprehension.coverageClass,
                                  sensitive: sensitive, followed: followed, explorable: explorable,
+                                 exploreSeen: novelty ?? 0,
                                  isNews: item.kind == .news, creatorKey: item.source.creatorKey)
     }
 
@@ -288,7 +298,16 @@ nonisolated enum FeedComposer {
             func eligible(_ c: FeedComposerCandidate) -> Bool {
                 (!explorePass || c.facts.explorable) && zoned(c, step) && spaced(c) && rules(c, level)
             }
-            guard let first = candidates.firstIndex(where: eligible) else { return nil }
+            guard var first = candidates.firstIndex(where: eligible) else { return nil }
+            if explorePass {
+                // An exploration slot goes to the domain the learner has seen LEAST (engine
+                // audit A5); among equals, the best card by value (the earliest).
+                first = candidates.indices.filter { eligible(candidates[$0]) }
+                    .min { a, b in
+                        let sa = candidates[a].facts.exploreSeen, sb = candidates[b].facts.exploreSeen
+                        return sa != sb ? sa < sb : a < b
+                    } ?? first
+            }
             let baseline = candidates[first]
             func equivalent(_ candidate: FeedComposerCandidate) -> Bool {
                 candidate.item.kind == baseline.item.kind && candidate.zone == baseline.zone
@@ -302,7 +321,9 @@ nonisolated enum FeedComposer {
             let afterFirst = candidates.indices.dropFirst(first + 1)
             if explorePass {
                 // The ranker has already shuffled equal scores with independent seeded jitter.
-                let tied = scripted ? 1 : 1 + afterFirst.count { equivalent(candidates[$0]) }
+                let tied = scripted ? 1 : 1 + candidates.indices.count {
+                    $0 != first && candidates[$0].facts.exploreSeen == baseline.facts.exploreSeen && equivalent(candidates[$0])
+                }
                 return FeedComposerChoice(index: first, slotPropensity: 1 / Double(tied))
             }
             guard !declaredInterests.isEmpty, !baseline.facts.sensitive,

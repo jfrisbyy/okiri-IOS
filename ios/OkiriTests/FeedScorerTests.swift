@@ -327,4 +327,23 @@ struct FeedScorerTests {
             #expect(!page.items.contains { $0.why == FeedReason.exploring.line(language: .french, kind: $0.kind) })
         }
     }
+
+    /// Engine audit C9: a negative τ tightens the zone thresholds on the target-only tier.
+    @Test func negativeToleranceTightensTargetTierZones() {
+        let language = TargetLanguageConfig.french
+        let neutral = Comprehensibility.context(config: language, level: .A2, support: .target, tolerance: 0)
+        let careful = Comprehensibility.context(config: language, level: .A2, support: .target, tolerance: -0.05)
+        let generous = Comprehensibility.context(config: language, level: .A2, support: .target, tolerance: 0.05)
+        #expect(FeedScorer.zone(coverage: 0.96, context: neutral, language: language) == .comfort)
+        #expect(FeedScorer.zone(coverage: 0.96, context: careful, language: language) == .stretch)
+        #expect(FeedScorer.zone(coverage: 0.90, context: careful, language: language) == .stretch)
+        #expect(FeedScorer.zone(coverage: 0.89, context: careful, language: language) == .harder)
+        #expect(FeedScorer.zone(coverage: 0.91, context: generous, language: language) == .comfort)
+        // The dual tier keeps its positive support shift whatever τ is.
+        let dual = Comprehensibility.context(config: language, level: .A2, support: .dual, tolerance: 0)
+        let dualCareful = Comprehensibility.context(config: language, level: .A2, support: .dual, tolerance: -0.05)
+        #expect(FeedScorer.zone(coverage: 0.84, context: dual, language: language) == .comfort)
+        #expect(FeedScorer.zone(coverage: 0.84, context: dualCareful, language: language) == .stretch)
+        #expect(FeedScorer.zone(coverage: 0.88, context: dualCareful, language: language) == .comfort)
+    }
 }

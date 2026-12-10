@@ -562,7 +562,7 @@ struct ReadCaptureTests {
 
     @Test func captureDerivesLevelAndDifficultyFromSourceAndLearner() {
         let s = quietStore()
-        #expect(s.learnerLevel == .A2, "fresh store sits at the default A2 band")
+        #expect(s.learnerLevel == .A1, "a fresh, unplaced store reads A1 (engine audit C6)")
         guard case .saved(let hard) = s.capture(CaptureDraft(frenchWord: "reprise", englishTranslation: "recovery", sourceType: .reading, sourceTab: "read", sourceLevel: .B2), now: now) else {
             Issue.record("expected a save"); return
         }
@@ -575,9 +575,9 @@ struct ReadCaptureTests {
         guard case .saved(let own) = s.capture(CaptureDraft(frenchWord: "merci", englishTranslation: "thanks", sourceType: .reading, sourceTab: "read"), now: now) else {
             Issue.record("expected a save"); return
         }
-        #expect(own.cefrLevel == .A2, "no source level → the learner's own")
+        #expect(own.cefrLevel == .A1, "no source level → the learner's own")
         #expect(own.difficulty == .okay)
-        #expect(own.irtDifficulty == Tuning.irtDifficulty(for: .A2))
+        #expect(own.irtDifficulty == Tuning.irtDifficulty(for: .A1))
     }
 
     @Test func captureDedupesOnHeadwordAndRejectsEmpty() {
@@ -1153,6 +1153,20 @@ struct ReadCaptureTests {
         #expect(groups.dropFirst().allSatisfy { g in bridge.contains { $0.region.group == g } })
         #expect(ReadingShelf.availableRegionGroups(in: []) == [.all])
         #expect(ReadingShelf.availableDifficulties(in: []).isEmpty)
+    }
+
+    /// Engine audit C14: a French elision is one word, so five elisions add nothing to words per sentence.
+    @Test func readabilityCountsElisionsAsOneWord() {
+        let elided = "L'homme dit qu'il a mangé. J'ai vu l'eau sur l'île. Elle sait qu'on part."
+        let plain = "Lhomme dit quil a mangé. Jai vu leau sur lile. Elle sait quon part."
+        let a = ReadingLevelEstimator.readingWords(in: elided)
+        let b = ReadingLevelEstimator.readingWords(in: plain)
+        #expect(a.count == b.count)
+        #expect(ReadingLevelEstimator.readingWords(in: "L'homme et aujourd'hui, j'ai") == ["homme", "et", "aujourdhui", "ai"])
+        // Words per sentence is unchanged by how the elisions are written, so the band is too.
+        #expect(ReadingLevelEstimator.estimate(elided) == ReadingLevelEstimator.estimate(plain))
+        // The extractor itself still splits at the apostrophe for its other callers.
+        #expect(SentenceExtractor.tokens(in: "l'homme") == ["l", "homme"])
     }
 
     @Test func readabilityEstimateTracksSentenceLength() {

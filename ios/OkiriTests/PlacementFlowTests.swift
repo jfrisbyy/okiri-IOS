@@ -533,11 +533,13 @@ struct PlacementFlowTests {
         }
     }
 
-    /// Round 3: a learner who answers everything correctly has to be able to reach
-    /// the top band. Band 4 has no taxonomy concept, so the bank holds only a couple
-    /// of hand items there — fewer than `placementProbesPerConcept` — and without the
-    /// thin-band rule the test could only ever report B1, however well it was answered.
-    @Test func aPerfectRunReachesTheTopBandInsteadOfCappingAtB1() throws {
+    /// Engine audit C3 (placement accuracy): a text placement tops out at B1 ON PURPOSE.
+    /// The three hand items that used to sit in band 4 test B1 concepts, so they are band 3
+    /// now and the bank holds no band-4 item at all; B2 is reached through lessons, not by
+    /// a short quiz. A perfect run is therefore placed B1 — the top of the bank, not below
+    /// it — and never B2. (Round 3's thin-band rule is still covered below by a synthetic
+    /// bank that does carry one band-4 item.)
+    @Test func aPerfectRunIsPlacedB1TheTopOfTheBank() throws {
         guard let url = shippedContentURL() else {
             print("[PlacementFlowTests] FoundationContent.json not reachable from this host — skipping the top-band check")
             return
@@ -545,16 +547,15 @@ struct PlacementFlowTests {
         let file = try FoundationContentLoader.load(from: url)
         let s = EngineFixtures.store()
         let bank = AssessmentService.placementBank(concepts: s.concepts, probes: { FoundationContentLoader.probes(for: $0, in: file) })
-        let top = bank.filter { $0.band == 4 }
-        #expect(!top.isEmpty && top.count < Tuning.placementProbesPerConcept * GapCategory.allCases.count,
-                "the top band is thin by construction — that is the whole point of the rule")
+        #expect(!bank.contains { $0.band >= 4 }, "the shipped bank has no band-4 item")
+        #expect(bank.contains { $0.band == 3 }, "band 3 (B1) is the top of the bank")
         for seed in UInt64(1)...8 {
             var engine = PlacementEngine(bank: bank, seed: seed)
             _ = run(&engine) { _ in true }
             let r = engine.result()
-            #expect(max(r.vocabBand, r.grammarBand) == 4,
+            #expect(max(r.vocabBand, r.grammarBand) == 3,
                     "seed \(seed): cleared \(r.vocabBand)/\(r.grammarBand) on a perfect run")
-            #expect(r.estimatedLevel == .B2, "seed \(seed) placed at \(r.estimatedLevel.rawValue)")
+            #expect(r.estimatedLevel == .B1, "seed \(seed) placed at \(r.estimatedLevel.rawValue), not B1")
         }
     }
 
@@ -1056,7 +1057,10 @@ struct PlacementFlowTests {
         masteredSoon.fsrs = EngineFixtures.freshFsrs(at: now.addingTimeInterval(2 * day))
         masteredSoon.fsrs?.stability = 365   // recall stays high: not due for a check yet
         s.gaps = [
-            EngineFixtures.gap("overdue", concept: "definite-articles", due: now.addingTimeInterval(-3 * day)),
+            // Answered before (so a real review), three days overdue: past the old 24 h window.
+            EngineFixtures.gap("overdue", concept: "definite-articles", due: now.addingTimeInterval(-3 * day),
+                               consecutiveCorrect: 1, reviewCount: 2),
+            // Never answered: listed by `dueNow`, but not a review (engine audit B6/B8).
             EngineFixtures.gap("today", concept: "definite-articles", due: now),
             EngineFixtures.gap("soon", concept: "definite-articles", due: now.addingTimeInterval(2 * day)),
             EngineFixtures.gap("edge", concept: "definite-articles", due: now.addingTimeInterval(Tuning.upcomingWindowDays * day)),
@@ -1069,8 +1073,15 @@ struct PlacementFlowTests {
         #expect(up == ["soon", "edge", "mastered-soon"])
         #expect(due.isDisjoint(with: up))
         #expect(!due.contains("probe") && !up.contains("probe") && !up.contains("later"))
-        // The two numbers agree with the older schedule views they replace.
-        #expect(due.count == s.dueGaps(at: now).count + s.criticalGaps(at: now).count + s.dueMasteredGaps(at: now).count)
+        // The list agrees with the older schedule views it replaces. `dueGaps` is the reviews:
+        // answered and due however long overdue (engine audit B8 dropped the 24 h window, so
+        // `criticalGaps` is no longer a separate slice of it); never-answered items are listed
+        // by `dueNow` but are not reviews, and the count `dueNowCount` leaves them out too.
+        let neverAnswered = s.dueNow(at: now).filter(\.isNew)
+        #expect(s.dueGaps(at: now).map(\.id) == ["overdue"], "answered and due, 3 days overdue is still a review")
+        #expect(neverAnswered.map(\.id) == ["today"])
+        #expect(due.count == s.dueGaps(at: now).count + neverAnswered.count + s.dueMasteredGaps(at: now).count)
+        #expect(s.dueNowCount(at: now) == due.count - neverAnswered.count)
         // What a category card counts is what its tap practises: the `.dueInCategory`
         // scope pools exactly the category's "Due now" gaps, mastered checks included.
         #expect(Set(s.candidateGapIds(for: .dueInCategory(.grammar), now: now)) == due)

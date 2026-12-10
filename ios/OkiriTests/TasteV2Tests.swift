@@ -196,8 +196,11 @@ struct TasteV2Tests {
         let item = video("a", creator: "maker", nodes: [tennis])
         learn(&comfort, .skippedFast, item, fit: .comfort, tree: tree)
         learn(&stretch, .skippedFast, item, fit: .stretch, tree: tree)
-        #expect(abs((comfort.nodeEvidence[tennis]?.sum ?? 0) - Tuning.feedTasteSkipDelta) < 1e-9)
-        #expect(abs((stretch.nodeEvidence[tennis]?.sum ?? 0) - Tuning.feedTasteSkipDelta * Tuning.feedSkipBelowWindowTasteFactor) < 1e-9)
+        // A fast skip is a rejection written un-centred at `tasteSkipTopicScale` times its delta
+        // (engine audit A2); a skip on a card below the window counts `feedSkipBelowWindowTasteFactor` of it.
+        let skip = Tuning.feedTasteSkipDelta * Tuning.tasteSkipTopicScale
+        #expect(abs((comfort.nodeEvidence[tennis]?.sum ?? 0) - skip) < 1e-9)
+        #expect(abs((stretch.nodeEvidence[tennis]?.sum ?? 0) - skip * Tuning.feedSkipBelowWindowTasteFactor) < 1e-9)
         #expect(comfort.nodeEvidence[tennis]?.weight == 1 && stretch.nodeEvidence[tennis]?.weight == 1, "one impression each")
         #expect(comfort.difficultyTolerance == 0)
         #expect(abs(stretch.difficultyTolerance + Tuning.feedToleranceStep) < 1e-12)
@@ -329,15 +332,18 @@ struct TasteV2Tests {
         let tree = try tree()
         var taste = FeedTaste()
         // A learner who usually loves what they see (one gaming node), then skips 22 sports
-        // nodes: those 22 are stronger (negative) than a liked genre, so they would fill
-        // the 20 places on their own.
+        // nodes, each three times: those 22 are stronger (negative) than a liked genre, so
+        // they would fill the 20 places on their own. (Node values are centred at read, and
+        // one skip of a node is now weaker than a watched-and-liked genre, hence the repeats.)
         for i in 0..<30 {
             let item = video("g\(i)", nodes: [1301])
             for signal in [FeedSignal.watched(fraction: 1), .saved, .shared] { learn(&taste, signal, item, tree: tree) }
         }
         let sportsNodes = tree.children(of: sports)
         #expect(sportsNodes.count >= FeedContract.maxRequestTopics)
-        for (i, node) in sportsNodes.enumerated() { learn(&taste, .skippedFast, video("s\(i)", nodes: [node]), tree: tree) }
+        for (i, node) in sportsNodes.enumerated() {
+            for _ in 0..<3 { learn(&taste, .skippedFast, video("s\(i)", nodes: [node]), tree: tree) }
+        }
         let song = video("m", channel: "UCmmmmmmmmmmmmmmmmmmmmmm", nodes: [pop])
         for signal in [FeedSignal.watched(fraction: 1), .liked] { learn(&taste, signal, song, tree: tree) }
         #expect(taste.nodeValue(pop, now: now) > 0)

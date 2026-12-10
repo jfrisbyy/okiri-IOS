@@ -150,7 +150,7 @@ nonisolated enum FeedSignal: Hashable, Sendable {
         if item.kind.isVideo && !usefulFrameConfirmed && !hasPlayback(watchedSeconds) { return nil }
         if dwellSeconds < Tuning.feedFastSkipSeconds { return .skippedFast }
         guard item.kind.isVideo, hasPlayback(watchedSeconds), let watchedSeconds, item.playWindow != nil else { return nil }
-        return .watched(fraction: item.watchedFraction(seconds: watchedSeconds))
+        return .watched(fraction: item.attentionFraction(seconds: watchedSeconds))
     }
 
     static func hasPlayback(_ watchedSeconds: Double?) -> Bool {
@@ -215,6 +215,11 @@ nonisolated struct TasteNodeEvidence: Hashable, Sendable {
     var sum: Double
     var weight: Double
     var at: Date
+    /// Of `weight`, the impressions whose deltas were written RAW, per card kind (engine
+    /// audit A1). The learner's usual delta for the kind is taken off when the node is
+    /// READ (`FeedTaste.centred`), so the order of events no longer matters. Weight not
+    /// listed here was written already centred (saves from before this field).
+    var kinds: [FeedKind: Double] = [:]
 
     static func empty(_ now: Date) -> TasteNodeEvidence { TasteNodeEvidence(sum: 0, weight: 0, at: now) }
 
@@ -223,14 +228,16 @@ nonisolated struct TasteNodeEvidence: Hashable, Sendable {
         let halfLife = Tuning.feedTasteHalfLifeDays
         guard halfLife > 0, now > at else { return self }
         let k = pow(0.5, now.timeIntervalSince(at) / 86_400 / halfLife)
-        return TasteNodeEvidence(sum: sum * k, weight: weight * k, at: now)
+        return TasteNodeEvidence(sum: sum * k, weight: weight * k, at: now, kinds: kinds.mapValues { $0 * k })
     }
 
     /// A write: decayed to `now`, then the delta and impressions added.
-    func adding(_ delta: Double, impressions: Double, now: Date) -> TasteNodeEvidence {
+    func adding(_ delta: Double, impressions: Double, kind: FeedKind? = nil, now: Date) -> TasteNodeEvidence {
         var next = decayed(to: now)
         next.sum += delta.isFinite ? delta : 0
-        next.weight += max(0, impressions.isFinite ? impressions : 0)
+        let seen = max(0, impressions.isFinite ? impressions : 0)
+        next.weight += seen
+        if let kind, seen > 0 { next.kinds[kind, default: 0] += seen }
         next.at = max(at, now)
         return next
     }
@@ -270,6 +277,8 @@ nonisolated struct TasteNotInterestedMark: Hashable, Sendable {
     let nodes: [Int]
     let creatorKey: String
     let at: Date
+    /// The card's level-1 topic (nil on marks saved before the field): what a domain mute counts.
+    var topic: FeedTopic? = nil
 }
 
 /// What one signal does to taste v2 (design §7.1's table, build plan §2.6).
@@ -303,6 +312,9 @@ nonisolated struct TasteEffect: Hashable, Sendable {
             e.creator = Tuning.feedCreatorDeltaWatched * scaled
             e.format = Tuning.feedFormatDelta * scaled
             e.alpha = f >= Tuning.tasteCompleteFraction ? 1 : 0
+            // Engine audit A6: leaving almost at once is the commonest real skip, and the
+            // bandit never saw it (β only under two seconds of dwell).
+            e.beta = f < Tuning.tasteBanditLeftEarlyFraction ? 1 : 0
             e.engagement = scaled >= 0 ? scaled : scaled * Tuning.tasteSkipEngagement
             return e
         }
@@ -494,16 +506,30 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
     }
 
     /// The learner's mean topic delta per impression for a kind, decayed to `now` (0 before any).
+    /// Engine audit A1: watched and read impressions only (a like, a "not interested" or a
+    /// fast skip is not what the learner "usually gives a card"), and shrunk toward 0 by `Tuning.tasteKindMeanShrink`
+    /// impressions so one early card does not set the bar.
     func meanDelta(_ kind: FeedKind, now: Date) -> Double {
         guard let totals = kindTotals[kind]?.decayed(to: now), totals.weight > 1e-9 else { return 0 }
-        return totals.sum / totals.weight
+        return totals.sum / (totals.weight + max(0, Tuning.tasteKindMeanShrink))
+    }
+
+    /// A node's evidence (already decayed to `now`) as an affinity −1…1: its raw
+    /// impressions are centred HERE on the learner's usual delta per kind as it stands
+    /// now. It used to be subtracted when each impression was written, at whatever the
+    /// mean was at that moment and never revisited, so the same events in two orders
+    /// read −0.59 or +0.045 (engine audit A1).
+    func centred(_ evidence: TasteNodeEvidence, now: Date) -> Double {
+        var usual = 0.0
+        for (kind, seen) in evidence.kinds where seen > 0 { usual += seen * meanDelta(kind, now: now) }
+        return TasteNodeEvidence(sum: evidence.sum - usual, weight: evidence.weight, at: evidence.at).value(mean: 0)
     }
 
     /// A node's long-term affinity at `now`, −1…1 (0 when none): the shrunk mean of
     /// its (centred) deltas, decayed.
     func nodeValue(_ id: Int, now: Date) -> Double {
         guard let evidence = nodeEvidence[id] else { return 0 }
-        return evidence.decayed(to: now).value(mean: 0)
+        return centred(evidence.decayed(to: now), now: now)
     }
 
     /// A creator's affinity decayed to `now` (0 when none).
@@ -516,7 +542,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
     func decayedNodes(now: Date) -> [Int: Double] {
         var out: [Int: Double] = [:]
         for (id, evidence) in nodeEvidence {
-            let v = evidence.decayed(to: now).value(mean: 0)
+            let v = centred(evidence.decayed(to: now), now: now)
             if v != 0 { out[id] = v }
         }
         return out
@@ -630,11 +656,15 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
             adjust(item.topic, by: -Tuning.feedTasteSaveDelta)
         case .notInterested:
             let creator = item.source.creatorKey
-            if !creator.isEmpty && item.source.platform != .okiri { notInterestedCreators.insert(creator) }
-            adjust(item.topic, by: Tuning.feedTasteNotInterestedDelta)
-            if affinity(for: item.topic) <= Tuning.feedTasteTopicMuteThreshold {
-                notInterestedTopics.insert(item.topic)
+            // Engine audit A4: a news card's creator is its whole OUTLET. One tap on one
+            // story used to remove every article of that outlet, on every topic, for good;
+            // the tap is about the story's topic (the 30-day mark below, `markNotInterested`).
+            if !creator.isEmpty && item.source.platform != .okiri && item.kind != .news {
+                notInterestedCreators.insert(creator)
             }
+            // Engine audit A3: the level-1 bar still drops, but two taps no longer mute the
+            // whole domain for ever (`refreshMutedTopics`).
+            adjust(item.topic, by: Tuning.feedTasteNotInterestedDelta)
         case .openedFull:
             adjust(item.topic, by: Tuning.feedTasteOpenedFullDelta)
         case .lookedUpWord:
@@ -679,11 +709,37 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         let nodes = tree.resolve(f.topics, fallback: f.fallbackTopic)
         // A card leaving the screen (dwell or fast skip) is one impression of its nodes.
         let impression: Double = Self.dwellFraction(signal) == nil ? 0 : 1
-        if (effect.topic != 0 || impression > 0) && !nodes.isEmpty {
-            // An impression is written net of what this learner usually gives a card of this kind.
-            let net = effect.topic - impression * meanDelta(f.kind, now: now)
-            for t in nodes { applyNode(delta: net * t.w, impressions: impression * t.w, to: t.id, tree: tree, now: now) }
-            kindTotals[f.kind] = (kindTotals[f.kind] ?? .empty(now)).adding(effect.topic, impressions: impression, now: now)
+        // The topic delta is written RAW: a dwell against a fixed neutral, never the
+        // adapting baseline, so what is stored does not depend on when it was stored.
+        // What this learner usually gives a card of this kind comes off at read time
+        // (`centred`), from impressions only (engine audit A1).
+        let topicDelta: Double
+        switch signal {
+        case .watched(let fraction), .read(let fraction):
+            let dwelt = min(1, max(0, fraction.isFinite ? fraction : 0))
+            topicDelta = Tuning.feedTasteWatchedWeight * (dwelt - Tuning.tasteTopicNeutralFraction)
+        case .skippedFast:
+            // A fast skip is a rejection, not an amount of dwell: it is written at its
+            // own weight and is NOT centred on the learner's usual dwell. Centred, a
+            // learner who skips much of what they are shown (a beginner, most of it too
+            // hard) had every skip read as "usual", and the domains they dislike kept
+            // half their share. (Before the centring fix the mean carried every like, so
+            // an ordinary skip was written at −0.5 and more; that strength, not its order
+            // dependence, is kept.) A domain always skipped reads near −0.8; a skip of a
+            // card above the window still counts `feedSkipBelowWindowTasteFactor` only.
+            topicDelta = effect.topic * Tuning.tasteSkipTopicScale
+        default:
+            topicDelta = effect.topic
+        }
+        let dwelt = impression > 0 && signal != .skippedFast
+        if (topicDelta != 0 || impression > 0) && !nodes.isEmpty {
+            for t in nodes {
+                applyNode(delta: topicDelta * t.w, impressions: impression * t.w, kind: dwelt ? f.kind : nil,
+                          to: t.id, tree: tree, now: now)
+            }
+            if dwelt {
+                kindTotals[f.kind] = (kindTotals[f.kind] ?? .empty(now)).adding(topicDelta, impressions: impression, now: now)
+            }
         }
         if f.hasCreator, effect.creator != 0 {
             creatorAffinity[f.creatorKey] = (creatorAffinity[f.creatorKey] ?? TasteAffinityEntry(value: 0, at: now))
@@ -704,7 +760,10 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
             engagementTotals = (engagementTotals ?? .empty(now)).adding(effect.engagement, impressions: impression, now: now)
         }
         if f.isMusic { learnMusic(effect, impression: impression, features: f, now: now) }
-        if signal == .notInterested { markNotInterested(nodes: nodes, creatorKey: f.creatorKey, tree: tree, now: now) }
+        if signal == .notInterested {
+            markNotInterested(nodes: nodes, creatorKey: f.creatorKey, topic: f.fallbackTopic, tree: tree, now: now)
+        }
+        if signal == .notInterested || !notInterestedTopics.isEmpty { refreshMutedTopics(now: now) }
     }
 
     /// FE-9: word taps on a card that has left: beyond `tasteToleranceFreeTaps` on a
@@ -816,12 +875,13 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
 
     /// The write rule with lazy decay: the node gets the delta and the impressions,
     /// its parent `feedTasteParentShare` of both; siblings never.
-    private mutating func applyNode(delta: Double, impressions: Double, to id: Int, tree: FeedTopicTree, now: Date) {
+    private mutating func applyNode(delta: Double, impressions: Double, kind: FeedKind? = nil, to id: Int, tree: FeedTopicTree, now: Date) {
         guard tree.contains(id) else { return }
         var writes: [(Int, Double)] = [(id, 1)]
         if let parent = tree.parent(of: id), Tuning.feedTasteParentShare != 0 { writes.append((parent, Tuning.feedTasteParentShare)) }
         for (node, share) in writes {
-            nodeEvidence[node] = (nodeEvidence[node] ?? .empty(now)).adding(delta * share, impressions: impressions * share, now: now)
+            nodeEvidence[node] = (nodeEvidence[node] ?? .empty(now))
+                .adding(delta * share, impressions: impressions * share, kind: kind, now: now)
         }
         guard nodeEvidence.count > Tuning.tasteNodeCap else { return }
         // Keep the nodes with the most evidence (then the newest).
@@ -858,16 +918,34 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         }
     }
 
-    private mutating func markNotInterested(nodes: [FeedTopicWeight], creatorKey: String, tree: FeedTopicTree, now: Date) {
+    private mutating func markNotInterested(nodes: [FeedTopicWeight], creatorKey: String, topic: FeedTopic?,
+                                            tree: FeedTopicTree, now: Date) {
         let level2 = nodes.map { t -> Int in
             (tree.depth(of: t.id) ?? 1) >= 3 ? (tree.parent(of: t.id) ?? t.id) : t.id
         }
-        notInterestedMarks.append(TasteNotInterestedMark(nodes: Array(Set(level2)).sorted(), creatorKey: creatorKey, at: now))
+        notInterestedMarks.append(TasteNotInterestedMark(nodes: Array(Set(level2)).sorted(), creatorKey: creatorKey, at: now,
+                                                         topic: topic == .learning ? nil : topic))
         let horizon = Tuning.tasteNearBlockedDays * 86_400
         notInterestedMarks.removeAll { now.timeIntervalSince($0.at) > horizon }
         if notInterestedMarks.count > Tuning.tasteNotInterestedMarkCap {
             notInterestedMarks.removeFirst(notInterestedMarks.count - Tuning.tasteNotInterestedMarkCap)
         }
+    }
+
+    /// Engine audit A3: which level-1 topics are muted, re-read from the dated marks.
+    /// A domain is muted only while the learner has turned down
+    /// `Tuning.tasteDomainMuteNodes` DIFFERENT sub-topics of it within
+    /// `Tuning.tasteNearBlockedDays`: it is the domain they do not want, not one corner
+    /// of it. Two taps on boxing used to mute all of sports, football included, with no
+    /// way back but a full reset; now the marks near-block boxing for 30 days and the
+    /// mute, when one is earned, lapses with the marks behind it.
+    private mutating func refreshMutedTopics(now: Date) {
+        var turnedDown: [FeedTopic: Set<Int>] = [:]
+        for mark in recentNotInterested(now: now) {
+            guard let topic = mark.topic else { continue }
+            turnedDown[topic, default: []].formUnion(mark.nodes)
+        }
+        notInterestedTopics = Set(turnedDown.filter { $0.value.count >= max(1, Tuning.tasteDomainMuteNodes) }.keys)
     }
 
     /// Keeps the `cap` entries of largest decayed magnitude (ties: newer, then key order).
@@ -888,7 +966,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         case topicAffinity, hiddenKinds, stretch, recentlySeen, likedIds, notInterestedTopics, notInterestedCreators
         case levelBaseline
         case nodeEvidence, kindTotals, creatorAffinity, formatAffinity, artistAffinity, musicEngagement, engagementTotals
-        case domainBandit, difficultyTolerance, toleranceAt, notInterestedMarks, dwellBaseline
+        case domainBandit, difficultyTolerance, toleranceAt, notInterestedMarks, dwellBaseline, nodeKinds
         case unplayableVideoIds, qualifiedEventIDs, hasExplicitFeedPreference
     }
 
@@ -929,6 +1007,14 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         }
         let rawNodes = (try? c.decodeIfPresent([String: [Double]].self, forKey: .nodeEvidence)) ?? [:]
         for (k, triple) in rawNodes { if let id = Int(k), let e = evidence(triple) { nodeEvidence[id] = e } }
+        let rawNodeKinds = (try? c.decodeIfPresent([String: [String: Double]].self, forKey: .nodeKinds)) ?? [:]
+        for (k, seen) in rawNodeKinds {
+            guard let id = Int(k), var e = nodeEvidence[id] else { continue }
+            for (raw, w) in seen {
+                if let kind = FeedKind(rawValue: raw), kind.isContent, w.isFinite, w > 0 { e.kinds[kind] = min(w, e.weight) }
+            }
+            nodeEvidence[id] = e
+        }
         musicEngagement = ((try? c.decodeIfPresent([Double].self, forKey: .musicEngagement)) ?? nil).flatMap(evidence)
         engagementTotals = ((try? c.decodeIfPresent([Double].self, forKey: .engagementTotals)) ?? nil).flatMap(evidence)
         let rawTotals = (try? c.decodeIfPresent([String: [Double]].self, forKey: .kindTotals)) ?? [:]
@@ -960,7 +1046,8 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         let rawMarks = ((try? c.decodeIfPresent([LossyMark].self, forKey: .notInterestedMarks)) ?? []).compactMap(\.mark)
         notInterestedMarks = rawMarks.compactMap { m -> TasteNotInterestedMark? in
             guard m.t.isFinite else { return nil }
-            return TasteNotInterestedMark(nodes: m.n ?? [], creatorKey: m.c ?? "", at: Date(timeIntervalSinceReferenceDate: m.t))
+            return TasteNotInterestedMark(nodes: m.n ?? [], creatorKey: m.c ?? "", at: Date(timeIntervalSinceReferenceDate: m.t),
+                                          topic: m.p.flatMap { FeedTopic(rawValue: $0) })
         }.suffix(Tuning.tasteNotInterestedMarkCap).map { $0 }
     }
 
@@ -989,6 +1076,11 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
             var out: [String: [Double]] = [:]
             for (id, e) in nodeEvidence { out[String(id)] = [e.sum, e.weight, e.at.timeIntervalSinceReferenceDate] }
             try c.encode(out, forKey: .nodeEvidence)
+            var kinds: [String: [String: Double]] = [:]
+            for (id, e) in nodeEvidence where !e.kinds.isEmpty {
+                kinds[String(id)] = Dictionary(uniqueKeysWithValues: e.kinds.map { ($0.key.rawValue, $0.value) })
+            }
+            if !kinds.isEmpty { try c.encode(kinds, forKey: .nodeKinds) }
         }
         if !kindTotals.isEmpty {
             var out: [String: [Double]] = [:]
@@ -1013,7 +1105,8 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
             try c.encode(out, forKey: .dwellBaseline)
         }
         if !notInterestedMarks.isEmpty {
-            try c.encode(notInterestedMarks.map { RawMark(n: $0.nodes, c: $0.creatorKey, t: $0.at.timeIntervalSinceReferenceDate) },
+            try c.encode(notInterestedMarks.map { RawMark(n: $0.nodes, c: $0.creatorKey, t: $0.at.timeIntervalSinceReferenceDate,
+                                                          p: $0.topic?.rawValue) },
                          forKey: .notInterestedMarks)
         }
     }
@@ -1023,6 +1116,8 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         let n: [Int]?
         let c: String?
         let t: Double
+        /// The level-1 topic (absent on older marks).
+        var p: String? = nil
     }
 
     /// A mark that failed to decode is skipped, never the list.

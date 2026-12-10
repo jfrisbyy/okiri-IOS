@@ -96,6 +96,9 @@ final class AppStore {
     /// band edge — from one answer to the next or from one launch to the next
     /// (engine-10-2). Read it through `learnerLevel`.
     private(set) var latchedLevel: CEFRLevel = ConceptSelector.level(forTheta: Tuning.defaultAbilityTheta)
+    /// The level belief of each target language, fed by cold answers (`LevelBelief`):
+    /// the only thing that moves the level read after placement.
+    @ObservationIgnored private var levelBeliefs = LevelBeliefLedger()
     /// ISO "yyyy-MM-dd" days the learner did a learning action (pass 2: any answer,
     /// lesson, quick check, micro lesson or speaking prompt) — a
     /// PRACTICE record, not a mastery one (a gap is mastered by `Tuning.gapMasteryStreak`
@@ -1021,13 +1024,13 @@ final class AppStore {
     func recordConceptAnswer(conceptId: String?, correct: Bool, weight: Double = 1,
                              isCheckIn: Bool = false, untested: Bool = false,
                              evidence: Set<MasteryEvidenceKind> = [], now: Date = Date(),
-                             originalDayKey: String? = nil) {
+                             originalDayKey: String? = nil, guessRate: Double? = nil) {
         guard let conceptId, weight.isFinite, weight > 0,
               let idx = concepts.firstIndex(where: { $0.id == conceptId }) else { return }
         var concept = concepts[idx]
         concept.applyMasteryAnswer(correct: correct, weight: weight, isCheckIn: isCheckIn,
                                    untested: untested, evidence: evidence, at: now,
-                                   dayKey: originalDayKey ?? dayKey(now))
+                                   dayKey: originalDayKey ?? dayKey(now), guessRate: guessRate)
         commitConcept(concept, at: idx, now: now)
         // Whatever surface produced this evidence (lesson, probe, placement retake,
         // Speak, Converse), the concept is now observed — so it leaves the frontier
@@ -1452,7 +1455,10 @@ final class AppStore {
     }
 
     func dueGaps(at now: Date) -> [GapItem] {
-        visibleGaps.filter { $0.nextReviewAt <= now && $0.nextReviewAt >= now.addingTimeInterval(-86_400) }
+        // Engine audit B8: everything reviewed and due, however long overdue. The
+        // 24-hour window dropped the backlog from the reminder's count exactly when
+        // it was largest. Never-answered items are not reviews (B6).
+        visibleGaps.filter { $0.nextReviewAt <= now && !$0.isNew }
     }
 
     /// The spaced-repetition queue: everything due within the window, weakest first.
@@ -1666,6 +1672,8 @@ final class AppStore {
         let g = grade ?? (correct ? .good : .again)
         let checkIn = isCheckIn ?? (concept(gap.conceptId)?.state == .mastered)
 
+        let firstAnswer = gap.reviewCount == 0
+        let spacedAnswer = gap.fsrs.map { $0.reps == 0 || FSRS.spacingCredit(retrievability: FSRS.retrievability(state: $0, now: now)) >= Tuning.gapMasterySpacingCredit } ?? true
         gap.fsrs = FSRS.review(state: gap.fsrs, grade: g, now: now)
         gap.lastReviewedAt = now
         if correct, independentAnswer, gap.reviewedSense != nil, let format,
@@ -1678,26 +1686,34 @@ final class AppStore {
         // the streak whether or not the answer was right (`recordLearningActivity`).
         masteryDays.insert(dayKey(now))
 
+        let levelEvidence: AbilityEstimate.Independence =
+            (checkIn || format == .probe) ? .cold : firstAnswer ? .justTaught : spacedAnswer ? .spaced : .sameSitting
         if correct {
             gap.consecutiveCorrect += 1
-            // Update learner ability (IRT-style nudge), bounded by the EVIDENCE: an
-            // item at difficulty b says nothing about ability far above b, so the
-            // gain stops at `b + Tuning.thetaEvidenceCeiling`. Without this the
-            // gain/loss ratchet has a fixed point well above the material — a
-            // beginner drilling A1 Foundation items (b ≈ −1.4…−0.7) would read as B1
-            // inside a week while still locked inside Foundation. Ability is never
-            // LOWERED here: a learner placed high keeps their placement.
-            let evidenceCeiling = gap.irtDifficulty + Tuning.thetaEvidenceCeiling
-            if abilityTheta < evidenceCeiling {
-                let gain = Tuning.thetaGainOnCorrect * (1 - successProbability(theta: abilityTheta, b: gap.irtDifficulty))
-                abilityTheta = min(evidenceCeiling, min(Tuning.abilityThetaCeiling, abilityTheta + gain))
-            }
-            if gap.consecutiveCorrect >= Tuning.gapMasteryStreak && gap.masteredAt == nil {
+            // The working level follows the evidence (`AbilityEstimate`, engine audit
+            // C4–C5): gain and loss are symmetric around the success rate a band means,
+            // and a correct answer never carries ability past the centre of the item's
+            // own band, so easy material answered well is not a promotion.
+            abilityTheta = LevelBelief.held(AbilityEstimate.updated(theta: abilityTheta, correct: true,
+                                                                    level: gap.cefrLevel, difficulty: gap.irtDifficulty,
+                                                                    independence: levelEvidence), in: latchedLevel)
+            // Engine audit B11: the badge is not earned inside one sitting. The streak's
+            // closing answer must be a spaced one (`FSRS.spacingCredit`).
+            if gap.consecutiveCorrect >= Tuning.gapMasteryStreak && gap.masteredAt == nil && spacedAnswer {
                 gap.masteredAt = now
             }
         } else {
             gap.consecutiveCorrect = 0
-            abilityTheta = max(Tuning.abilityThetaFloor, abilityTheta - Tuning.thetaLossOnMiss * successProbability(theta: abilityTheta, b: gap.irtDifficulty))
+            abilityTheta = LevelBelief.held(AbilityEstimate.updated(theta: abilityTheta, correct: false,
+                                                                    level: gap.cefrLevel, difficulty: gap.irtDifficulty,
+                                                                    independence: levelEvidence), in: latchedLevel)
+        }
+        // The level READ follows cold answers only (`LevelBelief`): the nudges above stay
+        // inside the band it reads, so a lesson's successes on what it has just taught
+        // cannot carry the level back up after cold checks brought it down. A correct
+        // retry is not a cold answer.
+        if levelEvidence == .cold, !(correct && !independentAnswer) {
+            noteColdLevelEvidence(gap, correct: correct, format: format, now: now)
         }
         if g == .again {
             // A lapse un-masters: the badge is earned again with a fresh streak.
@@ -1719,11 +1735,29 @@ final class AppStore {
         }
         recordConceptAnswer(conceptId: gap.conceptId, correct: correct, weight: weight * conceptWeight,
                             isCheckIn: checkIn, untested: assistedSuccess,
-                            evidence: format.map(Tuning.masteryEvidence(for:)) ?? [], now: now)
+                            evidence: format.map(Tuning.masteryEvidence(for:)) ?? [], now: now,
+                            guessRate: format.flatMap { Tuning.masteryGuessRate(format: $0, options: optionCount) })
         if checkIn, !assistedSuccess, let cid = gap.conceptId {
             recordCheckIn(conceptId: cid, passed: correct, now: now)
         }
         save()
+    }
+
+    /// One cold answer as a fact about the level (`LevelBelief`): the skill, the item's
+    /// band and its guess rate. When the belief's read level moves, ability moves to the
+    /// centre of the new band (which re-latches `learnerLevel`).
+    private func noteColdLevelEvidence(_ gap: GapItem, correct: Bool, format: AnswerFormat?, now: Date) {
+        let band = AbilityEstimate.band(level: gap.cefrLevel, difficulty: gap.irtDifficulty)
+        let guess = format.flatMap { Tuning.masteryGuessRate(format: $0, options: optionCount) } ?? 0
+        guard let moved = levelBeliefs.observe(language: activeLanguageCode, level: latchedLevel,
+                                               key: gap.conceptId ?? gap.id, band: band, correct: correct,
+                                               guess: guess, now: now, defaults: persistence) else { return }
+        abilityTheta = AbilityEstimate.centre(of: moved)
+    }
+
+    /// The level belief for the active target, if cold answers have begun one (diagnostics, tests).
+    func levelBelief() -> LevelBelief? {
+        levelBeliefs.belief(for: activeLanguageCode, defaults: persistence)
     }
 
     /// The lesson's evidence entry point: derives the FSRS grade from HOW the item
@@ -2520,6 +2554,7 @@ final class AppStore {
         concepts = curriculumSeedConcepts()
         errors = []
         abilityTheta = Tuning.defaultAbilityTheta
+        levelBeliefs.reset(defaults: persistence)
         // A fresh record has no band history: the bare mapping, never one latched
         // from the previous learner's θ (store-11-3, engine-10-2).
         latchedLevel = ConceptSelector.level(forTheta: abilityTheta)
@@ -3404,7 +3439,11 @@ extension AppStore {
             guard !isPrerequisiteBlocked(gap, blocked: blocked) else { continue }
             if gap.isMastered {
                 if gap.isDueForMasteryCheck(at: now) { count += 1 }
-            } else if gap.nextReviewAt <= now && !gap.needsTranslation {
+            } else if gap.nextReviewAt <= now && !gap.needsTranslation && !gap.isNew {
+                // Engine audit B6: a never-answered item is not a review. Forty seeded
+                // items used to read "50 reviews due" beside ten real ones. `dueNow`
+                // still lists them, after the reviews (`ConceptSelector.selectScoped`),
+                // so a Review lesson with room left tops up with them.
                 count += 1
             }
         }
@@ -5115,6 +5154,12 @@ extension AppStore {
 
     /// The level the vocabulary prior reads: the ranking level once placed, nil (day
     /// one, the beginner prior) before any placement.
+    /// Engine audit C7 stays open: a declared beginner gets the A1 prior, which is
+    /// stronger than an unplaced guest's. Giving A1 learners in Foundation the day-one
+    /// prior was tried and reverted: it under-reads them (estimated coverage 0.69
+    /// against a simulated truth of 0.81), no card reads as comfortable for two days,
+    /// and the flow gates G14 and G17 fail. The fix is a calibrated beginner prior
+    /// between the two, not a switch.
     var vocabularyPriorLevel: CEFRLevel? { hasCompletedAssessment ? learnerLevel : nil }
 
     /// The `VocabularyDay` of `date` in this store's calendar.

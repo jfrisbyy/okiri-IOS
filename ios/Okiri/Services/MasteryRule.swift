@@ -102,6 +102,18 @@ nonisolated struct MasteryProof: Codable, Hashable, Sendable {
         for kind in kinds { append(dayKey, to: kind) }
     }
 
+    /// The day a correct answer on `dayKey` at `now` is booked under (engine audit B9).
+    /// A day already in the ledger is itself. A NEW day counts only when it is at least
+    /// `Tuning.masteryProofMinSpacing` away from the last proof (`lastProofAt`);
+    /// closer than that it is the same sitting, booked on the nearest earlier day the
+    /// ledger holds (the nearest later one for a replayed older answer).
+    func sittingDay(for dayKey: String, at now: Date, lastProofAt: Date?) -> String {
+        let days = correctDays
+        guard !days.contains(dayKey), !days.isEmpty, let lastProofAt,
+              abs(now.timeIntervalSince(lastProofAt)) < Tuning.masteryProofMinSpacing else { return dayKey }
+        return days.filter { $0 < dayKey }.max() ?? days.min() ?? dayKey
+    }
+
     /// Merge proof from another snapshot of the same concept.
     mutating func formUnion(_ other: MasteryProof) {
         for kind in MasteryEvidenceKind.allCases {
@@ -133,10 +145,12 @@ nonisolated enum MasteryRule {
     /// recognition on `Tuning.masteryProofMinDays` days.
     static func missingProof(_ proof: MasteryProof, category: GapCategory, productive: Bool = true) -> [MasteryRequirement] {
         var missing: [MasteryRequirement] = []
-        if !proof.has(.recognition) { missing.append(.recognition) }
+        // For a recognition-only concept any correct answer recognised it (engine audit
+        // E3): a record whose second day was a typed answer keeps its proof.
+        if !(productive ? proof.has(.recognition) : !proof.isEmpty) { missing.append(.recognition) }
         if productive && !proof.has(.recall) { missing.append(.recall) }
         if productive && Tuning.masteryRequiresProductiveUse(category) && !proof.has(.productive) { missing.append(.productive) }
-        let qualifyingDays = productive ? proof.correctDays : Set(proof.recognitionDays)
+        let qualifyingDays = proof.correctDays
         if qualifyingDays.count < max(1, Tuning.masteryProofMinDays) { missing.append(.anotherDay) }
         return missing
     }

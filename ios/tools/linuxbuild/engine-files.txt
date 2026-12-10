@@ -25,6 +25,7 @@ Services/ActivityCredit.swift
 Services/AnswerGrader.swift
 Services/AppEntry.swift
 Services/ArticleText.swift
+Services/AbilityEstimate.swift
 Services/AssessmentService.swift
 Services/CaptureBuilder.swift
 Services/ClipFinder.swift
@@ -62,6 +63,7 @@ Services/LessonPipeline.swift
 Services/LessonQuestionParser.swift
 Services/LessonScheduler.swift
 Services/LessonService.swift
+Services/LevelBelief.swift
 Services/LevelProgress.swift
 Services/LibraryModel.swift
 Services/LessonSession.swift

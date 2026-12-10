@@ -7,13 +7,14 @@
 //  per-format feedback (C10), the B11 release note, and Check / Show me /
 //  Continue.
 //
-//  Redesign (docs/redesign-spec.md, "Lessons"): the prompt is anchored high in a
-//  big glass card that takes the middle of the screen, the answers sit under it
-//  near the thumb, and the action stays at the bottom. The card fills its space
+//  On the kit's paper (Theme/NativeKitTheme.swift): the serif prompt is anchored
+//  high in a column that takes the middle of the screen, the answers sit under it
+//  near the thumb, and the action stays at the bottom. The column fills its space
 //  with what the lesson already holds — the skill's one-line rule while the
 //  question is open, the word in context once it is answered (`LessonCopy.
 //  cardFooter`) — so no question floats in an empty screen. The verdict is a
-//  glass sheet at the bottom, tinted green or red, with "Continue".
+//  paper note at the bottom, mint when right and blush or sand when not, with
+//  "Continue".
 //
 
 import SwiftUI
@@ -31,7 +32,7 @@ struct LessonPracticeStage: View {
         /// The verdict's text scrolls past this height (large text, long notes),
         /// so "Continue" always stays on screen.
         static let verdictTextMaxHeight: CGFloat = 280
-        static let verdictRadius: CGFloat = 30
+        static let verdictRadius: CGFloat = 16
     }
 
     var body: some View {
@@ -47,7 +48,7 @@ struct LessonPracticeStage: View {
                 }
             } else {
                 Spacer()
-                ProgressView().tint(Theme.primary)
+                ProgressView().tint(Theme.kitTeal)
                 Spacer()
             }
         }
@@ -99,8 +100,8 @@ struct LessonPracticeStage: View {
             }
             if model.reviewedAnswerUnavailable {
                 Text("This source is currently unavailable for grading.")
-                    .scaledFont(15, weight: .regular)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitSoft)
             }
             if model.canReveal {
                 Button {
@@ -108,8 +109,9 @@ struct LessonPracticeStage: View {
                     model.reveal(store: store)
                 } label: {
                     Text("Show me · \(model.revealsLeft) left")
-                        .scaledFont(15, weight: .semibold)
-                        .foregroundStyle(Theme.textSecondary)
+                        .underline()
+                        .kitSans(15, weight: .semibold)
+                        .foregroundStyle(Theme.kitSoft)
                         .frame(maxWidth: .infinity)
                         .frame(minHeight: Theme.minimumHitTarget)
                         .contentShape(Rectangle())
@@ -124,7 +126,7 @@ struct LessonPracticeStage: View {
         .padding(.bottom, Space.lg)
     }
 
-    /// After the answer: the verdict as a tinted glass sheet with "Continue".
+    /// After the answer: the verdict as a tinted paper note with "Continue".
     private var verdictSheet: some View {
         VStack(alignment: .leading, spacing: Space.lg) {
             ViewThatFits(in: .vertical) {
@@ -139,8 +141,8 @@ struct LessonPracticeStage: View {
             }
         }
         .padding(Space.xl)
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.verdictRadius, style: .continuous),
-                      tint: LessonVerdictStyle.tint(model.feedback?.tone))
+        .background(LessonVerdictStyle.fill(model.feedback?.tone),
+                    in: RoundedRectangle(cornerRadius: Layout.verdictRadius, style: .continuous))
         .padding(.horizontal, Space.md)
         .padding(.bottom, Space.sm)
     }
@@ -199,7 +201,7 @@ struct LessonFillColumn: Layout {
 
 // MARK: - Question card
 
-/// The prompt, anchored high in a big glass card that takes the middle of the
+/// The prompt, anchored high in a paper column that takes the middle of the
 /// screen: the pills, the prompt with its speak button, the reason, the
 /// statement, and — at the foot of the card — the rule or the word in context.
 struct LessonQuestionCard: View {
@@ -226,17 +228,16 @@ struct LessonQuestionCard: View {
                 LessonCardFooterView(footer: footer, gap: question.gap)
             }
         }
-        .padding(Space.xl)
+        .padding(.vertical, Space.sm)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: LessonLayout.cardRadius, style: .continuous))
     }
 
     private var pills: some View {
         HStack(spacing: 8) {
-            Pill(text: question.gap.category.label, color: question.gap.category.color)
+            LessonKitPill(text: question.gap.category.label, dot: question.gap.category.lessonKitTone)
             // At most one status pill, worded for the learner (UX-13).
             if let pill = LessonCopy.statusPill(for: question) {
-                Pill(text: pill.text, color: pillColor(pill), filled: pill == .capstone)
+                LessonKitPill(text: pill.text, dot: pillColor(pill), filled: pill == .capstone)
             }
             Spacer(minLength: 0)
         }
@@ -245,14 +246,13 @@ struct LessonQuestionCard: View {
     private var prompt: some View {
         HStack(alignment: .top, spacing: Space.md) {
             Text(question.prompt(for: store.currentTargetLanguage))
-                .scaledFont(LessonLayout.prompt, weight: .bold)
-                .tracking(-0.3)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(LessonLayout.prompt)
+                .foregroundStyle(Theme.kitInk)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
             if let spoken = LessonSpeech.spokenPrompt(for: question) {
-                SpeakButton(text: spoken, size: 36)
+                LessonSpeakButton(text: spoken, size: 36)
             }
         }
     }
@@ -261,16 +261,16 @@ struct LessonQuestionCard: View {
     /// English to translate — never read in a French voice (C20).
     private var statement: some View {
         Text(question.statement)
-            .scaledFont(22, weight: .semibold)
-            .foregroundStyle(Theme.text)
+            .kitDisplay(23)
+            .foregroundStyle(Theme.kitInk)
             .fixedSize(horizontal: false, vertical: true)
-            .lessonPanel()
+            .lessonPanel(fill: Theme.kitSand)
     }
 
     private func pillColor(_ pill: LessonPill) -> Color {
         switch pill {
-        case .tryAgain: return Theme.warning
-        case .quickCheck, .capstone: return Theme.secondary
+        case .tryAgain: return Theme.kitAmber
+        case .quickCheck, .capstone: return Theme.kitTeal
         }
     }
 }
@@ -284,30 +284,30 @@ struct LessonCardFooterView: View {
         switch footer {
         case .rule(let skill, let rule):
             VStack(alignment: .leading, spacing: 4) {
-                LessonSectionLabel(text: "\(LessonCopy.ruleFooterLabel) · \(skill)", color: Theme.primaryText)
+                LessonSectionLabel(text: "\(LessonCopy.ruleFooterLabel) · \(skill)", color: Theme.kitAmberText)
                 Text(rule)
-                    .scaledFont(16)
-                    .foregroundStyle(Theme.text.opacity(0.88))
+                    .kitSans(16)
+                    .foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .lessonPanel()
+            .lessonPanel(fill: Theme.kitSand)
             .accessibilityElement(children: .combine)
         case .context(let sentence, let translation):
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: Space.sm) {
-                    LessonSectionLabel(text: LessonCopy.contextFooterLabel, color: Theme.secondary)
+                    LessonSectionLabel(text: LessonCopy.contextFooterLabel, color: Theme.kitTeal)
                     Spacer(minLength: 0)
-                    SpeakButton(text: sentence, size: 30)
+                    LessonSpeakButton(text: sentence, size: 30)
                 }
-                LessonHighlightedText(sentence: sentence, gap: gap, size: 19)
+                LessonHighlightedText(sentence: sentence, gap: gap, size: 20)
                 if !translation.isEmpty {
                     Text(translation)
-                        .scaledFont(15)
-                        .foregroundStyle(Theme.textSecondary)
+                        .kitSans(15)
+                        .foregroundStyle(Theme.kitSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .lessonPanel(fill: Theme.secondary.opacity(0.16))
+            .lessonPanel(fill: Theme.kitSage)
             .transition(.opacity)
         }
     }
@@ -328,13 +328,13 @@ struct LessonPracticeBar: View {
                 EmptyView()
             }
             HStack(spacing: Space.sm) {
-                LessonStatChip(icon: LessonCopy.runSymbol, color: Theme.primaryText, value: "\(model.session.combo)",
+                LessonStatChip(icon: LessonCopy.runSymbol, color: Theme.kitAmber, value: "\(model.session.combo)",
                                label: LessonCopy.runChipLabel, pop: model.comboPop)
-                LessonStatChip(icon: "star.fill", color: Theme.warningText, value: "\(model.session.xp)", label: "XP")
+                LessonStatChip(icon: "star.fill", color: Theme.kitHoney, value: "\(model.session.xp)", label: "XP")
                 Spacer(minLength: 0)
                 Text(trailingLabel)
-                    .scaledFont(13, weight: .semibold)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(13, weight: .semibold)
+                    .foregroundStyle(Theme.kitSoft)
                     .accessibilityLabel(trailingAccessibilityLabel)
             }
             .padding(.horizontal, LessonLayout.gutter)
@@ -374,14 +374,15 @@ struct LessonPracticeBar: View {
 
 // MARK: - Feedback (C10)
 
-/// The verdict sheet's tint per feedback tone.
+/// The verdict note's paper per feedback tone: mint when right, sand when close,
+/// blush when wrong or shown.
 enum LessonVerdictStyle {
-    static func tint(_ tone: LessonFeedbackTone?) -> Color? {
+    static func fill(_ tone: LessonFeedbackTone?) -> Color {
         switch tone {
-        case .correct?: return Theme.success.opacity(0.6)
-        case .close?: return Theme.warning.opacity(0.6)
-        case .incorrect?, .revealed?: return Theme.error.opacity(0.6)
-        case nil: return nil
+        case .correct?: return Theme.kitMint
+        case .close?: return Theme.kitSand
+        case .incorrect?, .revealed?: return Theme.kitBlush
+        case nil: return Theme.kitMenuPaper
         }
     }
 }
@@ -391,9 +392,9 @@ struct LessonFeedbackBox: View {
 
     private var color: Color {
         switch feedback.tone {
-        case .correct: return Theme.success
-        case .close: return Theme.warning
-        case .incorrect, .revealed: return Theme.error
+        case .correct: return Theme.kitTeal
+        case .close: return Theme.kitAmber
+        case .incorrect, .revealed: return Theme.kitAmberText
         }
     }
 
@@ -410,34 +411,34 @@ struct LessonFeedbackBox: View {
         VStack(alignment: .leading, spacing: Space.sm) {
             HStack(alignment: .center, spacing: Space.md) {
                 Image(systemName: icon)
-                    .scaledFont(16, weight: .heavy)
-                    .foregroundStyle(.white)
+                    .kitSans(15, weight: .bold)
+                    .foregroundStyle(Theme.kitCream)
                     .frame(minWidth: 18, minHeight: 18)
                     .padding(8)
                     .background(color, in: Circle())
                     .accessibilityHidden(true)
-                // White on the tinted glass: the sheet's tint already says which
-                // way it went, and white keeps the title readable on any tint.
+                // Ink on the tinted paper: the note's ground and the mark already
+                // say which way it went.
                 Text(feedback.title)
-                    .scaledFont(20, weight: .bold)
-                    .foregroundStyle(.white)
+                    .kitDisplay(23)
+                    .foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 if let speech = feedback.speech {
-                    SpeakButton(text: speech, size: 32)
+                    LessonSpeakButton(text: speech, size: 32)
                 }
             }
             if let detail = feedback.detail, !detail.isEmpty {
                 Text(detail)
-                    .scaledFont(16)
                     .italic()
-                    .foregroundStyle(.white.opacity(0.88))
+                    .kitSans(16)
+                    .foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if !feedback.alternatives.isEmpty {
                 Text("Also accepted: \(feedback.alternatives.joined(separator: ", "))")
-                    .scaledFont(13)
-                    .foregroundStyle(.white.opacity(0.8))
+                    .kitSans(13)
+                    .foregroundStyle(Theme.kitSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -451,17 +452,17 @@ struct LessonReleaseNote: View {
 
     var body: some View {
         HStack(spacing: Space.sm) {
-            Image(systemName: "arrow.right.circle.fill")
-                .scaledFont(17)
-                .foregroundStyle(Theme.secondary)
+            Image(systemName: "arrow.right.circle")
+                .kitSans(17)
+                .foregroundStyle(Theme.kitTeal)
                 .accessibilityHidden(true)
             Text(text)
-                .scaledFont(15, weight: .semibold)
-                .foregroundStyle(Theme.text)
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitInk)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .lessonPanel(fill: Theme.secondary.opacity(0.18), padding: Space.md)
+        .lessonPanel(fill: Theme.kitMint, padding: Space.md)
         .reducedMotionTransition(.move(edge: .bottom).combined(with: .opacity))
     }
 }

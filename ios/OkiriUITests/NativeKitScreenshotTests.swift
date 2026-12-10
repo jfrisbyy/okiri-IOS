@@ -98,7 +98,7 @@ final class NativeKitScreenshotTests: XCTestCase {
         // Following with nobody followed: the practical empty state and its way back.
         picker.tap()
         if app.staticTexts["home-feed-picker-title"].waitForExistence(timeout: Wait.element) {
-            let all = app.buttons["All formats"]
+            let all = app.buttons["home.feedPicker.allFormats"]
             if all.exists { all.tap() }
             app.buttons["Following"].tap()
             applyPicker(app)
@@ -126,7 +126,7 @@ final class NativeKitScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["home-account"].waitForExistence(timeout: Wait.launch), "Home did not open")
         resetToForYou(app)
         pause(Wait.feed)
-        for index in 1...9 {
+        for index in 1...12 {
             capture(String(format: "10-post-%02d", index))
             app.swipeUp()
             pause(Wait.settle)
@@ -169,11 +169,15 @@ final class NativeKitScreenshotTests: XCTestCase {
             capture("20-creator-page")
             return
         }
+        pause(1)
+        capture("70-search-start")
         field.tap()
         field.typeText("Fixture Creator catalogue\n")
         let result = app.buttons["smart-search-source-video:UCabcdefghijklmnopqrstuv"].firstMatch
         let results = app.scrollViews["smart-search-results"].firstMatch
         if results.waitForExistence(timeout: Wait.element) {
+            pause(1)
+            capture("71-search-results")
             for _ in 0..<12 {
                 if result.exists, result.isHittable { break }
                 results.swipeUp()
@@ -254,12 +258,107 @@ final class NativeKitScreenshotTests: XCTestCase {
         }
         pause(1)
         capture("50-speech-incoming-call")
+        // The call runs inside the post: nothing opens over the feed.
         let pickUp = app.buttons["feed-talk-pick-up"]
         if pickUp.exists {
             pickUp.tap()
             pause(Wait.settle)
             capture("51-speech-live-call")
+            let end = app.buttons["feed-talk-end"]
+            if end.waitForExistence(timeout: Wait.element) {
+                end.tap()
+                pause(Wait.settle)
+                capture("52-speech-call-ended")
+            } else {
+                note("In-feed call did not show its End control")
+            }
         }
+    }
+
+    // MARK: - Speech: the open prompt, recorded inside the post
+
+    @MainActor
+    func test09SpeakInFeed() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-test-speak-journal", "feed"]
+        app.launch()
+        let start = app.buttons["feed-open-speak"]
+        guard start.waitForExistence(timeout: Wait.launch) else {
+            note("Speak prompt card did not open")
+            capture("53-speak-prompt")
+            return
+        }
+        pause(1)
+        capture("53-speak-prompt")
+        start.tap()
+        pause(Wait.settle)
+        capture("54-speak-recording")
+        let stop = app.buttons["feed-speak-stop"]
+        if stop.waitForExistence(timeout: Wait.element) {
+            stop.tap()
+            pause(Wait.settle * 2)
+            capture("55-speak-result")
+        } else {
+            note("In-feed recording did not show its Stop control")
+        }
+    }
+
+    // MARK: - Captions: transcript and a phone on its side
+
+    @MainActor
+    func test10CaptionsTranscriptAndLandscape() throws {
+        let app = launchHome()
+        XCTAssertTrue(app.buttons["home-account"].waitForExistence(timeout: Wait.launch), "Home did not open")
+        resetToForYou(app)
+        pause(Wait.feed)
+        let transcript = app.buttons["Transcript"].firstMatch
+        for _ in 0..<9 {
+            if transcript.exists, transcript.isHittable { break }
+            app.swipeUp()
+            pause(Wait.settle)
+        }
+        XCUIDevice.shared.orientation = .landscapeLeft
+        pause(Wait.settle)
+        capture("16-post-landscape")
+        XCUIDevice.shared.orientation = .portrait
+        pause(Wait.settle)
+        if transcript.exists, transcript.isHittable {
+            transcript.tap()
+            pause(Wait.settle)
+            capture("15-transcript")
+        } else {
+            note("No post offered its transcript")
+        }
+    }
+
+    // MARK: - Paging trail (diagnostic)
+
+    /// The pager's own state trail (`-okiri-feed-debug`, DEBUG only) after a first swipe, a second swipe
+    /// and a short drag, so a capture shows which path moved the feed.
+    @MainActor
+    func test11PagingTrail() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-screenshots", "-okiri-native-kit-fixture", "-okiri-feed-debug"]
+        app.launch()
+        XCTAssertTrue(app.buttons["home-account"].waitForExistence(timeout: Wait.launch), "Home did not open")
+        resetToForYou(app)
+        pause(Wait.feed)
+        capture("90-trail-opened")
+        app.swipeUp()
+        pause(0.4)
+        capture("91-trail-after-first-swipe")
+        pause(2)
+        capture("92-trail-first-swipe-settled")
+        app.swipeUp()
+        pause(2)
+        capture("93-trail-second-swipe-settled")
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.64))
+        let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.60))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.2)
+        pause(0.3)
+        capture("94-trail-after-short-drag")
+        pause(2.5)
+        capture("95-trail-short-drag-settled")
     }
 
     // MARK: - Practice
@@ -311,7 +410,7 @@ final class NativeKitScreenshotTests: XCTestCase {
         guard app.staticTexts["home-feed-picker-title"].waitForExistence(timeout: Wait.element) else { return }
         let forYou = app.buttons["For you"]
         if forYou.exists { forYou.tap() }
-        let all = app.buttons["All formats"]
+        let all = app.buttons["home.feedPicker.allFormats"]
         if all.exists { all.tap() }
         applyPicker(app)
     }

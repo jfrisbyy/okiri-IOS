@@ -6,8 +6,8 @@
 //  notes, contrast pairs, common mistake — C17 / B15) followed by word cards.
 //  The AI question prefetch starts as soon as this stage appears (C9).
 //
-//  Story style since the redesign: one big glass card at a time, segments
-//  across the top for the cards, "Next" and "Start practice" at the bottom.
+//  On the kit's paper: one hairline paper card at a time, the amber progress
+//  rule across the top for the cards, "Next" and "Start practice" at the bottom.
 //  The French is the headline of each card, the English sits under it, and the
 //  rest of the card is filled with what the content already holds (the example
 //  in context, the rule, a tip), so no card is a word floating in emptiness.
@@ -32,14 +32,15 @@ struct LessonTeachingStage: View {
         VStack(spacing: 0) {
             LessonTopBar(steps: LessonSteps(count: cardCount, current: min(page, max(cardCount - 1, 0)), fill: 1),
                          onClose: onClose) {
-                GlassPill {
-                    Image(systemName: "book.fill").foregroundStyle(Theme.primaryText).accessibilityHidden(true)
-                    Text("Learn")
+                HStack(spacing: 5) {
+                    Image(systemName: "book").foregroundStyle(Theme.kitTeal).accessibilityHidden(true)
+                    Text("Learn").foregroundStyle(Theme.kitInk)
                 }
+                .kitSans(13, weight: .semibold)
             }
             Text("Learn before you practice")
-                .scaledFont(15, weight: .semibold)
-                .foregroundStyle(Theme.textSecondary)
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitSoft)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, LessonLayout.gutter)
                 .padding(.top, Space.md)
@@ -81,7 +82,7 @@ struct LessonTeachingStage: View {
                         Image(systemName: "chevron.right").accessibilityHidden(true)
                     }
                 }
-                .buttonStyle(.okiriGlass)
+                .buttonStyle(KitOutlineButtonStyle())
                 .accessibilityHint("Shows the next card")
             }
             LessonPrimaryButton(title: "Start practice") {
@@ -97,7 +98,7 @@ struct LessonTeachingStage: View {
 
 // MARK: - Card page
 
-/// One teaching page: the glass card fills the page it is on (so a short card
+/// One teaching page: the paper card fills the page it is on (so a short card
 /// is still a full story card, not a small box in an empty screen) and scrolls
 /// when its content is taller than the page.
 struct LessonCardPage<Card: View>: View {
@@ -134,16 +135,15 @@ struct LessonSkillCard: View {
             if block.isStalled {
                 HStack(spacing: 6) {
                     Image(systemName: "arrow.counterclockwise")
-                        .scaledFont(14, weight: .bold)
+                        .kitSans(14, weight: .bold)
                         .accessibilityHidden(true)
-                    Text("Let's look at this again").scaledFont(15, weight: .semibold)
+                    Text("Let's look at this again").kitSans(15, weight: .semibold)
                 }
-                .foregroundStyle(Theme.warningText)
+                .foregroundStyle(Theme.kitAmberText)
             }
             Text(block.concept.name)
-                .scaledFont(28, weight: .bold)
-                .tracking(-0.4)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(30)
+                .foregroundStyle(Theme.kitInk)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
 
@@ -151,8 +151,8 @@ struct LessonSkillCard: View {
                 teachingContent(teaching)
             } else {
                 Text(fallbackExplanation ?? block.explanation)
-                    .scaledFont(18)
-                    .foregroundStyle(Theme.text.opacity(0.9))
+                    .kitSans(18)
+                    .foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -167,9 +167,9 @@ struct LessonSkillCard: View {
 
     private var tags: some View {
         HStack(spacing: 8) {
-            Pill(text: "Skill", color: Theme.secondary, filled: true)
-            Pill(text: block.concept.category.label, color: block.concept.category.color)
-            Pill(text: block.concept.cefrLevel.rawValue, color: Theme.textSecondary)
+            LessonKitPill(text: "Skill", dot: Theme.kitTeal, filled: true)
+            LessonKitPill(text: block.concept.category.label, dot: block.concept.category.lessonKitTone)
+            LessonKitPill(text: block.concept.cefrLevel.rawValue)
             Spacer(minLength: 0)
         }
     }
@@ -177,14 +177,14 @@ struct LessonSkillCard: View {
     @ViewBuilder
     private func teachingContent(_ teaching: FoundationTeachingContent) -> some View {
         Text(teaching.rule)
-            .scaledFont(18)
-            .foregroundStyle(Theme.text.opacity(0.9))
+            .kitSans(18)
+            .foregroundStyle(Theme.kitInk)
             .fixedSize(horizontal: false, vertical: true)
         if !teaching.examples.isEmpty {
-            examples("Examples", teaching.examples, fill: Theme.secondary.opacity(0.16))
+            examples("Examples", teaching.examples, fill: Theme.kitSage)
         }
         if !teaching.contrast.isEmpty {
-            examples("Compare", teaching.contrast, fill: Theme.primary.opacity(0.14))
+            examples("Compare", teaching.contrast, fill: Theme.kitBlush)
         }
         if let mistake = teaching.commonMistake?.trimmingCharacters(in: .whitespacesAndNewlines), !mistake.isEmpty {
             LessonTipChip(systemImage: "exclamationmark.triangle.fill", title: "Common mistake", text: mistake)
@@ -205,21 +205,21 @@ struct LessonSkillCard: View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(item.fr)
-                    .scaledFont(LessonLayout.frenchLine, weight: .bold)
-                    .foregroundStyle(Theme.text)
+                    .kitDisplay(LessonLayout.frenchLine)
+                    .foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
-                SpeakButton(text: item.fr, size: 28)
+                LessonSpeakButton(text: item.fr, size: 28)
             }
             Text(item.en)
-                .scaledFont(15)
-                .foregroundStyle(Theme.textSecondary)
+                .kitSans(15)
+                .foregroundStyle(Theme.kitSoft)
                 .fixedSize(horizontal: false, vertical: true)
             if let note = item.note?.trimmingCharacters(in: .whitespacesAndNewlines), !note.isEmpty {
                 Text(note)
-                    .scaledFont(13)
                     .italic()
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(13)
+                    .foregroundStyle(Theme.kitSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -229,28 +229,28 @@ struct LessonSkillCard: View {
     private func workedExample(_ example: GapItem) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
-                LessonSectionLabel(text: "From your items", color: Theme.secondary)
+                LessonSectionLabel(text: "From your items", color: Theme.kitTeal)
                 Spacer(minLength: 0)
-                SpeakButton(text: example.exampleSentence.isEmpty ? example.frenchWord : example.exampleSentence, size: 30)
+                LessonSpeakButton(text: example.exampleSentence.isEmpty ? example.frenchWord : example.exampleSentence, size: 30)
             }
             if example.exampleSentence.isEmpty {
                 Text(example.frenchWord)
-                    .scaledFont(22, weight: .bold)
-                    .foregroundStyle(Theme.primaryText)
+                    .kitDisplay(24)
+                    .foregroundStyle(Theme.kitInk)
                 Text(example.englishTranslation)
-                    .scaledFont(15)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitSoft)
             } else {
-                LessonHighlightedText(sentence: example.exampleSentence, gap: example, size: 19)
+                LessonHighlightedText(sentence: example.exampleSentence, gap: example, size: 20)
                 if !example.exampleTranslation.isEmpty {
                     Text(example.exampleTranslation)
-                        .scaledFont(15)
-                        .foregroundStyle(Theme.textSecondary)
+                        .kitSans(15)
+                        .foregroundStyle(Theme.kitSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
-        .lessonPanel()
+        .lessonPanel(fill: Theme.kitMint)
     }
 }
 
@@ -286,9 +286,9 @@ struct LessonWordCard: View {
 
     private var tags: some View {
         HStack(spacing: 8) {
-            Pill(text: gap.category.label, color: gap.category.color, filled: true)
-            if let level = gap.cefrLevel { Pill(text: level.rawValue, color: Theme.textSecondary) }
-            if gap.isNew { Pill(text: "New", color: Theme.secondary) }
+            LessonKitPill(text: gap.category.label, dot: gap.category.lessonKitTone)
+            if let level = gap.cefrLevel { LessonKitPill(text: level.rawValue) }
+            if gap.isNew { LessonKitPill(text: "New", dot: Theme.kitAmber) }
             Spacer(minLength: 0)
         }
     }
@@ -297,27 +297,26 @@ struct LessonWordCard: View {
     private var headword: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             Text(gap.frenchWord)
-                .scaledFont(LessonLayout.frenchHero, weight: .bold)
-                .tracking(-0.5)
-                .foregroundStyle(Theme.primaryText)
+                .kitDisplay(LessonLayout.frenchHero)
+                .foregroundStyle(Theme.kitInk)
                 .fixedSize(horizontal: false, vertical: true)
             if let pronunciation = gap.pronunciation, !pronunciation.isEmpty {
                 Text(pronunciation)
-                    .scaledFont(15)
                     .italic()
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitSoft)
             }
             if !grammarTags.isEmpty {
                 FlowLayout(spacing: 6, lineSpacing: 6) {
                     ForEach(grammarTags, id: \.self) { tag in
-                        GrammarChip(text: tag, accent: Theme.primaryText)
+                        LessonKitPill(text: tag)
                     }
                 }
             }
             if let base = gap.baseForm, !base.isEmpty {
                 HStack(spacing: 5) {
-                    Text("Base form:").scaledFont(14, weight: .semibold).foregroundStyle(Theme.textSecondary)
-                    Text(base).scaledFont(14, weight: .bold).foregroundStyle(Theme.text)
+                    Text("Base form:").kitSans(14, weight: .semibold).foregroundStyle(Theme.kitSoft)
+                    Text(base).kitSans(14, weight: .bold).foregroundStyle(Theme.kitInk)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -330,8 +329,8 @@ struct LessonWordCard: View {
 
     private var meaning: some View {
         Text(gap.englishTranslation)
-            .scaledFont(22, weight: .semibold)
-            .foregroundStyle(Theme.text)
+            .kitSans(21, weight: .medium)
+            .foregroundStyle(Theme.kitInk)
             .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -339,19 +338,19 @@ struct LessonWordCard: View {
     private var exampleInContext: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
-                LessonSectionLabel(text: "In context", color: Theme.secondary)
+                LessonSectionLabel(text: "In context", color: Theme.kitTeal)
                 Spacer(minLength: 0)
-                SpeakButton(text: gap.exampleSentence, size: 30)
+                LessonSpeakButton(text: gap.exampleSentence, size: 30)
             }
-            LessonHighlightedText(sentence: gap.exampleSentence, gap: gap, size: 19)
+            LessonHighlightedText(sentence: gap.exampleSentence, gap: gap, size: 20)
             if !gap.exampleTranslation.isEmpty {
                 Text(gap.exampleTranslation)
-                    .scaledFont(15)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .lessonPanel(fill: Theme.secondary.opacity(0.16))
+        .lessonPanel(fill: Theme.kitSage)
     }
 
     @ViewBuilder
@@ -361,11 +360,7 @@ struct LessonWordCard: View {
                 LessonSectionLabel(text: "Related words")
                 FlowLayout(spacing: 6, lineSpacing: 6) {
                     ForEach(related, id: \.self) { word in
-                        Text(word)
-                            .scaledFont(14, weight: .medium)
-                            .foregroundStyle(Theme.primaryText)
-                            .padding(.horizontal, 12).padding(.vertical, 6)
-                            .glassSurface(in: Capsule())
+                        LessonKitPill(text: word)
                     }
                 }
             }

@@ -228,3 +228,4 @@ Services/ScriptTeachingModels.swift
 Services/ScriptTeachingEngine.swift
 Services/ScriptTeachingProgress.swift
 Services/ScriptTeachingPresentation.swift  # Feed/Learn session; its AVFoundation cue player (ScriptTeachingAudioPlayer.swift) stays out
+Services/FeedLooks.swift            # native kit: which look a post wears (pure, stable per post)

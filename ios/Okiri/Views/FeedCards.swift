@@ -6,10 +6,11 @@
 //  card per page — a vertical Short, a clip from a long video over its blurred
 //  thumbnail, a news snap, a quick check and a speaking prompt, plus the
 //  pass-2 micro lesson and progress cards (`FeedPracticeCards.swift`) — with
-//  the calm chrome on top: subtitles timed to the player, the right rail (like,
-//  save, more — never a count), the source pill that opens the details sheet,
-//  and on video cards "Say it" for the subtitle line on screen ("Copy the
-//  subtitle", recorded in the sheet `FeedShadowingSheet`).
+//  the calm chrome on top: captions timed to the player in the post's own look
+//  (`FeedCaptionViews.swift`, chosen by `FeedLooks`), the post's deck (caption,
+//  byline with Follow, bookmark and more — never a count), and on video cards
+//  "Say it" for the line on screen ("Copy the subtitle", recorded in the sheet
+//  `FeedShadowingSheet`). A Talk call and a Speak prompt run inside their page.
 //
 //  Cards only draw and report. What plays, where a player seeks, what a tap
 //  looks up and how an answer reads are decided in `FeedPlayback.swift` and
@@ -32,7 +33,6 @@ struct FeedCardActions {
     var lookUpWord: (FeedItem, String, String) -> Void
     var openFullVideo: (FeedItem) -> Void
     var readArticle: (FeedItem) -> Void
-    var speak: (FeedItem) -> Void
     var answer: (FeedItem, Int) -> Void
     /// The card on screen started (true) or stopped (false) playing.
     var playbackChanged: (Bool) -> Void
@@ -53,7 +53,8 @@ struct FeedCardActions {
     /// Wave 5 (source pages): the creator, channel or outlet name on a card was tapped. The
     /// source-pages package routes it; while nil, the name opens the details sheet as before.
     var onOpenSource: ((SourceRef) -> Void)? = nil
-    var openTalk: (FeedItem) -> Void = { _ in }
+    /// Native kit: "Transcript" on a video post.
+    var showTranscript: (FeedItem) -> Void = { _ in }
     var advanceAfterPractice: (FeedItem) -> Void = { _ in }
     /// Native kit: "Show again later" on a post (the request toggles).
     var showAgain: (FeedItem) -> Void = { _ in }
@@ -88,6 +89,7 @@ private enum Layout {
     /// A wide post: its band under the frame and the expand glyph on the frame.
     static let wideBandTop: CGFloat = 14
     static let wideLinkSize: CGFloat = 13
+    static let wideTitleSize: CGFloat = 13
     static let wideExpandGlyph: CGFloat = 19
     static let progressHeight: CGFloat = 3
     static let micSize: CGFloat = 84
@@ -111,6 +113,9 @@ struct FeedCardPage: View {
     let insets: FeedChromeInsets
     let actions: FeedCardActions
     var canProgress = false
+    /// This post is the feed's settled page and the feed is in front, a drag in progress included: what
+    /// a call or a recording running inside the post lives by (`canProgress` drops as a drag starts).
+    var staysLive = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var burstCount = 0
@@ -160,11 +165,13 @@ struct FeedCardPage: View {
                           onSingleTap: actions.togglePause, onDoubleTap: doubleTap,
                           onPlaybackChange: actions.playbackChanged, onTimeSample: timeSample)
         case .clip:
-            FeedClipCard(item: item, controller: controller, shouldPlay: shouldPlay,
+            FeedClipCard(item: item, model: model, controller: controller, shouldPlay: shouldPlay,
                          preparation: model.preparationState(for: item), insets: insets,
+                         look: look, showsCaptions: showsCaptions, savedKeys: savedKeys,
                          onSingleTap: actions.togglePause, onDoubleTap: doubleTap,
                          onOpenFull: { actions.openFullVideo(item) },
                          onDetails: { actions.showDetails(item) },
+                         onWord: lookUpWord, onSay: sayAction, onTranscript: showTranscript,
                          onPlaybackChange: actions.playbackChanged, onTimeSample: timeSample)
         case .news:
             FeedNewsCard(item: item, context: context, insets: insets, onDoubleTap: doubleTap,
@@ -186,7 +193,7 @@ struct FeedCardPage: View {
                               onReveal: { actions.revealSayIt(item) }, onSay: { actions.sayIt(item) })
             } else {
                 FeedSpeakPromptCard(item: item, targetName: context.targetName, insets: insets, onDoubleTap: doubleTap,
-                                    onSpeak: { actions.speak(item) })
+                                    isActive: staysLive)
             }
         case .microLesson:
             FeedMicroLessonCard(item: item, model: model, insets: insets, onDoubleTap: doubleTap,
@@ -202,7 +209,7 @@ struct FeedCardPage: View {
         case .talkScene, .textScene:
             if let scene = item.scene, scene.mode == .talk {
                 FeedTalkSceneCard(item: item, scene: scene, insets: insets, onDoubleTap: doubleTap,
-                                  onPickUp: { actions.openTalk(item) })
+                                  isActive: staysLive)
             } else if let scene = item.scene {
                 FeedTextSceneCard(item: item, scene: scene, scenes: model.scenes, language: model.language, insets: insets,
                                   onDoubleTap: doubleTap, canInteract: canProgress)
@@ -253,16 +260,20 @@ struct FeedCardPage: View {
     private var chrome: some View {
         VStack(spacing: Layout.chromeSpacing) {
             Spacer(minLength: 0)
-            if item.kind.isVideo, presentation.okiriSubtitles == .overlay, let controller {   // FE-19 kill switch
-                FeedSubtitleView(item: item, model: model, controller: controller, savedKeys: savedKeys,
-                                 onWord: { word, line in actions.lookUpWord(item, word, line) })
-                    .padding(.horizontal, Space.lg)
+            // A full-height video carries its captions here, over the picture; a wide one draws them in
+            // its own band under the frame (`FeedClipCard`).
+            if item.kind == .short, showsCaptions, let controller {
+                FeedCaptionOverlay(item: item, model: model, controller: controller, look: look, savedKeys: savedKeys,
+                                   onWord: lookUpWord, onSay: sayAction, onTranscript: showTranscript)
+                    .padding(.leading, KitMetrics.deckLeading)
+                    .padding(.trailing, KitMetrics.deckTrailing)
             }
             if let label = ReverseVideo.subtitlesLabel(for: item) {   // wave 5: reverse videos
                 FeedAISubtitlesLabel(text: label)
                     .padding(.horizontal, Space.lg)
             }
-            if item.kind.isVideo, presentation.sayIt, let controller {   // FE-19: speech switch
+            // "Say it" rides with the captions; it keeps its own row only where the captions are switched off.
+            if item.kind.isVideo, presentation.sayIt, !showsCaptions, let controller {   // FE-19: speech switch
                 HStack {
                     Spacer(minLength: 0)
                     FeedSayItButton(item: item, model: model, controller: controller,
@@ -283,9 +294,38 @@ struct FeedCardPage: View {
         .padding(.bottom, insets.safeBottom + KitMetrics.deckBottom)
     }
 
-    /// A Short carries its title in the deck; every other post prints its own headline.
+    /// A Short carries its title in the deck until its captions take that place (the cover look prints
+    /// the title itself); every other post prints its own headline.
     private var deckTitle: String? {
-        FeedCardChrome.showsTitleLine(for: item) ? item.title : nil
+        guard FeedCardChrome.showsTitleLine(for: item) else { return nil }
+        if showsCaptions, look == .cover || hasCaptionLines { return nil }
+        return item.title
+    }
+
+    /// The look this video post wears (`FeedLooks`): stable for the post, presentation only.
+    private var look: FeedVideoLook { FeedLooks.videoLook(for: item) }
+
+    /// Okiri's captions are drawn for this video (FE-19: the captions switch can turn them off).
+    private var showsCaptions: Bool {
+        item.kind.isVideo && presentation.okiriSubtitles == .overlay
+    }
+
+    private var hasCaptionLines: Bool {
+        model.subtitleSegments(for: item)?.isEmpty == false
+    }
+
+    /// "Say it" for the line on screen; nil where speech is switched off (FE-19).
+    private var sayAction: ((TranscriptSegment) -> Void)? {
+        guard presentation.sayIt else { return nil }
+        return { line in actions.sayLine(item, line) }
+    }
+
+    private func lookUpWord(_ word: String, _ line: String) {
+        actions.lookUpWord(item, word, line)
+    }
+
+    private func showTranscript() {
+        actions.showTranscript(item)
     }
 
     private var badgeLabels: [String] {
@@ -490,18 +530,38 @@ struct FeedShortCard: View {
 /// chosen window. The page is a little shorter than the screen so the next post shows beneath.
 struct FeedClipCard: View {
     let item: FeedItem
+    let model: FeedModel
     let controller: YouTubePlayerController?
     let shouldPlay: Bool
     let preparation: FeedPreparation?
     let insets: FeedChromeInsets
+    /// The caption look, and whether Okiri's captions are drawn at all (FE-19).
+    let look: FeedVideoLook
+    let showsCaptions: Bool
+    let savedKeys: Set<String>
     let onSingleTap: () -> Void
     let onDoubleTap: () -> Void
     let onOpenFull: () -> Void
     var onDetails: () -> Void = {}
+    /// (headword, the line it was tapped in)
+    let onWord: (String, String) -> Void
+    var onSay: ((TranscriptSegment) -> Void)? = nil
+    var onTranscript: (() -> Void)? = nil
     let onPlaybackChange: (Bool) -> Void
     let onTimeSample: (Double, Bool) -> Void
 
+    /// A phone on its side: the frame takes the page and the captions sit on the picture.
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
     var body: some View {
+        if verticalSizeClass == .compact {
+            sideways
+        } else {
+            upright
+        }
+    }
+
+    private var upright: some View {
         ZStack {
             FeedBackdrop(urlString: item.video?.thumbnailUrl, dim: 0)
                 .overlay(Theme.kitWideWash)
@@ -511,6 +571,28 @@ struct FeedClipCard: View {
                 player
                 band
                 Spacer(minLength: insets.bottom)
+            }
+        }
+    }
+
+    /// Landscape: the whole frame on black, the caption over its lower part, above the byline.
+    private var sideways: some View {
+        ZStack {
+            Color.black
+                .modifier(FeedTapTargets(onDoubleTap: onDoubleTap, onSingleTap: onSingleTap))
+            player
+            Theme.kitCaptionScrim
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+            if showsCaptions, let controller {
+                VStack(spacing: 0) {
+                    Spacer(minLength: insets.top)
+                    FeedCaptionOverlay(item: item, model: model, controller: controller, look: .caption,
+                                       savedKeys: savedKeys, onWord: onWord, onSay: onSay, onTranscript: onTranscript)
+                        .padding(.leading, KitMetrics.deckLeading)
+                        .padding(.trailing, KitMetrics.deckTrailing)
+                        .padding(.bottom, insets.bottom)
+                }
             }
         }
     }
@@ -550,15 +632,38 @@ struct FeedClipCard: View {
                                       failed: controller?.failure != nil)
     }
 
-    /// Under the frame: the clip's title and the way to the whole episode.
+    /// Under the frame: the clip's title, the line being spoken with the lines that follow, and the
+    /// way to the whole episode. Without captions the title takes the caption's place.
     private var band: some View {
         VStack(alignment: .leading, spacing: Space.xs) {
-            FeedPostCaption(title: item.title, onTap: onDetails)
+            if showsCaptions, let controller {
+                bandTitle
+                FeedCaptionBand(item: item, model: model, controller: controller, look: look, savedKeys: savedKeys,
+                                onWord: onWord, onSay: onSay, onTranscript: onTranscript)
+            } else {
+                FeedPostCaption(title: item.title, onTap: onDetails)
+            }
             fullEpisodeLink
         }
         .padding(.leading, KitMetrics.deckLeading)
         .padding(.trailing, KitMetrics.deckTrailing)
         .padding(.top, Layout.wideBandTop)
+    }
+
+    /// The clip's own title, small above its captions; it opens the details like the caption did.
+    private var bandTitle: some View {
+        Button(action: onDetails) {
+            Text(item.title)
+                .kitSans(Layout.wideTitleSize, weight: .semibold)
+                .foregroundStyle(.white.opacity(0.85))
+                .lineLimit(1)
+                .shadow(color: FeedPostTone.picture.shadow, radius: 4, y: 1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(.isHeader)
+        .accessibilityHint("Shows details about this post")
     }
 
     @ViewBuilder

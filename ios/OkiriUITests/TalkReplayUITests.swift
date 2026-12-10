@@ -19,9 +19,12 @@ final class TalkReplayUITests: XCTestCase {
         let pickUp = app.buttons["feed-talk-pick-up"]
         XCTAssertTrue(pickUp.waitForExistence(timeout: 10))
         pickUp.tap()
+        // The call runs inside the post: it ends there and the post says what was kept.
+        XCTAssertTrue(app.descendants(matching: .any)["feed-talk-live"].waitForExistence(timeout: 10))
         talkMic(in: app).tap()
         XCTAssertTrue(app.staticTexts["Bien sûr, un café."].waitForExistence(timeout: 10))
-        app.buttons["End call and see recap"].tap()
+        app.buttons["feed-talk-end"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["feed-talk-saved"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["Speak your reply"].exists)
     }
 

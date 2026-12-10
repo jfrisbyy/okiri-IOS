@@ -1,0 +1,533 @@
+{
+ "A": [
+  {
+   "id": "F-taste-lift",
+   "value": 0.535255960068655,
+   "kind": ">=",
+   "bound": 2.0,
+   "desc": "mean lift of true top-3 nodes, days 3+, over catalogue share"
+  },
+  {
+   "id": "F-taste-rising",
+   "value": 0.25,
+   "kind": ">=",
+   "bound": 1.0,
+   "desc": "share of viewers whose top-3 share rose from day 0 to days 3+"
+  },
+  {
+   "id": "F-dislike-ratio",
+   "value": 1.6904073274938123,
+   "kind": "<=",
+   "bound": 0.34,
+   "desc": "disliked-domain share days 2+ over its catalogue share"
+  },
+  {
+   "id": "F-dislike-abs",
+   "value": 0.5,
+   "kind": "<=",
+   "bound": 0.03,
+   "desc": "worst disliked-domain share of content days 2+"
+  },
+  {
+   "id": "F-not-interested-node",
+   "value": 0.05982905982905983,
+   "kind": "<=",
+   "bound": 0.05,
+   "desc": "worst share of later content from a node marked not interested"
+  },
+  {
+   "id": "F-not-interested-creator",
+   "value": 0.0,
+   "kind": "<=",
+   "bound": 0.0,
+   "desc": "same-creator cards later in the session after not interested"
+  },
+  {
+   "id": "F-repeats",
+   "value": 0.0,
+   "kind": "<=",
+   "bound": 0.0,
+   "desc": "content items shown twice in the week (not liked or saved)"
+  },
+  {
+   "id": "F-incomprehensible",
+   "value": 0.4888888888888889,
+   "kind": "<=",
+   "bound": 0.05,
+   "desc": "worst share of content truly incomprehensible to the viewer"
+  },
+  {
+   "id": "F-hidden-interest",
+   "value": 0.125,
+   "kind": ">=",
+   "bound": 0.5,
+   "desc": "share of viewers whose hidden interest is shown above its catalogue share, days 3+"
+  },
+  {
+   "id": "V-cold-20",
+   "value": 0.3605515102675416,
+   "kind": ">=",
+   "bound": 0.25,
+   "desc": "first 20 cards: expected completion, share of the way from random to the oracle"
+  },
+  {
+   "id": "V-cold-skip",
+   "value": 0.2489583333333333,
+   "kind": "<=",
+   "bound": 0.35,
+   "desc": "first 20 cards: fast skips"
+  },
+  {
+   "id": "V-react-8",
+   "value": 1.6593692891722605,
+   "kind": ">=",
+   "bound": 2.0,
+   "desc": "after a like or save: that domain in the next 8 cards, over its catalogue share"
+  },
+  {
+   "id": "V-adapt-swipes",
+   "value": 19.697916666666668,
+   "kind": "<=",
+   "bound": 8.0,
+   "desc": "cards from the first completed mood card until the mood holds 2 of the last 6 (median per viewer, mean)"
+  },
+  {
+   "id": "V-adapt-lift",
+   "value": 1.2726578884179485,
+   "kind": ">=",
+   "bound": 2.0,
+   "desc": "mood-domain share in cards 9+ of the session over its catalogue share"
+  },
+  {
+   "id": "V-explore-hit",
+   "value": 0.4945775374543757,
+   "kind": ">=",
+   "bound": 0.5,
+   "desc": "exploration cards (days 1+) completed or truly liked"
+  },
+  {
+   "id": "V-explore-lift",
+   "value": 1.0769351809071208,
+   "kind": ">=",
+   "bound": 1.5,
+   "desc": "exploration cards truly liked, over a random eligible card"
+  },
+  {
+   "id": "V-div-domains",
+   "value": 6.509479767284116,
+   "kind": ">=",
+   "bound": 4.0,
+   "desc": "distinct domains per 12 consecutive content cards, days 1+"
+  },
+  {
+   "id": "V-div-creator",
+   "value": 0.1509433962264151,
+   "kind": "<=",
+   "bound": 0.1,
+   "desc": "largest share of one creator in a viewer's week"
+  },
+  {
+   "id": "V-div-spacing",
+   "value": 18.0,
+   "kind": "<=",
+   "bound": 0.0,
+   "desc": "same creator inside 4 cards"
+  },
+  {
+   "id": "V-gain-15",
+   "value": 5.043433505634185,
+   "kind": "report",
+   "bound": null,
+   "desc": "true words learned per 15 minutes of feed time"
+  },
+  {
+   "id": "V-i+1-minutes",
+   "value": 0.8385107730953195,
+   "kind": ">=",
+   "bound": 0.75,
+   "desc": "share of watch time on cards truly in the comfort or stretch window"
+  },
+  {
+   "id": "V-completion",
+   "value": 0.42143324335009263,
+   "kind": "report",
+   "bound": null,
+   "desc": "cards watched to the end, days 1+"
+  },
+  {
+   "id": "V-match",
+   "value": -0.10229040984631188,
+   "kind": ">=",
+   "bound": 0.35,
+   "desc": "days 1+: expected completion of the cards shown, share of the way from random to the oracle"
+  },
+  {
+   "id": "V-taste-mean",
+   "value": -0.045040709398092044,
+   "kind": "report",
+   "bound": null,
+   "desc": "days 1+: the viewer's true taste for the cards shown (-1 to 1)"
+  },
+  {
+   "id": "V-calibration",
+   "value": 0.26676739105539854,
+   "kind": "<=",
+   "bound": 0.22,
+   "desc": "Brier score of P(complete), first 100 cards"
+  }
+ ],
+ "B": [
+  {
+   "id": "F-taste-lift",
+   "value": 0.5293889763996206,
+   "kind": ">=",
+   "bound": 2.0,
+   "desc": "mean lift of true top-3 nodes, days 3+, over catalogue share"
+  },
+  {
+   "id": "F-taste-rising",
+   "value": 0.25,
+   "kind": ">=",
+   "bound": 1.0,
+   "desc": "share of viewers whose top-3 share rose from day 0 to days 3+"
+  },
+  {
+   "id": "F-dislike-ratio",
+   "value": 1.6281903565290452,
+   "kind": "<=",
+   "bound": 0.34,
+   "desc": "disliked-domain share days 2+ over its catalogue share"
+  },
+  {
+   "id": "F-dislike-abs",
+   "value": 0.5,
+   "kind": "<=",
+   "bound": 0.03,
+   "desc": "worst disliked-domain share of content days 2+"
+  },
+  {
+   "id": "F-not-interested-node",
+   "value": 0.05982905982905983,
+   "kind": "<=",
+   "bound": 0.05,
+   "desc": "worst share of later content from a node marked not interested"
+  },
+  {
+   "id": "F-not-interested-creator",
+   "value": 0.0,
+   "kind": "<=",
+   "bound": 0.0,
+   "desc": "same-creator cards later in the session after not interested"
+  },
+  {
+   "id": "F-repeats",
+   "value": 0.0,
+   "kind": "<=",
+   "bound": 0.0,
+   "desc": "content items shown twice in the week (not liked or saved)"
+  },
+  {
+   "id": "F-incomprehensible",
+   "value": 0.4666666666666667,
+   "kind": "<=",
+   "bound": 0.05,
+   "desc": "worst share of content truly incomprehensible to the viewer"
+  },
+  {
+   "id": "F-hidden-interest",
+   "value": 0.10416666666666667,
+   "kind": ">=",
+   "bound": 0.5,
+   "desc": "share of viewers whose hidden interest is shown above its catalogue share, days 3+"
+  },
+  {
+   "id": "V-cold-20",
+   "value": 0.3519218275488223,
+   "kind": ">=",
+   "bound": 0.25,
+   "desc": "first 20 cards: expected completion, share of the way from random to the oracle"
+  },
+  {
+   "id": "V-cold-skip",
+   "value": 0.24375,
+   "kind": "<=",
+   "bound": 0.35,
+   "desc": "first 20 cards: fast skips"
+  },
+  {
+   "id": "V-react-8",
+   "value": 1.449960143427313,
+   "kind": ">=",
+   "bound": 2.0,
+   "desc": "after a like or save: that domain in the next 8 cards, over its catalogue share"
+  },
+  {
+   "id": "V-adapt-swipes",
+   "value": 19.395833333333332,
+   "kind": "<=",
+   "bound": 8.0,
+   "desc": "cards from the first completed mood card until the mood holds 2 of the last 6 (median per viewer, mean)"
+  },
+  {
+   "id": "V-adapt-lift",
+   "value": 0.9079107325905782,
+   "kind": ">=",
+   "bound": 2.0,
+   "desc": "mood-domain share in cards 9+ of the session over its catalogue share"
+  },
+  {
+   "id": "V-explore-hit",
+   "value": 0.4601816875254375,
+   "kind": ">=",
+   "bound": 0.5,
+   "desc": "exploration cards (days 1+) completed or truly liked"
+  },
+  {
+   "id": "V-explore-lift",
+   "value": 1.15270325265071,
+   "kind": ">=",
+   "bound": 1.5,
+   "desc": "exploration cards truly liked, over a random eligible card"
+  },
+  {
+   "id": "V-div-domains",
+   "value": 6.602073073448768,
+   "kind": ">=",
+   "bound": 4.0,
+   "desc": "distinct domains per 12 consecutive content cards, days 1+"
+  },
+  {
+   "id": "V-div-creator",
+   "value": 0.1509433962264151,
+   "kind": "<=",
+   "bound": 0.1,
+   "desc": "largest share of one creator in a viewer's week"
+  },
+  {
+   "id": "V-div-spacing",
+   "value": 16.0,
+   "kind": "<=",
+   "bound": 0.0,
+   "desc": "same creator inside 4 cards"
+  },
+  {
+   "id": "V-gain-15",
+   "value": 4.869412715949719,
+   "kind": "report",
+   "bound": null,
+   "desc": "true words learned per 15 minutes of feed time"
+  },
+  {
+   "id": "V-i+1-minutes",
+   "value": 0.842299503680121,
+   "kind": ">=",
+   "bound": 0.75,
+   "desc": "share of watch time on cards truly in the comfort or stretch window"
+  },
+  {
+   "id": "V-completion",
+   "value": 0.417492519198567,
+   "kind": "report",
+   "bound": null,
+   "desc": "cards watched to the end, days 1+"
+  },
+  {
+   "id": "V-match",
+   "value": -0.1054767410209087,
+   "kind": ">=",
+   "bound": 0.35,
+   "desc": "days 1+: expected completion of the cards shown, share of the way from random to the oracle"
+  },
+  {
+   "id": "V-taste-mean",
+   "value": -0.05180075851530563,
+   "kind": "report",
+   "bound": null,
+   "desc": "days 1+: the viewer's true taste for the cards shown (-1 to 1)"
+  },
+  {
+   "id": "V-calibration",
+   "value": 0.2538563953316879,
+   "kind": "<=",
+   "bound": 0.22,
+   "desc": "Brier score of P(complete), first 100 cards"
+  }
+ ],
+ "C": [
+  {
+   "id": "F-taste-lift",
+   "value": 0.6687391876938986,
+   "kind": ">=",
+   "bound": 2.0,
+   "desc": "mean lift of true top-3 nodes, days 3+, over catalogue share"
+  },
+  {
+   "id": "F-taste-rising",
+   "value": 0.2916666666666667,
+   "kind": ">=",
+   "bound": 1.0,
+   "desc": "share of viewers whose top-3 share rose from day 0 to days 3+"
+  },
+  {
+   "id": "F-dislike-ratio",
+   "value": 1.9043086164013963,
+   "kind": "<=",
+   "bound": 0.34,
+   "desc": "disliked-domain share days 2+ over its catalogue share"
+  },
+  {
+   "id": "F-dislike-abs",
+   "value": 0.6,
+   "kind": "<=",
+   "bound": 0.03,
+   "desc": "worst disliked-domain share of content days 2+"
+  },
+  {
+   "id": "F-not-interested-node",
+   "value": 0.05982905982905983,
+   "kind": "<=",
+   "bound": 0.05,
+   "desc": "worst share of later content from a node marked not interested"
+  },
+  {
+   "id": "F-not-interested-creator",
+   "value": 0.0,
+   "kind": "<=",
+   "bound": 0.0,
+   "desc": "same-creator cards later in the session after not interested"
+  },
+  {
+   "id": "F-repeats",
+   "value": 0.0,
+   "kind": "<=",
+   "bound": 0.0,
+   "desc": "content items shown twice in the week (not liked or saved)"
+  },
+  {
+   "id": "F-incomprehensible",
+   "value": 0.4444444444444444,
+   "kind": "<=",
+   "bound": 0.05,
+   "desc": "worst share of content truly incomprehensible to the viewer"
+  },
+  {
+   "id": "F-hidden-interest",
+   "value": 0.20833333333333334,
+   "kind": ">=",
+   "bound": 0.5,
+   "desc": "share of viewers whose hidden interest is shown above its catalogue share, days 3+"
+  },
+  {
+   "id": "V-cold-20",
+   "value": 0.36075153760701756,
+   "kind": ">=",
+   "bound": 0.25,
+   "desc": "first 20 cards: expected completion, share of the way from random to the oracle"
+  },
+  {
+   "id": "V-cold-skip",
+   "value": 0.2489583333333333,
+   "kind": "<=",
+   "bound": 0.35,
+   "desc": "first 20 cards: fast skips"
+  },
+  {
+   "id": "V-react-8",
+   "value": 1.5351747289373887,
+   "kind": ">=",
+   "bound": 2.0,
+   "desc": "after a like or save: that domain in the next 8 cards, over its catalogue share"
+  },
+  {
+   "id": "V-adapt-swipes",
+   "value": 19.677083333333332,
+   "kind": "<=",
+   "bound": 8.0,
+   "desc": "cards from the first completed mood card until the mood holds 2 of the last 6 (median per viewer, mean)"
+  },
+  {
+   "id": "V-adapt-lift",
+   "value": 0.9743676593710636,
+   "kind": ">=",
+   "bound": 2.0,
+   "desc": "mood-domain share in cards 9+ of the session over its catalogue share"
+  },
+  {
+   "id": "V-explore-hit",
+   "value": 0.48537033500268795,
+   "kind": ">=",
+   "bound": 0.5,
+   "desc": "exploration cards (days 1+) completed or truly liked"
+  },
+  {
+   "id": "V-explore-lift",
+   "value": 1.1550395723371316,
+   "kind": ">=",
+   "bound": 1.5,
+   "desc": "exploration cards truly liked, over a random eligible card"
+  },
+  {
+   "id": "V-div-domains",
+   "value": 6.304828135959448,
+   "kind": ">=",
+   "bound": 4.0,
+   "desc": "distinct domains per 12 consecutive content cards, days 1+"
+  },
+  {
+   "id": "V-div-creator",
+   "value": 0.1509433962264151,
+   "kind": "<=",
+   "bound": 0.1,
+   "desc": "largest share of one creator in a viewer's week"
+  },
+  {
+   "id": "V-div-spacing",
+   "value": 14.0,
+   "kind": "<=",
+   "bound": 0.0,
+   "desc": "same creator inside 4 cards"
+  },
+  {
+   "id": "V-gain-15",
+   "value": 4.75486841900022,
+   "kind": "report",
+   "bound": null,
+   "desc": "true words learned per 15 minutes of feed time"
+  },
+  {
+   "id": "V-i+1-minutes",
+   "value": 0.8440743448888931,
+   "kind": ">=",
+   "bound": 0.75,
+   "desc": "share of watch time on cards truly in the comfort or stretch window"
+  },
+  {
+   "id": "V-completion",
+   "value": 0.4243679703624616,
+   "kind": "report",
+   "bound": null,
+   "desc": "cards watched to the end, days 1+"
+  },
+  {
+   "id": "V-match",
+   "value": -0.11034987642544757,
+   "kind": ">=",
+   "bound": 0.35,
+   "desc": "days 1+: expected completion of the cards shown, share of the way from random to the oracle"
+  },
+  {
+   "id": "V-taste-mean",
+   "value": -0.05048609493613913,
+   "kind": "report",
+   "bound": null,
+   "desc": "days 1+: the viewer's true taste for the cards shown (-1 to 1)"
+  },
+  {
+   "id": "V-calibration",
+   "value": 0.24268145798488783,
+   "kind": "<=",
+   "bound": 0.22,
+   "desc": "Brier score of P(complete), first 100 cards"
+  }
+ ]
+}

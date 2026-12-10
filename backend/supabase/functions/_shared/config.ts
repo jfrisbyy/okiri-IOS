@@ -2528,4 +2528,18 @@ export const KIDS_CONFIG = {
   http: { maxBodyBytes: 16_384 },
   /** Kids catalogue: an item's appeal for the child's audience must reach this to be offered in a feed. */
   catalogue: { appealFloor: 0.1 },
+  /**
+   * Weekly content packs (spec §5.9 "this week's packs"). A pack is one KidsContent-<lang>.json (the same schema the
+   * app bundles) published as a catalogue item `pack.<lang>` whose revision is the pack's version, with the file in
+   * the private `kids-packs` Storage bucket (migration 0045). Devices fetch it through `device_asset` only.
+   */
+  packs: {
+    bucket: "kids-packs",
+    itemIdPrefix: "pack.",
+    assetPrefix: "kids/packs/",
+    /** The largest pack file a device accepts; the bucket enforces the same limit. */
+    maxBytes: 4_000_000,
+    /** How long a published manifest stays valid (the publisher sets validUntil = publishedAt + this). */
+    validDays: 21,
+  },
 } as const;

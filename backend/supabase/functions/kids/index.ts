@@ -5,9 +5,11 @@
 // role reaches the `kids` schema, through the public.kids_* functions. No third-party API is called from here.
 //
 // Secrets: KIDS_PAIRING_KEY (HMAC key for pairing codes; falls back to the service-role key when unset),
-// CLIP_POOL_CRON_SECRET (publish_pack only, via isScheduler).
+// CLIP_POOL_CRON_SECRET (publish_pack only, via isScheduler). Weekly pack files are read from the private
+// `kids-packs` bucket (migration 0045) with the service role; see backend/tools/kids/publish_kids_pack.ts.
 
 import { handleKids, importPairingKey, json } from "./handler.ts";
+import { KIDS_CONFIG } from "../_shared/config.ts";
 import { PostgresKidsFamilyRepo } from "../_shared/kids_store_pg.ts";
 import { adminClient, isScheduler, requireSecret } from "../_shared/runtime.ts";
 
@@ -30,6 +32,15 @@ function tokenExpiry(token: string): string | null {
   }
 }
 
+/** A pack file from our own private bucket (migration 0045); nothing outside the project is read. */
+async function readAsset(assetRef: string): Promise<{ bytes: ArrayBuffer; mediaType: string } | null> {
+  if (!assetRef.startsWith(KIDS_CONFIG.packs.assetPrefix)) return null;
+  const { data, error } = await db.storage.from(KIDS_CONFIG.packs.bucket).download(assetRef);
+  if (error || !data) return null;
+  if (data.size > KIDS_CONFIG.packs.maxBytes) return null;
+  return { bytes: await data.arrayBuffer(), mediaType: data.type || "application/json" };
+}
+
 async function verifySession(token: string): Promise<{ userId: string; expiresAt: string } | null> {
   const { data, error } = await db.auth.getUser(token);
   if (error || !data?.user || data.user.is_anonymous) return null;
@@ -40,7 +51,7 @@ async function verifySession(token: string): Promise<{ userId: string; expiresAt
 Deno.serve(async (req) => {
   try {
     pairingKey ??= importPairingKey(pairingSecret());
-    return await handleKids(req, { repo, verifySession, pairingKey: await pairingKey, isTrusted: isScheduler, now: Date.now });
+    return await handleKids(req, { repo, verifySession, pairingKey: await pairingKey, isTrusted: isScheduler, readAsset, now: Date.now });
   } catch (error) {
     pairingKey = null;
     console.error(`kids failed: ${error instanceof Error ? error.message : String(error)}`);

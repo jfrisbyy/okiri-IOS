@@ -7,6 +7,7 @@ import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
 import { CONFIG } from "../_shared/config.ts";
 import { EVENTS_V2 } from "../_shared/events_v2_catalog.ts";
 import { eventProblem, eventsV2Options, validateBatch } from "../_shared/events_validation.ts";
+import { CANDIDATE_SOURCES } from "../_shared/feed_v2_contract.ts";
 import type { EventsV2Options } from "../_shared/events_validation.ts";
 import { fixtureJson } from "./support/fixtures.ts";
 import { configWithXx, languageRuns } from "./support/synthetic_language.ts";
@@ -74,6 +75,18 @@ Deno.test("every language-keyed run: a configured language passes, an unconfigur
   const { targetLanguage: _t, ...rest } = xx.properties;
   assertEquals(problem({ ...xx, properties: rest }), "missing_target_language");
   assertEquals(problem({ ...xx, properties: { ...xx.properties, targetLanguage: "French" } }), "bad_target_language");
+});
+
+Deno.test("an impression from every source a feed page can carry is accepted (official, discover and reverse too)", () => {
+  // `source_page` items are never in a feed page and the app sends no source for them.
+  for (const source of CANDIDATE_SOURCES.filter((s) => s !== "source_page")) {
+    const e = fixtureEvent("feed_card_view");
+    e.properties.source = source;
+    assertEquals(problem(e), null, source);
+  }
+  const unknown = fixtureEvent("feed_card_view");
+  unknown.properties.source = "somewhere";
+  assertEquals(problem(unknown), "bad_property_value");
 });
 
 Deno.test("search text never reaches the database, in v2 or v1", () => {

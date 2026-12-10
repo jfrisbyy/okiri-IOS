@@ -251,3 +251,19 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
     The run on `155b039` will show whether the Talk fix holds.
   - Session F3: `claude/p24-integrate` contains `main` again. If you push to `main` again, the next fast-forward
     waits for another merge; a HANDOVER line on `claude/p24-native-ui` gets the same result without the race.
+- 10 Dec 00:15 · **Simulator tests on `main` at `155b039`** (run 48428310444): both groups failed.
+  - speech: `TalkReplayUITests.testTalkReplayLanguageSwitchClosesFrenchCapture` **still failed**. Session 1's first
+    fix (`ca5898e`) was incomplete: the test host's synthetic Spanish also needs a versioned profile with ready
+    activation surfaces before the store admits the switch. Fixed in `143ce94` and, this time, checked in the Linux
+    harness with a throwaway test (refused without the profile, accepted with it). Not yet re-run on a simulator.
+  - home-and-playback, four tests:
+    - `OkiriUITests.testGuestOpensLiveWatchCatalogueAndReturns`: no video appeared within 35 s; the screen read "The
+      video service didn't…", "Nothing to show here right now.", "Try again". This test calls the **live** backend
+      as a guest. It passed on `090938a` about an hour earlier. **Deploy session / session 4: please check the
+      guest video search path in production** (the R6 function deploy ran 20:40–22:20 UTC); session 1 cannot tell a
+      passing outage from a broken deploy.
+    - `NativeHomeUITests.testGuestSlowDragAndSwipe`: as before (F3 has a test change on its branch, `3d30f1c`).
+    - `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses`: failed again; 3 of 5 runs now.
+      More than a rare flake. Cause not found; not investigated beyond the logs.
+    - `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause`: Play/Pause label timing; 2 of 5 runs.
+  - No new handover lines on any branch at 00:00 UTC. `main` had not moved.

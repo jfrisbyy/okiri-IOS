@@ -74,6 +74,9 @@ nonisolated enum SystemVoiceReason: Equatable, Sendable {
         }
     }
 
+    /// The notice a guest sees for `.noKey`: natural voices need a session, the build is not missing them.
+    static let signedOutNotice = "Sign in for natural voices — using the built-in voice."
+
     /// One-line notice under the player.
     var notice: String {
         switch self {
@@ -126,6 +129,11 @@ nonisolated enum VideoFeedCopy {
         }
     }
 
+    /// A guest (no session): trending and search go through a proxy that needs one. A quiet line, never a button
+    /// on a video surface (store phase B).
+    static let signedOutTitle = "Sign in to browse live videos"
+    static let signedOutMessage = "Trending and search need a free Okiri account. Sign in under Settings in the account menu to turn them on."
+
     /// Copy for a search that cannot run at all.
     static func searchTitle(_ failure: MediaServiceFailure) -> String {
         switch failure {
@@ -175,22 +183,29 @@ nonisolated enum TranscriptCopy {
     /// Footnote under the transcript header for anything but a fully French
     /// transcript, so English captions are never mistaken for French (EM-2).
     /// nil when every line is French.
-    static func coverageFootnote(_ coverage: TranscriptCoverage) -> String? {
+    /// `signedOut`: a guest's translation request is never sent (no session), so the "no key" stop reads as a
+    /// quiet sign-in line instead (store phase B; a video surface never gets a button or a sheet).
+    static func coverageFootnote(_ coverage: TranscriptCoverage, signedOut: Bool = false) -> String? {
         switch coverage {
         case .french:
             return nil
         case .translating(let done, let total):
             return "Translating into French… \(done) of \(total) lines so far."
         case .english(let stop):
-            return "English captions — " + stopReason(stop)
+            return "English captions — " + stopReason(stop, signedOut: signedOut)
         case .partlyEnglish(let englishLines, let stop):
             let lines = englishLines == 1 ? "1 line is" : "\(englishLines) lines are"
-            return "\(lines) still in English — " + stopReason(stop)
+            return "\(lines) still in English — " + stopReason(stop, signedOut: signedOut)
         }
     }
 
-    private static func stopReason(_ stop: TranscriptTranslationStop) -> String {
+    /// The transcript notice a guest sees when no shared captions answered and the transcript service needs a session.
+    static let signedOutTitle = "Sign in for interactive subtitles"
+    static let signedOutMessage = "This video's subtitles need a free Okiri account. Sign in under Settings in the account menu to turn them on. You can still watch the video."
+
+    private static func stopReason(_ stop: TranscriptTranslationStop, signedOut: Bool) -> String {
         switch stop {
+        case .failed(.noKey) where signedOut: return "sign in under Settings to translate them into French."
         case .failed(.noKey): return "French translation isn't available in this build."
         case .failed(.offline): return "you're offline, so they couldn't be translated."
         case .failed(.serviceError): return "the translation service didn't answer."
@@ -220,7 +235,294 @@ nonisolated enum TranscriptCopy {
     static let retryTranslation = "Try again"
 }
 
+// MARK: - Contextual source selection
+
+nonisolated enum ContextualCaptureScope: Codable, Hashable, Sendable {
+    case personal
+    case classroom(id: String)
+    case synthetic
+
+    fileprivate var isValid: Bool {
+        if case .classroom(let id) = self { return !id.isEmpty }
+        return true
+    }
+
+    fileprivate var allowsSourcePage: Bool {
+        switch self {
+        case .personal, .synthetic: return true
+        case .classroom: return false
+        }
+    }
+}
+
+/// The original publisher's revision and logical grapheme range travel with each cue.
+/// Ranges are half-open offsets into the unmodified source text.
+nonisolated struct ContextualCaptureSpan: Codable, Hashable, Sendable {
+    let cueID: String
+    let revision: String
+    let sourceText: String
+    let range: Range<Int>
+    let timestamp: Double?
+    var reviewedReference: ReviewedSourceAnalysis.Reference? = nil
+
+    var selectedText: String? {
+        guard !cueID.isEmpty, !revision.isEmpty,
+              timestamp.map({ $0.isFinite && $0 >= 0 }) ?? true,
+              range.lowerBound >= 0, !range.isEmpty,
+              let start = sourceText.index(sourceText.startIndex, offsetBy: range.lowerBound,
+                                           limitedBy: sourceText.endIndex),
+              let end = sourceText.index(start, offsetBy: range.count, limitedBy: sourceText.endIndex)
+        else { return nil }
+        return String(sourceText[start..<end])
+    }
+}
+
+/// Selection provenance contains no learner-authored text. Personal save permission
+/// remains the responsibility of the current policy at the point of capture.
+nonisolated struct ContextualCaptureSelection: Codable, Hashable, Sendable {
+    let scope: ContextualCaptureScope
+    let targetLanguageCode: String
+    let itemID: String
+    let attributionID: String?
+    let spans: [ContextualCaptureSpan]
+    /// A trusted host can offer the current source page using this reference.
+    /// The attribution ID survives even when the page is unavailable.
+    var sourcePageRef: SourceRef? = nil
+    var reviewedRoute: ReviewedScriptRoute? = nil
+
+    var isValid: Bool {
+        scope.isValid && !targetLanguageCode.isEmpty && !itemID.isEmpty
+            && (sourcePageRef.map { scope.allowsSourcePage && !$0.id.isEmpty } ?? true)
+            && !spans.isEmpty && Set(spans.map(\.cueID)).count == spans.count
+            && spans.allSatisfy { $0.selectedText?.contains(where: { $0.isLetter }) == true }
+    }
+
+    var surfaceForm: String {
+        spans.compactMap(\.selectedText).joined(separator: " ")
+    }
+
+    /// Wire identities and original text must survive normalization unchanged.
+    func exactlyMatches(_ other: ContextualCaptureSelection) -> Bool {
+        guard self == other,
+              itemID.utf8.elementsEqual(other.itemID.utf8),
+              targetLanguageCode.utf8.elementsEqual(other.targetLanguageCode.utf8)
+        else { return false }
+        if let reviewedRoute, let otherRoute = other.reviewedRoute, !reviewedRoute.exactlyMatches(otherRoute) { return false }
+        if case let (.classroom(id), .classroom(otherID)) = (scope, other.scope),
+           !id.utf8.elementsEqual(otherID.utf8) { return false }
+        if let attributionID, let otherID = other.attributionID,
+           !attributionID.utf8.elementsEqual(otherID.utf8) { return false }
+        if let sourcePageRef, let otherRef = other.sourcePageRef,
+           !sourcePageRef.id.utf8.elementsEqual(otherRef.id.utf8) { return false }
+        return zip(spans, other.spans).allSatisfy { span, otherSpan in
+            span.cueID.utf8.elementsEqual(otherSpan.cueID.utf8)
+                && span.revision.utf8.elementsEqual(otherSpan.revision.utf8)
+                && span.sourceText.utf8.elementsEqual(otherSpan.sourceText.utf8)
+        }
+    }
+
+}
+
+/// A source supplied by the host once the content and caption policy allow selection.
+/// The ranges come from the source's segmentation, including for scripts without spaces.
+nonisolated struct ContextualCaptureSource: Hashable, Sendable {
+    struct Cue: Hashable, Sendable, Identifiable {
+        let id: String
+        let revision: String
+        let text: String
+        let timestamp: Double?
+        let tokenRanges: [Range<Int>]
+        var reviewedReference: ReviewedSourceAnalysis.Reference? = nil
+
+        func span(_ range: Range<Int>) -> ContextualCaptureSpan {
+            ContextualCaptureSpan(cueID: id, revision: revision, sourceText: text,
+                                  range: range, timestamp: timestamp, reviewedReference: reviewedReference)
+        }
+    }
+
+    struct ReviewedCue: Sendable {
+        let source: SourceTextCue
+        let timestamp: Double?
+        let tokenSpans: [SourceTextSpan]
+    }
+
+    struct Token: Hashable, Sendable {
+        let cueID: String
+        let index: Int
+    }
+
+    let scope: ContextualCaptureScope
+    let targetLanguageCode: String
+    let itemID: String
+    let attributionID: String?
+    let sourcePageRef: SourceRef?
+    let cues: [Cue]
+    let allowsCrossCueSelection: Bool
+    let reviewedRoute: ReviewedScriptRoute?
+
+    init?(scope: ContextualCaptureScope, targetLanguageCode: String, itemID: String,
+          attributionID: String?, cues: [Cue], allowsCrossCueSelection: Bool,
+          sourcePageRef: SourceRef? = nil, allowsDisplayOnlyCues: Bool = false,
+          reviewedRoute: ReviewedScriptRoute? = nil) {
+        guard scope.isValid, !targetLanguageCode.isEmpty, !itemID.isEmpty,
+              sourcePageRef?.id.isEmpty != true,
+              !cues.isEmpty, cues.contains(where: { !$0.tokenRanges.isEmpty }),
+              Set(cues.map(\.id)).count == cues.count else { return nil }
+        for cue in cues {
+            guard !cue.tokenRanges.isEmpty || allowsDisplayOnlyCues else { return nil }
+            var end = 0
+            for range in cue.tokenRanges {
+                guard range.lowerBound >= end,
+                      let text = cue.span(range).selectedText,
+                      text.contains(where: { $0.isLetter }) else { return nil }
+                end = range.upperBound
+            }
+        }
+        self.scope = scope
+        self.targetLanguageCode = targetLanguageCode
+        self.itemID = itemID
+        self.attributionID = attributionID
+        self.sourcePageRef = scope.allowsSourcePage ? sourcePageRef : nil
+        self.cues = cues
+        self.allowsCrossCueSelection = allowsCrossCueSelection
+        self.reviewedRoute = reviewedRoute
+    }
+
+    /// Accept token boundaries from the reviewed publisher track in their wire unit.
+    /// Translation or a different revision never inherits the original segmentation.
+    init?(scope: ContextualCaptureScope, targetLanguageCode: String, itemID: String,
+          attributionID: String?, reviewedCues: [ReviewedCue], allowsCrossCueSelection: Bool,
+          sourcePageRef: SourceRef? = nil) {
+        var cues: [Cue] = []
+        for reviewed in reviewedCues {
+            let reference = reviewed.source.reference
+            guard reference.targetLanguage.utf8.elementsEqual(targetLanguageCode.utf8),
+                  reference.sourceLanguage.utf8.elementsEqual(targetLanguageCode.utf8),
+                  reference.itemId.utf8.elementsEqual(itemID.utf8) else { return nil }
+            let ranges = reviewed.tokenSpans.compactMap { $0.characterRange(in: reviewed.source) }
+            guard ranges.count == reviewed.tokenSpans.count else { return nil }
+            cues.append(Cue(id: reference.cueId, revision: reference.textRevision,
+                            text: reviewed.source.text, timestamp: reviewed.timestamp, tokenRanges: ranges))
+        }
+        self.init(scope: scope, targetLanguageCode: targetLanguageCode, itemID: itemID,
+                  attributionID: attributionID, cues: cues, allowsCrossCueSelection: allowsCrossCueSelection,
+                  sourcePageRef: sourcePageRef)
+    }
+
+    func exactlyMatches(_ other: Self) -> Bool {
+        if let reviewedRoute, let otherRoute = other.reviewedRoute, !reviewedRoute.exactlyMatches(otherRoute) { return false }
+        return self == other && refreshStrings.elementsEqual(other.refreshStrings) { $0.utf8.elementsEqual($1.utf8) }
+    }
+
+    var revisionIdentity: [[UInt8]] { refreshStrings.map { Array($0.utf8) } }
+
+    fileprivate var refreshStrings: [String] {
+        var identifiers = [itemID, targetLanguageCode, attributionID, sourcePageRef?.id].compactMap { $0 }
+        if case .classroom(let id) = scope { identifiers.append(id) }
+        return identifiers + cues.flatMap { cue in
+            var values = [cue.id, cue.revision, cue.text]
+            if let reference = cue.reviewedReference {
+                values += [reference.sourceLanguage, reference.variety, reference.packVersion, reference.sourceEdition]
+            }
+            return values
+        }
+    }
+
+    /// Normalizes reverse drags into the original cue and text order.
+    func select(from anchor: Token, through focus: Token) -> ContextualCaptureSelection? {
+        guard let a = cues.firstIndex(where: { $0.id.utf8.elementsEqual(anchor.cueID.utf8) }),
+              let b = cues.firstIndex(where: { $0.id.utf8.elementsEqual(focus.cueID.utf8) }),
+              cues[a].tokenRanges.indices.contains(anchor.index),
+              cues[b].tokenRanges.indices.contains(focus.index),
+              a == b || allowsCrossCueSelection else { return nil }
+        let forward = a < b || (a == b && anchor.index <= focus.index)
+        let first = forward ? anchor : focus
+        let last = forward ? focus : anchor
+        var spans: [ContextualCaptureSpan] = []
+        var tokenCount = 0
+        for i in min(a, b)...max(a, b) {
+            let cue = cues[i]
+            guard !cue.tokenRanges.isEmpty else { return nil }
+            let start = cue.id == first.cueID ? first.index : 0
+            let end = cue.id == last.cueID ? last.index : cue.tokenRanges.count - 1
+            tokenCount += end - start + 1
+            guard tokenCount <= Tuning.maxCaptureWords else { return nil }
+            let range = cue.tokenRanges[start].lowerBound..<cue.tokenRanges[end].upperBound
+            spans.append(cue.span(range))
+        }
+        return ContextualCaptureSelection(scope: scope, targetLanguageCode: targetLanguageCode,
+                                          itemID: itemID, attributionID: attributionID, spans: spans,
+                                          sourcePageRef: sourcePageRef, reviewedRoute: reviewedRoute)
+    }
+
+    /// Replaying both endpoints enforces current scope, revision, ordering and
+    /// segmentation. Source identifiers and text are compared byte for byte.
+    func validates(_ selection: ContextualCaptureSelection) -> Bool {
+        guard selection.isValid,
+              let first = selection.spans.first, let last = selection.spans.last,
+              let a = cues.first(where: { $0.id == first.cueID })?
+                  .tokenRanges.firstIndex(where: { $0.lowerBound == first.range.lowerBound }),
+              let b = cues.first(where: { $0.id == last.cueID })?
+                  .tokenRanges.firstIndex(where: { $0.upperBound == last.range.upperBound })
+        else { return false }
+        let current = select(from: Token(cueID: first.cueID, index: a),
+                             through: Token(cueID: last.cueID, index: b))
+        return current?.exactlyMatches(selection) == true
+    }
+}
+
 // MARK: - Capturing a word from a transcript
+
+/// Binds an in-flight phrase to the source that was visible at its start.
+nonisolated struct ContextualCaptureGesture {
+    let source: ContextualCaptureSource
+    let anchor: ContextualCaptureSource.Token
+
+    func select(through focus: ContextualCaptureSource.Token, current: ContextualCaptureSource) -> ContextualCaptureSelection? {
+        guard source.exactlyMatches(current) else { return nil }
+        return current.select(from: anchor, through: focus)
+    }
+}
+
+/// A current caption clearance from the host. Annotation rights and reviewed
+/// segmentation are separate, so this track is display-only.
+nonisolated struct ReviewedWatchDisplayTrack: Equatable, Sendable {
+    let scope: ContextualCaptureScope
+    let itemID: String
+    let itemRevision: String
+    let targetLanguageCode: String
+    let segments: [TranscriptSegment]
+}
+
+/// Identifies the captions a Watch load is allowed to publish. Swift's string
+/// equality alone would retain a loaded track after an opaque ID is replaced.
+nonisolated struct WatchTranscriptLoadKey: Equatable {
+    let attempt: Int
+    let language: String
+    let itemID: String?
+    let reviewedSource: ContextualCaptureSource?
+    let reviewedTranscript: [TranscriptSegment]?
+    let reviewedDisplayTrack: ReviewedWatchDisplayTrack?
+    var reviewedOnly = false
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        guard lhs.attempt == rhs.attempt, lhs.language == rhs.language, lhs.itemID == rhs.itemID,
+              lhs.reviewedSource == rhs.reviewedSource, lhs.reviewedTranscript == rhs.reviewedTranscript,
+              lhs.reviewedDisplayTrack == rhs.reviewedDisplayTrack, lhs.reviewedOnly == rhs.reviewedOnly else { return false }
+        return lhs.refreshStrings.elementsEqual(rhs.refreshStrings) { $0.utf8.elementsEqual($1.utf8) }
+    }
+
+    private var refreshStrings: [String] {
+        var values = [language, itemID].compactMap { $0 }
+        values += reviewedSource?.refreshStrings ?? []
+        values += reviewedTranscript?.flatMap { [$0.id, $0.text, $0.language.code] } ?? []
+        if let track = reviewedDisplayTrack {
+            values += [track.itemID, track.itemRevision, track.targetLanguageCode]
+            values += track.segments.flatMap { [$0.id, $0.text, $0.language.code] }
+        }
+        return values
+    }
+}
 
 /// How a word tapped in a Watch transcript becomes a deck card.
 ///
@@ -235,6 +537,56 @@ nonisolated enum TranscriptCopy {
 nonisolated enum TranscriptCapture {
     /// The surface stamped on the capture (`OriginalContext.sourceTab`).
     static let sourceTab = "watch"
+
+    /// Show the original reviewed captions even when annotation is unavailable.
+    static func approvedDisplayTranscript(_ track: ReviewedWatchDisplayTrack, itemID: String?,
+                                          targetLanguageCode: String) -> TranscriptResult {
+        guard let itemID, track.scope == .personal,
+              !itemID.isEmpty, !track.itemRevision.isEmpty,
+              track.itemID.utf8.elementsEqual(itemID.utf8),
+              track.targetLanguageCode.utf8.elementsEqual(targetLanguageCode.utf8),
+              isDisplayable(track.segments, targetLanguageCode: targetLanguageCode)
+        else { return .noCaptions }
+        return .segments(track.segments, language: .target(code: targetLanguageCode), origin: .nativeFrench)
+    }
+
+    private static func isDisplayable(_ segments: [TranscriptSegment], targetLanguageCode: String) -> Bool {
+        guard !targetLanguageCode.isEmpty, !segments.isEmpty,
+              Set(segments.map(\.id)).count == segments.count else { return false }
+        let language = TranscriptLanguage.target(code: targetLanguageCode)
+        return segments.allSatisfy {
+            !$0.id.isEmpty && !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                && $0.language == language && $0.start.isFinite && $0.start >= 0
+                && $0.duration > 0 && ($0.start + $0.duration).isFinite
+        } && zip(segments, segments.dropFirst()).allSatisfy { $0.start <= $1.start }
+    }
+
+    /// A trusted host may supply a reviewed caption track with its canonical
+    /// cue IDs. The Watch player still establishes current playback availability.
+    static func approvedWatchTranscript(_ segments: [TranscriptSegment], source: ContextualCaptureSource?,
+                                        itemID: String?, targetLanguageCode: String) -> TranscriptResult {
+        guard let source, let itemID, source.scope == .personal,
+              isDisplayable(segments, targetLanguageCode: targetLanguageCode),
+              matchingSource(source, itemID: itemID, targetLanguageCode: targetLanguageCode,
+                             segments: segments, origin: .nativeFrench) != nil else { return .noCaptions }
+        return .segments(segments, language: .target(code: targetLanguageCode), origin: .nativeFrench)
+    }
+
+    /// Binds approved cue data to the actual text on the Watch surface. Provider
+    /// translations and changed captions cannot inherit the original ranges.
+    static func matchingSource(_ source: ContextualCaptureSource, itemID: String,
+                               targetLanguageCode: String, segments: [TranscriptSegment],
+                               origin: TranscriptOrigin) -> ContextualCaptureSource? {
+        guard origin.isNativeFrench, source.itemID.utf8.elementsEqual(itemID.utf8),
+              source.targetLanguageCode.utf8.elementsEqual(targetLanguageCode.utf8),
+              source.cues.count == segments.count,
+              zip(source.cues, segments).allSatisfy({ cue, segment in
+                  cue.id.utf8.elementsEqual(segment.id.utf8) && cue.timestamp == segment.start
+                      && segment.language == .target(code: targetLanguageCode)
+                      && cue.text.utf8.elementsEqual(segment.text.utf8)
+              }) else { return nil }
+        return source
+    }
 
     /// The words of a transcript line as the panel lays them out, one tap target each.
     static func tokens(of line: String) -> [String] {
@@ -926,5 +1278,26 @@ nonisolated enum TranscriptText {
             break
         }
         return newIndex
+    }
+}
+
+// MARK: - Authorized direct playback
+
+/// Supplied by a trusted media resolver. A provider video ID and catalogue
+/// artwork say nothing about direct stream, offline, or caption clearance.
+nonisolated struct NativePlaybackClearance: Hashable, Sendable {
+    let target: MediaReturnTarget
+    let revision: String
+    let targetLanguage: String
+    let assetURL: URL
+    let allowsOfflinePlayback: Bool
+
+    func playbackURL(config: RemoteConfig, currentTarget: String, stillAuthorized: Bool) -> URL? {
+        guard !config.storeMode, stillAuthorized, target.isValid, !revision.isEmpty,
+              !targetLanguage.isEmpty, targetLanguage == currentTarget else { return nil }
+        if assetURL.isFileURL { return allowsOfflinePlayback ? assetURL : nil }
+        guard assetURL.scheme?.lowercased() == "https", assetURL.host?.isEmpty == false,
+              assetURL.user == nil, assetURL.password == nil else { return nil }
+        return assetURL
     }
 }

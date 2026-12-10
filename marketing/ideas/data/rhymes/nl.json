@@ -1,0 +1,381 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "nl",
+ "items": [
+  {
+   "id": "bohn-16989",
+   "kind": "proverb",
+   "title": "Aan het werk kent men den werkman.",
+   "title_en": "By the work you recognize the worker.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 16989"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-16989.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-16994",
+   "kind": "proverb",
+   "title": "Achter iederen berg ligt weer een dal.",
+   "title_en": "Behind each mountain lies another valley.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 16994"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-16994.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-17043",
+   "kind": "proverb",
+   "title": "Alle wolken regenen niet.",
+   "title_en": "Not all clouds bring rain.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 17043"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-17043.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-17332",
+   "kind": "proverb",
+   "title": "Daar vloog nooit vogel zoo hoog, of hij moet zijn kost op de aarde zoeken.",
+   "title_en": "No bird ever flew so high that it did not have to seek food on the ground.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 17332"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-17332.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-17428",
+   "kind": "proverb",
+   "title": "De eene hand wascht de andere, en beide het aangezigt.",
+   "title_en": "One hand washes the other and both wash the face.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 17428"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-17428.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-17586",
+   "kind": "proverb",
+   "title": "De vogel is geern daar hij gebroed is.",
+   "title_en": "The bird likes to be where it hatched.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 17586"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-17586.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-17593",
+   "kind": "proverb",
+   "title": "De vrucht valt niet ver van den stam.",
+   "title_en": "The fruit falls close to the trunk.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 17593"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-17593.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-17738",
+   "kind": "proverb",
+   "title": "Die mij geeft, die leert mij geeven.",
+   "title_en": "Whoever gives to me teaches me to give.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 17738"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-17738.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-17906",
+   "kind": "proverb",
+   "title": "Eene zwaluw maakt geen zomer.",
+   "title_en": "One swallow does not make a summer.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 17906"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-17906.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-17938",
+   "kind": "proverb",
+   "title": "Een goed vriend is beter dan zilver en goud.",
+   "title_en": "A good friend is better than silver and gold.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 17938"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-17938.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-18002",
+   "kind": "proverb",
+   "title": "Een once geduld is meer dan een pond verstand.",
+   "title_en": "An ounce of patience is more than a pound of understanding.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 18002"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-18002.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-18072",
+   "kind": "proverb",
+   "title": "Een vriend achter den rug is eene vaste brug.",
+   "title_en": "A friend behind your back is a solid bridge.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 18072"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-18072.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-18124",
+   "kind": "proverb",
+   "title": "Elke vogel zingt zoo als hij gebekt is.",
+   "title_en": "Each bird sings according to the beak it has.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 18124"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-18124.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-18272",
+   "kind": "proverb",
+   "title": "Goede boom, goede vrucht.",
+   "title_en": "Good tree, good fruit.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 18272"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-18272.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-18466",
+   "kind": "proverb",
+   "title": "Het is genoegelijk te zien regenen, als men in den drooge staat.",
+   "title_en": "It is pleasant to watch the rain while standing in the dry.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at nl section, plain-text line 18466"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/nl/bohn-18466.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

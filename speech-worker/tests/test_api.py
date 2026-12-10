@@ -1,11 +1,15 @@
 import io
+import sqlite3
 import time
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier, Event
 
 import numpy as np
 import pytest
 import soundfile as sf
 from fastapi.testclient import TestClient
 
+from okiri_speech import api as speech_api
 from okiri_speech.api import create_app
 from okiri_speech.asr.base import RecognitionResult
 from okiri_speech.config import load_config
@@ -99,6 +103,158 @@ def test_caption_upload_job_and_store(client):
     assert clip["captions"][0]["kind"] == "asr"
     assert clip["captions"][0]["model_licence"] == "CC-BY-NC-4.0"
 
+
+def test_caption_result_is_delivered_once_then_nulled(client):
+    r = client.post("/v1/captions/jobs/upload", files={"file": ("chunk.m4a", wav(), "audio/wav")},
+                    data={"lang": "ln", "source_kind": "learner_speech", "consent_scope": "none"})
+    jid = r.json()["job_id"]
+    job = wait_job(client, jid)
+    assert job["status"] == "done" and job["result"]["segments"] and job["delivered"] is True
+    again = client.get(f"/v1/captions/jobs/{jid}").json()
+    assert again["status"] == "done" and again["result"] is None and again["input"] == {}
+    assert again["delivered"] is True
+
+
+def test_old_job_rows_are_pruned(client):
+    r = client.post("/v1/captions/jobs/upload", files={"file": ("a.wav", wav(), "audio/wav")},
+                    data={"lang": "ln"})
+    jid = r.json()["job_id"]
+    wait_job(client, jid)
+    st = client.app.state
+    hours = st.cfg.store.job_retention_hours
+    # Not yet old: the forced sweep keeps it.
+    assert st.prune_jobs(force=True) == 0
+    assert client.get(f"/v1/captions/jobs/{jid}").status_code == 200
+    # Older than the retention: gone, whatever its state.
+    import okiri_speech.api as api_mod
+    real = api_mod.time.time
+    try:
+        api_mod.time.time = lambda: real() + hours * 3600 + 60
+        assert st.prune_jobs(force=True) == 1
+    finally:
+        api_mod.time.time = real
+    assert client.get(f"/v1/captions/jobs/{jid}").status_code == 404
+
+
+def test_concurrent_caption_upload_reuses_one_job(client):
+    key = "a" * 64
+    original = wav()
+    barrier = Barrier(2)
+
+    def send(audio, *, filename="a.wav", lang="ln"):
+        return client.post("/v1/captions/jobs/upload",
+                           headers={"Idempotency-Key": key},
+                           files={"file": (filename, audio, "audio/wav")},
+                           data={"lang": lang, "store": "true", "licence": "okiri-consent-v1",
+                                 "consent_scope": "training", "source_kind": "learner_speech"})
+
+    def send_together(filename):
+        barrier.wait(timeout=5)
+        return send(original, filename=filename)
+
+    with ThreadPoolExecutor(max_workers=2) as threads:
+        replies = list(threads.map(send_together, ("original.wav", "retry.wav")))
+    assert sorted(r.status_code for r in replies) == [200, 202]
+    assert {r.json()["job_id"] for r in replies} == {key}
+    assert send(wav(sec=1)).status_code == 409
+    assert send(original, lang="fr").status_code == 409
+
+    job = wait_job(client, key)
+    assert job["status"] == "done"
+    assert "request_digest" not in job["input"]
+    retry = send(original)
+    assert retry.status_code == 200 and retry.json() == {"job_id": key, "status": "done"}
+
+def test_upload_retry_recovers_queued_job_after_submission_is_lost(tmp_path, monkeypatch):
+    monkeypatch.setenv("OKIRI_SPEECH_TOKEN", "secret-token")
+    cfg = load_config(env={})
+    engine = Engine(cfg, recognizer=FakeRec(), tts=FakeTts())
+    store = Store(tmp_path / "db", tmp_path / "audio")
+    class UnavailablePool(ThreadPoolExecutor):
+        def submit(self, *_args, **_kwargs):
+            raise RuntimeError("synthetic worker shutdown before submit")
+
+    with monkeypatch.context() as failing:
+        failing.setattr(speech_api, "ThreadPoolExecutor", UnavailablePool)
+        failed_client = TestClient(create_app(cfg, engine, store), raise_server_exceptions=False)
+
+    key = "b" * 64
+    audio = wav()
+
+    def send(c):
+        return c.post("/v1/captions/jobs/upload",
+                      headers={"Authorization": "Bearer secret-token", "Idempotency-Key": key},
+                      files={"file": ("synthetic.wav", audio, "audio/wav")},
+                      data={"lang": "ln", "store": "true", "licence": "okiri-consent-v1",
+                            "consent_scope": "training", "source_kind": "learner_speech"})
+
+    assert send(failed_client).status_code == 503
+    assert store.get_job(key)["status"] == "queued"
+
+    # Two app instances share the queued row and both try to run it.
+    restarted = [TestClient(create_app(cfg, engine, Store(tmp_path / "db", tmp_path / "audio"))) for _ in range(2)]
+    for c in restarted:
+        c.headers["Authorization"] = "Bearer secret-token"
+    barrier = Barrier(2)
+    start_job = Store.start_job
+
+    def start_together(st, jid):
+        barrier.wait(timeout=5)
+        return start_job(st, jid)
+
+    with monkeypatch.context() as concurrent:
+        concurrent.setattr(Store, "start_job", start_together)
+        with ThreadPoolExecutor(max_workers=2) as threads:
+            replies = list(threads.map(send, restarted))
+        assert [r.status_code for r in replies] == [200, 200]
+        assert {r.json()["job_id"] for r in replies} == {key}
+        assert wait_job(restarted[0], key)["status"] == "done"
+
+    assert send(restarted[0]).status_code == 200
+    with sqlite3.connect(tmp_path / "db") as db:
+        assert db.execute("select count(*) from clips").fetchone() == (1,)
+
+def test_concurrent_retry_waits_until_submission_succeeds(tmp_path, monkeypatch):
+    monkeypatch.setenv("OKIRI_SPEECH_TOKEN", "secret-token")
+    first_submit = Event()
+    found_retry = Event()
+    put_upload = Store.put_caption_upload
+
+    class FailFirstSubmit(ThreadPoolExecutor):
+        def submit(self, *args, **kwargs):
+            if not first_submit.is_set():
+                first_submit.set()
+                assert found_retry.wait(timeout=5)
+                raise RuntimeError("synthetic worker shutdown before submit")
+            return super().submit(*args, **kwargs)
+
+    def observe_retry(st, *args, **kwargs):
+        created, status = put_upload(st, *args, **kwargs)
+        if not created:
+            found_retry.set()
+        return created, status
+
+    monkeypatch.setattr(speech_api, "ThreadPoolExecutor", FailFirstSubmit)
+    monkeypatch.setattr(Store, "put_caption_upload", observe_retry)
+    cfg = load_config(env={})
+    engine = Engine(cfg, recognizer=FakeRec(), tts=FakeTts())
+    store = Store(tmp_path / "db", tmp_path / "audio")
+    client = TestClient(create_app(cfg, engine, store))
+    client.headers["Authorization"] = "Bearer secret-token"
+    key = "c" * 64
+    audio = wav()
+
+    def send():
+        return client.post("/v1/captions/jobs/upload", headers={"Idempotency-Key": key},
+                           files={"file": ("synthetic.wav", audio, "audio/wav")}, data={"lang": "ln"})
+
+    with ThreadPoolExecutor(max_workers=2) as threads:
+        first = threads.submit(send)
+        assert first_submit.wait(timeout=5)
+        retry = threads.submit(send)
+        assert first.result(timeout=5).status_code == 503
+        assert retry.result(timeout=5).status_code == 200
+    assert wait_job(client, key)["status"] == "done"
 
 def test_store_needs_licence(client):
     r = client.post("/v1/captions/jobs/upload", files={"file": ("a.wav", wav(), "audio/wav")},

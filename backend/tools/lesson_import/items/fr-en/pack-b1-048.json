@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-048",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "6ccbce82-c2c7-4586-889e-9a2dfa7bb78c",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "envoyer",
+   "prêt",
+   "hé",
+   "souvenir",
+   "entrer"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Ready, Send and Come In",
+  "intro": null,
+  "entries": [
+   {
+    "form": "envoyer",
+    "meaning": "to send",
+    "example": "J'envoie un message à Paul.",
+    "exampleMeaning": "I am sending Paul a message."
+   },
+   {
+    "form": "prêt",
+    "meaning": "ready",
+    "example": "Tu es prêt ?",
+    "exampleMeaning": "Are you ready?"
+   },
+   {
+    "form": "hé",
+    "meaning": "hey",
+    "example": "Hé, attends !",
+    "exampleMeaning": "Hey, wait!"
+   },
+   {
+    "form": "souvenir",
+    "meaning": "memory, souvenir",
+    "example": "C'est un beau souvenir.",
+    "exampleMeaning": "It is a nice memory."
+   },
+   {
+    "form": "entrer",
+    "meaning": "to come in, to enter",
+    "example": "Tu peux entrer.",
+    "exampleMeaning": "You can come in."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"ready\"?",
+    "statement": null,
+    "options": [
+     "souvenir",
+     "hé",
+     "prêt",
+     "envoyer"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "prêt",
+    "meaning": "ready",
+    "hint": null,
+    "explanation": "Prêt means \"ready\".",
+    "conceptId": null,
+    "targets": [
+     "prêt"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Entrer\" means \"to come in\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "entrer",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Yes, entrer means \"to come in\" or \"to enter\".",
+    "conceptId": null,
+    "targets": [
+     "entrer"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je veux _____ un message.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "envoyer",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "envoyer",
+    "meaning": "to send",
+    "hint": "I want to send a message.",
+    "explanation": "After \"je veux\", the verb stays in its dictionary form: envoyer.",
+    "conceptId": null,
+    "targets": [
+     "envoyer"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:241.242.243.244.245"
+ }
+}

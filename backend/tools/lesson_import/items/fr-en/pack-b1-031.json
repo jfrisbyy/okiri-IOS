@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-031",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "5b65b3eb-3eac-4e8d-876c-e8f3c415221e",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "nouveau",
+   "mal",
+   "chez",
+   "déjà",
+   "beaucoup"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "New, Badly, Already and a Lot",
+  "intro": null,
+  "entries": [
+   {
+    "form": "nouveau",
+    "meaning": "new",
+    "example": "J'ai un nouveau téléphone.",
+    "exampleMeaning": "I have a new phone."
+   },
+   {
+    "form": "mal",
+    "meaning": "badly, poorly",
+    "example": "Je dors mal.",
+    "exampleMeaning": "I sleep badly."
+   },
+   {
+    "form": "chez",
+    "meaning": "at the home of, at (someone's) place",
+    "example": "Je suis chez moi.",
+    "exampleMeaning": "I am at home."
+   },
+   {
+    "form": "déjà",
+    "meaning": "already",
+    "example": "Il est déjà là.",
+    "exampleMeaning": "He is already here."
+   },
+   {
+    "form": "beaucoup",
+    "meaning": "a lot, very much",
+    "example": "Elle mange beaucoup.",
+    "exampleMeaning": "She eats a lot."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"already\"?",
+    "statement": null,
+    "options": [
+     "déjà",
+     "chez",
+     "mal",
+     "beaucoup"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "déjà",
+    "meaning": "already",
+    "hint": null,
+    "explanation": "Déjà means \"already\", as in Il est déjà là (He is already here).",
+    "conceptId": null,
+    "targets": [
+     "déjà"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Mal means \"new\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mal",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Mal means \"badly\". The word for \"new\" is nouveau.",
+    "conceptId": null,
+    "targets": [
+     "mal",
+     "nouveau"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je suis _____ moi.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "chez",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "chez",
+    "meaning": "at the home of, at (someone's) place",
+    "hint": "I am at home.",
+    "explanation": "Chez moi means \"at my place\", so chez is the word that fits before moi.",
+    "conceptId": null,
+    "targets": [
+     "chez"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:156.157.158.159.160"
+ }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "id:A1:singa-dan-tikus",
+  "language": "id",
+  "level": "A1",
+  "title": "Gigi kecil, jalan keluar",
+  "source": {
+    "work": "Jalopeura ja hiiri",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=JALOPEURA%20JA%20HIIRI",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Singa sedang tidur. Tikus kecil lewat dan naik ke badannya. Singa bangun. Ia menahan tikus itu dengan kaki. “Biarkan aku pulang,” kata Tikus. “Mungkin suatu hari aku bisa menolongmu.” Singa tertawa. Badan Tikus kecil sekali. Bagaimana mungkin hewan kecil menolong hewan sebesar dia? Tetapi ia mengangkat kakinya, dan Tikus bisa pergi.",
+    "Beberapa hari kemudian Tikus mendengar suara Singa. Kali ini Singa tidak tertawa. Ia ada di dalam jaring. Setiap kali ia mencoba keluar, tali di depan mukanya ikut bergerak. Tikus masuk dari bawah. Ia mulai bekerja dengan giginya. Satu tali putus, lalu satu lagi. Lama-lama ada jalan keluar yang cukup besar.",
+    "Singa bisa berdiri lagi. Di depan kakinya ada Tikus. Sekarang Singa mengerti apa yang waktu itu belum ia mengerti. Untuk memutus tali itu, gigi kecil Tikus lebih berguna daripada kaki besarnya sendiri."
+  ],
+  "glossary": [
+    {
+      "term": "singa",
+      "meaning_en": "lion"
+    },
+    {
+      "term": "tikus",
+      "meaning_en": "mouse"
+    },
+    {
+      "term": "jaring",
+      "meaning_en": "net"
+    },
+    {
+      "term": "tali",
+      "meaning_en": "cord"
+    },
+    {
+      "term": "memutus",
+      "meaning_en": "break through"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Mengapa Singa bangun di awal cerita?",
+      "options": [
+        "Jaring jatuh ke air.",
+        "Ada hujan.",
+        "Tali putus.",
+        "Tikus naik ke badannya."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Apa yang dilakukan Singa setelah mendengar Tikus?",
+      "options": [
+        "Membiarkannya pergi",
+        "Meminta tali baru",
+        "Masuk ke jaring",
+        "Mengajaknya tidur"
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Apa tanda bagi Tikus bahwa Singa perlu bantuan?",
+      "options": [
+        "Jejak di air",
+        "Suara Singa",
+        "Rumput yang basah",
+        "Bau makanan"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Bagaimana Tikus membuat jalan keluar?",
+      "options": [
+        "Ia menarik Singa dengan kaki.",
+        "Ia memanggil orang.",
+        "Ia memutus tali dengan gigi.",
+        "Ia mengangkat seluruh jaring."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Apa yang bisa kamu lakukan untuk membantu teman?"
+}

@@ -32,6 +32,7 @@ struct PrivacyConsentTests {
 
     @Test func onlyLearnerContentCallsNeedConsent() {
         #expect(AIConsentPolicy.needsConsent(request(Tuning.proxySTTFunction)), "a recording is the learner's voice")
+        #expect(AIConsentPolicy.needsConsent(request(Tuning.speakAssistFunction)), "assist always carries the learner's words")
         #expect(AIConsentPolicy.needsConsent(request(Tuning.proxyLLMFunction, marked: true)))
         #expect(!AIConsentPolicy.needsConsent(request(Tuning.proxyLLMFunction)), "a caption translation sends no learner data")
         #expect(!AIConsentPolicy.needsConsent(request(Tuning.proxyTTSFunction)))
@@ -150,7 +151,8 @@ struct PrivacyConsentTests {
 
     @Test func theAgreementLineLinksTermsPrivacyYouTubeAndGoogle() {
         let line = LegalLinks.agreementMarkdown
-        #expect(line.hasPrefix("By continuing you agree"))
+        #expect(line.hasPrefix("Okiri is for adults 18 and over. By continuing you confirm you're 18 or older and agree"))
+        #expect(LegalLinks.agreementSpoken.hasPrefix(LegalLinks.ageStatement))
         for url in [Tuning.legalTermsURL, Tuning.legalPrivacyPolicyURL, Tuning.legalYouTubeTermsURL, Tuning.legalGooglePrivacyURL] {
             #expect(line.contains("(\(url))"), "\(url) is linked")
         }

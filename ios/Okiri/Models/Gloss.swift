@@ -12,7 +12,7 @@ import Foundation
 
 // MARK: - Word gloss
 
-nonisolated struct WordGloss: Hashable {
+nonisolated struct WordGloss: Hashable, Sendable {
     var term: String
     var translation: String
     var explanation: String
@@ -117,6 +117,60 @@ nonisolated enum TranslationOutcome: Hashable {
     }
 }
 
+// MARK: - Reviewed content and private Library routes
+
+nonisolated struct ReviewedSense: Codable, Hashable, Sendable {
+    nonisolated struct Example: Codable, Hashable, Sendable {
+        let id: String
+        let text: String
+        let translation: String
+    }
+
+    /// A stable reviewed inventory and sense identifier. A cue or a generated
+    /// translation alone does not identify a sense.
+    let inventoryID: String
+    let senseID: String
+    let examples: [Example]
+}
+
+/// The reviewed producer binds a gloss to the exact original selection that
+/// supports it. Translation service output never constructs this type.
+nonisolated struct ReviewedCaptureGloss: Hashable, Sendable {
+    let selection: ContextualCaptureSelection
+    let gloss: WordGloss
+    let sense: ReviewedSense
+    /// Concept supplied by the reviewed producer for this selection and sense.
+    var conceptID: String? = nil
+
+    func attests(_ selected: ContextualCaptureSelection) -> Bool {
+        selected.isValid && selected.exactlyMatches(selection) && gloss.isUsable
+            && !sense.inventoryID.isEmpty && !sense.senseID.isEmpty
+    }
+}
+
+nonisolated struct LibraryAccess: Codable, Hashable, Sendable {
+    let ownerID: String?
+    let guestRecordID: String?
+    let targetLanguageCode: String
+    let scope: ContextualCaptureScope
+    /// A new activation cannot reuse an earlier route even when the account and target match again.
+    var activationEpoch: UUID? = nil
+}
+
+nonisolated struct LibraryCardReference: Codable, Hashable, Sendable {
+    let cardID: String
+    let access: LibraryAccess
+}
+
+/// Local search projection. The exact reference is resolved again when opened.
+nonisolated struct LibraryCardMatch: Identifiable, Hashable, Sendable {
+    var id: LibraryCardReference { reference }
+    let reference: LibraryCardReference
+    let surfaceForm: String
+    let meaning: String
+    let isMastered: Bool
+}
+
 // MARK: - Capture draft
 
 /// Everything a capture card knows about a word before it becomes a gap. The
@@ -138,6 +192,7 @@ nonisolated struct CaptureDraft: Hashable, Identifiable {
     /// The sentence the word was met in (context for re-exposure; also the example
     /// when the gloss had none). Empty when there was no surrounding sentence.
     var contextSentence: String = ""
+    private(set) var sourceSpan: SourceTextSpan? = nil
     /// The level of the source material (article, piece, resource page). Nil →
     /// the learner's own level.
     var sourceLevel: CEFRLevel? = nil
@@ -169,6 +224,10 @@ nonisolated struct CaptureDraft: Hashable, Identifiable {
     /// set this: the card then names both tenses rather than the tense that
     /// happened to be open first (read-4-2).
     var mergeIntoExisting: Bool = false
+
+    var contextualSelection: ContextualCaptureSelection? = nil
+    var captureAccess: LibraryAccess? = nil
+    var reviewedGloss: ReviewedCaptureGloss? = nil
 
     var id: String { "\(sourceTab)|\(frenchWord.lowercased())" }
 
@@ -223,6 +282,27 @@ nonisolated struct CaptureDraft: Hashable, Identifiable {
         self.contextSentence = contextSentence
         self.sourceLevel = sourceLevel
         self.note = note
+    }
+
+    /// Build a reading capture from the exact revision and its logical selection.
+    /// A selection from another language needs a separately approved target form.
+    init?(selection: SourceTextSpan, in cue: SourceTextCue, gloss: WordGloss?,
+          sourceTab: String, sourceLevel: CEFRLevel? = nil, note: String = "") {
+        guard cue.reference.sourceLanguage == cue.reference.targetLanguage,
+              let selected = selection.text(in: cue) else { return nil }
+        let term = String(selected)
+        if let gloss {
+            // Keep the original selected spelling even if lookup uses a different
+            // Unicode normalization. Never attach an unrelated headword's gloss.
+            guard gloss.term == term else { return nil }
+            self.init(gloss: gloss, sourceType: .reading, sourceTab: sourceTab,
+                      contextSentence: cue.text, sourceLevel: sourceLevel, note: note)
+            frenchWord = term
+        } else {
+            self.init(untranslated: term, sourceType: .reading, sourceTab: sourceTab,
+                      contextSentence: cue.text, sourceLevel: sourceLevel, note: note)
+        }
+        sourceSpan = selection
     }
 
     /// A draft for bundled reference content (idioms, tenses, accent pages) whose

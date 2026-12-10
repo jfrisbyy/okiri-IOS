@@ -1,0 +1,36 @@
+| Predictor | log loss | Brier | ECE | AUC | log loss, first 60 answers |
+|---|---|---|---|---|---|
+| base | 0.6388 | 0.2240 | 0.0159 | 0.648 | 0.6457 |
+EVAL|ktlab|K-logloss-base|PASS|0.6388|report|log loss of P(correct), 300 learners x 300 answers, base
+EVAL|ktlab|K-ece-base|PASS|0.0159|<= 0.05|calibration error of P(correct), base
+| beta-A (main today) | 0.5777 | 0.1973 | 0.0699 | 0.761 | 0.6407 |
+EVAL|ktlab|K-logloss-beta-A|PASS|0.5777|report|log loss of P(correct), 300 learners x 300 answers, beta-A (main today)
+EVAL|ktlab|K-ece-beta-A|FAIL|0.0699|<= 0.05|calibration error of P(correct), beta-A (main today)
+| beta-B (F2) | 0.5710 | 0.1953 | 0.0360 | 0.753 | 0.6242 |
+EVAL|ktlab|K-logloss-beta-B|PASS|0.5710|report|log loss of P(correct), 300 learners x 300 answers, beta-B (F2)
+EVAL|ktlab|K-ece-beta-B|PASS|0.0360|<= 0.05|calibration error of P(correct), beta-B (F2)
+| bkt (fixed priors) | 0.5386 | 0.1807 | 0.0424 | 0.800 | 0.6248 |
+EVAL|ktlab|K-logloss-bkt|PASS|0.5386|report|log loss of P(correct), 300 learners x 300 answers, bkt (fixed priors)
+EVAL|ktlab|K-ece-bkt|PASS|0.0424|<= 0.05|calibration error of P(correct), bkt (fixed priors)
+| elo | 0.5890 | 0.2006 | 0.1019 | 0.766 | 0.6225 |
+EVAL|ktlab|K-logloss-elo|PASS|0.5890|report|log loss of P(correct), 300 learners x 300 answers, elo
+EVAL|ktlab|K-ece-elo|FAIL|0.1019|<= 0.05|calibration error of P(correct), elo
+| elo+memory | 0.5878 | 0.1999 | 0.1099 | 0.773 | 0.6247 |
+EVAL|ktlab|K-logloss-elo+memory|PASS|0.5878|report|log loss of P(correct), 300 learners x 300 answers, elo+memory
+EVAL|ktlab|K-ece-elo+memory|FAIL|0.1099|<= 0.05|calibration error of P(correct), elo+memory
+| hybrid (C: bkt + ability prior + forgetting) | 0.5201 | 0.1737 | 0.0315 | 0.811 | 0.6014 |
+EVAL|ktlab|K-logloss-hybrid|PASS|0.5201|report|log loss of P(correct), 300 learners x 300 answers, hybrid (C: bkt + ability prior + forgetting)
+EVAL|ktlab|K-ece-hybrid|PASS|0.0315|<= 0.05|calibration error of P(correct), hybrid (C: bkt + ability prior + forgetting)
+
+| Other learners' logs used to calibrate concept difficulty | log loss | ECE | AUC |
+|---|---|---|---|
+| 0 | 0.5201 | 0.0315 | 0.811 |
+EVAL|ktlab|K-scale-0|PASS|0.5201|report|hybrid log loss with concept difficulty calibrated on 0 other learners
+| 30 | 0.5228 | 0.0307 | 0.808 |
+EVAL|ktlab|K-scale-30|PASS|0.5228|report|hybrid log loss with concept difficulty calibrated on 30 other learners
+| 100 | 0.5227 | 0.0303 | 0.808 |
+EVAL|ktlab|K-scale-100|PASS|0.5227|report|hybrid log loss with concept difficulty calibrated on 100 other learners
+| 300 | 0.5230 | 0.0301 | 0.808 |
+EVAL|ktlab|K-scale-300|PASS|0.5230|report|hybrid log loss with concept difficulty calibrated on 300 other learners
+| 1000 | 0.5231 | 0.0302 | 0.808 |
+EVAL|ktlab|K-scale-1000|PASS|0.5231|report|hybrid log loss with concept difficulty calibrated on 1000 other learners

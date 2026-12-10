@@ -643,9 +643,7 @@ struct ConceptSelector {
         //    of a mastered concept returns only as a check-in; its never-answered
         //    items are still teachable). Eligibility applies here too: prerequisite-
         //    blocked material never rides in through the review pool (audit §5.7).
-        let review = store.schedulableGaps(at: now)
-            .filter(isReviewCandidate)
-            .sorted(by: Self.mostOverdueFirst(now: now))
+        let review = Self.reviewOrder(store.schedulableGaps(at: now).filter(isReviewCandidate), now: now)
         //    The reserved review slots go FIRST to never-answered items of mastered
         //    concepts (engine-4-1). Review is the only path such an item has: a mastered
         //    concept is never a target, and its check-in rides on a practised gap. Under
@@ -655,6 +653,11 @@ struct ConceptSelector {
         //    lesson — that queue never drained: a concept mastered on its first few
         //    items kept the rest unasked for the whole run. Capped at `reviewSlots`, so
         //    any further slot is still oldest-first review.
+        //    Engine audit B7 (open): this reservation can take every review slot, so an
+        //    overdue review of another concept waits while such items exist. Halving it
+        //    was tried and stranded never-asked items again in the 60-day run
+        //    (`HeadlessDriverTests.trueBeginnerSixtyDays`): two review slots a lesson
+        //    cannot serve both queues. It needs more review capacity, not a new split.
         let unasked = review.filter { $0.isNew && belongsToMasteredConcept($0) }
         for gap in unasked.prefix(config.reviewSlots) {
             if items.count >= size { break }
@@ -807,9 +810,14 @@ struct ConceptSelector {
             if let gap = byId[id] { candidates.append(gap) }
         }
 
+        // Engine audit B6: items the learner has answered come first, weakest first. A
+        // never-answered item has no memory to measure (its "retrievability" decays from
+        // the day it was seeded), so by recall alone 40 unseen items outranked every
+        // genuinely overdue review and Home's "Review" lesson reviewed nothing.
+        let weakest = Self.weakestFirst(now: now)
         let chosen = candidates
             .filter { isPracticable($0, at: now) }
-            .sorted(by: Self.weakestFirst(now: now))
+            .sorted { a, b in a.isNew != b.isNew ? !a.isNew : weakest(a, b) }
             .prefix(size)
 
         let items = chosen.map { gap in
@@ -909,6 +917,19 @@ struct ConceptSelector {
             if a.nextReviewAt != b.nextReviewAt { return a.nextReviewAt < b.nextReviewAt }
             return a.id < b.id
         }
+    }
+
+    /// The interleaved-review order (engine audit B13): by due date as before, except
+    /// that the PRACTISED items already due are taken lowest recall first among
+    /// themselves. A card due ten days ago on a 30-day stability (recall 0.87) no
+    /// longer goes ahead of one due three days ago on 0.6 days (0.65). Never-answered
+    /// items keep the places their due date gives them: ordering them after every
+    /// overdue review stranded them in the 60-day run (engine-4-1).
+    nonisolated static func reviewOrder(_ gaps: [GapItem], now: Date) -> [GapItem] {
+        let byDate = gaps.sorted(by: mostOverdueFirst(now: now))
+        func isPractisedDue(_ g: GapItem) -> Bool { !g.isNew && g.nextReviewAt <= now }
+        var weakest = byDate.filter(isPractisedDue).sorted(by: weakestFirst(now: now)).makeIterator()
+        return byDate.map { isPractisedDue($0) ? (weakest.next() ?? $0) : $0 }
     }
 
     /// Soonest / most overdue due date first; ties by weakest, then id.

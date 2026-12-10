@@ -1,0 +1,210 @@
+probe	quiz_fields	authored_surface	disposition	judgment
+adverbs-mente.p1	option2	rapidamente	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+adverbs-mente.p1	stem	rápida	Contextual reading	The intended lemma is rápido. Its C1 aggregate rank is inside this window (source table headline ADJ).
+adverbs-mente.p1	option3	rápidasmente	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+adverbs-mente.p1	option1	rápidomente	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+adverbs-mente.p2	option1	normalamente	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+adverbs-mente.p2	option3	normalesmente	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+adverbs-mente.p2	option2	normalmentea	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+adverbs-mente.p3	option1	facilmente	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+adverbs-mente.p3	option2	fácilas	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+adverbs-mente.p3	option3	fácilesmente	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+alphabet-and-spelling-aloud.p1	stem,question	ñ	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+alphabet-and-spelling-aloud.p2	stem,question	correo	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+alphabet-and-spelling-aloud.p3	option3	l	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+alphabet-and-spelling-aloud.p3	answer	m	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+alphabet-and-spelling-aloud.p3	option1	n	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+alphabet-and-spelling-aloud.p3	option2	ñ	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+apocope-adjectives.p2	option1	tercera	Contextual reading	The intended lemma is tercero. Its C1 aggregate rank is inside this window (source table headline ADJ).
+body-vocab.p1	option2	duelo	Contextual reading	The intended lemma is doler. Its C1 aggregate rank is inside this window (source table headline VERB).
+clothing-vocab.p1	option3	chaquetas	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+clothing-vocab.p1	option2	faldas	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+clothing-vocab.p1	option1	sombreros	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+colors-vocab.p1	option3	rojas	Contextual reading	The intended lemma is rojo. Its C1 aggregate rank is inside this window (source table headline ADJ).
+colors-vocab.p2	option3	azula	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+colors-vocab.p2	option2	azulas	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+common-adjectives.p2	option3	alta	Contextual reading	The intended lemma is alto. Its C1 aggregate rank is inside this window (source table headline ADJ).
+common-adjectives.p2	option2	rápida	Contextual reading	The intended lemma is rápido. Its C1 aggregate rank is inside this window (source table headline ADJ).
+common-verbs.p3	stem,question	abierta	Contextual reading	The intended lemma is abierto. Its C1 aggregate rank is inside this window (source table headline ADJ).
+common-verbs.p3	stem,question	está	Contextual reading	The intended lemma is estar. Its C1 aggregate rank is inside this window (source table headline AUX).
+daily-routine-vocab.p1	answer	acostarse	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+daily-routine-vocab.p1	option3	despertarse	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+daily-routine-vocab.p1	option1	levantarse	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+daily-routine-vocab.p1	stem,question	rutina	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+daily-routine-vocab.p1	option2	vestirse	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+days-months-seasons.p1	option1	lunes	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+days-months-seasons.p1	stem	martes	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+days-months-seasons.p2	option1	doce	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+days-months-seasons.p2	option3	veinte	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+demonstratives.p1	stem	mí	Contextual reading	The intended lemma is yo. Its C1 aggregate rank is inside this window (source table headline PRON).
+diphthongs-and-hiatus.p1	stem,question	diferencia	Contextual reading	The intended lemma is diferencia. Its C1 aggregate rank is inside this window (source table headline NOUN).
+diphthongs-and-hiatus.p1	question	í	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+diphthongs-and-hiatus.p3	stem,question	palabras	Contextual reading	The intended lemma is palabra. Its C1 aggregate rank is inside this window (source table headline NOUN).
+estar-gerund-progressive.p2	option2	leo	Contextual reading	The intended lemma is leer. Its C1 aggregate rank is inside this window (source table headline VERB).
+estar-gerund-progressive.p3	option3	dormimos	Contextual reading	The intended lemma is dormir. Its C1 aggregate rank is inside this window (source table headline VERB).
+estar-gerund-progressive.p3	option1	duermen	Contextual reading	The intended lemma is dormir. Its C1 aggregate rank is inside this window (source table headline VERB).
+everyday-transactions.p1	option1	cuesta	Contextual reading	The intended lemma is costar. Its C1 aggregate rank is inside this window (source table headline VERB).
+everyday-transactions.p1	option2	cuesto	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+family-vocab.p1	option3	prima	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+family-vocab.p3	option1	hijos	Contextual reading	The intended lemma is hijo. Its C1 aggregate rank is inside this window (source table headline NOUN).
+family-vocab.p3	option3	primos	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+family-vocab.p3	stem	son	Contextual reading	The intended lemma is ser. Its C1 aggregate rank is inside this window (source table headline AUX).
+five-vowels.p3	option3	b	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+five-vowels.p3	option3	p	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+five-vowels.p3	option1	z	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+food-drink-vocab.p3	stem,question	un	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+futuro-simple.p1	option1	llamarás	Contextual reading	The intended lemma is llamar. Its C1 aggregate rank is inside this window (source table headline VERB).
+futuro-simple.p2	option1	tendré	Contextual reading	The intended lemma is tener. Its C1 aggregate rank is inside this window (source table headline VERB).
+futuro-simple.p3	stem	hacer	Contextual reading	The intended lemma is hacer. Its C1 aggregate rank is inside this window (source table headline VERB).
+futuro-simple.p3	option3	harás	Contextual reading	The intended lemma is hacer. Its C1 aggregate rank is inside this window (source table headline VERB).
+greetings-politeness.p2	stem	una	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+group-task-language.p1	option2	hay	Contextual reading	The intended lemma is haber. Its C1 aggregate rank is inside this window (source table headline AUX).
+group-task-language.p1	option1	terminamos	Contextual reading	The intended lemma is terminar. Its C1 aggregate rank is inside this window (source table headline VERB).
+group-task-language.p3	stem,question	una	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+gustar-type-verbs.p1	option3	gustas	Contextual reading	The intended lemma is gustar. Its C1 aggregate rank is inside this window (source table headline VERB).
+gustar-type-verbs.p2	option2	gustamos	Contextual reading	The intended lemma is gustar. Its C1 aggregate rank is inside this window (source table headline VERB).
+gustar-type-verbs.p2	option3	gustas	Contextual reading	The intended lemma is gustar. Its C1 aggregate rank is inside this window (source table headline VERB).
+hay-existential.p1	option3	son	Contextual reading	The intended lemma is ser. Its C1 aggregate rank is inside this window (source table headline AUX).
+hay-existential.p2	option3	son	Contextual reading	The intended lemma is ser. Its C1 aggregate rank is inside this window (source table headline AUX).
+health-vocab.p1	option3	doliendo	Contextual reading	The intended lemma is doler. Its C1 aggregate rank is inside this window (source table headline VERB).
+home-vocab.p1	stem,question	quiero	Contextual reading	The intended lemma is querer. Its C1 aggregate rank is inside this window (source table headline VERB).
+imperative-tu-usted.p2	option2	firmen	Contextual reading	The intended lemma is firmar. Its C1 aggregate rank is inside this window (source table headline VERB).
+imperative-tu-usted.p3	stem	señoras	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+indefinido-vs-imperfecto.p1	option2	estudiaré	Contextual reading	The intended lemma is estudiar. Its C1 aggregate rank is inside this window (source table headline VERB).
+indefinido-vs-imperfecto.p1	option1	estudié	Contextual reading	The intended lemma is estudiar. Its C1 aggregate rank is inside this window (source table headline VERB).
+informal-messages.p2	option1	atentamente	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+informal-messages.p2	option3	corresponda	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+informal-messages.p2	option2	estimado	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+informal-messages.p2	stem,question	una	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+introducing-yourself.p3	option3	hay	Contextual reading	The intended lemma is haber. Its C1 aggregate rank is inside this window (source table headline AUX).
+invitations-and-arrangements.p1	stem,question	vienes	Contextual reading	The intended lemma is venir. Its C1 aggregate rank is inside this window (source table headline VERB).
+invitations-and-arrangements.p3	stem,question	vienes	Contextual reading	The intended lemma is venir. Its C1 aggregate rank is inside this window (source table headline VERB).
+ir-a-future.p3	option2	leen	Contextual reading	The intended lemma is leer. Its C1 aggregate rank is inside this window (source table headline VERB).
+ir-a-future.p3	option3	leo	Contextual reading	The intended lemma is leer. Its C1 aggregate rank is inside this window (source table headline VERB).
+irregular-yo-forms.p1	option1	pono	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+irregular-yo-forms.p2	option1	salo	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+irregular-yo-forms.p3	option1	sabe	Contextual reading	The intended lemma is saber. Its C1 aggregate rank is inside this window (source table headline VERB).
+irregular-yo-forms.p3	option3	saben	Contextual reading	The intended lemma is saber. Its C1 aggregate rank is inside this window (source table headline VERB).
+jobs-vocab.p2	option1	conductora	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+jobs-vocab.p2	stem	enseña	Contextual reading	The intended lemma is enseñar. Its C1 aggregate rank is inside this window (source table headline VERB).
+jobs-vocab.p2	stem	una	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+leisure-sports-vocab.p3	stem,question	ana	Proper name	Ana is a named person in this question.
+letter-sound-correspondences.p1	answer	h	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+letter-sound-correspondences.p1	option2	l	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+letter-sound-correspondences.p2	answer	u	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+letter-sound-correspondences.p3	stem,question	letra	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+letter-sound-correspondences.p3	stem,question	ñ	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+likes-and-dislikes.p1	stem	compartes	Contextual reading	The intended lemma is compartir. Its C1 aggregate rank is inside this window (source table headline VERB).
+likes-and-dislikes.p3	option3	gustamos	Contextual reading	The intended lemma is gustar. Its C1 aggregate rank is inside this window (source table headline VERB).
+linking-and-synalepha.p1	stem,question	pareja	Contextual reading	The intended lemma is pareja. Its C1 aggregate rank is inside this window (source table headline NOUN).
+linking-and-synalepha.p2	option2	dos	Contextual reading	The intended lemma is dos. Its C1 aggregate rank is inside this window (source table headline NUM).
+linking-and-synalepha.p2	stem,question	pareja	Contextual reading	The intended lemma is pareja. Its C1 aggregate rank is inside this window (source table headline NOUN).
+linking-and-synalepha.p3	option1	losojos	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+negation-no.p2	option2	le	Contextual reading	The intended lemma is él. Its C1 aggregate rank is inside this window (source table headline PRON).
+negation-no.p2	stem,question	mí	Contextual reading	The intended lemma is yo. Its C1 aggregate rank is inside this window (source table headline PRON).
+numbers-time.p2	option1	doce	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+numbers-time.p2	option2	doscientos	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+numbers-time.p3	option2	doscienta	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+numbers-time.p3	option3	dosciento	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+numbers-time.p3	option1	doscientos	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+online-transactions.p1	option1	editar	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+online-transactions.p1	stem,question	finalizar	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+online-transactions.p2	stem,question	introduzca	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+perfecto-vs-indefinido-variety.p1	option2	veré	Contextual reading	The intended lemma is ver. Its C1 aggregate rank is inside this window (source table headline VERB).
+perfecto-vs-indefinido-variety.p2	option3	llamarás	Contextual reading	The intended lemma is llamar. Its C1 aggregate rank is inside this window (source table headline VERB).
+perfecto-vs-indefinido-variety.p2	option1	llamaré	Contextual reading	The intended lemma is llamar. Its C1 aggregate rank is inside this window (source table headline VERB).
+pero-vs-sino.p3	stem	una	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+personal-a.p3	stem,question	una	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+places-town-vocab.p2	stem,question	quiero	Contextual reading	The intended lemma is querer. Its C1 aggregate rank is inside this window (source table headline VERB).
+plural-formation.p1	option2	luzes	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+plural-formation.p1	option3	luzs	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+plural-formation.p1	stem	una	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+plural-formation.p2	stem,option1	reloj	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+plural-formation.p2	option3	relojeces	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+plural-formation.p2	option2	relojs	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+plural-formation.p2	stem	un	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+plural-formation.p3	option1	lun	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+plural-formation.p3	option2	luneses	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+plural-formation.p3	option3	luns	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+plural-formation.p3	stem	un	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+polite-requests.p2	option3	ayudo	Contextual reading	The intended lemma is ayudar. Its C1 aggregate rank is inside this window (source table headline VERB).
+polite-requests.p2	option1	ayúdame	Contextual reading	The intended lemma is ayudar. Its C1 aggregate rank is inside this window (source table headline VERB).
+polite-requests.p2	option2	irse	Contextual reading	The intended lemma is ir. Its C1 aggregate rank is inside this window (source table headline VERB).
+possessive-adjectives.p1	stem	dos	Contextual reading	The intended lemma is dos. Its C1 aggregate rank is inside this window (source table headline NUM).
+possessive-adjectives.p2	stem	una	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+possessive-adjectives.p3	stem	un	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+preposition-plus-infinitive.p2	option2	dice	Contextual reading	The intended lemma is decir. Its C1 aggregate rank is inside this window (source table headline VERB).
+preposition-plus-infinitive.p3	option1	salgo	Contextual reading	The intended lemma is salir. Its C1 aggregate rank is inside this window (source table headline VERB).
+present-ar-er-ir.p1	option2	vives	Contextual reading	The intended lemma is vivir. Its C1 aggregate rank is inside this window (source table headline VERB).
+present-ar-er-ir.p3	option1	trabajas	Contextual reading	The intended lemma is trabajar. Its C1 aggregate rank is inside this window (source table headline VERB).
+preterito-indefinido-irregular.p1	stem	hacer	Contextual reading	The intended lemma is hacer. Its C1 aggregate rank is inside this window (source table headline VERB).
+preterito-indefinido-irregular.p1	option2	hizo	Contextual reading	The intended lemma is hacer. Its C1 aggregate rank is inside this window (source table headline VERB).
+preterito-indefinido-irregular.p3	option1	empezó	Contextual reading	The intended lemma is empezar. Its C1 aggregate rank is inside this window (source table headline VERB).
+preterito-indefinido-irregular.p3	option2	empiezo	Contextual reading	The intended lemma is empezar. Its C1 aggregate rank is inside this window (source table headline VERB).
+preterito-indefinido-regular.p2	option3	recibiste	Contextual reading	The intended lemma is recibir. Its C1 aggregate rank is inside this window (source table headline VERB).
+preterito-indefinido-regular.p3	option3	compraste	Contextual reading	The intended lemma is comprar. Its C1 aggregate rank is inside this window (source table headline VERB).
+preterito-perfecto.p2	option2	escribido	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+preterito-perfecto.p2	option3	escribimos	Contextual reading	The intended lemma is escribir. Its C1 aggregate rank is inside this window (source table headline VERB).
+quantifiers.p1	option1	toda	Contextual reading	The intended lemma is todo. Its C1 aggregate rank is inside this window (source table headline DET).
+quantifiers.p3	option3	otros	Contextual reading	The intended lemma is otro. Its C1 aggregate rank is inside this window (source table headline DET).
+querer-poder-infinitive.p3	option3	duermen	Contextual reading	The intended lemma is dormir. Its C1 aggregate rank is inside this window (source table headline VERB).
+querer-poder-infinitive.p3	option1	duermes	Contextual reading	The intended lemma is dormir. Its C1 aggregate rank is inside this window (source table headline VERB).
+querer-poder-infinitive.p3	option2	duermo	Contextual reading	The intended lemma is dormir. Its C1 aggregate rank is inside this window (source table headline VERB).
+question-intonation.p1	option3	traigo	Contextual reading	The intended lemma is traer. Its C1 aggregate rank is inside this window (source table headline VERB).
+relative-que-donde.p3	stem	una	Contextual reading	The intended lemma is uno. Its C1 aggregate rank is inside this window (source table headline DET).
+relaying-simple-information.p1	option2	doce	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+relaying-simple-information.p3	option3	domingo	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+relaying-simple-information.p3	option2	miércoles	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+relaying-simple-information.p3	stem	salida	Contextual reading	The intended lemma is salida. Its C1 aggregate rank is inside this window (source table headline NOUN).
+relaying-the-main-point.p1	stem,question	cerrada	Contextual reading	The intended lemma is cerrado. Its C1 aggregate rank is inside this window (source table headline ADJ).
+relaying-the-main-point.p1	stem,question	está	Contextual reading	The intended lemma is estar. Its C1 aggregate rank is inside this window (source table headline AUX).
+relaying-the-main-point.p1	stem,question	obras	Contextual reading	The intended lemma is obra. Its C1 aggregate rank is inside this window (source table headline NOUN).
+relaying-the-main-point.p3	stem,question	caminen	Contextual reading	The intended lemma is caminar. Its C1 aggregate rank is inside this window (source table headline VERB).
+saber-vs-conocer.p1	option3	saben	Contextual reading	The intended lemma is saber. Its C1 aggregate rank is inside this window (source table headline VERB).
+seseo-and-distincion.p1	option2	ch	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+seseo-and-distincion.p1	option1	k	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+seseo-and-distincion.p1	option3	m	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+seseo-and-distincion.p2	answer	distinción	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+seseo-and-distincion.p2	question	th	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+seseo-and-distincion.p2	question,option3	z	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+seseo-and-distincion.p3	stem,question	c	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+shopping-money-vocab.p1	stem	necesitas	Contextual reading	The intended lemma is necesitar. Its C1 aggregate rank is inside this window (source table headline VERB).
+shopping-money-vocab.p2	stem	pagaste	Contextual reading	The intended lemma is pagar. Its C1 aggregate rank is inside this window (source table headline VERB).
+shopping-money-vocab.p2	stem	pides	Contextual reading	The intended lemma is pedir. Its C1 aggregate rank is inside this window (source table headline VERB).
+shopping-money-vocab.p3	stem	dos	Contextual reading	The intended lemma is dos. Its C1 aggregate rank is inside this window (source table headline NUM).
+si-clauses-real.p1	option1	tendré	Contextual reading	The intended lemma is tener. Its C1 aggregate rank is inside this window (source table headline VERB).
+si-clauses-real.p2	option1	llegarás	Contextual reading	The intended lemma is llegar. Its C1 aggregate rank is inside this window (source table headline VERB).
+si-clauses-real.p3	stem	hacer	Contextual reading	The intended lemma is hacer. Its C1 aggregate rank is inside this window (source table headline VERB).
+spirant-b-d-g.p2	question	g	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+spirant-b-d-g.p3	option3	g	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+spirant-b-d-g.p3	option2	v	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+stem-changing-verbs.p1	option1	quero	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+stem-changing-verbs.p2	option2	duermo	Contextual reading	The intended lemma is dormir. Its C1 aggregate rank is inside this window (source table headline VERB).
+stem-changing-verbs.p3	option1	pides	Contextual reading	The intended lemma is pedir. Its C1 aggregate rank is inside this window (source table headline VERB).
+stress-and-written-accent.p2	option1	ca	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+stress-and-written-accent.p2	answer	fé	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+stress-and-written-accent.p3	option2	arbol	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+stress-and-written-accent.p3	option1	arból	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+stress-and-written-accent.p3	option3	árból	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+subject-pronoun-dropping.p2	answer	nosotras	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+subject-pronouns.p1	stem,question	mí	Contextual reading	The intended lemma is yo. Its C1 aggregate rank is inside this window (source table headline PRON).
+subject-pronouns.p2	stem	ana	Proper name	Ana is a named person in this question.
+subject-pronouns.p2	stem	dos	Contextual reading	The intended lemma is dos. Its C1 aggregate rank is inside this window (source table headline NUM).
+subject-pronouns.p2	stem	mujeres	Contextual reading	The intended lemma is mujer. Its C1 aggregate rank is inside this window (source table headline NOUN).
+tapped-and-trilled-r.p1	stem,question	dos	Contextual reading	The intended lemma is dos. Its C1 aggregate rank is inside this window (source table headline NUM).
+tapped-and-trilled-r.p1	stem,question	vocales	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+tapped-and-trilled-r.p2	question	r	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+tener-expressions.p1	option3	hay	Contextual reading	The intended lemma is haber. Its C1 aggregate rank is inside this window (source table headline AUX).
+tener-expressions.p3	option1	fría	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+tener-expressions.p3	option2	frías	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+travel-transport-vocab.p3	stem	duermo	Contextual reading	The intended lemma is dormir. Its C1 aggregate rank is inside this window (source table headline VERB).
+tu-usted-ustedes.p1	option1	trabajas	Contextual reading	The intended lemma is trabajar. Its C1 aggregate rank is inside this window (source table headline VERB).
+tu-usted-ustedes.p2	option2	me	Contextual reading	The intended lemma is yo. Its C1 aggregate rank is inside this window (source table headline PRON).
+vosotros-recognition.p2	option1	vivías	Contextual reading	The intended lemma is vivir. Its C1 aggregate rank is inside this window (source table headline VERB).
+weather-vocab.p2	option2	lluvia	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+yeismo-variety.p1	option2	k	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+yeismo-variety.p1	option3	m	Letter, digraph or quoted syllable	The quoted form is a character or sound being contrasted.
+yeismo-variety.p1	question	yeísmo	Tested topic or contrast	The form belongs to the exact topic or register contrast in this question.
+yeismo-variety.p2	option3	chave	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+yeismo-variety.p2	option2	jave	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.
+yeismo-variety.p2	option1	yave	Spelling or grammatical foil	This option contrasts with the keyed form in this exact question.

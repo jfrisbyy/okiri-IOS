@@ -111,6 +111,59 @@ def test_jobs_roundtrip(store):
     assert job["status"] == "done" and job["result"]["text"] == "mbote"
 
 
+def test_job_result_is_handed_over_once_then_nulled(store):
+    j = store.create_job("caption", "ln", {"filename": "chunk.m4a", "source_ref": "x"})
+    queued = store.deliver_job(j)
+    assert queued["status"] == "queued" and queued["delivered"] is False
+    store.update_job(j, "running")
+    assert store.deliver_job(j)["delivered"] is False
+    store.update_job(j, "done", result={"text": "mbote", "segments": []})
+    first = store.deliver_job(j)
+    assert first["result"]["text"] == "mbote" and first["delivered"] is True
+    row = store.get_job(j)
+    assert row["result"] is None and row["input"] == {} and row["delivered_at"] is not None
+    again = store.deliver_job(j)
+    assert again["status"] == "done" and again["result"] is None and again["delivered"] is True
+    raw = store._exec("select result, input from jobs where id = ?", (j,)).fetchone()
+    assert raw["result"] is None and raw["input"] == "{}"
+    assert store.deliver_job("no-such-job") is None
+
+
+def test_failed_job_is_also_cleared_on_delivery(store):
+    j = store.create_job("caption", "ln", {"audio_url": "https://x"})
+    store.update_job(j, "failed", error="AudioError: bad")
+    assert store.deliver_job(j)["error"] == "AudioError: bad"
+    assert store.get_job(j)["input"] == {} and store.get_job(j)["delivered_at"] is not None
+
+
+def test_prune_deletes_every_job_row_past_the_retention(store):
+    old_done = store.create_job("caption", "ln", {})
+    store.update_job(old_done, "done", result={"text": "mbote"})
+    old_stuck = store.create_job("caption", "ln", {})
+    fresh = store.create_job("caption", "ln", {})
+    t0 = store.get_job(old_done)["created_at"]
+    store._exec("update jobs set created_at = ? where id in (?, ?)", (t0 - 25 * 3600, old_done, old_stuck))
+    assert store.prune_jobs(24 * 3600) == 2
+    assert store.get_job(old_done) is None and store.get_job(old_stuck) is None
+    assert store.get_job(fresh) is not None
+    assert store.prune_jobs(24 * 3600) == 0
+
+
+def test_old_database_gains_delivered_at(tmp_path):
+    import sqlite3
+    db = sqlite3.connect(tmp_path / "old.sqlite3")
+    db.executescript("""create table jobs (id text primary key, kind text not null, status text not null,
+        lang text, input text not null default '{}', result text, error text,
+        created_at real not null, updated_at real not null);
+        insert into jobs values ('j1','caption','done','ln','{}','{"text":"x"}',null,1,1);""")
+    db.commit()
+    db.close()
+    s = Store(tmp_path / "old.sqlite3", tmp_path / "audio")
+    assert s.deliver_job("j1")["result"] == {"text": "x"}
+    assert s.get_job("j1")["result"] is None
+    s.close()
+
+
 def test_bad_hash_path_rejected(store):
     with pytest.raises(StoreError):
         store.audio_path("../../etc/passwd")

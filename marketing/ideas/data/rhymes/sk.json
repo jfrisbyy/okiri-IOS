@@ -1,0 +1,425 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "sk",
+ "items": [
+  {
+   "id": "a-measure-in-everything",
+   "kind": "proverb",
+   "title": "Treba mieru držať vo všetkom",
+   "title_en": "A measure in everything",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n162.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/a-measure-in-everything.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "as-much-as-i-can-weave",
+   "kind": "proverb",
+   "title": "Viac si nenasnujem, ako utkám",
+   "title_en": "As much as i can weave",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n163.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 151, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/as-much-as-i-can-weave.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "crooked-wedge",
+   "kind": "proverb",
+   "title": "Krivej diere, krivý klin",
+   "title_en": "Crooked wedge",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n162.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/crooked-wedge.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "egg-and-rock",
+   "kind": "proverb",
+   "title": "Vajcom skalu neroztrepeš",
+   "title_en": "Egg and rock",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n163.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 151, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/egg-and-rock.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "every-shoe-and-foot",
+   "kind": "proverb",
+   "title": "Nehodí sa každá obuv — každý krpec na každú nohu",
+   "title_en": "Every shoe and foot",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n162.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery",
+    "historic footwear term",
+    "two alternate words for footwear"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/every-shoe-and-foot.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "find-the-needle",
+   "kind": "proverb",
+   "title": "Za nitkou sa ihla najde",
+   "title_en": "Find the needle",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n163.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 151, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/find-the-needle.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "good-order",
+   "kind": "proverb",
+   "title": "Dobrý poriadok — dobrý priateľ",
+   "title_en": "Good order",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n162.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/good-order.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "harnessing-horses",
+   "kind": "proverb",
+   "title": "Kone zapriaha za vozom",
+   "title_en": "Harnessing horses",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n163.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 151, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/harnessing-horses.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "low-ceilings",
+   "kind": "proverb",
+   "title": "Pod nízkym povalom nevyskakuj",
+   "title_en": "Low ceilings",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n162.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/low-ceilings.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "patches-on-an-old-garment",
+   "kind": "proverb",
+   "title": "Na starú šatu prišíva nové záplaty",
+   "title_en": "Patches on an old garment",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n163.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 151, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery",
+    "edition compares a biblical passage"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/patches-on-an-old-garment.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "pouring-water-into-a-basket",
+   "kind": "proverb",
+   "title": "Darmo liať vodu do koša",
+   "title_en": "Pouring water into a basket",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n163.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 151, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/pouring-water-into-a-basket.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "too-much-at-once",
+   "kind": "proverb",
+   "title": "Kto sa prudko prisilí, skoro sa vysilí",
+   "title_en": "Too much at once",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n162.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/too-much-at-once.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "tying-and-untying",
+   "kind": "proverb",
+   "title": "Kto dobre zaviaže, dobre i rozviaže",
+   "title_en": "Tying and untying",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n162.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/tying-and-untying.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "when-the-pears-fall",
+   "kind": "proverb",
+   "title": "Netras hrušku, keď samy padajú",
+   "title_en": "When the pears fall",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n162.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/when-the-pears-fall.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "where-you-can-crawl",
+   "kind": "proverb",
+   "title": "Kde nemôžeš preskočiť, podlez",
+   "title_en": "Where you can crawl",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n162.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/where-you-can-crawl.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "wood-for-the-fire",
+   "kind": "proverb",
+   "title": "Nekaždé drevo súce na poleno",
+   "title_en": "Wood for the fire",
+   "author": "Traditional Slovak saying; collected by Adolf Peter Záturecký",
+   "source": {
+    "url": "https://archive.org/download/slovenskpslovpo00ztgoog/page/n162.jpg",
+    "edition": "Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 150, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Slovak spelling",
+    "figurative language",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/sk/wood-for-the-fire.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

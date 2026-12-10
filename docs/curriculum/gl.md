@@ -16,7 +16,8 @@ code. It follows the structure in `can-do.md` §3 and is the Galician bundle tha
   `discourse-particles`).
 - **Orthography:** the *Normas ortográficas e morfolóxicas do idioma galego* of the RAG and the
   ILG, first approved in 1982 and revised in 1995 and 2003 [V, secondary: RAG publications and a
-  Cadernos de Lingua summary found by search, 8 December 2026], with the RAG dictionary and the
+  Cadernos de Lingua summary found by search, 8 December 2026]; the Normas text itself was read on
+  9 December 2026 in the RAG PDFs listed in §7 [V 2026-12-09], with the RAG dictionary and the
   VOLG (*Vocabulario ortográfico da lingua galega*) for words [I]. Where the 2003 norms allow two
   forms, both are accepted [I].
 - **Accepted in grading and taught for recognition:** seseo (`theta-and-seseo`), the gheada
@@ -25,7 +26,12 @@ code. It follows the structure in `can-do.md` §3 and is the Galician bundle tha
   (`article-before-names`). None is marked wrong.
 - **Recognition only:** the reintegrationist spellings closer to Portuguese
   (`reintegrationist-spelling-recognition`, C1), spellings before the 1982 norms
-  (`older-spellings`, C2), and the future subjunctive of legal texts.
+  (`older-spellings`, C2), and the future subjunctive of legal texts. Nine concepts end their
+  description with "recognition only" (STANDARD §2.1): `contact-forms-in-speech`,
+  `article-before-names`, `solidarity-pronoun`, `regional-grammar-variation`,
+  `future-subjunctive-recognition`, `strong-language-awareness`,
+  `reintegrationist-spelling-recognition`, `older-spellings` and `letters-and-diacritics-history`.
+  They count for level-up only after the owner's FE-21 exemption (§6).
 
 **Frequency-first and real usage.** Galician is spoken in daily contact with Spanish, and real
 speech reflects it. The policy *(judgement)*:
@@ -38,8 +44,10 @@ speech reflects it. The policy *(judgement)*:
    listening without judgement; production teaches the standard Galician form, and the grader
    never marks the frequent contact forms wrong in spoken practice, only suggests the standard
    word in written tasks;
-4. forms rarely produced in speech are recognition-first: the synthetic pluperfect, the future
-   subjunctive, the simple future (*ir* plus infinitive is the spoken future);
+4. forms rarely produced in speech are recognition-first: the synthetic pluperfect and the simple
+   future are met in recognition items first and produced only in written tasks after that (*ir*
+   plus infinitive is the spoken future, and spoken tasks never require the other two); the
+   future subjunctive is recognition only;
 5. no learner is marked wrong for a standard written form or a standard spoken form.
 
 **Native languages served:** English (en), Spanish (es), Simplified Chinese (zh-Hans), Hindi
@@ -50,14 +58,15 @@ positive transfer in grammar.
 
 **Reference descriptions** (full entries in §7).
 - **CELGA:** the official Galician language certificates of the Xunta de Galicia. The order of 16
-  July 2007 ties Celga 2 to B1, Celga 3 to B2 and Celga 4 to C1; Celga 1 and 5 are commonly
-  equated with A2 and C2 (to verify) [V, through search: DOG order text, 8 December 2026]. The
-  Celga syllabi were not read; placements attributed to them are [I].
-- **RAG/ILG Normas:** the orthographic and morphological norms (1982, revised 2003) [V, secondary].
+  July 2007 (art. 2) ties each level to the CEFR itself: Celga 1 to A2, Celga 2 to B1, Celga 3 to
+  B2, Celga 4 to C1 and Celga 5 to C2 [V 2026-12-09, DOG order text read, §7]. The Celga syllabi
+  were not read; placements attributed to them are [I].
+- **RAG/ILG Normas:** the orthographic and morphological norms (1982, revised 2003) [V 2026-12-09,
+  2005 extract and 2012 23rd-edition PDFs read, §7].
 - **GLG Gramática:** R. Álvarez and X. Xove, *Gramática da lingua galega* (2002), and X. R.
   Freixeiro Mato, *Gramática da lingua galega* (four volumes), for descriptions [I].
-- **GLG phonetics:** X. L. Regueira, the ILG pronunciation dictionary and his illustration of
-  Galician phonetics, for vowels and prosody [I].
+- **GLG phonetics:** X. L. Regueira, "Galician", JIPA 1996 [V 2026-12-09, PDF read by the
+  phonology author, §7], and the ILG pronunciation dictionary [I], for vowels and prosody.
 - **RAG dictionary:** the RAG's online dictionary, for norm decisions on words [I; site reachable].
 - **CEFR:** the shared can-do layer (`can-do.md`) and its shared communicative ids (§2).
 
@@ -69,10 +78,30 @@ to labels and function words, as `can-do.md` §3 requires; every one is [I] unle
 do it (articles and their many contractions, the pronoun after the verb, the simple past without a
 compound perfect, *estar a*, the inflected infinitive, the open and closed vowels), then the
 order from the Celga levels and the grammars, then the difficulties per native language. The map
-has 191 concepts: grammar 66, vocabulary 41, pronunciation
-19, phrasing 48, register 17; 172 count for
-level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are Galician-specific. Galician
+has 202 concepts: grammar 75, vocabulary 42, pronunciation
+17, phrasing 48, register 20; 176 count for
+level-up (pronunciation and the nine recognition-only concepts excluded). All 103 shared ids of `can-do.md` §2 are used; the rest are Galician-specific. Galician
 is a Latin-script language: there is no script track.
+
+**Changes, 2026-12-09** (completeness check against `docs/languages/STANDARD.md` §3; ids unchanged,
+none removed). Added the `## Completeness checklist` section and 11 concepts for universal domains
+or well-known difficulties that had no concept: `quantifiers` (A2), `verbs-with-prepositions` and
+`confusable-verb-pairs` (B1), `aspectual-periphrases`, `past-unreal-conditions`,
+`future-perfect-and-probability`, `causative-facer-deixar` and `clefts-and-dislocation` (B2),
+`formal-written-syntax` and `familiar-speech-and-slang` (C1), and `grammar-for-style` (C2, the
+first C2 grammar concept). Their content is [I] from the grammars named below; the notes file
+carries the detail. 191 concepts became 202.
+
+**Changes, 2026-12-09, review resolution** (two independent AI reviews, `reviews/gl.md`; ids
+unchanged, none removed, no concept added). Re-levelled to A2: `false-friends`,
+`spanish-galician-doublets`, `confusable-verb-pairs`. Re-categorised from pronunciation to
+register: `older-spellings`, `letters-and-diacritics-history` (reading concepts). Nine concepts now
+end "recognition only". Prerequisites added or changed: `likes-and-dislikes` (+`negation-non`),
+`introducing-yourself` (+`ter-expressions`), `haber-de-future` (`irregular-present-frequent`,
+`hai-existential` instead of `future-simple`), `indirect-speech` (+`conditional`,
+`preterite-vs-imperfect`). Descriptions corrected: `adjective-agreement` (-án, -ón feminines),
+`nh-velar-nasal` (final n), `irregular-present-frequent` (+ver, poñer). §3 and §4 aligned with the
+frequency and phonology files; Celga 1 and 5 verified.
 
 ---
 
@@ -80,18 +109,18 @@ is a Latin-script language: there is no script track.
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 24 | 21 | 13 | 5 | 3 | 0 | 66 |
-| Vocabulary | 15 | 8 | 6 | 6 | 4 | 2 | 41 |
-| Pronunciation | 8 | 2 | 2 | 2 | 1 | 4 | 19 |
+| Grammar | 24 | 22 | 14 | 10 | 4 | 1 | 75 |
+| Vocabulary | 15 | 11 | 4 | 6 | 4 | 2 | 42 |
+| Pronunciation | 8 | 2 | 2 | 2 | 1 | 2 | 17 |
 | Phrasing | 5 | 6 | 11 | 10 | 9 | 7 | 48 |
-| Register | 2 | 4 | 2 | 1 | 5 | 3 | 17 |
-| **All concepts** | 54 | 41 | 34 | 24 | 22 | 16 | 191 |
-| **Counted for level-up** (pronunciation excluded, D8) | 46 | 39 | 32 | 22 | 21 | 12 | 172 |
+| Register | 2 | 4 | 2 | 1 | 6 | 5 | 20 |
+| **All concepts** | 54 | 45 | 33 | 29 | 24 | 17 | 202 |
+| **Counted for level-up** (pronunciation excluded, D8; recognition-only excluded until FE-21) | 46 | 41 | 30 | 27 | 19 | 13 | 176 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
 | **In one line** | Gets through predictable exchanges in the present, with ir for plans and a few past forms | Talks about the past and plans; places pronouns correctly | Independent on familiar topics: subjunctive, conditionals, the inflected infinitive | Follows TV news and argument; writes clearly | Follows fast colloquial and regional speech; reads across the Galician-Portuguese continuum | Controls style and retranca; mediates between Galician-speaking and other communities |
-| **Galician exam reference** | — | Celga 1 (commonly A2, to verify) | Celga 2 (B1) [V, through search] | Celga 3 (B2) [V, through search] | Celga 4 (C1) [V, through search] | Celga 5 (commonly C2, to verify) |
+| **Galician exam reference** | — | Celga 1 (A2) [V 2026-12-09, DOG order art. 2] | Celga 2 (B1) [V 2026-12-09] | Celga 3 (B2) [V 2026-12-09] | Celga 4 (C1) [V 2026-12-09] | Celga 5 (C2) [V 2026-12-09, DOG order art. 2] |
 | **Okiri receptive target, cumulative lemmas** (as French D5; §3) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Galician, very slow, strong visuals, Galician and native-language subtitles | Children's programmes and songs, slow explainers | Clear standard speech: TVG and Radio Galega features, interviews, explainers | Normal-speed news, talk shows, series | Fast colloquial speech, comedy, regional accents | Anything: satire, dense debate, literary readings |
 
@@ -128,14 +157,14 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
 | `noun-gender` | grammar | Masculine or feminine for every noun; the -o and -a tendency, feminine -axe and masculine -ume, and nouns whose gender differs from Spanish or Portuguese | — | RAG/ILG Normas [I]; GLG Gramática [I] |
-| `plural-formation` | grammar | -s after a vowel and after -n (-ns), -es after most consonants, and -l becoming -is or -les depending on stress | `noun-gender` | RAG/ILG Normas [I] |
-| `definite-articles` | grammar | o, a, os, as, and the spoken lo and la forms after words ending in -r or -s, recognised in speech and in the few places the norm writes them | `noun-gender`, `plural-formation` | RAG/ILG Normas [I]; spoken-usage note [I] |
-| `article-contractions` | grammar | do, da, no, na, ao, á, polo, pola, co, coa, and with indefinites dun, nun, cun; written as one word | `definite-articles`, `basic-prepositions` | RAG/ILG Normas [I] |
-| `indefinite-articles` | grammar | The indefinite articles, with no article for an unqualified job after ser | `noun-gender`, `plural-formation` | RAG/ILG Normas [I] |
-| `subject-pronouns` | grammar | eu, ti, el, ela, nós, vós, eles, elas, and vostede and vostedes for formal address | — | RAG/ILG Normas [I] |
-| `present-regular` | grammar | Regular present endings, with the open and closed vowel changes inside the stem heard but not written | `subject-pronouns` | RAG/ILG Normas [I]; GLG Gramática [I] |
+| `plural-formation` | grammar | -s after a vowel and after -n (-ns), -es after most consonants, and -l becoming -is or -les depending on stress | `noun-gender` | RAG/ILG Normas §11 (plural formation) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `definite-articles` | grammar | o, a, os, as, and the spoken lo and la forms after words ending in -r or -s, recognised in speech and in the few places the norm writes them | `noun-gender`, `plural-formation` | RAG/ILG Normas §14.1.1 (forms, lo/la allomorphs) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09]; spoken-usage note [I] |
+| `article-contractions` | grammar | do, da, no, na, ao, á, polo, pola, co, coa, and with indefinites dun, nun, cun; written as one word | `definite-articles`, `basic-prepositions` | RAG/ILG Normas §14.1.2 and §14.2.2 (contractions) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `indefinite-articles` | grammar | The indefinite articles, with no article for an unqualified job after ser | `noun-gender`, `plural-formation` | RAG/ILG Normas §14.2.1 (forms) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `subject-pronouns` | grammar | eu, ti, el, ela, nós, vós, eles, elas, and vostede and vostedes for formal address | — | RAG/ILG Normas §15.1.1 (forms eu to elas) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `present-regular` | grammar | Regular present endings, with the open and closed vowel changes inside the stem heard but not written | `subject-pronouns` | RAG/ILG Normas §17.1 and §17.2.5 (endings, vowel alternations) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09]; GLG Gramática [I] |
 | `subject-pronoun-dropping` | grammar | The verb ending shows the subject, so pronouns appear only for contrast or emphasis | `present-regular` | GLG Gramática [I] |
-| `irregular-present-frequent` | grammar | ser, estar, ter, ir, facer, dicir, poder, querer, saber, vir and dar in the present, ranked by frequency | `present-regular` | RAG/ILG Normas [I]; frequency list (§3) |
+| `irregular-present-frequent` | grammar | ser, estar, ter, ir, facer, dicir, poder, querer, saber, vir, ver, poñer (pór) and dar in the present, ranked by frequency | `present-regular` | RAG/ILG Normas §17.3 (paradigms of the listed verbs) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09]; frequency list (§3) |
 | `ser-vs-estar` | grammar | ser for identity, origin, job and characteristics; estar for location and current state | `irregular-present-frequent` | GLG Gramática [I] |
 | `hai-existential` | grammar | hai for what exists, against estar with a known thing for where it is | `indefinite-articles`, `ser-vs-estar` | GLG Gramática [I] |
 | `ter-expressions` | grammar | ter for possession, age, hunger, thirst, heat, cold and fear | `irregular-present-frequent` | GLG Gramática [I] |
@@ -145,14 +174,14 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `preterite-frequent` | grammar | The simple past of the most frequent verbs as fixed forms (I was, went, did, had, said, saw), the only past natives use for finished events | `present-regular` | GLG Gramática [I]; placement *(judgement)* |
 | `clitic-enclisis` | grammar | Object and reflexive pronouns follow the verb in a plain main clause (chámome, gústame), joined to it in writing | `present-regular` | RAG/ILG Normas [I]; GLG Gramática [I] |
 | `gustar-type-verbs` | grammar | The thing liked is the subject and the person an indirect pronoun after the verb (gústame, gústanme); encantar and interesar | `clitic-enclisis` | GLG Gramática [I] |
-| `negation-non` | grammar | non before the verb, which pulls the object pronoun in front of the verb; nin, nunca and tampouco | `present-regular` | RAG/ILG Normas [I] |
-| `question-words` | grammar | Yes/no questions with no inversion; que, quen, onde, cando, como, canto, cal and por que | `present-regular` | RAG/ILG Normas [I] |
-| `adjective-agreement` | grammar | Adjectives agree in gender and number and usually follow the noun; -ón and -án adjectives with -ona and -á | `noun-gender`, `plural-formation` | RAG/ILG Normas [I] |
-| `possessives-with-article` | grammar | o meu, a miña, o teu, a túa, o seu, a súa and plurals, usually with the article in front | `definite-articles` | RAG/ILG Normas [I] |
-| `demonstratives` | grammar | este, ese and aquel with their forms, the neuter isto, iso, aquilo, and contractions with de and en (deste, nese) | `noun-gender` | RAG/ILG Normas [I] |
-| `basic-prepositions` | grammar | a, en, de, con, desde or dende, ata, para and por for place, origin, means and time | — | RAG/ILG Normas [I] |
+| `negation-non` | grammar | non before the verb, which pulls the object pronoun in front of the verb; nin, nunca and tampouco | `present-regular` | RAG/ILG Normas §18.6 (forms non, nin, tampouco) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `question-words` | grammar | Yes/no questions with no inversion; que, quen, onde, cando, como, canto, cal and por que | `present-regular` | RAG/ILG Normas §15.5 (que, quen, cal, canto) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `adjective-agreement` | grammar | Adjectives agree in gender and number and usually follow the noun; -án gives -á (pejoratives -án give -ana), -ón gives -oa, or -ona for augmentative and pejorative suffixes | `noun-gender`, `plural-formation` | RAG/ILG Normas §9.14–§9.16, §12.1 [V 2026-12-09] |
+| `possessives-with-article` | grammar | o meu, a miña, o teu, a túa, o seu, a súa and plurals, usually with the article in front | `definite-articles` | RAG/ILG Normas §15.2 (forms) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `demonstratives` | grammar | este, ese and aquel with their forms, the neuter isto, iso, aquilo, and contractions with de and en (deste, nese) | `noun-gender` | RAG/ILG Normas §15.3.1 and §15.3.3 (forms, contractions) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `basic-prepositions` | grammar | a, en, de, con, desde or dende, ata, para and por for place, origin, means and time | — | RAG/ILG Normas §19 (the preposition list) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
 | `everyday-vocab` | vocabulary | The most frequent words of everyday Galician speech, ranked from spoken sources (§3), in their standard form | `noun-gender` | frequency list (§3); CEFR |
-| `numbers-time` | vocabulary | Numbers with dous and dúas and the agreeing hundreds, prices in euros, the time and dates | — | RAG/ILG Normas [I]; CEFR |
+| `numbers-time` | vocabulary | Numbers with dous and dúas and the agreeing hundreds, prices in euros, the time and dates | — | RAG/ILG Normas §16.1 (dous/dúas, cardinals) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09]; CEFR |
 | `family-vocab` | vocabulary | Family members, including the forms for grandparents and the Galician words that differ from Spanish | `noun-gender` | CEFR |
 | `food-drink-vocab` | vocabulary | Foods, drinks and meals, with the dishes and produce of Galicia (seafood, empanada, cheese, bread) | `noun-gender` | CEFR; cultural note [I] |
 | `home-vocab` | vocabulary | Rooms, furniture and household objects | `noun-gender` | CEFR |
@@ -167,15 +196,15 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `common-adjectives` | vocabulary | The most frequent describing words and their opposites | `adjective-agreement` | frequency list (§3) |
 | `common-verbs` | vocabulary | The most frequent verbs, as infinitives with their present forms | `present-regular` | frequency list (§3) |
 | `seven-vowels` | pronunciation | Open and closed e and o in stressed syllables (seven vowels, five in writing), and vowels never reduced to a murmur | — | RAG/ILG Normas [I]; GLG phonetics [I] |
-| `x-and-sh-sound` | pronunciation | x is the sh sound in native words (xente, xoves), and ks in some learned words | — | RAG/ILG Normas [I] |
-| `nh-velar-nasal` | pronunciation | nh is the ng sound of unha and algunha, and final n is often velar too | — | RAG/ILG Normas [I] |
-| `letter-sound-correspondences` | pronunciation | Silent h, c and z, g and gu, qu, ñ, ll, and the absence of j and y in native words | `seven-vowels` | RAG/ILG Normas [I] |
+| `x-and-sh-sound` | pronunciation | x is the sh sound in native words (xente, xoves), and ks in some learned words | — | RAG/ILG Normas §1.9 [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `nh-velar-nasal` | pronunciation | nh is the ng sound of unha and algunha; word-final n is velar before a vowel or pause, but alveolar before the article or pronoun o, a, os, as after a verb and after quen, non, ben, tamén, sen, nin | — | RAG/ILG Normas §1.6, §1.7 [V 2026-12-09] |
+| `letter-sound-correspondences` | pronunciation | Silent h, c and z, g and gu, qu, ñ, ll, and the absence of j and y in native words | `seven-vowels` | RAG/ILG Normas §1.1 to §1.9 [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
 | `theta-and-seseo` | pronunciation | Standard z and c before e and i as a th sound; the s of seseo areas recognised and accepted | `letter-sound-correspondences` | RAG/ILG Normas [I]; variety note [I] |
-| `stress-and-written-accent` | pronunciation | The stress rules, the written accent that marks exceptions, and diacritic accents that separate pairs (é and e, só and so) | `seven-vowels` | RAG/ILG Normas [I] |
-| `alphabet-and-spelling-aloud` | pronunciation | Letter names and the symbols needed to spell a name or email address | `letter-sound-correspondences` | RAG/ILG Normas [I]; CEFR |
+| `stress-and-written-accent` | pronunciation | The stress rules, the written accent that marks exceptions, and diacritic accents that separate pairs (é and e, só and so) | `seven-vowels` | RAG/ILG Normas §2 [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `alphabet-and-spelling-aloud` | pronunciation | Letter names and the symbols needed to spell a name or email address | `letter-sound-correspondences` | RAG/ILG Normas §1 [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09]; CEFR |
 | `question-intonation` | pronunciation | A rising or rising-falling melody turns a statement into a yes/no question; Galician question melodies differ from Spanish ones and are part of the accent | `question-words` | GLG phonetics [I] |
-| `introducing-yourself` | phrasing | Name (with chámome), age, origin, where you live and the languages you speak | `ser-vs-estar`, `clitic-enclisis`, `greetings-politeness` | CEFR (shared id) |
-| `likes-and-dislikes` | phrasing | Saying what you like and dislike, and agreeing with tamén and tampouco | `gustar-type-verbs` | CEFR (shared id) |
+| `introducing-yourself` | phrasing | Name (with chámome), age, origin, where you live and the languages you speak | `ser-vs-estar`, `clitic-enclisis`, `greetings-politeness`, `ter-expressions` | CEFR (shared id) |
+| `likes-and-dislikes` | phrasing | Saying what you like and dislike, and agreeing with tamén and tampouco | `gustar-type-verbs`, `negation-non` | CEFR (shared id) |
 | `everyday-transactions` | phrasing | Ordering, asking the price and paying, with polite address to staff | `numbers-time`, `querer-poder-infinitive`, `question-words` | CEFR (shared id) |
 | `simple-online-posts` | phrasing | A short post about what you did or liked, a reaction, and an online form with two surnames | `introducing-yourself`, `preterite-frequent` | CEFR (shared id) |
 | `relaying-simple-information` | phrasing | Passing on a name, time, price or place from a sign, notice or another person | `numbers-time`, `hai-existential` | CEFR (shared id) |
@@ -185,7 +214,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 **Placement.**
 - **`clitic-enclisis` at A1.** The pronoun after the verb is in the first phrases a learner says
   (my name is, I like) and is the main difference from Spanish word order, so it starts at once;
-  the rules that move it before the verb follow at A2 (`proclisis-triggers`) [I].
+  at A1 the two commonest triggers are taught as chunks (after *non* and after a question word the
+  pronoun goes before the verb: `negation-non`, `question-words`), and the full trigger list
+  follows at A2 (`proclisis-triggers`) [I].
 - **`estar-a-progressive`** is A1 because it is how Galician speakers say what is happening now
   [I]; the gerund form is recognised.
 - **`ir-future-without-a`** is its own concept because Spanish speakers insert the *a* [I].
@@ -199,36 +230,37 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (41)**
-- Grammar (21): `preterite-regular`, `preterite-irregular`, `past-without-perfect`, `imperfect`, `preterite-vs-imperfect`, `direct-object-pronouns`, `indirect-object-pronouns`, `proclisis-triggers`, `reflexive-verbs`, `imperative`, `obligation-ter-que-haber-que`, `comparatives-superlatives`, `moito-vs-moi`, `duration-hai-dende`, `indefinite-and-negative-words`, `por-para-basic`, `relative-que-onde`, `adverbs-mente`, `future-simple`, `acabar-de-recent-past`, `article-before-names`.
-- Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
+**Concepts (45)**
+- Grammar (22): `preterite-regular`, `preterite-irregular`, `past-without-perfect`, `imperfect`, `preterite-vs-imperfect`, `direct-object-pronouns`, `indirect-object-pronouns`, `proclisis-triggers`, `reflexive-verbs`, `imperative`, `obligation-ter-que-haber-que`, `comparatives-superlatives`, `moito-vs-moi`, `duration-hai-dende`, `indefinite-and-negative-words`, `por-para-basic`, `relative-que-onde`, `adverbs-mente`, `future-simple`, `acabar-de-recent-past`, `article-before-names`, `quantifiers`.
+- Vocabulary (11): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `false-friends`, `spanish-galician-doublets`, `confusable-verb-pairs`.
 - Pronunciation (2): `vowel-opening-in-forms`, `linking-and-contractions-in-speech`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `discourse-particles`.
 - Register (4): `polite-requests`, `informal-messages`, `diminutive-ino`, `contact-forms-in-speech`.
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `preterite-regular` | grammar | Regular preterite forms, including the second person -ches and the stressed endings | `preterite-frequent` | RAG/ILG Normas [I] |
-| `preterite-irregular` | grammar | fun, fixen, tiven, estiven, dixen, puiden, souben, quixen, trouxen, vin and their forms | `preterite-regular` | RAG/ILG Normas [I] |
+| `preterite-regular` | grammar | Regular preterite forms, including the second person -ches and the stressed endings | `preterite-frequent` | RAG/ILG Normas §17.1 (preterite endings, -ches) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `preterite-irregular` | grammar | fun, fixen, tiven, estiven, dixen, puiden, souben, quixen, trouxen, vin and their forms | `preterite-regular` | RAG/ILG Normas §17.3 (irregular preterites) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
 | `past-without-perfect` | grammar | Galician has no compound perfect for recent events: the simple past covers today, already and ever; ter plus participle means a repeated action | `preterite-irregular` | GLG Gramática [I] |
-| `imperfect` | grammar | Imperfect forms for description, habits and background, with era, ía, tiña and viña | `preterite-regular` | RAG/ILG Normas [I] |
+| `imperfect` | grammar | Imperfect forms for description, habits and background, with era, ía, tiña and viña | `preterite-regular` | RAG/ILG Normas §17.1 (copretérito) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
 | `preterite-vs-imperfect` | grammar | Completed events against background and habit, at the scale of a short story | `imperfect`, `preterite-irregular` | GLG Gramática [I] |
-| `direct-object-pronouns` | grammar | me, te, o, a, os, as and their variants after the verb: lo and la after -r and -s, no and na after a diphthong | `clitic-enclisis` | RAG/ILG Normas [I] |
-| `indirect-object-pronouns` | grammar | me, che, lle, nos, vos, lles; che for to you is distinct from te for you as object | `gustar-type-verbs` | RAG/ILG Normas [I] |
+| `direct-object-pronouns` | grammar | me, te, o, a, os, as and their variants after the verb: lo and la after -r and -s, no and na after a diphthong | `clitic-enclisis` | RAG/ILG Normas §15.1.2 (lo, la, no, na allomorphs) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `indirect-object-pronouns` | grammar | me, che, lle, nos, vos, lles; che for to you is distinct from te for you as object | `gustar-type-verbs` | RAG/ILG Normas §15.1.2 (me, che, lle, nos, vos, lles) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
 | `proclisis-triggers` | grammar | The pronoun moves before the verb after non, question words, que and other subordinators, and some adverbs | `direct-object-pronouns`, `negation-non` | RAG/ILG Normas [I]; GLG Gramática [I] |
 | `reflexive-verbs` | grammar | Reflexive pronouns for daily routine and their placement | `clitic-enclisis` | GLG Gramática [I] |
-| `imperative` | grammar | ti and vós commands (canta, cantade), vostede and vostedes forms, and attached pronouns | `present-regular`, `clitic-enclisis` | RAG/ILG Normas [I] |
+| `imperative` | grammar | ti and vós commands (canta, cantade), vostede and vostedes forms, and attached pronouns | `present-regular`, `clitic-enclisis` | RAG/ILG Normas §17.1 (imperative forms) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
 | `obligation-ter-que-haber-que` | grammar | ter que for personal obligation, haber que for the impersonal, deber for advice | `ter-expressions`, `hai-existential` | GLG Gramática [I] |
-| `comparatives-superlatives` | grammar | máis and menos with ca or que, tan coma, mellor, peor, maior, menor and -ísimo | `adjective-agreement` | RAG/ILG Normas [I] |
+| `comparatives-superlatives` | grammar | máis and menos with ca or que, tan coma, mellor, peor, maior, menor and -ísimo | `adjective-agreement` | RAG/ILG Normas §13 (mellor, peor, maior, menor, -ísimo) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
 | `moito-vs-moi` | grammar | moi before adjectives and adverbs, moito with nouns and after verbs | `adjective-agreement` | RAG/ILG Normas [I] |
 | `duration-hai-dende` | grammar | hai for time ago, dende for since, and levar for how long | `hai-existential`, `basic-prepositions` | GLG Gramática [I] |
 | `indefinite-and-negative-words` | grammar | algo, nada, alguén, ninguén, algún, ningún, sempre, nunca and double negation | `negation-non` | RAG/ILG Normas [I] |
 | `por-para-basic` | grammar | The basic uses of por and para, with the contractions polo and pola | `basic-prepositions` | GLG Gramática [I] |
 | `relative-que-onde` | grammar | que and onde to build relative clauses | `question-words` | GLG Gramática [I] |
-| `adverbs-mente` | grammar | Adverbs from the feminine adjective plus -mente | `adjective-agreement` | RAG/ILG Normas [I] |
-| `future-simple` | grammar | cantarei, cantarás and the irregular stems, more frequent in writing than in speech | `ir-future-without-a` | RAG/ILG Normas [I] |
+| `adverbs-mente` | grammar | Adverbs from the feminine adjective plus -mente | `adjective-agreement` | RAG/ILG Normas §2.7.3 (adverbs in -mente, spelling) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `future-simple` | grammar | cantarei, cantarás and the irregular stems, more frequent in writing than in speech | `ir-future-without-a` | RAG/ILG Normas §17.1 (futuro forms) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
 | `acabar-de-recent-past` | grammar | acabar de plus infinitive | `querer-poder-infinitive` | GLG Gramática [I] |
-| `article-before-names` | grammar | The article before first names in everyday speech (o Xan, a Uxía), natural in Galician; not used in formal writing | `definite-articles` | spoken-usage note [I] |
+| `article-before-names` | grammar | The article before first names in everyday speech (o Xan, a Uxía), natural in Galician; not used in formal writing; recognition only | `definite-articles` | spoken-usage note [I] |
+| `quantifiers` | grammar | moito, pouco, bastante, demasiado, todo, varios and cada before a noun, agreeing in gender and number where they vary, and un pouco de for a small amount | `adjective-agreement`, `moito-vs-moi` | GLG Gramática [I]; completeness check 2026-12-09 |
 | `shopping-money-vocab` | vocabulary | Shops, markets, prices, card and cash | `numbers-time` | CEFR (shared id) |
 | `travel-transport-vocab` | vocabulary | Trains, buses, the Camino de Santiago, tickets and announcements | `places-town-vocab` | CEFR (shared id) |
 | `health-vocab` | vocabulary | Symptoms, the pharmacy and the health centre | `body-vocab` | CEFR (shared id) |
@@ -237,6 +269,9 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `describing-people` | vocabulary | Appearance and character | `common-adjectives` | CEFR (shared id) |
 | `feelings-vocab` | vocabulary | Feelings and moods, including morriña (longing for home) | `common-adjectives` | CEFR (shared id); cultural note [I] |
 | `nature-and-animals-vocab` | vocabulary | The coast, rías, rivers, hills, plants and animals | `everyday-vocab` | CEFR (shared id) |
+| `false-friends` | vocabulary | Words that look like Spanish, Portuguese or English words but differ; contents keyed by native language | `everyday-vocab` | CEFR (shared id) |
+| `spanish-galician-doublets` | vocabulary | Everyday words where Galician and Spanish differ, so learners who know Spanish choose the Galician word | `contact-forms-in-speech` | RAG dictionary [I] |
+| `confusable-verb-pairs` | vocabulary | saber and coñecer, levar and traer, ir and vir, pedir and preguntar, and other pairs that learners mix up, keyed by native language | `common-verbs` | GLG Gramática [I]; completeness check 2026-12-09; re-levelled to A2 in review |
 | `vowel-opening-in-forms` | pronunciation | Vowels that open or close between related forms (singular and plural, verb persons), heard but not written | `seven-vowels` | GLG phonetics [I] |
 | `linking-and-contractions-in-speech` | pronunciation | Vowels merged across words and the spoken article forms after -r and -s heard as one word | `article-contractions` | GLG phonetics [I]; spoken-usage note [I] |
 | `everyday-connectors` | phrasing | e, pero, ou, porque, logo, despois, entón and así que to link simple sentences | `negation-non` | CEFR (shared id) |
@@ -248,7 +283,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `polite-requests` | register | Asking politely with por favor, podería and gustaríame | `ti-vostede-vos` | CEFR (shared id) |
 | `informal-messages` | register | Short messages to friends and common chat abbreviations | `everyday-connectors` | CEFR (shared id) |
 | `diminutive-ino` | register | -iño and -iña for affection, politeness and size, heard constantly in everyday speech | `noun-gender` | GLG Gramática [I]; spoken-usage note [I] |
-| `contact-forms-in-speech` | register | Frequent Spanish-origin forms heard in real Galician speech (bueno, vale and others): recognised without judgement, with the standard Galician form taught for production | `everyday-vocab` | RAG dictionary [I]; frequency-first *(judgement)* |
+| `contact-forms-in-speech` | register | Frequent Spanish-origin forms heard in real Galician speech (bueno, vale and others): recognised without judgement, with the standard Galician form taught for production; recognition only | `everyday-vocab` | RAG dictionary [I]; frequency-first *(judgement)* |
 
 **Placement.**
 - **`past-without-perfect`** is a Galician concept: the simple past covers what Spanish and
@@ -257,40 +292,43 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
   speech and is recognised, never mocked (`norm-and-usage`, C1) [I].
 - **`contact-forms-in-speech`** and **`discourse-particles`** are A2 listening targets, because
   real clips use them from the first minute [I].
-- **`article-before-names`** is recognised at A2 and produced in casual speech only *(judgement)*.
+- **`article-before-names`** is recognised at A2 and never required in production; recognition
+  only *(judgement)*.
+- **`false-friends`, `spanish-galician-doublets` and `confusable-verb-pairs`** are A2 (re-levelled
+  from B1 in review): their word lists are A1–A2 vocabulary, and Spanish speakers, the largest
+  group, need the contrasts from the start *(judgement)*.
 
 ### B1: Threshold
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (34)**
-- Grammar (13): `present-subjunctive`, `conditional`, `imperfect-subjunctive`, `if-clauses`, `pluperfect-simple`, `inflected-infinitive`, `clitic-contractions`, `haber-de-future`, `passive-and-impersonal-se`, `gerund`, `indirect-speech`, `time-clauses`, `relative-clauses-advanced`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `spanish-galician-doublets`.
+**Concepts (33)**
+- Grammar (14): `present-subjunctive`, `conditional`, `imperfect-subjunctive`, `if-clauses`, `pluperfect-simple`, `inflected-infinitive`, `clitic-contractions`, `haber-de-future`, `passive-and-impersonal-se`, `gerund`, `indirect-speech`, `time-clauses`, `relative-clauses-advanced`, `verbs-with-prepositions`.
+- Vocabulary (4): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`.
 - Pronunciation (2): `open-vowel-minimal-pairs`, `gheada-awareness`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (2): `formal-register`, `solidarity-pronoun`.
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `present-subjunctive` | grammar | Present subjunctive forms after wishes, requests, doubt and emotion, and in negative commands | `present-regular` | RAG/ILG Normas [I] |
-| `conditional` | grammar | cantaría for politeness, advice and hypotheticals | `future-simple` | RAG/ILG Normas [I] |
-| `imperfect-subjunctive` | grammar | cantase for unreal conditions and past wishes | `present-subjunctive`, `preterite-irregular` | RAG/ILG Normas [I] |
+| `present-subjunctive` | grammar | Present subjunctive forms after wishes, requests, doubt and emotion, and in negative commands | `present-regular` | RAG/ILG Normas §17.1 (subxuntivo presente) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `conditional` | grammar | cantaría for politeness, advice and hypotheticals | `future-simple` | RAG/ILG Normas §17.1 (pospretérito) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `imperfect-subjunctive` | grammar | cantase for unreal conditions and past wishes | `present-subjunctive`, `preterite-irregular` | RAG/ILG Normas §17.1 (pretérito de subxuntivo, -se) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
 | `if-clauses` | grammar | se with the present for real conditions and se with the imperfect subjunctive plus conditional for unreal ones | `conditional`, `imperfect-subjunctive` | GLG Gramática [I] |
-| `pluperfect-simple` | grammar | cantara means had sung (not a subjunctive, unlike Spanish); frequent in writing and narratives, less in speech | `preterite-vs-imperfect` | RAG/ILG Normas [I]; GLG Gramática [I] |
-| `inflected-infinitive` | grammar | The infinitive with person endings (cantarmos, cantardes, cantaren) after prepositions such as para and ao, shared with Portuguese | `querer-poder-infinitive` | RAG/ILG Normas [I]; GLG Gramática [I] |
-| `clitic-contractions` | grammar | Indirect plus direct pronoun merge into one word (mo, cho, llo, nolo, volo, llelo) | `indirect-object-pronouns`, `direct-object-pronouns` | RAG/ILG Normas [I] |
-| `haber-de-future` | grammar | hei de, has de, ha de plus infinitive for intention, promise and probability, frequent in speech | `future-simple` | GLG Gramática [I]; spoken-usage note [I] |
+| `pluperfect-simple` | grammar | cantara means had sung (the norm's indicative antepretérito; the norm also lets -ra serve as a subjunctive preterite in a few constructions and advises keeping the two apart) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09]; frequent in writing and narratives, less in speech | `preterite-vs-imperfect` | RAG/ILG Normas §17.1 (antepretérito in -ra) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09]; GLG Gramática [I] |
+| `inflected-infinitive` | grammar | The infinitive with person endings (cantarmos, cantardes, cantaren) after prepositions such as para and ao, shared with Portuguese | `querer-poder-infinitive` | RAG/ILG Normas §17.1 (infinitivo conxugado, forms) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09]; GLG Gramática [I] |
+| `clitic-contractions` | grammar | Indirect plus direct pronoun merge into one word (mo, cho, llo, nolo, volo, llelo) | `indirect-object-pronouns`, `direct-object-pronouns` | RAG/ILG Normas §15.1.2 (mo, cho, llo, nolo, volo, llelo table) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `haber-de-future` | grammar | hei de, has de, ha de plus infinitive for intention, promise and probability, frequent in speech | `irregular-present-frequent`, `hai-existential` | GLG Gramática [I]; spoken-usage note [I] |
 | `passive-and-impersonal-se` | grammar | ser plus participle in news, and impersonal and passive se (véndese, dise que) | `reflexive-verbs` | GLG Gramática [I] |
 | `gerund` | grammar | Gerunds for manner, means and simultaneous actions | `estar-a-progressive` | GLG Gramática [I] |
-| `indirect-speech` | grammar | Reporting statements, questions and requests, with tense changes | `present-subjunctive` | GLG Gramática [I] |
+| `indirect-speech` | grammar | Reporting statements, questions and requests, with tense changes | `present-subjunctive`, `conditional`, `preterite-vs-imperfect` | GLG Gramática [I] |
 | `time-clauses` | grammar | cando, mentres, ata que, antes de que and despois de que, with the subjunctive for future events | `present-subjunctive` | GLG Gramática [I] |
 | `relative-clauses-advanced` | grammar | o que, a que, quen and o cal after prepositions | `relative-que-onde` | GLG Gramática [I] |
+| `verbs-with-prepositions` | grammar | Verbs that take a fixed preposition before a noun or infinitive (acordarse de, pensar en, casar con, aprender a, comezar a), with the preposition contracted with a following article | `basic-prepositions`, `querer-poder-infinitive` | GLG Gramática [I]; completeness check 2026-12-09 |
 | `work-and-study-vocab` | vocabulary | Workplaces, contracts, studies and the education system | `jobs-vocab` | CEFR (shared id) |
 | `technology-internet-vocab` | vocabulary | Devices, apps and the Galician terms used for them | `everyday-vocab` | CEFR (shared id) |
 | `housing-vocab` | vocabulary | Renting, flats, village houses and repairs | `home-vocab` | CEFR (shared id) |
 | `everyday-admin-vocab` | vocabulary | Forms, banks, the town hall (concello) and Xunta paperwork | `everyday-transactions` | CEFR (shared id) |
-| `false-friends` | vocabulary | Words that look like Spanish, Portuguese or English words but differ; contents keyed by native language | `everyday-vocab` | CEFR (shared id) |
-| `spanish-galician-doublets` | vocabulary | Everyday words where Galician and Spanish differ, so learners who know Spanish choose the Galician word | `contact-forms-in-speech` | RAG dictionary [I] |
 | `open-vowel-minimal-pairs` | pronunciation | Word pairs separated only by an open or closed vowel, recognised in context | `vowel-opening-in-forms` | GLG phonetics [I] |
 | `gheada-awareness` | pronunciation | The gheada of western and central speakers (g said like a breathy h) recognised as a real, respected feature; never marked wrong | `letter-sound-correspondences` | variety note [I] |
 | `spoken-fillers` | phrasing | pois, ben, a ver, é que and o caso é que to hold the turn | `discourse-particles` | CEFR (shared id) |
@@ -305,16 +343,16 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `checking-understanding` | phrasing | Repeating back and asking for clarification | `question-words` | CEFR (shared id) |
 | `informal-go-between` | phrasing | Relaying what one person says to another informally | `indirect-speech` | CEFR (shared id) |
 | `formal-register` | register | Formal letters and emails and formal speech with vostede | `polite-requests` | CEFR (shared id) |
-| `solidarity-pronoun` | register | An extra che or lle that involves the listener emotionally (that is really good, you know), typical of warm everyday Galician | `indirect-object-pronouns` | GLG Gramática [I]; spoken-usage note [I] |
+| `solidarity-pronoun` | register | An extra che or lle that involves the listener emotionally (that is really good, you know), typical of warm everyday Galician; recognition only | `indirect-object-pronouns` | GLG Gramática [I]; spoken-usage note [I] |
 
 **Placement.**
 - **`inflected-infinitive`** is B1, where most Galician syllabi place it [I]; Brazilian Portuguese
   speakers already know it.
 - **`pluperfect-simple`** is B1 for reading: the form that looks like a Spanish imperfect
-  subjunctive is an indicative pluperfect in Galician [I].
+  subjunctive is, in the norm, the indicative pluperfect (antepretérito), though it may also serve as a subjunctive preterite in a few constructions [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09].
 - **`solidarity-pronoun`** is a register concept: an extra *che* or *lle* that brings the listener
-  into the statement, frequent in warm everyday speech [I]; recognition at B1, production from C1
-  *(judgement)*.
+  into the statement, frequent in warm everyday speech [I]; recognition only *(judgement)*: no
+  later concept carries a production target, so none is promised.
 - **`gheada-awareness`** at B1 so that real regional speech enters the feed early, framed as a
   respected feature.
 
@@ -322,8 +360,8 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
 Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
-**Concepts (24)**
-- Grammar (5): `subjunctive-in-all-clauses`, `inflected-infinitive-advanced`, `nominal-style`, `relative-cuxo`, `clitic-placement-advanced`.
+**Concepts (29)**
+- Grammar (10): `subjunctive-in-all-clauses`, `inflected-infinitive-advanced`, `nominal-style`, `relative-cuxo`, `clitic-placement-advanced`, `aspectual-periphrases`, `past-unreal-conditions`, `future-perfect-and-probability`, `causative-facer-deixar`, `clefts-and-dislocation`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (2): `fast-speech-reductions`, `sentence-intonation-galician`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -334,8 +372,13 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `subjunctive-in-all-clauses` | grammar | Concessive, purpose, relative and temporal clauses with the right tense of the subjunctive | `imperfect-subjunctive` | GLG Gramática [I] |
 | `inflected-infinitive-advanced` | grammar | The inflected infinitive as subject and after verbs, and when it is required or optional | `inflected-infinitive` | GLG Gramática [I] |
 | `nominal-style` | grammar | Nouns for actions and the dense style of news and reports | `passive-and-impersonal-se` | GLG Gramática [I] |
-| `relative-cuxo` | grammar | cuxo for whose, agreeing with the thing owned, and o cal in formal writing | `relative-clauses-advanced` | RAG/ILG Normas [I] |
+| `relative-cuxo` | grammar | cuxo for whose, agreeing with the thing owned, and o cal in formal writing | `relative-clauses-advanced` | RAG/ILG Normas §15.5 (cuxo, cuxa, cuxos, cuxas) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
 | `clitic-placement-advanced` | grammar | Pronouns with verb groups, the inflected infinitive and fronted elements | `proclisis-triggers`, `clitic-contractions` | GLG Gramática [I] |
+| `aspectual-periphrases` | grammar | andar a, poñerse a, deixar de, volver a, levar plus gerund or participle, ir plus gerund and chegar a, for start, stop, repetition, duration and gradual change, frequent in speech | `estar-a-progressive`, `gerund` | GLG Gramática [I]; completeness check 2026-12-09 |
+| `past-unreal-conditions` | grammar | The compound conditional and pluperfect subjunctive with ter or haber plus participle (tería, tivese) for what would have happened if something had been different | `if-clauses` | GLG Gramática [I]; completeness check 2026-12-09 |
+| `future-perfect-and-probability` | grammar | terei or haberei plus participle for what will be done by a future point, and the future and conditional for guesses about the present and past (será, sería) | `future-simple`, `past-without-perfect` | GLG Gramática [I]; completeness check 2026-12-09 |
+| `causative-facer-deixar` | grammar | facer, deixar and mandar plus infinitive to make, let or have someone do something, with the pronouns in the verb group | `querer-poder-infinitive`, `clitic-placement-advanced` | GLG Gramática [I]; completeness check 2026-12-09 |
+| `clefts-and-dislocation` | grammar | Cleft sentences with ser and a relative (é ... o que, foi ... cando) to focus one element, and topics moved to the front or the end and picked up by a pronoun, frequent in speech and news | `relative-clauses-advanced`, `direct-object-pronouns` | GLG Gramática [I]; completeness check 2026-12-09 |
 | `news-and-media-vocab` | vocabulary | Words of TV news, press and online media | `technology-internet-vocab` | CEFR (shared id) |
 | `society-politics-vocab` | vocabulary | Galician and Spanish institutions, elections and public debate, presented neutrally | `news-and-media-vocab` | CEFR (shared id) |
 | `business-and-economy-vocab` | vocabulary | Companies, fishing, farming, industry and the economy | `work-and-study-vocab` | CEFR (shared id) |
@@ -364,18 +407,19 @@ because the Galician melody is part of sounding natural and is commented on by s
 
 Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 
-**Concepts (22)**
-- Grammar (3): `regional-grammar-variation`, `norm-and-usage`, `future-subjunctive-recognition`.
+**Concepts (24)**
+- Grammar (4): `regional-grammar-variation`, `norm-and-usage`, `future-subjunctive-recognition`, `formal-written-syntax`.
 - Vocabulary (4): `academic-lexicon`, `proverbs-and-references`, `synonym-precision`, `portuguese-continuum`.
 - Pronunciation (1): `expressive-intonation`.
 - Phrasing (9): `debate-and-persuasion`, `explaining-cultural-references`, `idiomatic-fluency`, `irony-and-understatement`, `steering-a-discussion`, `storytelling-and-anecdote`, `synthesis-of-sources`, `wordplay-and-humour`, `written-cohesion`.
-- Register (5): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `reintegrationist-spelling-recognition`.
+- Register (6): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `reintegrationist-spelling-recognition`, `familiar-speech-and-slang`.
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `regional-grammar-variation` | grammar | Eastern, central and western differences in plurals, verb forms and pronouns, recognised in media and conversation | `preterite-irregular` | variety note [I] |
+| `regional-grammar-variation` | grammar | Eastern, central and western differences in plurals, verb forms and pronouns, recognised in media and conversation; recognition only | `preterite-irregular` | variety note [I] |
 | `norm-and-usage` | grammar | Where common speech differs from the RAG norm (pronoun placement, che and te, Spanish-origin forms), recognised and handled in formal writing | `contact-forms-in-speech`, `clitic-placement-advanced` | RAG/ILG Normas [I] |
-| `future-subjunctive-recognition` | grammar | The future subjunctive (cantar, cantares) kept in some legal, administrative and literary texts; recognised only | `imperfect-subjunctive` | RAG/ILG Normas [I] |
+| `future-subjunctive-recognition` | grammar | The future subjunctive (cantar, cantares) kept in some legal, administrative and literary texts; recognition only | `imperfect-subjunctive` | RAG/ILG Normas §17.1 (futuro de subxuntivo: "desaparecido da fala viva", legal register) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09] |
+| `formal-written-syntax` | grammar | Absolute participle clauses, inflected infinitive clauses, pronoun placement after fronted elements and long noun phrases in legal, administrative and academic prose | `nominal-style`, `inflected-infinitive-advanced` | GLG Gramática [I]; completeness check 2026-12-09 |
 | `academic-lexicon` | vocabulary | Vocabulary of academic and specialist texts | `word-building` | CEFR (shared id) |
 | `proverbs-and-references` | vocabulary | Frequent proverbs (refráns) and shared cultural references | `idioms` | CEFR (shared id) |
 | `synonym-precision` | vocabulary | Near-synonyms and their registers | `word-building` | CEFR (shared id) |
@@ -392,9 +436,10 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 | `written-cohesion` | phrasing | Linking ideas across long texts | `argument-connectors` | CEFR (shared id) |
 | `register-switching` | register | Moving between formal, neutral and casual speech | `formal-register` | CEFR (shared id) |
 | `online-tone-and-register` | register | Adapting tone to platform and audience | `online-collaboration` | CEFR (shared id) |
-| `strong-language-awareness` | register | Swearing in films and online, for recognition | `register-switching` | CEFR (shared id) |
+| `strong-language-awareness` | register | Swearing in films and online, for recognition; recognition only | `register-switching` | CEFR (shared id) |
 | `literary-and-journalistic-register` | register | The styles of the Galician press and literary prose | `nominal-style` | CEFR (shared id) |
-| `reintegrationist-spelling-recognition` | register | Texts written in the reintegrationist norms closer to Portuguese spelling, read and understood; Okiri teaches and grades the RAG norm | `portuguese-continuum` | variety note [I] |
+| `reintegrationist-spelling-recognition` | register | Texts written in the reintegrationist norms closer to Portuguese spelling, read and understood; Okiri teaches and grades the RAG norm; recognition only | `portuguese-continuum` | variety note [I] |
+| `familiar-speech-and-slang` | register | Familiar words, intensifiers and slang of everyday and young speakers, including Spanish-origin slang, recognised in media and used with care | `informal-messages`, `register-switching` | spoken-usage note [I]; completeness check 2026-12-09 |
 
 **Placement.** C1 adds what Galician speakers themselves discuss: norm and usage, regional
 grammar, the relationship with Portuguese and the reintegrationist spelling, and *retranca*, the
@@ -406,20 +451,22 @@ official standard [I].
 
 Can-dos: `cando.c2.*` (`can-do.md` §1, C2).
 
-**Concepts (16)**
+**Concepts (17)**
+- Grammar (1): `grammar-for-style`.
 - Vocabulary (2): `connotation-and-nuance`, `rare-and-literary-lexicon`.
-- Pronunciation (4): `prosody-for-precision`, `regional-accents`, `older-spellings`, `letters-and-diacritics-history`.
+- Pronunciation (2): `prosody-for-precision`, `regional-accents`.
 - Phrasing (7): `allusion-and-wordplay`, `building-consensus`, `explaining-how-a-text-works`, `fine-modification`, `genre-conventions`, `managing-online-friction`, `self-repair-and-restructuring`.
-- Register (3): `social-meaning-of-variation`, `institutional-and-diplomatic-register`, `cross-cultural-mediation`.
+- Register (5): `social-meaning-of-variation`, `institutional-and-diplomatic-register`, `cross-cultural-mediation`, `older-spellings`, `letters-and-diacritics-history`.
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
 | `connotation-and-nuance` | vocabulary | Fine shades of meaning | `synonym-precision` | CEFR (shared id) |
 | `rare-and-literary-lexicon` | vocabulary | Literary and rare vocabulary, including rural and maritime words | `academic-lexicon` | CEFR (shared id) |
+| `grammar-for-style` | grammar | Choosing among the forms the norm allows for effect: inflected or plain infinitive, ter or haber as auxiliary, simple or compound pluperfect, and pronoun position in formal prose | `formal-written-syntax`, `norm-and-usage` | GLG Gramática [I]; completeness check 2026-12-09 |
 | `prosody-for-precision` | pronunciation | Using stress and intonation for fine points | `expressive-intonation` | CEFR (shared id) |
 | `regional-accents` | pronunciation | Following the main accents (eastern, central, western; coast and inland) at speed | `gheada-awareness`, `theta-and-seseo` | CEFR (shared id) |
-| `older-spellings` | pronunciation | Reading texts written before the 1982 norms, including Rosalía de Castro and the Rexurdimento | `letters-and-diacritics-history` | variety note [I] |
-| `letters-and-diacritics-history` | pronunciation | The 1982 norms and the 2003 revision, and the spellings that changed | `stress-and-written-accent` | RAG/ILG Normas [V, secondary] |
+| `older-spellings` | register | Reading texts written before the 1982 norms, including Rosalía de Castro and the Rexurdimento; recognition only | `letters-and-diacritics-history` | variety note [I] |
+| `letters-and-diacritics-history` | register | The 1982 norms and the 2003 revision, and the spellings that changed; recognition only | `stress-and-written-accent` | RAG/ILG Normas §9.7, §9.20 [V 2026-12-09]; Cadernos de Lingua summary [V, secondary] |
 | `allusion-and-wordplay` | phrasing | Allusions to literature, history and popular culture | `wordplay-and-humour` | CEFR (shared id) |
 | `building-consensus` | phrasing | Guiding a complex discussion towards agreement | `steering-a-discussion` | CEFR (shared id) |
 | `explaining-how-a-text-works` | phrasing | Explaining slant, register and irony in a text | `synthesis-of-sources` | CEFR (shared id) |
@@ -432,7 +479,8 @@ Can-dos: `cando.c2.*` (`can-do.md` §1, C2).
 | `cross-cultural-mediation` | register | Mediating between Galician-speaking and other communities, including the diaspora | `explaining-cultural-references` | CEFR (shared id) |
 
 **Placement.** C2 reuses the shared C2 ids and adds the history of the norms and older spellings,
-so learners can read the Rexurdimento and twentieth-century texts.
+so learners can read the Rexurdimento and twentieth-century texts. Both are reading concepts,
+filed under register (re-categorised from pronunciation in review) and recognition only.
 
 ---
 
@@ -442,21 +490,22 @@ so learners can read the Rexurdimento and twentieth-century texts.
 syllabi may list vocabulary by level (verify). Okiri's targets are the same planning numbers as
 French D5: about 1,000, 2,000, 3,000, 5,000, 8,000+ and 12,000+ cumulative lemmas for A1–C2.
 
-**Frequency sources, real speech first** (details, URLs and licences in the readiness brief):
+**Frequency list: the build reference is `docs/curriculum/frequency/gl.md`** (re-aligned in review,
+2026-12-09). In short [V-doc: frequency/gl.md]:
 
-| Source | What it gives | Licence | Status |
-|---|---|---|---|
-| Okiri clip pool captions (TVG and G24, Radio Galega podcasts, Galician creators) | What learners actually hear | Counting only, never redistributed | [I] |
-| CORILGA, the spoken Galician corpus of the ILG and the University of Vigo (60 to 124+ hours, lemmatised, time-aligned) | Real spoken Galician from the 1960s to today | Free web access; reuse terms to confirm | [V, secondary: LREC 2014 paper and ILG poster] |
-| Proxecto Nós speech corpora (parliament, transcribed speech, Radio Galega podcasts) | Transcribed contemporary speech | Per dataset, to confirm | [V, secondary: named as training data of public models] |
-| Common Voice `gl` | Read sentences with transcripts | CC0 | [V] 336 validated hours, 6,904 speakers |
-| CORGA (the reference corpus of current Galician, Centro Ramón Piñeiro), Galician Wikipedia (253,074 articles), FineWeb-2 `glg_Latn` | Written-register profile | Per source | [V for Wikipedia count and CIRP site; I otherwise] |
+| Source | Role | Licence |
+|---|---|---|
+| FrequencyWords 2018 `gl_full.txt` (OpenSubtitles 2018) | Primary: ranks up to about 8,000 | CC BY-SA 4.0 |
+| CorpusNÓS (Proxecto Nós), CC BY-SA, Apache-2.0 and CC0 parts only; TED2020 and the translation subcorpora excluded | Companion: ranks past about 8,000 | per subcorpus, see frequency/gl.md |
+| Okiri clip pool captions, Nós speech transcripts | Later re-ranking towards real speech | counting only |
+| Common Voice `gl` | Read speech, used for audio checks, not ranking | CC0; about 335 validated hours, 6,904 speakers [V 2026-12-09, API] |
+| CORILGA, CORGA, Galician Wikipedia | Cross-checks, internal | per source [I] |
 
-**Ranking rule** *(judgement)*: rank lemmas by spoken frequency (pool captions, CORILGA, Nós
-transcriptions), break ties by written frequency (CORGA), and flag words frequent only in writing
-as reading targets. Spanish-origin forms in the spoken counts are kept as listening items but
-their standard Galician equivalent takes the production rank (`contact-forms-in-speech`).
-Contractions (*do*, *coa*, *cho*, *llo*) are split into their parts before counting.
+**Ranking rule.** Ranks come from the primary as built in frequency/gl.md (contractions split
+before counting, proper nouns and artefacts filtered). Spanish-origin contact forms barely occur in
+the normative subtitles, so the listening list of `contact-forms-in-speech` is hand-pinned until
+pool captions or the Nós speech transcripts exist; their standard Galician equivalent takes the
+production rank. The D5 targets above are unchanged.
 
 ---
 
@@ -475,11 +524,10 @@ shown in writing except by a few diacritic accents (`seven-vowels`, `vowel-openi
 important part of the accent (`question-intonation`, `sentence-intonation-galician`) [I].
 
 **What can be scored automatically** *(judgement; verify with the MMS-based scorer)*:
-- reliably: *x* against Spanish *j*, the velar nasal, stress position, the th sound when the learner
-  targets it;
-- with care: open against closed vowels (useful feedback, but variable across speakers);
-- feedback only, never scored: intonation, seseo against th (both accepted), the gheada, and every
-  regional variant.
+- scoreable: *x* against Spanish *j*, the velar nasal, stress position (aligned with
+  `phonology/gl.md`);
+- feedback only, never scored: the th sound (it cannot be separated from accepted seseo), open
+  against closed vowels, intonation, the gheada, and every regional variant.
 
 ---
 
@@ -507,6 +555,9 @@ Notes on concepts, not new concepts. All are [I].
 - `noun-gender`: nouns whose gender differs (the -axe nouns are feminine) [I].
 - `spanish-galician-doublets`, `false-friends`: everyday words that differ; high yield.
 - `ti-vostede-vos`: *vós* is the everyday plural you, unlike Latin American Spanish.
+- `direct-object-pronouns`: the Spanish personal *a* before a human direct object is much more
+  restricted in standard Galician; the grader accepts the bare object [I, to verify in Álvarez and
+  Xove].
 - Pronunciation: open and closed vowels are new; *x* is sh, not the Spanish *j* sound; final *-n*
   is velar.
 
@@ -539,6 +590,7 @@ Notes on concepts, not new concepts. All are [I].
   the RAG norm; learners must write *ñ*, *ll* and *z*.
 - Pronunciation: no nasal vowels in Galician; vowels are not reduced; Brazilian palatal *ti* and
   *di* must not carry over.
+- `describing-people`: *rapariga* is a neutral word for girl in Galician but vulgar in Brazil [I].
 
 ### French (fr)
 
@@ -560,7 +612,8 @@ In rough order of impact:
    and the spoken article forms after -r and -s against CORILGA and pool counts.
 3. **Placements against the Celga syllabi.** Read the Celga 1–4 programmes and check A2–C1
    placements, especially pronoun placement and the inflected infinitive.
-4. **Celga 1 and 5 equivalences** (commonly A2 and C2): confirm in the 2007 order.
+4. **Celga 1 and 5 equivalences:** closed 2026-12-09. The 2007 order states Celga 1 = A2 and
+   Celga 5 = C2 [V 2026-12-09, DOG order art. 2].
 5. **The 2003 norms and dual forms.** Confirm which double forms the current norms allow before
    writing items that grade spelling.
 6. **Reintegrationism framing.** Have reviewers with different views check that the C1 concept is
@@ -570,6 +623,13 @@ In rough order of impact:
 8. **Vocabulary numbers.** No open official word list per level is known; confirm.
 9. **Corpus licences.** CORILGA and the Nós corpora: confirm reuse terms for counting in a
    commercial product.
+10. **FE-21 for recognition-only concepts** (owner, review log): nine concepts end "recognition
+   only" and are excluded from the level-up count (176) until the owner grants the FE-21
+   exemption; the decision changes the count.
+11. **Interim idiom and proverb source** (owner, review log): `idioms`, `proverbs-and-references`
+   and `idiomatic-fluency` need a citable source before the clip pool exists. Candidates [I]: RAG
+   dictionary phraseology, Galician Wiktionary, Galician Wikiquote; the owner picks one after its
+   licence is read.
 
 ---
 
@@ -578,27 +638,115 @@ In rough order of impact:
 - Real Academia Galega and Instituto da Lingua Galega. *Normas ortográficas e morfolóxicas do
   idioma galego* (1982; revised 1995 and 2003). Summary of the 2003 changes in *Cadernos de
   Lingua*: https://publicacionsperiodicas.academia.gal/index.php/Cadernos/article/download/74/73
-  [V, secondary, through search, 8 December 2026]; RAG site https://academia.gal [reachable, V]
+  [V, secondary, through search, 8 December 2026]; RAG site https://academia.gal [reachable, V].
+  Normas text read 2026-12-09: 2005 extract https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101 (used by the notes) and the 23rd
+  edition (2012) https://publicacions.academia.gal/index.php/rag/catalog/download/252/248/152?inline=1 (used by the phonology file) [V 2026-12-09]
 - Xunta de Galicia. Orde do 16 de xullo de 2007 pola que se regulan os certificados oficiais
   acreditativos dos niveis de coñecemento da lingua galega (Celga).
-  https://www.xunta.gal/dog/Publicados/2007/20070730/Anuncio2AF8E_gl.html [V, through search]
+  https://www.xunta.gal/dog/Publicados/2007/20070730/Anuncio2AF8E_gl.html [V 2026-12-09, read:
+  art. 2 gives Celga 1 = A2 to Celga 5 = C2]
 - Álvarez, R., & Xove, X. (2002). *Gramática da lingua galega*. Vigo: Galaxia. [I]
 - Freixeiro Mato, X. R. *Gramática da lingua galega* (I–IV). Vigo: A Nosa Terra. [I]
-- Regueira, X. L. *Dicionario de pronuncia da lingua galega* (ILG), and "Galician", *Journal of the
-  International Phonetic Association* (1996). [I]
+- Regueira, X. L. (1996). "Galician". *Journal of the International Phonetic Association* 26(2):
+  119–122. https://doi.org/10.1017/S0025100300006162 [V 2026-12-09, PDF read by the phonology
+  author]. Regueira, X. L. *Dicionario de pronuncia da lingua galega* (ILG) [I]
 - Dopazo Entenza, M. (2018). Building a corpus of spoken Galician language: the CORILGA project.
   *e-Scripta Romanica*. https://czasopisma.uni.lodz.pl/escripta/article/view/4209 ; LREC 2014 paper
   https://aclanthology.org/L14-1579/ [V, secondary, through search]
 - Instituto da Lingua Galega https://ilg.usc.gal and Centro Ramón Piñeiro (CORGA)
   https://www.cirp.gal [sites reachable, V]
-- Mozilla Common Voice language statistics (`gl`: 336 validated hours, 6,904 speakers).
-  https://commonvoice.mozilla.org/api/v1/stats/languages [V, 8 December 2026]
+- Mozilla Common Voice language statistics (`gl`: about 335 validated hours, 6,904 speakers).
+  https://commonvoice.mozilla.org/api/v1/stats/languages [V, API, 9 December 2026]
 - Galician Wikipedia statistics (253,074 articles).
   https://gl.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics [V, 8 December 2026]
 - Internal: `docs/curriculum/can-do.md`; `docs/curriculum/es.md` and `de.md` (format);
   `docs/curriculum/da.md` (spoken-forms policy); `docs/launch-languages.md` §2–3;
   `docs/vocabulary-frequency-plan.md` §1; `docs/redesign-pass3-notes.md` (launch list,
   8 December 2026).
+
+---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, checked by
+`python3 ios/tools/languages/acceptance.py --lang gl -v` (check C2). Every universal domain of §3.3
+has a row; all 103 shared ids of `can-do.md` §2 are in the map, so no `shared:` rows are needed;
+every concept that is neither a shared id nor named in a domain row is listed in a `specific` row.
+Only `g-case-system` is `n/a`; no domain starts above its latest level, so there is no `late:` row.
+The checker pass of 2026-12-09 compared the map with the universal domains, the contrast notes (§5)
+and the readiness brief (`docs/languages/gl.md`) and added 11 concepts (see the header). Notes in
+the block are [I] unless tagged.
+
+```coverage
+g-nominal-classification | noun-gender | Two genders, masculine and feminine; the -o and -a tendency, with nouns whose gender differs from Spanish (the -axe nouns are feminine) [I]
+g-determiners-definiteness | definite-articles, indefinite-articles, article-contractions, article-before-names | Definite and indefinite articles, their many contractions with prepositions, and the article before first names in speech [I]
+g-number | plural-formation, numbers-time | Plural -s, -ns, -es and the -l plurals; dous and dúas agree with the noun [I]
+g-personal-reference | subject-pronouns, subject-pronoun-dropping, ti-vostede-vos | Pro-drop language; subject pronouns for contrast; object pronoun case is in g-object-reference [I]
+g-present-nonpast | present-regular | Regular -ar, -er, -ir present [I]
+g-core-irregular-verbs | irregular-present-frequent, preterite-irregular | ser, estar, ter, ir, facer and the other frequent irregulars [I]
+g-copula-existential | ser-vs-estar, hai-existential | Two copulas (ser, estar) and existential hai [I]
+g-possession | possessives-with-article, ter-expressions | Possessives usually with the article; ter for have [I]
+g-negation-basic | negation-non | non before the verb, pulling the pronoun in front of it [I]
+g-questions-basic | question-words, question-intonation | Yes/no questions by intonation with no inversion; question words [I]
+g-modification-basic | adjective-agreement, common-adjectives | Adjectives agree and usually follow the noun [I]
+g-space-basic | basic-prepositions, article-contractions, directions-vocab | Prepositions, mostly contracted with the article [I]
+g-modality-basic | querer-poder-infinitive | querer, poder, saber and necesitar plus infinitive [I]
+g-future-near | ir-future-without-a | ir plus infinitive with no a, the spoken future [I]
+g-past-core | preterite-frequent, preterite-regular, preterite-irregular, past-without-perfect | The simple past is the only past for finished events; no compound perfect [I]
+g-past-aspect | imperfect, preterite-vs-imperfect | Imperfect for background and habit against the simple past [I]
+g-future-simple | future-simple, haber-de-future | Synthetic future (more written than spoken) and haber de plus infinitive [I]
+g-object-reference | clitic-enclisis, direct-object-pronouns, indirect-object-pronouns, proclisis-triggers, clitic-contractions | Clitic object pronouns after the verb by default, before it after triggers; te against che; merged clitics [I]
+g-reflexive-middle | reflexive-verbs, passive-and-impersonal-se | Reflexive pronouns, and se for middle, impersonal and passive senses [I]
+g-imperative | imperative | ti, vós, vostede and vostedes commands with attached pronouns [I]
+g-comparison | comparatives-superlatives | máis and menos with ca or que, tan coma, irregular comparatives [I]
+g-adverbs | adverbs-mente, moito-vs-moi | -mente adverbs; moi against moito [I]
+g-time-relations | duration-hai-dende, acabar-de-recent-past, estar-a-progressive | hai for ago, dende for since, levar for how long, acabar de, estar a [I]
+g-deixis | demonstratives | Three-way este, ese, aquel with neuters and contractions [I]
+g-quantity | quantifiers, indefinite-and-negative-words | Quantifiers agreeing with the noun; algún and ningún [I]
+g-relative-basic | relative-que-onde | que and onde [I]
+g-necessity-obligation | obligation-ter-que-haber-que | ter que, haber que, deber [I]
+g-word-order-clauses | question-words, proclisis-triggers, clitic-placement-advanced, clefts-and-dislocation | Mostly SVO with flexible topic order; questions without inversion; the clause type decides whether the pronoun goes after the verb (main clause) or before it (subordinate clause, after triggers) [I]
+g-case-system | n/a | No case morphology on nouns or adjectives; pronoun case (subject, object, prepositional forms) is in g-personal-reference and g-object-reference [I]
+g-conditional-hypothesis | conditional, if-clauses | Conditional and se clauses, real and unreal [I]
+g-mood-intro | present-subjunctive, imperfect-subjunctive | Subjunctive after wishes, doubt and emotion, and in unreal conditions [I]
+g-anteriority-past | pluperfect-simple | The simple pluperfect (cantara), with the compound form with ter or haber also heard [I]
+g-pronoun-system-extended | possessives-with-article, demonstratives, question-words, relative-clauses-advanced | Possessive pronouns are the article plus possessive; neuter demonstrative pronouns; interrogative pronouns; Galician has no adverbial pronouns like French en and y [I]
+g-relative-extended | relative-clauses-advanced, relative-cuxo | Relatives after prepositions, o cal, cuxo [I]
+g-nonfinite-basic | querer-poder-infinitive, gerund, inflected-infinitive, verbs-with-prepositions | Infinitive and gerund complements, the inflected infinitive, verbs with a fixed preposition before an infinitive [I]
+g-reported-speech-basic | indirect-speech | Reporting statements, questions and requests [I]
+g-negation-extended | indefinite-and-negative-words | Negative words and double negation [I]
+g-passive | passive-and-impersonal-se | ser plus participle and passive se [I]
+g-counterfactual-past | past-unreal-conditions | Compound conditional and pluperfect subjunctive with ter or haber [I]
+g-mood-full | subjunctive-in-all-clauses, time-clauses | Subjunctive in concessive, purpose, relative and temporal clauses with tense choice [I]
+g-reported-speech-full | indirect-speech, relaying-detailed-arguments | The B1 concept covers reported questions and requests with tense changes; the B2 reporting verbs and the backshift to the simple pluperfect are in the relaying-detailed-arguments note [I]
+g-future-anteriority | future-perfect-and-probability, time-clauses | Future perfect and the subjunctive for future events after cando [I]
+g-causative | causative-facer-deixar | facer, deixar and mandar plus infinitive [I]
+g-information-structure | clefts-and-dislocation | Clefts and dislocation with a resumptive pronoun [I]
+g-nonfinite-advanced | inflected-infinitive-advanced, gerund, past-without-perfect, passive-and-impersonal-se | The inflected infinitive as subject and complement; gerund clauses; participle forms (regular and irregular) are in the past-without-perfect note and used in passive-and-impersonal-se; absolute participles are in formal-written-syntax [I]
+g-indefinites | indefinite-and-negative-words | algo, alguén, algún and their negative counterparts [I]
+g-literary-forms | pluperfect-simple, future-subjunctive-recognition | The simple pluperfect of narrative prose and the future subjunctive of legal and literary texts (recognition) [I]
+g-sequence-of-tenses | subjunctive-in-all-clauses, indirect-speech | Tense agreement of the subjunctive and tense shift in reporting [I]
+g-formal-syntax | formal-written-syntax | Absolute participles, inflected infinitive clauses and pronoun placement in formal prose [I]
+g-aspectual-periphrases | aspectual-periphrases, estar-a-progressive | Galician's many aspectual periphrases (andar a, poñerse a, deixar de, volver a, levar plus gerund) [I]
+g-nominal-style | nominal-style, grammar-for-style | Nominal style of news and reports; stylistic grammar choices at C2 [I]
+p-segmental-inventory | seven-vowels, x-and-sh-sound, nh-velar-nasal, theta-and-seseo, open-vowel-minimal-pairs | Seven stressed vowels, the sh sound of x, the velar nasal, the th sound with seseo accepted [I]
+p-sound-spelling | letter-sound-correspondences, stress-and-written-accent | Mostly regular spelling; open and closed vowels are not marked in writing [I]
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet; no script track [I]
+p-prosody-word | stress-and-written-accent, vowel-opening-in-forms | Lexical stress marked by rule and accent; vowel quality changes between related forms [I]
+p-intonation | question-intonation, sentence-intonation-galician, expressive-intonation | Question melodies and the Galician sentence melody [I]
+p-connected-speech | linking-and-contractions-in-speech, fast-speech-reductions | Vowel merging across words and fast-speech reductions [I]
+p-varieties | regional-accents, gheada-awareness, theta-and-seseo | Eastern, central and western accents; gheada and seseo [I]
+r-address-system | ti-vostede-vos | ti, vostede, vós, vostedes [I]
+r-spoken-vs-written | contact-forms-in-speech, discourse-particles, article-before-names, solidarity-pronoun | Spoken features absent from formal writing: contact forms, particles, the article before names, the solidarity pronoun [I]
+r-register-levels | formal-register, register-switching, professional-writing-register | Formal to familiar scale [I]
+r-informal-and-youth | familiar-speech-and-slang, informal-messages, strong-language-awareness, diminutive-ino | Familiar speech, slang, chat and swearing for recognition [I]
+v-variety-and-borrowing | portuguese-continuum, spanish-galician-doublets, contact-forms-in-speech, reintegrationist-spelling-recognition | Galician between Spanish and Portuguese: doublets, contact forms, the continuum and the reintegrationist spelling [I]
+v-confusable-verbs | confusable-verb-pairs, false-friends | Verb pairs learners confuse, keyed by native language [I]
+v-institutional-lexicon | everyday-admin-vocab, institutional-and-diplomatic-register, literary-and-journalistic-register | Administrative language of the Xunta and public services [I]
+specific | gustar-type-verbs, por-para-basic | Verb and preposition points with no universal domain: the gustar pattern with an indirect pronoun after the verb, por against para with polo and pola [I]
+specific | norm-and-usage, regional-grammar-variation | Galician variation: where speech differs from the RAG norm, and eastern, central and western grammar [I]
+specific | letters-and-diacritics-history, older-spellings | The 1982 and 2003 norms and reading texts written before them [V-doc: this map, §7, for the norm dates]
+```
 
 ---
 
@@ -620,7 +768,7 @@ indefinite-articles | un, unha, uns, unhas | grammar | A1 | noun-gender, plural-
 subject-pronouns | Subject pronouns | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | eu, ti, el, ela, nós, vós, eles, elas, and vostede and vostedes for formal address
 present-regular | Present tense: -ar, -er, -ir | grammar | A1 | subject-pronouns | cando.a1.grammar, cando.a1.speaking | Regular present endings, with the open and closed vowel changes inside the stem heard but not written
 subject-pronoun-dropping | Dropping the subject | grammar | A1 | present-regular | cando.a1.grammar | The verb ending shows the subject, so pronouns appear only for contrast or emphasis
-irregular-present-frequent | Frequent irregular verbs | grammar | A1 | present-regular | cando.a1.grammar, cando.a1.speaking | ser, estar, ter, ir, facer, dicir, poder, querer, saber, vir and dar in the present, ranked by frequency
+irregular-present-frequent | Frequent irregular verbs | grammar | A1 | present-regular | cando.a1.grammar, cando.a1.speaking | ser, estar, ter, ir, facer, dicir, poder, querer, saber, vir, ver, poñer (pór) and dar in the present, ranked by frequency
 ser-vs-estar | ser and estar | grammar | A1 | irregular-present-frequent | cando.a1.grammar, cando.a1.speaking | ser for identity, origin, job and characteristics; estar for location and current state
 hai-existential | hai | grammar | A1 | indefinite-articles, ser-vs-estar | cando.a1.speaking, cando.a1.reading | hai for what exists, against estar with a known thing for where it is
 ter-expressions | ter for age, hunger and more | grammar | A1 | irregular-present-frequent | cando.a1.speaking, cando.a1.grammar | ter for possession, age, hunger, thirst, heat, cold and fear
@@ -632,7 +780,7 @@ clitic-enclisis | Pronouns after the verb | grammar | A1 | present-regular | can
 gustar-type-verbs | gustar and similar verbs | grammar | A1 | clitic-enclisis | cando.a1.speaking, cando.a1.grammar | The thing liked is the subject and the person an indirect pronoun after the verb (gústame, gústanme); encantar and interesar
 negation-non | Negation with non | grammar | A1 | present-regular | cando.a1.grammar | non before the verb, which pulls the object pronoun in front of the verb; nin, nunca and tampouco
 question-words | Questions | grammar | A1 | present-regular | cando.a1.interaction, cando.a1.grammar | Yes/no questions with no inversion; que, quen, onde, cando, como, canto, cal and por que
-adjective-agreement | Adjective agreement | grammar | A1 | noun-gender, plural-formation | cando.a1.grammar | Adjectives agree in gender and number and usually follow the noun; -ón and -án adjectives with -ona and -á
+adjective-agreement | Adjective agreement | grammar | A1 | noun-gender, plural-formation | cando.a1.grammar | Adjectives agree in gender and number and usually follow the noun; -án gives -á (pejoratives -án give -ana), -ón gives -oa, or -ona for augmentative and pejorative suffixes
 possessives-with-article | Possessives | grammar | A1 | definite-articles | cando.a1.speaking, cando.a1.grammar | o meu, a miña, o teu, a túa, o seu, a súa and plurals, usually with the article in front
 demonstratives | Demonstratives | grammar | A1 | noun-gender | cando.a1.grammar, cando.a1.speaking | este, ese and aquel with their forms, the neuter isto, iso, aquilo, and contractions with de and en (deste, nese)
 basic-prepositions | Basic prepositions | grammar | A1 | - | cando.a1.grammar, cando.a1.mediation | a, en, de, con, desde or dende, ata, para and por for place, origin, means and time
@@ -653,14 +801,14 @@ common-adjectives | Common adjectives | vocabulary | A1 | adjective-agreement | 
 common-verbs | Common verbs | vocabulary | A1 | present-regular | cando.a1.vocabulary | The most frequent verbs, as infinitives with their present forms
 seven-vowels | Seven vowels | pronunciation | A1 | - | cando.a1.phonology, cando.a1.listening | Open and closed e and o in stressed syllables (seven vowels, five in writing), and vowels never reduced to a murmur
 x-and-sh-sound | The letter x | pronunciation | A1 | - | cando.a1.phonology, cando.a1.reading | x is the sh sound in native words (xente, xoves), and ks in some learned words
-nh-velar-nasal | The nh in unha | pronunciation | A1 | - | cando.a1.phonology | nh is the ng sound of unha and algunha, and final n is often velar too
+nh-velar-nasal | The nh in unha | pronunciation | A1 | - | cando.a1.phonology | nh is the ng sound of unha and algunha; word-final n is velar before a vowel or pause, but alveolar before the article or pronoun o, a, os, as after a verb and after quen, non, ben, tamén, sen, nin
 letter-sound-correspondences | Spelling and sound | pronunciation | A1 | seven-vowels | cando.a1.phonology, cando.a1.reading | Silent h, c and z, g and gu, qu, ñ, ll, and the absence of j and y in native words
 theta-and-seseo | z and c: the th sound and seseo | pronunciation | A1 | letter-sound-correspondences | cando.a1.phonology, cando.a1.listening | Standard z and c before e and i as a th sound; the s of seseo areas recognised and accepted
 stress-and-written-accent | Stress and the written accent | pronunciation | A1 | seven-vowels | cando.a1.phonology, cando.a1.writing | The stress rules, the written accent that marks exceptions, and diacritic accents that separate pairs (é and e, só and so)
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | letter-sound-correspondences | cando.a1.writing, cando.a1.phonology | Letter names and the symbols needed to spell a name or email address
 question-intonation | Question intonation | pronunciation | A1 | question-words | cando.a1.phonology, cando.a1.interaction | A rising or rising-falling melody turns a statement into a yes/no question; Galician question melodies differ from Spanish ones and are part of the accent
-introducing-yourself | Introducing yourself | phrasing | A1 | ser-vs-estar, clitic-enclisis, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name (with chámome), age, origin, where you live and the languages you speak
-likes-and-dislikes | Likes and dislikes | phrasing | A1 | gustar-type-verbs | cando.a1.speaking, cando.a1.online | Saying what you like and dislike, and agreeing with tamén and tampouco
+introducing-yourself | Introducing yourself | phrasing | A1 | ser-vs-estar, clitic-enclisis, greetings-politeness, ter-expressions | cando.a1.speaking, cando.a1.interaction | Name (with chámome), age, origin, where you live and the languages you speak
+likes-and-dislikes | Likes and dislikes | phrasing | A1 | gustar-type-verbs, negation-non | cando.a1.speaking, cando.a1.online | Saying what you like and dislike, and agreeing with tamén and tampouco
 everyday-transactions | Shops, cafés and markets | phrasing | A1 | numbers-time, querer-poder-infinitive, question-words | cando.a1.interaction, cando.a1.listening | Ordering, asking the price and paying, with polite address to staff
 simple-online-posts | Simple posts and online forms | phrasing | A1 | introducing-yourself, preterite-frequent | cando.a1.online, cando.a1.writing | A short post about what you did or liked, a reaction, and an online form with two surnames
 relaying-simple-information | Passing on simple information | phrasing | A1 | numbers-time, hai-existential | cando.a1.mediation, cando.a1.reading | Passing on a name, time, price or place from a sign, notice or another person
@@ -668,7 +816,7 @@ greetings-politeness | Greetings and leave-takings | register | A1 | - | cando.a
 ti-vostede-vos | ti, vostede and vós | register | A1 | subject-pronouns, greetings-politeness | cando.a1.interaction, cando.a1.writing | ti for friends and peers, vostede for strangers and service, vós as the everyday plural you and vostedes as the formal plural
 ```
 
-### A2 (41 concepts)
+### A2 (45 concepts)
 
 ```concepts
 preterite-regular | The simple past | grammar | A2 | preterite-frequent | cando.a2.grammar, cando.a2.speaking | Regular preterite forms, including the second person -ches and the stressed endings
@@ -691,7 +839,8 @@ relative-que-onde | Relative clauses | grammar | A2 | question-words | cando.a2.
 adverbs-mente | Adverbs in -mente | grammar | A2 | adjective-agreement | cando.a2.grammar | Adverbs from the feminine adjective plus -mente
 future-simple | The simple future | grammar | A2 | ir-future-without-a | cando.a2.reading, cando.a2.grammar | cantarei, cantarás and the irregular stems, more frequent in writing than in speech
 acabar-de-recent-past | Has just happened | grammar | A2 | querer-poder-infinitive | cando.a2.grammar | acabar de plus infinitive
-article-before-names | The article before names | grammar | A2 | definite-articles | cando.a2.listening, cando.a2.speaking | The article before first names in everyday speech (o Xan, a Uxía), natural in Galician; not used in formal writing
+article-before-names | The article before names | grammar | A2 | definite-articles | cando.a2.listening, cando.a2.speaking | The article before first names in everyday speech (o Xan, a Uxía), natural in Galician; not used in formal writing; recognition only
+quantifiers | Quantifiers | grammar | A2 | adjective-agreement, moito-vs-moi | cando.a2.grammar, cando.a2.speaking | moito, pouco, bastante, demasiado, todo, varios and cada before a noun, agreeing in gender and number where they vary, and un pouco de for a small amount
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary, cando.a2.interaction | Shops, markets, prices, card and cash
 travel-transport-vocab | Travel and transport | vocabulary | A2 | places-town-vocab | cando.a2.vocabulary, cando.a2.listening | Trains, buses, the Camino de Santiago, tickets and announcements
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary, cando.a2.interaction | Symptoms, the pharmacy and the health centre
@@ -700,6 +849,9 @@ leisure-sports-vocab | Leisure and sport | vocabulary | A2 | common-verbs | cand
 describing-people | Describing people | vocabulary | A2 | common-adjectives | cando.a2.vocabulary, cando.a2.speaking | Appearance and character
 feelings-vocab | Feelings | vocabulary | A2 | common-adjectives | cando.a2.vocabulary, cando.a2.online | Feelings and moods, including morriña (longing for home)
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | everyday-vocab | cando.a2.vocabulary | The coast, rías, rivers, hills, plants and animals
+false-friends | False friends | vocabulary | A2 | everyday-vocab | cando.a2.vocabulary | Words that look like Spanish, Portuguese or English words but differ; contents keyed by native language
+spanish-galician-doublets | Galician and Spanish word pairs | vocabulary | A2 | contact-forms-in-speech | cando.a2.vocabulary, cando.a2.writing | Everyday words where Galician and Spanish differ, so learners who know Spanish choose the Galician word
+confusable-verb-pairs | Verbs learners confuse | vocabulary | A2 | common-verbs | cando.a2.vocabulary | saber and coñecer, levar and traer, ir and vir, pedir and preguntar, and other pairs that learners mix up, keyed by native language
 vowel-opening-in-forms | Open and closed vowels in word forms | pronunciation | A2 | seven-vowels | cando.a2.phonology | Vowels that open or close between related forms (singular and plural, verb persons), heard but not written
 linking-and-contractions-in-speech | Linking in speech | pronunciation | A2 | article-contractions | cando.a2.phonology, cando.a2.listening | Vowels merged across words and the spoken article forms after -r and -s heard as one word
 everyday-connectors | Everyday connectors | phrasing | A2 | negation-non | cando.a2.writing, cando.a2.speaking | e, pero, ou, porque, logo, despois, entón and así que to link simple sentences
@@ -711,31 +863,30 @@ discourse-particles | pois, ben, home, muller | phrasing | A2 | everyday-connect
 polite-requests | Polite requests | register | A2 | ti-vostede-vos | cando.a2.interaction | Asking politely with por favor, podería and gustaríame
 informal-messages | Informal messages | register | A2 | everyday-connectors | cando.a2.writing, cando.a2.online | Short messages to friends and common chat abbreviations
 diminutive-ino | The -iño diminutive | register | A2 | noun-gender | cando.a2.listening, cando.a2.speaking | -iño and -iña for affection, politeness and size, heard constantly in everyday speech
-contact-forms-in-speech | Spanish-origin words in everyday speech | register | A2 | everyday-vocab | cando.a2.listening, cando.a2.vocabulary | Frequent Spanish-origin forms heard in real Galician speech (bueno, vale and others): recognised without judgement, with the standard Galician form taught for production
+contact-forms-in-speech | Spanish-origin words in everyday speech | register | A2 | everyday-vocab | cando.a2.listening, cando.a2.vocabulary | Frequent Spanish-origin forms heard in real Galician speech (bueno, vale and others): recognised without judgement, with the standard Galician form taught for production; recognition only
 ```
 
-### B1 (34 concepts)
+### B1 (33 concepts)
 
 ```concepts
 present-subjunctive | The present subjunctive | grammar | B1 | present-regular | cando.b1.grammar | Present subjunctive forms after wishes, requests, doubt and emotion, and in negative commands
 conditional | The conditional | grammar | B1 | future-simple | cando.b1.grammar, cando.b1.interaction | cantaría for politeness, advice and hypotheticals
 imperfect-subjunctive | The imperfect subjunctive | grammar | B1 | present-subjunctive, preterite-irregular | cando.b1.grammar | cantase for unreal conditions and past wishes
 if-clauses | Conditions with se | grammar | B1 | conditional, imperfect-subjunctive | cando.b1.grammar, cando.b1.speaking | se with the present for real conditions and se with the imperfect subjunctive plus conditional for unreal ones
-pluperfect-simple | The simple pluperfect | grammar | B1 | preterite-vs-imperfect | cando.b1.reading, cando.b1.grammar | cantara means had sung (not a subjunctive, unlike Spanish); frequent in writing and narratives, less in speech
+pluperfect-simple | The simple pluperfect | grammar | B1 | preterite-vs-imperfect | cando.b1.reading, cando.b1.grammar | cantara means had sung (the norm's indicative antepretérito; the norm also lets -ra serve as a subjunctive preterite in a few constructions and advises keeping the two apart) [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-09]; frequent in writing and narratives, less in speech
 inflected-infinitive | The inflected infinitive | grammar | B1 | querer-poder-infinitive | cando.b1.grammar, cando.b1.writing | The infinitive with person endings (cantarmos, cantardes, cantaren) after prepositions such as para and ao, shared with Portuguese
 clitic-contractions | Two pronouns together | grammar | B1 | indirect-object-pronouns, direct-object-pronouns | cando.b1.grammar, cando.b1.listening | Indirect plus direct pronoun merge into one word (mo, cho, llo, nolo, volo, llelo)
-haber-de-future | haber de | grammar | B1 | future-simple | cando.b1.listening, cando.b1.speaking | hei de, has de, ha de plus infinitive for intention, promise and probability, frequent in speech
+haber-de-future | haber de | grammar | B1 | irregular-present-frequent, hai-existential | cando.b1.listening, cando.b1.speaking | hei de, has de, ha de plus infinitive for intention, promise and probability, frequent in speech
 passive-and-impersonal-se | The passive and se | grammar | B1 | reflexive-verbs | cando.b1.reading, cando.b1.grammar | ser plus participle in news, and impersonal and passive se (véndese, dise que)
 gerund | The gerund | grammar | B1 | estar-a-progressive | cando.b1.grammar | Gerunds for manner, means and simultaneous actions
-indirect-speech | Reporting what was said | grammar | B1 | present-subjunctive | cando.b1.mediation, cando.b1.grammar | Reporting statements, questions and requests, with tense changes
+indirect-speech | Reporting what was said | grammar | B1 | present-subjunctive, conditional, preterite-vs-imperfect | cando.b1.mediation, cando.b1.grammar | Reporting statements, questions and requests, with tense changes
 time-clauses | Time clauses | grammar | B1 | present-subjunctive | cando.b1.speaking, cando.b1.writing | cando, mentres, ata que, antes de que and despois de que, with the subjunctive for future events
 relative-clauses-advanced | Relatives with prepositions | grammar | B1 | relative-que-onde | cando.b1.grammar, cando.b1.writing | o que, a que, quen and o cal after prepositions
+verbs-with-prepositions | Verbs with a fixed preposition | grammar | B1 | basic-prepositions, querer-poder-infinitive | cando.b1.grammar, cando.b1.writing | Verbs that take a fixed preposition before a noun or infinitive (acordarse de, pensar en, casar con, aprender a, comezar a), with the preposition contracted with a following article
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary, cando.b1.speaking | Workplaces, contracts, studies and the education system
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.online | Devices, apps and the Galician terms used for them
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, flats, village houses and repairs
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | everyday-transactions | cando.b1.vocabulary, cando.b1.reading | Forms, banks, the town hall (concello) and Xunta paperwork
-false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that look like Spanish, Portuguese or English words but differ; contents keyed by native language
-spanish-galician-doublets | Galician and Spanish word pairs | vocabulary | B1 | contact-forms-in-speech | cando.b1.vocabulary, cando.b1.writing | Everyday words where Galician and Spanish differ, so learners who know Spanish choose the Galician word
 open-vowel-minimal-pairs | Open and closed vowel pairs | pronunciation | B1 | vowel-opening-in-forms | cando.b1.phonology, cando.b1.listening | Word pairs separated only by an open or closed vowel, recognised in context
 gheada-awareness | Hearing the gheada | pronunciation | B1 | letter-sound-correspondences | cando.b1.listening | The gheada of western and central speakers (g said like a breathy h) recognised as a real, respected feature; never marked wrong
 spoken-fillers | Fillers and hesitation | phrasing | B1 | discourse-particles | cando.b1.speaking, cando.b1.listening | pois, ben, a ver, é que and o caso é que to hold the turn
@@ -750,10 +901,10 @@ summarising-a-short-text | Summarising a short text | phrasing | B1 | relaying-t
 checking-understanding | Checking understanding | phrasing | B1 | question-words | cando.b1.interaction, cando.b1.mediation | Repeating back and asking for clarification
 informal-go-between | Go-between for friends | phrasing | B1 | indirect-speech | cando.b1.mediation | Relaying what one person says to another informally
 formal-register | Formal register | register | B1 | polite-requests | cando.b1.writing, cando.b1.interaction | Formal letters and emails and formal speech with vostede
-solidarity-pronoun | The pronoun of solidarity | register | B1 | indirect-object-pronouns | cando.b1.listening, cando.b1.interaction | An extra che or lle that involves the listener emotionally (that is really good, you know), typical of warm everyday Galician
+solidarity-pronoun | The pronoun of solidarity | register | B1 | indirect-object-pronouns | cando.b1.listening, cando.b1.interaction | An extra che or lle that involves the listener emotionally (that is really good, you know), typical of warm everyday Galician; recognition only
 ```
 
-### B2 (24 concepts)
+### B2 (29 concepts)
 
 ```concepts
 subjunctive-in-all-clauses | The subjunctive in complex sentences | grammar | B2 | imperfect-subjunctive | cando.b2.grammar | Concessive, purpose, relative and temporal clauses with the right tense of the subjunctive
@@ -761,6 +912,11 @@ inflected-infinitive-advanced | More inflected infinitive | grammar | B2 | infle
 nominal-style | Nominal style | grammar | B2 | passive-and-impersonal-se | cando.b2.reading, cando.b2.writing | Nouns for actions and the dense style of news and reports
 relative-cuxo | cuxo and o cal | grammar | B2 | relative-clauses-advanced | cando.b2.grammar, cando.b2.writing | cuxo for whose, agreeing with the thing owned, and o cal in formal writing
 clitic-placement-advanced | Pronoun placement in complex sentences | grammar | B2 | proclisis-triggers, clitic-contractions | cando.b2.grammar, cando.b2.writing | Pronouns with verb groups, the inflected infinitive and fronted elements
+aspectual-periphrases | Aspect with verb groups | grammar | B2 | estar-a-progressive, gerund | cando.b2.grammar, cando.b2.listening | andar a, poñerse a, deixar de, volver a, levar plus gerund or participle, ir plus gerund and chegar a, for start, stop, repetition, duration and gradual change, frequent in speech
+past-unreal-conditions | Unreal past conditions | grammar | B2 | if-clauses | cando.b2.grammar, cando.b2.writing | The compound conditional and pluperfect subjunctive with ter or haber plus participle (tería, tivese) for what would have happened if something had been different
+future-perfect-and-probability | Future perfect and guesses | grammar | B2 | future-simple, past-without-perfect | cando.b2.grammar, cando.b2.speaking | terei or haberei plus participle for what will be done by a future point, and the future and conditional for guesses about the present and past (será, sería)
+causative-facer-deixar | Making and letting | grammar | B2 | querer-poder-infinitive, clitic-placement-advanced | cando.b2.grammar | facer, deixar and mandar plus infinitive to make, let or have someone do something, with the pronouns in the verb group
+clefts-and-dislocation | Focus and topic | grammar | B2 | relative-clauses-advanced, direct-object-pronouns | cando.b2.grammar, cando.b2.speaking | Cleft sentences with ser and a relative (é ... o que, foi ... cando) to focus one element, and topics moved to the front or the end and picked up by a pronoun, frequent in speech and news
 news-and-media-vocab | News and media | vocabulary | B2 | technology-internet-vocab | cando.b2.vocabulary, cando.b2.listening | Words of TV news, press and online media
 society-politics-vocab | Society and politics | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary, cando.b2.reading | Galician and Spanish institutions, elections and public debate, presented neutrally
 business-and-economy-vocab | Business and economy | vocabulary | B2 | work-and-study-vocab | cando.b2.vocabulary | Companies, fishing, farming, industry and the economy
@@ -782,12 +938,13 @@ verb-noun-collocations | Verb-noun collocations | phrasing | B2 | common-verbs |
 professional-writing-register | Professional writing | register | B2 | formal-register | cando.b2.writing | Work emails, reports and applications in Galician
 ```
 
-### C1 (22 concepts)
+### C1 (24 concepts)
 
 ```concepts
-regional-grammar-variation | Regional grammar | grammar | C1 | preterite-irregular | cando.c1.listening | Eastern, central and western differences in plurals, verb forms and pronouns, recognised in media and conversation
+regional-grammar-variation | Regional grammar | grammar | C1 | preterite-irregular | cando.c1.listening | Eastern, central and western differences in plurals, verb forms and pronouns, recognised in media and conversation; recognition only
 norm-and-usage | Norm and usage | grammar | C1 | contact-forms-in-speech, clitic-placement-advanced | cando.c1.grammar, cando.c1.writing | Where common speech differs from the RAG norm (pronoun placement, che and te, Spanish-origin forms), recognised and handled in formal writing
-future-subjunctive-recognition | The future subjunctive in legal texts | grammar | C1 | imperfect-subjunctive | cando.c1.reading | The future subjunctive (cantar, cantares) kept in some legal, administrative and literary texts; recognised only
+future-subjunctive-recognition | The future subjunctive in legal texts | grammar | C1 | imperfect-subjunctive | cando.c1.reading | The future subjunctive (cantar, cantares) kept in some legal, administrative and literary texts; recognition only
+formal-written-syntax | Formal written syntax | grammar | C1 | nominal-style, inflected-infinitive-advanced | cando.c1.writing, cando.c1.reading | Absolute participle clauses, inflected infinitive clauses, pronoun placement after fronted elements and long noun phrases in legal, administrative and academic prose
 academic-lexicon | Academic vocabulary | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.reading | Vocabulary of academic and specialist texts
 proverbs-and-references | Proverbs and references | vocabulary | C1 | idioms | cando.c1.vocabulary, cando.c1.listening | Frequent proverbs (refráns) and shared cultural references
 synonym-precision | Choosing between synonyms | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.writing | Near-synonyms and their registers
@@ -804,20 +961,22 @@ wordplay-and-humour | Wordplay and humour | phrasing | C1 | idiomatic-fluency | 
 written-cohesion | Written cohesion | phrasing | C1 | argument-connectors | cando.c1.writing | Linking ideas across long texts
 register-switching | Switching register | register | C1 | formal-register | cando.c1.interaction, cando.c1.speaking | Moving between formal, neutral and casual speech
 online-tone-and-register | Online tone | register | C1 | online-collaboration | cando.c1.online | Adapting tone to platform and audience
-strong-language-awareness | Strong language | register | C1 | register-switching | cando.c1.listening | Swearing in films and online, for recognition
+strong-language-awareness | Strong language | register | C1 | register-switching | cando.c1.listening | Swearing in films and online, for recognition; recognition only
 literary-and-journalistic-register | Literary and journalistic register | register | C1 | nominal-style | cando.c1.reading | The styles of the Galician press and literary prose
-reintegrationist-spelling-recognition | Reintegrationist spelling | register | C1 | portuguese-continuum | cando.c1.reading | Texts written in the reintegrationist norms closer to Portuguese spelling, read and understood; Okiri teaches and grades the RAG norm
+reintegrationist-spelling-recognition | Reintegrationist spelling | register | C1 | portuguese-continuum | cando.c1.reading | Texts written in the reintegrationist norms closer to Portuguese spelling, read and understood; Okiri teaches and grades the RAG norm; recognition only
+familiar-speech-and-slang | Familiar speech and slang | register | C1 | informal-messages, register-switching | cando.c1.listening, cando.c1.online | Familiar words, intensifiers and slang of everyday and young speakers, including Spanish-origin slang, recognised in media and used with care
 ```
 
-### C2 (16 concepts)
+### C2 (17 concepts)
 
 ```concepts
+grammar-for-style | Grammar choices for style | grammar | C2 | formal-written-syntax, norm-and-usage | cando.c2.grammar, cando.c2.writing | Choosing among the forms the norm allows for effect: inflected or plain infinitive, ter or haber as auxiliary, simple or compound pluperfect, and pronoun position in formal prose
 connotation-and-nuance | Connotation and nuance | vocabulary | C2 | synonym-precision | cando.c2.vocabulary | Fine shades of meaning
 rare-and-literary-lexicon | Rare and literary words | vocabulary | C2 | academic-lexicon | cando.c2.vocabulary, cando.c2.reading | Literary and rare vocabulary, including rural and maritime words
 prosody-for-precision | Prosody for precision | pronunciation | C2 | expressive-intonation | cando.c2.phonology | Using stress and intonation for fine points
 regional-accents | Regional accents | pronunciation | C2 | gheada-awareness, theta-and-seseo | cando.c2.listening, cando.c2.phonology | Following the main accents (eastern, central, western; coast and inland) at speed
-older-spellings | Older spellings | pronunciation | C2 | letters-and-diacritics-history | cando.c2.reading | Reading texts written before the 1982 norms, including Rosalía de Castro and the Rexurdimento
-letters-and-diacritics-history | How the norms changed | pronunciation | C2 | stress-and-written-accent | cando.c2.reading, cando.c2.writing | The 1982 norms and the 2003 revision, and the spellings that changed
+older-spellings | Older spellings | register | C2 | letters-and-diacritics-history | cando.c2.reading | Reading texts written before the 1982 norms, including Rosalía de Castro and the Rexurdimento; recognition only
+letters-and-diacritics-history | How the norms changed | register | C2 | stress-and-written-accent | cando.c2.reading, cando.c2.writing | The 1982 norms and the 2003 revision, and the spellings that changed; recognition only
 allusion-and-wordplay | Allusion and wordplay | phrasing | C2 | wordplay-and-humour | cando.c2.reading, cando.c2.listening | Allusions to literature, history and popular culture
 building-consensus | Building consensus | phrasing | C2 | steering-a-discussion | cando.c2.mediation | Guiding a complex discussion towards agreement
 explaining-how-a-text-works | Explaining how a text works | phrasing | C2 | synthesis-of-sources | cando.c2.mediation | Explaining slant, register and irony in a text

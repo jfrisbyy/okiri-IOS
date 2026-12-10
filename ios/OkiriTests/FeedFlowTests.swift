@@ -385,8 +385,8 @@ struct FeedFlowTests {
         )
     }
 
-    private func store() -> AppStore {
-        let s = EngineFixtures.store()
+    private func store(_ language: TargetLanguageConfig? = nil) -> AppStore {
+        let s = language.map { EngineFixtures.store(selecting: $0) } ?? EngineFixtures.store()
         s.foundationContent = EngineFixtures.syntheticContent(for: ["present-er-verbs", "everyday-vocab"], itemsEach: 8)
         s.gaps = s.foundationContent(now)
         return s
@@ -394,7 +394,7 @@ struct FeedFlowTests {
 
     @Test(arguments: TargetLanguageConfig.testRuns)
     func notInterestedKeepsTheMediaShare(_ language: TargetLanguageConfig) async throws {
-        let s = store()
+        let s = store(language)
         // Few outlets, so "not interested" in one removes several upcoming content cards.
         let model = FeedModel(store: s, language: language, sources: stubSources(prefix: "ni\(language.code)", creators: 6), seed: 5)
         await model.load(now: now)
@@ -410,7 +410,13 @@ struct FeedFlowTests {
         for (a, b) in zip(counted, counted.dropFirst()) {
             #expect(a.kind.isContent || b.kind.isContent, "no two inserts in a row after a prune")
         }
-        #expect(!model.items.dropFirst(model.currentIndex + 1).contains { $0.source.creatorKey == first.source.creatorKey })
+        // Engine audit A4: every card of this fixture is NEWS, and a news card's creator is its
+        // outlet. One "not interested" on one story is about the story's topic, so the outlet's
+        // other stories stay (a video channel is still turned down; see
+        // FeedEngineTests.notInterestedTurnsDownTheCreatorAndEventuallyTheTopic).
+        #expect(first.kind == .news)
+        #expect(!model.taste.notInterestedCreators.contains(first.source.creatorKey), "the outlet is not blocked")
+        #expect(model.taste.allows(first), "one tap does not mute the story's topic either")
     }
 
     @Test(arguments: TargetLanguageConfig.testRuns)
@@ -450,6 +456,66 @@ struct FeedFlowTests {
                 "the card now on screen and the locked one after it never move")
         let eased = model.items[window.range].filter(\.kind.isContent)
         #expect(eased.allSatisfy { zones.zone(for: $0) != .stretch && zones.zone(for: $0) != .hard })
+    }
+
+    /// Engine audit A7: "Too hard" on a card the learner then read to the end is a hard
+    /// moment for the flow controller, exactly as three word taps are: the upcoming cards
+    /// ease off. "Too easy" and "Fine" are not, and a later "Fine" takes the answer back.
+    @Test(arguments: TargetLanguageConfig.testRuns)
+    func tooHardEasesTheUpcomingCardsOff(_ language: TargetLanguageConfig) async throws {
+        let s = store()
+        let level = s.learnerLevel
+        let above = CEFRLevel.allCases[min(level.order + 1, CEFRLevel.allCases.count - 1)]
+        let sources = FeedSources(
+            fetch: { request in
+                var batch = FeedSourceBatch()
+                if request.page < 6 {
+                    batch.items = (0..<Tuning.feedPageSize).map { i in
+                        let n = request.page * Tuning.feedPageSize + i
+                        return FeedItem(id: "news:h\(language.code)-\(n)", kind: .news, topic: .news,
+                                        level: n % 2 == 0 ? above : level, title: "t",
+                                        source: FeedSource(creator: "outlet-\(n)", platform: .news, url: nil))
+                    }
+                }
+                return batch
+            },
+            transcript: { _ in .noCaptions }
+        )
+        let model = FeedModel(store: s, language: language, sources: sources, seed: 9)
+        await model.load(now: now)
+        await model.loadMoreIfNeeded(currentIndex: model.items.count - 1, now: now)
+        let zones = FeedLevelZoneEstimator(level: s.learnerLevel)
+        // The feed is scrolled in order. The first three content cards are read to the end
+        // with no answer, with "Too easy", and with "Too hard" taken back: no ease-off.
+        // The fourth is read to the end and called too hard: the controller eases off.
+        let script: [[FeedDifficultyAnswer]] = [[], [.tooEasy], [.tooHard, .fine], [.tooHard]]
+        var t = now
+        var seen = 0
+        var index = 0
+        while index < model.items.count, seen < script.count {
+            let card = model.items[index]
+            model.cardDidAppear(card, now: t)
+            if card.kind.isContent {
+                for answer in script[seen] { model.difficultyAnswered(card, answer, now: t.addingTimeInterval(5)) }
+            }
+            t = t.addingTimeInterval(60)
+            model.cardDidDisappear(card, watchedSeconds: nil, now: t)
+            if card.kind.isContent {
+                if seen < script.count - 1 {
+                    #expect(!model.flowState.isEasing, "\(script[seen])")
+                } else {
+                    #expect(model.flowState.isEasing)
+                    let window = try #require(model.flowWindows.last)
+                    #expect(window.bias == .ease)
+                    let eased = model.items[window.range].filter(\.kind.isContent)
+                    #expect(!eased.isEmpty)
+                    #expect(eased.allSatisfy { zones.zone(for: $0) != .stretch && zones.zone(for: $0) != .hard })
+                }
+                seen += 1
+            }
+            index += 1
+        }
+        #expect(seen == script.count)
     }
 
     /// Every content card is a stretch item.

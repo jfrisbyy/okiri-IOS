@@ -9,7 +9,7 @@ import { CONFIG } from "./config.ts";
 import { openRouterProvider } from "./openrouter_privacy.ts";
 import type { ProviderPreferences } from "./openrouter_privacy.ts";
 
-export type LlmTask = "rewrite" | "piece" | "story" | "research" | "ideate" | "judge" | "classify";
+export type LlmTask = "rewrite" | "piece" | "story" | "research" | "ideate" | "judge" | "classify" | "speakAnalyze";
 
 export interface LlmRequest {
   task: LlmTask;
@@ -17,6 +17,9 @@ export interface LlmRequest {
   user: string;
   /** Ask for a JSON object back (response_format json_object where supported). */
   json?: boolean;
+  /** Server-owned provider response schema for a bounded structured task. */
+  jsonSchema?: { name: string; schema: Record<string, unknown> };
+  timeoutMs?: number;
   /** Override the task's default model. */
   model?: string;
   /**
@@ -87,43 +90,74 @@ export function modelFor(task: LlmTask, override?: string): string {
 
 type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 
+/**
+ * Reliability layer: the same client can talk to another OpenAI-compatible endpoint (a fallback provider,
+ * RELIABILITY_CONFIG.llmFallbacks). `models` maps the task's role to that provider's model name; a task with
+ * no model there throws LlmError(null) so FailoverLlm moves on. `openRouterExtras: false` drops the
+ * OpenRouter-only fields (usage.include, provider routing, Perplexity search parameters).
+ */
+export interface LlmEndpoint {
+  baseUrl: string;
+  openRouterExtras: boolean;
+  models?: { writer: string; judge: string; research?: string };
+}
+
 export class OpenRouterClient implements LlmClient {
   private apiKey: string;
   private referer: string;
   private fetchFn: Fetch;
   /** Privacy routing sent on every request (openrouter_privacy.ts); null sends none. */
   private provider: ProviderPreferences | null;
-  constructor(apiKey: string, referer: string, fetchFn: Fetch = fetch, provider: ProviderPreferences | null = openRouterProvider()) {
+  private endpoint: LlmEndpoint;
+  constructor(
+    apiKey: string, referer: string, fetchFn: Fetch = fetch, provider: ProviderPreferences | null = openRouterProvider(),
+    endpoint: LlmEndpoint = { baseUrl: CONFIG.llm.baseUrl, openRouterExtras: true },
+  ) {
     this.apiKey = apiKey;
     this.referer = referer;
     this.fetchFn = fetchFn;
     this.provider = provider;
+    this.endpoint = endpoint;
+  }
+
+  private modelForEndpoint(req: LlmRequest): string | null {
+    const m = this.endpoint.models;
+    if (!m) return modelFor(req.task, req.model);
+    if (req.task === "research") return m.research ?? null;
+    if (req.task === "judge" || req.task === "classify") return m.judge;
+    return m.writer;
   }
 
   async complete(req: LlmRequest): Promise<LlmResponse> {
-    const model = modelFor(req.task, req.model);
+    const model = this.modelForEndpoint(req);
+    if (!model) throw new LlmError(`no ${req.task} model at ${this.endpoint.baseUrl}`, null);
+    const extras = this.endpoint.openRouterExtras;
     const body: Record<string, unknown> = {
       model,
       messages: [{ role: "system", content: req.system }, { role: "user", content: req.user }],
       temperature: CONFIG.llm.temperature[req.task],
       max_tokens: CONFIG.llm.maxTokens[req.task],
-      // M2: the reply carries the call's real cost, which MeteredLlm books instead of the estimate.
-      usage: { include: true },
     };
+    // M2: the reply carries the call's real cost, which MeteredLlm books instead of the estimate.
+    if (extras) body.usage = { include: true };
     // Search models do not take response_format; their JSON is requested in the prompt.
-    if (req.json && req.task !== "research") body.response_format = { type: "json_object" };
-    if (req.search) {
+    if (req.jsonSchema) {
+      body.response_format = { type: "json_schema", json_schema: { ...req.jsonSchema, strict: true } };
+    } else if (req.json && req.task !== "research") {
+      body.response_format = { type: "json_object" };
+    }
+    if (req.search && extras) {
       if (req.search.domains?.length) body.search_domain_filter = req.search.domains;
       if (req.search.recency) body.search_recency_filter = req.search.recency;
       if (req.search.images) body.return_images = true;
       if (req.search.contextSize) body.web_search_options = { search_context_size: req.search.contextSize };
     }
     // Privacy policy §6: only providers that neither keep nor train on the prompt (PRIVACY_CONFIG.openRouter).
-    if (this.provider) body.provider = { ...this.provider };
+    if (this.provider && extras) body.provider = { ...this.provider };
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), CONFIG.llm.requestTimeoutMs);
+    const timer = setTimeout(() => ctl.abort(), req.timeoutMs ?? CONFIG.llm.requestTimeoutMs);
     try {
-      const res = await this.fetchFn(`${CONFIG.llm.baseUrl}/chat/completions`, {
+      const res = await this.fetchFn(`${this.endpoint.baseUrl}/chat/completions`, {
         method: "POST",
         headers: {
           authorization: `Bearer ${this.apiKey}`,
@@ -256,6 +290,8 @@ function defaultReply(task: LlmTask): string {
       return JSON.stringify({ subjects: ["Stub subject one", "Stub subject two"] });
     case "classify":
       return JSON.stringify({ topics: ["world"] });
+    case "speakAnalyze":
+      return JSON.stringify({ issues: [], switches: [], uses: [], wentWell: [] });
     case "rewrite":
       return JSON.stringify({ headline: "Stub headline", paragraphs: ["Stub paragraph one is short.", "Stub paragraph two is short."], targetWordsUsed: [] });
     case "piece":

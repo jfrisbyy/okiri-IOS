@@ -6,7 +6,7 @@
 // the rank list even by mistake. Forms are never logged.
 
 import type { LanguageConfig } from "./config.ts";
-import { InMemoryLexicon } from "./lexicon.ts";
+import { InMemoryLexicon, normaliseForm } from "./lexicon.ts";
 import type { LexiconLookupRow } from "./lexicon.ts";
 
 /** The slice of a supabase-js client this module uses (the service-role client in production, a fake in tests). */
@@ -44,7 +44,8 @@ export class LexiconCache extends InMemoryLexicon {
   }
 
   async ensure(forms: Iterable<string>): Promise<void> {
-    const missing = [...new Set(forms)].filter((f) => !this.knows(f));
+    // Lexicon keys (ligatures folded), so the database is asked for the stored spelling.
+    const missing = [...new Set([...forms].map(normaliseForm))].filter((f) => !this.knows(f));
     const size = Math.max(1, this.batchSize);
     for (let i = 0; i < missing.length; i += size) {
       const batch = missing.slice(i, i + size);

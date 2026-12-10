@@ -1,0 +1,392 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "hr",
+ "items": [
+  {
+   "id": "a-good-name",
+   "kind": "proverb",
+   "title": "Bolji je dobar glas, nego zlatni pas",
+   "title_en": "A good name",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n86.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 80, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language",
+    "anthology compares this saying to a biblical passage"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/a-good-name.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-rich-soup",
+   "kind": "proverb",
+   "title": "Kokoš tusta, juha gusta",
+   "title_en": "A rich soup",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n85.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 79, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language",
+    "explain the older social or household image with adult guidance"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/a-rich-soup.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-short-visit",
+   "kind": "proverb",
+   "title": "Svakog gosta tri dana dosta",
+   "title_en": "A short visit",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n85.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 79, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language",
+    "explain the older social or household image with adult guidance"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/a-short-visit.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "as-it-came",
+   "kind": "proverb",
+   "title": "Kako došlo, tako proslo",
+   "title_en": "As it came",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n85.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 79, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/as-it-came.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "borrowed-feathers",
+   "kind": "proverb",
+   "title": "Kititi se tudjim perjem",
+   "title_en": "Borrowed feathers",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n87.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 81, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language",
+    "anthology identifies classical literary parallels"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/borrowed-feathers.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "in-ones-youth",
+   "kind": "proverb",
+   "title": "Što dikla navikla, to baka ne odvikla",
+   "title_en": "In ones youth",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n86.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 80, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language",
+    "explain the older social or household image with adult guidance",
+    "anthology compares this saying to a biblical passage"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/in-ones-youth.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "peace-and-a-feast",
+   "kind": "proverb",
+   "title": "Gdje je mir, tu je pir",
+   "title_en": "Peace and a feast",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n85.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 79, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/peace-and-a-feast.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "pot-and-lid",
+   "kind": "proverb",
+   "title": "Ne valja biti svakomu loncu zaklopac",
+   "title_en": "Pot and lid",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n85.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 79, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/pot-and-lid.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "sharp-and-gentle-words",
+   "kind": "proverb",
+   "title": "Oštra rieč srce užeže, a blaga utaži",
+   "title_en": "Sharp and gentle words",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n86.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 80, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language",
+    "anthology compares this saying to a biblical passage"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/sharp-and-gentle-words.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "speaking-of-the-wolf",
+   "kind": "proverb",
+   "title": "Mi o vuku, vuk u ovce",
+   "title_en": "Speaking of the wolf",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n87.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 81, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language",
+    "explain the older social or household image with adult guidance",
+    "anthology identifies classical literary parallels"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/speaking-of-the-wolf.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "straw-and-a-beam",
+   "kind": "proverb",
+   "title": "U tudjem oku vidi slamku, a u svojem ne vidi ni brvna",
+   "title_en": "Straw and a beam",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n86.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 80, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language",
+    "anthology compares this saying to a biblical passage"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/straw-and-a-beam.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "warming-at-the-fire",
+   "kind": "proverb",
+   "title": "Tko se dima ne nadimi, taj se vatre ne nagrija",
+   "title_en": "Warming at the fire",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n84.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 78, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language",
+    "explain the older social or household image with adult guidance"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/warming-at-the-fire.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "weigh-your-words",
+   "kind": "proverb",
+   "title": "Prije izpeci, pa onda reci",
+   "title_en": "Weigh your words",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n85.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 79, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/weigh-your-words.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "well-by-a-stream",
+   "kind": "proverb",
+   "title": "Bunar kopa uz potok",
+   "title_en": "Well by a stream",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n85.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 79, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/well-by-a-stream.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "wood-chip",
+   "kind": "proverb",
+   "title": "Kud će iver od klade",
+   "title_en": "Wood chip",
+   "author": "Traditional; recorded in Ivan Radetić’s Croatian anthology",
+   "source": {
+    "url": "https://archive.org/download/pregledhrvatske00radegoog/page/n85.jpg",
+    "edition": "Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 79, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Croatian spelling",
+    "metaphorical language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/hr/wood-chip.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

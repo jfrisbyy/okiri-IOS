@@ -1,0 +1,143 @@
+{
+ "case": "ml-jobs-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "f70b48f4-0e98-495f-8428-8eed027d1906",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "jobs-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Jobs",
+  "intro": {
+   "rule": "Say what someone does with \"être\" plus the job, normally without \"un\" or \"une\". Many jobs have a masculine and a feminine form.",
+   "example": "Mon père est boulanger.",
+   "exampleMeaning": "My father is a baker.",
+   "commonMistake": "Adding \"un\" or \"une\" before the job after \"être\", as English does with \"a\"; French normally drops it, as in \"Il est boulanger\"."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"teacher\"?",
+    "statement": null,
+    "options": [
+     "professeur",
+     "infirmier",
+     "serveur"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "professeur",
+    "meaning": "teacher",
+    "hint": null,
+    "explanation": "\"Professeur\" is a teacher; \"infirmier\" is a nurse and \"serveur\" is a waiter.",
+    "conceptId": "jobs-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Infirmière\" means a female nurse.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "infirmière",
+    "meaning": "nurse (female)",
+    "hint": null,
+    "explanation": "\"Infirmière\" is the feminine form; the masculine is \"infirmier\".",
+    "conceptId": "jobs-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il prépare les repas dans un restaurant : il est _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "cuisinier",
+    "accepted": [
+     "chef"
+    ],
+    "closeEnough": [],
+    "form": "cuisinier",
+    "meaning": "He prepares the meals in a restaurant: he is a cook.",
+    "hint": "He prepares the meals in a restaurant: he is a cook.",
+    "explanation": "A \"cuisinier\" cooks the meals; \"chef\" also fits as the head cook.",
+    "conceptId": "jobs-vocab",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "She is a doctor.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Elle est médecin.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Elle est médecin.",
+    "meaning": "She is a doctor.",
+    "hint": null,
+    "explanation": "\"Médecin\" is used for both men and women, and no \"un\" or \"une\" follows \"est\".",
+    "conceptId": "jobs-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

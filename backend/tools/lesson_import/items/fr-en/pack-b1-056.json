@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-056",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "9d0a077d-a490-4e35-8689-076bb77e7de4",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "contre",
+   "porter",
+   "sang",
+   "utiliser",
+   "chéri"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Against, Carry, Blood",
+  "intro": null,
+  "entries": [
+   {
+    "form": "contre",
+    "meaning": "against",
+    "example": "Je suis contre cette idée.",
+    "exampleMeaning": "I am against this idea."
+   },
+   {
+    "form": "porter",
+    "meaning": "to carry, to wear",
+    "example": "Il porte un sac.",
+    "exampleMeaning": "He carries a bag."
+   },
+   {
+    "form": "sang",
+    "meaning": "blood",
+    "example": "Le sang est rouge.",
+    "exampleMeaning": "Blood is red."
+   },
+   {
+    "form": "utiliser",
+    "meaning": "to use",
+    "example": "J'utilise mon téléphone.",
+    "exampleMeaning": "I use my phone."
+   },
+   {
+    "form": "chéri",
+    "meaning": "darling (to a man)",
+    "example": "Oui, chéri.",
+    "exampleMeaning": "Yes, darling."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"sang\" mean?",
+    "statement": null,
+    "options": [
+     "blood",
+     "sweat",
+     "bone"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sang",
+    "meaning": "blood",
+    "hint": null,
+    "explanation": "\"Sang\" means blood, as in \"Le sang est rouge.\"",
+    "conceptId": null,
+    "targets": [
+     "sang"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Contre\" means \"against\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "contre",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Contre\" means against, as in \"Je suis contre cette idée.\"",
+    "conceptId": null,
+    "targets": [
+     "contre"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il _____ un sac.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "porte",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "porte",
+    "meaning": "carries (from porter, to carry)",
+    "hint": "He carries a bag.",
+    "explanation": "With \"il\", \"porter\" becomes \"porte\".",
+    "conceptId": null,
+    "targets": [
+     "porter"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:281.282.283.284.285"
+ }
+}

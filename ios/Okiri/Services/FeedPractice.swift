@@ -291,10 +291,16 @@ nonisolated enum FeedPractice {
         guard !rule.isEmpty else { return nil }
         let example = card?.examples.first
         let mistake = card?.commonMistake?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let readingAid = example.flatMap { example -> ScriptReadingAid? in
+            guard let reference = example.sourceReference, let aid = example.reviewedReading,
+                  aid.matches(SourceTextCue(reference: reference, text: example.fr), conceptId: concept.id)
+            else { return nil }
+            return aid
+        }
         return FeedMicroLesson(conceptId: concept.id, conceptName: concept.name, rule: rule,
                                exampleFrench: example?.fr, exampleEnglish: example?.en,
                                commonMistake: (mistake?.isEmpty ?? true) ? nil : mistake,
-                               items: items)
+                               items: items, exampleSourceReference: example?.sourceReference, exampleReadingAid: readingAid)
     }
 
     /// What a missed typed item logs in the mistakes list: what was typed and the answer.
@@ -399,9 +405,11 @@ extension AppStore {
     /// not seen proven still does. `teaching` reads a concept's skill card
     /// (injectable: tests have no bundle).
     func feedMicroLessons(limit: Int, now: Date = Date(), proving: [String] = [],
-                          teaching: (String) -> FoundationTeachingContent? = { FoundationContentLoader.teaching(for: $0) },
+                          teaching injected: ((String) -> FoundationTeachingContent?)? = nil,
                           rng: inout LessonRandom) -> [FeedMicroLesson] {
         guard limit > 0 else { return [] }
+        // The active language's skill cards unless a caller injects its own (Codex integration).
+        let teaching = injected ?? { self.curriculumTeaching(for: $0) }
         let output = LessonPipeline(store: self).preview(.smart(now: now))
         var ordered = output.rankedConcepts.map { $0.concept }
         // The lesson spine first when the ranking left it out (it always has material).

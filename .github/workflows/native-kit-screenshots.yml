@@ -1,0 +1,114 @@
+name: Native kit screenshots
+# The native design kit's "Final build" captures (design/native-kit/START-HERE.md): runs
+# ios/OkiriUITests/NativeKitScreenshotTests.swift and the home walk (NativeHomeUITests) on an iPhone
+# simulator and uploads the named PNGs, which are compared with the kit's boards under
+# design/native-kit/comparison/. Content is test-only and bundled (the DEBUG launch fixtures).
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/p24-native-ui]
+    paths:
+      - 'ios/Okiri/**'
+      - 'ios/OkiriUITests/**'
+      - 'ios/Okiri.xcodeproj/**'
+      - '.github/workflows/native-kit-screenshots.yml'
+permissions:
+  contents: read
+# One run at a time; a newer push waits for the run in flight instead of cancelling it (macOS runners are
+# scarce, and a cancelled run loses its place in the queue). Only the newest waiting run is kept.
+concurrency:
+  group: native-kit-screenshots-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  screenshots:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pick and boot the simulator
+        id: sim
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          prefs = ["iPhone 17 Pro", "iPhone 16 Pro", "iPhone 17", "iPhone 16"]
+          groups = sorted(json.load(sys.stdin)["devices"].items(), reverse=True)
+          for want in prefs:
+              for runtime, devices in groups:
+                  if ".iOS-" not in runtime:
+                      continue
+                  for d in devices:
+                      if d["name"] == want:
+                          print(d["udid"], d["name"], runtime, sep="\t", file=sys.stderr)
+                          print(d["udid"])
+                          sys.exit(0)
+          for runtime, devices in groups:
+              if ".iOS-" in runtime:
+                  for d in devices:
+                      if d["name"].startswith("iPhone"):
+                          print(d["udid"])
+                          sys.exit(0)
+          sys.exit("no iPhone simulator")
+          ')
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$udid" || true
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl ui "$udid" appearance light
+          xcrun simctl status_bar "$udid" override --time 9:41 --dataNetwork wifi \
+            --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 \
+            --batteryState charged --batteryLevel 100
+      - name: Build for testing
+        shell: bash
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+        run: |
+          set -euo pipefail
+          printf 'Product SHA %s\n' "$(git rev-parse HEAD)"
+          xcodebuild build-for-testing -project ios/Okiri.xcodeproj -scheme Okiri -configuration Debug \
+            -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO \
+            > build.log 2>&1 && code=0 || code=$?
+          grep -E "error:|\*\* (TEST )?BUILD" build.log | sort -u | head -80 || true
+          if [ "$code" -ne 0 ]; then
+            grep -E "error:" build.log | sort -u | head -24 | while IFS= read -r line; do
+              echo "::error title=Native kit build::${line:0:900}"
+            done
+          fi
+          exit "$code"
+      - name: Capture the kit's screens
+        shell: bash
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+        run: |
+          set -uo pipefail
+          mkdir -p out results
+          status=0
+          xcodebuild test-without-building -project ios/Okiri.xcodeproj -scheme Okiri -configuration Debug \
+            -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO \
+            -parallel-testing-enabled NO \
+            -only-testing:OkiriUITests/NativeKitScreenshotTests \
+            -only-testing:OkiriUITests/NativeHomeUITests \
+            -resultBundlePath results/native-kit.xcresult > test.log 2>&1 || status=1
+          grep -E "Test Case .*(passed|failed)|error:|Assertion Failure|Executed [0-9]+ tests" test.log | tail -80 || true
+          python3 ios/tools/screenshots/export_attachments.py results/native-kit.xcresult out/native-kit || status=1
+          find out -name '*.png' | sort
+          exit $status
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-kit-screenshots
+          path: out/
+          if-no-files-found: warn
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-kit-logs
+          path: |
+            build.log
+            test.log
+          if-no-files-found: ignore

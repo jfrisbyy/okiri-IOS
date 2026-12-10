@@ -7,6 +7,7 @@ import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
 import { CONFIG } from "../_shared/config.ts";
 import { EVENTS_V2 } from "../_shared/events_v2_catalog.ts";
 import { eventProblem, eventsV2Options, validateBatch } from "../_shared/events_validation.ts";
+import { CANDIDATE_SOURCES } from "../_shared/feed_v2_contract.ts";
 import type { EventsV2Options } from "../_shared/events_validation.ts";
 import { fixtureJson } from "./support/fixtures.ts";
 import { configWithXx, languageRuns } from "./support/synthetic_language.ts";
@@ -76,6 +77,18 @@ Deno.test("every language-keyed run: a configured language passes, an unconfigur
   assertEquals(problem({ ...xx, properties: { ...xx.properties, targetLanguage: "French" } }), "bad_target_language");
 });
 
+Deno.test("an impression from every source a feed page can carry is accepted (official, discover and reverse too)", () => {
+  // `source_page` items are never in a feed page and the app sends no source for them.
+  for (const source of CANDIDATE_SOURCES.filter((s) => s !== "source_page")) {
+    const e = fixtureEvent("feed_card_view");
+    e.properties.source = source;
+    assertEquals(problem(e), null, source);
+  }
+  const unknown = fixtureEvent("feed_card_view");
+  unknown.properties.source = "somewhere";
+  assertEquals(problem(unknown), "bad_property_value");
+});
+
 Deno.test("search text never reaches the database, in v2 or v1", () => {
   const search = fixtureEvent("search_submit");
   for (const k of ["query", "q", "text"]) {
@@ -97,6 +110,9 @@ Deno.test("closed events: missing, mistyped, unknown and prototype-named propert
     "known words never leave the device: no property can carry them");
   assertEquals(problem({ ...view, properties: { ...view.properties, toString: "x" } }), "unknown_property");
   assertEquals(problem({ ...view, properties: { ...view.properties, valueTerms: { taste: "high" } } }), "bad_property_value");
+  assertEquals(problem({ ...view, properties: { ...view.properties, slotPropensity: 0.5 } }), null);
+  assertEquals(problem({ ...view, properties: { ...view.properties, slotPropensity: "0.5" } }), "bad_property_value");
+  assertEquals(problem({ ...view, properties: { ...view.properties, slotPropensity: Infinity } }), "bad_property_value");
   assertEquals(problem({ ...view, properties: { ...view.properties, learnerBand: "B1" } }), null, "the learner's band rides on any event");
   assertEquals(problem({ ...view, name: "constructor" }), "unknown_event");
   assertEquals(problem({ ...view, name: "made_up_event" }), "unknown_event");

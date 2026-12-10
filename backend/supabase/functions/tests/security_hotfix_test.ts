@@ -16,7 +16,7 @@ import { MeteredLlm, BudgetExceeded } from "../_shared/metered_llm.ts";
 import { OpenRouterClient, parseCompletion } from "../_shared/llm.ts";
 import type { LlmClient, LlmRequest, LlmResponse } from "../_shared/llm.ts";
 import { MemoryCaps, MemoryOriginals } from "../_shared/originals_memory.ts";
-import { getItem, MemoryOutcomeVotes, recordUserOutcome } from "../_shared/lesson_library.ts";
+import { getItem, MemoryOutcomeVotes, recordUserOutcome, runStarterSet } from "../_shared/lesson_library.ts";
 import type { GetRequest, ItemOutcome, LearnerContext, LessonNeed } from "../_shared/lesson_contract.ts";
 import { emptyStats } from "../_shared/lesson_quality.ts";
 import { eligibleOutlets, filterOutletDemand, mayRecordNewsDemand } from "../_shared/news_guard.ts";
@@ -24,6 +24,13 @@ import { planNewsSearches } from "../_shared/news_ingest.ts";
 import { budgetStub } from "./support/budget_stub.ts";
 import type { BudgetStub } from "./support/budget_stub.ts";
 import { fixtureItem, harness as lessonHarness, LESSON_NOW, SOURCE_TEXT } from "./support/lesson_stub.ts";
+import conceptBriefs from "../_shared/concept_briefs.json" with { type: "json" };
+
+/** A concept id the language's course map has (generation refuses ids outside the map); any slug for "xx". */
+function mappedId(language: string, i: number): string {
+  const ids = Object.keys((conceptBriefs as { languages: Record<string, Record<string, unknown>> }).languages[language] ?? {});
+  return ids.length ? ids[i % ids.length] : `concept-${i}`;
+}
 
 const LANGS = ["fr", "xx"];
 const NOW = new Date("2026-12-08T10:20:30Z");
@@ -419,24 +426,24 @@ Deno.test("H3: each signed-in learner's generation is capped per day (shared and
     const h = lessonHarness();
     const cap = CONFIG.lessonLibrary.generation.sharedUserDailyCap;
     for (let i = 0; i < cap; i++) {
-      const got = await getItem(h.deps, req(need(language, { conceptId: `concept-${i}` })), FREE);
+      const got = await getItem(h.deps, req(need(language, { conceptId: mappedId(language, i) })), FREE);
       assert(got.ok && !got.reused, `${language} #${i}: ${JSON.stringify(got)}`);
     }
-    assertEquals(await getItem(h.deps, req(need(language, { conceptId: "one-more" })), FREE), { ok: false, error: "user_cap" });
+    assertEquals(await getItem(h.deps, req(need(language, { conceptId: mappedId(language, 99) })), FREE), { ok: false, error: "user_cap" });
     const calls = h.stub.calls.length;
     // Another learner is not affected; a paid learner has the larger personal cap.
-    const other = await getItem(h.deps, req(need(language, { conceptId: "one-more" })), { tier: "free", userId: "33333333-3333-4333-8333-333333333333" });
+    const other = await getItem(h.deps, req(need(language, { conceptId: mappedId(language, 99) })), { tier: "free", userId: "33333333-3333-4333-8333-333333333333" });
     assert(other.ok);
     assert(h.stub.calls.length > calls);
     assert(CONFIG.lessonLibrary.generation.userDailyCap > cap);
     for (let i = 0; i < cap + 1; i++) {
-      const got = await getItem(h.deps, req(need(language, { conceptId: `paid-${i}` })), PAID);
+      const got = await getItem(h.deps, req(need(language, { conceptId: mappedId(language, 120 + i) })), PAID);
       assert(got.ok, `${language} paid #${i}`);
     }
     // The service's cap still applies to everyone.
     const day = LESSON_NOW.toISOString().slice(0, 10);
     h.caps.globals.set(`lesson_generate|${day}`, CONFIG.lessonLibrary.generation.dailyCap);
-    assertEquals(await getItem(h.deps, req(need(language, { conceptId: "late" })), PAID), { ok: false, error: "global_cap" });
+    assertEquals(await getItem(h.deps, req(need(language, { conceptId: mappedId(language, 200) })), PAID), { ok: false, error: "global_cap" });
   }
 });
 
@@ -574,4 +581,15 @@ Deno.test("0020 defines what the code calls, service role only, with the proxy's
   assert(sql.includes("pg_advisory_xact_lock"), "reservations are serialised");
   assert(sql.includes("primary key (item_id, user_id)"), "one vote per learner and item");
   assert(sql.includes("revoke all on public.lesson_outcome_votes from anon, authenticated"));
+});
+
+Deno.test("a concept id outside the language's course map is never generated (signed-in) and is listed by the starter job", async () => {
+  const h = lessonHarness();
+  const got = await getItem(h.deps, req(need("fr", { conceptId: "not-a-french-concept" })), FREE);
+  assertEquals(got, { ok: false, error: "unknown_concept" });
+  assertEquals(h.stub.calls.length, 0, "no model call for an unknown concept");
+  assertEquals(await getItem(h.deps, req(need("fr", { conceptId: "not-a-french-concept" })), GUEST), { ok: false, error: "no_shared_item" });
+  const s = await runStarterSet(h.deps, { language: "fr", concepts: [{ id: "not-a-french-concept", level: "A1" }, { id: "negation", level: "A1" }], natives: ["en"] }, () => 1_000);
+  assertEquals(s.unknownConcepts, ["not-a-french-concept"]);
+  assertEquals(s.generated, 1);
 });

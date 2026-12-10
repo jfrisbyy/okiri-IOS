@@ -1,0 +1,100 @@
+{
+  "language": "pt-BR",
+  "status": "ready",
+  "plan_source": "FrequencyWords 2018 (OpenSubtitles 2018), content/2018/pt_br/pt_br_full.txt",
+  "resources": [
+    {
+      "id": "frequencies",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt_br/pt_br_full.txt",
+      "kind": "data",
+      "sha256": "533b3abaab3b1ea9cec7a150fc8aaf8d428c6f241979cc2224b7ee82f8a369b2"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "kind": "evidence",
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Portuguese-Bosque/r2.15/README.md",
+      "kind": "evidence",
+      "sha256": "74951559e8aa9be4224c893c76ffeb1bcaea603f6ab0186115c360b0960d7d22"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Portuguese-Bosque/r2.15/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "ab3a36080055dd29ad2b59162e43d1368c7f15643666bea982d4e103f546e025"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Portuguese-Bosque/r2.15/pt_bosque-ud-dev.conllu",
+      "kind": "data",
+      "sha256": "f8a67abae12fbab85a3995204a6459d1958c11065062d4ea5349d6b914e78f81"
+    },
+    {
+      "id": "morph1",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Portuguese-Bosque/r2.15/pt_bosque-ud-test.conllu",
+      "kind": "data",
+      "sha256": "9a824650b7a02cf411f6e09b39e8fb423c85e1a5fb3a55b87e7f4c0c2ea5b3bb"
+    },
+    {
+      "id": "morph2",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Portuguese-Bosque/r2.15/pt_bosque-ud-train.conllu",
+      "kind": "data",
+      "sha256": "b56d7124af821e2968302c38298904ec67af342304a33ae8a9dc4fa57df89648"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018).",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "quote": "CC-by-sa-4.0 for content.",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "frequencies"
+      ],
+      "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Portuguese-Bosque r2.15; original treebank authors and contributors credited in the linked README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Portuguese-Bosque/r2.15/README.md",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0",
+        "morph1",
+        "morph2"
+      ],
+      "obligations": "Retain attribution and change notice; redistribute adaptation under CC BY-SA 4.0 when required."
+    }
+  ],
+  "frequency_file": "pt_br_full.txt",
+  "treebank": "Portuguese-Bosque",
+  "version": "2018 / UD r2.15",
+  "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
+  "format": "observed",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/pt-BR.md",
+  "planned_mapping": "MorphoBr full-form lexicon (LR-POR, Apache-2.0, [V] README) for candidate lemmas, with ambiguous forms split by shares from spaCy pt_core_news (CC BY-SA 4.0, [V] model card) tagging a subtitle sample; simplemma (MIT code, [V] README) as fallback, restricted to its non-ODbL data sources (the README states CC BY 4.0 only for Wikinflection and states no licence for UniMorph, Kaikki, FreeLing or spaCy lookups; corrected in the 2026-12-09 evidence pass) until the owner decides on ODbL (review 2026-12-09)",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
+}

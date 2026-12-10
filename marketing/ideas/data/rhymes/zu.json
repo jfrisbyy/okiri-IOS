@@ -1,0 +1,481 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "zu",
+ "items": [
+  {
+   "id": "a-skill-takes-time",
+   "kind": "proverb",
+   "title": "ilumbo liya kade",
+   "title_en": "A Skill Takes Time",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/726.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 726, entry 3 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/a-skill-takes-time.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "every-river-has-a-sound",
+   "kind": "proverb",
+   "title": "aku’nfula ungahlokomi",
+   "title_en": "Every River Has a Sound",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/725.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 725, entry 1 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/every-river-has-a-sound.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "giving-and-keeping",
+   "kind": "proverb",
+   "title": "ukupa’kuzibekela",
+   "title_en": "Giving and Keeping",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/726.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 726, entry 4 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/giving-and-keeping.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "growing-tall",
+   "kind": "proverb",
+   "title": "ubude abupangwa",
+   "title_en": "Growing Tall",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/725.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 725, entry 6 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/growing-tall.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "knowing-your-body",
+   "kind": "proverb",
+   "title": "umzimba uzwiwa ng’umniniwo",
+   "title_en": "Knowing Your Body",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/727.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 727, entry 13 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/knowing-your-body.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "passing-the-new-house",
+   "kind": "proverb",
+   "title": "wadhlula ngendhlu yakiwa",
+   "title_en": "Passing the New House",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/728.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 728, entry 7 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/passing-the-new-house.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "respect-goes-both-ways",
+   "kind": "proverb",
+   "title": "kuhlonitshwana kabili",
+   "title_en": "Respect Goes Both Ways",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/725.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 725, entry 2 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/respect-goes-both-ways.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "seeing-twice",
+   "kind": "proverb",
+   "title": "ukubona kanye ku’kubona kabili",
+   "title_en": "Seeing Twice",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/725.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 725, entry 3 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/seeing-twice.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-aardvark-s-work",
+   "kind": "proverb",
+   "title": "yek’ukwenz’amandhla esambane !",
+   "title_en": "The Aardvark's Work",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/725.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 725, entry 5 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/the-aardvark-s-work.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-buffalo-s-trail",
+   "kind": "proverb",
+   "title": "innyati ibuzwa kwabapambili",
+   "title_en": "The Buffalo's Trail",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/726.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 726, entry 13 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/the-buffalo-s-trail.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-eye-crosses-the-river",
+   "kind": "proverb",
+   "title": "iso liwela umfula ugcwele",
+   "title_en": "The Eye Crosses the River",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/727.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 727, entry 12 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/the-eye-crosses-the-river.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-familiar-perch",
+   "kind": "proverb",
+   "title": "ujojo umi ngoti lwake",
+   "title_en": "The Familiar Perch",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/725.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 725, entry 8 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/the-familiar-perch.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-genet-and-the-bird",
+   "kind": "proverb",
+   "title": "insimba y’esulela ngegqunutsha",
+   "title_en": "The Genet and the Bird",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/726.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 726, entry 11 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/the-genet-and-the-bird.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-helpful-ox",
+   "kind": "proverb",
+   "title": "ikot’eyikotayo",
+   "title_en": "The Helpful Ox",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/726.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 726, entry 5 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/the-helpful-ox.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-homeward-path",
+   "kind": "proverb",
+   "title": "aku’ndhlela ingayi’kaya",
+   "title_en": "The Homeward Path",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/725.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 725, entry 9 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/the-homeward-path.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-partridge",
+   "kind": "proverb",
+   "title": "aku’nkwali epandela enye",
+   "title_en": "The Partridge",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/725.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 725, entry 10 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/the-partridge.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-rock-rabbit",
+   "kind": "proverb",
+   "title": "imbila yaswela umsila ngokuyalezela",
+   "title_en": "The Rock Rabbit",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/725.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 725, entry 11 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/the-rock-rabbit.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "two-by-two",
+   "kind": "proverb",
+   "title": "ubucubu buhamba nga’bubili",
+   "title_en": "Two by Two",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/726.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 726, entry 6 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/two-by-two.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "when-it-is-ready",
+   "kind": "proverb",
+   "title": "soyicel’ivutiwe",
+   "title_en": "When It Is Ready",
+   "author": "Traditional; collected by John William Colenso, edited by Harriette Emily Colenso",
+   "source": {
+    "url": "https://archive.org/download/zuluenglishdict01colegoog/page/725.jpg",
+    "edition": "John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 725, entry 7 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zu/when-it-is-ready.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

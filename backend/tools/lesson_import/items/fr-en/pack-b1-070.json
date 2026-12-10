@@ -1,0 +1,162 @@
+{
+ "case": "pack-b1-070",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.83,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.83,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "76d92006-560a-4655-8fd1-2caa1f166f8e",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "fin",
+   "adorer",
+   "vers",
+   "voler",
+   "eau"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "End, Love, Toward, Fly, Water",
+  "intro": null,
+  "entries": [
+   {
+    "form": "fin",
+    "meaning": "end",
+    "example": "C'est la fin du film.",
+    "exampleMeaning": "It is the end of the movie."
+   },
+   {
+    "form": "adorer",
+    "meaning": "to love, to adore",
+    "example": "J'adore le chocolat.",
+    "exampleMeaning": "I love chocolate."
+   },
+   {
+    "form": "vers",
+    "meaning": "toward",
+    "example": "Le chat court vers la porte.",
+    "exampleMeaning": "The cat runs toward the door."
+   },
+   {
+    "form": "voler",
+    "meaning": "to fly; to steal",
+    "example": "L'oiseau peut voler.",
+    "exampleMeaning": "The bird can fly."
+   },
+   {
+    "form": "eau",
+    "meaning": "water",
+    "example": "Je bois de l'eau.",
+    "exampleMeaning": "I drink water."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"water\"?",
+    "statement": null,
+    "options": [
+     "fin",
+     "eau",
+     "voler"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "eau",
+    "meaning": "water",
+    "hint": null,
+    "explanation": "Eau means water. Fin means end, and voler means to fly or to steal.",
+    "conceptId": null,
+    "targets": [
+     "eau",
+     "fin",
+     "voler"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word voler can mean both \"to fly\" and \"to steal\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "voler",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Voler has two meanings: to fly and to steal. The context tells you which one is meant.",
+    "conceptId": null,
+    "targets": [
+     "voler"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je vais _____ l'eau.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "vers",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "vers",
+    "meaning": "toward",
+    "hint": "I am going toward the water.",
+    "explanation": "Vers means toward and shows the direction you are heading.",
+    "conceptId": null,
+    "targets": [
+     "vers",
+     "eau"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:351.352.353.354.355"
+ }
+}

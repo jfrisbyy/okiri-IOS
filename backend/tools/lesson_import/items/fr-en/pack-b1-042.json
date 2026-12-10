@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-042",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "5644d885-c3bc-426e-80ae-9284048af22a",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "affaire",
+   "vivre",
+   "désolé",
+   "gars",
+   "famille"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Family and Everyday Talk",
+  "intro": null,
+  "entries": [
+   {
+    "form": "affaire",
+    "meaning": "matter, deal, business",
+    "example": "C'est une bonne affaire.",
+    "exampleMeaning": "It is a good deal."
+   },
+   {
+    "form": "vivre",
+    "meaning": "to live",
+    "example": "J'aime vivre ici.",
+    "exampleMeaning": "I like living here."
+   },
+   {
+    "form": "désolé",
+    "meaning": "sorry",
+    "example": "Désolé, je suis en retard.",
+    "exampleMeaning": "Sorry, I am late."
+   },
+   {
+    "form": "gars",
+    "meaning": "guy (informal)",
+    "example": "Ce gars est sympa.",
+    "exampleMeaning": "This guy is nice."
+   },
+   {
+    "form": "famille",
+    "meaning": "family",
+    "example": "Ma famille est grande.",
+    "exampleMeaning": "My family is big."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"family\"?",
+    "statement": null,
+    "options": [
+     "gars",
+     "famille",
+     "affaire",
+     "vivre"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "famille",
+    "meaning": "family",
+    "hint": null,
+    "explanation": "Famille means \"family\".",
+    "conceptId": null,
+    "targets": [
+     "famille"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Gars\" means \"to live\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "gars",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Gars means \"guy\"; \"vivre\" is the verb \"to live\".",
+    "conceptId": null,
+    "targets": [
+     "gars",
+     "vivre"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "My family is big.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Ma famille est grande.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "famille",
+    "meaning": "family",
+    "hint": null,
+    "explanation": "Famille is feminine, so it takes \"ma\" and \"grande\".",
+    "conceptId": null,
+    "targets": [
+     "famille"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:211.212.213.214.215"
+ }
+}

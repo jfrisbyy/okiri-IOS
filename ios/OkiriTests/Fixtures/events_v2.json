@@ -51,9 +51,10 @@
       "note": "The impression: >= 50% visible for >= 300 ms. Kept from v1 so measurement_cards_per_session keeps working.",
       "required": { "kind": "token", "itemId": "id", "position": "integer" },
       "optional": {
-        "source": "enum:follows|interest|adjacent|trending|fresh|explore|search|vocab|starter|news|packs|direct|curated",
+        "source": "enum:follows|interest|adjacent|trending|fresh|explore|search|vocab|starter|news|packs|official|discover|reverse|direct|curated",
         "sourceScore": "number",
         "propensity": "number",
+        "slotPropensity": "number",
         "value": "number",
         "valueTerms": "map<number>",
         "coverage": "number",
@@ -517,7 +518,9 @@
           "position": 1,
           "source": "starter",
           "coverageClass": "unknown",
-          "slotType": "content",
+          "explore": true,
+          "slotPropensity": 0.5,
+          "slotType": "explore",
           "support": "dual"
         }
       },

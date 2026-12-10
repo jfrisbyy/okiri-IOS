@@ -349,6 +349,16 @@ struct TelemetryTests {
         }
     }
 
+    /// The server refuses an impression whose `source` is outside the contract's list, so every
+    /// source the app can report (official, discover and reverse included) must be in it.
+    @Test func everySourceAnImpressionCanReportIsInTheContract() throws {
+        let contract = try FeedContractFixtures.eventsContract()
+        let type = try #require(contract.catalog[TelemetryEventName.feedCardView.rawValue]?.optional?["source"])
+        for source in FeedCandidateSource.allCases {
+            #expect(TelemetryContractCheck.matches(type, .string(source.rawValue)), "\(source.rawValue)")
+        }
+    }
+
     @Test(arguments: TargetLanguageConfig.testRuns)
     func everyBuilderMakesAContractEvent(_ language: TargetLanguageConfig) async throws {
         let contract = try FeedContractFixtures.eventsContract()
@@ -425,8 +435,10 @@ struct TelemetryTests {
         )
     }
 
-    private func teachingStore() -> AppStore {
-        let s = EngineFixtures.store()
+    private func teachingStore(language: TargetLanguageConfig) throws -> AppStore {
+        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
+        try #require(s.switchTargetLanguage(to: language.code, now: t0))
+        s.probeContent = EngineFixtures.syntheticProbes
         s.foundationContent = EngineFixtures.syntheticContent(for: ["present-er-verbs"], itemsEach: 6)
         s.gaps = s.foundationContent(t0)
         return s
@@ -435,7 +447,7 @@ struct TelemetryTests {
     @Test(arguments: TargetLanguageConfig.testRuns)
     func aScriptedFeedSessionReachesTheTransportAsContractBatches(_ language: TargetLanguageConfig) async throws {
         let contract = try FeedContractFixtures.eventsContract()
-        let store = teachingStore()
+        let store = try teachingStore(language: language)
         let transport = StubTelemetryTransport()
         let ids = TelemetryIds()
         store.telemetry.transport = { await transport.send($0) }

@@ -39,7 +39,8 @@ export type RewriteOutcome =
   | { ok: false; error: RewriteFailure; detail?: string };
 
 /** The lexical profile of a level version's text (FE-5's lexicon), or null when the language has none. */
-export type LexProfiler = (language: string, texts: string[]) => Promise<{ lex: FeedLexProfile; lexiconVersion: number } | null>;
+/** `oov`: the text's out-of-lexicon word tokens, which the wire `lex` does not carry (lesson coverage counts them unknown). */
+export type LexProfiler = (language: string, texts: string[]) => Promise<{ lex: FeedLexProfile; lexiconVersion: number; oov?: number } | null>;
 
 export interface RewriteDeps {
   store: Pick<OriginalsStore, "get">;

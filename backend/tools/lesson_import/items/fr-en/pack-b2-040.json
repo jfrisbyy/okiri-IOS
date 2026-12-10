@@ -1,0 +1,161 @@
+{
+ "case": "pack-b2-040",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "f5fa01a5-c2dd-4314-87e7-57983a91e04e",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "anniversaire",
+   "ailleurs",
+   "hôtel",
+   "oncle",
+   "neuf"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Family, travel and numbers",
+  "intro": null,
+  "entries": [
+   {
+    "form": "anniversaire",
+    "meaning": "birthday",
+    "example": "Mon anniversaire est en mai.",
+    "exampleMeaning": "My birthday is in May."
+   },
+   {
+    "form": "ailleurs",
+    "meaning": "elsewhere",
+    "example": "Nous allons ailleurs.",
+    "exampleMeaning": "We are going elsewhere."
+   },
+   {
+    "form": "hôtel",
+    "meaning": "hotel",
+    "example": "L'hôtel est près de la gare.",
+    "exampleMeaning": "The hotel is near the station."
+   },
+   {
+    "form": "oncle",
+    "meaning": "uncle",
+    "example": "Mon oncle habite à Lyon.",
+    "exampleMeaning": "My uncle lives in Lyon."
+   },
+   {
+    "form": "neuf",
+    "meaning": "nine",
+    "example": "Il y a neuf chats.",
+    "exampleMeaning": "There are nine cats."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"uncle\"?",
+    "statement": null,
+    "options": [
+     "hôtel",
+     "oncle",
+     "neuf"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "oncle",
+    "meaning": "uncle",
+    "hint": null,
+    "explanation": "Oncle means uncle. Hôtel is a hotel and neuf is the number nine.",
+    "conceptId": null,
+    "targets": [
+     "oncle",
+     "hôtel",
+     "neuf"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Ailleurs » means \"always\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ailleurs",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Ailleurs means elsewhere, not always.",
+    "conceptId": null,
+    "targets": [
+     "ailleurs"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Mon _____ est dans le jardin.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "oncle",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "oncle",
+    "meaning": "uncle",
+    "hint": "My uncle is in the garden.",
+    "explanation": "Oncle means uncle, a man in your family.",
+    "conceptId": null,
+    "targets": [
+     "oncle"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:702.703.704.705.706"
+ }
+}

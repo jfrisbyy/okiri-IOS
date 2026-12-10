@@ -1,0 +1,142 @@
+{
+ "case": "ml-passe-compose-avoir",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.92,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "ba980c9b-5885-498a-8092-20feb9c27a86",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "passe-compose-avoir",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Passé composé with avoir",
+  "intro": {
+   "rule": "For most verbs, form the past with the present of avoir + the past participle. Regular -er verbs end in é, -ir verbs in i and -re verbs in u.",
+   "example": "Marie a chanté une chanson.",
+   "exampleMeaning": "Marie sang a song.",
+   "commonMistake": "Leaving the verb in the infinitive after avoir, as in il a parler, instead of using the past participle."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which one says 'I ate' as a finished action in the past?",
+    "statement": null,
+    "options": [
+     "J'ai mangé",
+     "Je suis mangé",
+     "Je mangé",
+     "J'ai manger"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "J'ai mangé",
+    "meaning": "I ate",
+    "hint": null,
+    "explanation": "Manger takes avoir, so it is j'ai + the participle mangé.",
+    "conceptId": "passe-compose-avoir",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "'J'ai finir le livre' is correct: the verb after avoir stays in the infinitive.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "j'ai fini",
+    "meaning": null,
+    "hint": null,
+    "explanation": "After avoir you need the past participle fini, so it is j'ai fini le livre.",
+    "conceptId": "passe-compose-avoir",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Hier soir, vous _____ regardé un film.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "avez",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "avez",
+    "meaning": "have (auxiliary)",
+    "hint": "Last night you watched a film.",
+    "explanation": "Regarder takes avoir, and the vous form of avoir is avez.",
+    "conceptId": "passe-compose-avoir",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I bought a book.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'ai acheté un livre.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "J'ai acheté",
+    "meaning": "I bought",
+    "hint": null,
+    "explanation": "Acheter takes avoir: j'ai + the participle acheté.",
+    "conceptId": "passe-compose-avoir",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

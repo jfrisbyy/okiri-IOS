@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-069",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "285ce1d3-fbf5-4c80-8ff0-75016e9873bd",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "deviner",
+   "signe",
+   "surprise",
+   "travers",
+   "projet"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Guesses, Signs and Plans",
+  "intro": null,
+  "entries": [
+   {
+    "form": "deviner",
+    "meaning": "to guess",
+    "example": "Tu peux deviner ?",
+    "exampleMeaning": "Can you guess?"
+   },
+   {
+    "form": "signe",
+    "meaning": "sign",
+    "example": "C'est un bon signe.",
+    "exampleMeaning": "It is a good sign."
+   },
+   {
+    "form": "surprise",
+    "meaning": "surprise",
+    "example": "Quelle bonne surprise !",
+    "exampleMeaning": "What a nice surprise!"
+   },
+   {
+    "form": "travers",
+    "meaning": "through (in \"à travers\")",
+    "example": "Il regarde à travers la fenêtre.",
+    "exampleMeaning": "He looks through the window."
+   },
+   {
+    "form": "projet",
+    "meaning": "plan, project",
+    "example": "J'ai un projet avec Marie.",
+    "exampleMeaning": "I have a project with Marie."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"to guess\"?",
+    "statement": null,
+    "options": [
+     "signe",
+     "projet",
+     "deviner"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "deviner",
+    "meaning": "to guess",
+    "hint": null,
+    "explanation": "\"Deviner\" means to guess, like guessing an answer.",
+    "conceptId": null,
+    "targets": [
+     "deviner"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Signe\" means \"surprise\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "signe",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Signe\" means sign; \"surprise\" is the word for a surprise.",
+    "conceptId": null,
+    "targets": [
+     "signe",
+     "surprise"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Nous avons un _____ avec Marie.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "projet",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "projet",
+    "meaning": "plan, project",
+    "hint": "We have a project with Marie.",
+    "explanation": "\"Un projet\" is a plan or project, and it is masculine, so it takes \"un\".",
+    "conceptId": null,
+    "targets": [
+     "projet"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:849.850.851.852.853"
+ }
+}

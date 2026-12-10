@@ -1,0 +1,124 @@
+{
+  "language": "am",
+  "plan_source": "FLEURS am_et transcripts (google/fleurs, data/am_et train.tsv, dev.tsv, test.tsv; raw transcription column only)",
+  "resources": [
+    {
+      "id": "fleurs_train",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/am_et/train.tsv",
+      "kind": "data",
+      "sha256": "8ed7f208e511a08be00bca686706368ced79c876a576ac5bba03308377c6e233"
+    },
+    {
+      "id": "fleurs_dev",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/am_et/dev.tsv",
+      "kind": "data",
+      "sha256": "6e37bdc090862a810a4e28b5f2148e35ec838b642dbc01ee6ad9504848aa1569"
+    },
+    {
+      "id": "fleurs_test",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/am_et/test.tsv",
+      "kind": "data",
+      "sha256": "92c5a8c1837a83d719e890946872dc69d164f5e41011919e49ea86984e8eca0d"
+    },
+    {
+      "id": "fleurs_declaration",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+      "kind": "evidence",
+      "sha256": "688f79f2a5c731af3796e9f683eb02f9b3f09d040decd8c5625d0f37098e71c6"
+    },
+    {
+      "id": "fleurs_terms",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "id": "flores_declaration",
+      "url": "https://raw.githubusercontent.com/facebookresearch/flores/main/README.md",
+      "kind": "evidence",
+      "sha256": "0ba6a247bcc2a14825c8e69223c715276e44f9630bdb1bdbddbef9136acba7b5"
+    },
+    {
+      "id": "flores_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Amharic-ATT/r2.17/README.md",
+      "kind": "evidence",
+      "sha256": "807b3a58abcf84948fb31654906bf7b4e5a313cf5e47e8c332a95f7a7835a047"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Amharic-ATT/r2.17/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Amharic-ATT/r2.17/am_att-ud-test.conllu",
+      "kind": "data",
+      "sha256": "7960fde84b71012ee0aac89fc6a23fb13856f095b0186d48f220ab09115bc0c3"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-4.0",
+      "attribution": "Google FLEURS, Conneau et al.",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+      "quote": "All datasets are licensed under the [Creative Commons license (CC-BY)](https://creativecommons.org/licenses/).",
+      "terms_resource": "fleurs_terms",
+      "covers": [
+        "fleurs_train",
+        "fleurs_dev",
+        "fleurs_test"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "FLORES-200 underlying transcript material, Meta AI and collaborators.",
+      "url": "https://raw.githubusercontent.com/facebookresearch/flores/main/README.md",
+      "quote": "* FLORES-200: CC-BY-SA 4.0",
+      "terms_resource": "flores_terms",
+      "covers": [
+        "fleurs_train",
+        "fleurs_dev",
+        "fleurs_test"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Amharic-ATT r2.17; treebank authors and contributors named in the source README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Amharic-ATT/r2.17/README.md",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "treebank": "Amharic-ATT",
+  "version": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "format": "fleurs",
+  "method": "Count lexical tokens in deduplicated primary FLEURS transcriptions and retain only independently observed surface/lemma readings. Label sparse or incomplete morphology explicitly.",
+  "status": "ready",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/am.md",
+  "planned_mapping": "HornMorpho (hltdi/HornMorpho v5.3.6; GPL-3.0 per docs/languages/am.md S17 [V-doc], licence file not opened; server-side only in lang-nlp, never on device), with Okiri's own clitic splitter as fallback (Okiri code, no third-party licence)",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    7500,
+    10000
+  ],
+  "script": "Ethiopic",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
+}

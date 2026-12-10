@@ -102,13 +102,19 @@ nonisolated enum PoolTimeout {
 
 // MARK: - Circuit
 
+/// Local identity of a feed activation. It is not sent on the v2 wire.
+nonisolated struct PoolFeedScope: Hashable, Sendable {
+    let languageCode: String
+    var activationID: UUID? = nil
+}
+
 /// After a failure the pool rests for `retryAfter` seconds and the fallback answers
-/// at once; one success closes it again. Shared by every feed model in the app.
+/// at once; one success closes it again for the same feed activation.
 nonisolated final class PoolFeedCircuit: @unchecked Sendable {
     static let shared = PoolFeedCircuit()
 
     private let lock = NSLock()
-    private var openUntil: Date? = nil
+    private var openUntil: [PoolFeedScope: Date] = [:]
     let retryAfter: Double
 
     init(retryAfter: Double = Tuning.feedPoolRetryAfterSeconds) {
@@ -116,21 +122,25 @@ nonisolated final class PoolFeedCircuit: @unchecked Sendable {
     }
 
     /// Whether the pool may be asked now.
-    func allows(_ now: Date) -> Bool {
+    func allows(_ now: Date, scope: PoolFeedScope) -> Bool {
         lock.lock(); defer { lock.unlock() }
-        guard let until = openUntil else { return true }
-        if now >= until { openUntil = nil; return true }
-        return false
+        openUntil = openUntil.filter { $0.value > now }
+        return openUntil[scope] == nil
     }
 
-    func failed(at now: Date) {
-        lock.lock(); defer { lock.unlock() }
-        openUntil = now.addingTimeInterval(retryAfter)
+    func failed(at now: Date, scope: PoolFeedScope) {
+        failed(at: now, scope: scope, restFor: retryAfter)
     }
 
-    func succeeded() {
+    /// A failure with its own rest (a guest's shorter one: `Tuning.feedPoolGuestRetryAfterSeconds`).
+    func failed(at now: Date, scope: PoolFeedScope, restFor seconds: Double) {
         lock.lock(); defer { lock.unlock() }
-        openUntil = nil
+        openUntil[scope] = now.addingTimeInterval(max(0, seconds))
+    }
+
+    func succeeded(scope: PoolFeedScope) {
+        lock.lock(); defer { lock.unlock() }
+        openUntil.removeValue(forKey: scope)
     }
 }
 
@@ -169,7 +179,9 @@ nonisolated enum PoolFeedDecoding {
         var items: [FeedItem] = []
         var dropped = response.undecodableItemCount
         for wire in response.items {
-            if let item = item(from: wire, language: language, tree: tree), seen.insert(item.id).inserted {
+            if let origin = wire.origin.candidateSource, origin != .packs,
+               wire.origin.score.isFinite, (0...1).contains(wire.origin.propensity),
+               let item = item(from: wire, language: language, tree: tree), seen.insert(item.id).inserted {
                 items.append(item)
             } else {
                 dropped += 1
@@ -200,12 +212,14 @@ nonisolated enum PoolFeedDecoding {
             guard let wireVideo = wire.video else { return nil }
             video = Self.video(wireVideo, kind: kind)
             guard video != nil else { return nil }
+            video?.reviewedScriptLocator = wire.reviewedScriptLocator
         case .news:
             guard let news = wire.news, news.originalUrl.hasPrefix("https://"),
                   !news.summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
             let c = FeedNewsCredit(news)
             credit = c
             article = newsArticle(id: id, title: title, text: news.summary, credit: c, topic: topic, publishedAt: publishedAt)
+            article?.reviewedScriptLocator = wire.reviewedScriptLocator
         default:
             return nil
         }
@@ -414,7 +428,7 @@ nonisolated enum PoolFeedRequests {
     }
 
     static func isItemId(_ id: String) -> Bool {
-        guard !id.isEmpty, id.utf8.count <= 128 else { return false }
+        guard !id.isEmpty, id.utf8.count <= Tuning.feedMaxIdentifierBytes else { return false }
         return id.unicodeScalars.allSatisfy { s in
             ("A"..."Z").contains(s) || ("a"..."z").contains(s) || ("0"..."9").contains(s)
                 || s == ":" || s == "." || s == "_" || s == "-"
@@ -445,12 +459,21 @@ nonisolated enum PoolFeedRequests {
 
 // MARK: - Pool first, then the current path
 
+/// The host's scoped local eligibility, shared by pool items and the fallback.
+nonisolated struct PoolFeedEligibility: Hashable, Sendable {
+    let taste: FeedTaste
+    let excludedIds: Set<String>
+}
+
 nonisolated enum PoolFeedService {
     /// The live fetch: the pool, then the direct path or the curated stand-ins.
     static let live: @Sendable (FeedSourceRequest) async -> FeedSourceBatch = poolFirst(
         transport: SupabasePoolFeedTransport(), circuit: .shared,
+        guestRetries: Tuning.feedPoolGuestRetries,
+        hasSession: { await SupabaseManager.accessToken() != nil },
         direct: { await FeedSourceService.fetch($0) },
-        curated: { await FeedSourceService.curatedBatch($0) })
+        curated: { await FeedSourceService.curatedBatch($0) },
+        guestStarter: { GuestFeedFallback.starterBatch($0, failure: $1) })
 
     /// A fetch that asks the pool first when the request carries a pool request
     /// (`FeedSourceRequest.pool`) and falls back otherwise. A fallback batch carries
@@ -460,47 +483,104 @@ nonisolated enum PoolFeedService {
                           tree: FeedTopicTree = .bundled,
                           enabled: Bool = Tuning.feedPoolEnabled,
                           directFallback: Bool = Tuning.feedDirectYouTubeFallback,
+                          guestRetries: Int = 0,
+                          hasSession: @escaping @Sendable () async -> Bool = { true },
                           direct: @escaping @Sendable (FeedSourceRequest) async -> FeedSourceBatch,
                           curated: @escaping @Sendable (FeedSourceRequest) async -> FeedSourceBatch,
+                          guestStarter: (@Sendable (FeedSourceRequest, PoolFetchFailure) async -> FeedSourceBatch)? = nil,
                           clock: @escaping @Sendable () -> Date = { Date() }) -> @Sendable (FeedSourceRequest) async -> FeedSourceBatch {
         { request in
+            let scope = request.poolScope ?? PoolFeedScope(languageCode: request.language.code)
+            let wire = request.pool?.language == scope.languageCode ? request.pool : nil
+            guard scope.languageCode == request.language.code else {
+                return FeedSourceBatch(poolFailure: .invalidResponse)
+            }
+            // A guest has no session, and the direct path's key proxies need one: asking them would only
+            // answer "no key". A guest gets the pool again, then the bundled starter set (`GuestFeedFallback`).
+            let starter = await hasSession() ? nil : guestStarter
             @Sendable func fallback(_ failure: PoolFetchFailure) async -> FeedSourceBatch {
-                var batch = directFallback ? await direct(directRequest(request)) : await curated(request)
+                var batch: FeedSourceBatch
+                if let starter {
+                    batch = await starter(request, failure)
+                } else {
+                    batch = directFallback ? await direct(directRequest(request)) : await curated(request)
+                }
+                guard batch.fallbackLanguageCode == scope.languageCode else { return FeedSourceBatch(poolFailure: failure) }
+                batch.items = eligible(batch.items, wire: wire, local: request.poolEligibility, tree: tree, fallback: true)
                 batch.poolFailure = failure
                 return batch
             }
-            guard enabled, var wire = request.pool else { return await fallback(.disabled) }
-            guard circuit.allows(clock()) else { return await fallback(.skipped) }
-            var answer = await transport.fetch(wire)
+            /// Rest the pool after a failure: the usual rest, or the short one for a guest (the pool is all they have).
+            @Sendable func rest() {
+                if starter != nil {
+                    circuit.failed(at: clock(), scope: scope, restFor: Tuning.feedPoolGuestRetryAfterSeconds)
+                } else {
+                    circuit.failed(at: clock(), scope: scope)
+                }
+            }
+            guard enabled, var activeWire = wire else { return await fallback(request.pool == nil || !enabled ? .disabled : .invalidResponse) }
+            guard circuit.allows(clock(), scope: scope) else { return await fallback(.skipped) }
+            var answer = await transport.fetch(activeWire)
+            if starter != nil {
+                var retriesLeft = max(0, guestRetries)
+                while retriesLeft > 0, case .failed(let failure) = answer, GuestFeedFallback.isTransient(failure) {
+                    retriesLeft -= 1
+                    answer = await transport.fetch(activeWire)
+                }
+            }
             // FE-15: a starter set not curated yet answers empty; ask once more as an ordinary
             // request instead of resting the pool on a learner's very first page.
-            if wire.starter, case .response(let response) = answer,
-               PoolFeedDecoding.page(response, request: wire, language: request.language, tree: tree)?.items.isEmpty ?? false {
-                wire.starter = false
-                wire.starterStage = nil
-                answer = await transport.fetch(wire)
+            if activeWire.starter, case .response(let response) = answer,
+               PoolFeedDecoding.page(response, request: activeWire, language: request.language, tree: tree)?.items.isEmpty ?? false {
+                activeWire.starter = false
+                activeWire.starterStage = nil
+                answer = await transport.fetch(activeWire)
             }
             switch answer {
             case .failed(let failure):
-                circuit.failed(at: clock())
+                rest()
                 return await fallback(failure)
             case .response(let response):
-                guard let page = PoolFeedDecoding.page(response, request: wire, language: request.language, tree: tree) else {
-                    circuit.failed(at: clock())
+                guard let page = PoolFeedDecoding.page(response, request: activeWire, language: request.language, tree: tree) else {
+                    rest()
                     return await fallback(.invalidResponse)
                 }
-                guard !page.items.isEmpty else {
+                let items = eligible(page.items, wire: activeWire, local: request.poolEligibility, tree: tree)
+                guard !items.isEmpty else {
                     // A first page with nothing: the pool is not stocked for this learner yet.
                     // A later empty page only means it ran dry; the current path tops it up.
-                    if request.page == 0 { circuit.failed(at: clock()) }
+                    if request.page == 0 { rest() }
                     return await fallback(.emptyFirstPage)
                 }
-                circuit.succeeded()
+                circuit.succeeded(scope: scope)
                 var batch = FeedSourceBatch()
-                batch.items = page.items
-                batch.pool = page.info
+                batch.items = items
+                let retainedBySource = Dictionary(grouping: items.compactMap { $0.origin?.source }, by: { $0 }).mapValues(\.count)
+                batch.pool = PoolPageInfo(requestId: page.info.requestId, countsBySource: retainedBySource,
+                                          rankerConfigVersion: page.info.rankerConfigVersion, lexiconVersion: page.info.lexiconVersion,
+                                          droppedItems: page.info.droppedItems + page.items.count - items.count)
                 return batch
             }
+        }
+    }
+
+    private static func eligible(_ items: [FeedItem], wire: FeedV2Request?, local: PoolFeedEligibility?,
+                                 tree: FeedTopicTree, fallback: Bool = false) -> [FeedItem] {
+        let excluded = Set(wire?.exclude ?? []).union(local?.excludedIds ?? [])
+        let creators = Set(wire?.blocked.creators ?? [])
+        let hasChannelBlock = creators.contains { $0.hasPrefix("UC") && $0.utf8.count == 24 }
+        let topics = Set(wire?.blocked.topics ?? [])
+        return items.filter { item in
+            guard !excluded.contains(item.id), local?.taste.hasSeen(item.id) != true,
+                  local?.taste.allows(item) != false else { return false }
+            if let wire, !wire.kinds.contains(item.kind) { return false }
+            if fallback && item.kind.isVideo && hasChannelBlock && item.channelId == nil { return false }
+            let articleURL = item.article?.url
+            let outlet = item.newsCredit?.outletId ?? articleURL.flatMap { URL(string: $0)?.host }
+            let refs = [item.channelId, outlet, item.official?.followRef]
+            guard !refs.compactMap({ $0 }).contains(where: creators.contains) else { return false }
+            let itemTopics = item.topics.map(\.id) + [tree.level1Node(for: item.topic)].compactMap { $0 }
+            return !itemTopics.contains { id in topics.contains(id) || tree.ancestors(of: id).contains(where: topics.contains) }
         }
     }
 
@@ -511,6 +591,44 @@ nonisolated enum PoolFeedService {
         if direct.chartTokens.isEmpty { direct.page = 0 }
         direct.pool = nil
         return direct
+    }
+}
+
+// MARK: - Guest fallback (store phase B)
+
+/// What a learner with no account gets when the pool cannot answer. The direct path is closed to a guest (its
+/// key proxies need a session), so the order is: the pool, the pool once more on a passing failure, then the
+/// bundled starter set.
+///
+/// The starter set is what ships in the app: the verified curated videos in `WatchCatalog` (none yet) and Okiri's
+/// own cards, which the feed model adds. Today that is only the Today card when there is no content at all:
+/// mini lessons, quick checks and speaking prompts join between content cards, and composing them alone is a
+/// `FeedModel` edit that waits for the feed line. It deliberately bundles no third-party video metadata and no
+/// dated news: stored YouTube data goes stale and is not ours to ship, and old news reads as broken.
+nonisolated enum GuestFeedFallback {
+    /// Whether asking again at once can plausibly succeed (a slow or dropped request, a server error).
+    static func isTransient(_ failure: PoolFetchFailure) -> Bool {
+        switch failure {
+        case .timedOut, .network: return true
+        case .http(let code): return code >= 500
+        case .notConfigured, .invalidResponse, .emptyFirstPage, .skipped, .disabled: return false
+        }
+    }
+
+    /// The reason the feed gives for the missing live cards: never "no key", which reads as a broken build.
+    static func mediaFailure(for failure: PoolFetchFailure) -> MediaServiceFailure {
+        failure == .network ? .offline : .serviceError
+    }
+
+    /// The bundled content cards for a page (the first page only), with an honest reason for what is missing.
+    static func starterBatch(_ request: FeedSourceRequest, failure: PoolFetchFailure) -> FeedSourceBatch {
+        var batch = FeedSourceBatch()
+        let allowsVideo = request.includes(.short) || request.includes(.clip)
+        if allowsVideo { batch.videoFailure = mediaFailure(for: failure) }
+        let videos = allowsVideo && request.page == 0 ? FeedSourceService.curatedVideoItems(language: request.language) : []
+        batch.items = FeedSourceService.deduplicated(videos.filter { request.includes($0.kind) })
+        batch.fallbackLanguageCode = request.language.code
+        return batch
     }
 }
 
@@ -526,7 +644,7 @@ extension AppStore {
     /// learning lemmas are sent only for the store's own target language (the
     /// vocabulary model is that language's).
     func poolFeedInputs(language: FeedLanguage, requestId: String, held: [String], now: Date = Date()) -> PoolFeedInputs {
-        let taste = feedTaste
+        let taste = allFeedTastes[language.code] ?? FeedTaste()
         let lemmas = currentTargetLanguage.code == language.code ? learningLemmaIds(now: now) : []
         return PoolFeedInputs(
             requestId: requestId,
@@ -543,7 +661,11 @@ extension AppStore {
             countryCode: Locale.current.region?.identifier,
             seed: PoolFeedRequests.seed(from: requestId),
             newsPrefs: newsPreferences.preferences(language: language.code),   // FE-14
-            searchTopics: SearchHistoryStore().activeTopicIds(now: now)
+            // Engine audit E1: the search → pool route (FE-16). The scoped history is
+            // written by Smart Search for this account and target; nothing read it, so the
+            // request always sent `[]` and the server's `search` source stayed off.
+            searchTopics: SearchHistoryStore().activeTopicIds(
+                for: SearchHistoryScope(accountID: lastSignedInUserId, languageCode: language.code), now: now)
         )
     }
 }

@@ -8,9 +8,12 @@ short-lived grants if that is ever needed (see docs/speech-worker.md).
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import secrets
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Optional
 
@@ -62,13 +65,35 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
     app = FastAPI(title="Okiri speech worker", version=__version__)
     pool = ThreadPoolExecutor(max_workers=cfg.service.job_workers, thread_name_prefix="caption")
     store_lock = threading.Lock()
-    state: dict = {"store": store}
+    pending_lock = threading.Lock()
+    pending_captions: set[str] = set()
+    state: dict = {"store": store, "pruned_at": 0.0}
 
     def get_store() -> Store:
         with store_lock:
             if state["store"] is None:
                 state["store"] = Store.from_config(cfg)
             return state["store"]
+
+    def prune_jobs(force: bool = False) -> int:
+        """Deletes job rows past store.job_retention_hours; at most once per interval unless forced."""
+        now = time.time()
+        with store_lock:
+            if not force and now - state["pruned_at"] < cfg.store.job_prune_interval_s:
+                return 0
+            state["pruned_at"] = now
+        try:
+            return get_store().prune_jobs(cfg.store.job_retention_hours * 3600, now=now)
+        except Exception:  # never fail a request over the sweep; the timer retries
+            return 0
+
+    stop = threading.Event()
+
+    def prune_loop() -> None:
+        while not stop.wait(cfg.store.job_prune_interval_s):
+            prune_jobs()
+
+    threading.Thread(target=prune_loop, name="job-prune", daemon=True).start()
 
     def auth(authorization: str = Header(default="")) -> None:
         token = os.environ.get(cfg.service.auth_token_env, "")
@@ -118,7 +143,8 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
     # ------------------------------------------------------------ captioning
     def run_caption_job(jid: str, data: bytes | None, req: dict) -> None:
         st = get_store()
-        st.update_job(jid, "running")
+        if not st.start_job(jid):
+            return
         try:
             if data is None:
                 data = fetch(req["audio_url"], cfg.service)
@@ -144,6 +170,22 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
         except Exception as e:  # recorded on the job; the API stays up
             st.update_job(jid, "failed", error=f"{type(e).__name__}: {e}"[:500])
 
+    def queue_caption_job(jid: str, data: bytes | None, req: dict) -> None:
+        with pending_lock:
+            if jid in pending_captions:
+                return
+            try:
+                future = pool.submit(run_caption_job, jid, data, req)
+            except RuntimeError:
+                raise HTTPException(503, "caption worker unavailable") from None
+            pending_captions.add(jid)
+
+        def release(_future) -> None:
+            with pending_lock:
+                pending_captions.discard(jid)
+
+        future.add_done_callback(release)
+
     def _validate_job(req: dict) -> None:
         check_lang(req["lang"])
         if req.get("store"):
@@ -160,30 +202,55 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
             validate_url(body.audio_url, cfg.service)
         except AudioError as e:
             raise HTTPException(400, str(e)) from None
+        prune_jobs()
         jid = get_store().create_job("caption", body.lang, {k: v for k, v in req.items()})
-        pool.submit(run_caption_job, jid, None, req)
+        queue_caption_job(jid, None, req)
         return {"job_id": jid, "status": "queued"}
 
     @app.post("/v1/captions/jobs/upload", status_code=202, dependencies=[Depends(auth)])
-    async def caption_job_upload(lang: str = Form(..., pattern=LANG_RE), file: UploadFile = File(...),
+    async def caption_job_upload(response: Response, lang: str = Form(..., pattern=LANG_RE),
+                                 file: UploadFile = File(...),
                                  correct: bool = Form(False), store: bool = Form(False),
                                  source_kind: str = Form("feed_clip"),
                                  source_ref: Optional[str] = Form(None),
                                  licence: Optional[str] = Form(None),
-                                 consent_scope: str = Form("service_only")):
+                                 consent_scope: str = Form("service_only"),
+                                 idempotency_key: str | None = Header(default=None, pattern=r"^[a-f0-9]{64}$")):
         req = dict(lang=lang, correct=correct, store=store, source_kind=source_kind,
                    source_ref=source_ref, licence=licence, consent_scope=consent_scope)
         _validate_job(req)
         data = await read_upload(file)
-        jid = get_store().create_job("caption", lang, {**req, "filename": file.filename})
-        pool.submit(run_caption_job, jid, data, req)
+        prune_jobs()
+        st = get_store()
+        job_input = {**req, "filename": file.filename}
+        if idempotency_key is None:
+            jid = st.create_job("caption", lang, job_input)
+        else:
+            jid = idempotency_key
+            fingerprint = {**req, "audio_sha256": hashlib.sha256(data).hexdigest()}
+            request_digest = hashlib.sha256(json.dumps(fingerprint, sort_keys=True).encode()).hexdigest()
+            try:
+                created, status = st.put_caption_upload(jid, lang, job_input, request_digest)
+            except StoreError as e:
+                raise HTTPException(409, str(e)) from None
+            if not created:
+                # A preceding worker may have stopped after inserting the queued row.
+                # The upload retry supplies the audio again. SQLite gates execution.
+                if status == "queued":
+                    queue_caption_job(jid, data, req)
+                response.status_code = 200
+                return {"job_id": jid, "status": status}
+        queue_caption_job(jid, data, req)
         return {"job_id": jid, "status": "queued"}
 
     @app.get("/v1/captions/jobs/{job_id}", dependencies=[Depends(auth)])
     def caption_job_status(job_id: str):
-        job = get_store().get_job(job_id)
+        # A finished job's result is handed over once, then nulled (Store.deliver_job).
+        prune_jobs()
+        job = get_store().deliver_job(job_id)
         if not job:
             raise HTTPException(404, "no such job")
+        job["input"].pop("request_digest", None)
         return job
 
     # -------------------------------------------------------- live (chunked)
@@ -319,6 +386,8 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
         return {"deleted": True}
 
     app.state.engine = engine
+    app.state.prune_jobs = prune_jobs
+    app.state.stop_prune = stop
     app.state.cfg = cfg
     return app
 

@@ -24,17 +24,40 @@ enum EngineFixtures {
         return s
     }
 
+    /// An in-memory store whose ACTIVE target is `language`, as the product has it whenever a
+    /// feed for that language is on screen. Feed taste, follows, news mix and asks are scoped to
+    /// the active learner activation, so a feed model built for another language reads and
+    /// writes nothing; tests that loop over `testRuns` must select the language first.
+    static func store(selecting language: TargetLanguageConfig, now: Date = now) -> AppStore {
+        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
+        let switched = s.switchTargetLanguage(to: language.code, now: now)
+        precondition(switched, "the test registry offers \(language.code)")
+        s.probeContent = syntheticProbes
+        return s
+    }
+
     /// Prove a concept under the mastery rule (D6) through the store's evidence entry
-    /// point: on `start` and the next day, two correct recognition answers and one
-    /// correct typed answer (recall and a productive use) — six tested answers at
-    /// weight 1, which also takes a fresh estimate past `Tuning.masteryEarnThreshold`
-    /// (wave 2: four no longer do).
+    /// point: on `start` and the next day (24 h later: proof days must be at least
+    /// `Tuning.masteryProofMinSpacing` apart), two correct recognition answers and three
+    /// correct typed answers (recall and a productive use) per day — ten tested answers at
+    /// weight 1, the answered weight the earn line asks for
+    /// (`Tuning.masteryEarnMinObservations`, engine audit B2). If a fresh estimate still
+    /// sits under the earn line (recognition answers count for the share of them that
+    /// knowledge explains, so it can), more typed answers land on the second day.
     static func prove(_ s: AppStore, _ conceptId: String, from start: Date) {
         for offset in 0..<2 {
             let when = start.addingTimeInterval(Double(offset) * day)
             s.recordConceptAnswer(conceptId: conceptId, correct: true, evidence: [.recognition], now: when)
             s.recordConceptAnswer(conceptId: conceptId, correct: true, evidence: [.recognition], now: when)
-            s.recordConceptAnswer(conceptId: conceptId, correct: true, evidence: [.recall, .productive], now: when)
+            for _ in 0..<3 {
+                s.recordConceptAnswer(conceptId: conceptId, correct: true, evidence: [.recall, .productive], now: when)
+            }
+        }
+        let last = start.addingTimeInterval(day)
+        var extra = 0
+        while let c = s.concept(conceptId), !c.meetsEarnLine, extra < 12 {
+            s.recordConceptAnswer(conceptId: conceptId, correct: true, evidence: [.recall, .productive], now: last)
+            extra += 1
         }
     }
 
@@ -203,10 +226,22 @@ enum EngineFixtures {
         var c = mastered(id, category: category, level: level, prerequisites: prerequisites)
         let days = ["2026-01-01", "2026-01-02"]
         c.proof = MasteryProof(recognitionDays: days, recallDays: days, productiveDays: days)
+        // The earn line needs `Tuning.masteryEarnMinObservations` of answered weight.
+        c.observationCount = max(c.observationCount, Tuning.masteryEarnMinObservations)
         return c
     }
 
-    /// Beta evidence that reads as `.mastered` (mastery 0.9, observations 8).
+    /// `mastered` with the answered weight the rule's earn line asks for
+    /// (`Tuning.masteryEarnMinObservations`, engine audit B2): at the earn line, but with no proof.
+    static func earned(_ id: String, category: GapCategory = .grammar, level: CEFRLevel = .A1,
+                       prerequisites: [String] = []) -> Concept {
+        var c = mastered(id, category: category, level: level, prerequisites: prerequisites)
+        c.observationCount = Tuning.masteryEarnMinObservations
+        return c
+    }
+
+    /// Beta evidence that reads as `.mastered` (mastery 0.9, observations 8: the engine's own
+    /// belief, but under the rule's earn floor; see `earned`).
     static func mastered(_ id: String, category: GapCategory = .grammar, level: CEFRLevel = .A1,
                          prerequisites: [String] = []) -> Concept {
         concept(id, category: category, level: level, prerequisites: prerequisites, alpha: 9, beta: 1)

@@ -245,6 +245,9 @@ nonisolated struct FeedVideo: Hashable, Sendable {
     /// A non-target-language video, allowed only as a clip once the transcript
     /// service yields captions in the feed language (`FeedModel.prepareClip`).
     let requiresTargetTranscript: Bool
+    var reviewedScriptLocator: ReviewedScriptMediaLocator? = nil
+    /// A choice for this presentation only. It has no saved-excerpt grant.
+    var hasPreparedWindow = false
 
     /// The chosen window, once both ends are known.
     var clipWindow: ClipWindow? {
@@ -303,6 +306,8 @@ nonisolated struct FeedTypedPrompt: Hashable, Sendable {
     /// Lenient forms accepted as close enough, with the exact `answer` shown alongside
     /// (a library item's checked `closeEnough` list; empty for authored content).
     var closeEnough: [String] = []
+    /// A staged contextual recall must still belong to an eligible need at grading time.
+    var practiceOrigin: SpeakEvidenceOrigin? = nil
 }
 
 // MARK: - Say it (a concept line, said from the English)
@@ -447,6 +452,16 @@ nonisolated struct FeedMicroLesson: Hashable, Sendable {
     /// The skill card's common mistake, when it has one.
     let commonMistake: String?
     let items: [FeedMicroItem]
+    var exampleSourceReference: SourceTextReference? = nil
+    /// Reviewed annotation of the worked example, supplied by its content adapter.
+    var exampleReadingAid: ScriptReadingAid? = nil
+
+    @MainActor
+    func readingPresentation(in store: AppStore) -> ScriptReadingAidPresentation {
+        guard let source = exampleFrench, let reference = exampleSourceReference,
+              let aid = exampleReadingAid else { return .unavailable }
+        return aid.presentation(for: SourceTextCue(reference: reference, text: source), conceptId: conceptId, in: store)
+    }
 }
 
 /// The learner's answers on one micro lesson card.
@@ -540,6 +555,9 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
     var today: FeedToday? = nil
     /// The micro lesson's rule and items (`.microLesson` only).
     var microLesson: FeedMicroLesson? = nil
+    /// A local script exercise carried by the existing Mini lessons filter and renderer slot.
+    var scriptTeaching: ScriptTeachingItem? = nil
+    var scriptTeachingScope: ScriptTeachingScope? = nil
     /// The progress moment (`.progress` only).
     var progress: FeedProgress? = nil
     /// A concept line to say from the English (`.speakPrompt` only, instead of a catalog prompt).
@@ -581,6 +599,13 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
     var nativeHeadline: String? = nil
     var targetLine: String? = nil
 
+    static func scriptLesson(_ item: ScriptTeachingItem, scope: ScriptTeachingScope) -> FeedItem {
+        FeedItem(id: "script-teaching:\(scope.targetCode):\(scope.revision):\(item.id)",
+                 kind: .microLesson, topic: .learning, level: .A1, title: "Script practice",
+                 source: FeedSource(creator: "Okiri", platform: .okiri, url: nil),
+                 scriptTeaching: item, scriptTeachingScope: scope)
+    }
+
     /// The time window the card plays: a clip's window, a Short's whole length.
     var playWindow: ClipWindow? {
         guard let video else { return nil }
@@ -592,6 +617,17 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
     func watchedFraction(seconds: Double) -> Double {
         guard let length = playWindow?.duration, length > 0 else { return 0 }
         return min(1, max(0, seconds / length))
+    }
+
+    /// How much ATTENTION a watch showed, 0…1, for taste (engine audit A2): the
+    /// seconds watched against the window or `Tuning.tasteAttentionFullSeconds`,
+    /// whichever is shorter. The watched fraction of the whole window made the length
+    /// of a video decide taste: the same 35 seconds read as a completion of a 15-second
+    /// Short and as a near-skip of a 3-minute one.
+    func attentionFraction(seconds: Double) -> Double {
+        guard let length = playWindow?.duration, length > 0 else { return 0 }
+        let full = min(length, max(1, Tuning.tasteAttentionFullSeconds))
+        return min(1, max(0, seconds / full))
     }
 }
 
@@ -617,6 +653,9 @@ nonisolated struct SavedFeedItem: Codable, Identifiable, Hashable, Sendable {
     var clipEnd: Double?
     var durationSeconds: Int?
     var articleId: String?
+    var sourcePageRef: SourceRef?
+    /// Pool-backed entries can be rechecked against the current source catalogue.
+    var checksSourceEntryOnOpen: Bool?
     var topic: FeedTopic
     var savedAt: Date
 
@@ -633,13 +672,50 @@ nonisolated struct SavedFeedItem: Codable, Identifiable, Hashable, Sendable {
         clipEnd = item.video?.clipEnd
         durationSeconds = item.video?.durationSeconds
         articleId = item.article?.id
+        sourcePageRef = SourceRef.of(item)
+        checksSourceEntryOnOpen = item.origin != nil && sourcePageRef != nil
         topic = item.topic
         self.savedAt = savedAt
     }
 
+    init?(sourceVideo target: SourcePlayTarget, source: SourceRef, savedAt: Date) {
+        let video = target.video
+        guard (source.kind == .video || source.kind == .official),
+              let original = WatchOnYouTube.url(videoId: video.videoId, isShort: false) else { return nil }
+        if let window = target.moment {
+            guard window.start.isFinite, window.end.isFinite,
+                  window.start >= 0, window.end > window.start else { return nil }
+            let start = window.start == 0 ? 0 : window.start
+            id = "source:\(source.key):episode:\(video.videoId)@\(start)-\(window.end)"
+        } else {
+            id = "source:\(source.key):episode:\(video.videoId)"
+        }
+        kind = .clip
+        title = video.title
+        creator = video.channel
+        platform = .youtube
+        url = original.absoluteString
+        videoId = video.videoId
+        thumbnailUrl = video.thumbnailUrl
+        clipStart = target.moment?.start
+        clipEnd = target.moment?.end
+        durationSeconds = video.durationSeconds
+        articleId = nil
+        sourcePageRef = source
+        checksSourceEntryOnOpen = true
+        topic = .entertainment
+        self.savedAt = savedAt
+    }
+
+    var videoWindow: ClipWindow? {
+        guard kind == .clip, let clipStart, let clipEnd,
+              clipStart.isFinite, clipEnd.isFinite, clipStart >= 0, clipEnd > clipStart else { return nil }
+        return ClipWindow(start: clipStart, end: clipEnd)
+    }
+
     private enum CodingKeys: String, CodingKey {
         case id, kind, title, creator, platform, url, videoId, thumbnailUrl
-        case clipStart, clipEnd, durationSeconds, articleId, topic, savedAt
+        case clipStart, clipEnd, durationSeconds, articleId, sourcePageRef, checksSourceEntryOnOpen, topic, savedAt
     }
 
     init(from decoder: Decoder) throws {
@@ -656,6 +732,8 @@ nonisolated struct SavedFeedItem: Codable, Identifiable, Hashable, Sendable {
         clipEnd = try? c.decodeIfPresent(Double.self, forKey: .clipEnd)
         durationSeconds = try? c.decodeIfPresent(Int.self, forKey: .durationSeconds)
         articleId = try? c.decodeIfPresent(String.self, forKey: .articleId)
+        sourcePageRef = try? c.decodeIfPresent(SourceRef.self, forKey: .sourcePageRef)
+        checksSourceEntryOnOpen = try? c.decodeIfPresent(Bool.self, forKey: .checksSourceEntryOnOpen)
         topic = (try? c.decodeIfPresent(FeedTopic.self, forKey: .topic)) ?? .entertainment
         savedAt = (try? c.decodeIfPresent(Date.self, forKey: .savedAt)) ?? Date(timeIntervalSince1970: 0)
     }

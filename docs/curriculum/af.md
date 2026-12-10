@@ -6,6 +6,21 @@ code. It follows the structure in `can-do.md` §3 and is the Afrikaans bundle th
 (owner, 8 December 2026, `redesign-pass3-notes.md`, "Nine more launch languages"). The readiness
 brief is `docs/languages/af.md`.
 
+**Changes, 2026-12-09** (completeness pass, STANDARD §3). Added the `## Completeness checklist`
+section with its coverage block, and 11 concepts for universal domains or well-known learner
+difficulties that had none (all [I], from DON and general knowledge, to be verified):
+`demonstratives` (A1); `adverbs-and-adverb-order`, `quantity-words`, `moet-nie-and-hoef-nie`,
+`independent-possessives`, `confusable-verbs` (A2); `habitual-and-background-past`,
+`causative-laat`, `posture-verbs-en` (B1); `past-counterfactuals`, `future-perfect-sal-het` (B2).
+No id was renamed, removed or re-levelled. The map grows from 193 to 204 concepts.
+
+**Changes, 2026-12-09** (review resolution, `docs/curriculum/reviews/af.md`). Descriptions
+corrected (`vowels-and-length`, `g-sound`, `earlier-past`) and extended (`basic-prepositions`,
+`greetings-politeness`, `daar-is`, `object-and-reflexive-pronouns`, `quantity-words`,
+`was-and-past-modals`, `past-modals`, `word-building`, `colloquial-afrikaans`, `jobs-vocab`); 12
+recognition-only descriptions marked; `verb-second` added as a prerequisite of `perfect-past`;
+§3, §4 and §6 updated. No id renamed, removed, added or re-levelled; still 204 concepts.
+
 **Variety and orthography.**
 - **Taught (produced and graded):** Standard Afrikaans (*Standaardafrikaans*), in the
   pronunciation of educated speech as heard on RSG and kykNET [I]. Taught in its real spoken
@@ -13,16 +28,17 @@ brief is `docs/languages/af.md`.
   `associative-plural`, `daar-is`) are taught, not only the written ones.
 - **Orthography:** *Afrikaanse Woordelys en Spelreëls* (AWS), 11th edition, 2017, by the
   Taalkommissie of the Suid-Afrikaanse Akademie vir Wetenskap en Kuns [V, secondary: Wikipedia
-  and a *Lexikos* review found by search, 8 December 2026]. Diacritics (ê, ë, ô, û, î and the
+  and a *Lexikos* review found by search, 8 December 2026; re-read 2026-12-09: the review's heading names "Die Taalkommissie van die Suid-Afrikaanse Akademie vir Wetenskap en Kuns. Afrikaanse Woordelys en Spelreëls. Elfde ... uitgawe. 2017", Pharos Woordeboeke, 457 rules, https://lexikos.journals.ac.za/pub/article/view/1419/873]. Diacritics (ê, ë, ô, û, î and the
   others) are part of the spelling; typed answers without them get a gentle note, not a fail
   *(judgement)*.
-- **Accepted in grading and taught for recognition:** the uvular r of the Swartland and
-  Malmesbury (`r-sound`); English words in speech where speakers commonly use them
+- **Accepted in grading and taught for recognition:** the uvular r of parts of the former Cape
+  Province [V, secondary: WP "Afrikaans phonology", via `docs/curriculum/phonology/af.md`],
+  usually localised to the Swartland and Malmesbury [I] (`r-sound`); English words in speech where speakers commonly use them
   (`english-in-everyday-afrikaans`); *want* where writing would use *omdat*; features of Kaaps
   and of Northern Cape and Namibian Afrikaans in spoken answers (`varieties-introduction`).
 - **Recognition only:** the few old simple-past forms of writing (`old-past-forms`); Kaaps in
   depth (`kaaps-in-depth`, C1); early Afrikaans texts, including the fact that some of the
-  earliest written Afrikaans used Arabic script (`early-afrikaans-texts`, C2) [I].
+  earliest written Afrikaans used Arabic script (`early-afrikaans-texts`, C2) [V WP Arabic Afrikaans, en.wikipedia.org/wiki/Arabic_Afrikaans, read 2026-12-09] (madrasas of Cape Town from the 1830s; oldest surviving manuscript 1868).
 
 **Kaaps, with respect.** Kaaps is the Afrikaans of many communities in and around Cape Town,
 historically looked down on and now increasingly written, studied and performed [I]. Its first
@@ -68,10 +84,14 @@ unless marked.
 **How the map was built.** Backwards from each can-do in `can-do.md` §1: what Afrikaans needs to
 do it (one article, no person endings, one past form, V2 and verb-final clauses, separable
 verbs, double negation, diminutives, the passive with *word* and *is*), then the order from the
-grammars, then the difficulties per native language as contrast notes. The map has 193
-concepts: grammar 63, vocabulary 41, pronunciation
-20, phrasing 49, register 20; 173 count for
-level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are Afrikaans-specific.
+grammars, then the difficulties per native language as contrast notes. The map has 204
+concepts: grammar 73, vocabulary 42, pronunciation 20, phrasing 49, register 20; 184 count for
+level-up (pronunciation excluded, D8). Of these 184, 13 are recognition only (their description
+ends "recognition only": `vir-before-people`, `words-from-many-sources`, `varieties-introduction`,
+`old-past-forms`, `ellipsis-in-speech`, `literary-style-features`, `regional-lexis`,
+`wordplay-and-humour`, `strong-language-awareness`, `kaaps-in-depth`,
+`reading-dutch-with-afrikaans`, `early-afrikaans-texts`, `allusion-and-wordplay`); they count for
+level-up only after the owner's FE-21 exemption (STANDARD §2.1). All 103 shared ids of `can-do.md` §2 are used; the rest are Afrikaans-specific.
 
 ---
 
@@ -79,13 +99,13 @@ level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are Afrikaans
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 20 | 16 | 13 | 9 | 3 | 2 | 63 |
-| Vocabulary | 15 | 8 | 6 | 6 | 4 | 2 | 41 |
+| Grammar | 21 | 20 | 16 | 11 | 3 | 2 | 73 |
+| Vocabulary | 15 | 9 | 6 | 6 | 4 | 2 | 42 |
 | Pronunciation | 9 | 3 | 2 | 2 | 2 | 2 | 20 |
 | Phrasing | 5 | 6 | 12 | 10 | 9 | 7 | 49 |
 | Register | 2 | 3 | 3 | 3 | 6 | 3 | 20 |
-| **All concepts** | 51 | 36 | 36 | 30 | 24 | 16 | 193 |
-| **Counted for level-up** (pronunciation excluded, D8) | 42 | 33 | 34 | 28 | 22 | 14 | 173 |
+| **All concepts** | 52 | 41 | 39 | 32 | 24 | 16 | 204 |
+| **Counted for level-up** (pronunciation excluded, D8) | 43 | 38 | 37 | 30 | 22 | 14 | 184 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -95,7 +115,7 @@ level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are Afrikaans
 
 **Why the shape differs from German.** Afrikaans keeps the Germanic word order (V2, verb-final
 subordinate clauses, separable verbs) but has lost almost all inflection: no gender, no case, no
-person endings and, for most verbs, one past form [I]. A1 grammar is therefore about word order,
+person endings and, for most verbs, one past form [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]. A1 grammar is therefore about word order,
 the double negation and the periphrastic past, not paradigms. The remaining morphology is in
 adjective endings, plurals and diminutives. Pronunciation is moderate at A1: the *g*, the rolled
 *r*, the long vowels and diphthongs, and *'n* as a schwa.
@@ -119,8 +139,8 @@ load-shedding); the can-dos themselves are unchanged.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
-**Concepts (51)**
-- Grammar (20): `one-article-die`, `no-person-endings`, `personal-pronouns`, `verb-second`, `questions`, `double-negation`, `plurals`, `diminutives`, `perfect-past`, `was-and-past-modals`, `modal-verbs`, `future-sal-and-gaan`, `possessive-se`, `separable-verbs`, `imperatives-and-moenie`, `basic-prepositions`, `daar-is`, `coordinating-conjunctions`, `compound-nouns`, `frequent-adjective-forms`.
+**Concepts (52)**
+- Grammar (21): `one-article-die`, `no-person-endings`, `personal-pronouns`, `verb-second`, `questions`, `double-negation`, `plurals`, `diminutives`, `perfect-past`, `was-and-past-modals`, `modal-verbs`, `future-sal-and-gaan`, `possessive-se`, `separable-verbs`, `imperatives-and-moenie`, `basic-prepositions`, `daar-is`, `coordinating-conjunctions`, `compound-nouns`, `frequent-adjective-forms`, `demonstratives`.
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
 - Pronunciation (9): `g-sound`, `r-sound`, `vowels-and-length`, `diphthongs`, `letters-v-w-j`, `schwa-and-weak-n`, `final-devoicing`, `alphabet-and-spelling-aloud`, `question-intonation`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
@@ -136,15 +156,15 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `double-negation` | grammar | A negative sentence ends with a second nie; one nie when the first already falls at the end; geen, niks, niemand and nooit take the final nie too | `verb-second` | DON [I]; BIB [I] |
 | `plurals` | grammar | -e and -s plurals, -ers, and vowel or consonant changes, learnt with each noun | `one-article-die` | AWS [I]; DON [I] |
 | `diminutives` | grammar | -tjie, -ie, -jie, -pie, -kie and -etjie for small, friendly or polite things; very frequent in speech and in fixed words | `one-article-die` | AWS [I]; DON [I] |
-| `perfect-past` | grammar | Almost every verb makes its past with het plus ge- plus the verb, so there is one past form to learn | `no-person-endings` | DON [I] |
-| `was-and-past-modals` | grammar | was for to be in the past; kon and wou recognised; the rest of the old simple past has gone from speech | `perfect-past` | DON [I] |
+| `perfect-past` | grammar | Almost every verb makes its past with het plus ge- plus the verb, so there is one past form to learn | `no-person-endings`, `verb-second` | DON [I] |
+| `was-and-past-modals` | grammar | was for to be in the past; kon and wou recognition only at A1 (produced at A2); the rest of the old simple past has gone from speech | `perfect-past` | DON [I] |
 | `modal-verbs` | grammar | kan, moet, wil, mag and sal in second place with the main verb at the end of the clause | `verb-second` | DON [I] |
 | `future-sal-and-gaan` | grammar | sal for will, gaan for going to, and the present with a time word for plans | `modal-verbs` | DON [I] |
 | `possessive-se` | grammar | Possessive words before the noun, and se after a name or noun for 's | `personal-pronouns` | DON [I] |
 | `separable-verbs` | grammar | Stressed particles (op, af, aan, uit, terug) go to the end of a main clause | `verb-second` | DON [I] |
 | `imperatives-and-moenie` | grammar | The bare verb as an instruction, asseblief, moenie for don't, and kom ons for let's | `no-person-endings` | DON [I] |
-| `basic-prepositions` | grammar | in, op, by, na, van, met, uit, vir and aan; na for going to places, vir for for and to with people | `one-article-die` | DON [I] |
-| `daar-is` | grammar | daar is and the spoken daar's for there is and there are | `verb-second` | DON [I] |
+| `basic-prepositions` | grammar | in, op, by, na, van, met, uit, vir and aan; na for going to places, with na ... toe and a bare place noun plus toe; vir for for and to with people | `one-article-die` | DON [I] |
+| `daar-is` | grammar | daar is and the spoken daar's for there is and there are; dis and pronoun plus 's recognised | `verb-second` | DON [I] |
 | `coordinating-conjunctions` | grammar | en, maar, of and want join main clauses and keep the word order | `verb-second` | DON [I] |
 | `compound-nouns` | grammar | Reading compounds from the right; written as one word as the AWS requires | `one-article-die` | AWS [I] |
 | `frequent-adjective-forms` | grammar | Some adjectives add -e or change before a noun while many stay the same; the frequent ones learnt as pairs | `one-article-die` | AWS [I]; placement *(judgement)* |
@@ -159,13 +179,13 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `weather-vocab` | vocabulary | Weather words, dit with weather verbs, and southern-hemisphere seasons | — | CEFR |
 | `places-town-vocab` | vocabulary | Shops, services and places as named on signs | — | CEFR |
 | `directions-vocab` | vocabulary | Left, right, straight on, robot for traffic light, inside instructions | `imperatives-and-moenie`, `basic-prepositions` | CEFR; setting |
-| `jobs-vocab` | vocabulary | Common jobs | — | CEFR |
+| `jobs-vocab` | vocabulary | Common jobs, with 'n (or without, both accepted) after is; natural-gender job nouns recognised | — | CEFR |
 | `days-months-seasons` | vocabulary | Days, months and seasons, with op and in | `numbers-time` | CEFR |
 | `common-adjectives` | vocabulary | Frequent describing words and their opposites, after is and before nouns | `frequent-adjective-forms` | Frequency list |
 | `common-verbs` | vocabulary | The most frequent verbs, with separable ones marked | `no-person-endings` | Frequency list |
-| `g-sound` | pronunciation | g and ch as a rough fricative in the back of the mouth (a uvular variant accepted); a k sound only in a few loans and in -ng | — | DON [I] |
+| `g-sound` | pronunciation | g and ch as a voiceless fricative at the back of the mouth (uvular, velar accepted); a plosive g only in loans and between r and schwa (berge); ng is a single nasal sound | — | DON [I] |
 | `r-sound` | pronunciation | A trilled or tapped r; the uvular r of the Swartland is accepted | — | DON [I] |
-| `vowels-and-length` | pronunciation | Short and long vowels, doubled letters for long vowels in open syllables, and the long open ê and ô | — | DON [I]; AWS [I] |
+| `vowels-and-length` | pronunciation | Short and long vowels, doubled vowel letters for long vowels in closed syllables (single in open syllables), and the long open ê and ô | — | DON [I]; AWS [I] |
 | `diphthongs` | pronunciation | ei and y (the same sound), ui, eu, ou, and the long vowels ee and oo said as gliding sounds in the standard | `vowels-and-length` | DON [I] |
 | `letters-v-w-j` | pronunciation | v as f in native words, w as v (w after a consonant), j as y | — | AWS [I] |
 | `schwa-and-weak-n` | pronunciation | Unstressed e as schwa, and 'n said as a schwa, not as n | — | DON [I] |
@@ -177,8 +197,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `everyday-transactions` | phrasing | Ordering, asking prices, buying and paying, with kan ek kry and asseblief | `numbers-time`, `modal-verbs` | CEFR |
 | `simple-online-posts` | phrasing | Short posts about what you did or liked, reacting to posts, and form fields | `introducing-yourself`, `likes-and-dislikes`, `perfect-past` | CEFR (as French D9) |
 | `relaying-simple-information` | phrasing | Passing on a name, number, price, time or place from a sign, notice or person | `numbers-time`, `basic-prepositions` | CEFR (as French D9) |
-| `greetings-politeness` | register | Greetings by time of day and formality, hoe gaan dit, dankie, baie dankie, plesier, jammer and totsiens | — | CEFR; usage [I] |
+| `greetings-politeness` | register | Greetings by time of day and formality, hoe gaan dit, dankie, baie dankie, plesier, jammer and totsiens; asking for repetition and slower speech (ekskuus, stadiger, ek verstaan nie) | — | CEFR; usage [I] |
 | `jy-u-and-titles` | register | jy as the everyday you; u for formal and official use; older people addressed with oom or tannie, often in the third person instead of you | `personal-pronouns` | DON [I]; usage [I] |
+| `demonstratives` | grammar | hierdie for this and daardie for that before every noun, singular and plural; stressed dié (written with the accent) for this or that one; hier and daar for place | `one-article-die` | DON [I]; AWS (dié) [I] |
 
 **Placement.** Three choices are mine *(judgement)*:
 - **The past at A1.** `perfect-past` is A1 because Afrikaans has, for most verbs, only one past
@@ -194,9 +215,9 @@ third person, is the everyday polite form [I].
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (36)**
-- Grammar (16): `verb-final-clauses`, `want-vs-omdat`, `om-te-infinitive`, `participle-types`, `adjective-endings`, `comparative-superlative`, `object-and-reflexive-pronouns`, `vir-before-people`, `past-modals`, `relative-clauses-wat`, `nie-placement`, `time-expressions`, `as-conditions`, `se-chains`, `dit-and-daar`, `in-progress-besig`.
-- Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
+**Concepts (41)**
+- Grammar (20): `verb-final-clauses`, `want-vs-omdat`, `om-te-infinitive`, `participle-types`, `adjective-endings`, `comparative-superlative`, `object-and-reflexive-pronouns`, `vir-before-people`, `past-modals`, `relative-clauses-wat`, `nie-placement`, `time-expressions`, `as-conditions`, `se-chains`, `dit-and-daar`, `in-progress-besig`, `adverbs-and-adverb-order`, `quantity-words`, `moet-nie-and-hoef-nie`, `independent-possessives`.
+- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `confusable-verbs`.
 - Pronunciation (3): `nasal-vowels-before-s`, `weak-forms`, `word-stress`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
 - Register (3): `polite-requests`, `informal-messages`, `english-in-everyday-afrikaans`.
@@ -209,9 +230,9 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `participle-types` | grammar | ge- inside separable verbs; no ge- after be-, ver-, ont-, her-, er- and ge-; the few old participles kept as adjectives | `perfect-past`, `separable-verbs` | AWS [I]; DON [I] |
 | `adjective-endings` | grammar | The main patterns for -e before a noun by syllables, stem ending and meaning; adjectives after is stay bare | `frequent-adjective-forms` | AWS [I]; DON [I] |
 | `comparative-superlative` | grammar | -er and -ste, meer and mees, the irregulars, as for than, and so ... soos | `adjective-endings` | DON [I] |
-| `object-and-reflexive-pronouns` | grammar | Object pronouns after verbs and prepositions, reflexive verbs with my, jou and hom, and -self for emphasis | `personal-pronouns` | DON [I] |
-| `vir-before-people` | grammar | The spoken vir before a person as object, optional and frequent in speech | `object-and-reflexive-pronouns` | DON [I]; usage (verify) |
-| `past-modals` | grammar | The past forms of the modals for could, had to, wanted to and would | `was-and-past-modals` | DON [I] |
+| `object-and-reflexive-pronouns` | grammar | Object pronouns after verbs and prepositions, reflexive verbs with my, jou and hom, -self for emphasis, and reciprocal mekaar | `personal-pronouns` | DON [I] |
+| `vir-before-people` | grammar | The spoken vir before a person as object, optional and frequent in speech; recognition only | `object-and-reflexive-pronouns` | DON [I]; usage (verify) |
+| `past-modals` | grammar | The past forms of the modals for could, had to, wanted to and would: kon and wou produced, moes and sou new | `was-and-past-modals` | DON [I] |
 | `relative-clauses-wat` | grammar | wat for who, which and that after every noun, with the verb at the end | `verb-final-clauses` | DON [I] |
 | `nie-placement` | grammar | The first nie after the verb or before what is negated, the second at the end, and one nie in short answers | `double-negation`, `verb-final-clauses` | BIB [I]; DON [I] |
 | `time-expressions` | grammar | om for clock times, op for days, in for months, vir and al for durations, gelede for ago | `basic-prepositions` | DON [I] |
@@ -239,11 +260,18 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `polite-requests` | register | asseblief, sal jy, kan ek, wil jy and sou jy for softer requests | `jy-u-and-titles`, `past-modals` | CEFR |
 | `informal-messages` | register | Chats and notes to friends, with informal openings, closings and abbreviations | `jy-u-and-titles` | CEFR; usage [I] |
 | `english-in-everyday-afrikaans` | register | The English words and switches common in everyday Afrikaans speech, recognised; the Afrikaans word taught where the AWS has one | `greetings-politeness` | Usage [I] |
+| `adverbs-and-adverb-order` | grammar | Adjectives used as adverbs with no ending; time before manner before place after the verb; ook, al, nog, graag and gou in the middle of the clause | `verb-second`, `frequent-adjective-forms` | DON [I] |
+| `quantity-words` | grammar | baie, min, 'n paar, 'n bietjie, genoeg, elke, alle, meer and minder; a measure noun followed directly by the noun, with no word for of; te plus adjective for too | `plurals`, `numbers-time` | DON [I] |
+| `moet-nie-and-hoef-nie` | grammar | moet for must and have to; moet nie for must not; hoef ... nie te ... nie for need not; nodig for necessity; the must-not and need-not split that English learners confuse | `modal-verbs`, `om-te-infinitive`, `double-negation` | DON [I] |
+| `independent-possessives` | grammar | myne, joune, syne, hare and ons s'n, julle s'n, hulle s'n standing alone; s'n after a name or noun; wie s'n for whose | `possessive-se` | DON [I]; AWS (s'n) [I] |
+| `confusable-verbs` | vocabulary | weet for facts and ken for people, places and skills; leer for both learn and teach; bring and neem; sit as the everyday verb for put, with lê and plaas | `common-verbs` | DON [I]; contrast notes |
 
 **Placement.** A2 is the word-order band: verb-final clauses, *om ... te*, the placement of
 the two *nie*'s and relative clauses with *wat*. `want-vs-omdat` teaches both and accepts *want*
 everywhere in speech, because natives prefer it [I]. `vir-before-people` is A2 for listening
-and accepted in production, never required *(judgement)*. `english-in-everyday-afrikaans` is a
+and accepted in production, never required *(judgement)*. `associative-plural` (*ma-hulle*) and `posture-verbs-en` (*sit en*) stay at B1 for production,
+but are pre-taught for recognition from A2 in the feed and in A2 listening, because they occur in
+A2 family talk and learner clips [I] *(judgement)*. `english-in-everyday-afrikaans` is a
 register concept: learners hear English words in nearly every real clip and must follow them
 without assuming every English word suits a formal text. `telling-what-you-did` is an
 Afrikaans-specific phrasing id for `cando.a2.speaking`.
@@ -252,8 +280,8 @@ Afrikaans-specific phrasing id for `cando.a2.speaking`.
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (36)**
-- Grammar (13): `passive`, `pronominal-adverbs`, `relatives-beyond-wat`, `reported-speech`, `unreal-conditions-sou`, `earlier-past`, `verb-clusters`, `associative-plural`, `time-and-reason-clauses`, `te-and-om-te-extended`, `indefinite-pronouns`, `negation-in-complex-sentences`, `van-in-writing`.
+**Concepts (39)**
+- Grammar (16): `passive`, `pronominal-adverbs`, `relatives-beyond-wat`, `reported-speech`, `unreal-conditions-sou`, `earlier-past`, `verb-clusters`, `associative-plural`, `time-and-reason-clauses`, `te-and-om-te-extended`, `indefinite-pronouns`, `negation-in-complex-sentences`, `van-in-writing`, `habitual-and-background-past`, `causative-laat`, `posture-verbs-en`.
 - Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `words-from-many-sources`.
 - Pronunciation (2): `connected-speech-reductions`, `intonation-patterns`.
 - Phrasing (12): `modal-particles`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -266,7 +294,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `relatives-beyond-wat` | grammar | wie after prepositions, wie se and wat se for whose, waarvan and waarmee | `relative-clauses-wat`, `pronominal-adverbs` | DON [I] |
 | `reported-speech` | grammar | dat- and of-clauses for reported statements and questions, with the tense of the original kept | `verb-final-clauses` | DON [I] |
 | `unreal-conditions-sou` | grammar | Unreal conditions, wishes and advice with was, sou and kon | `as-conditions`, `past-modals` | DON [I] |
-| `earlier-past` | grammar | had and het ... gehad in writing for an earlier past; speech uses the plain past with al or klaar | `perfect-past` | DON [I]; usage [I] |
+| `earlier-past` | grammar | The plain past with al or klaar as the default earlier past; het ... gehad as the marked form in speech and writing; had plus participle recognised as archaic | `perfect-past` | DON [I]; usage [I] |
 | `verb-clusters` | grammar | The order of several verbs at the end of a subordinate clause | `verb-final-clauses`, `modal-verbs` | DON [I] |
 | `associative-plural` | grammar | A name or kinship word plus -hulle for a person and their group, frequent in speech | `personal-pronouns` | DON [I]; usage [I] |
 | `time-and-reason-clauses` | grammar | toe for when in the past, terwyl, nadat, voordat, sodra, totdat, sodat and aangesien | `verb-final-clauses` | DON [I] |
@@ -279,7 +307,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `housing-vocab` | vocabulary | Renting, flats, deposits, utilities and neighbours | `home-vocab` | CEFR |
 | `everyday-admin-vocab` | vocabulary | Identity documents, banks, municipalities, forms and official letters | `everyday-vocab` | CEFR |
 | `false-friends` | vocabulary | Words that look like words in the learner's language but differ in meaning, keyed by native language | `everyday-vocab` | CEFR; contrast notes |
-| `words-from-many-sources` | vocabulary | Everyday words that came from Malay, Portuguese, Khoekhoe and Bantu languages, and what they say about the language's history | `everyday-vocab` | Ponelis 1993 [I]; WAT [I] |
+| `words-from-many-sources` | vocabulary | Everyday words that came from Malay, Portuguese, Khoekhoe and Bantu languages, and what they say about the language's history; recognition only | `everyday-vocab` | Ponelis 1993 [I]; WAT [I] |
 | `connected-speech-reductions` | pronunciation | Recognising dropped endings, merged words and reduced function words in natural speech; production not required | `weak-forms`, `nasal-vowels-before-s` | DON [I]; placement *(judgement)* |
 | `intonation-patterns` | pronunciation | Falling, continuing and echo-question melodies | `question-intonation` | DON [I] |
 | `modal-particles` | phrasing | mos, sommer, darem, nogal, maar, tog and ook: what each adds to a sentence | `verb-second` | DON [I]; usage [I] |
@@ -296,7 +324,10 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `informal-go-between` | phrasing | Relaying the main sense of what one person says to another | `relaying-the-main-point`, `jy-u-and-titles` | CEFR |
 | `formal-register` | register | Formal letters and emails: Geagte, u throughout, set closings, and official conventions | `jy-u-and-titles`, `polite-requests` | CEFR |
 | `spoken-and-written-afrikaans` | register | What speech does that writing avoids: want for omdat, vir before objects, ma-hulle, English words, dropped endings | `want-vs-omdat`, `vir-before-people` | DON [I]; usage [I] |
-| `varieties-introduction` | register | That Afrikaans is spoken across communities and regions, including Kaaps in Cape Town and the Afrikaans of the Northern Cape and Namibia; their common features recognised and accepted | `greetings-politeness` | Kaaps Woordeboek [V, secondary]; usage [I] |
+| `varieties-introduction` | register | That Afrikaans is spoken across communities and regions, including Kaaps in Cape Town and the Afrikaans of the Northern Cape and Namibia; their common features recognised and accepted; recognition only | `greetings-politeness` | Kaaps Woordeboek [V, secondary]; usage [I] |
+| `habitual-and-background-past` | grammar | The verb has no imperfect: past habits with adverbs such as gewoonlik and altyd plus het ge-, background with was besig om te, and the present used to narrate past events in stories | `perfect-past`, `in-progress-besig`, `was-and-past-modals` | DON [I] |
+| `causative-laat` | grammar | laat plus an infinitive at the end for letting someone do something and for having something done; laat weet for let someone know | `modal-verbs`, `verb-clusters` | DON [I] |
+| `posture-verbs-en` | grammar | sit, staan, lê and loop joined with en to a second verb for an ongoing action, and their past with het plus gesit en; very frequent in speech and narrative | `perfect-past`, `coordinating-conjunctions` | DON [I] |
 
 **Placement.** B1 adds the passive, pronominal adverbs, reported speech and unreal conditions
 with *sou*. `associative-plural` (*ma-hulle*) is B1 because it is everywhere in speech but needs
@@ -311,8 +342,8 @@ varieties.
 
 Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
-**Concepts (30)**
-- Grammar (9): `passive-with-modals`, `participles-as-adjectives`, `nominalisation`, `formal-subordinators`, `verb-first-conditions`, `old-past-forms`, `fronting-and-afterthoughts`, `negation-scope`, `hearsay-in-the-news`.
+**Concepts (32)**
+- Grammar (11): `passive-with-modals`, `participles-as-adjectives`, `nominalisation`, `formal-subordinators`, `verb-first-conditions`, `old-past-forms`, `fronting-and-afterthoughts`, `negation-scope`, `hearsay-in-the-news`, `past-counterfactuals`, `future-perfect-sal-het`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (2): `contrastive-focus-accent`, `compound-and-prefix-stress`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -334,7 +365,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `business-and-economy-vocab` | vocabulary | Companies, the jobs market, farming, finance and trade | `work-and-study-vocab` | CEFR |
 | `science-environment-vocab` | vocabulary | Drought, water, energy, load-shedding and health research in the news | `news-and-media-vocab` | CEFR; setting |
 | `arts-culture-vocab` | vocabulary | Literature, film, music, theatre and festivals | `leisure-sports-vocab` | CEFR |
-| `word-building` | vocabulary | Prefixes, suffixes and compounds to understand and form new words | `compound-nouns`, `diminutives` | AWS [I]; DON [I] |
+| `word-building` | vocabulary | Prefixes, suffixes (including the natural-gender person suffixes -es, -in and -ster) and compounds to understand and form new words | `compound-nouns`, `diminutives` | AWS [I]; DON [I] |
 | `contrastive-focus-accent` | pronunciation | Moving the main accent to contrast or correct | `word-stress` | DON [I] |
 | `compound-and-prefix-stress` | pronunciation | Stress in compounds and the pairs of verbs that differ by stress on the prefix | `word-stress`, `separable-verbs` | DON [I] |
 | `argument-connectors` | phrasing | Adding, contrasting, conceding and concluding in an argument | `formal-subordinators` | CEFR |
@@ -348,8 +379,10 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `structuring-an-argument` | phrasing | Introducing, developing and concluding a line of argument | `argument-connectors` | CEFR |
 | `verb-noun-collocations` | phrasing | Fixed verb and noun pairs of formal Afrikaans | `nominalisation` | CEFR |
 | `professional-writing-register` | register | Reports, minutes and work emails | `formal-register` | CEFR |
-| `colloquial-afrikaans` | register | Everyday colloquial words and phrases (lekker, jol, kuier, ja-nee, nou-nou and net-nou) and when they fit | `spoken-and-written-afrikaans` | Usage [I] |
+| `colloquial-afrikaans` | register | Everyday colloquial words and phrases (lekker, jol, kuier, ja-nee, nou-nou and net-nou) and when they fit, with youth and slang words recognised | `spoken-and-written-afrikaans` | Usage [I] |
 | `south-african-english-contact` | register | The words the two languages share and the norms of switching between them | `english-in-everyday-afrikaans` | Usage [I] |
+| `past-counterfactuals` | grammar | Unreal past conditions and regrets with sou plus ge- plus het and as ... het; kon and moes plus ge- plus het for could have and should have | `unreal-conditions-sou`, `earlier-past` | DON [I] |
+| `future-perfect-sal-het` | grammar | sal plus ge- plus het for will have done and for a confident guess about the past; mostly in careful speech and writing | `future-sal-and-gaan`, `perfect-past` | DON [I] |
 
 **Placement.** B2 is formal Afrikaans: more passives, participles before nouns, nominal style
 and formal subordinators. `old-past-forms` is recognition only *(judgement)*.
@@ -369,13 +402,13 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `literary-style-features` | grammar | Word order, old forms and diminutives used for style in literature and songs | `old-past-forms`, `nominalisation` | DON [I] |
+| `literary-style-features` | grammar | Word order, old forms and diminutives used for style in literature and songs; recognition only | `old-past-forms`, `nominalisation` | DON [I] |
 | `official-formulas` | grammar | The formulas of notices, contracts and official letters | `nominalisation` | DON [I] |
-| `ellipsis-in-speech` | grammar | Dropped subjects, verbs and the second nie in fast conversation, and how context fills them in | `connected-speech-reductions` | Usage [I] |
+| `ellipsis-in-speech` | grammar | Dropped subjects, verbs and the second nie in fast conversation, and how context fills them in; recognition only | `connected-speech-reductions` | Usage [I] |
 | `academic-lexicon` | vocabulary | The vocabulary of university and specialist texts | `word-building` | CEFR |
 | `proverbs-and-references` | vocabulary | Spreekwoorde, idioms and references to songs, books and history | `idioms` | CEFR |
 | `synonym-precision` | vocabulary | Choosing between near-synonyms of different register | `word-building` | CEFR |
-| `regional-lexis` | vocabulary | Words typical of Kaaps, the Northern Cape and Namibia, recognised | `varieties-introduction` | Kaaps Woordeboek [V, secondary]; usage [I] |
+| `regional-lexis` | vocabulary | Words typical of Kaaps, the Northern Cape and Namibia, recognised; recognition only | `varieties-introduction` | Kaaps Woordeboek [V, secondary]; usage [I] |
 | `expressive-intonation` | pronunciation | Intonation for surprise, irony, impatience and warmth | `contrastive-focus-accent` | DON [I] |
 | `regional-phonology-recognition` | pronunciation | Recognising the sound features of Kaaps, Swartland, Northern Cape and Namibian speech | `intonation-patterns` | DON [I]; usage [I] |
 | `debate-and-persuasion` | phrasing | Persuading, rebutting and holding the floor | `structuring-an-argument` | CEFR |
@@ -385,14 +418,14 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 | `steering-a-discussion` | phrasing | Guiding a group with open questions and summaries | `facilitating-a-discussion` | CEFR |
 | `storytelling-and-anecdote` | phrasing | Telling a story with timing and effect | `sequencing-a-story` | CEFR |
 | `synthesis-of-sources` | phrasing | Combining information from several sources | `relaying-detailed-arguments` | CEFR |
-| `wordplay-and-humour` | phrasing | Puns and the humour of Afrikaans comedy and cabaret | `idiomatic-fluency` | CEFR |
+| `wordplay-and-humour` | phrasing | Puns and the humour of Afrikaans comedy and cabaret; recognition only | `idiomatic-fluency` | CEFR |
 | `written-cohesion` | phrasing | Linking a long text so it reads smoothly | `argument-connectors` | CEFR |
 | `register-switching` | register | Moving between formal, neutral and colloquial Afrikaans in one exchange | `professional-writing-register`, `colloquial-afrikaans` | CEFR |
 | `online-tone-and-register` | register | Adapting tone and register in online writing | `informal-messages` | CEFR |
-| `strong-language-awareness` | register | Recognising rude, offensive and racist words and how strong they are, never taught for use | `colloquial-afrikaans` | CEFR; respect *(judgement)* |
+| `strong-language-awareness` | register | Recognising rude, offensive and racist words and how strong they are, never taught for use; recognition only | `colloquial-afrikaans` | CEFR; respect *(judgement)* |
 | `literary-and-journalistic-register` | register | The registers of literature and journalism | `nominalisation` | CEFR |
-| `kaaps-in-depth` | register | Kaaps as a variety with its own history, literature, music and dictionary; followed in songs, theatre and speech, and never treated as wrong | `varieties-introduction`, `regional-lexis` | Kaaps Woordeboek [V, secondary]; usage [I] |
-| `reading-dutch-with-afrikaans` | register | How far Afrikaans helps with written Dutch, and the differences that mislead | `literary-and-journalistic-register` | DON [I] |
+| `kaaps-in-depth` | register | Kaaps as a variety with its own history, literature, music and dictionary; followed in songs, theatre and speech, and never treated as wrong; recognition only | `varieties-introduction`, `regional-lexis` | Kaaps Woordeboek [V, secondary]; usage [I] |
+| `reading-dutch-with-afrikaans` | register | How far Afrikaans helps with written Dutch, and the differences that mislead; recognition only | `literary-and-journalistic-register` | DON [I] |
 
 **Placement.** C1 is the band for variation: `kaaps-in-depth`, `regional-lexis` and
 `regional-phonology-recognition`, plus the shared C1 phrasing and register ids.
@@ -414,13 +447,13 @@ Can-dos: `cando.c2.*` (`can-do.md` §1, C2).
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
-| `early-afrikaans-texts` | grammar | Reading older Afrikaans and Dutch-influenced texts with support, and knowing that early Afrikaans was also written in Arabic script | `literary-style-features` | Ponelis 1993 [I] |
+| `early-afrikaans-texts` | grammar | Reading older Afrikaans and Dutch-influenced texts with support, and knowing that early Afrikaans was also written in Arabic script; recognition only | `literary-style-features` | Ponelis 1993 [I] |
 | `stylistic-choice` | grammar | Choosing word order, voice and forms for style and emphasis | `fronting-and-afterthoughts`, `literary-style-features` | DON [I] |
 | `connotation-and-nuance` | vocabulary | Awareness of connotation across near-synonyms | `synonym-precision` | CEFR |
 | `rare-and-literary-lexicon` | vocabulary | Literary, archaic and specialist words | `academic-lexicon` | CEFR |
 | `prosody-for-precision` | pronunciation | Using prosody to make finer points of meaning clear | `expressive-intonation` | CEFR |
 | `regional-accents` | pronunciation | Following regional and community varieties at natural speed | `regional-phonology-recognition` | CEFR |
-| `allusion-and-wordplay` | phrasing | Understanding allusions to songs, literature and history | `wordplay-and-humour` | CEFR |
+| `allusion-and-wordplay` | phrasing | Understanding allusions to songs, literature and history; recognition only | `wordplay-and-humour` | CEFR |
 | `building-consensus` | phrasing | Guiding discussion towards agreement | `steering-a-discussion` | CEFR |
 | `explaining-how-a-text-works` | phrasing | Explaining slant, register and irony in a text | `synthesis-of-sources` | CEFR |
 | `fine-modification` | phrasing | Precise qualification of meaning | `hedging-and-nuance` | CEFR |
@@ -456,10 +489,10 @@ size: about 1,000, 2,000, 3,000, 5,000, 8,000+ and 12,000+ cumulative lemmas for
 - **English insertions** are tagged and kept out of the Afrikaans ranking; established loans
   with Afrikaans spelling are Afrikaans lemmas.
 
-**Frequency resources.** The source table, licences and build order are in
-`docs/languages/af.md` §2: transcribed speech first (pool captions, NCHLT and other South African
-speech corpora, the VivA corpus portal's spoken material), subtitles second, news and web text
-third, never the ranking source.
+**Frequency resources.** The source of record is `docs/curriculum/frequency/af.md`, which
+supersedes the brief's order: primary FrequencyWords 2018 (OpenSubtitles 2018, CC BY-SA 4.0),
+companion Afrikaans Wikipedia, with NCHLT and VivA as internal cross-checks only [V-doc:
+frequency/af.md]. Its "Targets and bands" section gives the bands each level owns.
 
 ---
 
@@ -468,16 +501,21 @@ third, never the ranking source.
 **Vowels.**
 - **Length and quality** (`vowels-and-length`): short and long vowels, the long open *ê* and *ô*,
   and *ee* and *oo* said as gliding sounds in the standard [I].
-- **Diphthongs** (`diphthongs`): *ei* and *y* are the same sound; *ui*, *eu*, *ou* and *oe*.
+- **Diphthongs** (`diphthongs`): *ei* and *y* are the same sound; *ui*, *eu* and *ou*. *oe* is a
+  single vowel /u/ (*boek*), not a diphthong [V, secondary: WP "Afrikaans phonology", via
+  `docs/curriculum/phonology/af.md`].
 - **Schwa** (`schwa-and-weak-n`): unstressed *e* and the article *'n*. English speakers say *'n* as
   "an"; the article is a schwa.
 - **Nasal vowels before s** (`nasal-vowels-before-s`): *n* drops and the vowel is nasalised in
   speech; both forms accepted.
 
 **Consonants.**
-- **g** (`g-sound`): a velar fricative; a uvular variant accepted. The main intelligibility issue
-  for English speakers, who say a hard *g* [I].
-- **r** (`r-sound`): trilled or tapped; the uvular Swartland *r* accepted, so French speakers'
+- **g** (`g-sound`): a voiceless uvular fricative [χ] for most speakers (velar [x] also accepted)
+  [V, secondary: WP "Afrikaans phonology", read 2026-12-09: "/χ/ is most often uvular"]. A plosive
+  [ɡ] only in loans and between *r* and schwa (*berge*); *ng* is [ŋ]. The main intelligibility
+  issue for English speakers, who say a hard *g* [I]. `docs/curriculum/phonology/af.md`
+  supersedes this summary.
+- **r** (`r-sound`): trilled or tapped; the uvular *r* (Swartland [I]) accepted, so French speakers'
   *r* is accepted too.
 - **v, w, j** (`letters-v-w-j`): spelling traps, not new sounds.
 - **Unaspirated p, t, k**: English speakers aspirate; feedback only.
@@ -489,13 +527,14 @@ third, never the ranking source.
 - **Intonation:** `question-intonation` (A1), `intonation-patterns` (B1),
   `contrastive-focus-accent` (B2), `expressive-intonation` (C1).
 
-**What can be scored automatically** *(judgement; verify with the speech provider)*:
-- reliably: fricative *g* vs plosive *g*, *'n* as schwa vs "an", vowel length in minimal pairs,
-  *ei*/*y* vs other diphthongs, word stress position, inserted vowels;
-- with care: trilled vs approximant *r* (score only intelligibility; uvular accepted), nasal
-  vowels before *s*;
-- not scored, feedback only: intonation, aspiration, regional and community features (accepted,
-  never marked wrong), connected-speech reductions.
+**What can be scored automatically** *(judgement; not measured; see
+`docs/curriculum/phonology/af.md`, Speech technology notes, which supersede this list)*:
+- by transcript matching: only errors that change the word, in true minimal pairs (for example
+  vowel length in *man* – *maan*, or a diacritic pair such as *se* – *sê*);
+- feedback only, never scored: word stress, schwa quality (*'n* as "an"), allophones such as [h]
+  or [ɡ] for [χ], trilled vs approximant *r* (uvular accepted), nasal vowels before *s*,
+  intonation, aspiration, inserted vowels, regional and community features (accepted, never
+  marked wrong), connected-speech reductions.
 Reference recordings are in standard Afrikaans; regional and Kaaps recordings are accepted
 alternatives, and C1 listening material, not targets.
 
@@ -591,6 +630,27 @@ In rough order of impact:
 8. **Vocabulary counting rules** (§3), especially diminutives.
 9. **What the speech provider can score** (§4).
 10. **Every example form** (all [I]) by a native reviewer.
+11. **Indefinite article with professions** (`jobs-vocab`, `introducing-yourself`): the notes now
+    teach *'n* plus the job as the default and accept both forms; check against Donaldson 1993
+    and corpus counts (review B's af.wikipedia counts favour the article) [I]. Files: notes.
+12. **Spelling of the colour purple** (`colors-vocab`, `false-friends`, `vowels-and-length`):
+    *pers* (af.wiktionary, read 2026-12-09 [V]) or *pêrs* (WP "Afrikaans phonology" after
+    Donaldson 1993). Check AWS 2017 or the WAT; until then *pers* is taught and the pair is out
+    of the phonology minimal pairs and scoring. Files: notes, phonology, frequency pinned list.
+13. **Uvular versus velar g** (`g-sound`): uvular [χ] is now the target and velar accepted,
+    following WP; confirm with Taalportaal's subpages and a native reviewer. Files: map §4,
+    phonology, notes.
+14. **Item types for word order** (notes header): tile ordering, picture match and similar items
+    are practice only until the tile and picture item types exist (brief §2.3); the counted proof
+    is a typed transform or translate. Owner to schedule the item types. Files: notes, app.
+15. **Recognition-only level-up count**: 13 counted concepts are recognition only (header); they
+    count for level-up only after the FE-21 exemption. Owner to grant or refuse it for
+    Afrikaans. Files: map.
+16. **Earlier past** (`earlier-past`): the plain perfect with *al*/*klaar* is the default and
+    *het ... gehad* the marked form; *had* plus participle archaic; verify in Donaldson 1993.
+17. **Diminutive after stressed -ng** (`diminutives`): WP states *-tjie* after stressed *-ng* with the
+    examples *ringetjie* and *dingetjie* [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; the note keeps
+    the written *-etjie* form of those examples; verify the rule wording in AWS 2017.
 
 ---
 
@@ -601,6 +661,7 @@ In rough order of impact:
   https://en.wikipedia.org/wiki/Afrikaanse_Woordelys_en_Spelre%C3%ABls and a *Lexikos* review
   (https://lexikos.journals.ac.za/pub/article/view/1419/873), found by search 8 December 2026.
   [V, secondary]
+- Wikipedia, "Afrikaans grammar", https://en.wikipedia.org/wiki/Afrikaans_grammar; "Afrikaans phonology", https://en.wikipedia.org/wiki/Afrikaans_phonology; "Arabic Afrikaans", https://en.wikipedia.org/wiki/Arabic_Afrikaans (all read 2026-12-09). [V, secondary]
 - Donaldson, B. C. (1993). *A Grammar of Afrikaans*. Mouton de Gruyter. [I]
 - Ponelis, F. (1993). *The Development of Afrikaans*. Rodopi. [I]
 - Biberauer, T. Work on Afrikaans negation (various papers). [I]
@@ -614,6 +675,89 @@ In rough order of impact:
   `docs/launch-languages.md` §3.4 (Dutch notes); `docs/curriculum/de.md` (shared Germanic
   structure); `docs/languages/af.md`.
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, checked on 9 December 2026. Every
+universal domain of STANDARD §3.3 is mapped; three (`g-case-system`, `g-mood-intro`,
+`g-mood-full`) are `n/a` because Afrikaans has no case and no mood inflection [I] (DON). No
+domain starts later than its latest level, so no row needs `late:`. All 103 shared ids of
+`can-do.md` §2 are in the map, so there are no `shared:` rows. Every other concept is named in a
+domain row or in a `specific` row. Eleven concepts were added in this pass where a domain or a
+well-known learner difficulty had no concept (header, "Changes, 2026-12-09"). Forms in the notes
+are labels and function words only, all [I] unless marked.
+
+```coverage
+g-nominal-classification | one-article-die | No grammatical gender and no noun classes: one article die for every noun [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; person nouns with natural-gender suffixes (-es, -in, -ster, in jobs-vocab and word-building) are lexical, not grammatical gender [I]
+g-determiners-definiteness | one-article-die | die for the definite article, 'n (a schwa) for the indefinite; no partitive [I]
+g-number | plurals, associative-plural | -e and -s plurals learnt per noun; the spoken associative plural -hulle at B1 [I]
+g-personal-reference | personal-pronouns, no-person-endings, associative-plural | Subject and object pronoun forms; no person endings on verbs, so the subject pronoun is not dropped in standard speech [I]
+g-present-nonpast | no-person-endings | One present form for every person and every verb [I]
+g-core-irregular-verbs | no-person-endings, was-and-past-modals, past-modals | Only wees (is, was), hê (het) and the modals are irregular [I]
+g-copula-existential | no-person-endings, daar-is, dit-and-daar | is for identity and description; daar is for existence; dit and daar as placeholders [I]
+g-possession | possessive-se, se-chains, independent-possessives, van-in-writing | se for 's, possessive words and s'n; het for have is in no-person-endings [I]
+g-negation-basic | double-negation, nie-placement | The double nie is A1 grammar, its placement A2 [I]
+g-questions-basic | questions | Verb-first yes/no questions and question words with the verb second [I]
+g-modification-basic | frequent-adjective-forms, adjective-endings, common-adjectives | Attributive -e and stem changes split across A1 (pairs) and A2 (rules); predicative adjectives stay bare [I]
+g-space-basic | basic-prepositions | Prepositions only; no case [I]
+g-modality-basic | modal-verbs | kan, moet, wil, mag and sal with the main verb at the end [I]
+g-future-near | future-sal-and-gaan | gaan for going to, sal for will, the present with a time word [I]
+g-past-core | perfect-past, was-and-past-modals, participle-types | One past for almost every verb: het plus ge- [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]
+g-past-aspect | habitual-and-background-past, in-progress-besig, posture-verbs-en | No past aspect in the verb; habit and background are marked with adverbs, besig om te and posture verbs with en (habitual-and-background-past added 2026-12-09) [I]
+g-future-simple | future-sal-and-gaan | sal is the future proper; it is taught with gaan at A1 [I]
+g-object-reference | object-and-reflexive-pronouns, vir-before-people | Object pronouns; the spoken vir before a person as object [I]
+g-reflexive-middle | object-and-reflexive-pronouns | Reflexive verbs with my, jou and hom [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09], -self for emphasis [I], and reciprocal mekaar [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]
+g-imperative | imperatives-and-moenie | Bare verb, moenie and kom ons [I]
+g-comparison | comparative-superlative | -er and -ste, meer and mees [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09], as and so ... soos [I]
+g-adverbs | adverbs-and-adverb-order | Adjectives as adverbs with no ending; time, manner, place order (added 2026-12-09) [I]
+g-time-relations | time-expressions, in-progress-besig | al and vir for durations, gelede for ago, besig om te for in progress [I]
+g-deixis | demonstratives | hierdie, daardie and dié (added 2026-12-09) [I]
+g-quantity | quantity-words | Quantifiers and measure nouns with no word for of (added 2026-12-09) [I]
+g-relative-basic | relative-clauses-wat | wat for every noun, with the verb at the end [I]
+g-necessity-obligation | moet-nie-and-hoef-nie, modal-verbs | moet, moet nie and hoef ... nie te ... nie (added 2026-12-09) [I]
+g-word-order-clauses | verb-second, coordinating-conjunctions, verb-final-clauses, want-vs-omdat, separable-verbs, verb-clusters, time-and-reason-clauses, fronting-and-afterthoughts | V2 in main clauses, verb-final in subordinate clauses, as in Dutch (LL §3.4) [V-doc]
+g-case-system | n/a | No case on nouns or adjectives [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; pronoun subject and object forms are in g-personal-reference (personal-pronouns) [I]
+g-conditional-hypothesis | as-conditions, unreal-conditions-sou | as for real conditions; was, sou and kon for unreal ones [I]
+g-mood-intro | n/a | No mood inflection; wishes and irrealis use sou, was, kon, optative mag and as ... maar, taught in unreal-conditions-sou (g-conditional-hypothesis) [I]
+g-anteriority-past | earlier-past | No true pluperfect: the plain past with al or klaar is the default [V, secondary: WP "Afrikaans grammar"]; het ... gehad as the marked form; had plus participle archaic, recognition only [I]
+g-pronoun-system-extended | independent-possessives, demonstratives, pronominal-adverbs, indefinite-pronouns, questions | myne and s'n, dié, daar- and waar- compounds, wat and wie [I]
+g-relative-extended | relatives-beyond-wat | wie after prepositions, wie se, waarvan and waarmee [I]
+g-nonfinite-basic | om-te-infinitive, te-and-om-te-extended | om ... te and te after begin, probeer and hoef [I]
+g-reported-speech-basic | reported-speech | dat- and of-clauses [I]
+g-negation-extended | negation-in-complex-sentences, indefinite-pronouns, negation-scope | The final nie across clauses and with negative words; scope at B2 [I]
+g-passive | passive, passive-with-modals | word plus ge- and is plus ge- [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]
+g-counterfactual-past | past-counterfactuals | sou ... het and as ... het (added 2026-12-09) [I]
+g-mood-full | n/a | No mood category in Afrikaans (see g-mood-intro); the unreal past is in g-counterfactual-past (past-counterfactuals) [I]
+g-reported-speech-full | reported-speech, hearsay-in-the-news | Reported questions with of; no tense shift; the hearsay words of the news [I]
+g-future-anteriority | future-perfect-sal-het | sal plus ge- plus het (added 2026-12-09) [I]
+g-causative | causative-laat | laat plus infinitive (added 2026-12-09) [I]
+g-information-structure | fronting-and-afterthoughts, contrastive-focus-accent, stylistic-choice | Topic and contrast in first position, afterthoughts after the verb cluster, accent for focus [I]
+g-nonfinite-advanced | participles-as-adjectives | Participles before nouns in -de, -te and -ende [I]
+g-indefinites | indefinite-pronouns | iemand, niks, almal, elkeen, enige [I]
+g-literary-forms | old-past-forms, literary-style-features, early-afrikaans-texts | The few old simple-past forms and older texts, recognition only [I]
+g-sequence-of-tenses | reported-speech | No obligatory tense shift: reported clauses keep the tense of the original, taught in reported-speech [I]
+g-formal-syntax | verb-first-conditions, formal-subordinators, official-formulas | Verb-first conditions, indien and mits, official formulas [I]
+g-aspectual-periphrases | in-progress-besig, posture-verbs-en | besig om te, aan die plus infinitive, and sit en, staan en, lê en (posture-verbs-en added 2026-12-09) [I]
+g-nominal-style | nominalisation | -ing, -heid, -skap and infinitive nouns [I]
+p-segmental-inventory | g-sound, r-sound, vowels-and-length, diphthongs, schwa-and-weak-n, final-devoicing, nasal-vowels-before-s | Fricative g, rolled r, long vowels, diphthongs, schwa [I]
+p-sound-spelling | letters-v-w-j, vowels-and-length, diphthongs | AWS spelling: doubled vowels, v, w, j, ei and y [I]
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet with diacritics; no script track [V-doc, docs/languages/af.md §2.3]
+p-prosody-word | word-stress, compound-and-prefix-stress | Stress only; no lexical tone or pitch accent [I]
+p-intonation | question-intonation, intonation-patterns, contrastive-focus-accent, expressive-intonation | Intonation marks yes/no and statement-form questions [I]
+p-connected-speech | weak-forms, connected-speech-reductions | Weak forms at A2; reductions recognised at B1 [I]
+p-varieties | regional-phonology-recognition, regional-accents | Kaaps, Swartland, Northern Cape and Namibian speech [V-doc, map header]
+r-address-system | jy-u-and-titles | jy and u, and oom and tannie in the third person [I]
+r-spoken-vs-written | spoken-and-written-afrikaans, want-vs-omdat, van-in-writing | Spoken patterns taught, not only written ones [I]
+r-register-levels | formal-register, colloquial-afrikaans, register-switching | Formal, neutral and colloquial [I]
+r-informal-and-youth | colloquial-afrikaans, strong-language-awareness | Colloquial words and youth and slang words recognised; strong language recognised only [I]. Kaaps is a variety, never slang, and is in v-variety-and-borrowing
+v-variety-and-borrowing | words-from-many-sources, english-in-everyday-afrikaans, varieties-introduction, south-african-english-contact, regional-lexis, kaaps-in-depth | Malay, Portuguese, Khoekhoe and Bantu words; English contact; regional lexis [I]
+v-confusable-verbs | confusable-verbs | weet and ken, leer, bring and neem, sit for put (added 2026-12-09) [I]
+v-institutional-lexicon | everyday-admin-vocab, official-formulas, society-politics-vocab | Forms, municipalities, official letters [I]
+specific | diminutives, compound-nouns | Productive diminutives everywhere in speech, and compounds written as one word (AWS) [I]
+specific | modal-particles, ellipsis-in-speech | Attitude particles (mos, sommer, darem) and ellipsis in fast speech, including the dropped second nie [I]
+specific | telling-what-you-did | Afrikaans-specific phrasing id for cando.a2.speaking (a series of past events with het ge- and toe) [I]
+specific | reading-dutch-with-afrikaans | Reading written Dutch from Afrikaans, and the differences that mislead [I]
+```
+
 ---
 
 ## Implementation list
@@ -624,7 +768,7 @@ level, prerequisites, can-do ids, description). Validated with
 code (`lingala-pilot.md` §2.1); it is not appended to the French `ConceptTaxonomy.swift`.
 
 
-### A1 (51 concepts)
+### A1 (52 concepts)
 
 ```concepts
 one-article-die | One article: die and 'n | grammar | A1 | - | cando.a1.grammar, cando.a1.reading | die for every noun, singular and plural; 'n (said as a schwa) for a; no grammatical gender
@@ -635,15 +779,15 @@ questions | Questions | grammar | A1 | verb-second | cando.a1.interaction, cando
 double-negation | Double negation: nie ... nie | grammar | A1 | verb-second | cando.a1.grammar, cando.a1.interaction | A negative sentence ends with a second nie; one nie when the first already falls at the end; geen, niks, niemand and nooit take the final nie too
 plurals | Plurals | grammar | A1 | one-article-die | cando.a1.grammar, cando.a1.vocabulary | -e and -s plurals, -ers, and vowel or consonant changes, learnt with each noun
 diminutives | Diminutives | grammar | A1 | one-article-die | cando.a1.vocabulary, cando.a1.speaking | -tjie, -ie, -jie, -pie, -kie and -etjie for small, friendly or polite things; very frequent in speech and in fixed words
-perfect-past | The past: het ge- | grammar | A1 | no-person-endings | cando.a1.speaking, cando.a1.online | Almost every verb makes its past with het plus ge- plus the verb, so there is one past form to learn
-was-and-past-modals | was and the past modals | grammar | A1 | perfect-past | cando.a1.speaking, cando.a1.writing | was for to be in the past; kon and wou recognised; the rest of the old simple past has gone from speech
+perfect-past | The past: het ge- | grammar | A1 | no-person-endings, verb-second | cando.a1.speaking, cando.a1.online | Almost every verb makes its past with het plus ge- plus the verb, so there is one past form to learn
+was-and-past-modals | was and the past modals | grammar | A1 | perfect-past | cando.a1.speaking, cando.a1.writing | was for to be in the past; kon and wou recognition only at A1 (produced at A2); the rest of the old simple past has gone from speech
 modal-verbs | Modal verbs and the verb at the end | grammar | A1 | verb-second | cando.a1.grammar, cando.a1.interaction | kan, moet, wil, mag and sal in second place with the main verb at the end of the clause
 future-sal-and-gaan | Future: sal and gaan | grammar | A1 | modal-verbs | cando.a1.speaking, cando.a1.grammar | sal for will, gaan for going to, and the present with a time word for plans
 possessive-se | Possession: se and my, jou, sy | grammar | A1 | personal-pronouns | cando.a1.grammar, cando.a1.speaking | Possessive words before the noun, and se after a name or noun for 's
 separable-verbs | Separable verbs | grammar | A1 | verb-second | cando.a1.grammar, cando.a1.speaking | Stressed particles (op, af, aan, uit, terug) go to the end of a main clause
 imperatives-and-moenie | Instructions, moenie and kom ons | grammar | A1 | no-person-endings | cando.a1.listening, cando.a1.interaction | The bare verb as an instruction, asseblief, moenie for don't, and kom ons for let's
-basic-prepositions | Basic prepositions | grammar | A1 | one-article-die | cando.a1.grammar, cando.a1.mediation | in, op, by, na, van, met, uit, vir and aan; na for going to places, vir for for and to with people
-daar-is | daar is | grammar | A1 | verb-second | cando.a1.speaking, cando.a1.reading | daar is and the spoken daar's for there is and there are
+basic-prepositions | Basic prepositions | grammar | A1 | one-article-die | cando.a1.grammar, cando.a1.mediation | in, op, by, na, van, met, uit, vir and aan; na for going to places, with na ... toe and a bare place noun plus toe; vir for for and to with people
+daar-is | daar is | grammar | A1 | verb-second | cando.a1.speaking, cando.a1.reading | daar is and the spoken daar's for there is and there are; dis and pronoun plus 's recognised
 coordinating-conjunctions | en, maar, of, want | grammar | A1 | verb-second | cando.a1.writing | en, maar, of and want join main clauses and keep the word order
 compound-nouns | Compound nouns | grammar | A1 | one-article-die | cando.a1.reading, cando.a1.vocabulary | Reading compounds from the right; written as one word as the AWS requires
 frequent-adjective-forms | Adjectives before nouns: the frequent ones | grammar | A1 | one-article-die | cando.a1.grammar, cando.a1.writing | Some adjectives add -e or change before a noun while many stay the same; the frequent ones learnt as pairs
@@ -658,13 +802,13 @@ clothing-vocab | Clothes | vocabulary | A1 | - | cando.a1.vocabulary | Everyday 
 weather-vocab | Weather | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.online | Weather words, dit with weather verbs, and southern-hemisphere seasons
 places-town-vocab | Places in town | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.reading | Shops, services and places as named on signs
 directions-vocab | Directions | vocabulary | A1 | imperatives-and-moenie, basic-prepositions | cando.a1.listening, cando.a1.vocabulary | Left, right, straight on, robot for traffic light, inside instructions
-jobs-vocab | Jobs | vocabulary | A1 | - | cando.a1.speaking, cando.a1.vocabulary | Common jobs
+jobs-vocab | Jobs | vocabulary | A1 | - | cando.a1.speaking, cando.a1.vocabulary | Common jobs, with 'n (or without, both accepted) after is; natural-gender job nouns recognised
 days-months-seasons | Days, months and seasons | vocabulary | A1 | numbers-time | cando.a1.vocabulary, cando.a1.writing | Days, months and seasons, with op and in
 common-adjectives | Common adjectives | vocabulary | A1 | frequent-adjective-forms | cando.a1.vocabulary, cando.a1.speaking | Frequent describing words and their opposites, after is and before nouns
 common-verbs | Common verbs | vocabulary | A1 | no-person-endings | cando.a1.vocabulary | The most frequent verbs, with separable ones marked
-g-sound | The g sound | pronunciation | A1 | - | cando.a1.phonology, cando.a1.reading | g and ch as a rough fricative in the back of the mouth (a uvular variant accepted); a k sound only in a few loans and in -ng
+g-sound | The g sound | pronunciation | A1 | - | cando.a1.phonology, cando.a1.reading | g and ch as a voiceless fricative at the back of the mouth (uvular, velar accepted); a plosive g only in loans and between r and schwa (berge); ng is a single nasal sound
 r-sound | The rolled r | pronunciation | A1 | - | cando.a1.phonology | A trilled or tapped r; the uvular r of the Swartland is accepted
-vowels-and-length | Vowels and length | pronunciation | A1 | - | cando.a1.phonology, cando.a1.reading | Short and long vowels, doubled letters for long vowels in open syllables, and the long open ê and ô
+vowels-and-length | Vowels and length | pronunciation | A1 | - | cando.a1.phonology, cando.a1.reading | Short and long vowels, doubled vowel letters for long vowels in closed syllables (single in open syllables), and the long open ê and ô
 diphthongs | Diphthongs | pronunciation | A1 | vowels-and-length | cando.a1.phonology, cando.a1.listening | ei and y (the same sound), ui, eu, ou, and the long vowels ee and oo said as gliding sounds in the standard
 letters-v-w-j | v, w and j | pronunciation | A1 | - | cando.a1.phonology, cando.a1.reading | v as f in native words, w as v (w after a consonant), j as y
 schwa-and-weak-n | Schwa and 'n | pronunciation | A1 | - | cando.a1.phonology, cando.a1.listening | Unstressed e as schwa, and 'n said as a schwa, not as n
@@ -676,11 +820,12 @@ likes-and-dislikes | Likes and dislikes | phrasing | A1 | double-negation | cand
 everyday-transactions | Shops, cafés and the braai | phrasing | A1 | numbers-time, modal-verbs | cando.a1.interaction, cando.a1.listening | Ordering, asking prices, buying and paying, with kan ek kry and asseblief
 simple-online-posts | Simple posts and online forms | phrasing | A1 | introducing-yourself, likes-and-dislikes, perfect-past | cando.a1.online, cando.a1.writing | Short posts about what you did or liked, reacting to posts, and form fields
 relaying-simple-information | Passing on simple information | phrasing | A1 | numbers-time, basic-prepositions | cando.a1.mediation, cando.a1.reading | Passing on a name, number, price, time or place from a sign, notice or person
-greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction, cando.a1.listening | Greetings by time of day and formality, hoe gaan dit, dankie, baie dankie, plesier, jammer and totsiens
+greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction, cando.a1.listening | Greetings by time of day and formality, hoe gaan dit, dankie, baie dankie, plesier, jammer and totsiens; asking for repetition and slower speech (ekskuus, stadiger, ek verstaan nie)
 jy-u-and-titles | jy, u, and oom and tannie | register | A1 | personal-pronouns | cando.a1.interaction, cando.a1.writing | jy as the everyday you; u for formal and official use; older people addressed with oom or tannie, often in the third person instead of you
+demonstratives | This and that: hierdie, daardie, dié | grammar | A1 | one-article-die | cando.a1.grammar, cando.a1.interaction | hierdie for this and daardie for that before every noun, singular and plural; stressed dié (written with the accent) for this or that one; hier and daar for place
 ```
 
-### A2 (36 concepts)
+### A2 (41 concepts)
 
 ```concepts
 verb-final-clauses | Verb at the end after dat, omdat, as | grammar | A2 | verb-second, coordinating-conjunctions | cando.a2.grammar, cando.a2.writing | dat, omdat, as, wanneer and of send the finite verb to the end; a fronted subordinate clause takes the first place
@@ -689,9 +834,9 @@ om-te-infinitive | om ... te | grammar | A2 | modal-verbs | cando.a2.grammar, ca
 participle-types | Past forms with prefixes | grammar | A2 | perfect-past, separable-verbs | cando.a2.grammar | ge- inside separable verbs; no ge- after be-, ver-, ont-, her-, er- and ge-; the few old participles kept as adjectives
 adjective-endings | Adjective endings before nouns | grammar | A2 | frequent-adjective-forms | cando.a2.grammar, cando.a2.writing | The main patterns for -e before a noun by syllables, stem ending and meaning; adjectives after is stay bare
 comparative-superlative | Comparing | grammar | A2 | adjective-endings | cando.a2.grammar, cando.a2.speaking | -er and -ste, meer and mees, the irregulars, as for than, and so ... soos
-object-and-reflexive-pronouns | Object and reflexive pronouns | grammar | A2 | personal-pronouns | cando.a2.grammar | Object pronouns after verbs and prepositions, reflexive verbs with my, jou and hom, and -self for emphasis
-vir-before-people | vir before people as objects | grammar | A2 | object-and-reflexive-pronouns | cando.a2.listening, cando.a2.speaking | The spoken vir before a person as object, optional and frequent in speech
-past-modals | kon, moes, wou, sou | grammar | A2 | was-and-past-modals | cando.a2.grammar, cando.a2.speaking | The past forms of the modals for could, had to, wanted to and would
+object-and-reflexive-pronouns | Object and reflexive pronouns | grammar | A2 | personal-pronouns | cando.a2.grammar | Object pronouns after verbs and prepositions, reflexive verbs with my, jou and hom, -self for emphasis, and reciprocal mekaar
+vir-before-people | vir before people as objects | grammar | A2 | object-and-reflexive-pronouns | cando.a2.listening, cando.a2.speaking | The spoken vir before a person as object, optional and frequent in speech; recognition only
+past-modals | kon, moes, wou, sou | grammar | A2 | was-and-past-modals | cando.a2.grammar, cando.a2.speaking | The past forms of the modals for could, had to, wanted to and would: kon and wou produced, moes and sou new
 relative-clauses-wat | Relative clauses with wat | grammar | A2 | verb-final-clauses | cando.a2.grammar, cando.a2.writing | wat for who, which and that after every noun, with the verb at the end
 nie-placement | Where the two nie's go | grammar | A2 | double-negation, verb-final-clauses | cando.a2.grammar | The first nie after the verb or before what is negated, the second at the end, and one nie in short answers
 time-expressions | Time expressions | grammar | A2 | basic-prepositions | cando.a2.grammar, cando.a2.interaction | om for clock times, op for days, in for months, vir and al for durations, gelede for ago
@@ -719,9 +864,14 @@ telling-what-you-did | Telling what you did | phrasing | A2 | participle-types, 
 polite-requests | Polite requests | register | A2 | jy-u-and-titles, past-modals | cando.a2.interaction, cando.a2.writing | asseblief, sal jy, kan ek, wil jy and sou jy for softer requests
 informal-messages | Informal messages | register | A2 | jy-u-and-titles | cando.a2.online, cando.a2.writing | Chats and notes to friends, with informal openings, closings and abbreviations
 english-in-everyday-afrikaans | English in everyday Afrikaans | register | A2 | greetings-politeness | cando.a2.listening, cando.a2.online | The English words and switches common in everyday Afrikaans speech, recognised; the Afrikaans word taught where the AWS has one
+adverbs-and-adverb-order | Adverbs and their order | grammar | A2 | verb-second, frequent-adjective-forms | cando.a2.grammar, cando.a2.writing | Adjectives used as adverbs with no ending; time before manner before place after the verb; ook, al, nog, graag and gou in the middle of the clause
+quantity-words | How much and how many | grammar | A2 | plurals, numbers-time | cando.a2.grammar, cando.a2.interaction | baie, min, 'n paar, 'n bietjie, genoeg, elke, alle, meer and minder; a measure noun followed directly by the noun, with no word for of; te plus adjective for too
+moet-nie-and-hoef-nie | Must not and need not | grammar | A2 | modal-verbs, om-te-infinitive, double-negation | cando.a2.grammar, cando.a2.interaction | moet for must and have to; moet nie for must not; hoef ... nie te ... nie for need not; nodig for necessity; the must-not and need-not split that English learners confuse
+independent-possessives | Mine, yours and s'n | grammar | A2 | possessive-se | cando.a2.grammar, cando.a2.speaking | myne, joune, syne, hare and ons s'n, julle s'n, hulle s'n standing alone; s'n after a name or noun; wie s'n for whose
+confusable-verbs | Verbs learners confuse | vocabulary | A2 | common-verbs | cando.a2.vocabulary, cando.a2.grammar | weet for facts and ken for people, places and skills; leer for both learn and teach; bring and neem; sit as the everyday verb for put, with lê and plaas
 ```
 
-### B1 (36 concepts)
+### B1 (39 concepts)
 
 ```concepts
 passive | The passive | grammar | B1 | participle-types | cando.b1.grammar, cando.b1.reading | word plus ge- for the present passive, is plus ge- for the past, deur for the doer
@@ -729,7 +879,7 @@ pronominal-adverbs | daarmee, waarvan and split forms | grammar | B1 | relative-
 relatives-beyond-wat | Relatives beyond wat | grammar | B1 | relative-clauses-wat, pronominal-adverbs | cando.b1.writing, cando.b1.grammar | wie after prepositions, wie se and wat se for whose, waarvan and waarmee
 reported-speech | Reported speech | grammar | B1 | verb-final-clauses | cando.b1.mediation, cando.b1.grammar | dat- and of-clauses for reported statements and questions, with the tense of the original kept
 unreal-conditions-sou | Unreal conditions with sou | grammar | B1 | as-conditions, past-modals | cando.b1.grammar, cando.b1.speaking | Unreal conditions, wishes and advice with was, sou and kon
-earlier-past | Earlier past | grammar | B1 | perfect-past | cando.b1.writing, cando.b1.reading | had and het ... gehad in writing for an earlier past; speech uses the plain past with al or klaar
+earlier-past | Earlier past | grammar | B1 | perfect-past | cando.b1.writing, cando.b1.reading | The plain past with al or klaar as the default earlier past; het ... gehad as the marked form in speech and writing; had plus participle recognised as archaic
 verb-clusters | Verb clusters at the end | grammar | B1 | verb-final-clauses, modal-verbs | cando.b1.grammar, cando.b1.writing | The order of several verbs at the end of a subordinate clause
 associative-plural | ma-hulle: and the others | grammar | B1 | personal-pronouns | cando.b1.listening, cando.b1.speaking | A name or kinship word plus -hulle for a person and their group, frequent in speech
 time-and-reason-clauses | Time and reason clauses | grammar | B1 | verb-final-clauses | cando.b1.writing, cando.b1.speaking | toe for when in the past, terwyl, nadat, voordat, sodra, totdat, sodat and aangesien
@@ -742,7 +892,7 @@ technology-internet-vocab | Technology and the internet | vocabulary | B1 | ever
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, flats, deposits, utilities and neighbours
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | Identity documents, banks, municipalities, forms and official letters
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that look like words in the learner's language but differ in meaning, keyed by native language
-words-from-many-sources | Words from Malay, Portuguese and Khoekhoe | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | Everyday words that came from Malay, Portuguese, Khoekhoe and Bantu languages, and what they say about the language's history
+words-from-many-sources | Words from Malay, Portuguese and Khoekhoe | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | Everyday words that came from Malay, Portuguese, Khoekhoe and Bantu languages, and what they say about the language's history; recognition only
 connected-speech-reductions | Reductions in fast speech | pronunciation | B1 | weak-forms, nasal-vowels-before-s | cando.b1.phonology, cando.b1.listening | Recognising dropped endings, merged words and reduced function words in natural speech; production not required
 intonation-patterns | Intonation patterns | pronunciation | B1 | question-intonation | cando.b1.phonology, cando.b1.listening | Falling, continuing and echo-question melodies
 modal-particles | Attitude words: mos, sommer, darem | phrasing | B1 | verb-second | cando.b1.interaction, cando.b1.listening | mos, sommer, darem, nogal, maar, tog and ook: what each adds to a sentence
@@ -759,10 +909,13 @@ checking-understanding | Checking understanding | phrasing | B1 | questions | ca
 informal-go-between | Informal go-between | phrasing | B1 | relaying-the-main-point, jy-u-and-titles | cando.b1.mediation | Relaying the main sense of what one person says to another
 formal-register | Formal register | register | B1 | jy-u-and-titles, polite-requests | cando.b1.writing, cando.b1.interaction | Formal letters and emails: Geagte, u throughout, set closings, and official conventions
 spoken-and-written-afrikaans | Spoken and written Afrikaans | register | B1 | want-vs-omdat, vir-before-people | cando.b1.listening, cando.b1.writing | What speech does that writing avoids: want for omdat, vir before objects, ma-hulle, English words, dropped endings
-varieties-introduction | Afrikaans across communities | register | B1 | greetings-politeness | cando.b1.listening | That Afrikaans is spoken across communities and regions, including Kaaps in Cape Town and the Afrikaans of the Northern Cape and Namibia; their common features recognised and accepted
+varieties-introduction | Afrikaans across communities | register | B1 | greetings-politeness | cando.b1.listening | That Afrikaans is spoken across communities and regions, including Kaaps in Cape Town and the Afrikaans of the Northern Cape and Namibia; their common features recognised and accepted; recognition only
+habitual-and-background-past | Habits and background in the past | grammar | B1 | perfect-past, in-progress-besig, was-and-past-modals | cando.b1.speaking, cando.b1.grammar | The verb has no imperfect: past habits with adverbs such as gewoonlik and altyd plus het ge-, background with was besig om te, and the present used to narrate past events in stories
+causative-laat | laat: let and have done | grammar | B1 | modal-verbs, verb-clusters | cando.b1.grammar, cando.b1.interaction | laat plus an infinitive at the end for letting someone do something and for having something done; laat weet for let someone know
+posture-verbs-en | sit en, staan en, lê en | grammar | B1 | perfect-past, coordinating-conjunctions | cando.b1.listening, cando.b1.grammar | sit, staan, lê and loop joined with en to a second verb for an ongoing action, and their past with het plus gesit en; very frequent in speech and narrative
 ```
 
-### B2 (30 concepts)
+### B2 (32 concepts)
 
 ```concepts
 passive-with-modals | More passives | grammar | B2 | passive | cando.b2.grammar, cando.b2.reading | Passives with modals and sal, and the state reading of is plus ge-
@@ -779,7 +932,7 @@ society-politics-vocab | Society and politics | vocabulary | B2 | news-and-media
 business-and-economy-vocab | Business and economy | vocabulary | B2 | work-and-study-vocab | cando.b2.vocabulary | Companies, the jobs market, farming, finance and trade
 science-environment-vocab | Science and environment | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary | Drought, water, energy, load-shedding and health research in the news
 arts-culture-vocab | Arts and culture | vocabulary | B2 | leisure-sports-vocab | cando.b2.vocabulary | Literature, film, music, theatre and festivals
-word-building | Word building | vocabulary | B2 | compound-nouns, diminutives | cando.b2.vocabulary | Prefixes, suffixes and compounds to understand and form new words
+word-building | Word building | vocabulary | B2 | compound-nouns, diminutives | cando.b2.vocabulary | Prefixes, suffixes (including the natural-gender person suffixes -es, -in and -ster) and compounds to understand and form new words
 contrastive-focus-accent | Contrastive focus | pronunciation | B2 | word-stress | cando.b2.phonology | Moving the main accent to contrast or correct
 compound-and-prefix-stress | Stress in compounds and prefixed verbs | pronunciation | B2 | word-stress, separable-verbs | cando.b2.phonology | Stress in compounds and the pairs of verbs that differ by stress on the prefix
 argument-connectors | Argument connectors | phrasing | B2 | formal-subordinators | cando.b2.writing, cando.b2.speaking | Adding, contrasting, conceding and concluding in an argument
@@ -793,20 +946,22 @@ relaying-detailed-arguments | Relaying detailed arguments | phrasing | B2 | summ
 structuring-an-argument | Structuring an argument | phrasing | B2 | argument-connectors | cando.b2.writing, cando.b2.speaking | Introducing, developing and concluding a line of argument
 verb-noun-collocations | Verb–noun collocations | phrasing | B2 | nominalisation | cando.b2.vocabulary, cando.b2.writing | Fixed verb and noun pairs of formal Afrikaans
 professional-writing-register | Professional writing | register | B2 | formal-register | cando.b2.writing | Reports, minutes and work emails
-colloquial-afrikaans | Colloquial Afrikaans | register | B2 | spoken-and-written-afrikaans | cando.b2.listening, cando.b2.interaction | Everyday colloquial words and phrases (lekker, jol, kuier, ja-nee, nou-nou and net-nou) and when they fit
+colloquial-afrikaans | Colloquial Afrikaans | register | B2 | spoken-and-written-afrikaans | cando.b2.listening, cando.b2.interaction | Everyday colloquial words and phrases (lekker, jol, kuier, ja-nee, nou-nou and net-nou) and when they fit, with youth and slang words recognised
 south-african-english-contact | Afrikaans and South African English | register | B2 | english-in-everyday-afrikaans | cando.b2.listening | The words the two languages share and the norms of switching between them
+past-counterfactuals | Unreal past: sou ... het | grammar | B2 | unreal-conditions-sou, earlier-past | cando.b2.grammar, cando.b2.speaking | Unreal past conditions and regrets with sou plus ge- plus het and as ... het; kon and moes plus ge- plus het for could have and should have
+future-perfect-sal-het | Will have done: sal ... het | grammar | B2 | future-sal-and-gaan, perfect-past | cando.b2.grammar, cando.b2.writing | sal plus ge- plus het for will have done and for a confident guess about the past; mostly in careful speech and writing
 ```
 
 ### C1 (24 concepts)
 
 ```concepts
-literary-style-features | Literary style | grammar | C1 | old-past-forms, nominalisation | cando.c1.reading, cando.c1.grammar | Word order, old forms and diminutives used for style in literature and songs
+literary-style-features | Literary style | grammar | C1 | old-past-forms, nominalisation | cando.c1.reading, cando.c1.grammar | Word order, old forms and diminutives used for style in literature and songs; recognition only
 official-formulas | Official and legal formulas | grammar | C1 | nominalisation | cando.c1.reading, cando.c1.writing | The formulas of notices, contracts and official letters
-ellipsis-in-speech | What fast speech leaves out | grammar | C1 | connected-speech-reductions | cando.c1.listening, cando.c1.interaction | Dropped subjects, verbs and the second nie in fast conversation, and how context fills them in
+ellipsis-in-speech | What fast speech leaves out | grammar | C1 | connected-speech-reductions | cando.c1.listening, cando.c1.interaction | Dropped subjects, verbs and the second nie in fast conversation, and how context fills them in; recognition only
 academic-lexicon | Academic vocabulary | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.reading | The vocabulary of university and specialist texts
 proverbs-and-references | Proverbs and references | vocabulary | C1 | idioms | cando.c1.vocabulary, cando.c1.listening | Spreekwoorde, idioms and references to songs, books and history
 synonym-precision | Synonym precision | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.writing | Choosing between near-synonyms of different register
-regional-lexis | Regional words | vocabulary | C1 | varieties-introduction | cando.c1.vocabulary, cando.c1.listening | Words typical of Kaaps, the Northern Cape and Namibia, recognised
+regional-lexis | Regional words | vocabulary | C1 | varieties-introduction | cando.c1.vocabulary, cando.c1.listening | Words typical of Kaaps, the Northern Cape and Namibia, recognised; recognition only
 expressive-intonation | Expressive intonation | pronunciation | C1 | contrastive-focus-accent | cando.c1.phonology, cando.c1.speaking | Intonation for surprise, irony, impatience and warmth
 regional-phonology-recognition | Hearing regional Afrikaans | pronunciation | C1 | intonation-patterns | cando.c1.phonology, cando.c1.listening | Recognising the sound features of Kaaps, Swartland, Northern Cape and Namibian speech
 debate-and-persuasion | Debate and persuasion | phrasing | C1 | structuring-an-argument | cando.c1.speaking, cando.c1.interaction | Persuading, rebutting and holding the floor
@@ -816,26 +971,26 @@ irony-and-understatement | Irony and understatement | phrasing | C1 | expressive
 steering-a-discussion | Steering a discussion | phrasing | C1 | facilitating-a-discussion | cando.c1.mediation, cando.c1.interaction | Guiding a group with open questions and summaries
 storytelling-and-anecdote | Storytelling and anecdote | phrasing | C1 | sequencing-a-story | cando.c1.speaking | Telling a story with timing and effect
 synthesis-of-sources | Synthesis of sources | phrasing | C1 | relaying-detailed-arguments | cando.c1.writing, cando.c1.mediation | Combining information from several sources
-wordplay-and-humour | Wordplay and humour | phrasing | C1 | idiomatic-fluency | cando.c1.listening | Puns and the humour of Afrikaans comedy and cabaret
+wordplay-and-humour | Wordplay and humour | phrasing | C1 | idiomatic-fluency | cando.c1.listening | Puns and the humour of Afrikaans comedy and cabaret; recognition only
 written-cohesion | Written cohesion | phrasing | C1 | argument-connectors | cando.c1.writing | Linking a long text so it reads smoothly
 register-switching | Register switching | register | C1 | professional-writing-register, colloquial-afrikaans | cando.c1.interaction, cando.c1.speaking | Moving between formal, neutral and colloquial Afrikaans in one exchange
 online-tone-and-register | Online tone and register | register | C1 | informal-messages | cando.c1.online | Adapting tone and register in online writing
-strong-language-awareness | Strong language awareness | register | C1 | colloquial-afrikaans | cando.c1.listening | Recognising rude, offensive and racist words and how strong they are, never taught for use
+strong-language-awareness | Strong language awareness | register | C1 | colloquial-afrikaans | cando.c1.listening | Recognising rude, offensive and racist words and how strong they are, never taught for use; recognition only
 literary-and-journalistic-register | Literary and journalistic register | register | C1 | nominalisation | cando.c1.reading | The registers of literature and journalism
-kaaps-in-depth | Kaaps | register | C1 | varieties-introduction, regional-lexis | cando.c1.listening, cando.c1.reading | Kaaps as a variety with its own history, literature, music and dictionary; followed in songs, theatre and speech, and never treated as wrong
-reading-dutch-with-afrikaans | Reading Dutch with Afrikaans | register | C1 | literary-and-journalistic-register | cando.c1.reading | How far Afrikaans helps with written Dutch, and the differences that mislead
+kaaps-in-depth | Kaaps | register | C1 | varieties-introduction, regional-lexis | cando.c1.listening, cando.c1.reading | Kaaps as a variety with its own history, literature, music and dictionary; followed in songs, theatre and speech, and never treated as wrong; recognition only
+reading-dutch-with-afrikaans | Reading Dutch with Afrikaans | register | C1 | literary-and-journalistic-register | cando.c1.reading | How far Afrikaans helps with written Dutch, and the differences that mislead; recognition only
 ```
 
 ### C2 (16 concepts)
 
 ```concepts
-early-afrikaans-texts | Early and historical texts | grammar | C2 | literary-style-features | cando.c2.reading | Reading older Afrikaans and Dutch-influenced texts with support, and knowing that early Afrikaans was also written in Arabic script
+early-afrikaans-texts | Early and historical texts | grammar | C2 | literary-style-features | cando.c2.reading | Reading older Afrikaans and Dutch-influenced texts with support, and knowing that early Afrikaans was also written in Arabic script; recognition only
 stylistic-choice | Stylistic choice | grammar | C2 | fronting-and-afterthoughts, literary-style-features | cando.c2.writing, cando.c2.grammar | Choosing word order, voice and forms for style and emphasis
 connotation-and-nuance | Connotation and nuance | vocabulary | C2 | synonym-precision | cando.c2.vocabulary | Awareness of connotation across near-synonyms
 rare-and-literary-lexicon | Rare and literary vocabulary | vocabulary | C2 | academic-lexicon | cando.c2.vocabulary, cando.c2.reading | Literary, archaic and specialist words
 prosody-for-precision | Prosody for precision | pronunciation | C2 | expressive-intonation | cando.c2.phonology | Using prosody to make finer points of meaning clear
 regional-accents | Regional accents | pronunciation | C2 | regional-phonology-recognition | cando.c2.listening, cando.c2.phonology | Following regional and community varieties at natural speed
-allusion-and-wordplay | Allusion and wordplay | phrasing | C2 | wordplay-and-humour | cando.c2.listening, cando.c2.reading | Understanding allusions to songs, literature and history
+allusion-and-wordplay | Allusion and wordplay | phrasing | C2 | wordplay-and-humour | cando.c2.listening, cando.c2.reading | Understanding allusions to songs, literature and history; recognition only
 building-consensus | Building consensus | phrasing | C2 | steering-a-discussion | cando.c2.mediation | Guiding discussion towards agreement
 explaining-how-a-text-works | Explaining how a text works | phrasing | C2 | synthesis-of-sources | cando.c2.mediation | Explaining slant, register and irony in a text
 fine-modification | Fine modification | phrasing | C2 | hedging-and-nuance | cando.c2.speaking | Precise qualification of meaning

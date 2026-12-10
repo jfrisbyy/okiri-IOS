@@ -1,0 +1,74 @@
+{
+  "v": 1,
+  "sessionId": "72a514cb-6dbd-48bc-98dd-2e07ab2181e2",
+  "targetLanguage": "fr",
+  "nativeLanguage": "en",
+  "syntheticLearnerId": "synthetic-adult",
+  "segmentId": "turn-1",
+  "firstStream": { "sessionId": "72a514cb-6dbd-48bc-98dd-2e07ab2181e2", "streamId": "fr-stream-1", "generation": 1 },
+  "reconnectedStream": { "sessionId": "72a514cb-6dbd-48bc-98dd-2e07ab2181e2", "streamId": "fr-stream-2", "generation": 2 },
+  "streamOffset": 2.0,
+  "actions": [
+    { "kind": "open", "connection": "first" },
+    { "kind": "packet", "connection": "first", "packet": "partial", "packetSequence": 1, "event": "partial" },
+    { "kind": "interruptPlayback" },
+    { "kind": "open", "connection": "reconnected" },
+    { "kind": "packet", "connection": "first", "packet": "final", "packetSequence": 2 },
+    { "kind": "packet", "connection": "reconnected", "packet": "final", "packetSequence": 1, "event": "final" },
+    { "kind": "packet", "connection": "reconnected", "packet": "final", "packetSequence": 2 },
+    { "kind": "scopeChanged", "targetLanguage": "es" },
+    { "kind": "packet", "connection": "reconnected", "packet": "final", "packetSequence": 3, "segmentId": "turn-2" }
+  ],
+  "packets": {
+    "partial": {
+      "type": "Results",
+      "is_final": false,
+      "channel": { "alternatives": [{ "words": [
+        { "word": "je", "punctuated_word": "Je", "start": 0.0, "end": 0.25, "confidence": 0.97, "language": "fr" },
+        { "word": "réserve", "start": 0.25, "end": 0.75, "confidence": 0.95, "language": "fr" }
+      ] }] }
+    },
+    "final": {
+      "type": "Results",
+      "is_final": true,
+      "channel": { "alternatives": [{ "words": [
+        { "word": "je", "punctuated_word": "Je", "start": 0.0, "end": 0.25, "confidence": 0.97, "language": "fr" },
+        { "word": "réserve", "start": 0.25, "end": 0.75, "confidence": 0.95, "language": "fr" },
+        { "word": "une", "start": 0.75, "end": 1.0 },
+        { "word": "table", "punctuated_word": "table.", "start": 1.0, "end": 1.5, "confidence": 0.61, "language": "en" }
+      ] }] }
+    }
+  },
+  "events": {
+    "partial": {
+      "v": 1,
+      "sessionId": "72a514cb-6dbd-48bc-98dd-2e07ab2181e2",
+      "streamId": "fr-stream-1",
+      "generation": 1,
+      "sequence": 1,
+      "segmentId": "turn-1",
+      "revision": 1,
+      "status": "partial",
+      "words": [
+        { "text": "Je", "start": 2.0, "end": 2.25, "confidence": 0.97, "sourceLanguage": "fr", "language": "t" },
+        { "text": "réserve", "start": 2.25, "end": 2.75, "confidence": 0.95, "sourceLanguage": "fr", "language": "t" }
+      ]
+    },
+    "final": {
+      "v": 1,
+      "sessionId": "72a514cb-6dbd-48bc-98dd-2e07ab2181e2",
+      "streamId": "fr-stream-2",
+      "generation": 2,
+      "sequence": 2,
+      "segmentId": "turn-1",
+      "revision": 2,
+      "status": "final",
+      "words": [
+        { "text": "Je", "start": 2.0, "end": 2.25, "confidence": 0.97, "sourceLanguage": "fr", "language": "t" },
+        { "text": "réserve", "start": 2.25, "end": 2.75, "confidence": 0.95, "sourceLanguage": "fr", "language": "t" },
+        { "text": "une", "start": 2.75, "end": 3.0, "language": "u" },
+        { "text": "table.", "start": 3.0, "end": 3.5, "confidence": 0.61, "sourceLanguage": "en", "language": "u" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,534 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "vi",
+ "items": [
+  {
+   "id": "bell-and-lamp",
+   "kind": "proverb",
+   "title": "Chuông chẳng đánh chẳng kêu, đèn chẳng khêu chẳng sáng",
+   "title_en": "Bell and lamp",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/17",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 15, saying Ch47, DjVu leaf 17; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/bell-and-lamp.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "climbing-vine",
+   "kind": "proverb",
+   "title": "Có cây dây mới leo",
+   "title_en": "Climbing vine",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/17",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 15, saying Ch53, DjVu leaf 17; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/climbing-vine.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "effort",
+   "kind": "proverb",
+   "title": "Có khó mới có nên",
+   "title_en": "Effort",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/18",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 16, saying Ch63, DjVu leaf 18; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/effort.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "escaped-fish",
+   "kind": "proverb",
+   "title": "Cá sẩy cá lớn",
+   "title_en": "Escaped fish",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/11",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 9, saying C4, DjVu leaf 11; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/escaped-fish.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "eye-as-jewel",
+   "kind": "proverb",
+   "title": "Con mắt là ngọc",
+   "title_en": "Eye as jewel",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/20",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 18, saying Ch95, DjVu leaf 20; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/eye-as-jewel.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "flowers-and-scales",
+   "kind": "proverb",
+   "title": "Chơi hoa cho biết mùi hoa, cầm cân cho biết cân già cân non",
+   "title_en": "Flowers and scales",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/16",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 14, saying Ch38, DjVu leaf 16; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/flowers-and-scales.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "fly-on-the-scales",
+   "kind": "proverb",
+   "title": "Con ruồi đỗ nặng đòn cân",
+   "title_en": "Fly on the scales",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/20",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 18, saying Ch97, DjVu leaf 20; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/fly-on-the-scales.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "fruit-tree",
+   "kind": "proverb",
+   "title": "Ăn cây nào rào cây nấy",
+   "title_en": "Fruit tree",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/4",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 2, saying A8, DjVu leaf 4; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/fruit-tree.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "home-garden",
+   "kind": "proverb",
+   "title": "Cây nhà lá vườn",
+   "title_en": "Home garden",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/13",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 11, saying C33, DjVu leaf 13; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/home-garden.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "level-scales",
+   "kind": "proverb",
+   "title": "Cầm cân thăng bằng",
+   "title_en": "Level scales",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/11",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 9, saying C10, DjVu leaf 11; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/level-scales.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "look-at-the-pot",
+   "kind": "proverb",
+   "title": "Ăn coi nồi ngồi coi hướng",
+   "title_en": "Look at the pot",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/4",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 2, saying A11, DjVu leaf 4; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/look-at-the-pot.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "mealtimes",
+   "kind": "proverb",
+   "title": "Ăn có bữa lo không có bữa",
+   "title_en": "Mealtimes",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/4",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 2, saying A10, DjVu leaf 4; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/mealtimes.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "oil-on-hands",
+   "kind": "proverb",
+   "title": "Cầm dầu có hòng ướt tay",
+   "title_en": "Oil on hands",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/11",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 9, saying C11, DjVu leaf 11; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/oil-on-hands.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "pot-of-broth",
+   "kind": "proverb",
+   "title": "Con sâu làm rầu nồi canh",
+   "title_en": "Pot of broth",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/20",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 18, saying Ch98, DjVu leaf 20; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/pot-of-broth.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "roots-and-sources",
+   "kind": "proverb",
+   "title": "Cây có cội nước có nguồn",
+   "title_en": "Roots and sources",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/13",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 11, saying C28, DjVu leaf 13; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/roots-and-sources.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "run-far",
+   "kind": "proverb",
+   "title": "Cao bay xa chạy",
+   "title_en": "Run far",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/12",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 10, saying C21, DjVu leaf 12; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/run-far.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "something",
+   "kind": "proverb",
+   "title": "Có chẳng hơn không",
+   "title_en": "Something",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/17",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 15, saying Ch55, DjVu leaf 17; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/something.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "strengths",
+   "kind": "proverb",
+   "title": "Các hữu sở trường",
+   "title_en": "Strengths",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/11",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 9, saying C9, DjVu leaf 11; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression",
+    "Sino-Vietnamese literary diction"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/strengths.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "water-and-woods",
+   "kind": "proverb",
+   "title": "Cận thủy tri ngư, cận lâm thức điểu",
+   "title_en": "Water and woods",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/12",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 10, saying C19, DjVu leaf 12; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression",
+    "Sino-Vietnamese literary diction"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/water-and-woods.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "what-you-sow",
+   "kind": "proverb",
+   "title": "Chưởng qua đắc qua, chưởng đậu đắc đậu",
+   "title_en": "What you sow",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/17",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 15, saying Ch48, DjVu leaf 17; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression",
+    "Sino-Vietnamese literary diction"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/what-you-sow.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "wind-and-rain",
+   "kind": "proverb",
+   "title": "Chải gió tắm mưa",
+   "title_en": "Wind and rain",
+   "author": "Traditional; collected by Paulus Huỳnh Tịnh Của",
+   "source": {
+    "url": "https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/13",
+    "edition": "Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 11, saying Ch2, DjVu leaf 13; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Vietnamese orthography",
+    "Metaphorical expression"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/vi/wind-and-rain.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

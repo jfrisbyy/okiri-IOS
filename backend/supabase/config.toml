@@ -28,6 +28,11 @@ verify_jwt = false
 [functions.search]
 verify_jwt = false
 
+# The iOS catalogue query, preview and open routes serve public Personal discovery.
+# The typed-search handler verifies the requested scope before reading catalogue data.
+[functions.typed-search]
+verify_jwt = false
+
 [functions.events]
 verify_jwt = false
 
@@ -117,6 +122,10 @@ verify_jwt = false
 [functions.entitlements]
 verify_jwt = false
 
+# Dashboard reads verify the bearer session and commit signed-in class audits before returning data.
+[functions.classroom-progress]
+verify_jwt = false
+
 # Shared captions: captions serves the stored native captions of POOL videos to every learner,
 # signed in or not (the public project key is enough); refuses ids not in the pool, and fetches a
 # missing one inside a global daily cap and per-IP limits (docs/captions-for-everyone.md).
@@ -152,4 +161,57 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.pack_pregen]
+verify_jwt = false
+
+[functions.classroom-join]
+verify_jwt = false
+
+# Classroom discussion verifies the signed-in caller in code and resolves live class grants in SQL.
+[functions.class-discussion]
+verify_jwt = false
+
+# Classroom moderation verifies member sessions and scopes retention calls to the scheduler secret.
+[functions.class-moderation]
+verify_jwt = false
+
+# Private media verifies sessions and rechecks class access for every byte-range request.
+[functions.class-media]
+verify_jwt = false
+
+# Exports verify the caller and fresh school-record MFA in code.
+[functions.class-export]
+verify_jwt = false
+
+# The scope endpoint verifies the user's JWT in code and as an authenticated PostgREST caller.
+[functions.school-scope]
+verify_jwt = false
+
+[functions.speak-assist]
+verify_jwt = false
+
+[functions.speak-analyze]
+verify_jwt = false
+
+# Live Class verifies user JWTs or a bounded display token at the endpoint.
+[functions.live-class]
+verify_jwt = false
+
+# Class social verifies the bearer and live class grant inside the handler.
+[functions.class-social]
+verify_jwt = false
+
+[functions.health_smoke]
+verify_jwt = false
+
+# Okiri HQ (docs/okiri-hq.md): hq-logs verifies the owner's aal2 session and hq_admins row in the handler.
+[functions.hq-logs]
+verify_jwt = false
+
+# Okiri Kids (migration 0044, docs/okiri-kids-v1-build.md §4): parents authorise in code (a signed-in adult's JWT),
+# devices with their own paired token (X-Kids-Device); the gateway's JWT check would refuse the device calls.
+[functions.kids]
+verify_jwt = false
+
+# Family V1 (s08). Fails closed (503) until the Main and Kids stores are wired; the handler checks the adult itself.
+[functions.family]
 verify_jwt = false

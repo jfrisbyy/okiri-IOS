@@ -1,0 +1,13 @@
+# German pedagogy review
+
+Independent B, authoring commit 810a41ca189c49c42ac8cf741dea2002205f4a2d. Scope: 30 A1 skills, 300 teaching items, all 90 probes. Compared to a944b491 German map, usage and frequency plan and the ordinary questions(fromProbes:) stem behavior. Rank membership of every incidental word awaits a verified lemma/band table. Recognition data here cannot establish unaided production.
+
+| Skill / item | Finding | Recommended action | Severity |
+|---|---|---|---|
+| noun-capitalisation.p1–p3, verb-second-word-order.p1–p3, questions-w-and-verb-first.p1–p3, compound-nouns.p1–p3 | All 12 put the actual metalinguistic question in fr, with no ask. The consumer asks what that entire question means. Its answers instead address the embedded question. | Put the authored instruction into ask and place the German expression under examination in fr. Test the rendered stem/options pair. | High |
+| basic-prepositions-time-place.p3 | “Der Laden ist ___ sechs offen.” accepts both bis and nach, with different plausible meanings. The answer’s example is only shown afterwards. | Supply “until six” in the authored prompt, or remove nach as an alternative. | High |
+| es-gibt-existential.p1–p3 | Every stem already supplies es gibt, while all three blanks test article declension. A learner who has no knowledge of the existential construction can pass through article knowledge. | At least one probe should require choosing es gibt in response to “there is/are”; include a plural case where gibt stays singular. Keep one accusative item. | High |
+| coordinating-conjunctions.p1–p3 | All three tests show aber. Unrelated English translations can be eliminated using the first noun alone. No tested distinction between addition, choice and contrast. | Use the same clauses with alternative coordinators; include und, oder and aber with an explicit intended relation. | Medium |
+| numbers-time.p1–p3 and colors-vocab.p1–p3 | Both number and color choices often differ in object/action as well as the target number or color. “The banana…” alone is enough to select its color item. | Hold subject/action constant and vary the number/time/color. | Medium |
+| all 30 skills | All 90 probe example sentences exactly repeat teaching item sentences for that skill. Useful practice but repeat success cannot establish transfer after exposure. | Keep at least one lexically comparable unseen stem per skill when used for post-learning diagnosis. | Medium |
+| questions-w-and-verb-first.p1 | “ursprünglich” adds unnecessary reading difficulty to a probe of woher; the frequency plan does not provide an item-by-item rank attestation for this pack. | “Woher kommst du?” preserves the intended contrast. | Low |

@@ -1,0 +1,739 @@
+skill	authored_example_surface	example_ids	machine_flag	disposition	reason
+noun-gender-o-a-e	fiore	noun-gender-o-a-e.4	above	T	Noun whose gender/article is the tested item (Il fiore, -e noun taking il); the skill teaches gender of -e nouns.
+noun-gender-o-a-e	giallo	noun-gender-o-a-e.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (rank withheld) in item 4 'Il fiore è giallo'; replaced by grande (rank withheld), tested noun and article unchanged.
+noun-gender-o-a-e	ponte	noun-gender-o-a-e.8,noun-gender-o-a-e.p1	above	T	Tested -e noun (Il ponte, masculine); named in skill rule and commonMistake.
+noun-gender-o-a-e	muro	noun-gender-o-a-e.10	above	T	Tested noun in the headword 'Il muro' (masculine -o); the skill teaches gender of nouns, lemma muro (noun) is the item itself [I].
+noun-gender-o-a-e	bella	noun-gender-o-a-e.p2	mixed	B	Contextual lemma and use [I]: bello (ADJ, 'beautiful'), rank withheld; 'La notte è bella'.
+noun-plural-patterns	treni	noun-plural-patterns.5	above	T	Tested plural form (treno -> treni, in the blank).
+noun-plural-patterns	fiori	noun-plural-patterns.7	above	T	Tested plural form (fiore -> fiori, in the blank).
+noun-plural-patterns	penne	noun-plural-patterns.8	above	T	Tested plural form (penna -> penne, in the blank).
+definite-article-forms	zaino	definite-article-forms.2,definite-article-forms.teaching.contrast.1,definite-article-forms.teaching.examples.2	above	T	Noun that exemplifies the tested article lo (z- sound); the contrast lo/il is the skill target.
+definite-article-forms	pesante	definite-article-forms.2,definite-article-forms.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (rank withheld) in 'Lo zaino è pesante'; replaced by vecchio (rank withheld), article lo and noun unchanged.
+definite-article-forms	l'amica	definite-article-forms.4	unmatched	T	Tested elided article form L'amica (in the blank); lemma amica is rank withheld via amico anyway [I].
+definite-article-forms	lia	definite-article-forms.4	unmatched	N	Personal name (Lia).
+definite-article-forms	studenti	definite-article-forms.7	above	T	Noun exemplifying the tested plural article gli (blank 'Gli').
+definite-article-forms	specchio	definite-article-forms.10	above	T	Noun exemplifying the tested article lo before sp- (blank 'Lo').
+definite-article-forms	studente	definite-article-forms.p2	above	T	Noun exemplifying lo studente -> il nuovo studente contrast named in commonMistake.
+definite-article-forms	isole	definite-article-forms.p3	above	T	Noun exemplifying le before a vowel-initial plural feminine noun (tested article).
+indefinite-article-forms	porto	indefinite-article-forms.2,indefinite-article-forms.teaching.examples.2	mixed	B	Contextual lemma and use [I]: portare (VERB, 'I carry'), rank withheld 'Porto una borsa'; porto/ADJ is not meant.
+indefinite-article-forms	un'amica	indefinite-article-forms.3,indefinite-article-forms.teaching.contrast.1	unmatched	T	Tested elided form un'amica (in the blank).
+indefinite-article-forms	paolo	indefinite-article-forms.3,indefinite-article-forms.teaching.contrast.1	above	N	Personal name (Paolo).
+indefinite-article-forms	studente	indefinite-article-forms.4	above	T	Noun exemplifying tested article uno before st- (blank 'uno').
+indefinite-article-forms	zaino	indefinite-article-forms.6	above	T	Noun exemplifying tested article uno before z- (blank 'uno').
+indefinite-article-forms	un'isola	indefinite-article-forms.8	unmatched	T	Tested elided form un'isola (in the blank).
+indefinite-article-forms	mela	indefinite-article-forms.10	above	T	Noun exemplifying tested article una (feminine before a consonant, blank 'una').
+indefinite-article-forms	specchio	indefinite-article-forms.p1	above	T	Noun exemplifying tested article uno before sp- (probe p1 asks Uno/Un/Una).
+indefinite-article-forms	rotto	indefinite-article-forms.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (rank withheld) in 'Uno specchio è rotto'; replaced by vecchio (rank withheld), tested article unchanged.
+indefinite-article-forms	un'idea	indefinite-article-forms.p2	unmatched	B	Contextual lemma and use [I]: un' + idea (NOUN), rank withheld; this probe also tests the elided spelling.
+subject-pronoun-dropping	roma	subject-pronoun-dropping.1,subject-pronoun-dropping.teaching.examples.1	above	N	Place name (Roma).
+subject-pronoun-dropping	italiano	subject-pronoun-dropping.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental language name (rank withheld) in 'Parlate italiano?'; replaced by inglese (rank withheld), tested verb Parlate unchanged.
+subject-pronoun-dropping	treno	subject-pronoun-dropping.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Prendiamo il treno'; replaced by la macchina (macchina rank withheld), tested verb unchanged.
+essere-avere-present	milano	essere-avere-present.1,essere-avere-present.teaching.examples.1	above	N	Place name (Milano).
+essere-avere-present	penna	essere-avere-present.2,essere-avere-present.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Hai una penna?'; replaced by un libro (libro rank withheld); tested form Hai unchanged.
+essere-avere-present	anna	essere-avere-present.5	above	N	Personal name (Anna).
+essere-avere-present	stanca	essere-avere-present.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (stanco rank withheld) in 'Anna è stanca'; replaced by felice (rank withheld), tested form è unchanged.
+essere-avere-present	gatti	essere-avere-present.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (gatto rank withheld) in 'Abbiamo due gatti'; replaced by figli (figlio rank withheld), tested form Abbiamo unchanged.
+essere-avere-present	luca	essere-avere-present.p3	above	N	Personal name (Luca).
+present-are-ere-ire	luca	present-are-ere-ire.1,present-are-ere-ire.teaching.examples.1	above	N	Personal name (Luca).
+present-are-ere-ire	pane	present-are-ere-ire.2,present-are-ere-ire.8,present-are-ere-ire.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by il libro / la macchina (ranks withheld), tested verb forms unchanged.
+present-are-ere-ire	marta	present-are-ere-ire.3,present-are-ere-ire.teaching.contrast.1	above	N	Personal name (Marta).
+present-are-ere-ire	radio	present-are-ere-ire.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by la musica (rank withheld), tested form ascoltiamo unchanged.
+present-are-ere-ire	marco	present-are-ere-ire.9	above	N	Personal name (Marco).
+present-are-ere-ire	latte	present-are-ere-ire.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by il libro (rank withheld), tested form compra unchanged.
+present-are-ere-ire	lia	present-are-ere-ire.p2	unmatched	N	Personal name (Lia).
+present-isc-verbs	nove	present-isc-verbs.3,present-isc-verbs.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental numeral (rank withheld) in 'Noi finiamo alle nove'; replaced by cinque (rank withheld), tested form finiamo unchanged.
+present-isc-verbs	leo	present-isc-verbs.4	above	N	Personal name (Leo).
+present-isc-verbs	tè	present-isc-verbs.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by l'acqua (acqua rank withheld), tested form preferisce unchanged.
+present-isc-verbs	pizza	present-isc-verbs.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by la birra (rank withheld), tested form preferiamo unchanged.
+present-isc-verbs	caffè	present-isc-verbs.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by la città (rank withheld), tested form preferiscono unchanged.
+present-irregular-verbs	paolo	present-irregular-verbs.3,present-irregular-verbs.teaching.contrast.1	above	N	Personal name (Paolo).
+present-irregular-verbs	penna	present-irregular-verbs.3,present-irregular-verbs.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by un libro (rank withheld), tested form dà unchanged.
+present-irregular-verbs	lia	present-irregular-verbs.5	unmatched	N	Personal name (Lia).
+present-irregular-verbs	spesa	present-irregular-verbs.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Faccio la spesa qui'; replaced by 'Faccio una foto qui' (foto rank withheld), tested form Faccio unchanged.
+present-irregular-verbs	cinema	present-irregular-verbs.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by a casa (casa rank withheld), tested form Andiamo unchanged.
+present-irregular-verbs	colazione	present-irregular-verbs.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by cena (rank withheld): 'fanno cena', tested form fanno unchanged.
+present-irregular-verbs	roma	present-irregular-verbs.p2	above	N	Place name (Roma).
+present-irregular-verbs	caffè	present-irregular-verbs.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by il pranzo (rank withheld), tested form fai unchanged.
+avere-expressions	sete	avere-expressions.2,avere-expressions.p2,avere-expressions.teaching.examples.2	above	T	Taught expression avere sete (in the blank 'Hai sete').
+avere-expressions	marta	avere-expressions.3,avere-expressions.teaching.contrast.1	above	N	Personal name (Marta).
+avere-expressions	sonno	avere-expressions.4,avere-expressions.p1	above	T	Taught expression avere sonno (in the blank 'Abbiamo sonno').
+avere-expressions	gianni	avere-expressions.9	above	N	Personal name (Gianni).
+avere-expressions	giulia	avere-expressions.p1	above	N	Personal name (Giulia).
+essere-vs-stare	stazione	essere-vs-stare.2,essere-vs-stare.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'La stazione è in centro'; replaced by il bar (bar rank withheld), tested essere unchanged.
+essere-vs-stare	luisa	essere-vs-stare.4	above	N	Personal name (Luisa).
+essere-vs-stare	italiano	essere-vs-stare.5	above	T	Nationality term illustrating the tested essere use (note: 'Use essere for nationality') [I].
+essere-vs-stare	insegnante	essere-vs-stare.6	above	T	Occupation term illustrating the tested essere use (note: 'Essere identifies a person's occupation') [I].
+essere-vs-stare	letto	essere-vs-stare.7	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Noun 'bed' (letto/X rank withheld not the participle of leggere) is incidental; replaced by alla porta (porta rank withheld), tested essere unchanged.
+essere-vs-stare	fermo	essere-vs-stare.9	mixed	T	Tested expression stare fermo (blank 'sta', note 'Stare fermo expresses remaining motionless').
+essere-vs-stare	fiori	essere-vs-stare.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Questi fiori sono per te'; replaced by libri (libro rank withheld), tested sono unchanged.
+essere-vs-stare	lia	essere-vs-stare.p2	unmatched	N	Personal name (Lia).
+essere-vs-stare	napoli	essere-vs-stare.p2	above	N	Place name (Napoli).
+essere-vs-stare	marco	essere-vs-stare.p3	above	N	Personal name (Marco).
+c-e-ci-sono	c'è	c-e-ci-sono.1,c-e-ci-sono.4,c-e-ci-sono.teaching.examples.1	unmatched	T	Taught form c'è (ci + essere): the skill target and the blank.
+c-e-ci-sono	tazze	c-e-ci-sono.2,c-e-ci-sono.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by libri (rank withheld), tested ci sono unchanged.
+c-e-ci-sono	parco	c-e-ci-sono.3,c-e-ci-sono.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by la scuola (scuola rank withheld), tested è unchanged.
+c-e-ci-sono	mercato	c-e-ci-sono.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Oggi c'è il mercato'; replaced by la festa (festa rank withheld), tested c'è unchanged.
+c-e-ci-sono	letto	c-e-ci-sono.p3	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Noun 'bed' (rank withheld) in probe 3; replaced by sul tavolo (tavolo rank withheld), tested è unchanged.
+negation-non	caffè	negation-non.2,negation-non.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Non mi piace il caffè'; replaced by il film (film rank withheld), tested non unchanged.
+negation-non	marta	negation-non.4	above	N	Personal name (Marta).
+negation-non	guida	negation-non.4	above	B	Contextual lemma and use [I]: guidare (VERB, 'drives', 3sg), rank withheld 'Marta non guida'; not the noun guida.
+negation-non	luca	negation-non.6	above	N	Personal name (Luca).
+negation-non	stanco	negation-non.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (stanco rank withheld); replaced by felice (rank withheld), tested non unchanged.
+questions-and-question-words	treno	questions-and-question-words.2,questions-and-question-words.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Quando parte il treno?'; replaced by l'aereo (aereo rank withheld), tested Quando unchanged.
+questions-and-question-words	costa	questions-and-question-words.3,questions-and-question-words.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: costare (VERB, 'costs'), rank withheld 'Quanto costa questo?'.
+questions-and-question-words	sedie	questions-and-question-words.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (sedia rank withheld) in 'Quante sedie servono?'; replaced by camere (camera rank withheld also feminine plural), tested Quante agreement unchanged.
+questions-and-question-words	leo	questions-and-question-words.p2	above	N	Personal name (Leo).
+adjective-agreement-position	penne	adjective-agreement-position.2,adjective-agreement-position.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (penna rank withheld) in 'le penne rosse'; replaced by le borse rosse (borsa rank withheld feminine plural), tested rosse unchanged.
+adjective-agreement-position	verde	adjective-agreement-position.3,adjective-agreement-position.p2,adjective-agreement-position.teaching.contrast.1	above	T	Tested adjective: the invariable-in-singular -e adjective verde is the skill contrast (blank 'verde').
+adjective-agreement-position	bella	adjective-agreement-position.8	mixed	B	Contextual lemma and use [I]: bello (ADJ, 'beautiful', prenominal bella), rank withheld 'Una bella giornata'.
+adjective-agreement-position	albero	adjective-agreement-position.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in p2 'Vedo un albero verde'; replaced by libro (rank withheld), tested verde unchanged.
+possessives-with-article	occhiali	possessives-with-article.2,possessives-with-article.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld); replaced by amici (amico rank withheld masculine plural), tested miei unchanged.
+possessives-with-article	maria	possessives-with-article.3,possessives-with-article.teaching.contrast.1	above	N	Personal name (Maria).
+possessives-with-article	paolo	possessives-with-article.p1	above	N	Personal name (Paolo).
+simple-prepositions	anna	simple-prepositions.1,simple-prepositions.teaching.examples.1	above	N	Personal name (Anna).
+simple-prepositions	torino	simple-prepositions.2,simple-prepositions.teaching.examples.2	above	N	Place name (Torino).
+simple-prepositions	bari	simple-prepositions.3,simple-prepositions.teaching.contrast.1	above	N	Place name (Bari).
+simple-prepositions	un'ora	simple-prepositions.5	unmatched	B	Contextual lemma and use [I]: un' + ora (NOUN, 'hour'), rank withheld 'tra un'ora'.
+simple-prepositions	treno	simple-prepositions.6,simple-prepositions.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il treno passa fra due case' and 'Viaggio in treno'; replaced by la macchina / in macchina (rank withheld), tested fra / in unchanged.
+simple-prepositions	marco	simple-prepositions.9	above	N	Personal name (Marco).
+simple-prepositions	gatto	simple-prepositions.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il gatto salta su un libro'; replaced by il cane (rank withheld), tested su unchanged.
+simple-prepositions	lea	simple-prepositions.p1	unmatched	N	Personal name (Lea).
+simple-prepositions	pisa	simple-prepositions.p3	above	N	Place name (Pisa).
+articulated-prepositions	treno	articulated-prepositions.1,articulated-prepositions.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Scendo dal treno'; replaced by 'Esco dal negozio' (negozio rank withheld), tested dal unchanged.
+articulated-prepositions	stazione	articulated-prepositions.2,articulated-prepositions.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Vado alla stazione'; replaced by la finestra (finestra rank withheld), tested alla unchanged.
+articulated-prepositions	gatto	articulated-prepositions.3,articulated-prepositions.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il gatto dorme sui libri'; replaced by il cane (rank withheld), tested sui unchanged.
+articulated-prepositions	cappotto	articulated-prepositions.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (cappottare rank withheld) in 'Il cappotto è nello zaino'; replaced by il libro (rank withheld), tested nello unchanged.
+articulated-prepositions	zaino	articulated-prepositions.4	above	T	Noun that triggers the tested contraction nello (in + lo before z-); the lo-type contractions are the skill target [I].
+articulated-prepositions	blu	articulated-prepositions.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (blu rank withheld) in 'la borsa blu'; replaced by rossa (rosso rank withheld), tested nella unchanged.
+articulated-prepositions	bicchiere	articulated-prepositions.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Metti il bicchiere sul tavolo'; replaced by il libro (rank withheld), tested sul unchanged.
+articulated-prepositions	zaini	articulated-prepositions.p1	above	T	Plural noun in probe p1 that exercises the tested contraction negli (in + gli).
+articulated-prepositions	sportello	articulated-prepositions.p3	above	T	Noun that triggers the tested contraction dello (di + lo before s + consonant) in probe p3.
+city-country-prepositions	firenze	city-country-prepositions.1,city-country-prepositions.teaching.examples.1	above	N	Place name (Firenze).
+city-country-prepositions	italia	city-country-prepositions.2,city-country-prepositions.teaching.examples.2	above	N	Country name (Italia).
+city-country-prepositions	parma	city-country-prepositions.3,city-country-prepositions.teaching.contrast.1	above	N	Place name (Parma).
+city-country-prepositions	domenica	city-country-prepositions.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental weekday (rank withheld) in 'Domenica vado a Genova'; replaced by Domani (rank withheld), tested a unchanged.
+city-country-prepositions	genova	city-country-prepositions.4	above	N	Place name (Genova).
+city-country-prepositions	toscana	city-country-prepositions.5	above	N	Region name (Toscana).
+city-country-prepositions	treno	city-country-prepositions.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il treno arriva da Milano'; replaced by l'aereo (rank withheld), tested da unchanged.
+city-country-prepositions	milano	city-country-prepositions.6	above	N	Place name (Milano).
+city-country-prepositions	luca	city-country-prepositions.7	above	N	Personal name (Luca).
+city-country-prepositions	spagna	city-country-prepositions.7	above	N	Country name (Spagna).
+city-country-prepositions	napoli	city-country-prepositions.8	above	N	Place name (Napoli).
+city-country-prepositions	farmacia	city-country-prepositions.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Sono in farmacia'; replaced by in ufficio (ufficio rank withheld), tested in unchanged.
+city-country-prepositions	banca	city-country-prepositions.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Passo in banca stamattina'; replaced by in negozio (rank withheld), tested in unchanged.
+city-country-prepositions	roma	city-country-prepositions.p1	above	N	Place name (Roma).
+city-country-prepositions	francia	city-country-prepositions.p2	above	N	Country name (Francia).
+city-country-prepositions	autobus	city-country-prepositions.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in probe p3; replaced by 'Questa macchina' (rank withheld), tested da unchanged.
+city-country-prepositions	pisa	city-country-prepositions.p3	above	N	Place name (Pisa).
+piacere-construction	nuotare	piacere-construction.3,piacere-construction.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental infinitive (rank withheld) in 'Mi piace nuotare'; replaced by mangiare (rank withheld), tested singular piace unchanged.
+piacere-construction	biscotti	piacere-construction.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'questi biscotti'; replaced by questi libri (rank withheld), tested piacciono unchanged.
+piacere-construction	lea	piacere-construction.8	unmatched	N	Personal name (Lea).
+piacere-construction	gatti	piacere-construction.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'A Lea piacciono i gatti'; replaced by i cani (rank withheld), tested piacciono unchanged.
+piacere-construction	disegni	piacere-construction.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (disegnare rank withheld) in 'i tuoi disegni'; replaced by i tuoi libri (rank withheld), tested piacciono unchanged.
+modal-verbs	treno	modal-verbs.3,modal-verbs.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Dobbiamo cambiare treno'; replaced by 'cambiare idea' (idea rank withheld), tested Dobbiamo unchanged.
+modal-verbs	pane	modal-verbs.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Devo comprare il pane'; replaced by il biglietto (rank withheld), tested Devo unchanged.
+passato-prossimo-intro	treni	passato-prossimo-intro.3,passato-prossimo-intro.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (treno rank withheld) in 'I treni sono partiti alle nove'; sentence changed to 'I bambini sono partiti alle cinque' (bambino rank withheld), tested participle agreement unchanged.
+passato-prossimo-intro	partiti	passato-prossimo-intro.3,passato-prossimo-intro.teaching.contrast.1	above	T	Tested participle form partiti (blank 'sono partiti'; masculine plural agreement) [I].
+passato-prossimo-intro	nove	passato-prossimo-intro.3,passato-prossimo-intro.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental numeral (rank withheld); replaced by cinque (rank withheld), tested participle unchanged.
+passato-prossimo-intro	luca	passato-prossimo-intro.5	above	N	Personal name (Luca).
+passato-prossimo-intro	pane	passato-prossimo-intro.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Luca ha comprato il pane'; replaced by il libro (rank withheld), tested ha comprato unchanged.
+passato-prossimo-intro	anna	passato-prossimo-intro.6	above	N	Personal name (Anna).
+passato-prossimo-intro	lia	passato-prossimo-intro.6,passato-prossimo-intro.p1	unmatched	N	Personal name (Lia).
+passato-prossimo-intro	marco	passato-prossimo-intro.8	above	N	Personal name (Marco).
+passato-prossimo-intro	partita	passato-prossimo-intro.p1	mixed	B	Contextual lemma and use [I]: participle of partire (VERB), rank withheld 'Lia è partita ieri'; also the tested participle.
+passato-prossimo-intro	mele	passato-prossimo-intro.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in probe p2; replaced by libri (rank withheld), tested abbiamo unchanged.
+everyday-vocab	scusa	everyday-vocab.3,everyday-vocab.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: scusare (VERB, imperative 'Scusa'), rank withheld; also the taught expression.
+everyday-vocab	bicchiere	everyday-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Un bicchiere d'acqua, per favore'; replaced by 'Un po' d'acqua' (po rank withheld acqua …), tested per favore unchanged.
+everyday-vocab	d'acqua	everyday-vocab.5	unmatched	B	Contextual lemma and use [I]: di + acqua (elided, NOUN), rank withheld
+everyday-vocab	sette	everyday-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental numeral (rank withheld) in 'Alle sette va bene'; replaced by cinque (rank withheld), tested va bene unchanged.
+everyday-vocab	anch'io	everyday-vocab.p3	unmatched	B	Contextual lemma and use [I]: contraction of anche (ADV, rank withheld) + io (PRON, rank withheld), 'anch'io'.
+numbers-time	l'una	numbers-time.1,numbers-time.p2,numbers-time.teaching.examples.1	unmatched	T	Taught clock expression è l'una (blank).
+numbers-time	pranziamo	numbers-time.3,numbers-time.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental verb (pranzare rank withheld) in 'Pranziamo a mezzogiorno'; replaced by Mangiamo (mangiare rank withheld), tested mezzogiorno unchanged.
+numbers-time	mezzogiorno	numbers-time.3,numbers-time.teaching.contrast.1	above	T	Taught time word (blank).
+numbers-time	mezzanotte	numbers-time.4	above	T	Taught time word (blank).
+numbers-time	quarto	numbers-time.5,numbers-time.p1	above	T	Taught time expression un quarto (blank).
+numbers-time	sette	numbers-time.5	above	T	Hour numeral in the skill's clock-time teaching ('Sono le sette e un quarto'); numbers are the topic of the skill [I].
+numbers-time	nove	numbers-time.6	above	T	Hour numeral in the skill's clock-time teaching ('le nove meno dieci'); numbers are the topic of the skill [I].
+numbers-time	euro	numbers-time.10,numbers-time.7	above	T	Taught currency form (blank 'due euro').
+numbers-time	costa	numbers-time.10,numbers-time.7,numbers-time.p3	mixed	B	Contextual lemma and use [I]: costare (VERB, 'costs'), rank withheld 'Il biglietto costa due euro'.
+numbers-time	cinquanta	numbers-time.8,numbers-time.p3	above	T	Taught number (blank).
+numbers-time	centesimi	numbers-time.8,numbers-time.p3	above	T	Taught money word (blank).
+numbers-time	ventuno	numbers-time.9	above	T	Taught number / 24-hour time (blank).
+numbers-time	treno	numbers-time.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il treno parte alle ventuno'; replaced by l'aereo (rank withheld), tested ventuno unchanged.
+numbers-time	quaranta	numbers-time.10	above	T	Taught number (blank).
+family-vocab	luca	family-vocab.5	above	N	Personal name (Luca).
+family-vocab	ada	family-vocab.5	unmatched	N	Personal name (Ada).
+family-vocab	zia	family-vocab.9	above	T	Taught family noun (blank 'zia'; named in skill description).
+family-vocab	cugino	family-vocab.10	above	T	Taught family noun (blank 'cugino').
+family-vocab	lina	family-vocab.p1	above	N	Personal name (Lina).
+family-vocab	bari	family-vocab.p2	above	N	Place name (Bari).
+family-vocab	nipote	family-vocab.p3	above	T	Taught family noun (named in skill description; probe p3 answer).
+food-drink-vocab	pane	food-drink-vocab.1,food-drink-vocab.teaching.contrast.1,food-drink-vocab.teaching.examples.1	above	T	Food-drink vocabulary skill: topic noun (blank 'il pane').
+food-drink-vocab	latte	food-drink-vocab.2,food-drink-vocab.teaching.examples.2	above	T	Food-drink vocabulary skill: topic noun (blank 'il latte').
+food-drink-vocab	tazza	food-drink-vocab.2,food-drink-vocab.teaching.examples.2	above	T	Container word taught with quantities (skill description: glass, cup, slice) [I].
+food-drink-vocab	mela	food-drink-vocab.3,food-drink-vocab.9,food-drink-vocab.teaching.contrast.1	above	T	Food-drink topic noun (blank 'la mela').
+food-drink-vocab	uova	food-drink-vocab.4,food-drink-vocab.p3	above	T	Taught irregular plural (blank 'le uova').
+food-drink-vocab	porto	food-drink-vocab.4	mixed	B	Contextual lemma and use [I]: portare (VERB, 'I take'), rank withheld
+food-drink-vocab	bicchiere	food-drink-vocab.5	above	T	Taught container word (blank 'un bicchiere').
+food-drink-vocab	d'acqua	food-drink-vocab.10,food-drink-vocab.5	unmatched	B	Contextual lemma and use [I]: di + acqua (elided, NOUN), rank withheld
+food-drink-vocab	fetta	food-drink-vocab.6,food-drink-vocab.p1	above	T	Taught quantity word (blank 'una fetta').
+food-drink-vocab	torta	food-drink-vocab.6	above	T	Food noun taught with fetta ('una fetta di torta'); topic vocabulary of the skill [I].
+food-drink-vocab	formaggio	food-drink-vocab.7	above	T	Food-drink topic noun (blank).
+food-drink-vocab	pesce	food-drink-vocab.8	above	T	Food-drink topic noun (blank).
+food-drink-vocab	cucino	food-drink-vocab.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental verb (cucinare rank withheld) in 'Stasera cucino il pesce'; replaced by mangio (mangiare rank withheld), tested il pesce unchanged.
+food-drink-vocab	succo	food-drink-vocab.9,food-drink-vocab.p2	above	T	Food-drink topic noun (blank 'il succo').
+food-drink-vocab	bottiglia	food-drink-vocab.10	above	T	Taught container word (blank 'una bottiglia').
+food-drink-vocab	arancia	food-drink-vocab.p2	above	T	Food-drink topic noun in probe p2 (orange juice).
+home-vocab	letto	home-vocab.3,home-vocab.5,home-vocab.teaching.contrast.1	mixed	T	Taught home word (camera da letto; il letto, blank in item 5) [I].
+home-vocab	soggiorno	home-vocab.4	above	T	Taught room noun (blank 'Il soggiorno').
+home-vocab	rifaccio	home-vocab.5	above	T	Taught expression rifare il letto (note: 'Rifare il letto is the common expression') [I].
+home-vocab	sedia	home-vocab.7	above	T	Taught home noun (blank 'la sedia').
+home-vocab	divano	home-vocab.8	above	T	Taught home noun (blank 'Il divano').
+home-vocab	doccia	home-vocab.9,home-vocab.p3	above	T	Taught home noun (blank 'la doccia').
+home-vocab	frigorifero	home-vocab.10	above	T	Taught home noun (blank 'il frigorifero').
+colors-vocab	cappello	colors-vocab.1,colors-vocab.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il cappello è rosso'; replaced by il libro (rank withheld), tested rosso unchanged.
+colors-vocab	matita	colors-vocab.2,colors-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Cerco una matita gialla'; replaced by una chiave (chiave rank withheld feminine), tested gialla unchanged.
+colors-vocab	gialla	colors-vocab.2,colors-vocab.teaching.examples.2	above	T	Taught colour word (blank 'gialla').
+colors-vocab	blu	colors-vocab.3,colors-vocab.p1,colors-vocab.teaching.contrast.1	above	T	Taught colour word (blank 'blu', invariable).
+colors-vocab	fiori	colors-vocab.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'I fiori sono rosa'; replaced by i libri, tested rosa unchanged.
+colors-vocab	bianca	colors-vocab.5	above	T	Taught colour word (blank 'bianca').
+colors-vocab	tazza	colors-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'La tazza è bianca'; replaced by la macchina (rank withheld feminine), tested bianca unchanged.
+colors-vocab	gatti	colors-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Ho due gatti neri'; replaced by cani (rank withheld), tested neri unchanged.
+colors-vocab	verdi	colors-vocab.7	above	T	Taught colour form (blank 'verdi').
+colors-vocab	mele	colors-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Prendo le mele verdi'; replaced by i libri, tested verdi unchanged.
+colors-vocab	grigio	colors-vocab.8	above	T	Taught colour word (blank 'grigio').
+colors-vocab	azzurra	colors-vocab.9	above	T	Taught colour word (blank 'azzurra').
+colors-vocab	sedie	colors-vocab.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in probe p1 'Ho due sedie blu'; replaced by macchine (rank withheld), tested blu unchanged.
+colors-vocab	giacca	colors-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in probe p2 'La giacca è rosa'; replaced by la borsa (rank withheld), tested rosa unchanged.
+body-vocab	lavati	body-vocab.2,body-vocab.teaching.examples.2	above	T	Reflexive imperative with article + body part (Lavati le mani) is the taught pattern of the skill [I].
+body-vocab	naso	body-vocab.4,body-vocab.p1	above	T	Taught body noun (blank 'il naso').
+body-vocab	orecchie	body-vocab.8	above	T	Taught body plural (blank 'le orecchie').
+body-vocab	gatto	body-vocab.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il gatto muove le orecchie'; replaced by il cane (rank withheld), tested le orecchie unchanged.
+body-vocab	denti	body-vocab.9	above	T	Taught body noun (blank 'i denti').
+body-vocab	lavo	body-vocab.9	above	T	Reflexive verb with article + body part (Mi lavo i denti): the taught pattern of the skill [I].
+body-vocab	destro	body-vocab.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (rank withheld) in 'Alza il braccio destro'; dropped: 'Alza il braccio', tested il braccio unchanged.
+body-vocab	fiore	body-vocab.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in probe p1; replaced by la mano (mano rank withheld), tested il naso unchanged.
+clothing-vocab	giacca	clothing-vocab.1,clothing-vocab.teaching.examples.1	above	T	Taught clothing noun (blank 'la giacca').
+clothing-vocab	appendo	clothing-vocab.2,clothing-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental verb (appendere rank withheld) in 'Appendo il cappotto qui'; replaced by Metto (mettere), tested il cappotto unchanged.
+clothing-vocab	cappotto	clothing-vocab.2,clothing-vocab.teaching.examples.2	above	T	Taught clothing noun (blank 'il cappotto').
+clothing-vocab	pantaloni	clothing-vocab.3,clothing-vocab.p2,clothing-vocab.teaching.contrast.1	above	T	Taught clothing noun (blank 'i pantaloni').
+clothing-vocab	camicia	clothing-vocab.4	above	T	Taught clothing noun (blank 'la camicia').
+clothing-vocab	stiro	clothing-vocab.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental verb (stirare rank withheld) in 'Stiro la camicia'; replaced by Compro (comprare rank withheld), tested la camicia unchanged.
+clothing-vocab	gonna	clothing-vocab.6	above	T	Taught clothing noun (blank 'la gonna').
+clothing-vocab	blu	clothing-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental colour (rank withheld) in 'la gonna blu'; replaced by nera (nero rank withheld), tested la gonna unchanged.
+clothing-vocab	maglione	clothing-vocab.7	above	T	Taught clothing noun (blank 'il maglione').
+clothing-vocab	lana	clothing-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'il maglione di lana'; replaced by 'il maglione nuovo' (nuovo rank withheld), tested il maglione unchanged.
+clothing-vocab	calzini	clothing-vocab.8	above	T	Taught clothing noun (blank 'i calzini').
+clothing-vocab	puliti	clothing-vocab.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (pulito rank withheld); replaced by nuovi (nuovo rank withheld), tested i calzini unchanged.
+clothing-vocab	sciarpa	clothing-vocab.9,clothing-vocab.p1	above	T	Taught clothing noun (blank 'la sciarpa').
+clothing-vocab	cappello	clothing-vocab.10	above	T	Taught clothing noun (blank 'il cappello').
+weather-vocab	piove	weather-vocab.1,weather-vocab.p1,weather-vocab.teaching.examples.1	above	T	Taught weather verb (blank 'piove').
+weather-vocab	montagna	weather-vocab.2,weather-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'In montagna nevica'; replaced by 'In città nevica' (città rank withheld), tested nevica unchanged.
+weather-vocab	nevica	weather-vocab.2,weather-vocab.teaching.examples.2	above	T	Taught weather verb (blank 'nevica').
+weather-vocab	estate	weather-vocab.3,weather-vocab.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'In estate qui fa caldo'; replaced by 'Oggi qui fa caldo' (oggi rank withheld), tested fa caldo unchanged.
+weather-vocab	c'è	weather-vocab.5,weather-vocab.6	unmatched	T	Taught weather frame c'è + noun (c'è vento, c'è il sole): skill target [I].
+weather-vocab	spiaggia	weather-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Oggi c'è vento sulla spiaggia'; replaced by 'qui', tested c'è vento unchanged.
+weather-vocab	nuvoloso	weather-vocab.7	above	T	Taught weather adjective (blank 'è nuvoloso').
+weather-vocab	pioggia	weather-vocab.8	above	T	Taught weather noun (blank 'la pioggia').
+weather-vocab	tetto	weather-vocab.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Sento la pioggia sul tetto'; replaced by 'sulla macchina' (macchina rank withheld), tested la pioggia unchanged.
+weather-vocab	neve	weather-vocab.9	above	T	Taught weather noun (blank 'la neve').
+weather-vocab	tetti	weather-vocab.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (tetto rank withheld) in 'Guarda la neve sui tetti'; replaced by 'sulle case' (casa rank withheld), tested la neve unchanged.
+weather-vocab	nebbia	weather-vocab.10,weather-vocab.p3	above	T	Taught weather noun (blank 'la nebbia').
+weather-vocab	un'ora	weather-vocab.p1	unmatched	B	Contextual lemma and use [I]: un' + ora (NOUN, 'hour'), rank withheld 'da un'ora'.
+weather-vocab	cappotto	weather-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in probe p2 'Ho freddo anche con il cappotto'; replaced by 'anche a casa' (casa rank withheld), tested Ho freddo unchanged.
+places-town-vocab	farmacia	places-town-vocab.1,places-town-vocab.teaching.examples.1	above	T	Taught place noun (blank 'la farmacia').
+places-town-vocab	turno	places-town-vocab.1,places-town-vocab.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'la farmacia di turno'; replaced by 'in centro' (centro rank withheld), tested la farmacia unchanged.
+places-town-vocab	dov'è	places-town-vocab.2,places-town-vocab.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: dove (ADV, rank withheld) + è (essere, rank withheld), elided 'Dov'è'.
+places-town-vocab	stazione	places-town-vocab.10,places-town-vocab.2,places-town-vocab.teaching.examples.2	above	T	Taught place noun (blank 'la stazione').
+places-town-vocab	treni	places-town-vocab.2,places-town-vocab.teaching.examples.2	above	T	Part of the taught phrase 'stazione dei dei treni' whose note says 'Dei treni specifies the kind of station' [I].
+places-town-vocab	bus	places-town-vocab.3,places-town-vocab.teaching.contrast.1	above	T	Part of the taught phrase 'fermata del bus' (bus stop), the item taught here [I].
+places-town-vocab	piazza	places-town-vocab.4	above	T	Taught place noun (blank 'la piazza').
+places-town-vocab	mercato	places-town-vocab.5	above	T	Taught place noun (blank 'il mercato').
+places-town-vocab	coperto	places-town-vocab.5	mixed	B	Contextual lemma and use [I]: participle of coprire (VERB, 'covered'), rank withheld 'mercato coperto'.
+places-town-vocab	biblioteca	places-town-vocab.6,places-town-vocab.p1	above	T	Taught place noun (blank).
+places-town-vocab	libreria	places-town-vocab.7,places-town-vocab.p3	above	T	Taught place noun (blank).
+places-town-vocab	parco	places-town-vocab.8	above	T	Taught place noun (blank 'Il parco').
+places-town-vocab	aperto	places-town-vocab.8	mixed	B	Contextual lemma and use [I]: participle of aprire (VERB, 'open'), rank withheld 'Il parco è aperto'.
+places-town-vocab	posta	places-town-vocab.9,places-town-vocab.p2	above	T	Taught place noun (blank 'la posta').
+places-town-vocab	accanto	places-town-vocab.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adverb (rank withheld) in 'Ecco la posta, accanto al bar'; replaced by 'vicino al bar' (vicino rank withheld), tested la posta unchanged.
+places-town-vocab	l'ospedale	places-town-vocab.10	unmatched	T	Taught place noun (blank 'L'ospedale'); lemma ospedale is also rank withheld
+places-town-vocab	porto	places-town-vocab.p2	mixed	B	Contextual lemma and use [I]: portare (VERB, 'I take'), rank withheld
+places-town-vocab	pacco	places-town-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in probe p2; replaced by la lettera (lettera rank withheld), tested alla posta unchanged.
+directions-vocab	destra	directions-vocab.1,directions-vocab.teaching.examples.1	above	T	Taught direction word (blank 'a destra').
+directions-vocab	ponte	directions-vocab.1,directions-vocab.9,directions-vocab.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental landmark (rank withheld) in 'dopo il ponte' / 'vedrai un ponte'; replaced by il semaforo / un bar, tested a destra and l'incrocio unchanged.
+directions-vocab	farmacia	directions-vocab.2,directions-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'La farmacia è a sinistra'; replaced by la scuola (rank withheld), tested a sinistra unchanged.
+directions-vocab	sinistra	directions-vocab.2,directions-vocab.teaching.examples.2	above	T	Taught direction word (blank 'a sinistra').
+directions-vocab	dritto	directions-vocab.3,directions-vocab.p1,directions-vocab.teaching.contrast.1	above	T	Taught direction word (blank 'dritto').
+directions-vocab	l'ufficio	directions-vocab.4	unmatched	B	Contextual lemma and use [I]: ufficio (NOUN), rank withheld elided 'l'ufficio'.
+directions-vocab	accanto	directions-vocab.6,directions-vocab.p2	above	T	Taught location word (blank 'accanto').
+directions-vocab	banca	directions-vocab.6,directions-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'accanto alla banca' etc.; replaced by la scuola (rank withheld), tested accanto unchanged.
+directions-vocab	museo	directions-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il museo è di fronte alla scuola'; replaced by la casa (rank withheld), tested di fronte unchanged.
+directions-vocab	semaforo	directions-vocab.8,directions-vocab.p3	above	T	Taught landmark word (blank 'il semaforo').
+directions-vocab	l'incrocio	directions-vocab.9	unmatched	T	Taught landmark word (blank 'l'incrocio'; lemma incrocio is not in the lexicon).
+directions-vocab	corridoio	directions-vocab.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'in fondo al corridoio'; replaced by 'in fondo alla strada' (strada rank withheld), tested in fondo unchanged.
+directions-vocab	piazza	directions-vocab.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in probe p1; replaced by la scuola (rank withheld), tested Vai dritto unchanged.
+jobs-vocab	anna	jobs-vocab.2,jobs-vocab.p3,jobs-vocab.teaching.examples.2	above	N	Personal name (Anna).
+jobs-vocab	infermiera	jobs-vocab.2,jobs-vocab.teaching.examples.2	above	T	Taught job noun (blank 'infermiera').
+jobs-vocab	insegnante	jobs-vocab.3,jobs-vocab.p1,jobs-vocab.teaching.contrast.1	above	T	Taught job noun (blank 'insegnante').
+jobs-vocab	cuoco	jobs-vocab.4	above	T	Taught job noun (blank 'cuoco').
+jobs-vocab	cuoca	jobs-vocab.5,jobs-vocab.p3	above	T	Taught job noun (blank 'cuoca').
+jobs-vocab	zia	jobs-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Mia zia fa la cuoca'; replaced by sorella (rank withheld feminine), tested la cuoca unchanged.
+jobs-vocab	commessa	jobs-vocab.6	above	T	Taught job noun (blank 'commessa').
+jobs-vocab	prezzo	jobs-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Chiedo alla commessa il prezzo'; replaced by 'una borsa' (rank withheld), tested commessa unchanged.
+jobs-vocab	autista	jobs-vocab.7	above	T	Taught job noun (blank 'autista').
+jobs-vocab	guida	jobs-vocab.7	above	B	Contextual lemma and use [I]: guidare (VERB, 'drives'), rank withheld
+jobs-vocab	l'autobus	jobs-vocab.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (autobus rank withheld); replaced by la macchina (rank withheld), tested autista unchanged.
+jobs-vocab	cameriere	jobs-vocab.8,jobs-vocab.p2	above	T	Taught job noun (blank 'cameriere').
+jobs-vocab	studentessa	jobs-vocab.9	above	T	Taught job noun (blank 'studentessa').
+jobs-vocab	medicina	jobs-vocab.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'studentessa di medicina'; replaced by musica (rank withheld), tested studentessa unchanged.
+jobs-vocab	operaio	jobs-vocab.10	above	T	Taught job noun (blank 'operaio').
+jobs-vocab	fabbrica	jobs-vocab.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'in una fabbrica'; replaced by 'in città' (rank withheld), tested operaio unchanged.
+jobs-vocab	luca	jobs-vocab.p1	above	N	Personal name (Luca).
+jobs-vocab	esperta	jobs-vocab.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (esperto rank withheld) in probe p3; replaced by brava (bravo rank withheld), tested una cuoca unchanged.
+days-months-seasons	lunedì	days-months-seasons.1,days-months-seasons.teaching.examples.1	above	T	Taught weekday (blank).
+days-months-seasons	martedì	days-months-seasons.2,days-months-seasons.teaching.examples.2	above	T	Taught weekday (blank).
+days-months-seasons	mercoledì	days-months-seasons.3,days-months-seasons.teaching.contrast.1	above	T	Taught weekday (blank).
+days-months-seasons	giovedì	days-months-seasons.4,days-months-seasons.p2	above	T	Taught weekday (blank).
+days-months-seasons	visita	days-months-seasons.4	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Noun 'appointment' (visita/NOUN rank withheld above the cutoff) in 'La visita è giovedì'; replaced by la lezione (rank withheld), tested giovedì unchanged.
+days-months-seasons	venerdì	days-months-seasons.5	above	T	Taught weekday (blank).
+days-months-seasons	sabato	days-months-seasons.6	above	T	Taught weekday (blank).
+days-months-seasons	domenica	days-months-seasons.7,days-months-seasons.p3	above	T	Taught weekday (blank).
+days-months-seasons	gennaio	days-months-seasons.8	above	T	Taught month (blank).
+days-months-seasons	primavera	days-months-seasons.9	above	T	Taught season (blank).
+days-months-seasons	giardino	days-months-seasons.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'In primavera il giardino è pieno di fiori'; sentence changed to 'In primavera la città è bella', tested primavera unchanged.
+days-months-seasons	fiori	days-months-seasons.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld), same sentence as giardino; removed with it.
+days-months-seasons	inverno	days-months-seasons.10	above	T	Taught season (blank).
+days-months-seasons	nevica	days-months-seasons.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental verb (rank withheld) in 'In inverno qui nevica'; replaced by 'qui fa freddo', tested inverno unchanged.
+days-months-seasons	maggio	days-months-seasons.p1	above	T	Taught month (probe p1, 'il primo maggio' ordinal date).
+common-adjectives	caffè	common-adjectives.1,common-adjectives.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il caffè è caldo'; replaced by il bagno (bagno rank withheld), tested caldo unchanged.
+common-adjectives	l'acqua	common-adjectives.2,common-adjectives.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: acqua (NOUN), rank withheld elided 'l'acqua'.
+common-adjectives	bicchiere	common-adjectives.3,common-adjectives.p1,common-adjectives.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il bicchiere è pieno' / probe p1; replaced by il negozio (rank withheld), tested pieno / vuoto unchanged.
+common-adjectives	scatola	common-adjectives.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'La scatola è vuota'; replaced by la borsa (rank withheld), tested vuota unchanged.
+common-adjectives	pulito	common-adjectives.7	above	T	Taught adjective (blank 'pulito').
+common-adjectives	piatto	common-adjectives.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Questo piatto è pulito'; replaced by questo tavolo (rank withheld), tested pulito unchanged.
+common-adjectives	sporca	common-adjectives.8	above	T	Taught adjective (blank 'sporca').
+common-adjectives	tovaglia	common-adjectives.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'La tovaglia è sporca'; replaced by la camera (rank withheld), tested sporca unchanged.
+common-adjectives	sporche	common-adjectives.p3	above	T	Tested adjective form sporche (probe p3 answer 'Le scarpe sono sporche') [I].
+common-verbs	d'acqua	common-verbs.2,common-verbs.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: di + acqua (elided, NOUN), rank withheld
+common-verbs	mail	common-verbs.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Devo scrivere una mail'; replaced by una lettera (rank withheld), tested scrivere unchanged.
+common-verbs	pane	common-verbs.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Andiamo a comprare il pane'; replaced by una borsa (rank withheld), tested comprare unchanged.
+common-verbs	marco	common-verbs.9	above	N	Personal name (Marco).
+common-verbs	parco	common-verbs.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Mi piace camminare nel parco'; replaced by 'in città' (rank withheld), tested camminare unchanged.
+common-verbs	uso	common-verbs.p2	above	B	Contextual lemma and use [I]: usare (VERB, 1sg 'I use'), rank withheld; not the noun uso.
+common-verbs	penna	common-verbs.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Uso una penna per scrivere'; replaced by il telefono (rank withheld), tested the verbs unchanged.
+common-verbs	giornale	common-verbs.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Voglio leggere il giornale'; replaced by il libro (rank withheld), tested leggere unchanged.
+pure-vowels	pane	pure-vowels.1,pure-vowels.p1,pure-vowels.teaching.examples.1	above	T	Tested word: the final vowel of pane is the target (blank 'pane').
+pure-vowels	pani	pure-vowels.2,pure-vowels.teaching.examples.2	above	T	Tested word: final i of pani vs pane (blank).
+pure-vowels	luna	pure-vowels.3,pure-vowels.teaching.contrast.1	above	T	Tested word: final a of luna (blank).
+pure-vowels	c'è	pure-vowels.4	unmatched	B	Contextual lemma and use [I]: ci (rank withheld) + essere (rank withheld), contraction c'è.
+pure-vowels	vino	pure-vowels.5	above	T	Tested word: final o of vino (blank).
+pure-vowels	lina	pure-vowels.6	above	N	Personal name (Lina).
+pure-vowels	ascolto	pure-vowels.7	mixed	B	Contextual lemma and use [I]: ascoltare (VERB, 1sg 'I listen'), rank withheld; not the noun ascolto.
+double-consonants	pala	double-consonants.1,double-consonants.teaching.examples.1	above	T	Tested minimal-pair word (blank 'pala').
+double-consonants	lancia	double-consonants.2,double-consonants.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental verb (lanciare rank withheld) in 'Lancia la palla'; replaced by 'Prendi la palla' (prendere rank withheld), tested palla unchanged.
+double-consonants	carro	double-consonants.4	above	T	Tested word (blank 'carro').
+double-consonants	legna	double-consonants.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il carro è pieno di legna'; replaced by libri (rank withheld), tested carro unchanged.
+double-consonants	sete	double-consonants.5,double-consonants.p3	above	T	Tested word (blank 'sete').
+double-consonants	sette	double-consonants.6,double-consonants.p3	above	T	Tested word (blank 'sette').
+double-consonants	nono	double-consonants.7	above	T	Tested word (blank 'nono').
+double-consonants	note	double-consonants.9	above	T	Tested word (blank 'note').
+c-g-before-e-i	porto	c-g-before-e-i.2,c-g-before-e-i.teaching.examples.2	mixed	B	Contextual lemma and use [I]: portare (VERB, 'I take'), rank withheld
+c-g-before-e-i	gatto	c-g-before-e-i.5	above	T	Tested word (blank 'gatto', hard g).
+c-g-before-e-i	ghepardo	c-g-before-e-i.6	above	T	Tested word (blank 'ghepardo').
+c-g-before-e-i	ghiaccio	c-g-before-e-i.8	above	T	Tested word (blank 'ghiaccio').
+c-g-before-e-i	giacca	c-g-before-e-i.10	above	T	Tested word (blank 'giacca').
+c-g-before-e-i	leggera	c-g-before-e-i.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (leggero rank withheld) in 'una giacca leggera'; replaced by nuova (nuovo rank withheld), tested giacca unchanged.
+gli-gn-sc-digraphs	foglia	gli-gn-sc-digraphs.2,gli-gn-sc-digraphs.p3,gli-gn-sc-digraphs.teaching.examples.2	above	T	Tested word (blank 'foglia').
+gli-gn-sc-digraphs	pesce	gli-gn-sc-digraphs.5	above	T	Tested word (blank 'pesce').
+gli-gn-sc-digraphs	nuota	gli-gn-sc-digraphs.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental verb (nuotare rank withheld) in 'Il pesce nuota'; replaced by 'Il pesce è grande' (grande rank withheld), tested pesce unchanged.
+gli-gn-sc-digraphs	breve	gli-gn-sc-digraphs.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (rank withheld) in 'La scena è breve'; replaced by nuova (nuovo rank withheld), tested scena unchanged.
+gli-gn-sc-digraphs	sciarpa	gli-gn-sc-digraphs.8	above	T	Tested word (blank 'sciarpa').
+gli-gn-sc-digraphs	ragno	gli-gn-sc-digraphs.9,gli-gn-sc-digraphs.p1	above	T	Tested word (blank 'ragno').
+gli-gn-sc-digraphs	c'è	gli-gn-sc-digraphs.9	unmatched	B	Contextual lemma and use [I]: ci (rank withheld) + essere (rank withheld), contraction c'è.
+gli-gn-sc-digraphs	aglio	gli-gn-sc-digraphs.10	unmatched	T	Tested word (blank 'aglio'; lemma missing from the lexicon).
+gli-gn-sc-digraphs	uso	gli-gn-sc-digraphs.10	above	B	Contextual lemma and use [I]: usare (VERB, 1sg 'I use'), rank withheld; not the noun uso.
+stress-and-written-accents	caffè	stress-and-written-accents.2,stress-and-written-accents.p1,stress-and-written-accents.teaching.examples.2	above	T	Tested word (blank 'caffè', written accent).
+stress-and-written-accents	università	stress-and-written-accents.4	above	T	Tested word (blank 'università', written accent).
+stress-and-written-accents	riapre	stress-and-written-accents.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental verb (riaprire rank withheld) in 'Questa università riapre domani'; replaced by apre (aprire rank withheld), tested università unchanged.
+stress-and-written-accents	libertà	stress-and-written-accents.5	above	T	Tested word (blank 'libertà').
+stress-and-written-accents	lunedì	stress-and-written-accents.6	above	T	Tested word (blank 'lunedì mattina').
+stress-and-written-accents	costa	stress-and-written-accents.7	mixed	B	Contextual lemma and use [I]: costare (VERB, 'costs'), rank withheld 'però costa molto'.
+stress-and-written-accents	piove	stress-and-written-accents.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental verb (piovere rank withheld) in probe p3 'Resto perché piove'; replaced by 'fa freddo', tested perché unchanged.
+alphabet-and-spelling-aloud	bari	alphabet-and-spelling-aloud.1,alphabet-and-spelling-aloud.teaching.examples.1	above	N	Place name (Bari).
+alphabet-and-spelling-aloud	bi	alphabet-and-spelling-aloud.1,alphabet-and-spelling-aloud.teaching.examples.1	unmatched	T	Taught letter name (blank 'bi').
+alphabet-and-spelling-aloud	como	alphabet-and-spelling-aloud.2,alphabet-and-spelling-aloud.teaching.examples.2	above	N	Place name (Como).
+alphabet-and-spelling-aloud	acca	alphabet-and-spelling-aloud.3,alphabet-and-spelling-aloud.p1,alphabet-and-spelling-aloud.teaching.contrast.1	unmatched	T	Taught letter name (blank 'acca').
+alphabet-and-spelling-aloud	gi	alphabet-and-spelling-aloud.4	unmatched	T	Taught letter name (blank 'gi').
+alphabet-and-spelling-aloud	genova	alphabet-and-spelling-aloud.4	above	N	Place name (Genova).
+alphabet-and-spelling-aloud	effe	alphabet-and-spelling-aloud.5	unmatched	T	Taught letter name (blank 'effe').
+alphabet-and-spelling-aloud	firenze	alphabet-and-spelling-aloud.5	above	N	Place name (Firenze).
+alphabet-and-spelling-aloud	elle	alphabet-and-spelling-aloud.6	unmatched	T	Taught letter name (blank 'elle').
+alphabet-and-spelling-aloud	lima	alphabet-and-spelling-aloud.6	above	N	Place name (Lima, capital of Peru).
+alphabet-and-spelling-aloud	c'è	alphabet-and-spelling-aloud.6	unmatched	B	Contextual lemma and use [I]: ci (rank withheld) + essere (rank withheld), contraction c'è.
+alphabet-and-spelling-aloud	emme	alphabet-and-spelling-aloud.7	unmatched	T	Taught letter name (blank 'emme').
+alphabet-and-spelling-aloud	milano	alphabet-and-spelling-aloud.7	above	N	Place name (Milano).
+alphabet-and-spelling-aloud	enne	alphabet-and-spelling-aloud.8	unmatched	T	Taught letter name (blank 'enne').
+alphabet-and-spelling-aloud	napoli	alphabet-and-spelling-aloud.8	above	N	Place name (Napoli).
+alphabet-and-spelling-aloud	erre	alphabet-and-spelling-aloud.9	above	T	Taught letter name (blank 'erre').
+alphabet-and-spelling-aloud	roma	alphabet-and-spelling-aloud.9	above	N	Place name (Roma).
+alphabet-and-spelling-aloud	doppia	alphabet-and-spelling-aloud.10,alphabet-and-spelling-aloud.p3	above	T	Taught spelling word doppia (blank 'doppia esse').
+alphabet-and-spelling-aloud	esse	alphabet-and-spelling-aloud.10,alphabet-and-spelling-aloud.p3	above	T	Taught letter name (blank 'doppia esse').
+alphabet-and-spelling-aloud	rossi	alphabet-and-spelling-aloud.10,alphabet-and-spelling-aloud.p3	above	N	Surname (Rossi).
+alphabet-and-spelling-aloud	h	alphabet-and-spelling-aloud.p1	unmatched	T	The letter H, which the skill teaches (acca) [I].
+alphabet-and-spelling-aloud	spelling	alphabet-and-spelling-aloud.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental English loanword (not in lexicon) in probe p3; replaced by 'mentre scrivo Rossi' (scrivere rank withheld), tested doppia esse unchanged.
+question-intonation	treno	question-intonation.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il treno parte?'; replaced by l'aereo (rank withheld), tested parte unchanged.
+question-intonation	luca	question-intonation.p2	above	N	Personal name (Luca).
+question-intonation	nove	question-intonation.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental numeral (rank withheld) in probe p2; replaced by cinque (rank withheld), tested intonation unchanged.
+question-intonation	marta	question-intonation.p3	above	N	Personal name (Marta).
+r-tap-and-trill	pera	r-tap-and-trill.1,r-tap-and-trill.teaching.examples.1	above	T	Tested word (blank 'pera').
+r-tap-and-trill	bici	r-tap-and-trill.2,r-tap-and-trill.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in the blank phrase 'giro in bici'; replaced by 'giro in macchina' (macchina rank withheld), tested giro (single r) unchanged.
+r-tap-and-trill	torre	r-tap-and-trill.3,r-tap-and-trill.teaching.contrast.1	above	T	Tested word (blank 'la torre').
+r-tap-and-trill	c'è	r-tap-and-trill.5,r-tap-and-trill.7	unmatched	B	Contextual lemma and use [I]: ci (rank withheld) + essere (rank withheld), contraction c'è.
+r-tap-and-trill	pavimento	r-tap-and-trill.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (pavimentare rank withheld) in 'sul pavimento'; replaced by 'sul tavolo' (tavolo rank withheld), tested terra unchanged.
+r-tap-and-trill	calmo	r-tap-and-trill.6	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (calmo rank withheld; not the verb calmare) in 'Il mare è calmo'; replaced by grande (rank withheld), tested mare unchanged.
+r-tap-and-trill	carro	r-tap-and-trill.8,r-tap-and-trill.p2,r-tap-and-trill.p3	above	T	Tested word (blank 'il carro rosso').
+r-tap-and-trill	ferro	r-tap-and-trill.10	above	T	Tested word (blank 'ferro').
+r-tap-and-trill	fermo	r-tap-and-trill.p2	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (fermo rank withheld) in probe p2 'Il carro è fermo'; replaced by vecchio (rank withheld), tested carro unchanged.
+introducing-yourself	nora	introducing-yourself.1,introducing-yourself.teaching.examples.1	unmatched	N	Personal name (Nora).
+introducing-yourself	lecce	introducing-yourself.2,introducing-yourself.teaching.examples.2	above	N	Place name (Lecce).
+introducing-yourself	torino	introducing-yourself.3,introducing-yourself.teaching.contrast.1	above	N	Place name (Torino).
+introducing-yourself	diciotto	introducing-yourself.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental numeral (rank withheld) in 'Ho diciotto anni'; replaced by dieci (rank withheld), tested Ho unchanged.
+introducing-yourself	dario	introducing-yourself.5	above	N	Personal name (Dario).
+introducing-yourself	italiano	introducing-yourself.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental language name (rank withheld) in 'Studio italiano da un mese'; replaced by musica (rank withheld), tested Studio unchanged.
+introducing-yourself	studentessa	introducing-yourself.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Sono una studentessa'; replaced by 'Sono contenta' (contento rank withheld), tested Sono unchanged.
+introducing-yourself	francese	introducing-yourself.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental language name (rank withheld) in 'Parlo un po' di francese'; replaced by inglese (rank withheld), tested Parlo unchanged.
+introducing-yourself	ada	introducing-yourself.p1	unmatched	N	Personal name (Ada).
+introducing-yourself	pisa	introducing-yourself.p2	above	N	Place name (Pisa).
+introducing-yourself	marzo	introducing-yourself.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental month (rank withheld) in probe p2 'da marzo'; replaced by 'da due mesi' (mese rank withheld), tested Abito a unchanged.
+introducing-yourself	marco	introducing-yourself.p3	above	N	Personal name (Marco).
+likes-and-dislikes	rumore	likes-and-dislikes.2,likes-and-dislikes.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Non mi piace il rumore'; replaced by il freddo (rank withheld), tested Non mi piace unchanged.
+likes-and-dislikes	tè	likes-and-dislikes.3,likes-and-dislikes.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Preferisco il tè al caffè'; replaced by 'il caldo al freddo' (ranks withheld), tested Preferisco unchanged.
+likes-and-dislikes	caffè	likes-and-dislikes.3,likes-and-dislikes.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld), same sentence as tè; replaced with it.
+likes-and-dislikes	comici	likes-and-dislikes.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective (comico rank withheld) in 'Adoro i film comici'; dropped: 'Adoro i film', tested Adoro unchanged.
+likes-and-dislikes	soprattutto	likes-and-dislikes.5	above	T	Taught word (blank 'soprattutto').
+likes-and-dislikes	pesche	likes-and-dislikes.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (pesca rank withheld) in 'Mi piacciono soprattutto le pesche'; replaced by i libri (rank withheld), tested soprattutto unchanged.
+likes-and-dislikes	jazz	likes-and-dislikes.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Anche a me piace il jazz'; replaced by la musica (rank withheld), tested Anche a me unchanged.
+likes-and-dislikes	pizza	likes-and-dislikes.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'La pizza mi piace di più'; replaced by la birra (rank withheld), tested di più unchanged.
+likes-and-dislikes	montagna	likes-and-dislikes.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in probe p2; replaced by la città (rank withheld), tested Preferisco unchanged.
+everyday-transactions	panino	everyday-transactions.1,everyday-transactions.p3,everyday-transactions.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Vorrei un panino' / probe p3; replaced by una birra (rank withheld) and la cena (rank withheld), tested Vorrei and Da portare via unchanged.
+everyday-transactions	costa	everyday-transactions.2,everyday-transactions.teaching.examples.2	mixed	B	Contextual lemma and use [I]: costare (VERB, 'costs'), rank withheld
+everyday-transactions	mela	everyday-transactions.2,everyday-transactions.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Quanto costa questa mela?'; replaced by questo libro (rank withheld), tested Quanto costa unchanged.
+everyday-transactions	contanti	everyday-transactions.5	above	T	Taught payment phrase in contanti (blank).
+everyday-transactions	chilo	everyday-transactions.6,everyday-transactions.p2	above	T	Taught quantity word (blank 'Un chilo').
+everyday-transactions	patate	everyday-transactions.6	above	T	Food named in the taught quantity pattern 'un chilo di + food' (note: 'Di links the measure to the food'); no in-band food noun can replace it [I].
+everyday-transactions	scontrino	everyday-transactions.7	above	T	Taught shopping word (blank 'lo scontrino').
+everyday-transactions	pere	everyday-transactions.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (pera rank withheld) in 'Quanto costano queste pere?'; replaced by questi libri (rank withheld), tested Quanto costano unchanged.
+everyday-transactions	mele	everyday-transactions.p2	above	T	Food named in the taught quantity phrase 'un chilo di mele' (probe p2 answer), no in-band food noun can replace it [I].
+simple-online-posts	giulia	simple-online-posts.1,simple-online-posts.teaching.examples.1	above	N	Personal name (Giulia).
+simple-online-posts	cognome	simple-online-posts.2,simple-online-posts.p1,simple-online-posts.teaching.examples.2	above	T	Taught form field (blank 'Cognome').
+simple-online-posts	rossi	simple-online-posts.2,simple-online-posts.teaching.examples.2	above	N	Surname (Rossi).
+simple-online-posts	nascita	simple-online-posts.3,simple-online-posts.4,simple-online-posts.teaching.contrast.1	above	T	Taught form field (blank 'Data di nascita').
+simple-online-posts	aprile	simple-online-posts.3,simple-online-posts.teaching.contrast.1	above	T	Month in the taught Italian date format (note: 'The day comes before the month') [I].
+simple-online-posts	bari	simple-online-posts.4	above	N	Place name (Bari).
+simple-online-posts	indirizzo	simple-online-posts.5	above	T	Taught form field (blank 'Indirizzo').
+simple-online-posts	email	simple-online-posts.5	above	T	Taught form word (note: 'Email specifies which address is requested') [I].
+simple-online-posts	teatro	simple-online-posts.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Ieri sono andata a teatro'; replaced by 'al mare' (mare rank withheld), tested sono andata unchanged.
+simple-online-posts	bella	simple-online-posts.8,simple-online-posts.p3	mixed	B	Contextual lemma and use [I]: bello (ADJ, 'beautiful'), rank withheld 'Che bella foto'.
+simple-online-posts	genova	simple-online-posts.p2	above	N	Place name (Genova).
+relaying-simple-information	c'è	relaying-simple-information.1,relaying-simple-information.teaching.examples.1	unmatched	T	Taught frame c'è scritto che (blank 'C'è scritto').
+relaying-simple-information	scritto	relaying-simple-information.1,relaying-simple-information.teaching.examples.1	mixed	B	Contextual lemma and use [I]: participle of scrivere (VERB), rank withheld 'c'è scritto che'.
+relaying-simple-information	museo	relaying-simple-information.1,relaying-simple-information.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'il museo è chiuso'; replaced by il negozio (rank withheld), tested C'è scritto unchanged.
+relaying-simple-information	lia	relaying-simple-information.2,relaying-simple-information.p2,relaying-simple-information.teaching.examples.2	unmatched	N	Personal name (Lia).
+relaying-simple-information	nove	relaying-simple-information.2,relaying-simple-information.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental numeral (rank withheld) in 'Lia dice che arriva alle nove'; replaced by cinque (rank withheld), tested dice che unchanged.
+relaying-simple-information	costa	relaying-simple-information.3,relaying-simple-information.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: costare (VERB, 'costs'), rank withheld
+relaying-simple-information	dodici	relaying-simple-information.3,relaying-simple-information.teaching.contrast.1	above	T	Number relayed with its unit: 'Keep the price and currency together' is taught (numbers with units are the skill target) [I].
+relaying-simple-information	euro	relaying-simple-information.3,relaying-simple-information.p3,relaying-simple-information.teaching.contrast.1	above	T	Currency unit taught with the number (teaching text: 'Keep the price and currency together') [I].
+relaying-simple-information	treno	relaying-simple-information.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Il treno parte alle sedici'; replaced by l'aereo (rank withheld), tested parte unchanged.
+relaying-simple-information	sedici	relaying-simple-information.4	above	T	Number in a 24-hour time relayed with its unit ('Alle quindici is a time'): numbers with units are taught [I].
+relaying-simple-information	l'incontro	relaying-simple-information.5	unmatched	B	Contextual lemma and use [I]: incontro (NOUN, 'meeting'), rank withheld elided 'l'incontro'.
+relaying-simple-information	piazza	relaying-simple-information.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in blank 'in piazza'; replaced by 'in città' (città rank withheld), tested the location phrase pattern unchanged.
+relaying-simple-information	l'orario	relaying-simple-information.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (orario rank withheld) in 'Puoi ripetere l'orario?'; replaced by il numero (numero rank withheld), tested Puoi ripetere unchanged.
+relaying-simple-information	letto	relaying-simple-information.10	mixed	B	Contextual lemma and use [I]: participle of leggere (VERB), rank withheld 'Ho letto che'.
+relaying-simple-information	l'ingresso	relaying-simple-information.10	unmatched	T	Taught word (blank 'l'ingresso'; note says 'Ingresso here means admission') [I].
+relaying-simple-information	gratis	relaying-simple-information.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adverb (rank withheld) in 'l'ingresso è gratis'; replaced by libero (rank withheld), 'ingresso libero', tested l'ingresso unchanged.
+relaying-simple-information	pomeriggio	relaying-simple-information.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in probe p1; replaced by 'alle due' without the noun, tested Apre unchanged.
+relaying-simple-information	stazione	relaying-simple-information.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in probe p2; replaced by 'a casa' (casa rank withheld), tested dice che unchanged.
+greetings-politeness	buonasera	greetings-politeness.2,greetings-politeness.p1,greetings-politeness.teaching.examples.2	above	T	Taught greeting (blank 'Buonasera').
+greetings-politeness	buonanotte	greetings-politeness.3,greetings-politeness.p2,greetings-politeness.teaching.contrast.1	unmatched	T	Taught greeting (blank 'Buonanotte').
+greetings-politeness	arrivederci	greetings-politeness.4,greetings-politeness.p3	above	T	Taught farewell (blank 'Arrivederci').
+greetings-politeness	elena	greetings-politeness.5	above	N	Personal name (Elena).
+greetings-politeness	pestato	greetings-politeness.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental verb (pestare rank withheld) in 'le ho pestato un piede'; replaced by 'le ho preso il posto', tested Mi scusi (formal le) unchanged.
+greetings-politeness	consiglio	greetings-politeness.8	mixed	B	Contextual lemma and use [I]: consiglio (NOUN, 'advice'), rank withheld 'per il consiglio'.
+greetings-politeness	anna	greetings-politeness.10	above	N	Personal name (Anna).
+greetings-politeness	d'oro	greetings-politeness.p2	unmatched	B	Contextual lemma and use [I]: di + oro (NOUN, 'gold'), rank withheld 'sogni d'oro'.
+greetings-politeness	l'aiuto	greetings-politeness.p3	unmatched	B	Contextual lemma and use [I]: aiuto (NOUN, 'help'), rank withheld elided 'l'aiuto'.
+tu-vs-lei	luca	tu-vs-lei.2,tu-vs-lei.teaching.examples.2	above	N	Personal name (Luca).
+tu-vs-lei	bicchiere	tu-vs-lei.3,tu-vs-lei.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Vuole un bicchiere d'acqua, signore?'; replaced by 'un po' d'acqua' (po rank withheld), tested Vuole unchanged.
+tu-vs-lei	d'acqua	tu-vs-lei.3,tu-vs-lei.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: di + acqua (elided, NOUN), rank withheld
+tu-vs-lei	sederti	tu-vs-lei.4	unmatched	B	Contextual lemma and use [I]: sedere (VERB, 'sit'), rank withheld with the clitic -ti; infinitive + pronoun [I].
+tu-vs-lei	paolo	tu-vs-lei.4	above	N	Personal name (Paolo).
+tu-vs-lei	prenotazione	tu-vs-lei.5,tu-vs-lei.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun (rank withheld) in 'Signora, ha una prenotazione?'; replaced by un biglietto (rank withheld), tested ha unchanged.
+tu-vs-lei	lia	tu-vs-lei.6	unmatched	N	Personal name (Lia).
+tu-vs-lei	rossi	tu-vs-lei.7	above	N	Surname (Rossi).
+tu-vs-lei	marco	tu-vs-lei.10	above	N	Personal name (Marco).
+tu-vs-lei	anna	tu-vs-lei.p2	above	N	Personal name (Anna).
+passato-prossimo-participles	preso	passato-prossimo-participles.3,passato-prossimo-participles.teaching.contrast.1	mixed	T	Participle preso of prendere is the form taught (contrast example and blank of item 3). Also in band: prendere (VERB), rank withheld
+passato-prossimo-participles	latte	passato-prossimo-participles.4	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun; item 4 rewritten to "Ho messo il libro sul tavolo." (libro …, tavolo …); messo is still the blank.
+passato-prossimo-participles	frigo	passato-prossimo-participles.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun; replaced in the same rewrite (sul tavolo).
+passato-prossimo-participles	scritto	passato-prossimo-participles.6,passato-prossimo-participles.p2	mixed	T	Participle scritto is the form taught (blank item 6, commonMistake).
+passato-prossimo-participles	aperto	passato-prossimo-participles.8	mixed	T	Participle aperto is the form taught (blank item 8; note "Use aperto with aprire").
+passato-prossimo-participles	luca	passato-prossimo-participles.9	above	N	Personal name.
+passato-prossimo-participles	scelto	passato-prossimo-participles.10,passato-prossimo-participles.p3	mixed	T	Participle scelto is the form taught (blank item 10, probe p3).
+auxiliary-choice	marta	auxiliary-choice.1,auxiliary-choice.teaching.contrast.1,auxiliary-choice.teaching.examples.1	above	N	Personal name.
+auxiliary-choice	cuoco	auxiliary-choice.8,auxiliary-choice.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun; replaced by dottore (NOUN, rank withheld) in item 8 and probe p3; blank "ha finito" unchanged.
+auxiliary-choice	sofia	auxiliary-choice.9	above	N	Personal name.
+auxiliary-choice	lia	auxiliary-choice.10	unmatched	N	Personal name.
+reflexive-verbs	pettinano	reflexive-verbs.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental verb; replaced by vestono (vestire, VERB, rank withheld) in item 6; blank "si vestono" still shows reflexive si + 3rd plural.
+imperfetto	cortile	imperfetto.1,imperfetto.p1,imperfetto.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun; replaced by giardino (NOUN, …) in teaching example, item 1 and probe p1.
+imperfetto	era	imperfetto.2,imperfetto.teaching.examples.2	mixed	B	Contextual lemma and use: essere (VERB/AUX), rank withheld; imperfetto form taught.
+imperfetto	grigio	imperfetto.2,imperfetto.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental adjective; replaced by chiaro (rank withheld): "Il cielo era chiaro quella mattina."
+imperfetto	aperte	imperfetto.7	above	B	Participle used as adjective: aprire (VERB), rank withheld feminine plural of aperto [I]; the lexicon lists the adjective separately above band, but the form is the past participle taught in passato-prossimo-participles.
+imperfetto	luca	imperfetto.9	above	N	Personal name.
+imperfetto	l'autobus	imperfetto.9	unmatched	B	Elided l' (lo, rank in band) + autobus (NOUN, rank withheld).
+imperfetto	pioveva	imperfetto.10,imperfetto.p3	above	T	Imperfetto form of piovere is the blank of item 10 and probe p3: the form being taught.
+present-for-future	torino	present-for-future.1,present-for-future.p1,present-for-future.teaching.examples.1	above	N	Place name (Turin).
+present-for-future	venerdì	present-for-future.2,present-for-future.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Day name replaced by domenica (NOUN, …) in teaching example 2 and item 2.
+present-for-future	ceno	present-for-future.3,present-for-future.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental verb; replaced by mangio (mangiare, VERB, …) in the contrast and item 3.
+present-for-future	marco	present-for-future.6	above	N	Personal name.
+present-for-future	un'ora	present-for-future.7	unmatched	B	Elided un' + ora (hour, lemma ora, rank withheld); un in band [I].
+present-for-future	lunedì	present-for-future.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Day name replaced by sabato (NOUN, …) in item 8.
+present-for-future	porto	present-for-future.p3	mixed	B	Contextual lemma and use [I]: portare (VERB), rank withheld (I take/bring); the ADJ reading "porto" is not used.
+present-for-future	veterinario	present-for-future.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "al parco" (parco rank withheld) in probe p3; the probe still asks which word makes the plan future (domani).
+futuro-semplice	luca	futuro-semplice.10	above	N	Personal name.
+futuro-semplice	giugno	futuro-semplice.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Month name replaced by domenica : "Luca rimarrà qui fino a domenica."
+stare-gerund-progressive	tagliando	stare-gerund-progressive.1,stare-gerund-progressive.p1,stare-gerund-progressive.teaching.examples.1	mixed	T	Gerund tagliando is the form taught (blank item 1, teaching example).
+stare-gerund-progressive	d'acqua	stare-gerund-progressive.9	unmatched	B	Contraction di + acqua (NOUN, rank withheld); di in band.
+stare-per-and-appena	lia	stare-per-and-appena.5	unmatched	N	Personal name.
+direct-object-pronouns	porto	direct-object-pronouns.2,direct-object-pronouns.teaching.examples.2	mixed	B	Contextual lemma and use [I]: portare (VERB), rank withheld; ADJ porto not used.
+direct-object-pronouns	dov'è	direct-object-pronouns.3,direct-object-pronouns.p2,direct-object-pronouns.teaching.contrast.1	unmatched	B	Contraction of dove + è (essere), both rank-… words [I].
+direct-object-pronouns	guanti	direct-object-pronouns.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun; replaced by biglietti (biglietto, rank withheld): "Hai i biglietti? Li prendo subito."; Li still tested.
+direct-object-pronouns	bella	direct-object-pronouns.6	mixed	B	Contextual lemma and use [I]: bello (ADJ), rank withheld feminine; the NOUN reading is not used.
+indirect-object-pronouns	paolo	indirect-object-pronouns.1,indirect-object-pronouns.teaching.examples.1	above	N	Personal name.
+indirect-object-pronouns	lia	indirect-object-pronouns.2,indirect-object-pronouns.p1,indirect-object-pronouns.teaching.examples.2	unmatched	N	Personal name.
+indirect-object-pronouns	copia	indirect-object-pronouns.2,indirect-object-pronouns.p1,indirect-object-pronouns.teaching.examples.2	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Incidental noun; "Le mando il mio." replaces "Le mando una copia." in teaching example, item 2, probe p1; Le still the blank.
+indirect-object-pronouns	luca	indirect-object-pronouns.4,indirect-object-pronouns.p2	above	N	Personal name.
+indirect-object-pronouns	euro	indirect-object-pronouns.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "ti devo una cena" (cena, rank withheld) in item 6; ti still the blank.
+indirect-object-pronouns	mostra	indirect-object-pronouns.7	mixed	B	Contextual lemma and use [I]: mostrare (VERB), rank withheld third person singular.
+object-pronoun-agreement	l'ho	object-pronoun-agreement.1,object-pronoun-agreement.p1,object-pronoun-agreement.teaching.examples.1	unmatched	T	Elided l' + ho: the elided pronoun and agreement are what the skill teaches (rule: "The elided l' can mean lo or la").
+object-pronoun-agreement	tutti	object-pronoun-agreement.2,object-pronoun-agreement.p2,object-pronoun-agreement.teaching.examples.2	mixed	B	Contextual lemma and use [I]: tutto (X), rank withheld; the plural "tutti" in "li ho lavati tutti".
+object-pronoun-agreement	mele	object-pronoun-agreement.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by scarpe (scarpa, rank withheld) in item 4; comprate agreement unchanged.
+object-pronoun-agreement	l'hai	object-pronoun-agreement.5	unmatched	T	Elided l' + hai: the taught elided pronoun with agreement.
+object-pronoun-agreement	preso	object-pronoun-agreement.5	mixed	T	Participle preso is the agreeing blank of item 5.
+object-pronoun-agreement	l'ha	object-pronoun-agreement.6	unmatched	T	Elided l' + ha: the taught elided pronoun with agreement.
+object-pronoun-agreement	pacco	object-pronoun-agreement.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by negozio (rank withheld): "Il negozio? L’hanno aperto ieri."; blank aperto unchanged.
+object-pronoun-agreement	l'hanno	object-pronoun-agreement.9	unmatched	T	Elided l' + hanno: the taught elided pronoun with agreement.
+object-pronoun-agreement	aperto	object-pronoun-agreement.9	mixed	T	Participle aperto is the blank of item 9.
+negative-concord	cassetto	negative-concord.1,negative-concord.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "nella borsa" (borsa, NOUN, …) in teaching example 1 and item 1; blank niente unchanged.
+negative-concord	penna	negative-concord.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "un libro" (libro, …) in item 6: "Non ho neanche un libro."; blank neanche unchanged.
+imperative-informal	quaderni	imperative-informal.2,imperative-informal.p1,imperative-informal.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "i libri" (libro, …) in teaching example 2, item 2 and probe p1; blank aprite unchanged.
+imperative-informal	luca	imperative-informal.9	above	N	Personal name.
+imperative-formal-lei	luca	imperative-formal-lei.3,imperative-formal-lei.teaching.contrast.1	above	N	Personal name.
+imperative-formal-lei	cognome	imperative-formal-lei.5,imperative-formal-lei.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by nome (NOUN, …): "Mi dica il suo nome" in item 5 and probe p3; blank "Mi dica" unchanged.
+imperative-formal-lei	foglio	imperative-formal-lei.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "alla pagina" (pagina, NOUN, …): "Firmi in fondo alla pagina."; blank Firmi unchanged.
+imperative-formal-lei	vetro	imperative-formal-lei.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "la porta" (porta, NOUN, …): "Non tocchi la porta, signora."; blank "Non tocchi" unchanged.
+imperative-formal-lei	dov'è	imperative-formal-lei.10	unmatched	B	Contraction of dove + è (essere), both rank-… words [I].
+partitive-and-quantities	pere	partitive-and-quantities.3,partitive-and-quantities.p2,partitive-and-quantities.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by pane (NOUN, …): "Prendo un chilo di pane."; blank di unchanged (rule also updated).
+partitive-and-quantities	farina	partitive-and-quantities.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by tempo (NOUN, …): "Mi serve un po’ di tempo."; blank "un po’ di" unchanged.
+partitive-and-quantities	panna	partitive-and-quantities.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Item 7 rewritten "Metti della carta nella borsa." (carta …, borsa …, mettere …); blank della and feminine singular partitive unchanged.
+partitive-and-quantities	salsa	partitive-and-quantities.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Removed in the same rewrite of item 7.
+partitive-and-quantities	preso	partitive-and-quantities.9	mixed	B	Contextual lemma and use [I]: prendere (VERB), rank withheld participle in "Ho preso due bottiglie d’acqua".
+partitive-and-quantities	d'acqua	partitive-and-quantities.9	unmatched	B	Contraction di + acqua (NOUN, rank withheld).
+partitive-and-quantities	etto	partitive-and-quantities.10	above	T	"un etto di" is the blank of item 10 and the note teaches that an etto is a hundred grams: the measure word is the target.
+partitive-and-quantities	prosciutto	partitive-and-quantities.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by formaggio (NOUN, …): "Vorrei un etto di formaggio."; blank unchanged.
+demonstratives-questo-quello	muro	demonstratives-questo-quello.3,demonstratives-questo-quello.teaching.contrast.1	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "alla porta" (porta, …): "Preferisco quello vicino alla porta."; blank quello unchanged.
+demonstratives-questo-quello	zaini	demonstratives-questo-quello.4,demonstratives-questo-quello.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by studenti (studente, NOUN, …): "Chi sono quegli studenti laggiù?" keeps quegli before s+consonant; item 4 and probe p2 updated.
+demonstratives-questo-quello	gonna	demonstratives-questo-quello.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by camicia (NOUN, …): "Vorrei quella camicia blu."; blank quella (feminine singular) unchanged.
+demonstratives-questo-quello	vetrina	demonstratives-questo-quello.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Removed in the same rewrite (quella camicia blu; blu ADJ).
+demonstratives-questo-quello	costa	demonstratives-questo-quello.8	mixed	B	Contextual lemma and use [I]: costare (VERB), rank withheld in "Quanto costa".
+demonstratives-questo-quello	quell'ombrello	demonstratives-questo-quello.8	unmatched	T	Blank of item 8: elided quell' before a vowel is the form taught.
+comparatives-superlatives	marta	comparatives-superlatives.1,comparatives-superlatives.teaching.examples.1	above	N	Personal name.
+comparatives-superlatives	luminosa	comparatives-superlatives.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by grande (X, …): "la stanza più grande della casa"; blank più unchanged.
+ci-locative	padova	ci-locative.2,ci-locative.teaching.examples.2	above	N	Place name (Padua).
+ci-locative	paola	ci-locative.3,ci-locative.teaching.contrast.1	above	N	Personal name.
+ci-locative	biblioteca	ci-locative.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "in centro" (centro, NOUN, …) in item 4; blank "Ci andiamo" unchanged.
+ci-locative	bella	ci-locative.6	mixed	B	Contextual lemma and use [I]: bello (ADJ), rank withheld; the NOUN reading is not used.
+ci-locative	bari	ci-locative.p1	above	N	Place name (Bari).
+ne-partitive	pere	ne-partitive.2,ne-partitive.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "Quanti libri hai?" (libro, …) in teaching example 2 and item 2; blank "Ne ho tre" unchanged.
+ne-partitive	guanti	ne-partitive.3,ne-partitive.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by biglietti (biglietto, …) in contrast and item 3; blank unchanged.
+ne-partitive	tutti	ne-partitive.3,ne-partitive.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: tutto (X), rank withheld ("li prendo tutti").
+ne-partitive	penne	ne-partitive.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by borse (borsa, NOUN, …): "Hai delle borse? Ne vorrei una blu."; blank Ne unchanged.
+ne-partitive	pesche	ne-partitive.5,ne-partitive.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by camicie (camicia, …) in item 5 and probe p2; blank comprate (feminine plural agreement) unchanged.
+ne-partitive	latte	ne-partitive.7	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Item 7 rewritten "Quanta acqua bevi? Ne bevo un bicchiere." (acqua …, bere, bicchiere …); blank Ne unchanged.
+ne-partitive	litro	ne-partitive.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Removed in the same rewrite of item 7 (un bicchiere).
+ne-partitive	olive	ne-partitive.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "altro pane" (pane, …) in item 9; blank ne unchanged.
+time-duration-da-fa-per	gennaio	time-duration-da-fa-per.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "da ieri" (ieri, ADV, …) in item 4; blank da unchanged.
+time-duration-da-fa-per	luca	time-duration-da-fa-per.5,time-duration-da-fa-per.p2	above	N	Personal name.
+time-duration-da-fa-per	un'ora	time-duration-da-fa-per.6	unmatched	B	Elided un' + ora (hour, lemma ora, rank withheld).
+time-duration-da-fa-per	piove	time-duration-da-fa-per.7,time-duration-da-fa-per.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Item 7 and probe p3 rewritten "Non lavoro da tre settimane." (lavorare in band); blank da unchanged.
+time-duration-da-fa-per	l'autobus	time-duration-da-fa-per.9	unmatched	B	Elided l' + autobus (NOUN, rank withheld).
+time-duration-da-fa-per	mezz'ora	time-duration-da-fa-per.9	unmatched	B	Elided mezz' = mezza (mezzo, X, rank withheld) + ora (rank withheld); transparent compound of in-band parts [I].
+time-duration-da-fa-per	italia	time-duration-da-fa-per.10	above	N	Country name.
+irregular-noun-gender-and-plural	lentamente	irregular-noun-gender-and-plural.2,irregular-noun-gender-and-plural.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by ", per favore" in teaching example 2 and item 2; blank "le mani" unchanged.
+irregular-noun-gender-and-plural	mostra	irregular-noun-gender-and-plural.5	mixed	B	Contextual lemma and use [I]: mostrare (VERB), rank withheld third person singular.
+irregular-noun-gender-and-plural	aperte	irregular-noun-gender-and-plural.5	above	B	Participle used as adjective [I]: aprire (VERB), rank withheld feminine plural of aperto; lexicon lists the adjective separately above band.
+irregular-noun-gender-and-plural	radio	irregular-noun-gender-and-plural.8	mixed	T	Blank of item 8: invariable feminine noun radio in the plural is the form taught (note: "Feminine radio stays the same in the plural").
+irregular-noun-gender-and-plural	farmacie	irregular-noun-gender-and-plural.9	above	T	Blank of item 9: the plural -cia > -cie spelling pattern is what the note teaches.
+necessity-bisogna-ci-vuole	crema	necessity-bisogna-ci-vuole.3,necessity-bisogna-ci-vuole.p2,necessity-bisogna-ci-vuole.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "questa torta" (torta, NOUN, …): "Per questa torta ci vogliono tre uova."; blank ci vogliono unchanged.
+necessity-bisogna-ci-vuole	tessera	necessity-bisogna-ci-vuole.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "il corso" (corso, X, …): "Per il corso bisogna portare una foto."; blank bisogna unchanged.
+subject-position-and-word-order	arrivato	subject-position-and-word-order.1,subject-position-and-word-order.teaching.examples.1	mixed	B	Contextual lemma and use [I]: arrivare (VERB), rank withheld participle in "È arrivato".
+subject-position-and-word-order	postino	subject-position-and-word-order.1,subject-position-and-word-order.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by dottore (NOUN, …): "È arrivato il dottore."; blank updated, word order unchanged.
+subject-position-and-word-order	marta	subject-position-and-word-order.2,subject-position-and-word-order.teaching.examples.2	above	N	Personal name.
+subject-position-and-word-order	paolo	subject-position-and-word-order.5,subject-position-and-word-order.6	above	N	Personal name.
+subject-position-and-word-order	maestra	subject-position-and-word-order.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by signora (NOUN, …): "Ha telefonato la signora poco fa."; blank "la signora".
+relative-che	pisa	relative-che.1,relative-che.teaching.examples.1	above	N	Place name (Pisa).
+relative-che	penna	relative-che.2,relative-che.p3,relative-che.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by chiave (NOUN, …): "La chiave che cerchi è qui." in teaching example 2, item 2, probe p3; blank che unchanged.
+relative-che	muro	relative-che.5	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by negozio (NOUN, …): "Il negozio che vedi è nuovo."; blank "che vedi" unchanged.
+relative-che	mail	relative-che.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by lettera (NOUN, …): "La lettera che ho scritto è breve."; blank unchanged.
+relative-che	scritto	relative-che.7	mixed	B	Contextual lemma and use [I]: scrivere (VERB), rank withheld participle in "che ho scritto".
+relative-che	dov'è	relative-che.9	unmatched	B	Contraction of dove + è (essere), both rank-… words [I].
+adverbs-mente-position	lentamente	adverbs-mente-position.1,adverbs-mente-position.p1,adverbs-mente-position.teaching.examples.1	above	T	Blank of item 1 and probe p1: the -mente adverb formation is the target of the skill.
+adverbs-mente-position	luca	adverbs-mente-position.2,adverbs-mente-position.p2,adverbs-mente-position.teaching.examples.2	above	N	Personal name.
+adverbs-mente-position	mail	adverbs-mente-position.5,adverbs-mente-position.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by lettera (NOUN, …) in item 5 and probe p3; blank ancora unchanged.
+adverbs-mente-position	salita	adverbs-mente-position.7	above	B	Contextual lemma and use [I]: salire (VERB), rank withheld feminine participle of "è mai salita su un aereo"; the NOUN salita is not meant.
+shopping-money-vocab	scontrino	shopping-money-vocab.1,shopping-money-vocab.p1,shopping-money-vocab.teaching.examples.1	above	T	Topic word of the shopping vocabulary skill; blank of item 1 and probe p1.
+shopping-money-vocab	euro	shopping-money-vocab.2,shopping-money-vocab.9,shopping-money-vocab.teaching.examples.2	above	T	Topic word (money) of the shopping vocabulary skill [I]; appears in teaching example 2 and items 2, 9, 10.
+shopping-money-vocab	c'è	shopping-money-vocab.3,shopping-money-vocab.teaching.contrast.1	unmatched	B	Contraction ci + è (essere), both in band [I].
+shopping-money-vocab	sconto	shopping-money-vocab.3,shopping-money-vocab.teaching.contrast.1	above	T	Topic word; blank "uno sconto" of item 3.
+shopping-money-vocab	cappotto	shopping-money-vocab.3,shopping-money-vocab.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by libro : "C’è uno sconto su questo libro?"; blank unchanged.
+shopping-money-vocab	contanti	shopping-money-vocab.4,shopping-money-vocab.p3	above	T	Topic word; blank "in contanti" of item 4 and probe p3.
+shopping-money-vocab	pomodori	shopping-money-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by pane (NOUN, …): "Vorrei mezzo chilo di pane."; blank chilo unchanged.
+shopping-money-vocab	scritto	shopping-money-vocab.7	mixed	B	Contextual lemma and use [I]: scrivere (VERB), rank withheld participle in "è scritto sull’etichetta".
+shopping-money-vocab	sull'etichetta	shopping-money-vocab.7	unmatched	T	Topic word etichetta; blank of item 7.
+shopping-money-vocab	cassa	shopping-money-vocab.8	above	T	Topic word; blank "alla cassa" of item 8.
+shopping-money-vocab	monete	shopping-money-vocab.9	above	T	Topic word; blank of item 9.
+shopping-money-vocab	banconota	shopping-money-vocab.10	above	T	Topic word; blank of item 10.
+travel-transport-vocab	binario	travel-transport-vocab.1,travel-transport-vocab.p1,travel-transport-vocab.teaching.examples.1	above	T	Topic word; blank of item 1, probe p1.
+travel-transport-vocab	vagone	travel-transport-vocab.2,travel-transport-vocab.teaching.examples.2	above	T	Topic word; blank of item 2.
+travel-transport-vocab	l'autobus	travel-transport-vocab.3,travel-transport-vocab.teaching.contrast.1	unmatched	B	Elided l' + autobus (NOUN, rank withheld).
+travel-transport-vocab	l'ora	travel-transport-vocab.6	unmatched	B	Elided l' + ora (rank withheld).
+travel-transport-vocab	tabellone	travel-transport-vocab.6	above	T	Topic word; blank of item 6.
+travel-transport-vocab	partenze	travel-transport-vocab.6	above	T	Topic word of the travel vocabulary skill [I]: the departure board (rule and probe option "partenza").
+travel-transport-vocab	c'è	travel-transport-vocab.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Item 7 rewritten as "Qui bisogna convalidare questo biglietto." (c’è/avviso removed); blank convalidare unchanged.
+travel-transport-vocab	avviso	travel-transport-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Removed in the rewrite of item 7 (notice dropped; see c’è).
+travel-transport-vocab	convalidare	travel-transport-vocab.7	above	T	Topic word; blank of item 7.
+travel-transport-vocab	prenotazione	travel-transport-vocab.8,travel-transport-vocab.p3	above	T	Topic word; blank of item 8, probe p3.
+travel-transport-vocab	bagaglio	travel-transport-vocab.10	above	T	Topic word; blank of item 10.
+health-vocab	febbre	health-vocab.1,health-vocab.teaching.examples.1	above	T	Topic word; blank "ho la febbre" of item 1.
+health-vocab	farmacista	health-vocab.4	above	T	Topic word; blank "il farmacista" of item 4.
+health-vocab	tosse	health-vocab.5	above	T	Topic word; blank "la tosse" of item 5.
+health-vocab	dov'è	health-vocab.6	unmatched	B	Contraction of dove + è (essere), both rank-… words [I].
+health-vocab	farmacia	health-vocab.6	above	T	Topic word; blank of item 6.
+health-vocab	raffreddore	health-vocab.9	above	T	Topic word; blank of item 9.
+health-vocab	ricetta	health-vocab.10,health-vocab.p3	above	T	Topic word; blank "la ricetta" of item 10, probe p3.
+health-vocab	farmaco	health-vocab.10,health-vocab.p3	above	T	Health topic word (medicine) of the health vocabulary skill [I]; not itself the blank but a topic word of item 10.
+daily-routine-vocab	mezzogiorno	daily-routine-vocab.6,daily-routine-vocab.p3	above	T	Topic word; blank of item 6 and probe p3.
+daily-routine-vocab	undici	daily-routine-vocab.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by dieci (X, …): "Verso le dieci vado a letto."; blank unchanged.
+leisure-sports-vocab	venerdì	leisure-sports-vocab.1,leisure-sports-vocab.p1,leisure-sports-vocab.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by sabato (NOUN, …) in teaching example 1, item 1, probe p1.
+leisure-sports-vocab	martedì	leisure-sports-vocab.3,leisure-sports-vocab.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "la domenica" (domenica, …) in the contrast and item 3.
+leisure-sports-vocab	bici	leisure-sports-vocab.4	above	T	Topic word; blank "andare in bici" of item 4.
+leisure-sports-vocab	collina	leisure-sports-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by montagna (NOUN, …): "una passeggiata in montagna"; blank unchanged.
+leisure-sports-vocab	paolo	leisure-sports-vocab.6	above	N	Personal name.
+leisure-sports-vocab	ascolto	leisure-sports-vocab.7	mixed	B	Contextual lemma and use [I]: ascoltare (VERB), rank withheld first person present; blank "ascolto musica".
+leisure-sports-vocab	stadio	leisure-sports-vocab.9,leisure-sports-vocab.p3	above	T	Sports topic word of the leisure vocabulary skill [I] (item 9).
+leisure-sports-vocab	yoga	leisure-sports-vocab.10	above	T	Topic word; blank "fare yoga" of item 10 and rule.
+describing-people	barba	describing-people.4	above	T	Topic word; blank "la barba" of item 4.
+describing-people	luca	describing-people.6	above	N	Personal name.
+describing-people	ricci	describing-people.8,describing-people.p3	above	T	Topic word; blank "i capelli ricci" of item 8, probe p3.
+describing-people	lia	describing-people.9	unmatched	N	Personal name.
+describing-people	timida	describing-people.9	above	T	Topic word; blank of item 9.
+describing-people	allegro	describing-people.10	above	T	Topic word; blank of item 10.
+describing-people	piove	describing-people.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "quando è stanco" (stanco, ADJ, …) in item 10; blank allegro unchanged.
+feelings-vocab	lia	feelings-vocab.3,feelings-vocab.teaching.contrast.1	unmatched	N	Personal name.
+feelings-vocab	l'amico	feelings-vocab.5	unmatched	B	Elided l' + amico (X, rank withheld).
+feelings-vocab	sollievo	feelings-vocab.8	above	T	Topic word; blank of item 8.
+nature-and-animals-vocab	l'albero	nature-and-animals-vocab.1,nature-and-animals-vocab.teaching.examples.1	unmatched	T	Topic word; blank of item 1, rule ("a tree and a forest").
+nature-and-animals-vocab	c'è	nature-and-animals-vocab.1,nature-and-animals-vocab.teaching.examples.1	unmatched	B	Contraction ci + è (essere), both in band [I].
+nature-and-animals-vocab	panchina	nature-and-animals-vocab.1,nature-and-animals-vocab.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by cane (NOUN, …): "Sotto l’albero c’è un cane."; blank unchanged.
+nature-and-animals-vocab	volpe	nature-and-animals-vocab.2,nature-and-animals-vocab.p1,nature-and-animals-vocab.teaching.examples.2	above	T	Animal topic word of the nature and animals vocabulary skill [I].
+nature-and-animals-vocab	sentiero	nature-and-animals-vocab.3,nature-and-animals-vocab.teaching.contrast.1	above	T	Landscape topic word of the skill [I].
+nature-and-animals-vocab	riva	nature-and-animals-vocab.4	above	T	Landscape topic word of the skill [I].
+nature-and-animals-vocab	foglia	nature-and-animals-vocab.7,nature-and-animals-vocab.p2	above	T	Topic word; blank of item 7, probe p2.
+nature-and-animals-vocab	mucca	nature-and-animals-vocab.10	above	T	Topic word; blank of item 10.
+sapere-vs-conoscere	posta	sapere-vs-conoscere.1,sapere-vs-conoscere.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by negozio (NOUN, …): "Non so quando chiude il negozio."; blank so unchanged.
+sapere-vs-conoscere	trattore	sapere-vs-conoscere.3,sapere-vs-conoscere.p2,sapere-vs-conoscere.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by macchina (NOUN, …): "Sara sa guidare la macchina." in contrast, item 3 and probe p2; blank sa unchanged.
+sapere-vs-conoscere	patente	sapere-vs-conoscere.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "le chiavi" (chiave, …): "non ho le chiavi con me"; blank posso unchanged.
+sapere-vs-conoscere	dov'è	sapere-vs-conoscere.6	unmatched	B	Contraction of dove + è (essere), both rank-… words [I].
+sapere-vs-conoscere	l'ingresso	sapere-vs-conoscere.6	unmatched	B	Elided l' + ingresso (NOUN, rank withheld).
+sapere-vs-conoscere	conosciuto	sapere-vs-conoscere.8	mixed	B	Contextual lemma and use [I]: conoscere (VERB), rank withheld participle ("ho conosciuto"); the skill target.
+sapere-vs-conoscere	marta	sapere-vs-conoscere.8	above	N	Personal name.
+open-closed-e-o	pesca	open-closed-e-o.1,open-closed-e-o.teaching.contrast.1,open-closed-e-o.teaching.examples.1,open-closed-e-o.teaching.examples.2	mixed	T	Blank of items 1-2: the homograph pesca (fruit / fishing) and its stressed e is the topic of the skill.
+open-closed-e-o	matura	open-closed-e-o.1,open-closed-e-o.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by fresca (fresco, ADJ, …): "La pesca è dolce e fresca."; blank pesca unchanged.
+open-closed-e-o	contesto	open-closed-e-o.3,open-closed-e-o.teaching.contrast.1	above	T	Blank of item 3: the word contesto is the item target (context disambiguating pesca).
+open-closed-e-o	botte	open-closed-e-o.4,open-closed-e-o.5	above	T	Blank of items 4-5: the homograph botte (barrel / blows) is the contrast taught.
+open-closed-e-o	ricevute	open-closed-e-o.5	above	B	Contextual lemma and use [I]: ricevere (VERB), rank withheld feminine plural participle ("botte ricevute"); NOUN ricevuta not meant.
+open-closed-e-o	banco	open-closed-e-o.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "al bar" (bar, NOUN, …): "Prendo un caffè al bar."; blank caffè unchanged.
+open-closed-e-o	marco	open-closed-e-o.8	above	N	Personal name.
+open-closed-e-o	sull'albero	open-closed-e-o.p1	unmatched	B	Contraction su + l' + albero (NOUN, rank withheld).
+s-and-z-voicing	vaso	s-and-z-voicing.2,s-and-z-voicing.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "sul tavolo" (tavolo, …): "Ho messo una rosa sul tavolo."; blank rosa unchanged.
+s-and-z-voicing	pasta	s-and-z-voicing.3,s-and-z-voicing.teaching.contrast.1	above	T	Blank of item 3 (s before t listening example); also item word of probe p2 options.
+s-and-z-voicing	zaino	s-and-z-voicing.5	above	T	Blank of item 5: z sound example.
+s-and-z-voicing	sottile	s-and-z-voicing.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by calda (caldo, X, …): "Mi piace questa pizza calda."; blank pizza unchanged.
+s-and-z-voicing	zoo	s-and-z-voicing.8	above	T	Blank of item 8: z sound example.
+s-and-z-voicing	zebra	s-and-z-voicing.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by orso (NOUN, …): "Allo zoo abbiamo visto un orso."; blank zoo unchanged.
+s-and-z-voicing	all'olio	s-and-z-voicing.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "al pane" (pane, …): "Il sale è vicino al pane."; blank sale unchanged.
+elision-and-truncation	un'amica	elision-and-truncation.1,elision-and-truncation.teaching.examples.1	unmatched	T	Blank of item 1: the elision taught.
+elision-and-truncation	zucchero	elision-and-truncation.4,elision-and-truncation.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by pane : "Vorrei un po’ di pane, grazie." in item 4 and probe p3; blank "un po’" unchanged.
+elision-and-truncation	l'acqua	elision-and-truncation.5	unmatched	T	Blank of item 5: the elision taught.
+elision-and-truncation	rubinetto	elision-and-truncation.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by fiume (NOUN, …): "L’acqua del fiume è fresca."; blank unchanged.
+elision-and-truncation	un'altra	elision-and-truncation.7	unmatched	T	Blank of item 7: the elision taught.
+elision-and-truncation	all'alba	elision-and-truncation.9	unmatched	T	Blank of item 9: the elided preposition taught.
+elision-and-truncation	lunedì	elision-and-truncation.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by domenica : "ogni domenica"; blank unchanged.
+elision-and-truncation	bell'esempio	elision-and-truncation.10	unmatched	T	Blank of item 10: the truncation/elision taught (bello > bell').
+voiceless-stops-unaspirated	paolo	voiceless-stops-unaspirated.4	above	N	Personal name (blank of item 4, used as an onset example).
+voiceless-stops-unaspirated	bagnato	voiceless-stops-unaspirated.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by nuovo: "Il tetto è nuovo."; blank tetto unchanged.
+voiceless-stops-unaspirated	dado	voiceless-stops-unaspirated.7	above	T	Blank of item 7: d example word the skill is about.
+voiceless-stops-unaspirated	pacco	voiceless-stops-unaspirated.9	above	T	Blank of item 9: p example word the skill is about.
+voiceless-stops-unaspirated	taglio	voiceless-stops-unaspirated.p1	mixed	B	Contextual lemma and use [I]: tagliare (VERB), rank withheld first person present in "Taglio il pane per tutti".
+voiceless-stops-unaspirated	tutti	voiceless-stops-unaspirated.p1	mixed	B	Contextual lemma and use [I]: tutto (X), rank withheld ("per tutti").
+everyday-connectors	piove	everyday-connectors.2,everyday-connectors.p2,everyday-connectors.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "Fa freddo, quindi resto in casa." in teaching example 2, item 2, probe p2; blank quindi unchanged.
+everyday-connectors	mele	everyday-connectors.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Item 5 rewritten "Prima lavo i piatti, poi esco."; blank poi unchanged.
+everyday-connectors	taglio	everyday-connectors.5	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Removed in the same rewrite of item 5.
+everyday-connectors	c'è	everyday-connectors.8	unmatched	B	Contraction ci + è (essere), both in band [I].
+everyday-connectors	bus	everyday-connectors.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by autobus (NOUN, …): "Non c’è l’autobus."; blank Allora unchanged.
+invitations-and-arrangements	volentieri	invitations-and-arrangements.2,invitations-and-arrangements.p2,invitations-and-arrangements.teaching.examples.2	above	T	Blank of item 2 and probe p2: the acceptance word is the target.
+invitations-and-arrangements	c'è	invitations-and-arrangements.5,invitations-and-arrangements.p3	unmatched	B	Contraction ci + è (essere), both in band [I].
+invitations-and-arrangements	all'ingresso	invitations-and-arrangements.6	unmatched	B	Contraction a + l' + ingresso (NOUN, rank withheld) [I]; also the blank of item 6 (meeting point).
+invitations-and-arrangements	venerdì	invitations-and-arrangements.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by sabato : "Per me va benissimo sabato."; blank "va benissimo" unchanged.
+invitations-and-arrangements	rimandare	invitations-and-arrangements.9	above	T	Blank of item 9: the verb for changing the date is the target.
+online-transactions	carrello	online-transactions.1,online-transactions.p1,online-transactions.teaching.examples.1	above	T	Topic word; blank "al carrello" of item 1, probe p1.
+online-transactions	l'indirizzo	online-transactions.2,online-transactions.teaching.examples.2	unmatched	T	Topic word; part of blank "l’indirizzo di consegna" of item 2.
+online-transactions	consegna	online-transactions.2,online-transactions.teaching.examples.2	mixed	T	Topic word; part of the blank of item 2.
+online-transactions	compare	online-transactions.3,online-transactions.p2,online-transactions.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "c’è scritto" (essere + scrivere, in band): "Sul sito c’è scritto «Pagamento riuscito»."; blank unchanged.
+online-transactions	scritta	online-transactions.3,online-transactions.p2,online-transactions.teaching.contrast.1	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Removed in the same rewrite (c’è scritto).
+online-transactions	pagamento	online-transactions.3,online-transactions.p2,online-transactions.teaching.contrast.1	above	T	Topic word; blank "Pagamento riuscito" of item 3.
+online-transactions	sconto	online-transactions.4	above	T	Topic word; blank "codice sconto" of item 4.
+online-transactions	spedizione	online-transactions.5,online-transactions.p3	above	T	Topic word; blank of item 5, probe p3.
+online-transactions	costa	online-transactions.5,online-transactions.p3	mixed	B	Contextual lemma and use [I]: costare (VERB), rank withheld in "La spedizione costa".
+online-transactions	euro	online-transactions.5,online-transactions.p3	above	T	Money topic word of the online transactions skill [I] (price in item 5).
+online-transactions	conferma	online-transactions.7	mixed	T	Topic word; blank of item 7.
+online-transactions	prenotazione	online-transactions.7	above	T	Booking topic word of the skill [I] (item 7 "conferma della prenotazione").
+online-transactions	ricevuta	online-transactions.10	mixed	T	Topic word; blank of item 10.
+relaying-the-main-point	l'avviso	relaying-the-main-point.1,relaying-the-main-point.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "Il sito dice che…" (sito, X, …) in teaching example 1 and item 1; blank unchanged.
+relaying-the-main-point	museo	relaying-the-main-point.1,relaying-the-main-point.teaching.examples.1,relaying-the-main-point.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by negozio in teaching examples 1-2 and items 1-2; blank "apre/chiude alle dieci" unchanged.
+relaying-the-main-point	aula	relaying-the-main-point.4,relaying-the-main-point.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by sala (NOUN, …): "è in sala due" (blank updated), item 4 and probe p1.
+relaying-the-main-point	cartello	relaying-the-main-point.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "La guida dice di usare l’altra porta."; blank unchanged.
+relaying-the-main-point	l'altra	relaying-the-main-point.6	unmatched	B	Elided l' + altra (lemma altro, in band) [I].
+relaying-the-main-point	luca	relaying-the-main-point.7	above	N	Personal name.
+relaying-the-main-point	penna	relaying-the-main-point.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by borsa : "Luca chiede di portare una borsa."; blank updated accordingly.
+relaying-the-main-point	aperto	relaying-the-main-point.8	mixed	B	Participle used as adjective [I]: aprire (VERB), rank withheld ("resta aperto"); lexicon lists the adjective separately above band.
+relaying-the-main-point	l'ingresso	relaying-the-main-point.9	unmatched	B	Elided l' + ingresso (NOUN, rank withheld).
+relaying-the-main-point	gratuito	relaying-the-main-point.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by libero (X, …): "l’ingresso è libero" (blank updated), probe p3 ask updated.
+relaying-the-main-point	mail	relaying-the-main-point.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by lettera : "La lettera dice che l’incontro è domani."; blank unchanged.
+relaying-the-main-point	l'incontro	relaying-the-main-point.10	unmatched	B	Elided l' + incontro (X, rank withheld).
+relaying-the-main-point	marta	relaying-the-main-point.p2	above	N	Personal name.
+group-task-language	d'accordo	group-task-language.4,group-task-language.p2	unmatched	T	Blank "Sono d’accordo" of item 4 and probe p2: the target phrase (di + accordo, accordo rank withheld).
+group-task-language	proposta	group-task-language.4,group-task-language.p2	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by idea (NOUN, …): "Sono d’accordo con la tua idea."; blank unchanged.
+group-task-language	cartello	group-task-language.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by sito : "per il sito".
+group-task-language	modulo	group-task-language.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by messaggio : "prima di inviare il messaggio".
+polite-requests	l'uscita	polite-requests.2,polite-requests.p1,polite-requests.teaching.examples.2	unmatched	B	Elided l' + uscita (NOUN, rank withheld).
+polite-requests	modulo	polite-requests.6,polite-requests.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by biglietto in items 6, 7 and probe p3; blanks avere / "può aiutare" unchanged.
+polite-requests	cortesia	polite-requests.8	above	T	Blank "Per cortesia" of item 8.
+polite-requests	cappotto	polite-requests.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by borsa : "dove posso lasciare la borsa?"; blank unchanged.
+polite-requests	un'informazione	polite-requests.10	unmatched	B	Elided un' + informazione (NOUN, rank withheld).
+informal-messages	rossi	informal-messages.3,informal-messages.teaching.contrast.1	above	N	Surname in a formal address (signora Rossi).
+informal-messages	l'appuntamento	informal-messages.3,informal-messages.teaching.contrast.1	unmatched	B	Elided l' + appuntamento (NOUN, in band: also used in health-vocab).
+informal-messages	tutti	informal-messages.6	mixed	B	Contextual lemma and use [I]: tutto (X), rank withheld ("da tutti noi").
+informal-messages	piove	informal-messages.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by "se fa freddo" (fare, freddo in band): "Comunque io vengo anche se fa freddo."; blank Comunque unchanged.
+informal-messages	rivederti	informal-messages.10	unmatched	B	Verb + clitic [I]: rivedere (VERB), rank withheld infinitive with ti.
+informal-messages	giugno	informal-messages.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see it-proposed-rewrites.jsonl): Replaced by domenica : "prima di domenica"; blank "A presto" unchanged.
+informal-messages	anch'io	informal-messages.p1	unmatched	B	Contraction anche + io (both rank-… words) [I].

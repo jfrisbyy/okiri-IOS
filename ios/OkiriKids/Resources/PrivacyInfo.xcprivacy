@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Okiri Kids' privacy manifest (docs/okiri-kids-v1-build.md §1, docs/okiri-kids-spec.md §2.3).
+  v1 collects nothing: progress, profiles and parent settings stay on the device; speech is recognised on
+  the device and never stored. No tracking, no tracking domains, no third-party SDKs.
+  If parent sync ships (the `kids` function), add the parent account's email (linked, app functionality)
+  and "other usage data" for the daily counts, and update the App Privacy label to match.
+  ios/tools/kids_safety_lint.py checks this file on every Kids harness run.
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

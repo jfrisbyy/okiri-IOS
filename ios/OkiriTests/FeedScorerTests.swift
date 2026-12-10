@@ -88,6 +88,33 @@ struct FeedScorerTests {
 
     // MARK: Properties
 
+    @Test func aLateProfileReplacesTheCachedLevelFallbackOnlyWithinItsTarget() {
+        let french = TargetLanguageConfig.french
+        let spanish = TargetLanguageConfig.synthetic("es", capabilities: [.lexicon])
+        let cache = FeedComprehensionCache()
+        var inputs = FeedScoringInputs(vocabulary: snapshot(french))
+        inputs.comprehensionCache = cache
+        let frenchContext = FeedRankContext(level: .A2, taste: FeedTaste(), now: now, watchingUnlocked: true, language: french)
+        let spanishContext = FeedRankContext(level: .A2, taste: FeedTaste(), now: now, watchingUnlocked: true, language: spanish)
+        let bare = item("shared-id", level: .A2)
+        let fallback = FeedScorer(context: frenchContext, inputs: inputs).value(bare).comprehension
+        #expect(fallback.coverage == nil && fallback.fit == Tuning.feedNoLexFitDiscount)
+
+        let profile = lex(known: 86, unknown: 14)
+        inputs.profiles[bare.id] = profile
+        let withProfile = FeedScorer(context: frenchContext, inputs: inputs).value(bare).comprehension
+        #expect(withProfile.coverage != nil)
+
+        let spanishPrior = VocabularySnapshot.prior(config: spanish, level: .A2)
+        let expected = Comprehensibility.coverage(lex: profile, snapshot: spanishPrior, title: bare.title)
+        let spanishValue = FeedScorer(context: spanishContext, inputs: inputs).value(bare).comprehension
+        #expect(spanishValue.coverage == expected)
+        #expect(spanishValue.coverage != withProfile.coverage)
+
+        inputs.profiles = [:]
+        #expect(FeedScorer(context: frenchContext, inputs: inputs).value(bare).comprehension == fallback)
+    }
+
     @Test(arguments: TargetLanguageConfig.testRuns)
     func valueRisesWithTasteAndWithTheServersPriors(_ language: TargetLanguageConfig) {
         var rng = SeededGenerator(seed: 10)
@@ -299,5 +326,24 @@ struct FeedScorerTests {
             #expect(ids.allSatisfy { Int($0.dropFirst())! % 2 == 0 }, "seed \(seed): \(ids)")
             #expect(!page.items.contains { $0.why == FeedReason.exploring.line(language: .french, kind: $0.kind) })
         }
+    }
+
+    /// Engine audit C9: a negative τ tightens the zone thresholds on the target-only tier.
+    @Test func negativeToleranceTightensTargetTierZones() {
+        let language = TargetLanguageConfig.french
+        let neutral = Comprehensibility.context(config: language, level: .A2, support: .target, tolerance: 0)
+        let careful = Comprehensibility.context(config: language, level: .A2, support: .target, tolerance: -0.05)
+        let generous = Comprehensibility.context(config: language, level: .A2, support: .target, tolerance: 0.05)
+        #expect(FeedScorer.zone(coverage: 0.96, context: neutral, language: language) == .comfort)
+        #expect(FeedScorer.zone(coverage: 0.96, context: careful, language: language) == .stretch)
+        #expect(FeedScorer.zone(coverage: 0.90, context: careful, language: language) == .stretch)
+        #expect(FeedScorer.zone(coverage: 0.89, context: careful, language: language) == .harder)
+        #expect(FeedScorer.zone(coverage: 0.91, context: generous, language: language) == .comfort)
+        // The dual tier keeps its positive support shift whatever τ is.
+        let dual = Comprehensibility.context(config: language, level: .A2, support: .dual, tolerance: 0)
+        let dualCareful = Comprehensibility.context(config: language, level: .A2, support: .dual, tolerance: -0.05)
+        #expect(FeedScorer.zone(coverage: 0.84, context: dual, language: language) == .comfort)
+        #expect(FeedScorer.zone(coverage: 0.84, context: dualCareful, language: language) == .stretch)
+        #expect(FeedScorer.zone(coverage: 0.88, context: dualCareful, language: language) == .comfort)
     }
 }

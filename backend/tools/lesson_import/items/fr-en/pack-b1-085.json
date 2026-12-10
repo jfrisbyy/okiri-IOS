@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-085",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "ba83101c-3b7f-4831-8bc7-eee171f4b81e",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "supposer",
+   "sécurité",
+   "promettre",
+   "chien",
+   "près"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Dogs, safety and promises",
+  "intro": null,
+  "entries": [
+   {
+    "form": "supposer",
+    "meaning": "to suppose",
+    "example": "Je suppose que oui.",
+    "exampleMeaning": "I suppose so."
+   },
+   {
+    "form": "sécurité",
+    "meaning": "safety, security",
+    "example": "La sécurité est importante.",
+    "exampleMeaning": "Safety is important."
+   },
+   {
+    "form": "promettre",
+    "meaning": "to promise",
+    "example": "Je promets.",
+    "exampleMeaning": "I promise."
+   },
+   {
+    "form": "chien",
+    "meaning": "dog",
+    "example": "Le chien est grand.",
+    "exampleMeaning": "The dog is big."
+   },
+   {
+    "form": "près",
+    "meaning": "near, close",
+    "example": "La gare est près d'ici.",
+    "exampleMeaning": "The station is near here."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means 'dog'?",
+    "statement": null,
+    "options": [
+     "près",
+     "sécurité",
+     "chien"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "chien",
+    "meaning": "dog",
+    "hint": null,
+    "explanation": "'Chien' is a dog.",
+    "conceptId": null,
+    "targets": [
+     "chien"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« près » means « far ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "près",
+    "meaning": null,
+    "hint": null,
+    "explanation": "'Près' means near or close, the opposite of far.",
+    "conceptId": null,
+    "targets": [
+     "près"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I suppose so.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je suppose que oui.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "supposer",
+    "meaning": "to suppose",
+    "hint": null,
+    "explanation": "'Je suppose que oui' literally says 'I suppose that yes'.",
+    "conceptId": null,
+    "targets": [
+     "supposer"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:426.427.428.429.430"
+ }
+}

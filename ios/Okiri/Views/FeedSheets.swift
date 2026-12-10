@@ -170,9 +170,11 @@ struct FeedSettingsSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var confirmReset = false
+    @State private var futureTargetInterests: Set<FeedTopic>
 
     init(model: FeedModel) {
         self.model = model
+        _futureTargetInterests = State(initialValue: model.futureTargetInterests)
     }
 
     var body: some View {
@@ -181,6 +183,7 @@ struct FeedSettingsSheet: View {
                 header
                 cardTypes
                 levelSection
+                futureTargetInterestSection
                 FollowingSection(model: model)
                 NewsPreferencesSection()   // FE-14
                 LearnerProfileSection(model: model)   // FE-17/FE-23: every answer editable, Kiri's memory
@@ -276,6 +279,36 @@ struct FeedSettingsSheet: View {
         }
         .buttonStyle(GlassCapsuleButtonStyle(tint: selected ? Theme.primary : nil, fullWidth: true))
         .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    @ViewBuilder
+    private var futureTargetInterestSection: some View {
+        let options = model.futureTargetInterestOptions
+        if !options.isEmpty {
+            VStack(alignment: .leading, spacing: Space.md) {
+                sectionTitle("Interests for new languages")
+                Text("Choose topics to help pick your first cards when you start another language.")
+                    .scaledFont(14)
+                    .foregroundStyle(Theme.textMuted)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 128), spacing: Space.sm)], spacing: Space.sm) {
+                    ForEach(options) { topic in
+                        let selected = futureTargetInterests.contains(topic)
+                        Button {
+                            Haptics.select()
+                            var topics = futureTargetInterests
+                            if selected { topics.remove(topic) } else { topics.insert(topic) }
+                            model.setFutureTargetInterests(topics)
+                            futureTargetInterests = model.futureTargetInterests
+                        } label: {
+                            Label(topic.label, systemImage: selected ? "checkmark.circle.fill" : "circle")
+                                .scaledFont(14, weight: .semibold)
+                        }
+                        .buttonStyle(GlassCapsuleButtonStyle(tint: selected ? Theme.primary : nil, fullWidth: true))
+                        .accessibilityAddTraits(selected ? .isSelected : [])
+                    }
+                }
+            }
+        }
     }
 
     // MARK: Learned
@@ -460,6 +493,12 @@ struct FeedShadowingSheet: View {
         }
     }
 
+    /// Settings, only where Settings is the fix (no closure-valued ternary in a view).
+    private var micSettingsAction: (() -> Void)? {
+        guard recorder.availability.canOpenSettings else { return nil }
+        return { openSettings() }
+    }
+
     /// The microphone's state when it is not ready: why, with Settings only
     /// where Settings is the fix.
     @ViewBuilder
@@ -469,7 +508,7 @@ struct FeedShadowingSheet: View {
             FeedShadowingNoticeCard(
                 title: state.title,
                 message: state.message(typedAlternative: FeedShadowing.typedAlternative),
-                onOpenSettings: state.canOpenSettings ? { openSettings() } : nil
+                onOpenSettings: micSettingsAction
             )
         }
     }
@@ -509,7 +548,11 @@ struct FeedShadowingSheet: View {
             }
             .accessibilityElement(children: .combine)
         case .notice(let text):
-            FeedShadowingNoticeCard(title: nil, message: text, onOpenSettings: nil)
+            // A guest's recording was never transcribed (no session): say what signing in opens.
+            FeedShadowingNoticeCard(title: nil,
+                                    message: text == TalkServiceFailure.noKey.message && store.guestAccess(on: .card).asksToSignIn
+                                        ? GuestAccessCopy.hint(.speaking) : text,
+                                    onOpenSettings: nil)
         }
     }
 
@@ -567,7 +610,7 @@ struct FeedShadowingSheet: View {
                 case .unavailable(.permissionDenied): showSettingsAlert = true
                 case .unavailable(let other): stage = .notice(FeedShadowing.micNotice(for: other) ?? FeedShadowing.micFailedNotice)
                 case .audioSessionFailed: stage = .notice(FeedShadowing.micFailedNotice)
-                case .alreadyRecording: break
+                case .alreadyRecording, .invalidScope: break
                 }
             }
         }

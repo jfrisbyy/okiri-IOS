@@ -1,0 +1,159 @@
+{
+ "case": "pack-b2-007",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.84,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "f8194571-9c21-4d68-82a4-c7f5b4ac8d2a",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "réussir",
+   "avocat",
+   "assurer",
+   "remettre",
+   "sorte"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Work, Law and Kinds",
+  "intro": null,
+  "entries": [
+   {
+    "form": "réussir",
+    "meaning": "to succeed, to pass",
+    "example": "Elle réussit son examen.",
+    "exampleMeaning": "She passes her exam."
+   },
+   {
+    "form": "avocat",
+    "meaning": "lawyer",
+    "example": "Mon père est avocat.",
+    "exampleMeaning": "My father is a lawyer."
+   },
+   {
+    "form": "assurer",
+    "meaning": "to assure, to promise",
+    "example": "Je t'assure, c'est vrai.",
+    "exampleMeaning": "I assure you, it is true."
+   },
+   {
+    "form": "remettre",
+    "meaning": "to put back",
+    "example": "Il remet le livre sur la table.",
+    "exampleMeaning": "He puts the book back on the table."
+   },
+   {
+    "form": "sorte",
+    "meaning": "kind, sort",
+    "example": "Quelle sorte de pain ?",
+    "exampleMeaning": "What kind of bread?"
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"avocat\" mean?",
+    "statement": null,
+    "options": [
+     "teacher",
+     "lawyer",
+     "baker"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "avocat",
+    "meaning": "lawyer",
+    "hint": null,
+    "explanation": "\"Avocat\" means a lawyer, the person who works in law.",
+    "conceptId": null,
+    "targets": [
+     "avocat"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Réussir\" means \"to succeed\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "réussir",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Yes, \"réussir\" means to succeed, for example to pass an exam.",
+    "conceptId": null,
+    "targets": [
+     "réussir"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Mon père est _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "avocat",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "avocat",
+    "meaning": "lawyer",
+    "hint": "My father is a lawyer.",
+    "explanation": "\"Avocat\" is the word for a lawyer, used after \"est\" without an article for a job.",
+    "conceptId": null,
+    "targets": [
+     "avocat"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:537.538.539.540.541"
+ }
+}

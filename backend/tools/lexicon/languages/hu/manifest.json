@@ -1,0 +1,92 @@
+{
+  "language": "hu",
+  "status": "ready",
+  "plan_source": "FrequencyWords 2018 (hermitdave; OpenSubtitles 2018), content/2018/hu/hu_full.txt",
+  "resources": [
+    {
+      "id": "frequencies",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/hu/hu_full.txt",
+      "kind": "data",
+      "sha256": "d97b4e6017f16b1c0fc5c9bbb8a89e013adffd966c258951ed9067e0e0439689"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "kind": "evidence",
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "dictionary",
+      "url": "https://kaikki.org/dictionary/Hungarian/kaikki.org-dictionary-Hungarian.jsonl",
+      "kind": "data",
+      "sha256": "27dc483058ac0e95a37d4bcaee670150f9a1057679b2c02891b1c2ebad38847b"
+    },
+    {
+      "id": "dictionary_declaration",
+      "url": "https://kaikki.org/dictionary/",
+      "kind": "evidence",
+      "sha256": "cf9de3055d71ac51596e43a998724fc8ee192177fc7720f7227b02205e4b9e67"
+    },
+    {
+      "id": "dictionary_terms_pointer",
+      "url": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+      "kind": "evidence",
+      "sha256": "5baa4317d0a161c6f64e140e0c3e404bba8bf1f16ea9c08373e78ef7d45fddfb"
+    },
+    {
+      "id": "dictionary_license",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018).",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "quote": "CC-by-sa-4.0 for content.",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "frequencies"
+      ],
+      "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "English Wiktionary contributors, Hungarian entries; extracted by Wiktextract / kaikki.org. See individual page history on en.wiktionary.org for contributing authors.",
+      "url": "https://kaikki.org/dictionary/",
+      "quote": "This data is made available under the same licenses as Wiktionary - both CC-BY-SA and GFDL.",
+      "terms_resource": "dictionary_license",
+      "covers": [
+        "dictionary"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "frequency_file": "hu_full.txt",
+  "primary_format": "frequencywords",
+  "version": "FrequencyWords 2018",
+  "format": "dictionary",
+  "method": "Primary token counts joined to Wiktionary headwords and explicit inflection readings. Ambiguous or unattested forms remain in the coverage denominator. This is a bounded observed-mapping baseline; planned full morphology and register reweighting are separate.",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/hu.md",
+  "planned_mapping": "Hunspell hu_HU 1.9 (Magyar Ispell, \"szótárállományok morfológiai adatokkal\", by Németh László and Godó Ferenc), MPL-2.0 or LGPL-3.0+ [V: https://raw.githubusercontent.com/LibreOffice/dictionaries/master/hu_HU/README_hu_HU.txt read 2026-12-09], run server-side through the Hunspell morphological analysis and stemming calls [I]; hunmorph-foma (BSD-style [V-doc docs/languages/hu.md S18]) for prefix, stem and ending segmentation",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
+}

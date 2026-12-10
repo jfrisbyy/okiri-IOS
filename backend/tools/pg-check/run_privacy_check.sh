@@ -5,10 +5,11 @@
 #
 # Starts postgres:17 in Docker, stubs the Supabase pieces (pg_cron as a plain table, as for the account-deletion
 # check), applies the account-deletion chain (0002–0004, 0007–0011, 0013, the topic seed, 0014, 0016–0021, 0025–0028)
-# plus 0022 (revenue_events, store_subscriptions), then 0035 twice (it must re-apply cleanly). Runs the existing
+# plus 0022 (revenue_events, store_subscriptions), then 0035 twice (it must re-apply cleanly), and 0048/0050
+# (school roster and audit). Runs the existing
 # account_deletion_check.sql against the 0035 function (nothing it asserted may change), then privacy_check.sql:
-# financial rows kept and unlinked on deletion, B untouched, the registry, the three jobs scheduled once, and the
-# deletion-audit prune (closed rows past the retention only). Exit 0 when every assertion holds. Nothing is left running.
+# financial rows kept and unlinked on deletion, B untouched, the registry, the three jobs scheduled once, the
+# deletion-audit prune, and independent school and Personal retention. Nothing is left running.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 MIG="$(cd "$HERE/../../migrations" && pwd)"
@@ -43,6 +44,10 @@ for f in 0014_feed_candidates_v2.sql 0016_lesson_library.sql 0017_speak_transcri
   psql_run -f "/migrations/$f"
 done
 for i in 1 2; do echo "apply 0035_privacy_retention.sql ($i)"; psql_run -f /migrations/0035_privacy_retention.sql; done
+for f in 0048_school_organizations.sql 0050_school_roster.sql; do
+  echo "apply $f"
+  psql_run -f "/migrations/$f"
+done
 psql_run -f /check/account_deletion_check.sql
 psql_run -f /check/privacy_check.sql
 echo "pg-check: 0035 privacy retention OK"

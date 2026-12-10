@@ -1,0 +1,143 @@
+{
+ "case": "ml-venir-de-recent-past",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.9,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "bc677560-2c00-4279-874d-b28ce6521090",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "venir-de-recent-past",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Venir de: having just done",
+  "intro": {
+   "rule": "To say something happened a moment ago, use the present of venir + de + an infinitive. No past tense is needed.",
+   "example": "Elle vient de finir son travail.",
+   "exampleMeaning": "She has just finished her work.",
+   "commonMistake": "Putting the verb after de in a past form (a participle) instead of the infinitive."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "You walk into a room and want to say that you arrived only a moment ago. Which sentence fits?",
+    "statement": null,
+    "options": [
+     "Je vais arriver.",
+     "J'arrivais toujours.",
+     "Je viens d'arriver."
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Je viens d'arriver.",
+    "meaning": "I have just arrived.",
+    "hint": null,
+    "explanation": "Venir de + infinitive describes something that has just happened.",
+    "conceptId": "venir-de-recent-past",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false? This sentence is correct French.",
+    "statement": "Ils viennent de mangé.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "viennent de manger",
+    "meaning": null,
+    "hint": null,
+    "explanation": "False: after venir de, the verb stays in the infinitive (Ils viennent de manger).",
+    "conceptId": "venir-de-recent-past",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Les enfants _____ de rentrer de l'école.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "viennent",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "viennent",
+    "meaning": "have just (come)",
+    "hint": "The children have just come home from school.",
+    "explanation": "The immediate past uses venir in the present, here viennent to agree with les enfants, then de and an infinitive.",
+    "conceptId": "venir-de-recent-past",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I have just called my mother.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je viens d'appeler ma mère",
+    "accepted": [
+     "Je viens de téléphoner à ma mère"
+    ],
+    "closeEnough": [],
+    "form": "Je viens d'appeler",
+    "meaning": "I have just called",
+    "hint": null,
+    "explanation": "Use the present of venir + de/d' + the infinitive: je viens d'appeler.",
+    "conceptId": "venir-de-recent-past",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

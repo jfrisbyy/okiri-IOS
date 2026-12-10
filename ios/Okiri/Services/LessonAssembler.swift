@@ -180,7 +180,7 @@ struct LessonAssembler {
                 ?? taught.first { $0.conceptId == concept.id }.flatMap { reasons[$0.id] }
             return ConceptBlock(concept: concept, explanation: concept.description,
                                 example: example, reason: reason,
-                                teaching: FoundationContentLoader.teaching(for: concept.id)
+                                teaching: store.curriculumTeaching(for: concept.id)
                                     .map { Self.teaching($0, withholding: withheld) },
                                 isStalled: stalled.contains(concept.id))
         }

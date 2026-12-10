@@ -1035,14 +1035,24 @@ struct StoreTests {
 
         let picked = fresh()
         picked.recordAnswer(gapId: "g", correct: true, format: .multipleChoice, firstTry: true, now: now)
-        #expect(abs((picked.concept("c")?.alpha ?? 0) - (decayed(3.5) + 0.8)) < 1e-9)
+        // A picked answer counts for the share of it that knowledge explains (engine audit B2):
+        // `L / (L + (1 − L)·g)` at the earn line L, g the chance of picking right without knowing.
+        func share(_ guess: Double) -> Double {
+            let line = Tuning.masteryEarnThreshold
+            return line / (line + (1 - line) * guess)
+        }
+        let pickGuess = Tuning.masteryGuessRate(format: .multipleChoice, options: picked.optionCount) ?? 0
+        #expect(abs((picked.concept("c")?.alpha ?? 0) - (decayed(3.5) + 0.8 * share(pickGuess))) < 1e-9)
         #expect((picked.gaps[0].fsrs?.stability ?? 0) < (typed.gaps[0].fsrs?.stability ?? 0), "recognition earns a shorter interval than production")
         #expect(picked.gaps[0].consecutiveCorrect == 1 && picked.gaps[0].reviewCount == 1)
 
         // The extra multiplier (capstone) stacks on the format weight; a miss is a
         // lapse. The concept is learning, so this is not a check-in: no doubling.
         picked.recordAnswer(gapId: "g", correct: false, format: .trueFalse, firstTry: true, conceptWeight: Tuning.capstoneWeight, now: now)
-        #expect(abs((picked.concept("c")?.beta ?? 0) - (decayed(decayed(3.5)) + 0.5 * Tuning.capstoneWeight)) < 1e-9)
+        // A true/false miss is rarer than not knowing: it counts 1 / (1 − g) with g = 0.5.
+        let flipGuess = Tuning.masteryGuessRate(format: .trueFalse, options: picked.optionCount) ?? 0
+        #expect(abs((picked.concept("c")?.beta ?? 0)
+                    - (decayed(decayed(3.5)) + 0.5 * Tuning.capstoneWeight / (1 - flipGuess))) < 1e-9)
         #expect(picked.gaps[0].consecutiveCorrect == 0 && picked.gaps[0].fsrs?.lapses == 1)
         #expect(picked.checkInHistory.isEmpty)
     }
@@ -1375,13 +1385,18 @@ struct StoreTests {
         #expect(s.learnerLevel.order <= CEFRLevel.A2.order,
                 "drilling A1 Foundation items must never display as B1 — read \(s.learnerLevel.rawValue)")
 
-        // Harder material DOES carry the learner further.
-        var hard = EngineFixtures.gap("hard", concept: "negation")
+        // Harder material DOES carry ability further (a correct answer never carries θ past the
+        // centre of the item's own band, so the harder item must be of a higher band), but only
+        // inside the band the level reads: one B1 item answered right 400 times is one skill,
+        // practised, and the level follows cold answers on at least two (`LevelBelief`).
+        let before = s.abilityTheta
+        var hard = EngineFixtures.gap("hard", concept: "negation", level: .B1)
         hard.irtDifficulty = 0.8
         s.gaps.append(hard)
         for _ in 0..<400 { s.recordReview(gapId: "hard", correct: true, now: now) }
-        #expect(s.abilityTheta > ceiling)
+        #expect(s.abilityTheta > before)
         #expect(s.abilityTheta <= 0.8 + Tuning.thetaEvidenceCeiling + 1e-9)
+        #expect(s.learnerLevel == .A1, "practice on one harder skill is not a promotion: θ = \(s.abilityTheta)")
 
         // The ceiling bounds the GAIN only: a miss still lowers ability, and a
         // learner already placed above the ceiling is never demoted by answering
@@ -1461,16 +1476,19 @@ struct StoreTests {
         let blocked = EngineFixtures.concept("blocked-c", prerequisites: ["missing-prereq"])
         let open = EngineFixtures.concept("open-c")
         s.concepts = [blocked, open, EngineFixtures.concept("missing-prereq")]
+        let seen = now.addingTimeInterval(-86_400)
         s.gaps = [
-            EngineFixtures.gap("due", concept: "open-c", due: now.addingTimeInterval(-60)),
-            EngineFixtures.gap("later", concept: "open-c", due: now.addingTimeInterval(3600)),
-            EngineFixtures.gap("blocked", concept: "blocked-c", due: now.addingTimeInterval(-60)),
-            EngineFixtures.gap("mine", concept: "blocked-c", due: now.addingTimeInterval(-60),
-                               sourceType: .speech)
+            EngineFixtures.gap("due", concept: "open-c", due: now.addingTimeInterval(-60), reviewCount: 1, lastReviewed: seen),
+            EngineFixtures.gap("later", concept: "open-c", due: now.addingTimeInterval(3600), reviewCount: 1, lastReviewed: seen),
+            EngineFixtures.gap("blocked", concept: "blocked-c", due: now.addingTimeInterval(-60), reviewCount: 1, lastReviewed: seen),
+            EngineFixtures.gap("mine", concept: "blocked-c", due: now.addingTimeInterval(-60), reviewCount: 1, lastReviewed: seen,
+                               sourceType: .speech),
+            // Never answered: due, so `dueNow` lists it, but it is not a review (engine audit B6).
+            EngineFixtures.gap("fresh", concept: "open-c", due: now.addingTimeInterval(-60))
         ]
-        #expect(s.dueNow(at: now).map(\.id) == ["due", "mine"],
+        #expect(s.dueNow(at: now).map(\.id) == ["due", "mine", "fresh"],
                 "a blocked Foundation item is not due; the learner's own capture always is")
-        #expect(s.dueNowCount(at: now) == s.dueNow(at: now).count)
+        #expect(s.dueNowCount(at: now) == s.dueNow(at: now).count - 1, "the count is of reviews: a never-answered item is not one")
         #expect(s.prerequisiteBlockedConceptIds == ["blocked-c"])
         for gap in s.gaps {
             #expect(s.isPrerequisiteBlocked(gap, blocked: s.prerequisiteBlockedConceptIds)
@@ -1480,7 +1498,7 @@ struct StoreTests {
         // Mastering the prerequisite opens the gate for both forms at once.
         s.concepts[2] = EngineFixtures.mastered("missing-prereq")
         #expect(s.prerequisiteBlockedConceptIds.isEmpty)
-        #expect(s.dueNowCount(at: now) == 3 && s.dueNowCount(at: now) == s.dueNow(at: now).count)
+        #expect(s.dueNowCount(at: now) == 3 && s.dueNowCount(at: now) == s.dueNow(at: now).count - 1)
     }
 
     @Test func theSmartTargetIsMemoisedUntilTheStoreChanges() {

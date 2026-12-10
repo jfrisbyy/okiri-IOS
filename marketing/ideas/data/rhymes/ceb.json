@@ -1,0 +1,390 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "ceb",
+ "items": [
+  {
+   "id": "pick-and-pick",
+   "kind": "proverb",
+   "title": "píling pílì sa pinilian paúlì",
+   "title_en": "Picking and picking",
+   "author": "Anonymous Cebuano saying, recorded by John U. Wolff",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#ingun2",
+    "edition": "John U. Wolff, A Dictionary of Cebuano Visayan, Cornell University Southeast Asia Program and Linguistic Society of the Philippines, 1972. Project Gutenberg transcription of the print.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry ingun, embedded saying only. The adjoining dictionary framing, comma delimiter and translated prose are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebuano spelling and notation",
+    "Quoted saying only"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ceb/pick-and-pick.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-cackling-hen",
+   "kind": "proverb",
+   "title": "ang nagputak mauy nangitlug",
+   "title_en": "The cackling hen",
+   "author": "Anonymous Cebuano saying, recorded by John U. Wolff",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#puxlung",
+    "edition": "John U. Wolff, A Dictionary of Cebuano Visayan, Cornell University Southeast Asia Program and Linguistic Society of the Philippines, 1972. Project Gutenberg transcription of the print.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry púlung, embedded saying only. The adjoining dictionary framing, comma delimiter and translated prose are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebuano spelling and notation",
+    "Quoted saying only"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ceb/the-cackling-hen.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-flourish",
+   "kind": "proverb",
+   "title": "maáyus tayáda, way ági",
+   "title_en": "The flourish",
+   "author": "Anonymous Cebuano saying, recorded by John U. Wolff",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#timpasaw",
+    "edition": "John U. Wolff, A Dictionary of Cebuano Visayan, Cornell University Southeast Asia Program and Linguistic Society of the Philippines, 1972. Project Gutenberg transcription of the print.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry timpásaw, embedded saying only. The adjoining dictionary framing, comma delimiter and translated prose are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebuano spelling and notation",
+    "Quoted saying only"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ceb/the-flourish.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "wrapping-gossip",
+   "kind": "proverb",
+   "title": "ang tábì dílì maputus",
+   "title_en": "Wrapping gossip",
+   "author": "Anonymous Cebuano saying, recorded by John U. Wolff",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#ripla4n",
+    "edition": "John U. Wolff, A Dictionary of Cebuano Visayan, Cornell University Southeast Asia Program and Linguistic Society of the Philippines, 1972. Project Gutenberg transcription of the print.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry riplǎn, embedded saying only. The adjoining dictionary framing, comma delimiter and translated prose are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebuano spelling and notation",
+    "Quoted saying only"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ceb/wrapping-gossip.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bird-and-flowers",
+   "kind": "poem",
+   "title": "May usa ka langgam",
+   "title_en": "The bird and the flowers",
+   "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
+   "source": {
+    "url": "https://archive.org/details/aqr7923.0001.001.umich.edu/page/n44/mode/1up",
+    "edition": "Fernando Buyser, Mga awit sa kabukiran, tomo primero, segunda edición, Liberty Press, Sugbo [Cebu], 1924; earlier edition 1911. Michigan copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 38, Saluma III, first complete quatrain"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebu City printed verse; only the indicated stanza, with no modern tune or recording.",
+    "A figurative bird is sad.",
+    "Gentle sadness after rejection, expressed through a bird and flowers",
+    "Only the selected self-contained stanza has been reviewed"
+   ],
+   "note_en": "Folk verse. Read the exact text and literal gloss in content/rhymes/ceb/bird-and-flowers.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "drifting-tree",
+   "kind": "poem",
+   "title": "Ingon ako sa kahoy tabigi",
+   "title_en": "The floating tree",
+   "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
+   "source": {
+    "url": "https://archive.org/details/aqr7923.0001.001.umich.edu/page/n43/mode/1up",
+    "edition": "Fernando Buyser, Mga awit sa kabukiran, tomo primero, segunda edición, Liberty Press, Sugbo [Cebu], 1924; earlier edition 1911. Michigan copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 37, Saluma I, separate quatrain between the vessel verse and the next stanza marker"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebu City printed verse; only the indicated stanza, with no modern tune or recording.",
+    "Maritime nature image; retains the local tree name.",
+    "Only the selected self-contained stanza has been reviewed"
+   ],
+   "note_en": "Folk verse. Read the exact text and literal gloss in content/rhymes/ceb/drifting-tree.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "house-in-the-mountains",
+   "kind": "poem",
+   "title": "Didto niadtong bukid",
+   "title_en": "House in the mountains",
+   "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
+   "source": {
+    "url": "https://archive.org/details/aqr7923.0001.001.umich.edu/page/n51/mode/1up",
+    "edition": "Fernando Buyser, Mga awit sa kabukiran, tomo primero, segunda edición, Liberty Press, Sugbo [Cebu], 1924; earlier edition 1911. Michigan copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 45, Saluma X, opening quatrain only, with printed speaker dash"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebu City printed verse; only the indicated stanza, with no modern tune or recording.",
+    "Home and water in the landscape.",
+    "Only the selected self-contained stanza has been reviewed"
+   ],
+   "note_en": "Folk verse. Read the exact text and literal gloss in content/rhymes/ceb/house-in-the-mountains.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "nest-at-sea",
+   "kind": "riddle",
+   "title": "Pogádan sa láood",
+   "title_en": "A nest at sea",
+   "author": "Anonymous traditional riddle, recorded by Juan Félix de la Encarnación (1806–1879); augmented edition by José Sánchez del Carmen (1843–1902)",
+   "source": {
+    "url": "https://archive.org/details/aqp5055.0001.001.umich.edu/page/n57/mode/1up",
+    "edition": "Juan Félix de la Encarnación, Diccionario bisaya-español, expanded third edition, Manila: Tipografía de Amigos del País, 1885, University of Michigan microform.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 49, BO’BO, the entry explicitly calls it an acertijo; the separately cited answer is the printed Spanish answer"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Nineteenth-century Cebu-area spelling; retain printed vowels and accents.",
+    "Answer: a basketlike fish trap."
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ceb/nest-at-sea.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "rain-and-water",
+   "kind": "poem",
+   "title": "Sa paggikan ko sa bukid",
+   "title_en": "Keeping dry in the rain",
+   "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
+   "source": {
+    "url": "https://archive.org/details/aqr7923.0001.001.umich.edu/page/n47/mode/1up",
+    "edition": "Fernando Buyser, Mga awit sa kabukiran, tomo primero, segunda edición, Liberty Press, Sugbo [Cebu], 1924; earlier edition 1911. Michigan copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 41, Saluma V, separate verse opening Sa paggikan ko sa bukid"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebu City printed verse; only the indicated stanza, with no modern tune or recording.",
+    "Humorous paradox, presented as verse.",
+    "Water-safety guidance: the dive is a joke and should not be reenacted",
+    "Only the selected self-contained stanza has been reviewed"
+   ],
+   "note_en": "Folk verse. Read the exact text and literal gloss in content/rhymes/ceb/rain-and-water.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "rose-geranium",
+   "kind": "poem",
+   "title": "Malvarosa",
+   "title_en": "Rose geranium",
+   "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
+   "source": {
+    "url": "https://archive.org/details/aqr7923.0001.001.umich.edu/page/n40/mode/1up",
+    "edition": "Fernando Buyser, Mga awit sa kabukiran, tomo primero, segunda edición, Liberty Press, Sugbo [Cebu], 1924; earlier edition 1911. Michigan copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 34, Malvarosa, separately titled song, first stanza"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebu City printed verse; only the indicated stanza, with no modern tune or recording.",
+    "Planting image.",
+    "Only the selected self-contained stanza has been reviewed"
+   ],
+   "note_en": "Folk verse. Read the exact text and literal gloss in content/rhymes/ceb/rose-geranium.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "stingray-and-shark",
+   "kind": "riddle",
+   "title": "Paguipagui sa gabií",
+   "title_en": "The night ray and day shark",
+   "author": "Anonymous traditional riddle, recorded by Juan Félix de la Encarnación (1806–1879); augmented edition by José Sánchez del Carmen (1843–1902)",
+   "source": {
+    "url": "https://archive.org/details/aqp5055.0001.001.umich.edu/page/n45/mode/1up",
+    "edition": "Juan Félix de la Encarnación, Diccionario bisaya-español, expanded third edition, Manila: Tipografía de Amigos del País, 1885, University of Michigan microform.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 37, BANIG, last riddle before BANILAD; the separately cited answer is the printed Spanish answer"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Nineteenth-century Cebu-area spelling; retain printed vowels and accents.",
+    "Answer: a sleeping mat, spread out to sleep on and rolled up during the day."
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ceb/stingray-and-shark.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "swept-floor",
+   "kind": "poem",
+   "title": "Diri, dinhi ka lingkod",
+   "title_en": "A place to sit",
+   "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
+   "source": {
+    "url": "https://archive.org/details/aqr7923.0001.001.umich.edu/page/n21/mode/1up",
+    "edition": "Fernando Buyser, Mga awit sa kabukiran, tomo primero, segunda edición, Liberty Press, Sugbo [Cebu], 1924; earlier edition 1911. Michigan copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 15, Garay sa karaanan, invitation stanza immediately following the visitor’s question"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebu City printed verse; only the indicated stanza, with no modern tune or recording.",
+    "Hospitality verse.",
+    "Only the selected self-contained stanza has been reviewed"
+   ],
+   "note_en": "Folk verse. Read the exact text and literal gloss in content/rhymes/ceb/swept-floor.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-bellows",
+   "kind": "riddle",
+   "title": "Nagadagóoc oaláy ólo",
+   "title_en": "The bellows",
+   "author": "Anonymous traditional riddle, recorded by Juan Félix de la Encarnación (1806–1879); augmented edition by José Sánchez del Carmen (1843–1902)",
+   "source": {
+    "url": "https://archive.org/details/aqp5055.0001.001.umich.edu/page/n145/mode/1up",
+    "edition": "Juan Félix de la Encarnación, Diccionario bisaya-español, expanded third edition, Manila: Tipografía de Amigos del País, 1885, University of Michigan microform.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 137, HASOHAS, complete explicitly marked riddle; the separately cited answer is the printed Spanish answer"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Nineteenth-century Cebu-area spelling; retain printed vowels and accents.",
+    "Answer: the bellows in a smithy. The body words describe a thing by sound."
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ceb/the-bellows.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-flying-light",
+   "kind": "poem",
+   "title": "¿Diin ka gikan kahayag?",
+   "title_en": "Where does the light come from?",
+   "author": "Traditional Cebuano verse, collected by Fernando Buyser (1879–1946)",
+   "source": {
+    "url": "https://archive.org/details/aqr7923.0001.001.umich.edu/page/n49/mode/1up",
+    "edition": "Fernando Buyser, Mga awit sa kabukiran, tomo primero, segunda edición, Liberty Press, Sugbo [Cebu], 1924; earlier edition 1911. Michigan copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 43, Saluma VIII, opening quatrain only"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebu City printed verse; only the indicated stanza, with no modern tune or recording.",
+    "The speaker addresses the light.",
+    "Only the selected self-contained stanza has been reviewed"
+   ],
+   "note_en": "Folk verse. Read the exact text and literal gloss in content/rhymes/ceb/the-flying-light.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-shirtsleeves",
+   "kind": "riddle",
+   "title": "Osáy coóton dohày solóngon",
+   "title_en": "The sleeves of a shirt",
+   "author": "Anonymous traditional riddle, recorded by Juan Félix de la Encarnación (1806–1879); augmented edition by José Sánchez del Carmen (1843–1902)",
+   "source": {
+    "url": "https://archive.org/details/aqp5055.0001.001.umich.edu/page/n356/mode/1up",
+    "edition": "Juan Félix de la Encarnación, Diccionario bisaya-español, expanded third edition, Manila: Tipografía de Amigos del País, 1885, University of Michigan microform.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 348, SININA, first of the two explicitly marked riddles; the separately cited answer is the printed Spanish answer"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Nineteenth-century Cebu-area spelling; retain printed vowels and accents.",
+    "Answer: a shirt. The two openings stand for its sleeves."
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ceb/the-shirtsleeves.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

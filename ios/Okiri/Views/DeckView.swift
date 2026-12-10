@@ -47,6 +47,9 @@ private struct LibraryWatchRequest: Identifiable {
     let id = UUID()
     let video: YTVideo
     let startAt: Double?
+    let window: ClipWindow?
+    let bookmarkID: String
+    let access: LibraryAccess
 }
 
 /// A swipe review about to open, with the deck it was offered.
@@ -79,13 +82,15 @@ struct DeckView: View {
     /// The selector's headline when a tapped entry point had nothing to offer.
     @State private var emptyHeadline: String? = nil
     /// The word whose detail sheet is open.
-    @State private var detailGap: GapItem? = nil
+    @State private var detailGap: LibraryWordDetailRequest? = nil
     /// The concept whose detail sheet is open.
     @State private var detailConcept: LibraryConcept? = nil
     /// A concept's "Practice" tapped in its sheet: started once the sheet is gone.
     @State private var pendingConceptPractice: LibraryConcept? = nil
     @State private var swipeReview: SwipeReviewRequest? = nil
+    @State private var showReviewSets = false
     @State private var watchRequest: LibraryWatchRequest? = nil
+    @State private var sourceRequest: SourcePageRequest? = nil
 
     /// Declare intent only: the store resolves the scope to candidates and the
     /// selector decides what, in what order, and why.
@@ -121,6 +126,10 @@ struct DeckView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
                         reviewHero
+                        Button { showReviewSets = true } label: {
+                            Label("Review sets", systemImage: "rectangle.stack")
+                        }
+                        .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
                         if !store.visibleGaps.isEmpty { practiceRow }
                         segmentPicker
                         segmentContent
@@ -140,11 +149,20 @@ struct DeckView: View {
                 showAllGaps = false
                 selectedCategory = nil
             }
+            .sheet(isPresented: $showReviewSets) {
+                LibraryReviewSetsView(scope: store.libraryReviewScope)
+                    .environment(store)
+            }
             .modifier(LibraryPresentations(store: store, scopedLesson: $scopedLesson, detailGap: $detailGap,
                                            detailConcept: $detailConcept, swipeReview: $swipeReview,
                                            watchRequest: $watchRequest, emptyHeadline: $emptyHeadline,
                                            onConceptPractice: { pendingConceptPractice = $0 },
                                            onConceptSheetDismissed: startPendingConceptPractice))
+            .modifier(SourcePagePresentation(request: $sourceRequest, store: store))
+            .onChange(of: store.personalLibraryAccess) { _, _ in
+                sourceRequest = nil
+                watchRequest = nil
+            }
         }
     }
 
@@ -298,10 +316,22 @@ struct DeckView: View {
         case .concepts:
             LibraryConceptsSection(onOpen: { detailConcept = $0 })
         case .clips:
-            LibraryClipsSection(onWatch: { video, start in
-                watchRequest = LibraryWatchRequest(video: video, startAt: start)
-            })
+            LibraryClipsSection(onWatch: { video, start, bookmark in
+                watchRequest = LibraryWatchRequest(video: video, startAt: start, window: bookmark.videoWindow,
+                                                   bookmarkID: bookmark.id, access: store.personalLibraryAccess)
+            }, onSource: openSource)
         }
+    }
+
+    private func openSource(_ ref: SourceRef) {
+        let currentStore = store
+        let access = currentStore.personalLibraryAccess
+        let context = SourcePageSearchContext(language: store.currentTargetLanguage, level: store.learnerLevel,
+                                              nativeCode: store.currentLanguagePair.native.code,
+                                              countryCode: PlaybackAvailability.deviceCountry(),
+                                              installId: store.telemetry.installId,
+                                              isCurrent: { currentStore.personalLibraryAccess == access })
+        sourceRequest = SourcePageRequest(ref: ref, opening: nil, origin: .library, searchContext: context)
     }
 
     // MARK: Words and phrases
@@ -381,7 +411,7 @@ struct DeckView: View {
                     ForEach(shownGaps) { gap in
                         WordTile(gap: gap) {
                             Haptics.tap()
-                            detailGap = gap
+                            openWordDetail(gap)
                         }
                     }
                 }
@@ -440,12 +470,19 @@ struct DeckView: View {
             .stroke(Theme.border, lineWidth: 0.5))
     }
 
+    private func openWordDetail(_ gap: GapItem) {
+        let access = store.personalLibraryAccess
+        let reference = LibraryCardReference(cardID: gap.id, access: access)
+        guard store.openLibraryCard(reference, access: access) != nil else { return }
+        detailGap = LibraryWordDetailRequest(reference: reference)
+    }
+
     private func masteredList(_ mastered: [GapItem]) -> some View {
         VStack(spacing: 0) {
             ForEach(mastered) { gap in
                 Button {
                     Haptics.tap()
-                    detailGap = gap
+                    openWordDetail(gap)
                 } label: {
                     masteredRow(gap)
                 }
@@ -480,10 +517,16 @@ struct DeckView: View {
 
 /// Every sheet, cover and alert the Library raises, kept out of the body so the
 /// screen type-checks quickly.
+private struct LibraryWordDetailRequest: Identifiable {
+    let reference: LibraryCardReference
+
+    var id: String { reference.cardID }
+}
+
 private struct LibraryPresentations: ViewModifier {
     let store: AppStore
     @Binding var scopedLesson: AssembledLesson?
-    @Binding var detailGap: GapItem?
+    @Binding var detailGap: LibraryWordDetailRequest?
     @Binding var detailConcept: LibraryConcept?
     @Binding var swipeReview: SwipeReviewRequest?
     @Binding var watchRequest: LibraryWatchRequest?
@@ -502,11 +545,14 @@ private struct LibraryPresentations: ViewModifier {
                     .environment(store)
             }
             .fullScreenCover(item: $watchRequest) { request in
-                WatchPlayerView(video: request.video, startAt: request.startAt)
-                    .environment(store)
+                if request.access == store.personalLibraryAccess,
+                   store.savedFeedItems.contains(where: { $0.id == request.bookmarkID }) {
+                    WatchPlayerView(video: request.video, startAt: request.startAt, window: request.window)
+                        .environment(store)
+                }
             }
-            .sheet(item: $detailGap) { gap in
-                WordDetailSheet(gap: gap)
+            .sheet(item: $detailGap) { request in
+                WordDetailSheet(reference: request.reference)
                     .environment(store)
             }
             .sheet(item: $detailConcept, onDismiss: onConceptSheetDismissed) { concept in
@@ -736,7 +782,7 @@ private struct ConceptDetailSheet: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
-    private var teaching: FoundationTeachingContent? { FoundationContentLoader.teaching(for: concept.id) }
+    private var teaching: FoundationTeachingContent? { store.curriculumTeaching(for: concept.id) }
     private var canPractice: Bool { !store.libraryPracticeIds(conceptId: concept.id).isEmpty }
 
     var body: some View {
@@ -885,15 +931,26 @@ private struct ConceptDetailSheet: View {
 /// Cards saved from the feed (`store.savedFeedItems`), filtered by kind. A clip
 /// opens in the Watch player at its saved moment; an article opens its original.
 private struct LibraryClipsSection: View {
-    let onWatch: (YTVideo, Double?) -> Void
+    let onWatch: (YTVideo, Double?, SavedFeedItem) -> Void
+    let onSource: (SourceRef) -> Void
     @Environment(AppStore.self) private var store
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var filter: LibraryClipFilter = .all
+    @State private var showReturnError = false
+    @State private var showOpenError = false
+    @State private var openingItem: SavedFeedItem?
+    @State private var openingAttempt = 0
 
     var body: some View {
+        let access = store.personalLibraryAccess
         let shown = LibraryCatalog.clips(store.savedFeedItems, filter: filter)
+        let pending = (try? store.pendingLibraryMediaReturns(access: access)) ?? []
         return VStack(alignment: .leading, spacing: Space.md) {
+            if openingItem != nil && !showOpenError {
+                ProgressView("Checking saved item")
+            }
+            if !pending.isEmpty { pendingReturns(pending, access: access) }
             if !store.savedFeedItems.isEmpty { chips }
             SectionHeader(title: filter == .all ? LibrarySegment.clips.title : filter.title,
                           trailing: LibraryCopy.count(shown.count, of: .clips))
@@ -902,10 +959,62 @@ private struct LibraryClipsSection: View {
             } else {
                 LazyVGrid(columns: twoColumns, spacing: Layout.tileSpacing) {
                     ForEach(shown) { item in
-                        ClipTile(item: item, onOpen: { open(item) }, onRemove: { remove(item) })
+                        let source = LibraryMediaReturnSource.bookmark(id: item.id, access: access)
+                        ClipTile(item: item, onOpen: { beginOpening(item) }, onRemove: { remove(item) },
+                                 onReturn: returnAction(source),
+                                 onSource: item.sourcePageRef.map { ref in { onSource(ref) } })
                     }
                 }
             }
+        }
+        .task(id: openingAttempt) {
+            if let item = openingItem { await open(item) }
+        }
+        .onChange(of: access) { _, _ in openingItem = nil }
+        .alert("Couldn’t update the return request", isPresented: $showReturnError) {
+            Button("OK", role: .cancel) {}
+        }
+        .alert("Couldn’t open the saved item", isPresented: $showOpenError, presenting: openingItem) { item in
+            Button("Try again") { beginOpening(item) }
+            Button("Close", role: .cancel) { openingItem = nil }
+        } message: { _ in
+            Text("Its source may be unavailable or the item may have been withdrawn.")
+        }
+    }
+
+    private func pendingReturns(_ requests: [LibraryPendingMediaReturn], access: LibraryAccess) -> some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            SectionHeader(title: "For You requests")
+            ForEach(requests) { request in
+                HStack {
+                    Text(request.title)
+                        .scaledFont(14, weight: .medium)
+                    Spacer()
+                    Button("Undo") {
+                        do {
+                            showReturnError = try !store.undoLibraryMediaReturn(requestID: request.id, access: access)
+                        } catch {
+                            showReturnError = true
+                        }
+                    }
+                    .buttonStyle(.okiriGlass)
+                    .accessibilityLabel("Undo return request for \(request.title)")
+                }
+            }
+        }
+    }
+
+    /// The return action, only where this source may ask for one (no closure-valued ternary in a view).
+    private func returnAction(_ source: LibraryMediaReturnSource) -> (() -> Void)? {
+        guard store.canRequestLibraryMediaReturn(source) else { return nil }
+        return { requestReturn(source) }
+    }
+
+    private func requestReturn(_ source: LibraryMediaReturnSource) {
+        do {
+            showReturnError = try store.requestLibraryMediaReturn(source) == nil
+        } catch {
+            showReturnError = true
         }
     }
 
@@ -925,17 +1034,53 @@ private struct LibraryClipsSection: View {
         .scrollClipDisabled()
     }
 
-    private func open(_ item: SavedFeedItem) {
-        switch SavedClipDestination.of(item) {
+    private func beginOpening(_ item: SavedFeedItem) {
+        openingItem = item
+        openingAttempt += 1
+    }
+
+    private func open(_ item: SavedFeedItem) async {
+        let currentStore = store
+        let access = currentStore.personalLibraryAccess
+        let destination = SavedClipDestination.of(item)
+        if item.checksSourceEntryOnOpen == true, let ref = item.sourcePageRef {
+            let entry: SourcePageEntryCheck
+            switch destination {
+            case .video(let video, _):
+                entry = .episode(id: video.videoId, moment: item.videoWindow)
+            case .link:
+                entry = .article(id: item.id)
+            case .unavailable:
+                return
+            }
+            let query = SourcePageQuery(ref: ref, languageCode: store.activeLanguageCode, level: store.learnerLevel,
+                                        nativeCode: store.currentLanguagePair.native.code,
+                                        countryCode: PlaybackAvailability.deviceCountry())
+            let available = await LiveSourcePageSources(routeIsCurrent: { currentStore.personalLibraryAccess == access })
+                .entryAvailable(entry, on: query, installId: store.telemetry.installId)
+            guard !Task.isCancelled, access == store.personalLibraryAccess, openingItem == item else { return }
+            guard available else {
+                showOpenError = true
+                return
+            }
+        }
+        guard !Task.isCancelled, access == store.personalLibraryAccess,
+              store.savedFeedItems.contains(item), openingItem == item else { return }
+        switch destination {
         case .video(let video, let startAt):
+            guard PlaybackAvailability.isVideoId(video.videoId), !store.feedTaste.isUnplayable(videoId: video.videoId) else {
+                showOpenError = true
+                return
+            }
             Haptics.tap()
-            onWatch(video, startAt)
+            onWatch(video, startAt, item)
         case .link(let url):
             Haptics.tap()
             openURL(url)
         case .unavailable:
             break
         }
+        openingItem = nil
     }
 
     private func remove(_ item: SavedFeedItem) {
@@ -950,6 +1095,8 @@ private struct ClipTile: View {
     let item: SavedFeedItem
     let onOpen: () -> Void
     let onRemove: () -> Void
+    let onReturn: (() -> Void)?
+    let onSource: (() -> Void)?
 
     private var destination: SavedClipDestination { SavedClipDestination.of(item) }
 
@@ -969,6 +1116,14 @@ private struct ClipTile: View {
         .pressable()
         .disabled(!destination.isOpenable)
         .contextMenu {
+            if let onReturn {
+                Button(action: onReturn) {
+                    Label("Show again later", systemImage: "arrow.uturn.forward")
+                }
+            }
+            if let onSource {
+                Button(action: onSource) { Label("View source", systemImage: "person.crop.circle") }
+            }
             Button(role: .destructive, action: onRemove) {
                 Label("Remove from saved", systemImage: "bookmark.slash")
             }
@@ -978,6 +1133,10 @@ private struct ClipTile: View {
         .accessibilityHint(hint)
         .accessibilityAddTraits(.isButton)
         .accessibilityAction(named: "Remove from saved", onRemove)
+        .accessibilityActions {
+            if let onReturn { Button("Show again later", action: onReturn) }
+            if let onSource { Button("View source", action: onSource) }
+        }
     }
 
     private var hint: String {
@@ -1000,6 +1159,11 @@ private struct ClipTile: View {
                 .foregroundStyle(.white)
                 .lineLimit(3)
                 .multilineTextAlignment(.leading)
+            if item.kind.isVideo, item.kind == .short || item.videoWindow != nil || item.checksSourceEntryOnOpen == true {
+                Text(item.videoWindow == nil ? "Original" : "Clip")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.white.opacity(0.86))
+            }
             if !item.creator.isEmpty {
                 Text(item.creator)
                     .scaledFont(12)
@@ -1125,19 +1289,49 @@ private struct WordTile: View {
 /// One saved word in full: the word large with its audio, the meaning, where it
 /// came from, the example, the strength dashes and the memory detail.
 private struct WordDetailSheet: View {
-    let gap: GapItem
+    let reference: LibraryCardReference
+    @Environment(AppStore.self) private var store
+
+    var body: some View {
+        if let word = store.openLibraryCard(reference, access: store.personalLibraryAccess) {
+            WordDetail(word: word, reference: reference)
+        } else {
+            ContentUnavailableView("Card unavailable", systemImage: "rectangle.slash")
+        }
+    }
+}
+
+private struct WordDetail: View {
+    let word: GapItem
+    let reference: LibraryCardReference
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-
-    /// The live word (a pending meaning can arrive while the sheet is open).
-    private var word: GapItem { store.gaps.first { $0.id == gap.id } ?? gap }
+    @State private var showReturnError = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.xl) {
                 topRow
                 headword
-                if !word.exampleSentence.isEmpty { example }
+                if let examples = word.reviewedSense?.examples, !examples.isEmpty {
+                    reviewedExamples(examples)
+                } else if word.contextualSelection == nil, !word.exampleSentence.isEmpty {
+                    example
+                }
+                if let selection = word.contextualSelection { sourceRevisions(selection) }
+                let returnSource = LibraryMediaReturnSource.card(reference)
+                if store.canRequestLibraryMediaReturn(returnSource) {
+                    Button {
+                        do {
+                            showReturnError = try store.requestLibraryMediaReturn(returnSource) == nil
+                        } catch {
+                            showReturnError = true
+                        }
+                    } label: {
+                        Label("Request video in For You", systemImage: "arrow.uturn.forward")
+                    }
+                    .buttonStyle(.okiriGlass)
+                }
                 strengthRow
                 GapDetailPanel(gap: word)
             }
@@ -1148,6 +1342,9 @@ private struct WordDetailSheet: View {
         .scrollIndicators(.hidden)
         .background(AuraBackground())
         .presentationDragIndicator(.visible)
+        .alert("Couldn’t update the return request", isPresented: $showReturnError) {
+            Button("OK", role: .cancel) {}
+        }
     }
 
     private var topRow: some View {
@@ -1168,7 +1365,9 @@ private struct WordDetailSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
-                SpeakButton(text: word.frenchWord, size: 44, surface: .packWord)
+                if word.contextualSelection == nil {
+                    SpeakButton(text: word.frenchWord, size: 44, surface: .packWord)
+                }
             }
             if word.needsTranslation || word.englishTranslation.isEmpty {
                 Pill(text: "Translation pending", color: Theme.warning)
@@ -1220,5 +1419,34 @@ private struct WordDetailSheet: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Strength")
         .accessibilityValue(strength.spoken)
+    }
+
+    private func sourceRevisions(_ selection: ContextualCaptureSelection) -> some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            let revisions = Set(selection.spans.map(\.revision)).sorted()
+            if !revisions.isEmpty {
+                Text(revisions.count == 1 ? "Source revision \(revisions[0])"
+                    : "Source revisions \(revisions.joined(separator: ", "))")
+                    .scaledFont(13)
+                    .foregroundStyle(Theme.textMuted)
+            }
+        }
+    }
+
+    private func reviewedExamples(_ examples: [ReviewedSense.Example]) -> some View {
+        DisclosureGroup("Reviewed examples") {
+            VStack(alignment: .leading, spacing: Space.md) {
+                ForEach(examples, id: \.id) { example in
+                    VStack(alignment: .leading, spacing: Space.xs) {
+                        Text(example.text).foregroundStyle(Theme.text)
+                        if !example.translation.isEmpty {
+                            Text(example.translation).foregroundStyle(Theme.textSecondary)
+                        }
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, Space.sm)
+        }
     }
 }

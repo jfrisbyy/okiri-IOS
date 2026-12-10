@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-032",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "04225242-c7f3-4661-80b1-f99fc34a66af",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "depuis",
+   "vos",
+   "grand",
+   "mère",
+   "monsieur"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Family, Size and Politeness",
+  "intro": null,
+  "entries": [
+   {
+    "form": "depuis",
+    "meaning": "since, for (a length of time)",
+    "example": "J'habite ici depuis un an.",
+    "exampleMeaning": "I have lived here for a year."
+   },
+   {
+    "form": "vos",
+    "meaning": "your (before plural nouns, for several people or politely)",
+    "example": "Vos enfants sont ici.",
+    "exampleMeaning": "Your children are here."
+   },
+   {
+    "form": "grand",
+    "meaning": "big, tall",
+    "example": "Mon frère est grand.",
+    "exampleMeaning": "My brother is tall."
+   },
+   {
+    "form": "mère",
+    "meaning": "mother",
+    "example": "Ma mère travaille.",
+    "exampleMeaning": "My mother works."
+   },
+   {
+    "form": "monsieur",
+    "meaning": "sir, Mr, gentleman",
+    "example": "Bonjour, monsieur.",
+    "exampleMeaning": "Hello, sir."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"mother\"?",
+    "statement": null,
+    "options": [
+     "monsieur",
+     "grand",
+     "mère",
+     "depuis"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mère",
+    "meaning": "mother",
+    "hint": null,
+    "explanation": "Mère means \"mother\", as in Ma mère travaille (My mother works).",
+    "conceptId": null,
+    "targets": [
+     "mère"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Vos means \"your\" before a plural noun.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "vos",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Vos is the plural form of \"your\", used for several things and for talking politely to someone, as in vos enfants.",
+    "conceptId": null,
+    "targets": [
+     "vos"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Bonjour, _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "monsieur",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "monsieur",
+    "meaning": "sir, Mr, gentleman",
+    "hint": "Hello, sir.",
+    "explanation": "Monsieur is the polite word used to greet a man.",
+    "conceptId": null,
+    "targets": [
+     "monsieur"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:161.162.163.164.165"
+ }
+}

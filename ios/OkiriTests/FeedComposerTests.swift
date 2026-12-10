@@ -98,6 +98,104 @@ enum ComposerFixtures {
 
 @MainActor
 struct FeedComposerTests {
+    @Test func frozenBasketballPoolReplaysTasteDiversityAndSeededExploration() throws {
+        let now = EngineFixtures.now
+        let tree = try FeedTopicTreeTests.shippedTree()
+        let basketball = try #require(tree.id(forSlug: "basketball"))
+        let tennis = try #require(tree.id(forSlug: "tennis"))
+        func video(_ id: String, creator: String, topic: FeedTopic = .sports, node: Int) -> FeedItem {
+            var item = FeedItem(id: id, kind: .short, topic: topic, level: .A2, title: id,
+                                source: FeedSource(creator: creator, platform: .youtube, url: nil))
+            item.topics = [FeedTopicWeight(id: node, w: 1)]
+            item.origin = FeedOrigin(source: "adjacent", score: 0.5, propensity: 0.1)
+            return item
+        }
+        let courtA = video("court-A", creator: "creator-a", node: basketball)
+        let courtRepeat = video("court-repeat", creator: "creator-a", node: basketball)
+        let courtB = video("court-B", creator: "creator-b", node: basketball)
+        let racket = video("racket", creator: "creator-c", node: tennis)
+        let candidates = [racket, courtRepeat, courtB, courtA]
+        func context(_ taste: FeedTaste, target: TargetLanguageConfig = .french) -> FeedRankContext {
+            var result = FeedRankContext(level: .A2, taste: taste, now: now, watchingUnlocked: false, language: target)
+            result.scoring = FeedScoringInputs(taste: TasteSnapshot(taste: taste, tree: tree, now: now), tree: tree)
+            return result
+        }
+        var enthusiastic = FeedTaste()
+        let history = video("watched-basketball", creator: "creator-history", node: basketball)
+        for _ in 0..<3 {
+            enthusiastic.record(.watched(fraction: 1), item: history, features: TasteItemFeatures(item: history, tree: tree),
+                                fit: .comfort, tree: tree, now: now)
+        }
+        let neutral = context(FeedTaste())
+        let learned = context(enthusiastic)
+        #expect(FeedRanker.baseScore(courtB, context: neutral).total == FeedRanker.baseScore(racket, context: neutral).total)
+        #expect(FeedRanker.baseScore(courtB, context: learned).total > FeedRanker.baseScore(racket, context: learned).total)
+
+        var initialCadence = FeedCadence()
+        initialCadence.recentCreators = [courtA.source.creatorKey]
+        let cadence = initialCadence
+        func compose(_ context: FeedRankContext, seed: UInt64, cadence: FeedCadence) -> FeedComposition {
+            var ranker = FeedRanker(seed: seed)
+            return ranker.compose(candidates: candidates, quickChecks: [], speakPrompts: [], context: context,
+                                  cadence: cadence, maxContent: 2)
+        }
+        let differentChoices = (1...256).map(UInt64.init).first { seed in
+            compose(neutral, seed: seed, cadence: cadence).items.first?.id == racket.id
+                && compose(learned, seed: seed, cadence: cadence).items.first?.id == courtB.id
+        }
+        let seed = try #require(differentChoices)
+        let ranked = compose(learned, seed: seed, cadence: cadence)
+        #expect(ranked.items.map(\.id) == [courtB.id, racket.id])
+
+        var suppressed = enthusiastic
+        suppressed.record(.notInterested, item: courtB, features: TasteItemFeatures(item: courtB, tree: tree),
+                          fit: .comfort, tree: tree, now: now)
+        #expect(!compose(context(suppressed), seed: seed, cadence: cadence).items.contains { $0.id == courtB.id })
+
+        var exploration = FeedCadence()
+        exploration.contentCards = Tuning.feedExplorationNoEarlyCards
+        var first = FeedRanker(seed: 19)
+        var repeatRun = FeedRanker(seed: 19)
+        let tied = [courtA, courtB]
+        let a = first.compose(candidates: tied, quickChecks: [], speakPrompts: [], context: neutral,
+                              cadence: exploration, maxContent: 1)
+        let b = repeatRun.compose(candidates: Array(tied.reversed()), quickChecks: [], speakPrompts: [], context: neutral,
+                                  cadence: exploration, maxContent: 1)
+        let picked = try #require(a.items.first)
+        #expect(b.items.first?.id == picked.id)
+        #expect(a.marks[picked.id]?.slotPropensity == 0.5)
+        #expect(a.marks[picked.id]?.exploration == true)
+    }
+
+    @Test func declaredInterestReordersOnlyEligibleEquivalentCandidates() throws {
+        let now = EngineFixtures.now
+        let board = FeedItem(id: "board", kind: .short, topic: .sports, level: .A2, title: "board",
+                             source: FeedSource(creator: "b", platform: .youtube, url: nil))
+        let song = FeedItem(id: "song", kind: .short, topic: .music, level: .A2, title: "song",
+                            source: FeedSource(creator: "s", platform: .youtube, url: nil))
+        let es = TargetLanguageConfig.synthetic("es")
+        let context = FeedRankContext(level: .A2, taste: FeedTaste(), now: now, watchingUnlocked: false, language: es)
+        let boardValue = FeedScorer(context: context).value(board)
+        let score = FeedScore(total: boardValue.total, reason: boardValue.reason, value: boardValue)
+        let facts = FeedComposerFacts(nodeKey: "", domainKey: "")
+        let base = FeedComposerCandidate(item: song, score: score, zone: .comfort, facts: facts)
+        var interest = FeedComposerCandidate(item: board, score: score, zone: .comfort, facts: facts)
+        func pick(_ interests: Set<FeedTopic>) -> Int? {
+            FeedComposer.nextChoice(in: [base, interest], state: FeedCadence(), wanted: .comfort,
+                                    context: FeedComposerContext(), declaredInterests: interests)?.index
+        }
+        #expect(pick([]) == 0)
+        #expect(pick([.sports]) == 1)
+        interest.zone = .stretch
+        #expect(pick([.sports]) == 0)
+        interest.zone = .comfort
+        interest.facts.coverageClass = .ineligible
+        #expect(pick([.sports]) == 0)
+        interest.facts.coverageClass = base.facts.coverageClass
+        interest.facts.sensitive = true
+        #expect(pick([.sports]) == 0)
+    }
+
     @Test(arguments: TargetLanguageConfig.testRuns)
     func everyRuleHoldsOverSeededPoolsOrRelaxesInOrder(_ language: TargetLanguageConfig) {
         let catalogue = SimWorld.catalogue(for: language)
@@ -231,9 +329,12 @@ struct FeedComposerTests {
 
 @MainActor
 struct FeedRecomposeTests {
-    private func model(_ language: TargetLanguageConfig, archetype: SimArchetype = .a2MusicFood)
+    private func model(_ language: TargetLanguageConfig, archetype: SimArchetype = .a2MusicFood, unplaced: Bool = false)
         -> (FeedModel, SimCandidateSource, AppStore) {
         let store = EngineFixtures.store()
+        // The fixture is an A2 learner (the request context below). An unplaced store
+        // reads A1 since engine audit C6, so the level is set here, not left to the default.
+        if !unplaced { store.abilityTheta = Tuning.placementTheta(for: .A2) }
         let source = SimCandidateSource(catalogue: SimWorld.catalogue(for: language), mode: .v2Quotas, dayZero: EngineFixtures.now)
         var context = SimRequestContext(day: 1, level: .A2)
         context.domainAffinity = [:]
@@ -243,9 +344,11 @@ struct FeedRecomposeTests {
         return (model, source, store)
     }
 
-    @Test(arguments: TargetLanguageConfig.testRuns)
-    func lockedCardsNeverChangeAndTheTailFollowsTheSwipe(_ language: TargetLanguageConfig) async throws {
-        let (model, _, _) = model(language)
+    /// With a placed A2 learner and with a learner who has no placement (reads A1, and is
+    /// asked their level band early: the ask is slotted into the locked cards).
+    @Test(arguments: TargetLanguageConfig.testRuns, [false, true])
+    func lockedCardsNeverChangeAndTheTailFollowsTheSwipe(_ language: TargetLanguageConfig, unplaced: Bool) async throws {
+        let (model, _, _) = model(language, unplaced: unplaced)
         var t = EngineFixtures.now
         await model.load(now: t)
         #expect(model.items.contains { $0.kind.isContent })
@@ -282,6 +385,92 @@ struct FeedRecomposeTests {
         let upcoming = model.items.dropFirst((model.items.firstIndex { $0.id == first.id } ?? 0) + 1)
         #expect(!upcoming.contains { $0.source.creatorKey == creator && $0.kind.isContent })
         #expect(!store.feedTaste.allows(first))
+    }
+
+    @Test func backscrollAndRapidFeedbackLeaveTheShownPrefixInPlace() async throws {
+        let (model, _, _) = model(.french)
+        let now = EngineFixtures.now
+        await model.load(now: now)
+        let first = try #require(model.items.first { $0.kind.isContent })
+        let laterIndex = try #require(model.items.indices.last { $0 < 12 && model.items[$0].kind.isContent })
+        let locked = model.items.prefix(laterIndex + 1).map(\.id)
+        model.cardDidAppear(model.items[laterIndex], now: now)
+        model.cardDidAppear(first, now: now.addingTimeInterval(1))
+        model.toggleLike(first, now: now.addingTimeInterval(1.1))
+        model.notInterested(first, now: now.addingTimeInterval(1.2))
+        model.cardDidDisappear(first, watchedSeconds: 0.5, now: now.addingTimeInterval(1.3))
+
+        #expect(!model.recomposeMillis.isEmpty)
+        #expect(model.items.prefix(locked.count).map(\.id) == locked)
+        #expect(Set(model.items.map(\.id)).count == model.items.count)
+    }
+
+    @Test func exactReturnAndDuePracticeFollowTheSelectedTarget() async throws {
+        let now = EngineFixtures.now
+        let dayTwo = now.addingTimeInterval(EngineFixtures.day)
+        let spanish = TargetLanguageConfig.synthetic("es")
+        let store = AppStore(persistence: nil, languageRegistry: [.french, spanish], allowsSyntheticLanguages: true)
+        let conceptID = "present-er-verbs"
+        store.foundationContent = EngineFixtures.syntheticContent(for: [conceptID], itemsEach: 6)
+        store.gaps = store.foundationContent(now)
+        store.recordConceptCheck(conceptId: conceptID, format: .multipleChoice, correct: true, now: now)
+        let clip = FeedItem(id: "clip:shared-id", kind: .clip, topic: .travel, level: .A1, title: "synthetic clip",
+                            source: FeedSource(creator: "synthetic creator", platform: .youtube, url: nil),
+                            video: FeedVideo(videoId: "fixture-video", durationSeconds: 60, isShort: false,
+                                             thumbnailUrl: "", isTargetLanguageAudio: false, requiresTargetTranscript: true))
+        let sources = FeedSources(fetch: { request in
+            var batch = FeedSourceBatch()
+            batch.items = (0..<(Tuning.feedPageSize * 2)).map { index in
+                FeedItem(id: "news:fixture-\(request.page)-\(index)", kind: .news, topic: .news, level: .A1, title: "fixture",
+                         source: FeedSource(creator: "fixture-\(index)", platform: .news, url: nil))
+            }
+            batch.items.append(clip)
+            return batch
+        }, transcript: { _ in .noCaptions })
+        store.feedTaste.markSeen(clip.id)
+        let original = FeedModel(store: store, sources: sources, seed: 25)
+        let originalRequest = FeedScopedReturn(id: UUID(), scope: original.followScope, itemID: clip.id)
+        #expect(original.stageReturn(originalRequest) == nil)
+        await original.load(now: dayTwo)
+        #expect(original.items.first(where: { $0.kind.isContent })?.id == clip.id)
+        #expect(original.items.contains { $0.quickCheck?.recall?.conceptId == conceptID })
+
+        #expect(store.switchTargetLanguage(to: spanish.code, now: dayTwo))
+        #expect(!store.feedTaste.hasSeen(clip.id))
+        let baseline = FeedModel(store: store, sources: sources, seed: 25)
+        await baseline.load(now: dayTwo)
+        let switched = FeedModel(store: store, sources: sources, seed: 25)
+        #expect(switched.stageReturn(originalRequest) == nil)
+        await switched.load(now: dayTwo)
+        #expect(switched.items.map(\.id) == baseline.items.map(\.id))
+        #expect(!switched.items.contains { $0.quickCheck?.recall?.conceptId == conceptID })
+
+        #expect(store.switchTargetLanguage(to: "fr", now: dayTwo))
+        let restored = FeedModel(store: store, sources: sources, seed: 25)
+        restored.remoteConfig = {
+            var config = RemoteConfig.defaults
+            config.storeMode = false
+            return config
+        }
+        let current = FeedScopedReturn(id: UUID(), scope: restored.followScope, itemID: clip.id)
+        var reached: [FeedScopedReturn] = []
+        restored.onQualifiedReturn = { receipt in
+            reached.append(receipt.request)
+            return true
+        }
+        #expect(restored.stageReturn(current) == nil)
+        await restored.load(now: dayTwo)
+        #expect(restored.items.first(where: { $0.kind.isContent })?.id == clip.id)
+        #expect(restored.items.contains { $0.proving?.requirement == .recall && $0.proving?.conceptId == conceptID })
+
+        let concepts = store.concepts
+        let gaps = store.gaps
+        let taste = store.feedTaste
+        await restored.prepareClip(for: clip)
+        #expect(restored.preparation[clip.id] == .unavailable)
+        #expect(!restored.canMountPlayer(for: clip))
+        #expect(reached.isEmpty && restored.stageReturn(current) == nil)
+        #expect(store.concepts == concepts && store.gaps == gaps && store.feedTaste == taste)
     }
 
     @Test func theMediaShareHoldsAfterEveryRecompose() async throws {

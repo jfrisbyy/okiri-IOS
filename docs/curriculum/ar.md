@@ -8,6 +8,63 @@ Arabic for print), roots and patterns, gender and agreement, and the registers b
 It is not a translation of the French map. Claude drafted it from reference grammars and
 general knowledge. No native speaker or Arabic teacher has reviewed it.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
+`docs/curriculum/notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3) and against what
+Arabic itself needs; teaching notes for every concept are in `docs/curriculum/notes/ar.md`.
+AI only: no native speaker reviewed this revision. Nothing was renamed, deleted or re-levelled.
+- **Added (22):** A1 `nisba-adjectives`, `quantifiers-egy`, `long-ee-oo-and-diphthongs`; A2
+  `collective-and-unit-nouns`, `reflexive-and-reciprocal`, `lissa-duration-frequency-egy`,
+  `negative-indefinites-egy`, `msa-questions-reading`, `prohibitions-and-lets-egy`,
+  `similarity-and-equality`, `msa-suffix-pronouns`, `big-numbers-ordinals-fractions`,
+  `occasion-formulas-egy`, `names-titles-and-kunya`, `taboo-and-sensitive-topics`; B1
+  `phase-verbs-egy`, `indefinite-relative-clauses`, `topic-comment-and-clefts`,
+  `msa-verb-conjugation`, `msa-spelling-rules`, `code-switching-with-english`; B2
+  `msa-adverbial-accusatives`.
+- **Prerequisites added:** `msa-verb-conjugation` to `formal-register` and to
+  `msa-moods-in-writing` (formal writing needs the full MSA paradigm).
+- **Re-described:** in the level tables' "Example forms" column, fourteen entries that were
+  short clauses are now labels (morphemes, function words and frames), to keep the map free of
+  target-language sentences (`can-do.md` §3).
+- **Counts:** 211 → 233 concepts; summary tables, level bullets and implementation-list
+  headings updated; `validate.py` OK.
+
+**Revision 2 (9 Dec 2026, session 8 resolver).** Applied the accepted findings of two
+independent AI reviews (`docs/curriculum/reviews/ar.md`). AI only. No id renamed or deleted.
+- **Added (1):** A1 `script-dagger-alif-and-wasla` (dagger alif and hamzat al-wasl), now a
+  prerequisite of `script-reading-fluency`.
+- **Re-levelled (1):** `bare-imperfect-uses` B1 → A1 (prerequisite now `present-tense-egy`); it is
+  now a prerequisite of `wanting-and-can-egy`, `modals-extended-egy`,
+  `prohibitions-and-lets-egy` and `time-clauses-lamma`.
+- **Re-filed (1):** `msa-spelling-rules` pronunciation → grammar (counts for level-up), now a
+  prerequisite of `msa-moods-in-writing` and `professional-writing-register`.
+- **Prerequisites changed:** `quantifiers-egy` now `definite-article-il`, `numbers-0-to-100`;
+  `fiih-there-is` now `nominal-sentences-egy` (mafiish as a chunk); `reported-speech-egy` adds
+  `past-tense-egy`, `possessive-suffixes-egy`. Three prerequisites were removed (on
+  `bare-imperfect-uses`, `quantifiers-egy`, `fiih-there-is`) because they gated early chunks
+  behind later concepts.
+- **Re-described:** sun letters (all 14, plus Cairo ج), Cairo ث ذ ظ values, vowel length and
+  stress, the A2 MSA pausal criterion, both MSA passives, MSA suffixes (-nii), irregular
+  imperatives, the MSA feminine elative, time-unit duals at A1, ellipsis in
+  `topic-comment-and-clefts`, productive routes for five A2 MSA reading concepts, and eleven
+  more example-form cells relabelled.
+- **Implementation list** reordered within each level so that no concept comes before a
+  prerequisite at its own level; ids unchanged.
+- **Counts:** 233 → 234 (A1 78, A2 51, B1 38, B2 29, C1 22, C2 16); `validate.py` OK.
+
+**Migration to the shared standard (9 Dec 2026, session 8).** The three ar files were migrated
+from the interim format (`docs/curriculum/notes/README.md`) to `docs/languages/STANDARD.md`: the
+old completeness table is now the `## Completeness checklist` coverage block below; teaching
+notes are `docs/curriculum/notes/ar.md`, pronunciation notes `docs/curriculum/phonology/ar.md`,
+the frequency plan `docs/curriculum/frequency/ar.md`, reviews `docs/curriculum/reviews/ar.md`.
+AI only. No id renamed, deleted or re-levelled.
+- **Added (4),** because four universal domains of STANDARD §3.3 had no concept: A2 grammar
+  `manner-adverbs-egy` (`g-adverbs`), B1 grammar `past-perfect-kaan-egy` (`g-anteriority-past`),
+  B1 vocabulary `confusable-verbs-egy` (`v-confusable-verbs`), B2 grammar
+  `future-perfect-yikuun` (`g-future-anteriority`). All forms [I]; levels *(judgement)*. Neither
+  reviewer saw them (review file, "Post-review changes (migration)").
+- **Counts:** 234 → 238 (A1 78, A2 52, B1 40, B2 30, C1 22, C2 16; 198 counted for level-up);
+  `validate.py` OK.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label. Arabic is in the last non-Latin group
 (`redesign-pass3-notes.md`, "Non-Latin languages added": Korean and Russian, then Hindi and
@@ -20,9 +77,11 @@ speaking, Modern Standard Arabic for reading and news.** The speech stack and en
 - **[V]** checked today (8 December 2026) against a source named in Sources.
 - **[I]** from my own knowledge, not checked here.
 - *(judgement)* marks a placement or design decision that is mine.
-- **Every Arabic example form in this file is [I]** and needs verification by a native speaker.
-  Forms are kept minimal: letters, single words, endings and two- or three-word chunks; there
-  are no invented example dialogues.
+- **Every Arabic example form in this file is [I]**. They were checked by two independent AI
+  reviewers (`docs/curriculum/reviews/ar.md`) and stay an open item until each is attested in a
+  cited source; no native-speaker review is assumed or promised. Forms are kept to labels:
+  letters, single words and paradigm cells, endings, fixed formulas and frames by label; no
+  cell holds a clause with its own arguments, and there are no invented example dialogues.
 
 ---
 
@@ -140,22 +199,22 @@ separate (see the A1 section).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 20 | 16 | 11 | 7 | 2 | 1 | 57 |
-| Vocabulary | 17 | 10 | 6 | 6 | 4 | 2 | 45 |
-| Pronunciation | 27 | 4 | 2 | 2 | 1 | 2 | 38 |
-| Phrasing | 6 | 6 | 11 | 10 | 9 | 7 | 49 |
-| Register | 3 | 3 | 3 | 3 | 6 | 4 | 22 |
-| **All concepts** | 73 | 39 | 33 | 28 | 22 | 16 | 211 |
-| **Counted for level-up** (excluding pronunciation, D8) | 46 | 35 | 31 | 26 | 21 | 14 | 173 |
+| Grammar | 23 | 25 | 16 | 9 | 2 | 1 | 76 |
+| Vocabulary | 17 | 11 | 7 | 6 | 4 | 2 | 47 |
+| Pronunciation | 29 | 4 | 2 | 2 | 1 | 2 | 40 |
+| Phrasing | 6 | 7 | 11 | 10 | 9 | 7 | 50 |
+| Register | 3 | 5 | 4 | 3 | 6 | 4 | 25 |
+| **All concepts** | 78 | 52 | 40 | 30 | 22 | 16 | 238 |
+| **Counted for level-up** (excluding pronunciation, D8) | 49 | 48 | 38 | 28 | 21 | 14 | 198 |
 
 **By track** (the `Track` column in each level table):
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Script | 19 | 0 | 0 | 0 | 0 | 0 | 19 |
-| Egyptian | 26 | 21 | 17 | 1 | 9 | 2 | 76 |
-| MSA | 1 | 4 | 6 | 15 | 5 | 4 | 35 |
-| Both | 27 | 14 | 10 | 12 | 8 | 10 | 81 |
+| Script | 20 | 0 | 0 | 0 | 0 | 0 | 20 |
+| Egyptian | 28 | 26 | 20 | 1 | 9 | 2 | 86 |
+| MSA | 1 | 6 | 8 | 16 | 5 | 4 | 40 |
+| Both | 29 | 20 | 12 | 13 | 8 | 10 | 92 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -163,10 +222,12 @@ separate (see the A1 section).
 | **Receptive vocabulary target, cumulative lemmas (planning numbers)** | ~900 | ~2,000 | ~3,500 | ~5,500 | ~8,000+ | ~11,000+ |
 | **Feed media the learner can follow** | Kids' songs and cartoons, learner channels, cooking with strong visuals, all with Arabic captions and the aid layer | Slow vlogs, street interviews (Easy Arabic), recipes, music with the two-line limit, MSA learner news | Explainers, talk shows, web series, easy MSA news | TV news (MSA), films and series, podcasts, most creators | Fast comedy, mahraganat and rap, talk-show debate, Levantine and Gulf clips | Anything: sermons and speeches, poetry, classical recitation recognised, Maghrebi media |
 
-**Total:** 211 concepts. A1 (73) is the largest level because it carries the script
-track: 18 `script-` concepts and `alphabet-and-spelling-aloud`. Without them A1
-has 54 concepts, eight of which are sound concepts (emphatics, ع and ح, Cairo
-ق and ج, and others) that are taught alongside the letters.
+**Total:** 238 concepts (211 before the 9 December 2026 revision, 233 after the author pass,
+234 after the resolver pass, 238 after the migration to the shared standard). A1 (78) is the largest
+level because it carries the script track: 19 `script-` concepts and
+`alphabet-and-spelling-aloud`. Without them A1 has 58 concepts, nine of which are sound
+concepts (emphatics, ع and ح, Cairo ق and ج, Egyptian ee and oo, and others) that are taught
+alongside the letters.
 
 **Why the vocabulary targets are higher than Hindi's and close to French's.** A learner needs
 two everyday vocabularies where the tracks differ (`egy-msa-word-pairs`), though roots and
@@ -194,37 +255,38 @@ hadritak, ya ustaaz and ya madaam.
 starts at the same time: the learner hears and says Egyptian phrases with the aid layer while
 the letters are being learnt.
 
-- Grammar (20): `nominal-sentences-egy`, `pronouns-egy`, `noun-gender`, `definite-article-il`, `adjective-agreement`, `possessive-suffixes-egy`, `idafa-construct`, `bitaa3-possession`, `demonstratives-egy`, `plurals-sound-and-broken`, `prepositions-with-suffixes`, `present-tense-egy`, `past-tense-egy`, `future-ha-egy`, `negation-mish-ma-sh`, `questions-egy`, `having-3and-ma3a`, `fiih-there-is`, `imperative-egy`, `wanting-and-can-egy`.
+- Grammar (23): `nominal-sentences-egy`, `pronouns-egy`, `noun-gender`, `definite-article-il`, `adjective-agreement`, `possessive-suffixes-egy`, `idafa-construct`, `bitaa3-possession`, `demonstratives-egy`, `plurals-sound-and-broken`, `prepositions-with-suffixes`, `present-tense-egy`, `past-tense-egy`, `future-ha-egy`, `negation-mish-ma-sh`, `questions-egy`, `having-3and-ma3a`, `fiih-there-is`, `imperative-egy`, `bare-imperfect-uses`, `wanting-and-can-egy`, `nisba-adjectives`, `quantifiers-egy`.
 - Vocabulary (17): `everyday-vocab`, `numbers-0-to-100`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`, `signs-and-print-vocab-msa`.
-- Pronunciation (27): `script-arabic-basics`, `script-reading-direction`, `script-letters-set-1`, `script-letters-set-2`, `script-letters-set-3`, `script-dot-families`, `script-positional-forms`, `script-non-joining-letters`, `script-long-vowels`, `script-harakat`, `script-shadda-tanwin`, `script-hamza-seats`, `script-special-shapes`, `script-egyptian-spelling`, `script-eastern-digits`, `script-handwriting-strokes`, `script-keyboard-input`, `script-reading-fluency`, `alphabet-and-spelling-aloud`, `emphatic-consonants`, `pharyngeals-ain-ha`, `khaa-and-ghayn`, `qaf-jim-and-interdentals`, `vowel-length`, `gemination`, `sun-and-moon-letters`, `question-intonation`.
+- Pronunciation (29): `script-arabic-basics`, `script-reading-direction`, `script-letters-set-1`, `script-letters-set-2`, `script-letters-set-3`, `script-dot-families`, `script-positional-forms`, `script-non-joining-letters`, `script-long-vowels`, `script-harakat`, `script-shadda-tanwin`, `script-hamza-seats`, `script-dagger-alif-and-wasla`, `script-special-shapes`, `script-egyptian-spelling`, `script-eastern-digits`, `script-handwriting-strokes`, `script-keyboard-input`, `script-reading-fluency`, `alphabet-and-spelling-aloud`, `emphatic-consonants`, `pharyngeals-ain-ha`, `khaa-and-ghayn`, `qaf-jim-and-interdentals`, `vowel-length`, `gemination`, `sun-and-moon-letters`, `question-intonation`, `long-ee-oo-and-diphthongs`.
 - Phrasing (6): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`, `everyday-faith-formulas`.
 - Register (3): `greetings-politeness`, `two-arabics-diglossia`, `polite-address-egy`.
 
 | Id | Track | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|---|
-| `nominal-sentences-egy` | Egyptian | grammar | Present-tense is and are are not said: subject plus adjective, noun or place | أنا تعبان [I] | — | Abdel-Massih et al. [I] |
+| `nominal-sentences-egy` | Egyptian | grammar | Present-tense is and are are not said: subject plus adjective, noun or place | pronoun + adjective, no copula (أنا … ) [I] | — | Abdel-Massih et al. [I] |
 | `pronouns-egy` | Egyptian | grammar | ana, inta, inti, huwwa, hiyya, ihna, intu, humma; you is different for a man, a woman and a group | إنتَ / إنتِ [I] | — | Abdel-Massih et al. [I] |
 | `noun-gender` | Both | grammar | Most feminine nouns end in ta marbuta (-a); a few frequent ones are feminine without it | مدرّس / مدرّسة [I] | — | Ryding 2005 [I] |
 | `definite-article-il` | Both | grammar | One article for every noun, written ال, said il- in Egyptian and al- in MSA reading | البيت [I] | `noun-gender` | Abdel-Massih et al. [I] |
-| `adjective-agreement` | Both | grammar | The adjective follows the noun and agrees in gender, number and definiteness | بنت حلوة، البنت الحلوة [I] | `definite-article-il` | Ryding 2005 [I] |
+| `adjective-agreement` | Both | grammar | The adjective follows the noun and agrees in gender, number and definiteness | noun + adjective: ال on both or neither, ـة on both or neither (labels) [I] | `definite-article-il` | Ryding 2005 [I] |
 | `possessive-suffixes-egy` | Egyptian | grammar | Possession by suffix (-i, -ak, -ik, -u, -ha, -na, -ku, -hum), with ta marbuta said -it before a suffix | بيتي، عربيتك [I] | `pronouns-egy` | Abdel-Massih et al. [I] |
 | `idafa-construct` | Both | grammar | Two nouns side by side for the X of Y, only the last taking the article; shared by both tracks and very frequent on signs | باب البيت، محطة مترو [I] | `definite-article-il`, `possessive-suffixes-egy` | Ryding 2005 [I] |
-| `bitaa3-possession` | Egyptian | grammar | بتاع, بتاعة, بتوع after the noun for mine, yours and whose; very frequent in Cairo speech and absent from MSA | الكتاب بتاعي [I] | `idafa-construct` | Abdel-Massih et al. [I] |
-| `demonstratives-egy` | Egyptian | grammar | ده, دي, دول after a noun that takes the article, or alone; MSA hadha comes at A2 for reading | البيت ده [I] | `adjective-agreement` | Abdel-Massih et al. [I] |
+| `bitaa3-possession` | Egyptian | grammar | بتاع, بتاعة, بتوع after the noun for mine, yours and whose; very frequent in Cairo speech and absent from MSA | definite noun + بتاع / بتاعة / بتوع + suffix (labels) [I] | `idafa-construct` | Abdel-Massih et al. [I] |
+| `demonstratives-egy` | Egyptian | grammar | ده, دي, دول after a noun that takes the article, or alone; MSA hadha comes at A2 for reading | definite noun + ده / دي / دول (labels) [I] | `adjective-agreement` | Abdel-Massih et al. [I] |
 | `plurals-sound-and-broken` | Both | grammar | Sound plurals in -iin and -aat and broken (internal) plurals, learnt with each noun from the start | مهندسين، بيوت [I] | `noun-gender` | Ryding 2005 [I] |
 | `prepositions-with-suffixes` | Egyptian | grammar | في, على, من, لـ, مع and عند with suffixes, and their Egyptian shapes | ليّا، معاك [I] | `possessive-suffixes-egy` | Abdel-Massih et al. [I] |
 | `present-tense-egy` | Egyptian | grammar | The imperfect prefixes (a-, ti-, yi-, ni-) with bi- for what you do now or usually | بيكتب، باشرب [I] | `pronouns-egy` | Abdel-Massih et al. [I] |
 | `past-tense-egy` | Egyptian | grammar | Perfect suffixes for completed actions (katab, katabt, katabit, katabna) | كتبت، روحنا [I] | `pronouns-egy` | Abdel-Massih et al. [I] |
-| `future-ha-egy` | Egyptian | grammar | ha- (also heard as 7a-) plus the imperfect for plans and the future | هاروح بكرة [I] | `present-tense-egy` | Abdel-Massih et al. [I] |
-| `negation-mish-ma-sh` | Egyptian | grammar | مش for nouns, adjectives, participles and the future; ما…ش around verbs and some prepositions | مش عارف، ما كتبتش [I] | `present-tense-egy`, `past-tense-egy` | Abdel-Massih et al. [I]; Woidich 2006 [I] |
-| `questions-egy` | Egyptian | grammar | إيه, مين, فين, إمتى, ليه, إزاي, كام, أنهي, usually left where the answer would go rather than moved to the front | رايح فين؟ [I] | `nominal-sentences-egy` | Abdel-Massih et al. [I] |
-| `having-3and-ma3a` | Egyptian | grammar | There is no verb have: عندي for owning, معايا for having on you, ليّا for relatives and what is owed | عندي عربية، معاك فكة؟ [I] | `prepositions-with-suffixes` | Abdel-Massih et al. [I] |
-| `fiih-there-is` | Egyptian | grammar | فيه for there is and there are, مفيش for there is not | فيه مترو؟ مفيش [I] | `negation-mish-ma-sh` | Abdel-Massih et al. [I] |
-| `imperative-egy` | Egyptian | grammar | Command forms for a man, a woman and a group, and the polite wrappers law samaht and min fadlak | روح، روحي، روحوا [I] | `present-tense-egy` | Abdel-Massih et al. [I] |
-| `wanting-and-can-egy` | Egyptian | grammar | عايز, عايزة, عايزين with a noun or verb, ممكن for can and may I, لازم for must | عايز قهوة، ممكن …؟ [I] | `present-tense-egy` | Abdel-Massih et al. [I] |
+| `future-ha-egy` | Egyptian | grammar | ha- (also heard as 7a-) plus the imperfect for plans and the future | هـ + imperfect (هاروح) [I] | `present-tense-egy` | Abdel-Massih et al. [I] |
+| `negation-mish-ma-sh` | Egyptian | grammar | مش for nouns, adjectives, participles and the future; ما…ش around verbs and some prepositions | مش + participle or adjective; ما + verb + ش (labels) [I] | `present-tense-egy`, `past-tense-egy` | Abdel-Massih et al. [I]; Woidich 2006 [I] |
+| `questions-egy` | Egyptian | grammar | إيه, مين, فين, إمتى, ليه, إزاي, كام, أنهي, usually left where the answer would go rather than moved to the front | فين، إيه left in place [I] | `nominal-sentences-egy` | Abdel-Massih et al. [I] |
+| `having-3and-ma3a` | Egyptian | grammar | There is no verb have: عندي for owning, معايا for having on you, ليّا for relatives and what is owed | عندي، معايا، ليّا [I] | `prepositions-with-suffixes` | Abdel-Massih et al. [I] |
+| `fiih-there-is` | Egyptian | grammar | فيه for there is and there are, مفيش for there is not (taught as a chunk first and explained later by `negation-mish-ma-sh`) | فيه، مفيش [I] | `nominal-sentences-egy` | Abdel-Massih et al. [I] |
+| `imperative-egy` | Egyptian | grammar | Command forms for a man, a woman and a group, and the polite wrappers law samaht and min fadlak; and the frequent irregular imperatives ta3aala, haat, khud, kul and iddi | روح، روحي، روحوا [I] | `present-tense-egy` | Abdel-Massih et al. [I] |
+| `bare-imperfect-uses` | Egyptian | grammar | The imperfect without bi- after 3aayiz, mumkin, laazim and the other modals, after 3ashaan (purpose) and 2abl ma, and in suggestions, contrasted with the bi- imperfect from the start (re-levelled from B1 to A1 on 9 December 2026) | عشان / ممكن / لازم + bare imperfect (labels) [I] | `present-tense-egy` | Abdel-Massih et al. [I] |
+| `wanting-and-can-egy` | Egyptian | grammar | عايز, عايزة, عايزين with a noun or verb, ممكن for can and may I, لازم for must | عايز + noun or bare imperfect; ممكن + bare imperfect (labels) [I] | `present-tense-egy`, `bare-imperfect-uses` | Abdel-Massih et al. [I] |
 | `everyday-vocab` | Both | vocabulary | Core high-frequency words for people, objects and daily life, in their Egyptian forms, with the MSA word shown where it differs | — | — | CEFR (shared id); frequency list (docs/languages/ar.md §2) |
-| `numbers-0-to-100` | Egyptian | vocabulary | Egyptian number forms (wa7id, itneen, talaata …, the -taashar teens, the tens), with Arabic-Indic digits; MSA number words recognised in print | تلاتة، حداشر، عشرين [I] | — | Abdel-Massih et al. [I] |
-| `numbers-time` | Egyptian | vocabulary | Prices in pounds and piastres, telling the time with is-saa3a, wi-nuss and wi-rub3 and illa, and dates | الساعة تلاتة ونص [I] | `numbers-0-to-100` | Abdel-Massih et al. [I] |
+| `numbers-0-to-100` | Egyptian | vocabulary | Egyptian number forms (wa7id, itneen, talaata …, the -taashar teens, the tens), with Arabic-Indic digits; MSA number words recognised in print; the duals of time units (yomeen, sa3teen) are met as chunks, and the dual itself is taught at A2 (`dual-forms`) | تلاتة، حداشر، عشرين [I] | — | Abdel-Massih et al. [I] |
+| `numbers-time` | Egyptian | vocabulary | Prices in pounds and piastres, telling the time with is-saa3a, wi-nuss and wi-rub3 and illa, and dates | الساعة، ونص، وربع، إلا [I] | `numbers-0-to-100` | Abdel-Massih et al. [I] |
 | `family-vocab` | Both | vocabulary | Family words, including the separate words for uncles and aunts on the mother's and the father's side | عمّ، خال [I] | — | CEFR (shared id) |
 | `food-drink-vocab` | Egyptian | vocabulary | Everyday Egyptian food and drink (ful, koshari, 3eesh for bread, shaay, ahwa) and the MSA menu words | عيش، فول، شاي [I] | — | CEFR (shared id) |
 | `home-vocab` | Both | vocabulary | Rooms, furniture and everyday objects in a flat | أوضة، شقة [I] | — | CEFR (shared id) |
@@ -240,41 +302,45 @@ the letters are being learnt.
 | `common-verbs` | Egyptian | vocabulary | The most frequent verbs, learnt by their past and present stems | راح/يروح، عمل/يعمل [I] | `present-tense-egy`, `past-tense-egy` | CEFR (shared id); frequency list |
 | `signs-and-print-vocab-msa` | MSA | vocabulary | The MSA words of public print: entrance, exit, open, closed, no entry, pull, push, prices and menu headings; read, not spoken | دخول، خروج، مغلق [I] | `script-reading-fluency` | Street print (judgement) |
 | `script-arabic-basics` | Script | pronunciation | Arabic is an abjad written right to left in joined letters: consonants and long vowels are letters, short vowels are optional marks, and there are no capital letters | كتب = k-t-b [I] | — | Ryding 2005 [I] |
-| `script-reading-direction` | Script | pronunciation | Lines, pages and books run right to left; digits and Latin words inside Arabic text run left to right, so a mixed line is read in both directions | ٢٥ جنيه [I] | `script-arabic-basics` | Unicode bidirectional algorithm, UAX 9 [I] |
+| `script-reading-direction` | Script | pronunciation | Lines, pages and books run right to left; digits and Latin words inside Arabic text run left to right, so a mixed line is read in both directions | ٢٥ جنيه [I] | `script-arabic-basics` | Unicode bidirectional algorithm, UAX 9 [V UAX 9 Unicode Bidirectional Algorithm v18.0.0 rev 52 (Arabic-Indic digits are class AN, shown left to right), unicode.org/reports/tr9/, read 2026-12-09] |
 | `script-letters-set-1` | Script | pronunciation | The ten most frequent letters first (ا ل م ن ي و ه ر ب ت), each met in a real word in the first lesson | ا ل م ن ي و ه ر ب ت [I] | `script-arabic-basics` | Letter frequency (judgement; recount on the corpus in docs/languages/ar.md §2) |
 | `script-letters-set-2` | Script | pronunciation | ك س ع د ف ق ح ج, including the first two sounds English lacks (ع and ح) | ك س ع د ف ق ح ج [I] | `script-letters-set-1` | Letter frequency (judgement) |
 | `script-letters-set-3` | Script | pronunciation | The less frequent letters ش ص خ ط ز ث ذ ض غ ظ and the hamza ء, with each emphatic taught against its plain partner | ش ص خ ط ز ث ذ ض غ ظ ء [I] | `script-letters-set-2` | Letter frequency (judgement) |
 | `script-dot-families` | Script | pronunciation | One base shape carries different letters by the number and place of dots (ب ت ث ن ي, ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ, ف ق); the main look-alike set for reading | ب ت ث ن ي [I] | `script-letters-set-1` | Confusability sets (judgement) |
 | `script-positional-forms` | Script | pronunciation | Each letter has isolated, initial, medial and final shapes; a few change a lot (ه ع غ ك ي), most only gain or lose a tail | ع عـ ـعـ ـع [I] | `script-letters-set-1` | Unicode Arabic shaping [I] |
 | `script-non-joining-letters` | Script | pronunciation | ا د ذ ر ز و (and ة and ء) never join the next letter, so words break into pieces; learners must tell gaps inside a word from spaces between words | دار، وزير [I] | `script-positional-forms` | Unicode Arabic shaping [I] |
-| `script-long-vowels` | Script | pronunciation | ا و ي as the long vowels aa, uu, ii, the same و and ي as the consonants w and y, and alif maqsura ى at the end of words | باب، نور، دين [I] | `script-letters-set-1` | Ryding 2005 [I] |
+| `script-long-vowels` | Script | pronunciation | ا و ي as the long vowels aa, uu, ii, the same و and ي as the consonants w and y, and alif maqsura ى at the end of words; long aa is usually written with ا, and the frequent exceptions are taught in `script-dagger-alif-and-wasla` | باب، نور، دين [I] | `script-letters-set-1` | Ryding 2005 [I] |
 | `script-harakat` | Script | pronunciation | Fatha, kasra and damma for short a, i and u, and sukun for no vowel; shown as a reading aid during the script track and faded with mastery | كَتَب، كِتاب [I] | `script-long-vowels` | Ryding 2005 [I] |
 | `script-shadda-tanwin` | Script | pronunciation | Shadda marks a doubled consonant, which changes meaning; tanwin marks -an, -in and -un, met in MSA and in fixed everyday words such as shukran and ahlan | شكرًا، مدرّس [I] | `script-harakat` | Ryding 2005 [I] |
 | `script-hamza-seats` | Script | pronunciation | The glottal stop hamza written on alif, waw, ya or the line, and alif madda; read at A1, with the hamza often left off in everyday writing (accepted) | أ إ ؤ ئ ء آ [I] | `script-harakat` | Ryding 2005 [I] |
+| `script-dagger-alif-and-wasla` | Script | pronunciation | The long aa that is not written with ا in a few very frequent words (dagger alif, a small superscript alif in vowelled text: هذا, هذه, ذلك, لكن, الله, هؤلاء as labels), and hamzat al-wasl (ٱ): the vowel of the article and the initial i- of ابن, اسم, اثنان, of Forms VII–X and their verbal nouns and of many imperatives drops after a preceding word, unlike hamzat al-qat' (أ إ), which is always said | هذا، لكن، الله (dagger alif); ال، ابن، اسم (wasla) [I] | `script-long-vowels`, `script-hamza-seats` | Ryding 2005 [I] |
 | `script-special-shapes` | Script | pronunciation | ة (the feminine ending said -a, or -it before a following noun or suffix), ى at the end of a word, and the required ligature لا | مدرسة، على، لا [I] | `script-positional-forms` | Unicode Arabic shaping [I] |
 | `script-egyptian-spelling` | Script | pronunciation | Egyptian is written with the same letters but read with Cairo sounds (ق often a glottal stop, ج as g, ث and ذ as t, s, d or z); colloquial spelling has no fixed standard, so common variants are shown and accepted | قلب said ʔalb, جميل said gamiil [I] | `script-letters-set-3`, `qaf-jim-and-interdentals` | Hinds & Badawi 1986 [I]; Woidich 2006 [I] |
-| `script-eastern-digits` | Script | pronunciation | The digits ٠١٢٣٤٥٦٧٨٩, used in Egypt on prices, number plates, buses and forms alongside 0 to 9; numbers are read left to right | ٢٥ = 25 [I] | `script-reading-direction` | Unicode Arabic-Indic digits [I] |
+| `script-eastern-digits` | Script | pronunciation | The digits ٠١٢٣٤٥٦٧٨٩, used in Egypt on prices, number plates, buses and forms alongside 0 to 9; numbers are read left to right | ٢٥ = 25 [I] | `script-reading-direction` | Unicode Arabic-Indic digits [V Unicode Arabic chart U+0600–06FF, unicode.org/charts/PDF/U0600.pdf (Unicode 18.0.0): ARABIC-INDIC DIGIT ZERO to NINE at U+0660–0669, read 2026-12-09] |
 | `script-handwriting-strokes` | Script | pronunciation | Tracing each letter right to left, body first and dots and marks last, then joined forms in short words; practised by finger tracing | — | `script-positional-forms`, `script-dot-families` | School primers [I] |
 | `script-keyboard-input` | Script | pronunciation | The iOS Arabic keyboard (the system joins letters automatically), harakat optional; Arabizi accepted in chat-style tasks | — | `script-positional-forms` | iOS Arabic keyboard [I] |
-| `script-reading-fluency` | Script | pronunciation | Decoding signs, menus, prices and short captions without the transliteration layer; the checkpoint where transliteration switches off by default and harakat begin to thin | — | `script-non-joining-letters`, `script-dot-families`, `script-shadda-tanwin`, `script-special-shapes` | Okiri script gate (judgement) |
+| `script-reading-fluency` | Script | pronunciation | Decoding signs, menus, prices and short captions without the transliteration layer; the checkpoint where transliteration switches off by default and harakat begin to thin | — | `script-non-joining-letters`, `script-dot-families`, `script-shadda-tanwin`, `script-special-shapes`, `script-dagger-alif-and-wasla` | Okiri script gate (judgement) |
 | `alphabet-and-spelling-aloud` | Script | pronunciation | The letter names (alif, ba, ta …) and the usual alphabet order, spelling a name aloud, and writing foreign names in Arabic letters | — | `script-letters-set-3` | Ryding 2005 [I] |
 | `emphatic-consonants` | Both | pronunciation | ص ض ط ظ are said with the tongue root pulled back, which darkens neighbouring vowels; practised in minimal pairs against س د ت and ز | صيف / سيف [I] | `script-letters-set-3` | Watson 2002 [I] |
 | `pharyngeals-ain-ha` | Both | pronunciation | The voiced pharyngeal ع and the voiceless ح, contrasted with hamza and ه in very frequent words | عين، حلو [I] | `script-letters-set-2` | Watson 2002 [I] |
 | `khaa-and-ghayn` | Both | pronunciation | The back fricatives خ (as in Scottish loch) and غ (a gargled r), against ك, ق and ر | خمسة، غالي [I] | `script-letters-set-3` | Watson 2002 [I] |
-| `qaf-jim-and-interdentals` | Both | pronunciation | In Cairo speech ق is usually a glottal stop, ج is g, and ث ذ ظ become t or s, d or z, and emphatic z; MSA reading keeps q, th and dh, with Egyptian g for ج accepted | قهوة said ʔahwa [I] | `script-letters-set-2` | Woidich 2006 [I]; Watson 2002 [I] |
-| `vowel-length` | Both | pronunciation | Long and short vowels change meaning; Egyptian shortens long vowels before two consonants, so the same word can sound shorter in a phrase | جمل / جمال [I] | `script-long-vowels` | Watson 2002 [I] |
+| `qaf-jim-and-interdentals` | Both | pronunciation | In Cairo speech ق is usually a glottal stop and ج is g; ث is t in everyday words and s in learned ones, ذ is d or z, and ظ is an emphatic d in everyday words and an emphatic z in learned ones (`learned-words-keep-qaf`); MSA reading keeps q, th and dh, with Egyptian g for ج accepted | قهوة said ʔahwa [I] | `script-letters-set-2` | Woidich 2006 [I]; Watson 2002 [I] |
+| `vowel-length` | Both | pronunciation | Long and short vowels change meaning; in Egyptian a long vowel is kept only in a stressed syllable, so it shortens when a suffix moves the stress away and before two consonants, and the same word can sound shorter in a phrase | جمل / جمال [I] | `script-long-vowels` | Watson 2002 [I] |
 | `gemination` | Both | pronunciation | Holding a doubled (shadda) consonant longer; doubling changes meaning and verb form | درس / درّس [I] | `script-shadda-tanwin` | Watson 2002 [I] |
-| `sun-and-moon-letters` | Both | pronunciation | The l of the article merges into a following t, d, s, sh, n, r, z and the emphatics (sun letters) and is kept before the others (moon letters); written ال either way | الشمس said ish-shams [I] | `definite-article-il` | Ryding 2005 [I] |
+| `sun-and-moon-letters` | Both | pronunciation | The l of the article merges into a following sun letter (ت ث د ذ ر ز س ش ص ض ط ظ ل ن, 14 letters) and is kept before the moon letters; in Cairo speech it also commonly merges into ج (said g) and optionally into ك and ق; written ال either way | الشمس said ish-shams [I] | `definite-article-il` | Ryding 2005 [I] |
 | `question-intonation` | Both | pronunciation | Egyptian yes/no questions keep statement order and rise at the end; written MSA adds hal | — | `questions-egy` | Watson 2002 [I] |
 | `introducing-yourself` | Egyptian | phrasing | Name, where you are from, what you do and the questions people ask early (family, work, where you live) | — | `nominal-sentences-egy`, `greetings-politeness` | CEFR (shared id) |
-| `likes-and-dislikes` | Egyptian | phrasing | بحب, مش بحب, عاجبني and agreeing with kamaan | بحب القهوة [I] | `present-tense-egy` | CEFR (shared id) |
-| `everyday-transactions` | Egyptian | phrasing | Buying at a kiosk, shop or market, asking the price, friendly bargaining, paying cash or by phone wallet | بكام ده؟ [I] | `numbers-time`, `wanting-and-can-egy`, `questions-egy` | CEFR (shared id) |
+| `likes-and-dislikes` | Egyptian | phrasing | بحب, مش بحب, عاجبني and agreeing with kamaan | بحب، مش بحب، عاجبني [I] | `present-tense-egy` | CEFR (shared id) |
+| `everyday-transactions` | Egyptian | phrasing | Buying at a kiosk, shop or market, asking the price, friendly bargaining, paying cash or by phone wallet | بكام، فكة [I] | `numbers-time`, `wanting-and-can-egy`, `questions-egy` | CEFR (shared id) |
 | `simple-online-posts` | Egyptian | phrasing | A short post or comment about what you did or liked, in Arabic script or in Arabizi as many Egyptians type | — | `past-tense-egy`, `likes-and-dislikes` | CEFR (shared id) |
 | `relaying-simple-information` | Both | phrasing | Passing on a price, time, platform, name or the gist of a sign to someone else | — | `numbers-time`, `signs-and-print-vocab-msa` | CEFR (shared id) |
 | `everyday-faith-formulas` | Both | phrasing | The formulas every Egyptian uses whatever their faith: inshallah, alhamdulillah, mashallah, ya rabb, and their social meanings (hope, polite maybe, thanks, admiring without envy) | إن شاء الله، الحمد لله [I] | `greetings-politeness` | Badawi 1973 [I]; cultural notes (docs/languages/ar.md §6) |
 | `greetings-politeness` | Both | register | Greetings and their set replies (ahlan, ahlan biik; sabaa7 il-kheer, sabaa7 in-nuur; as-salaamu 3aleekum), thanks and apologies | صباح الخير / صباح النور [I] | — | Abdel-Massih et al. [I] |
 | `two-arabics-diglossia` | Both | register | Egyptians speak Egyptian Arabic and read and write MSA for news, signs and forms; the learner speaks Egyptian, reads MSA, and is told which one each card uses | — | — | Ferguson 1959 [I]; Badawi 1973 [I] |
 | `polite-address-egy` | Egyptian | register | حضرتك for polite you, and the address terms ya ustaaz, ya madaam, ya 7agg, ya basha, ya ganaab; the learner uses hadritak with strangers and elders | حضرتك، يا أستاذ [I] | `pronouns-egy`, `greetings-politeness` | Abdel-Massih et al. [I] |
+| `nisba-adjectives` | Both | grammar | The relational ending -i / -iyya (plural -iyyiin, MSA -iyyuun) that makes nationality, origin and many everyday adjectives from nouns and place names; needed for saying where you are from | ـي / ـية (masri / masriyya) [I] | `noun-gender`, `adjective-agreement` | Ryding 2005 [I] |
+| `quantifiers-egy` | Egyptian | grammar | kull (every, all of), ba3d (some of), shwayya (a little), kitiir (a lot), kaam (how many) and khaalis/abadan as intensifiers, with the article and number rules each one takes | كل، بعض، شوية، كتير [I] | `definite-article-il`, `numbers-0-to-100` | Abdel-Massih et al. [I] |
+| `long-ee-oo-and-diphthongs` | Both | pronunciation | The same written ي and و after fatha are read as long ee and oo in Egyptian speech and as the diphthongs ay and aw in MSA reading; both are accepted in their track | ـيـ / ـو (beet / bayt) [I] | `script-long-vowels` | Watson 2002 [I] |
 
 **Placement.**
 - **Script track first, then the rest of A1 interleaved,** as for Korean and Hindi. Arabic has
@@ -286,6 +352,9 @@ the letters are being learnt.
 - **Speaking is Egyptian from day one;** the only MSA at A1 is reading public print
   (`signs-and-print-vocab-msa`) and the explicit diglossia concept (`two-arabics-diglossia`),
   so learners know from the start why two forms exist *(judgement)*.
+- **The bare imperfect at A1** (`bare-imperfect-uses`, re-levelled from B1 on 9 December
+  2026): A1 frames with 3aayiz, mumkin and laazim already need it, and the bi-/bare contrast is
+  core from the first lessons in Cairene grammars [I].
 - **bitaa3 at A1** (`bitaa3-possession`): it is one of the most frequent words of Cairo speech
   and has no MSA counterpart to wait for [I].
 - **Faith formulas at A1** (`everyday-faith-formulas`): inshallah and alhamdulillah are in
@@ -297,30 +366,30 @@ the letters are being learnt.
 **Can do:** `cando.a2.*` in `can-do.md` §1. Setting adaptation: a family visit, ride apps,
 a doctor's visit, plans for the weekend, a football match on TV in a café.
 
-- Grammar (16): `active-participles-egy`, `kaan-and-past-habits`, `object-suffixes-egy`, `indirect-object-li`, `comparatives-and-elatives`, `relative-illi`, `roots-and-patterns`, `weak-verbs-egy`, `modals-extended-egy`, `time-clauses-lamma`, `real-conditionals-egy`, `dual-forms`, `number-noun-agreement`, `msa-sentence-types-reading`, `msa-pronouns-demonstratives`, `msa-tense-markers-reading`.
-- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `egy-msa-word-pairs`, `loanwords-in-egyptian`.
+- Grammar (25): `active-participles-egy`, `kaan-and-past-habits`, `object-suffixes-egy`, `indirect-object-li`, `comparatives-and-elatives`, `relative-illi`, `roots-and-patterns`, `weak-verbs-egy`, `modals-extended-egy`, `time-clauses-lamma`, `real-conditionals-egy`, `dual-forms`, `number-noun-agreement`, `msa-sentence-types-reading`, `msa-pronouns-demonstratives`, `msa-tense-markers-reading`, `collective-and-unit-nouns`, `reflexive-and-reciprocal`, `lissa-duration-frequency-egy`, `negative-indefinites-egy`, `msa-questions-reading`, `prohibitions-and-lets-egy`, `similarity-and-equality`, `msa-suffix-pronouns`, `manner-adverbs-egy`.
+- Vocabulary (11): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `egy-msa-word-pairs`, `loanwords-in-egyptian`, `big-numbers-ordinals-fractions`.
 - Pronunciation (4): `word-stress-egy`, `connected-speech-egy`, `msa-reading-aloud-pausal`, `learned-words-keep-qaf`.
-- Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `hospitality-insistence`.
-- Register (3): `polite-requests`, `informal-messages`, `arabizi-chat`.
+- Phrasing (7): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `hospitality-insistence`, `occasion-formulas-egy`.
+- Register (5): `polite-requests`, `informal-messages`, `arabizi-chat`, `names-titles-and-kunya`, `taboo-and-sensitive-topics`.
 
 | Id | Track | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|---|
 | `active-participles-egy` | Egyptian | grammar | Participles such as raayi7, 3aarif, saakin and 3ayiz used as present states and recent results, agreeing in gender and number | رايح، عارفة، ساكنين [I] | `present-tense-egy` | Abdel-Massih et al. [I]; Woidich 2006 [I] |
-| `kaan-and-past-habits` | Egyptian | grammar | كان with a noun, adjective or bi- verb for was, used to and was doing; 3ammaal for something going on and on | كنت باشتغل، كان عمّال يتكلم [I] | `past-tense-egy`, `present-tense-egy` | Abdel-Massih et al. [I] |
-| `object-suffixes-egy` | Egyptian | grammar | Object suffixes on verbs and the stress shift and -sh they cause in the negative | شفته، ما شفتهوش [I] | `possessive-suffixes-egy`, `negation-mish-ma-sh` | Abdel-Massih et al. [I] |
-| `indirect-object-li` | Egyptian | grammar | The indirect-object suffixes -li, -lak, -lu attached to the verb, and two objects on one verb | قولّي، اديهولي [I] | `object-suffixes-egy` | Abdel-Massih et al. [I] |
-| `comparatives-and-elatives` | Both | grammar | The af3al pattern for bigger, better and the most, with min for than; shared by both tracks | أكبر من، أحسن حاجة [I] | `adjective-agreement` | Ryding 2005 [I] |
-| `relative-illi` | Egyptian | grammar | اللي for who, which and that, with a pronoun left in the clause; MSA alladhi and allati are recognised at B1 | الراجل اللي شفته [I] | `demonstratives-egy` | Abdel-Massih et al. [I] |
+| `kaan-and-past-habits` | Egyptian | grammar | كان with a noun, adjective or bi- verb for was, used to and was doing; 3ammaal for something going on and on | كان + بـ-imperfect; عمّال [I] | `past-tense-egy`, `present-tense-egy` | Abdel-Massih et al. [I] |
+| `object-suffixes-egy` | Egyptian | grammar | Object suffixes on verbs and the stress shift and -sh they cause in the negative | verb + ـه (-u); ما + verb + ـهو + ش (labels) [I] | `possessive-suffixes-egy`, `negation-mish-ma-sh` | Abdel-Massih et al. [I] |
+| `indirect-object-li` | Egyptian | grammar | The indirect-object suffixes -li, -lak, -lu attached to the verb, and two objects on one verb | verb + ـلي / ـلك / ـله; verb + object suffix + ـلي (labels) [I] | `object-suffixes-egy` | Abdel-Massih et al. [I] |
+| `comparatives-and-elatives` | Both | grammar | The af3al pattern for bigger, better and the most, with min for than; shared by both tracks; the MSA feminine elative fu3laa (kubraa, uulaa) is recognised in print at A2 and produced in formal writing at B2 | أكبر من، أحسن حاجة [I] | `adjective-agreement` | Ryding 2005 [I] |
+| `relative-illi` | Egyptian | grammar | اللي for who, which and that, with a pronoun left in the clause; MSA alladhi and allati are recognised at B1 | definite noun + اللي + verb + resumptive suffix (labels) [I] | `demonstratives-egy` | Abdel-Massih et al. [I] |
 | `roots-and-patterns` | Both | grammar | Most words are built from a three-consonant root on a pattern (k-t-b: katab, kitaab, maktab, kaatib); recognising the root unlocks families of words in both tracks | كتب، كتاب، مكتب، كاتب [I] | `plurals-sound-and-broken`, `past-tense-egy` | Ryding 2005 [I] |
 | `weak-verbs-egy` | Egyptian | grammar | Very frequent verbs whose root has w, y or a doubled letter (shaaf, mishi, 7abb) and their stem changes | شاف/يشوف، مشي/يمشي، حب/يحب [I] | `past-tense-egy`, `present-tense-egy` | Abdel-Massih et al. [I] |
-| `modals-extended-egy` | Egyptian | grammar | il-mafruud for should, yimkin for maybe, ya reet for I wish, and the modal phrases with the bare imperfect | المفروض، يمكن، يا ريت [I] | `wanting-and-can-egy` | Abdel-Massih et al. [I] |
-| `time-clauses-lamma` | Egyptian | grammar | لما, قبل ما and بعد ما with the right verb form | لما وصلت، قبل ما تمشي [I] | `past-tense-egy` | Abdel-Massih et al. [I] |
-| `real-conditionals-egy` | Egyptian | grammar | Real conditions with law or iza and the past tense in the if-clause | لو جيت بدري … [I] | `past-tense-egy` | Abdel-Massih et al. [I] |
+| `modals-extended-egy` | Egyptian | grammar | il-mafruud for should, yimkin for maybe, ya reet for I wish, and the modal phrases with the bare imperfect | المفروض، يمكن، يا ريت [I] | `wanting-and-can-egy`, `bare-imperfect-uses` | Abdel-Massih et al. [I] |
+| `time-clauses-lamma` | Egyptian | grammar | لما, قبل ما and بعد ما with the right verb form | لما + perfect; قبل ما + bare imperfect; بعد ما + perfect (labels) [I] | `past-tense-egy`, `bare-imperfect-uses` | Abdel-Massih et al. [I] |
+| `real-conditionals-egy` | Egyptian | grammar | Real conditions with law or iza and the past tense in the if-clause | لو + perfect [I] | `past-tense-egy` | Abdel-Massih et al. [I] |
 | `dual-forms` | Both | grammar | -een in Egyptian (-aan and -ayn in MSA) for two of a noun, used instead of the number two | يومين، كتابين [I] | `plurals-sound-and-broken` | Ryding 2005 [I] |
 | `number-noun-agreement` | Egyptian | grammar | Three to ten take a plural noun (talat kutub), eleven and up take a singular (7idaashar kitaab); the full MSA rules are recognised later | تلات كتب، عشرين جنيه [I] | `dual-forms`, `numbers-0-to-100` | Abdel-Massih et al. [I] |
-| `msa-sentence-types-reading` | MSA | grammar | MSA sentences in print: verb-first news sentences, nominal sentences and laysa; read at A2 and written in short formal notes from B1 | أعلنت الوزارة … [I] | `nominal-sentences-egy`, `script-reading-fluency` | Ryding 2005 [I] |
-| `msa-pronouns-demonstratives` | MSA | grammar | huwa, hiya, nahnu, antum, hum and hadha, hadhihi, dhalika, tilka, placed before the noun as in print | هذا، هذه، نحن [I] | `pronouns-egy`, `demonstratives-egy` | Ryding 2005 [I] |
-| `msa-tense-markers-reading` | MSA | grammar | The markers that tell time and negation in print: sa- and sawfa (will), lam (did not), lan (will not), qad (has, may), ma and la | سوف، لم، لن، قد [I] | `future-ha-egy`, `negation-mish-ma-sh`, `msa-sentence-types-reading` | Ryding 2005 [I] |
+| `msa-sentence-types-reading` | MSA | grammar | MSA sentences in print: verb-first news sentences, nominal sentences and laysa; read at A2 with verb-first order rebuilt from tiles, and written in short formal notes from B1 | verb-first order: verb + subject (labels) [I] | `nominal-sentences-egy`, `script-reading-fluency` | Ryding 2005 [I] |
+| `msa-pronouns-demonstratives` | MSA | grammar | huwa, hiya, nahnu, antum, hum and hadha, hadhihi, dhalika, tilka, placed before the noun as in print; recognised in print, then chosen and typed for a given noun | هذا، هذه، نحن [I] | `pronouns-egy`, `demonstratives-egy` | Ryding 2005 [I] |
+| `msa-tense-markers-reading` | MSA | grammar | The markers that tell time and negation in print: sa- and sawfa (will), lam (did not), lan (will not), qad (has, may), ma and la; recognised in print, then chosen for a given time and polarity | سوف، لم، لن، قد [I] | `future-ha-egy`, `negation-mish-ma-sh`, `msa-sentence-types-reading` | Ryding 2005 [I] |
 | `shopping-money-vocab` | Both | vocabulary | Prices, change, sizes, returns, phone wallets and receipts | — | — | CEFR (shared id) |
 | `travel-transport-vocab` | Both | vocabulary | Metro, microbus, taxi and ride apps, trains, tickets and stations | — | — | CEFR (shared id) |
 | `health-vocab` | Both | vocabulary | Symptoms, the pharmacy and the doctor | — | — | CEFR (shared id) |
@@ -331,9 +400,9 @@ a doctor's visit, plans for the weekend, a football match on TV in a café.
 | `nature-and-animals-vocab` | Both | vocabulary | The Nile, the sea, the desert, the seasons and common animals | — | — | CEFR (shared id) |
 | `egy-msa-word-pairs` | Both | vocabulary | The everyday words that differ between the tracks (3aayiz/uriidu, dilwa2ti/al-aan, izzay/kayfa, kwayyis/jayyid, feen/ayna), learnt as pairs so reading and speaking reinforce each other | دلوقتي / الآن [I] | `everyday-vocab`, `two-arabics-diglossia` | Al-Kitaab integrated approach [I]; Badawi 1973 [I] |
 | `loanwords-in-egyptian` | Egyptian | vocabulary | Everyday words from English, French, Italian and Turkish (and their Egyptian sounds and plurals), and English terms in tech and office talk | تليفون، أسانسير [I] | `everyday-vocab` | Hinds & Badawi 1986 [I] |
-| `word-stress-egy` | Egyptian | pronunciation | Stress falls by syllable weight and moves when suffixes are added; it differs from MSA and Levantine stress in some words | مدرَسة vs madrása [I] | `vowel-length` | Watson 2002 [I] |
+| `word-stress-egy` | Egyptian | pronunciation | Cairene stress falls on a heavy final syllable (CVVC, CVCC), otherwise on a heavy penult, otherwise on the penult or antepenult by the Cairene counting rule, and moves when suffixes are added; it differs from MSA and Levantine stress in some word shapes | مدرسة: Cairene madrása vs MSA/Levantine mádrasa [I] | `vowel-length` | Watson 2002 [I] |
 | `connected-speech-egy` | Egyptian | pronunciation | Dropped short vowels, the article and prepositions running into the next word, and helping vowels between consonant clusters | — | `word-stress-egy`, `sun-and-moon-letters` | Watson 2002 [I] |
-| `msa-reading-aloud-pausal` | MSA | pronunciation | Reading print aloud without case endings at a pause (the everyday way), with q, th and dh restored | — | `script-reading-fluency`, `msa-sentence-types-reading` | Ryding 2005 [I] |
+| `msa-reading-aloud-pausal` | MSA | pronunciation | Reading print aloud without case endings at a pause (the everyday way), with the wasla vowel elided across words; MSA q, th and dh are modelled, and Egyptian values are accepted until `msa-standard-sounds` (B1) | — | `script-reading-fluency`, `msa-sentence-types-reading` | Ryding 2005 [I] |
 | `learned-words-keep-qaf` | Egyptian | pronunciation | Egyptians say q (and often th as s, dh as z) in words from MSA, religion and the news, while keeping the glottal stop in everyday words; both habits are taught | قانون said qanuun [I] | `qaf-jim-and-interdentals` | Woidich 2006 [I] |
 | `everyday-connectors` | Both | phrasing | wi, bass, 3ashaan, ba3deen, 3ala fikra and their MSA reading equivalents wa, lakin, li-anna, thumma | — | `time-clauses-lamma` | CEFR (shared id) |
 | `invitations-and-arrangements` | Egyptian | phrasing | Inviting, suggesting a time, accepting, and saying no politely, often with inshallah | — | `modals-extended-egy`, `future-ha-egy` | CEFR (shared id) |
@@ -343,7 +412,20 @@ a doctor's visit, plans for the weekend, a football match on TV in a café.
 | `hospitality-insistence` | Egyptian | phrasing | itfaddal, the offer-refuse-insist exchange, and how to accept or decline food and help gracefully | اتفضل، لا والله [I] | `imperative-egy`, `polite-address-egy` | Cultural notes (docs/languages/ar.md §6) |
 | `polite-requests` | Egyptian | register | law samaht, min fadlak, mumkin with hadritak, and softening with ma3lesh and baraaha | لو سمحت، ممكن حضرتك … [I] | `imperative-egy`, `wanting-and-can-egy` | CEFR (shared id) |
 | `informal-messages` | Egyptian | register | Messages as Egyptians really write them: colloquial in Arabic script, with free spellings, English words and emoji | — | `simple-online-posts` | CEFR (shared id) |
-| `arabizi-chat` | Egyptian | register | Arabic in Latin letters with digits for missing sounds (2 hamza, 3 ain, 5 kha, 7 ha), read and accepted in chat-style tasks; converted to Arabic script for feedback | ezayak, 3amel eh [I] | `informal-messages`, `script-egyptian-spelling` | Real chat usage (judgement) |
+| `arabizi-chat` | Egyptian | register | Arabic in Latin letters with digits for missing sounds (2 hamza, 3 ain, 5 kha, 7 ha), read and accepted in chat-style tasks; converted to Arabic script for feedback | Arabizi digits: 2 = ء، 3 = ع، 7 = ح، 5 = خ (labels) [I] | `informal-messages`, `script-egyptian-spelling` | Real chat usage (judgement) |
+| `collective-and-unit-nouns` | Both | grammar | Collectives for produce, animals and materials (the kind in general) and the unit noun in -a for one of them, with its own plural for counting; frequent in food shopping | collective / collective + ة [I] | `plurals-sound-and-broken`, `noun-gender` | Ryding 2005 [I] |
+| `reflexive-and-reciprocal` | Both | grammar | nafs- with a suffix for myself, yourself and the same, and ba3d (Egyptian ba3d, MSA ba3duhum ba3dan) for each other; the reflexive and reciprocal verb forms come at B1 | نفس، بعض [I] | `possessive-suffixes-egy`, `object-suffixes-egy` | Abdel-Massih et al. [I] |
+| `lissa-duration-frequency-egy` | Egyptian | grammar | lissa (still, not yet, just now), khalaas (already, done), ba2aa-li and min for duration, and the frequency words kull, marra, daayman, saa3aat and abadan | لسه، خلاص، بقالي، من [I] | `active-participles-egy`, `negation-mish-ma-sh`, `numbers-time` | Abdel-Massih et al. [I] |
+| `negative-indefinites-egy` | Egyptian | grammar | Negative indefinites built from the negation plus 7add, 7aaga, wala, abadan and khaalis, and wala for not even and neither nor | ولا، حد، حاجة، أبدًا [I] | `negation-mish-ma-sh`, `fiih-there-is` | Abdel-Massih et al. [I] |
+| `msa-questions-reading` | MSA | grammar | hal and a- for yes/no questions and the MSA question words (maadhaa, maa, man, ayna, mataa, kayfa, kam, limaadhaa, ayy), fronted as in print, each linked to its Egyptian pair; recognised in print, then built from tiles | هل، ماذا، كيف، أين [I] | `questions-egy`, `msa-sentence-types-reading` | Ryding 2005 [I] |
+| `prohibitions-and-lets-egy` | Egyptian | grammar | The negative imperative ma-ti-…-sh, balaash, mamnuu3 on signs (MSA mamnuu3 and la + jussive recognised), and the hortatives yalla and khalliina with the bare imperfect | ما تـ…ش، بلاش، ممنوع، يلا [I] | `imperative-egy`, `negation-mish-ma-sh`, `bare-imperfect-uses` | Abdel-Massih et al. [I] |
+| `similarity-and-equality` | Both | grammar | zayy and zayy ma for like and as, nafs il- for the same, and the MSA forms mithl and ka- recognised in print | زي، زي ما، نفس، مثل، كـ [I] | `comparatives-and-elatives` | Ryding 2005 [I] |
+| `msa-suffix-pronouns` | MSA | grammar | The MSA possessive and object suffixes (-ii, object -nii, -ka, -ki, -hu, -haa, -naa, -kum, -hum, -humaa, -hunna) and how each differs from its Egyptian partner; recognised in print, then chosen and typed on a given noun, verb or preposition | ـه، ـها، ـكم، ـهم [I] | `msa-pronouns-demonstratives`, `possessive-suffixes-egy` | Ryding 2005 [I] |
+| `big-numbers-ordinals-fractions` | Both | vocabulary | miyya, miteen and the hundreds, alf and alfeen, malyoon; ordinals (awwil, taani, taalit) and fractions (nuss, rub3, tilt), for prices, floors, dates and phone numbers | مية، ألف، أول، ربع [I] | `numbers-0-to-100`, `numbers-time` | Abdel-Massih et al. [I] |
+| `occasion-formulas-egy` | Egyptian | phrasing | The fixed wish and its fixed reply for everyday moments: after a meal, a shower or haircut, something new bought, an illness, a return from travel, good news; learnt as pairs | مبروك / الله يبارك فيك؛ سلامتك / الله يسلمك [I] | `everyday-faith-formulas`, `greetings-politeness` | Abdel-Massih et al. [I] |
+| `names-titles-and-kunya` | Both | register | How Arabic names are built (given name, father, grandfather, family), kunya (umm X, abu X), titles (doktoor, bashmuhandis, ustaaz, 7agg) and nicknames, and which to use for whom | أم، أبو، دكتور، أستاذ [I] | `polite-address-egy` | Hinds & Badawi 1986 [I] |
+| `taboo-and-sensitive-topics` | Both | register | What not to joke about or ask early (religion, politics, income, a woman's family), praise with mashallah to avoid the evil eye, the left hand and the shoe, and why swearing is held back until C1 | ما شاء الله [I] | `everyday-faith-formulas`, `polite-address-egy` | — (judgement) |
+| `manner-adverbs-egy` | Egyptian | grammar | How Egyptian says how and how much: bi- + noun for manner (bi-sur3a, bi-raa7a), a masculine adjective used after the verb as an adverb (kwayyis), kida and izzaay, and the degree words awi (after the word) and giddan; MSA -an adverbs recognised in print, produced at B2 in `msa-adverbial-accusatives` (added 9 December 2026, migration) | بسرعة، كويس، قوي (labels) [I] | `adjective-agreement`, `prepositions-with-suffixes` | Abdel-Massih et al. [I] |
 
 **Placement.** Participles, kaan, object suffixes and roots and patterns are the A2 core
 of Egyptian [I]. MSA starts as reading here: three grammar concepts and `egy-msa-word-pairs`
@@ -355,22 +437,21 @@ writing that Egyptians use in chat explicit.
 **Can do:** `cando.b1.*` in `can-do.md` §1. Setting adaptation: renting a flat through a
 broker, office life, university, bank and ID paperwork (forms in MSA).
 
-- Grammar (11): `hypothetical-conditionals-egy`, `reported-speech-egy`, `passive-it-egy`, `verb-forms-ii-to-x`, `verbal-nouns-masdar`, `bare-imperfect-uses`, `msa-case-endings-recognition`, `msa-verb-moods-recognition`, `nonhuman-plural-agreement`, `msa-connectives-reading`, `msa-numbers-reading`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `easy-news-vocab-msa`.
+- Grammar (16): `hypothetical-conditionals-egy`, `reported-speech-egy`, `passive-it-egy`, `verb-forms-ii-to-x`, `verbal-nouns-masdar`, `msa-case-endings-recognition`, `msa-verb-moods-recognition`, `nonhuman-plural-agreement`, `msa-connectives-reading`, `msa-numbers-reading`, `phase-verbs-egy`, `indefinite-relative-clauses`, `topic-comment-and-clefts`, `msa-verb-conjugation`, `msa-spelling-rules`, `past-perfect-kaan-egy`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `easy-news-vocab-msa`, `confusable-verbs-egy`.
 - Pronunciation (2): `msa-standard-sounds`, `fast-speech-egy`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
-- Register (3): `formal-register`, `writing-ammiya-or-fusha`, `religious-occasions-register`.
+- Register (4): `formal-register`, `writing-ammiya-or-fusha`, `religious-occasions-register`, `code-switching-with-english`.
 
 | Id | Track | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|---|
-| `hypothetical-conditionals-egy` | Egyptian | grammar | law with kaan for what would happen or would have happened | لو كنت أعرف كنت جيت [I] | `real-conditionals-egy`, `kaan-and-past-habits` | Abdel-Massih et al. [I] |
-| `reported-speech-egy` | Egyptian | grammar | 2aal inn, the complement inn with suffixes, and reported questions with iza | قال إنه جاي [I] | `relative-illi` | Abdel-Massih et al. [I] |
+| `hypothetical-conditionals-egy` | Egyptian | grammar | law with kaan for what would happen or would have happened | لو + كان … كان [I] | `real-conditionals-egy`, `kaan-and-past-habits` | Abdel-Massih et al. [I] |
+| `reported-speech-egy` | Egyptian | grammar | 2aal inn, the complement inn with suffixes, and reported questions with iza | قال إن + suffix (إنه) [I] | `relative-illi`, `past-tense-egy`, `possessive-suffixes-egy` | Abdel-Massih et al. [I] |
 | `passive-it-egy` | Egyptian | grammar | The it- and in- verb forms for passive and change of state | اتبنى، انكسر [I] | `roots-and-patterns` | Woidich 2006 [I] |
 | `verb-forms-ii-to-x` | Both | grammar | What each derived pattern adds (causative, reciprocal, reflexive, asking for), in Egyptian speech and MSA print | درّس، قابل، اتعلم، استعمل [I] | `roots-and-patterns`, `weak-verbs-egy` | Ryding 2005 [I] |
 | `verbal-nouns-masdar` | Both | grammar | The noun of each verb pattern, very frequent in MSA headlines and formal speech | كتابة، دراسة، استعمال [I] | `roots-and-patterns` | Ryding 2005 [I] |
-| `bare-imperfect-uses` | Egyptian | grammar | The imperfect without bi- after 3ashaan, laazim, mumkin and verbs of wanting, and in suggestions | عشان أشوفك، نروح؟ [I] | `modals-extended-egy` | Abdel-Massih et al. [I] |
 | `msa-case-endings-recognition` | MSA | grammar | The case and mood endings of fully vowelled text (-u, -a, -i, tanwin, -uuna/-iina, -aani/-ayni) recognised when read or heard in news; recognition only | المعلمون / المعلمين [I] | `msa-sentence-types-reading`, `script-shadda-tanwin` | Ryding 2005 [I] |
-| `msa-verb-moods-recognition` | MSA | grammar | The subjunctive after an and lan and the jussive after lam and la recognised in print; recognition only | لن يذهبَ، لم يذهبْ [I] | `msa-tense-markers-reading` | Ryding 2005 [I] |
+| `msa-verb-moods-recognition` | MSA | grammar | The subjunctive after an and lan and the jussive after lam and la recognised in print; recognition only | لن + subjunctive (-a); لم + jussive (sukun) (labels) [I] | `msa-tense-markers-reading` | Ryding 2005 [I] |
 | `nonhuman-plural-agreement` | Both | grammar | In MSA non-human plurals take feminine singular agreement; Egyptian often uses plural agreement; both are read and accepted in their track | السيارات الجديدة [I] | `adjective-agreement`, `plurals-sound-and-broken` | Ryding 2005 [I] |
 | `msa-connectives-reading` | MSA | grammar | alladhi, allati, alladhina, anna, inna, li-anna and hatta in print and short formal writing | الذي، التي، أنّ [I] | `msa-pronouns-demonstratives`, `reported-speech-egy` | Ryding 2005 [I] |
 | `msa-numbers-reading` | MSA | grammar | Reading numbers, dates, percentages and years in news; the reversed gender of 3 to 10 recognised | ثلاثة أيام، عام ٢٠٢٦ [I] | `number-noun-agreement`, `msa-case-endings-recognition` | Ryding 2005 [I] |
@@ -393,9 +474,17 @@ broker, office life, university, bank and ID paperwork (forms in MSA).
 | `summarising-a-short-text` | Both | phrasing | Passing on the gist of an MSA article in Egyptian | — | `easy-news-vocab-msa`, `reported-speech-egy` | CEFR (shared id) |
 | `checking-understanding` | Egyptian | phrasing | ya3ni …? and repeating back | — | `reported-speech-egy` | CEFR (shared id) |
 | `informal-go-between` | Egyptian | phrasing | Relaying between an Egyptian speaker and someone else | — | `reported-speech-egy` | CEFR (shared id) |
-| `formal-register` | Both | register | Short formal writing in MSA (emails, forms, notices) and polite formal speech in Egyptian with MSA words | — | `msa-connectives-reading`, `polite-address-egy` | CEFR (shared id) |
+| `formal-register` | Both | register | Short formal writing in MSA (emails, forms, notices) and polite formal speech in Egyptian with MSA words | — | `msa-connectives-reading`, `polite-address-egy`, `msa-verb-conjugation` | CEFR (shared id) |
 | `writing-ammiya-or-fusha` | Both | register | Colloquial in chats, social media, ads and some fiction; MSA in news, forms, books and formal letters; what each choice signals | — | `two-arabics-diglossia`, `informal-messages` | Badawi 1973 [I] |
 | `religious-occasions-register` | Both | register | Greetings and replies for Ramadan, the two Eids and Coptic Christmas and Easter, condolence formulas, and when a learner uses them; no faith is assumed | رمضان كريم، كل سنة وانت طيب [I] | `everyday-faith-formulas` | Cultural notes (docs/languages/ar.md §6) |
+| `phase-verbs-egy` | Egyptian | grammar | Phase and auxiliary verbs with an imperfect: ba2a (became, started to), fidil (kept on), ibtada (began), rigi3 (did again), 2a3ad (stayed doing), and the MSA aspectual verbs recognised | بقى، فضل، ابتدا، رجع [I] | `kaan-and-past-habits`, `bare-imperfect-uses` | Woidich 2006 [I] |
+| `indefinite-relative-clauses` | Both | grammar | After an indefinite noun Arabic uses no relative word (no illi, no alladhi), only the clause with its returning pronoun; both tracks | indefinite noun + clause with resumptive pronoun [I] | `relative-illi` | Ryding 2005 [I] |
+| `topic-comment-and-clefts` | Both | grammar | Fronting a topic and picking it up with a pronoun suffix, the cleft with a pronoun plus illi (it was X who), emphatic independent pronouns, and MSA ammaa … fa- recognised; and spoken ellipsis and reference across sentences: answering with the bare verb or participle, gapping after wi and bass, and picking up a referent with a suffix in the next sentence | topic + resumptive suffix; huwwa illi [I] | `relative-illi`, `object-suffixes-egy` | Watson 2002 [I] |
+| `msa-verb-conjugation` | MSA | grammar | The full MSA perfect and imperfect, including the dual, the feminine plural and the indicative -uuna, with weak and hamzated verbs; needed to read print and to write short formal texts | كتبَ، يكتبون، كتبْنَ [I] | `msa-tense-markers-reading`, `msa-suffix-pronouns`, `weak-verbs-egy` | Ryding 2005 [I] |
+| `msa-spelling-rules` | MSA | grammar | The spelling rules a writer needs: hamza seat choice, ة against ت, ى against ا, the silent alif after plural verbs, tanwin alif, and Arabic punctuation ، ؛ ؟; typed in formal-writing items (re-filed from pronunciation to grammar on 9 December 2026) | ة / ت، ى / ا، ـوا [I] | `script-hamza-seats`, `msa-sentence-types-reading` | Ryding 2005 [I] |
+| `code-switching-with-english` | Egyptian | register | How educated Cairenes mix English words and phrases into Egyptian at work, in tech and online, what it signals, and when to keep it out (elders, formal settings) | English insertions [I] | `loanwords-in-egyptian`, `writing-ammiya-or-fusha` | Badawi 1973 [I] |
+| `confusable-verbs-egy` | Egyptian | vocabulary | Verb sets learners confuse: bring, take and take someone or something somewhere (gaab, khad, wadda); leave (saab, mishi, khalla); say, speak and tell (2aal, itkallim, 7aka); see and look (shaaf, baSS); with the MSA pair shown where it differs (added 9 December 2026, migration) | جاب، خد، ودّى (labels) [I] | `common-verbs`, `weak-verbs-egy` | Hinds & Badawi 1986 [I] |
+| `past-perfect-kaan-egy` | Egyptian | grammar | The past before the past: kaan + perfect (had done) and kaan + active participle (had already eaten; with motion verbs it means was going) for an event before a past reference point, often with lissa or khalaas; MSA kaana qad + perfect recognised in print (added 9 December 2026, migration) | كان + perfect; كان + participle (labels) [I] | `kaan-and-past-habits`, `active-participles-egy` | Abdel-Massih et al. [I]; Ryding 2005 [I] |
 
 **Placement.** Unreal conditions, reported speech, passives and the derived verb forms are
 the B1 core in Egyptian; on the MSA side the learner reads easy news and writes short formal
@@ -407,7 +496,7 @@ heard in news) *(judgement)*.
 **Can do:** `cando.b2.*` in `can-do.md` §1. Setting adaptation: news and current affairs in
 MSA, discussions at work and with family, professional email.
 
-- Grammar (7): `msa-moods-in-writing`, `msa-passive-and-participles`, `msa-conditionals-concessive`, `inna-and-sisters`, `kaana-and-sisters`, `msa-negation-system`, `hal-circumstantial`.
+- Grammar (9): `msa-moods-in-writing`, `msa-passive-and-participles`, `msa-conditionals-concessive`, `inna-and-sisters`, `kaana-and-sisters`, `msa-negation-system`, `hal-circumstantial`, `msa-adverbial-accusatives`, `future-perfect-yikuun`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (2): `msa-news-reading-aloud`, `egyptian-regional-sounds`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -415,8 +504,8 @@ MSA, discussions at work and with family, professional email.
 
 | Id | Track | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|---|
-| `msa-moods-in-writing` | MSA | grammar | Using the subjunctive and jussive correctly in written MSA (an, lan, li-, lam, la) | يجب أن …، لم … [I] | `msa-verb-moods-recognition` | Ryding 2005 [I] |
-| `msa-passive-and-participles` | MSA | grammar | The internal passive (kutiba, yuktabu) and active and passive participles in news | تمّ، المتحدث، المسؤول [I] | `passive-it-egy`, `msa-verb-moods-recognition` | Ryding 2005 [I] |
+| `msa-moods-in-writing` | MSA | grammar | Using the subjunctive and jussive correctly in written MSA (an, lan, li-, lam, la) | يجب أن …، لم … [I] | `msa-verb-moods-recognition`, `msa-verb-conjugation`, `msa-spelling-rules` | Ryding 2005 [I] |
+| `msa-passive-and-participles` | MSA | grammar | Both MSA passives, the internal passive (kutiba, yuktabu) and the periphrastic tamma + verbal noun of news style, and active and passive participles in news | kutiba / yuktabu (labels); تمّ + masdar; المتحدث، المسؤول [I] | `passive-it-egy`, `msa-verb-moods-recognition` | Ryding 2005 [I] |
 | `msa-conditionals-concessive` | MSA | grammar | idha, in, law with la-, raghma anna and wa-in in argument and news | إذا، لو … لـ، رغم أنّ [I] | `hypothetical-conditionals-egy`, `msa-connectives-reading` | Ryding 2005 [I] |
 | `inna-and-sisters` | MSA | grammar | inna, anna, lakinna, ka-anna, layta and la3alla with the accusative subject | إنّ، لكنّ [I] | `msa-case-endings-recognition`, `msa-connectives-reading` | Ryding 2005 [I] |
 | `kaana-and-sisters` | MSA | grammar | kaana, laysa, asbaha, ma zaala and their accusative predicates in MSA | ما زال، أصبح [I] | `msa-case-endings-recognition` | Ryding 2005 [I] |
@@ -436,13 +525,15 @@ MSA, discussions at work and with family, professional email.
 | `hedging-and-nuance` | Both | phrasing | yimkin, ghaaliban, ma3 inn and softening | — | `modals-extended-egy` | CEFR (shared id) |
 | `online-collaboration` | Both | phrasing | Work group chats in Egyptian with English terms | — | `online-comments-and-replies` | CEFR (shared id) |
 | `polite-disagreement` | Both | phrasing | Disagreeing with elders and seniors respectfully | — | `hedging-and-nuance` | CEFR (shared id) |
-| `reformulating` | Both | phrasing | ya3ni, ba-ma3na aakhar, aqsud | — | `reported-speech-egy` | CEFR (shared id) |
+| `reformulating` | Both | phrasing | ya3ni, bi-ma3na aakhar, aqSid (أقصد) | — | `reported-speech-egy` | CEFR (shared id) |
 | `relaying-detailed-arguments` | Both | phrasing | Passing on arguments from MSA news in Egyptian | — | `msa-passive-and-participles`, `reported-speech-egy` | CEFR (shared id) |
 | `structuring-an-argument` | Both | phrasing | Talk and essay structure in MSA | — | `argument-connectors` | CEFR (shared id) |
 | `verb-noun-collocations` | Both | phrasing | Fixed verb-noun pairs (akhad qaraar, 3amal mushkila) | — | `verbal-nouns-masdar` | CEFR (shared id) |
-| `professional-writing-register` | MSA | register | Office emails and letters in MSA, and the colloquial-with-English style of internal chats | — | `formal-register`, `msa-moods-in-writing` | CEFR (shared id) |
+| `professional-writing-register` | MSA | register | Office emails and letters in MSA, and the colloquial-with-English style of internal chats | — | `formal-register`, `msa-moods-in-writing`, `msa-spelling-rules` | CEFR (shared id) |
 | `news-msa-register` | MSA | register | Headline style, verb-first sentences, passives with tamma and the set phrases of broadcast news | — | `news-and-media-vocab`, `msa-passive-and-participles` | Badawi 1973 [I] |
 | `spoken-msa-on-tv` | Both | register | Talk shows, interviews and sermons that move between MSA and Egyptian in one turn; following both | — | `news-msa-register`, `writing-ammiya-or-fusha` | Badawi 1973 [I] |
+| `msa-adverbial-accusatives` | MSA | grammar | The -an adverbs (jiddan, aydan, ta2kiidan), the cognate object for emphasis, the accusative of purpose and of specification (tamyiz), frequent in news and formal writing | جدًا، أيضًا، تأكيدًا [I] | `msa-case-endings-recognition`, `verbal-nouns-masdar` | Badawi, Carter & Gully 2004 [I] |
+| `future-perfect-yikuun` | Both | grammar | Anteriority in the future and confident guesses about the past: Egyptian ha-yikuun + perfect or participle (will have done; must have done), MSA sa-yakuunu qad + perfect in print (added 9 December 2026, migration) | هيكون + perfect; سيكون قد + perfect (labels) [I] | `future-ha-egy`, `past-perfect-kaan-egy`, `kaana-and-sisters` | Abdel-Massih et al. [I]; Ryding 2005 [I] |
 
 **Placement.** MSA becomes productive in writing: moods, passives, conditionals, the
 negation system and the inna and kaana families. Spoken MSA on talk shows is followed, not yet
@@ -540,7 +631,7 @@ Grouped by **frequency and confusability**, sound first, real words only *(judge
 | 5 | `script-letters-set-2`, `pharyngeals-ain-ha`, `qaf-jim-and-interdentals` | ك س ع د ف ق ح ج; the sounds of ع and ح; Cairo ق and ج | The first new sounds, and the first Egyptian readings |
 | 6 | `script-dot-families` | Dot families across sets 1 and 2 | Once enough letters share a base shape |
 | 7 | `script-letters-set-3`, `emphatic-consonants`, `khaa-and-ghayn` | ش ص خ ط ز ث ذ ض غ ظ ء; emphatics against plain partners | Least frequent letters last |
-| 8 | `script-shadda-tanwin`, `gemination`, `script-hamza-seats`, `script-special-shapes` | Shadda, tanwin, hamza seats, ة ى لا | The marks and shapes in the commonest words (شكرًا, مدرسة, لا) |
+| 8 | `script-shadda-tanwin`, `gemination`, `script-hamza-seats`, `script-dagger-alif-and-wasla`, `script-special-shapes` | Shadda, tanwin, hamza seats, dagger alif and wasla, ة ى لا | The marks and shapes in the commonest words (شكرًا, مدرسة, لا) |
 | 9 | `script-egyptian-spelling` | Reading Egyptian captions with Cairo sounds | Bridges the two tracks |
 | 10 | `script-eastern-digits` | ٠ to ٩ | Prices and plates |
 | 11 | `script-handwriting-strokes`, `script-keyboard-input` | Tracing and typing | Writing after reading |
@@ -637,7 +728,8 @@ forms are unrelated (dilwa2ti / al-aan), not when they share a root.
 - **Gemination** (`gemination`) and **sun-letter assimilation** (`sun-and-moon-letters`).
 
 **Vowels.** Three short and three long in MSA; Egyptian adds long ee and oo (beet, yoom) and
-shortens long vowels in closed syllables (`vowel-length`) [I].
+keeps long vowels only in stressed syllables, shortening them when a suffix moves the stress and
+before two consonants (`vowel-length`) [I].
 
 **Prosody.** Weight-based word stress that shifts with suffixes (`word-stress-egy`); rising
 yes/no questions (`question-intonation`); expressive intonation for teasing and irony at C1.
@@ -739,6 +831,15 @@ Notes on concepts, keyed by id. All are [I].
    captions or a cited source.
 7. **Religious content** is never used for drills, games, jokes or wrong-answer distractors;
    faith formulas are taught as social language with their meaning explained.
+8. **A1 answer modality before typing.** Until `script-keyboard-input` is proved, productive
+   evidence for A1 Egyptian concepts comes from Say it (graded on the transcript) and from
+   joined-tile building in Arabic script; typed Arabic recall is required only after it.
+   Arabizi stays limited to chat-style tasks and the script track (`non-latin-foundation.md`
+   §6.2).
+9. **A2 MSA reading grammar is productive, not recognition only.** `msa-sentence-types-reading`,
+   `msa-pronouns-demonstratives`, `msa-tense-markers-reading`, `msa-questions-reading` and
+   `msa-suffix-pronouns` are proved by recognition plus one productive item each (tiles, a
+   chosen form or a typed suffix), so no recognition-only exemption is needed for them.
 
 ---
 
@@ -749,8 +850,9 @@ Notes on concepts, keyed by id. All are [I].
    A2 is not too early. A learner-selectable Levantine speech track is the obvious later option.
 2. **The script gate** (as for Korean and Hindi): pronunciation category plus an engine gate,
    or a new `script` category.
-3. **A1 size (73, of which 19 in the script track).** If learners
-   stall, move `having-3and-ma3a`, `fiih-there-is` and `bitaa3-possession` to A2.
+3. **A1 size (78, of which 20 in the script track; A2 52).** The resolver pass added
+   `script-dagger-alif-and-wasla` and re-levelled `bare-imperfect-uses` to A1. If learners
+   stall, move `having-3and-ma3a` and `bitaa3-possession` to A2.
 4. **Learner transliteration scheme** (Arabizi-like digits) against a scholarly scheme
    (ALA-LC or DIN 31635) as the default.
 5. **Harakat fade timing:** none by default in MSA from B1 may be too early for some learners.
@@ -759,13 +861,42 @@ Notes on concepts, keyed by id. All are [I].
 7. **Heritage placement and other dialects:** a level check, the script track as a separate
    path, and acceptance of the learner's own dialect in speech.
 8. **Egyptian spelling conventions** for Okiri's own text (ده/دا, إيه/ايه, هـ/ح future): pick
-   one house style with native review.
+   one house style (owner decision), checked against Lisaan Masry and the pool captions; AI
+   review only.
 9. **Vocabulary targets** and the two-list method with linked pairs.
-10. **Faith formulas at A1** and the respectful framing of religious language throughout, to be
-    checked with Muslim and Coptic Christian reviewers.
+10. **Faith formulas at A1** and the respectful framing of religious language throughout:
+    checked by two AI reviewers only; an open item until checked against published guidance on
+    their use by Muslims and Coptic Christians.
 11. **Arabic-Indic digits at A1:** check how often they appear in today's Egyptian print and
     apps against Western digits.
 12. **What the transcript can score** assumes an unbiased recogniser across Egyptian and MSA.
+
+**Owner rows from the reviews** (`docs/curriculum/reviews/ar.md`, disagreement log, added in the
+migration to the shared standard, 9 December 2026):
+
+13. **OW1 README index.** `docs/curriculum/README.md` still lists ar at 211; its owner updates
+    it to 238 (A1 78, A2 52, B1 40, B2 30, C1 22, C2 16; 198 counted for level-up).
+14. **OW2 Frequency plan and legal checks.** Confirm the per-track plan (`frequency/ar.md`); a
+    lawyer confirms counts from Common Crawl text and server-side GPL-2.0 calima use; a person
+    reads Leipzig's usage page; set the `arz_Arab` dialect-ID threshold; MASC chain of title.
+15. **OW3 Removed prerequisites.** Confirm the three removals (`bare-imperfect-uses`,
+    `quantifiers-egy`, `fiih-there-is`).
+16. **OW4 Mastery wording.** Bespoke per-entry thresholds and per-entry A1 modality wording
+    beyond the profile defaults in the notes Preamble.
+17. **OW5 A1 and A2 load** (78 and 52): watch for stalls; move candidates in call 3.
+18. **OW6 Forms and placements are [I].** Check against Woidich, Abdel-Massih et al., Ryding and
+    a published sequence (Al-Kitaab, ACTFL), including the kaan + ha- frequency claim.
+19. **OW7 `msa-spelling-rules`** as grammar (current) or vocabulary.
+20. **OW8 Paradigm cells** in the Example-forms column: keep as labels or relabel.
+21. **OW9 Egyptian house spelling** (same as call 8).
+22. **OW10 Faith, occasion and taboo content:** check against published guidance before shipping.
+23. **OW11 AI-only review:** no native review was done or is promised.
+24. **OW12 Migration additions** (four concepts, written Pitfalls and Common errors, the
+    phonology tables, the frequency primary change) were not seen by the reviewers. *Resolved:*
+    checked by a third AI pass (reviewer C, 9 Dec 2026; `reviews/ar.md`, "Post-migration check
+    (reviewer C)"), eleven fixes applied, no new owner item.
+25. **OW13 ODC-By 1.0:** add `odc-by-1.0` to the standard's allowed licence set, or move the MSA
+    list from FineWeb-2 `arb_Arab` to Hindawi or Leipzig (`frequency/ar.md`).
 
 ---
 
@@ -773,8 +904,17 @@ Notes on concepts, keyed by id. All are [I].
 
 **Checked in this session (8 December 2026):**
 - **Lisaan Masry**, Egyptian–English dictionary: https://www.lisaanmasry.org (HTTP 200)
-  [V, existence only].
+  [V, existence only]. Re-fetched 2026-12-09: the page is titled "Egyptian Arabic Dictionary" and
+  states no licence and no level or spelling policy, so it verifies nothing beyond existence.
 - The speech, corpus and tool sources are listed and dated in `docs/languages/ar.md` §9.
+
+- Unicode, read 2026-12-09 [V]: *Arabic* code chart U+0600–06FF, Unicode 18.0.0
+  (https://www.unicode.org/charts/PDF/U0600.pdf, saved and read locally: ARABIC-INDIC DIGIT ZERO
+  to NINE at U+0660–0669, ARABIC LETTER SUPERSCRIPT ALEF U+0670, ARABIC TATWEEL U+0640, harakat
+  U+064B–0652, hamza letters U+0621–0626); UAX #9, *Unicode Bidirectional Algorithm*, version
+  18.0.0, revision 52 (https://www.unicode.org/reports/tr9/: Arabic-Indic digits are bidi class
+  AN, and numbers keep left-to-right order inside right-to-left text). The shaping chapter was not
+  opened; "Unicode Arabic shaping [I]" tags stay [I].
 
 **From knowledge, not checked [I]:** Abdel-Massih, Abdel-Malek & Badawi, *A Reference Grammar
 of Egyptian Arabic*; Woidich (2006) *Das Kairenisch-Arabische*; Hinds & Badawi (1986) *A
@@ -792,6 +932,94 @@ Language*; ACTFL guidelines; Unicode UAX 9 and the Arabic shaping data.
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, written in the migration (9 Dec 2026)
+from the old completeness table (`notes/ar.md` §1 in the interim format: G1–G30, P1–P6, V1–V4,
+R1–R4, S1–S3) and this map. One row per universal domain of STANDARD §3.3, none `n/a`; all 103
+shared ids of `can-do.md` §2 are in the map, so no `shared:` row is needed [V computed]; the
+`specific` rows list the Arabic-specific concepts that no domain row names. Four domains had no
+concept and got one in the migration (`manner-adverbs-egy`, `past-perfect-kaan-egy`,
+`confusable-verbs-egy`, `future-perfect-yikuun`; header, "Migration to the shared standard").
+Notes are [I] unless tagged.
+
+```coverage
+g-nominal-classification | noun-gender, nonhuman-plural-agreement | Two genders, masculine and feminine; most feminines in ta marbuta; non-human plurals take feminine singular agreement in MSA (B1); no noun classes or classifiers [I]
+g-determiners-definiteness | definite-article-il, idafa-construct, adjective-agreement | One definite article (il- / al-) and no indefinite article; definiteness also by idafa (only the last noun takes the article) and carried by the adjective [I]
+g-number | plurals-sound-and-broken, dual-forms, number-noun-agreement, collective-and-unit-nouns, numbers-0-to-100 | Sound and broken plurals from A1; dual at A2 (time-unit duals as chunks at A1); 3–10 + plural, 11+ + singular; collective and unit nouns [I]
+g-personal-reference | pronouns-egy, possessive-suffixes-egy, prepositions-with-suffixes, msa-pronouns-demonstratives, msa-suffix-pronouns | Independent pronouns with gendered you; pro-drop (the verb carries person); suffix pronouns on nouns, prepositions and verbs [I]
+g-present-nonpast | present-tense-egy, bare-imperfect-uses | bi- imperfect for now and usually; the bare imperfect after modals, 3ashaan and in suggestions [I]
+g-core-irregular-verbs | common-verbs, nominal-sentences-egy, having-3and-ma3a, imperative-egy, weak-verbs-egy | No present be (zero copula) and no verb have (3and, ma3a); frequent irregular stems learnt as past/present pairs from A1 (common-verbs) and irregular imperatives; weak-root paradigms at A2 [I]
+g-copula-existential | nominal-sentences-egy, fiih-there-is, kaan-and-past-habits, msa-sentence-types-reading | Zero copula in the present; fiih and mafiish for there is; kaan for the past; laysa in MSA [I]
+g-possession | possessive-suffixes-egy, idafa-construct, bitaa3-possession, having-3and-ma3a | Suffixes, idafa and Egyptian bitaa3; have by 3and, ma3a and li- [I]
+g-negation-basic | negation-mish-ma-sh, fiih-there-is | mish for non-verbal predicates and the future; the ma…sh circumfix on verbs; mafiish [I]
+g-questions-basic | questions-egy, question-intonation, msa-questions-reading | Egyptian wh-words in situ, rising yes/no questions; MSA hal and fronted wh-words in print (A2) [I]
+g-modification-basic | adjective-agreement, nisba-adjectives, common-adjectives | Adjective after the noun, agreeing in gender, number and definiteness; nisba adjectives [I]
+g-space-basic | prepositions-with-suffixes, directions-vocab, places-town-vocab | Prepositions (fi, 3ala, min, li-, ma3a, 3and) with suffixes; no case on nouns in Egyptian [I]
+g-modality-basic | wanting-and-can-egy, bare-imperfect-uses | 3aayiz, mumkin, laazim + bare imperfect [I]
+g-future-near | future-ha-egy, active-participles-egy | ha- + imperfect for plans; raayi7 for going to (A2) [I]
+g-past-core | past-tense-egy | The perfect (suffix conjugation) for completed events [I]
+g-past-aspect | kaan-and-past-habits | kaan + bi- imperfect for used to and was doing, against the bare perfect; 3ammaal for ongoing action [I]
+g-future-simple | future-ha-egy, msa-tense-markers-reading | Egyptian has one future, ha- + imperfect, used for both plans and the future proper; MSA sa- and sawfa in print (A2) [I]
+g-object-reference | object-suffixes-egy, indirect-object-li, msa-suffix-pronouns | Object suffixes on the verb, the -li/-lak indirect-object suffixes, MSA -nii [I]
+g-reflexive-middle | reflexive-and-reciprocal, verb-forms-ii-to-x | nafs- + suffix and ba3d; middle and reflexive meanings by derived verb forms (V, VI, VII, VIII) at B1 [I]
+g-imperative | imperative-egy, prohibitions-and-lets-egy | Imperative for a man, a woman and a group; negative imperative ma-ti-…-sh and balaash; let's [I]
+g-comparison | comparatives-and-elatives, similarity-and-equality | af3al + min; the elative as superlative; zayy and nafs [I]
+g-adverbs | manner-adverbs-egy, lissa-duration-frequency-egy, quantifiers-egy, msa-adverbial-accusatives | bi- + noun and adjectives as manner adverbs, awi and giddan (manner-adverbs-egy, added in the migration); frequency adverbs; MSA -an adverbs produced at B2 [I]
+g-time-relations | lissa-duration-frequency-egy, active-participles-egy, time-clauses-lamma, kaan-and-past-habits | lissa, khalaaS, ba2aa-li and min for since, for, ago, just and still; participles for in-progress states and recent results [I]
+g-deixis | demonstratives-egy, msa-pronouns-demonstratives | ده/دي/دول after the noun; MSA hadha and dhalika before it (A2) [I]
+g-quantity | quantifiers-egy, numbers-0-to-100, big-numbers-ordinals-fractions, collective-and-unit-nouns | kull, ba3d, shwayya, kitiir, kaam; units for collectives; no measure words [I]
+g-relative-basic | relative-illi | illi with a resumptive pronoun; no relative after an indefinite head (B1) [I]
+g-necessity-obligation | wanting-and-can-egy, modals-extended-egy | laazim (must), il-mafruud (should) [I]
+g-word-order-clauses | msa-sentence-types-reading, questions-egy, topic-comment-and-clefts, relative-illi | Egyptian SVO with wh in situ and topic-comment fronting; MSA verb-first news sentences and nominal sentences; subordinate clauses keep main-clause order [I]
+g-case-system | msa-case-endings-recognition, inna-and-sisters, kaana-and-sisters, msa-adverbial-accusatives, formal-irab-production | No case in Egyptian; MSA case endings recognised at B1, produced in writing contexts at B2 and in formal speech at C1 (design choice: most educated natives drop them in speech) [I]
+g-conditional-hypothesis | real-conditionals-egy, hypothetical-conditionals-egy | law or iza + perfect for real conditions (A2); law + kaan for unreal ones (B1) [I]
+g-mood-intro | msa-verb-moods-recognition | No mood in Egyptian (the bare imperfect is not a subjunctive); MSA subjunctive and jussive recognised in print at B1 [I]
+g-anteriority-past | past-perfect-kaan-egy | kaan + perfect or participle; MSA kaana qad + perfect (added in the migration) [I]
+g-pronoun-system-extended | bitaa3-possession, msa-pronouns-demonstratives, msa-suffix-pronouns, questions-egy, demonstratives-egy | Possessive pronouns via bitaa3 + suffix (mine); demonstrative and interrogative pronouns; there are no adverbial pronouns of the en/y type [I]
+g-relative-extended | indefinite-relative-clauses, msa-connectives-reading | Relatives after indefinite heads (no illi); MSA alladhi, allati and their forms; prepositions keep a resumptive suffix [I]
+g-nonfinite-basic | bare-imperfect-uses, verbal-nouns-masdar, active-participles-egy | No infinitive: verb + bare imperfect, the masdar and participles fill the role [I]
+g-reported-speech-basic | reported-speech-egy | 2aal inn + suffix; no tense back-shift [I]
+g-negation-extended | negative-indefinites-egy, msa-negation-system | 7add, 7aaga, wala, abadan with negation; the MSA laa, lam, lan, maa, laysa, ghayr system (B2) [I]
+g-passive | passive-it-egy, msa-passive-and-participles | Egyptian it-/in- passive; MSA internal passive and tamma + masdar [I]
+g-counterfactual-past | hypothetical-conditionals-egy, msa-conditionals-concessive | law + kaan with kaan + ha-, kaan + perfect in the result; context decides present or past [I]
+g-mood-full | msa-moods-in-writing, msa-negation-system | Subjunctive after an, li-, kay, lan; jussive after lam and the prohibitive laa, in MSA writing [I]
+g-reported-speech-full | reported-speech-egy, msa-connectives-reading | Reported questions with iza/law and wh-words; MSA anna and reporting verbs in print; no tense shift [I]
+g-future-anteriority | future-perfect-yikuun | ha-yikuun + perfect; MSA sa-yakuunu qad + perfect (added in the migration) [I]
+g-causative | verb-forms-ii-to-x | Causative Forms II and IV (and khalla + verb in speech) [I]
+g-information-structure | topic-comment-and-clefts, msa-sentence-types-reading, literary-msa-syntax | Topic-comment fronting with resumptive pronouns, clefts, ellipsis; VS against SV in MSA [I]
+g-nonfinite-advanced | msa-passive-and-participles, hal-circumstantial, active-participles-egy | MSA active and passive participles; the circumstantial hal clause [I]
+g-indefinites | negative-indefinites-egy, quantifiers-egy, indefinite-relative-clauses | 7add, 7aaga, ayy, kull, ba3d [I]
+g-literary-forms | literary-msa-syntax, classical-arabic-recognition | Literary MSA syntax at C1; classical Arabic recognition only at C2 [I]
+g-sequence-of-tenses | reported-speech-egy, time-clauses-lamma, msa-moods-in-writing | No back-shift: Arabic tense in subordinate clauses is relative to the main clause; the bare/bi- imperfect and the MSA moods are what agree across clauses [I]
+g-formal-syntax | literary-msa-syntax, formal-irab-production, msa-adverbial-accusatives | Formal written word order, case-marked formal speech, accusative adverbials [I]
+g-aspectual-periphrases | phase-verbs-egy, kaan-and-past-habits, lissa-duration-frequency-egy | ba2a, fiDil, ibtada, rigi3 + imperfect; 3ammaal; lissa [I]
+g-nominal-style | verbal-nouns-masdar, news-msa-register, academic-lexicon | Masdar-heavy news and academic MSA [I]
+p-segmental-inventory | emphatic-consonants, pharyngeals-ain-ha, khaa-and-ghayn, qaf-jim-and-interdentals, vowel-length, gemination, long-ee-oo-and-diphthongs, learned-words-keep-qaf, msa-standard-sounds | Emphatics, pharyngeals, back fricatives, Cairo correspondences, length and gemination [I]
+p-sound-spelling | script-long-vowels, script-harakat, script-shadda-tanwin, script-hamza-seats, script-dagger-alif-and-wasla, script-special-shapes, script-egyptian-spelling, sun-and-moon-letters | Short vowels unwritten without harakat; hamza seats, ة ى, dagger alif and wasla; Egyptian read with Cairo values [I]
+p-alphabet-script | script-arabic-basics, script-reading-direction, script-letters-set-1, script-letters-set-2, script-letters-set-3, script-dot-families, script-positional-forms, script-non-joining-letters, script-eastern-digits, script-handwriting-strokes, script-keyboard-input, script-reading-fluency, alphabet-and-spelling-aloud | The Arabic script track with the reading gate `script-reading-fluency` [V-doc `non-latin-foundation.md` §2.4]
+p-prosody-word | word-stress-egy, vowel-length | Weight-based stress that moves with suffixes; phonemic length; no tone or pitch accent [I]
+p-intonation | question-intonation, expressive-intonation, prosody-for-precision | Rising yes/no questions; wide pitch range for surprise and irony; focus [I]
+p-connected-speech | sun-and-moon-letters, connected-speech-egy, fast-speech-egy, msa-reading-aloud-pausal, msa-news-reading-aloud | Article assimilation, vowel loss and helping vowels, pausal forms and wasla elision [I]
+p-varieties | egyptian-regional-sounds, regional-accents | Sa'idi and Alexandrian from B2, Maghrebi and others at C2; recognition only [I]
+r-address-system | polite-address-egy, greetings-politeness, names-titles-and-kunya | No grammatical T/V: hadritak, titles and kunya [I]
+r-spoken-vs-written | two-arabics-diglossia, informal-messages, writing-ammiya-or-fusha, arabizi-chat | Diglossia is the core axis: Egyptian speech against MSA print from A1 [I]
+r-register-levels | two-arabics-diglossia, formal-register, educated-spoken-arabic, register-switching, spoken-msa-on-tv | The continuum from street Egyptian through educated speech to MSA (Badawi 1973 [I]) [I]
+r-informal-and-youth | arabizi-chat, informal-messages, strong-language-awareness, online-tone-and-register | Arabizi and chat writing; strong language recognition only at C1 [I]
+v-variety-and-borrowing | loanwords-in-egyptian, egy-msa-word-pairs, code-switching-with-english, other-dialects-recognition | English, French, Italian and Turkish loans; Egyptian–MSA pairs; Levantine and Gulf recognised [I]
+v-confusable-verbs | confusable-verbs-egy, false-friends | gaab/khad/wadda, saab/mishi/khalla, 2aal/itkallim/7aka (added in the migration); false friends by native language [I]
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, institutional-and-diplomatic-register | Forms, offices and government MSA [I]
+specific | roots-and-patterns, weak-verbs-egy, word-building | Root-and-pattern morphology: roots, weak roots and word families
+specific | msa-tense-markers-reading, msa-verb-conjugation, msa-numbers-reading, msa-spelling-rules | MSA forms beyond the domain rows: tense and negation markers in print, the full MSA paradigm, MSA number rules and MSA spelling (the second track of the dual design)
+specific | msa-conditionals-concessive | MSA conditionals and concession (in addition to g-counterfactual-past)
+specific | signs-and-print-vocab-msa, easy-news-vocab-msa | MSA print vocabulary for the reading track
+specific | everyday-faith-formulas, occasion-formulas-egy, religious-occasions-register, quranic-echoes-recognition | Faith and occasion formulas used across religions, and Quranic echoes recognised
+specific | hospitality-insistence, taboo-and-sensitive-topics | Culture-bound interaction: the offer-refuse-insist exchange and sensitive topics
+specific | news-msa-register, spoken-msa-on-tv, pan-arab-dialect-mediation | Diglossia registers: news MSA, spoken MSA on TV and mediating across dialects
+```
+
+---
+
 ## Implementation list
 
 One fenced `concepts` block per level, in the seven-field format of `can-do.md` §4:
@@ -799,7 +1027,7 @@ One fenced `concepts` block per level, in the seven-field format of `can-do.md` 
 are the Arabic bundle loaded by language code. The track (Egyptian, MSA, Both, Script) is in the
 level tables above; it is an extra field for the bundle, like the can-do ids.
 
-### A1 (73 concepts)
+### A1 (78 concepts)
 
 ```concepts
 script-arabic-basics | How Arabic script works | pronunciation | A1 | - | cando.a1.reading, cando.a1.writing, cando.a1.phonology | Arabic is an abjad written right to left in joined letters: consonants and long vowels are letters, short vowels are optional marks, and there are no capital letters
@@ -810,30 +1038,32 @@ script-letters-set-3 | Third letter set | pronunciation | A1 | script-letters-se
 script-dot-families | Letters told apart by dots | pronunciation | A1 | script-letters-set-1 | cando.a1.reading | One base shape carries different letters by the number and place of dots (ب ت ث ن ي, ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ, ف ق); the main look-alike set for reading
 script-positional-forms | Letter shapes by position | pronunciation | A1 | script-letters-set-1 | cando.a1.reading, cando.a1.writing | Each letter has isolated, initial, medial and final shapes; a few change a lot (ه ع غ ك ي), most only gain or lose a tail
 script-non-joining-letters | Letters that do not join forward | pronunciation | A1 | script-positional-forms | cando.a1.reading, cando.a1.writing | ا د ذ ر ز و (and ة and ء) never join the next letter, so words break into pieces; learners must tell gaps inside a word from spaces between words
-script-long-vowels | Long vowels and the weak letters | pronunciation | A1 | script-letters-set-1 | cando.a1.reading, cando.a1.phonology | ا و ي as the long vowels aa, uu, ii, the same و and ي as the consonants w and y, and alif maqsura ى at the end of words
+script-long-vowels | Long vowels and the weak letters | pronunciation | A1 | script-letters-set-1 | cando.a1.reading, cando.a1.phonology | ا و ي as the long vowels aa, uu, ii, the same و and ي as the consonants w and y, and alif maqsura ى at the end of words; long aa is usually written with ا, and the frequent exceptions are taught in `script-dagger-alif-and-wasla`
 script-harakat | Short vowel marks (harakat) | pronunciation | A1 | script-long-vowels | cando.a1.reading, cando.a1.phonology | Fatha, kasra and damma for short a, i and u, and sukun for no vowel; shown as a reading aid during the script track and faded with mastery
 script-shadda-tanwin | Shadda and tanwin | pronunciation | A1 | script-harakat | cando.a1.reading, cando.a1.phonology | Shadda marks a doubled consonant, which changes meaning; tanwin marks -an, -in and -un, met in MSA and in fixed everyday words such as shukran and ahlan
 script-hamza-seats | Hamza and its seats | pronunciation | A1 | script-harakat | cando.a1.reading | The glottal stop hamza written on alif, waw, ya or the line, and alif madda; read at A1, with the hamza often left off in everyday writing (accepted)
+script-dagger-alif-and-wasla | Dagger alif and the elided alif (wasla) | pronunciation | A1 | script-long-vowels, script-hamza-seats | cando.a1.reading, cando.a1.phonology | The long aa that is not written with ا in a few very frequent words (dagger alif, a small superscript alif in vowelled text: هذا, هذه, ذلك, لكن, الله, هؤلاء as labels), and hamzat al-wasl (ٱ): the vowel of the article and the initial i- of ابن, اسم, اثنان, of Forms VII–X and their verbal nouns and of many imperatives drops after a preceding word, unlike hamzat al-qat' (أ إ), which is always said
 script-special-shapes | Ta marbuta, alif maqsura and lam-alif | pronunciation | A1 | script-positional-forms | cando.a1.reading | ة (the feminine ending said -a, or -it before a following noun or suffix), ى at the end of a word, and the required ligature لا
-script-egyptian-spelling | How Egyptian is written | pronunciation | A1 | script-letters-set-3, qaf-jim-and-interdentals | cando.a1.reading, cando.a1.listening, cando.a1.phonology | Egyptian is written with the same letters but read with Cairo sounds (ق often a glottal stop, ج as g, ث and ذ as t, s, d or z); colloquial spelling has no fixed standard, so common variants are shown and accepted
 script-eastern-digits | Arabic-Indic digits | pronunciation | A1 | script-reading-direction | cando.a1.reading, cando.a1.mediation | The digits ٠١٢٣٤٥٦٧٨٩, used in Egypt on prices, number plates, buses and forms alongside 0 to 9; numbers are read left to right
 script-handwriting-strokes | Writing the letters | pronunciation | A1 | script-positional-forms, script-dot-families | cando.a1.writing | Tracing each letter right to left, body first and dots and marks last, then joined forms in short words; practised by finger tracing
 script-keyboard-input | Typing Arabic | pronunciation | A1 | script-positional-forms | cando.a1.writing, cando.a1.online | The iOS Arabic keyboard (the system joins letters automatically), harakat optional; Arabizi accepted in chat-style tasks
-script-reading-fluency | Reading without transliteration | pronunciation | A1 | script-non-joining-letters, script-dot-families, script-shadda-tanwin, script-special-shapes | cando.a1.reading, cando.a1.mediation | Decoding signs, menus, prices and short captions without the transliteration layer; the checkpoint where transliteration switches off by default and harakat begin to thin
+script-reading-fluency | Reading without transliteration | pronunciation | A1 | script-non-joining-letters, script-dot-families, script-shadda-tanwin, script-special-shapes, script-dagger-alif-and-wasla | cando.a1.reading, cando.a1.mediation | Decoding signs, menus, prices and short captions without the transliteration layer; the checkpoint where transliteration switches off by default and harakat begin to thin
 alphabet-and-spelling-aloud | Letter names and spelling aloud | pronunciation | A1 | script-letters-set-3 | cando.a1.phonology, cando.a1.writing | The letter names (alif, ba, ta …) and the usual alphabet order, spelling a name aloud, and writing foreign names in Arabic letters
 emphatic-consonants | Emphatic consonants | pronunciation | A1 | script-letters-set-3 | cando.a1.phonology, cando.a1.listening | ص ض ط ظ are said with the tongue root pulled back, which darkens neighbouring vowels; practised in minimal pairs against س د ت and ز
 pharyngeals-ain-ha | The sounds of ع and ح | pronunciation | A1 | script-letters-set-2 | cando.a1.phonology, cando.a1.listening | The voiced pharyngeal ع and the voiceless ح, contrasted with hamza and ه in very frequent words
 khaa-and-ghayn | The sounds of خ and غ | pronunciation | A1 | script-letters-set-3 | cando.a1.phonology | The back fricatives خ (as in Scottish loch) and غ (a gargled r), against ك, ق and ر
-qaf-jim-and-interdentals | Cairo sounds for ق ج ث ذ ظ | pronunciation | A1 | script-letters-set-2 | cando.a1.phonology, cando.a1.listening | In Cairo speech ق is usually a glottal stop, ج is g, and ث ذ ظ become t or s, d or z, and emphatic z; MSA reading keeps q, th and dh, with Egyptian g for ج accepted
-vowel-length | Short and long vowels | pronunciation | A1 | script-long-vowels | cando.a1.phonology | Long and short vowels change meaning; Egyptian shortens long vowels before two consonants, so the same word can sound shorter in a phrase
+qaf-jim-and-interdentals | Cairo sounds for ق ج ث ذ ظ | pronunciation | A1 | script-letters-set-2 | cando.a1.phonology, cando.a1.listening | In Cairo speech ق is usually a glottal stop and ج is g; ث is t in everyday words and s in learned ones, ذ is d or z, and ظ is an emphatic d in everyday words and an emphatic z in learned ones (`learned-words-keep-qaf`); MSA reading keeps q, th and dh, with Egyptian g for ج accepted
+script-egyptian-spelling | How Egyptian is written | pronunciation | A1 | script-letters-set-3, qaf-jim-and-interdentals | cando.a1.reading, cando.a1.listening, cando.a1.phonology | Egyptian is written with the same letters but read with Cairo sounds (ق often a glottal stop, ج as g, ث and ذ as t, s, d or z); colloquial spelling has no fixed standard, so common variants are shown and accepted
+vowel-length | Short and long vowels | pronunciation | A1 | script-long-vowels | cando.a1.phonology | Long and short vowels change meaning; in Egyptian a long vowel is kept only in a stressed syllable, so it shortens when a suffix moves the stress away and before two consonants, and the same word can sound shorter in a phrase
+long-ee-oo-and-diphthongs | Egyptian ee and oo against MSA ay and aw | pronunciation | A1 | script-long-vowels | cando.a1.phonology, cando.a1.reading | The same written ي and و after fatha are read as long ee and oo in Egyptian speech and as the diphthongs ay and aw in MSA reading; both are accepted in their track
 gemination | Doubled consonants | pronunciation | A1 | script-shadda-tanwin | cando.a1.phonology | Holding a doubled (shadda) consonant longer; doubling changes meaning and verb form
-sun-and-moon-letters | The article before sun and moon letters | pronunciation | A1 | definite-article-il | cando.a1.phonology | The l of the article merges into a following t, d, s, sh, n, r, z and the emphatics (sun letters) and is kept before the others (moon letters); written ال either way
-question-intonation | Questions by intonation | pronunciation | A1 | questions-egy | cando.a1.phonology, cando.a1.interaction | Egyptian yes/no questions keep statement order and rise at the end; written MSA adds hal
 nominal-sentences-egy | Sentences without is | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | Present-tense is and are are not said: subject plus adjective, noun or place
 pronouns-egy | Personal pronouns | grammar | A1 | - | cando.a1.grammar | ana, inta, inti, huwwa, hiyya, ihna, intu, humma; you is different for a man, a woman and a group
 noun-gender | Masculine and feminine nouns | grammar | A1 | - | cando.a1.grammar | Most feminine nouns end in ta marbuta (-a); a few frequent ones are feminine without it
 definite-article-il | The article il- | grammar | A1 | noun-gender | cando.a1.grammar | One article for every noun, written ال, said il- in Egyptian and al- in MSA reading
+sun-and-moon-letters | The article before sun and moon letters | pronunciation | A1 | definite-article-il | cando.a1.phonology | The l of the article merges into a following sun letter (ت ث د ذ ر ز س ش ص ض ط ظ ل ن, 14 letters) and is kept before the moon letters; in Cairo speech it also commonly merges into ج (said g) and optionally into ك and ق; written ال either way
 adjective-agreement | Adjectives after the noun | grammar | A1 | definite-article-il | cando.a1.grammar | The adjective follows the noun and agrees in gender, number and definiteness
+nisba-adjectives | Nisba adjectives (-i, -iyya) | grammar | A1 | noun-gender, adjective-agreement | cando.a1.grammar, cando.a1.speaking | The relational ending -i / -iyya (plural -iyyiin, MSA -iyyuun) that makes nationality, origin and many everyday adjectives from nouns and place names; needed for saying where you are from
 possessive-suffixes-egy | My, your, his: suffixes | grammar | A1 | pronouns-egy | cando.a1.grammar | Possession by suffix (-i, -ak, -ik, -u, -ha, -na, -ku, -hum), with ta marbuta said -it before a suffix
 idafa-construct | Noun plus noun possession (idafa) | grammar | A1 | definite-article-il, possessive-suffixes-egy | cando.a1.grammar, cando.a1.reading | Two nouns side by side for the X of Y, only the last taking the article; shared by both tracks and very frequent on signs
 bitaa3-possession | The possessive bitaa3 | grammar | A1 | idafa-construct | cando.a1.grammar, cando.a1.speaking | بتاع, بتاعة, بتوع after the noun for mine, yours and whose; very frequent in Cairo speech and absent from MSA
@@ -845,12 +1075,15 @@ past-tense-egy | The past | grammar | A1 | pronouns-egy | cando.a1.grammar, cand
 future-ha-egy | The future with ha- | grammar | A1 | present-tense-egy | cando.a1.grammar | ha- (also heard as 7a-) plus the imperfect for plans and the future
 negation-mish-ma-sh | Negation: mish and ma…sh | grammar | A1 | present-tense-egy, past-tense-egy | cando.a1.grammar | مش for nouns, adjectives, participles and the future; ما…ش around verbs and some prepositions
 questions-egy | Question words in place | grammar | A1 | nominal-sentences-egy | cando.a1.grammar, cando.a1.interaction | إيه, مين, فين, إمتى, ليه, إزاي, كام, أنهي, usually left where the answer would go rather than moved to the front
+question-intonation | Questions by intonation | pronunciation | A1 | questions-egy | cando.a1.phonology, cando.a1.interaction | Egyptian yes/no questions keep statement order and rise at the end; written MSA adds hal
 having-3and-ma3a | Having: 3and, ma3a, li | grammar | A1 | prepositions-with-suffixes | cando.a1.grammar, cando.a1.speaking | There is no verb have: عندي for owning, معايا for having on you, ليّا for relatives and what is owed
-fiih-there-is | There is: fiih and mafiish | grammar | A1 | negation-mish-ma-sh | cando.a1.grammar, cando.a1.interaction | فيه for there is and there are, مفيش for there is not
-imperative-egy | Commands | grammar | A1 | present-tense-egy | cando.a1.grammar, cando.a1.interaction | Command forms for a man, a woman and a group, and the polite wrappers law samaht and min fadlak
-wanting-and-can-egy | Want, need and can | grammar | A1 | present-tense-egy | cando.a1.grammar, cando.a1.speaking | عايز, عايزة, عايزين with a noun or verb, ممكن for can and may I, لازم for must
+fiih-there-is | There is: fiih and mafiish | grammar | A1 | nominal-sentences-egy | cando.a1.grammar, cando.a1.interaction | فيه for there is and there are, مفيش for there is not (taught as a chunk first and explained later by `negation-mish-ma-sh`)
+imperative-egy | Commands | grammar | A1 | present-tense-egy | cando.a1.grammar, cando.a1.interaction | Command forms for a man, a woman and a group, and the polite wrappers law samaht and min fadlak; and the frequent irregular imperatives ta3aala, haat, khud, kul and iddi
+bare-imperfect-uses | The bare imperfect | grammar | A1 | present-tense-egy | cando.a1.grammar | The imperfect without bi- after 3aayiz, mumkin, laazim and the other modals, after 3ashaan (purpose) and 2abl ma, and in suggestions, contrasted with the bi- imperfect from the start (re-levelled from B1 to A1 on 9 December 2026)
+wanting-and-can-egy | Want, need and can | grammar | A1 | present-tense-egy, bare-imperfect-uses | cando.a1.grammar, cando.a1.speaking | عايز, عايزة, عايزين with a noun or verb, ممكن for can and may I, لازم for must
 everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Core high-frequency words for people, objects and daily life, in their Egyptian forms, with the MSA word shown where it differs
-numbers-0-to-100 | Numbers 0 to 100 | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Egyptian number forms (wa7id, itneen, talaata …, the -taashar teens, the tens), with Arabic-Indic digits; MSA number words recognised in print
+numbers-0-to-100 | Numbers 0 to 100 | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Egyptian number forms (wa7id, itneen, talaata …, the -taashar teens, the tens), with Arabic-Indic digits; MSA number words recognised in print; the duals of time units (yomeen, sa3teen) are met as chunks, and the dual itself is taught at A2 (`dual-forms`)
+quantifiers-egy | Quantifiers: kull, ba3d, shwayya, kitiir | grammar | A1 | definite-article-il, numbers-0-to-100 | cando.a1.grammar, cando.a1.interaction | kull (every, all of), ba3d (some of), shwayya (a little), kitiir (a lot), kaam (how many) and khaalis/abadan as intensifiers, with the article and number rules each one takes
 numbers-time | Prices, times and dates | vocabulary | A1 | numbers-0-to-100 | cando.a1.vocabulary, cando.a1.listening, cando.a1.mediation | Prices in pounds and piastres, telling the time with is-saa3a, wi-nuss and wi-rub3 and illa, and dates
 family-vocab | Family | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.speaking | Family words, including the separate words for uncles and aunts on the mother's and the father's side
 food-drink-vocab | Food and drink | vocabulary | A1 | - | cando.a1.vocabulary | Everyday Egyptian food and drink (ful, koshari, 3eesh for bread, shaay, ahwa) and the MSA menu words
@@ -866,41 +1099,51 @@ days-months-seasons | Days, months and seasons | vocabulary | A1 | numbers-time 
 common-adjectives | Common adjectives | vocabulary | A1 | adjective-agreement | cando.a1.vocabulary | Frequent describing words and their opposites
 common-verbs | Common verbs | vocabulary | A1 | present-tense-egy, past-tense-egy | cando.a1.vocabulary | The most frequent verbs, learnt by their past and present stems
 signs-and-print-vocab-msa | Words on signs and menus | vocabulary | A1 | script-reading-fluency | cando.a1.vocabulary, cando.a1.reading, cando.a1.mediation | The MSA words of public print: entrance, exit, open, closed, no entry, pull, push, prices and menu headings; read, not spoken
-introducing-yourself | Introducing yourself | phrasing | A1 | nominal-sentences-egy, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name, where you are from, what you do and the questions people ask early (family, work, where you live)
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | present-tense-egy | cando.a1.speaking | بحب, مش بحب, عاجبني and agreeing with kamaan
 everyday-transactions | Everyday transactions | phrasing | A1 | numbers-time, wanting-and-can-egy, questions-egy | cando.a1.interaction, cando.a1.speaking | Buying at a kiosk, shop or market, asking the price, friendly bargaining, paying cash or by phone wallet
 simple-online-posts | Simple online posts | phrasing | A1 | past-tense-egy, likes-and-dislikes | cando.a1.online, cando.a1.writing | A short post or comment about what you did or liked, in Arabic script or in Arabizi as many Egyptians type
 relaying-simple-information | Relaying simple information | phrasing | A1 | numbers-time, signs-and-print-vocab-msa | cando.a1.mediation, cando.a1.listening | Passing on a price, time, platform, name or the gist of a sign to someone else
-everyday-faith-formulas | Inshallah and other everyday formulas | phrasing | A1 | greetings-politeness | cando.a1.interaction, cando.a1.listening | The formulas every Egyptian uses whatever their faith: inshallah, alhamdulillah, mashallah, ya rabb, and their social meanings (hope, polite maybe, thanks, admiring without envy)
 greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction, cando.a1.speaking | Greetings and their set replies (ahlan, ahlan biik; sabaa7 il-kheer, sabaa7 in-nuur; as-salaamu 3aleekum), thanks and apologies
+introducing-yourself | Introducing yourself | phrasing | A1 | nominal-sentences-egy, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name, where you are from, what you do and the questions people ask early (family, work, where you live)
+everyday-faith-formulas | Inshallah and other everyday formulas | phrasing | A1 | greetings-politeness | cando.a1.interaction, cando.a1.listening | The formulas every Egyptian uses whatever their faith: inshallah, alhamdulillah, mashallah, ya rabb, and their social meanings (hope, polite maybe, thanks, admiring without envy)
 two-arabics-diglossia | Two kinds of Arabic | register | A1 | - | cando.a1.reading, cando.a1.listening, cando.a1.mediation | Egyptians speak Egyptian Arabic and read and write MSA for news, signs and forms; the learner speaks Egyptian, reads MSA, and is told which one each card uses
 polite-address-egy | Polite address: hadritak and titles | register | A1 | pronouns-egy, greetings-politeness | cando.a1.interaction | حضرتك for polite you, and the address terms ya ustaaz, ya madaam, ya 7agg, ya basha, ya ganaab; the learner uses hadritak with strangers and elders
 ```
 
-### A2 (39 concepts)
+### A2 (52 concepts)
 
 ```concepts
-word-stress-egy | Word stress in Egyptian | pronunciation | A2 | vowel-length | cando.a2.phonology | Stress falls by syllable weight and moves when suffixes are added; it differs from MSA and Levantine stress in some words
+word-stress-egy | Word stress in Egyptian | pronunciation | A2 | vowel-length | cando.a2.phonology | Cairene stress falls on a heavy final syllable (CVVC, CVCC), otherwise on a heavy penult, otherwise on the penult or antepenult by the Cairene counting rule, and moves when suffixes are added; it differs from MSA and Levantine stress in some word shapes
 connected-speech-egy | Connected speech | pronunciation | A2 | word-stress-egy, sun-and-moon-letters | cando.a2.phonology, cando.a2.listening | Dropped short vowels, the article and prepositions running into the next word, and helping vowels between consonant clusters
-msa-reading-aloud-pausal | Reading MSA aloud: pausal forms | pronunciation | A2 | script-reading-fluency, msa-sentence-types-reading | cando.a2.phonology, cando.a2.reading | Reading print aloud without case endings at a pause (the everyday way), with q, th and dh restored
 learned-words-keep-qaf | Learned words keep q | pronunciation | A2 | qaf-jim-and-interdentals | cando.a2.phonology, cando.a2.listening | Egyptians say q (and often th as s, dh as z) in words from MSA, religion and the news, while keeping the glottal stop in everyday words; both habits are taught
 active-participles-egy | Active participles as verbs | grammar | A2 | present-tense-egy | cando.a2.grammar, cando.a2.speaking | Participles such as raayi7, 3aarif, saakin and 3ayiz used as present states and recent results, agreeing in gender and number
 kaan-and-past-habits | kaan for past states and habits | grammar | A2 | past-tense-egy, present-tense-egy | cando.a2.grammar, cando.a2.speaking | كان with a noun, adjective or bi- verb for was, used to and was doing; 3ammaal for something going on and on
+lissa-duration-frequency-egy | Still, not yet, for how long and how often | grammar | A2 | active-participles-egy, negation-mish-ma-sh, numbers-time | cando.a2.grammar, cando.a2.speaking | lissa (still, not yet, just now), khalaas (already, done), ba2aa-li and min for duration, and the frequency words kull, marra, daayman, saa3aat and abadan
+manner-adverbs-egy | Manner and degree adverbs | grammar | A2 | adjective-agreement, prepositions-with-suffixes | cando.a2.grammar, cando.a2.speaking | How Egyptian says how and how much: bi- + noun for manner, a masculine adjective after the verb as an adverb, kida and izzaay, and the degree words awi and giddan; MSA -an adverbs recognised in print (produced at B2 in msa-adverbial-accusatives)
 object-suffixes-egy | Object pronouns on verbs | grammar | A2 | possessive-suffixes-egy, negation-mish-ma-sh | cando.a2.grammar | Object suffixes on verbs and the stress shift and -sh they cause in the negative
+negative-indefinites-egy | Nobody, nothing, never | grammar | A2 | negation-mish-ma-sh, fiih-there-is | cando.a2.grammar | Negative indefinites built from the negation plus 7add, 7aaga, wala, abadan and khaalis, and wala for not even and neither nor
 indirect-object-li | To me, for him: -li and -lu | grammar | A2 | object-suffixes-egy | cando.a2.grammar | The indirect-object suffixes -li, -lak, -lu attached to the verb, and two objects on one verb
-comparatives-and-elatives | Comparing: akbar, a7san | grammar | A2 | adjective-agreement | cando.a2.grammar | The af3al pattern for bigger, better and the most, with min for than; shared by both tracks
+reflexive-and-reciprocal | Reflexive nafs and reciprocal ba3d | grammar | A2 | possessive-suffixes-egy, object-suffixes-egy | cando.a2.grammar | nafs- with a suffix for myself, yourself and the same, and ba3d (Egyptian ba3d, MSA ba3duhum ba3dan) for each other; the reflexive and reciprocal verb forms come at B1
+comparatives-and-elatives | Comparing: akbar, a7san | grammar | A2 | adjective-agreement | cando.a2.grammar | The af3al pattern for bigger, better and the most, with min for than; shared by both tracks; the MSA feminine elative fu3laa (kubraa, uulaa) is recognised in print at A2 and produced in formal writing at B2
+similarity-and-equality | Like, the same as, as … as | grammar | A2 | comparatives-and-elatives | cando.a2.grammar, cando.a2.speaking | zayy and zayy ma for like and as, nafs il- for the same, and the MSA forms mithl and ka- recognised in print
 relative-illi | Relative clauses with illi | grammar | A2 | demonstratives-egy | cando.a2.grammar | اللي for who, which and that, with a pronoun left in the clause; MSA alladhi and allati are recognised at B1
 roots-and-patterns | Roots and patterns | grammar | A2 | plurals-sound-and-broken, past-tense-egy | cando.a2.grammar, cando.a2.vocabulary | Most words are built from a three-consonant root on a pattern (k-t-b: katab, kitaab, maktab, kaatib); recognising the root unlocks families of words in both tracks
 weak-verbs-egy | Hollow, defective and doubled verbs | grammar | A2 | past-tense-egy, present-tense-egy | cando.a2.grammar | Very frequent verbs whose root has w, y or a doubled letter (shaaf, mishi, 7abb) and their stem changes
-modals-extended-egy | Should, might, I wish | grammar | A2 | wanting-and-can-egy | cando.a2.grammar | il-mafruud for should, yimkin for maybe, ya reet for I wish, and the modal phrases with the bare imperfect
-time-clauses-lamma | When, before, after | grammar | A2 | past-tense-egy | cando.a2.grammar | لما, قبل ما and بعد ما with the right verb form
+modals-extended-egy | Should, might, I wish | grammar | A2 | wanting-and-can-egy, bare-imperfect-uses | cando.a2.grammar | il-mafruud for should, yimkin for maybe, ya reet for I wish, and the modal phrases with the bare imperfect
+prohibitions-and-lets-egy | Do not, no smoking and let us | grammar | A2 | imperative-egy, negation-mish-ma-sh, bare-imperfect-uses | cando.a2.interaction, cando.a2.grammar, cando.a2.reading | The negative imperative ma-ti-…-sh, balaash, mamnuu3 on signs (MSA mamnuu3 and la + jussive recognised), and the hortatives yalla and khalliina with the bare imperfect
+time-clauses-lamma | When, before, after | grammar | A2 | past-tense-egy, bare-imperfect-uses | cando.a2.grammar | لما, قبل ما and بعد ما with the right verb form
 real-conditionals-egy | If: law and iza | grammar | A2 | past-tense-egy | cando.a2.grammar | Real conditions with law or iza and the past tense in the if-clause
 dual-forms | Two of something: the dual | grammar | A2 | plurals-sound-and-broken | cando.a2.grammar | -een in Egyptian (-aan and -ayn in MSA) for two of a noun, used instead of the number two
+collective-and-unit-nouns | Collective and unit nouns | grammar | A2 | plurals-sound-and-broken, noun-gender | cando.a2.grammar, cando.a2.vocabulary | Collectives for produce, animals and materials (the kind in general) and the unit noun in -a for one of them, with its own plural for counting; frequent in food shopping
 number-noun-agreement | Counting nouns | grammar | A2 | dual-forms, numbers-0-to-100 | cando.a2.grammar | Three to ten take a plural noun (talat kutub), eleven and up take a singular (7idaashar kitaab); the full MSA rules are recognised later
-msa-sentence-types-reading | Reading MSA sentences | grammar | A2 | nominal-sentences-egy, script-reading-fluency | cando.a2.reading, cando.a2.grammar | MSA sentences in print: verb-first news sentences, nominal sentences and laysa; read at A2 and written in short formal notes from B1
-msa-pronouns-demonstratives | MSA pronouns and this and that | grammar | A2 | pronouns-egy, demonstratives-egy | cando.a2.reading, cando.a2.grammar | huwa, hiya, nahnu, antum, hum and hadha, hadhihi, dhalika, tilka, placed before the noun as in print
-msa-tense-markers-reading | MSA tense words: sa-, lam, lan, qad | grammar | A2 | future-ha-egy, negation-mish-ma-sh, msa-sentence-types-reading | cando.a2.reading, cando.a2.grammar | The markers that tell time and negation in print: sa- and sawfa (will), lam (did not), lan (will not), qad (has, may), ma and la
+msa-sentence-types-reading | Reading MSA sentences | grammar | A2 | nominal-sentences-egy, script-reading-fluency | cando.a2.reading, cando.a2.grammar | MSA sentences in print: verb-first news sentences, nominal sentences and laysa; read at A2 with verb-first order rebuilt from tiles, and written in short formal notes from B1
+msa-reading-aloud-pausal | Reading MSA aloud: pausal forms | pronunciation | A2 | script-reading-fluency, msa-sentence-types-reading | cando.a2.phonology, cando.a2.reading | Reading print aloud without case endings at a pause (the everyday way), with the wasla vowel elided across words; MSA q, th and dh are modelled, and Egyptian values are accepted until `msa-standard-sounds` (B1)
+msa-pronouns-demonstratives | MSA pronouns and this and that | grammar | A2 | pronouns-egy, demonstratives-egy | cando.a2.reading, cando.a2.grammar | huwa, hiya, nahnu, antum, hum and hadha, hadhihi, dhalika, tilka, placed before the noun as in print; recognised in print, then chosen and typed for a given noun
+msa-suffix-pronouns | MSA pronoun suffixes in print | grammar | A2 | msa-pronouns-demonstratives, possessive-suffixes-egy | cando.a2.reading, cando.a2.grammar | The MSA possessive and object suffixes (-ii, object -nii, -ka, -ki, -hu, -haa, -naa, -kum, -hum, -humaa, -hunna) and how each differs from its Egyptian partner; recognised in print, then chosen and typed on a given noun, verb or preposition
+msa-tense-markers-reading | MSA tense words: sa-, lam, lan, qad | grammar | A2 | future-ha-egy, negation-mish-ma-sh, msa-sentence-types-reading | cando.a2.reading, cando.a2.grammar | The markers that tell time and negation in print: sa- and sawfa (will), lam (did not), lan (will not), qad (has, may), ma and la; recognised in print, then chosen for a given time and polarity
+msa-questions-reading | MSA question words in print | grammar | A2 | questions-egy, msa-sentence-types-reading | cando.a2.reading, cando.a2.grammar | hal and a- for yes/no questions and the MSA question words (maadhaa, maa, man, ayna, mataa, kayfa, kam, limaadhaa, ayy), fronted as in print, each linked to its Egyptian pair; recognised in print, then built from tiles
 shopping-money-vocab | Shopping and money | vocabulary | A2 | - | cando.a2.vocabulary, cando.a2.interaction | Prices, change, sizes, returns, phone wallets and receipts
+big-numbers-ordinals-fractions | Hundreds, thousands, ordinals and fractions | vocabulary | A2 | numbers-0-to-100, numbers-time | cando.a2.vocabulary, cando.a2.interaction | miyya, miteen and the hundreds, alf and alfeen, malyoon; ordinals (awwil, taani, taalit) and fractions (nuss, rub3, tilt), for prices, floors, dates and phone numbers
 travel-transport-vocab | Travel and transport | vocabulary | A2 | - | cando.a2.vocabulary, cando.a2.interaction | Metro, microbus, taxi and ride apps, trains, tickets and stations
 health-vocab | Health | vocabulary | A2 | - | cando.a2.vocabulary | Symptoms, the pharmacy and the doctor
 daily-routine-vocab | Daily routine | vocabulary | A2 | - | cando.a2.vocabulary | Getting up, meals, work, prayer times as part of the day, evenings out and sleep
@@ -916,24 +1159,32 @@ online-transactions | Online transactions | phrasing | A2 | shopping-money-vocab
 relaying-the-main-point | Relaying the main point | phrasing | A2 | everyday-connectors | cando.a2.mediation | Passing on the main point of a short message, announcement or MSA notice in Egyptian
 group-task-language | Group task language | phrasing | A2 | modals-extended-egy | cando.a2.mediation, cando.a2.interaction | Asking what others think, suggesting and agreeing in a small group
 hospitality-insistence | Hospitality and polite insisting | phrasing | A2 | imperative-egy, polite-address-egy | cando.a2.interaction | itfaddal, the offer-refuse-insist exchange, and how to accept or decline food and help gracefully
+occasion-formulas-egy | Formulas for everyday occasions | phrasing | A2 | everyday-faith-formulas, greetings-politeness | cando.a2.interaction, cando.a2.online | The fixed wish and its fixed reply for everyday moments: after a meal, a shower or haircut, something new bought, an illness, a return from travel, good news; learnt as pairs
 polite-requests | Polite requests | register | A2 | imperative-egy, wanting-and-can-egy | cando.a2.interaction | law samaht, min fadlak, mumkin with hadritak, and softening with ma3lesh and baraaha
+names-titles-and-kunya | Names, titles and kunya | register | A2 | polite-address-egy | cando.a2.interaction | How Arabic names are built (given name, father, grandfather, family), kunya (umm X, abu X), titles (doktoor, bashmuhandis, ustaaz, 7agg) and nicknames, and which to use for whom
 informal-messages | Informal messages | register | A2 | simple-online-posts | cando.a2.writing, cando.a2.online | Messages as Egyptians really write them: colloquial in Arabic script, with free spellings, English words and emoji
 arabizi-chat | Arabizi | register | A2 | informal-messages, script-egyptian-spelling | cando.a2.online, cando.a2.reading | Arabic in Latin letters with digits for missing sounds (2 hamza, 3 ain, 5 kha, 7 ha), read and accepted in chat-style tasks; converted to Arabic script for feedback
+taboo-and-sensitive-topics | Sensitive topics and taboos | register | A2 | everyday-faith-formulas, polite-address-egy | cando.a2.interaction, cando.a2.online | What not to joke about or ask early (religion, politics, income, a woman's family), praise with mashallah to avoid the evil eye, the left hand and the shoe, and why swearing is held back until C1
 ```
 
-### B1 (33 concepts)
+### B1 (40 concepts)
 
 ```concepts
 msa-standard-sounds | MSA pronunciation | pronunciation | B1 | learned-words-keep-qaf, msa-reading-aloud-pausal | cando.b1.phonology | q, th, dh, the emphatic dh and the j of MSA (Egyptian g accepted), and MSA word stress, for reading aloud and formal speech
 fast-speech-egy | Fast speech and film dialogue | pronunciation | B1 | connected-speech-egy | cando.b1.phonology, cando.b1.listening | Heavy vowel loss, contractions and run-together phrases in films, series and street talk
 hypothetical-conditionals-egy | Unreal conditions | grammar | B1 | real-conditionals-egy, kaan-and-past-habits | cando.b1.grammar | law with kaan for what would happen or would have happened
-reported-speech-egy | Reported speech | grammar | B1 | relative-illi | cando.b1.grammar | 2aal inn, the complement inn with suffixes, and reported questions with iza
+past-perfect-kaan-egy | The past before the past | grammar | B1 | kaan-and-past-habits, active-participles-egy | cando.b1.grammar, cando.b1.speaking | kaan + perfect and kaan + active participle for an event before a past reference point (had done, had already eaten); MSA kaana qad + perfect recognised in print
+reported-speech-egy | Reported speech | grammar | B1 | relative-illi, past-tense-egy, possessive-suffixes-egy | cando.b1.grammar | 2aal inn, the complement inn with suffixes, and reported questions with iza
+indefinite-relative-clauses | Relative clauses without a relative word | grammar | B1 | relative-illi | cando.b1.grammar, cando.b1.reading | After an indefinite noun Arabic uses no relative word (no illi, no alladhi), only the clause with its returning pronoun; both tracks
+topic-comment-and-clefts | Topic first, then comment; clefts | grammar | B1 | relative-illi, object-suffixes-egy | cando.b1.grammar, cando.b1.speaking | Fronting a topic and picking it up with a pronoun suffix, the cleft with a pronoun plus illi (it was X who), emphatic independent pronouns, and MSA ammaa … fa- recognised; and spoken ellipsis and reference across sentences: answering with the bare verb or participle, gapping after wi and bass, and picking up a referent with a suffix in the next sentence
 passive-it-egy | Passives with it- and in- | grammar | B1 | roots-and-patterns | cando.b1.grammar | The it- and in- verb forms for passive and change of state
 verb-forms-ii-to-x | Verb forms II to X | grammar | B1 | roots-and-patterns, weak-verbs-egy | cando.b1.grammar, cando.b1.vocabulary | What each derived pattern adds (causative, reciprocal, reflexive, asking for), in Egyptian speech and MSA print
 verbal-nouns-masdar | Verbal nouns (masdar) | grammar | B1 | roots-and-patterns | cando.b1.grammar, cando.b1.reading | The noun of each verb pattern, very frequent in MSA headlines and formal speech
-bare-imperfect-uses | The bare imperfect | grammar | B1 | modals-extended-egy | cando.b1.grammar | The imperfect without bi- after 3ashaan, laazim, mumkin and verbs of wanting, and in suggestions
+phase-verbs-egy | Begin, keep on, become, go back to | grammar | B1 | kaan-and-past-habits, bare-imperfect-uses | cando.b1.grammar, cando.b1.speaking | Phase and auxiliary verbs with an imperfect: ba2a (became, started to), fidil (kept on), ibtada (began), rigi3 (did again), 2a3ad (stayed doing), and the MSA aspectual verbs recognised
 msa-case-endings-recognition | MSA case endings (recognition) | grammar | B1 | msa-sentence-types-reading, script-shadda-tanwin | cando.b1.reading, cando.b1.grammar | The case and mood endings of fully vowelled text (-u, -a, -i, tanwin, -uuna/-iina, -aani/-ayni) recognised when read or heard in news; recognition only
 msa-verb-moods-recognition | MSA verb moods (recognition) | grammar | B1 | msa-tense-markers-reading | cando.b1.reading, cando.b1.grammar | The subjunctive after an and lan and the jussive after lam and la recognised in print; recognition only
+msa-verb-conjugation | MSA verb conjugation | grammar | B1 | msa-tense-markers-reading, msa-suffix-pronouns, weak-verbs-egy | cando.b1.writing, cando.b1.reading, cando.b1.grammar | The full MSA perfect and imperfect, including the dual, the feminine plural and the indicative -uuna, with weak and hamzated verbs; needed to read print and to write short formal texts
+msa-spelling-rules | Writing MSA correctly | grammar | B1 | script-hamza-seats, msa-sentence-types-reading | cando.b1.writing | The spelling rules a writer needs: hamza seat choice, ة against ت, ى against ا, the silent alif after plural verbs, tanwin alif, and Arabic punctuation ، ؛ ؟; typed in formal-writing items (re-filed from pronunciation to grammar on 9 December 2026)
 nonhuman-plural-agreement | Agreement with non-human plurals | grammar | B1 | adjective-agreement, plurals-sound-and-broken | cando.b1.grammar, cando.b1.reading | In MSA non-human plurals take feminine singular agreement; Egyptian often uses plural agreement; both are read and accepted in their track
 msa-connectives-reading | MSA relatives and that-clauses | grammar | B1 | msa-pronouns-demonstratives, reported-speech-egy | cando.b1.reading, cando.b1.grammar, cando.b1.writing | alladhi, allati, alladhina, anna, inna, li-anna and hatta in print and short formal writing
 msa-numbers-reading | Numbers in MSA print | grammar | B1 | number-noun-agreement, msa-case-endings-recognition | cando.b1.reading | Reading numbers, dates, percentages and years in news; the reversed gender of 3 to 10 recognised
@@ -942,6 +1193,7 @@ technology-internet-vocab | Technology and the internet | vocabulary | B1 | - | 
 housing-vocab | Housing | vocabulary | B1 | - | cando.b1.vocabulary | Renting, landlords, the doorman (bawwaab) and building life
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | - | cando.b1.vocabulary, cando.b1.reading | Banks, ID cards, forms and offices, where the forms are in MSA
 false-friends | False friends | vocabulary | B1 | loanwords-in-egyptian | cando.b1.vocabulary | Loanwords with Egyptian meanings and Arabic words that look like cognates, keyed by native language
+confusable-verbs-egy | Verbs learners confuse | vocabulary | B1 | common-verbs, weak-verbs-egy | cando.b1.vocabulary | Verb sets learners confuse: bring, take and take somewhere (gaab, khad, wadda); leave (saab, mishi, khalla); say, speak and tell (2aal, itkallim, 7aka); see and look (shaaf, baSS); the MSA pair shown where it differs
 easy-news-vocab-msa | Core news words | vocabulary | B1 | msa-sentence-types-reading, verbal-nouns-masdar | cando.b1.vocabulary, cando.b1.reading, cando.b1.listening | The few hundred MSA words that carry most headlines (announce, government, ministry, president, agreement, price, rise)
 spoken-fillers | Spoken fillers | phrasing | B1 | active-participles-egy | cando.b1.speaking, cando.b1.interaction | ya3ni, ba2a, ya3am, tab, khalaas and maa as natives use them
 idioms | Idioms | phrasing | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | Frequent Egyptian idioms, attested in Okiri captions
@@ -954,22 +1206,25 @@ online-comments-and-replies | Online comments and replies | phrasing | B1 | arab
 summarising-a-short-text | Summarising a short text | phrasing | B1 | easy-news-vocab-msa, reported-speech-egy | cando.b1.mediation, cando.b1.reading | Passing on the gist of an MSA article in Egyptian
 checking-understanding | Checking understanding | phrasing | B1 | reported-speech-egy | cando.b1.interaction, cando.b1.mediation | ya3ni …? and repeating back
 informal-go-between | Informal go between | phrasing | B1 | reported-speech-egy | cando.b1.mediation | Relaying between an Egyptian speaker and someone else
-formal-register | Formal register | register | B1 | msa-connectives-reading, polite-address-egy | cando.b1.writing, cando.b1.interaction | Short formal writing in MSA (emails, forms, notices) and polite formal speech in Egyptian with MSA words
+formal-register | Formal register | register | B1 | msa-connectives-reading, polite-address-egy, msa-verb-conjugation | cando.b1.writing, cando.b1.interaction | Short formal writing in MSA (emails, forms, notices) and polite formal speech in Egyptian with MSA words
 writing-ammiya-or-fusha | When Egyptians write which Arabic | register | B1 | two-arabics-diglossia, informal-messages | cando.b1.writing, cando.b1.online, cando.b1.reading | Colloquial in chats, social media, ads and some fiction; MSA in news, forms, books and formal letters; what each choice signals
+code-switching-with-english | English in Egyptian speech | register | B1 | loanwords-in-egyptian, writing-ammiya-or-fusha | cando.b1.interaction, cando.b1.online | How educated Cairenes mix English words and phrases into Egyptian at work, in tech and online, what it signals, and when to keep it out (elders, formal settings)
 religious-occasions-register | Religious occasions and respect | register | B1 | everyday-faith-formulas | cando.b1.interaction | Greetings and replies for Ramadan, the two Eids and Coptic Christmas and Easter, condolence formulas, and when a learner uses them; no faith is assumed
 ```
 
-### B2 (28 concepts)
+### B2 (30 concepts)
 
 ```concepts
 msa-news-reading-aloud | Reading news aloud | pronunciation | B2 | msa-standard-sounds, msa-case-endings-recognition | cando.b2.phonology, cando.b2.speaking | Reading a news item aloud as broadcasters do: case endings where they matter, pausal forms elsewhere
 egyptian-regional-sounds | Regional Egyptian sounds | pronunciation | B2 | fast-speech-egy | cando.b2.phonology, cando.b2.listening | Upper Egyptian (Sa'idi) g for ق and other features, and Alexandrian speech, recognised without being marked wrong; recognition only
-msa-moods-in-writing | MSA moods in writing | grammar | B2 | msa-verb-moods-recognition | cando.b2.grammar, cando.b2.writing | Using the subjunctive and jussive correctly in written MSA (an, lan, li-, lam, la)
-msa-passive-and-participles | MSA passives and participles | grammar | B2 | passive-it-egy, msa-verb-moods-recognition | cando.b2.grammar, cando.b2.reading | The internal passive (kutiba, yuktabu) and active and passive participles in news
+msa-moods-in-writing | MSA moods in writing | grammar | B2 | msa-verb-moods-recognition, msa-verb-conjugation, msa-spelling-rules | cando.b2.grammar, cando.b2.writing | Using the subjunctive and jussive correctly in written MSA (an, lan, li-, lam, la)
+msa-passive-and-participles | MSA passives and participles | grammar | B2 | passive-it-egy, msa-verb-moods-recognition | cando.b2.grammar, cando.b2.reading | Both MSA passives, the internal passive (kutiba, yuktabu) and the periphrastic tamma + verbal noun of news style, and active and passive participles in news
 msa-conditionals-concessive | MSA conditionals and concession | grammar | B2 | hypothetical-conditionals-egy, msa-connectives-reading | cando.b2.grammar, cando.b2.reading, cando.b2.writing | idha, in, law with la-, raghma anna and wa-in in argument and news
 inna-and-sisters | inna and its sisters | grammar | B2 | msa-case-endings-recognition, msa-connectives-reading | cando.b2.grammar, cando.b2.reading | inna, anna, lakinna, ka-anna, layta and la3alla with the accusative subject
 kaana-and-sisters | kaana and its sisters | grammar | B2 | msa-case-endings-recognition | cando.b2.grammar, cando.b2.reading | kaana, laysa, asbaha, ma zaala and their accusative predicates in MSA
+future-perfect-yikuun | Future perfect and confident guesses | grammar | B2 | future-ha-egy, past-perfect-kaan-egy, kaana-and-sisters | cando.b2.grammar, cando.b2.reading | Egyptian ha-yikuun + perfect or participle for will have done and must have done; MSA sa-yakuunu qad + perfect recognised in print
 msa-negation-system | The MSA negation system | grammar | B2 | msa-moods-in-writing | cando.b2.grammar, cando.b2.writing | la, lam, lan, ma, laysa and ghayr in formal writing and speech
+msa-adverbial-accusatives | MSA adverbial accusatives | grammar | B2 | msa-case-endings-recognition, verbal-nouns-masdar | cando.b2.reading, cando.b2.writing, cando.b2.grammar | The -an adverbs (jiddan, aydan, ta2kiidan), the cognate object for emphasis, the accusative of purpose and of specification (tamyiz), frequent in news and formal writing
 hal-circumstantial | Circumstantial clauses (hal) | grammar | B2 | msa-case-endings-recognition | cando.b2.grammar, cando.b2.reading | wa-huwa clauses and the circumstantial accusative in narrative and news
 news-and-media-vocab | News and media | vocabulary | B2 | easy-news-vocab-msa | cando.b2.vocabulary, cando.b2.reading | News vocabulary in MSA
 society-politics-vocab | Society politics | vocabulary | B2 | easy-news-vocab-msa | cando.b2.vocabulary, cando.b2.reading | Elections, government, policy and social issues
@@ -983,11 +1238,11 @@ facilitating-a-discussion | Facilitating a discussion | phrasing | B2 | formal-r
 hedging-and-nuance | Hedging and nuance | phrasing | B2 | modals-extended-egy | cando.b2.speaking | yimkin, ghaaliban, ma3 inn and softening
 online-collaboration | Online collaboration | phrasing | B2 | online-comments-and-replies | cando.b2.online | Work group chats in Egyptian with English terms
 polite-disagreement | Polite disagreement | phrasing | B2 | hedging-and-nuance | cando.b2.interaction | Disagreeing with elders and seniors respectfully
-reformulating | Reformulating | phrasing | B2 | reported-speech-egy | cando.b2.interaction | ya3ni, ba-ma3na aakhar, aqsud
+reformulating | Reformulating | phrasing | B2 | reported-speech-egy | cando.b2.interaction | ya3ni, bi-ma3na aakhar, aqSid (أقصد)
 relaying-detailed-arguments | Relaying detailed arguments | phrasing | B2 | msa-passive-and-participles, reported-speech-egy | cando.b2.mediation | Passing on arguments from MSA news in Egyptian
 structuring-an-argument | Structuring an argument | phrasing | B2 | argument-connectors | cando.b2.writing, cando.b2.speaking | Talk and essay structure in MSA
 verb-noun-collocations | Verb noun collocations | phrasing | B2 | verbal-nouns-masdar | cando.b2.vocabulary | Fixed verb-noun pairs (akhad qaraar, 3amal mushkila)
-professional-writing-register | Professional writing | register | B2 | formal-register, msa-moods-in-writing | cando.b2.writing | Office emails and letters in MSA, and the colloquial-with-English style of internal chats
+professional-writing-register | Professional writing | register | B2 | formal-register, msa-moods-in-writing, msa-spelling-rules | cando.b2.writing | Office emails and letters in MSA, and the colloquial-with-English style of internal chats
 news-msa-register | The register of news | register | B2 | news-and-media-vocab, msa-passive-and-participles | cando.b2.reading, cando.b2.listening | Headline style, verb-first sentences, passives with tamma and the set phrases of broadcast news
 spoken-msa-on-tv | MSA on talk shows | register | B2 | news-msa-register, writing-ammiya-or-fusha | cando.b2.listening | Talk shows, interviews and sermons that move between MSA and Egyptian in one turn; following both
 ```

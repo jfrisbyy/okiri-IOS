@@ -1,0 +1,100 @@
+{
+  "language": "af",
+  "status": "ready",
+  "plan_source": "FrequencyWords 2018 (OpenSubtitles 2018), af_full.txt",
+  "resources": [
+    {
+      "id": "frequencies",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/af/af_full.txt",
+      "kind": "data",
+      "sha256": "c3c0a0a2f3935deb9d2d418e9c94a4edc6a5ce96c668d80d14a133b75631cff9"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "kind": "evidence",
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Afrikaans-AfriBooms/r2.17/README.txt",
+      "kind": "evidence",
+      "sha256": "a4a199ee75ba3e5d2471a43f0ba6753d372db70292fd8923dd0e4a770cfa27b8"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Afrikaans-AfriBooms/r2.17/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Afrikaans-AfriBooms/r2.17/af_afribooms-ud-dev.conllu",
+      "kind": "data",
+      "sha256": "9be338cd501863631e03c123be2399e32b3d845d91347e5d6aa10c76254fbb49"
+    },
+    {
+      "id": "morph1",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Afrikaans-AfriBooms/r2.17/af_afribooms-ud-test.conllu",
+      "kind": "data",
+      "sha256": "e41f9111795ea733f91a93787e76a3191a088c213375c50f8ec6a9597a94e967"
+    },
+    {
+      "id": "morph2",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Afrikaans-AfriBooms/r2.17/af_afribooms-ud-train.conllu",
+      "kind": "data",
+      "sha256": "5dfd07a87750b4b535eca5a4b4254352d2d40fbdd3fc1a9d332e62cec0f0c05f"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018).",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "quote": "CC-by-sa-4.0 for content.",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "frequencies"
+      ],
+      "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Afrikaans-AfriBooms r2.17; treebank authors and contributors named in the source README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Afrikaans-AfriBooms/r2.17/README.txt",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0",
+        "morph1",
+        "morph2"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "frequency_file": "af_full.txt",
+  "treebank": "Afrikaans-AfriBooms",
+  "version": "FrequencyWords 2018, ranked subset",
+  "format": "observed",
+  "method": "Rank source-attested form/lemma observations against the pinned FrequencyWords counts. Report unmatched weight and unimplemented full morphology separately.",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/af.md",
+  "planned_mapping": "Stanza 1.15.1 (code Apache-2.0 [V] PyPI) with its Afrikaans model, trained on UD Afrikaans-AfriBooms [I] (treebank licence CC BY-SA 4.0 [V] https://universaldependencies.org/treebanks/af_afribooms/index.html); model-weights terms [I]; plus Okiri's own rules for apostrophe clitics, diminutives, ge- participles and separable verbs (okiri-own)",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
+}

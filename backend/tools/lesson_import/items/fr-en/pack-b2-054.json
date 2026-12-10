@@ -1,0 +1,161 @@
+{
+ "case": "pack-b2-054",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "7327319e-fe2e-4418-8ca0-0af13213cccb",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "fond",
+   "vaisseau",
+   "tenter",
+   "gauche",
+   "régler"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Ship, Left and Bottom",
+  "intro": null,
+  "entries": [
+   {
+    "form": "fond",
+    "meaning": "bottom, back",
+    "example": "Il y a de l'eau au fond.",
+    "exampleMeaning": "There is water at the bottom."
+   },
+   {
+    "form": "vaisseau",
+    "meaning": "ship, spaceship",
+    "example": "Le vaisseau est grand.",
+    "exampleMeaning": "The ship is big."
+   },
+   {
+    "form": "tenter",
+    "meaning": "to try, to tempt",
+    "example": "Je veux tenter ma chance.",
+    "exampleMeaning": "I want to try my luck."
+   },
+   {
+    "form": "gauche",
+    "meaning": "left",
+    "example": "Tournez à gauche.",
+    "exampleMeaning": "Turn left."
+   },
+   {
+    "form": "régler",
+    "meaning": "to settle, to adjust",
+    "example": "Je vais régler le problème.",
+    "exampleMeaning": "I am going to settle the problem."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does gauche mean?",
+    "statement": null,
+    "options": [
+     "right",
+     "left",
+     "bottom"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "gauche",
+    "meaning": "left",
+    "hint": null,
+    "explanation": "Gauche means left, as in \"à gauche\" (on the left).",
+    "conceptId": null,
+    "targets": [
+     "gauche"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word fond means \"ship\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "fond",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Fond means bottom or back. A ship is a vaisseau.",
+    "conceptId": null,
+    "targets": [
+     "fond",
+     "vaisseau"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Le vaisseau est à _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "gauche",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "gauche",
+    "meaning": "left",
+    "hint": "The ship is on the left.",
+    "explanation": "\"À gauche\" means on the left.",
+    "conceptId": null,
+    "targets": [
+     "gauche",
+     "vaisseau"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:774.775.776.777.778"
+ }
+}

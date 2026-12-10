@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-005",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "af2c781a-39e2-4189-89a4-4a5509663bde",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "te",
+   "pouvoir",
+   "dire",
+   "tout",
+   "se"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Core words: can, say, all, you, oneself",
+  "intro": null,
+  "entries": [
+   {
+    "form": "te",
+    "meaning": "you, to you (informal)",
+    "example": "Il te parle.",
+    "exampleMeaning": "He is talking to you."
+   },
+   {
+    "form": "pouvoir",
+    "meaning": "can, to be able to",
+    "example": "Je peux venir.",
+    "exampleMeaning": "I can come."
+   },
+   {
+    "form": "dire",
+    "meaning": "to say, to tell",
+    "example": "Je dis non.",
+    "exampleMeaning": "I say no."
+   },
+   {
+    "form": "tout",
+    "meaning": "all, everything",
+    "example": "Tout va bien.",
+    "exampleMeaning": "Everything is fine."
+   },
+   {
+    "form": "se",
+    "meaning": "himself, herself, themselves (reflexive)",
+    "example": "Il se lève tôt.",
+    "exampleMeaning": "He gets up early."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"tout\" mean?",
+    "statement": null,
+    "options": [
+     "nothing",
+     "all, everything",
+     "maybe"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tout",
+    "meaning": "all, everything",
+    "hint": null,
+    "explanation": "\"Tout\" means \"all\" or \"everything\", as in \"Tout va bien\".",
+    "conceptId": null,
+    "targets": [
+     "tout"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word \"dire\" means \"to see\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "dire",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Dire\" means \"to say\"; \"to see\" is \"voir\".",
+    "conceptId": null,
+    "targets": [
+     "dire"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je _____ vois.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "te",
+    "accepted": [
+     "vous"
+    ],
+    "closeEnough": [],
+    "form": "te",
+    "meaning": "you, to you (informal)",
+    "hint": "I see you.",
+    "explanation": "\"Te\" is the informal \"you\" placed before the verb; \"vous\" would be the formal or plural form.",
+    "conceptId": null,
+    "targets": [
+     "te"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:26.27.28.29.30"
+ }
+}

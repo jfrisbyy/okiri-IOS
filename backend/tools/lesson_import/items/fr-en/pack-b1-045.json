@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-045",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "78227735-8b4c-43f6-893e-1be9e54c0dd9",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "travail",
+   "voiture",
+   "tête",
+   "oublier",
+   "assez"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Work, Car and Head",
+  "intro": null,
+  "entries": [
+   {
+    "form": "travail",
+    "meaning": "work, job",
+    "example": "Mon travail est loin.",
+    "exampleMeaning": "My work is far away."
+   },
+   {
+    "form": "voiture",
+    "meaning": "car",
+    "example": "La voiture est rouge.",
+    "exampleMeaning": "The car is red."
+   },
+   {
+    "form": "tête",
+    "meaning": "head",
+    "example": "J'ai mal à la tête.",
+    "exampleMeaning": "I have a headache."
+   },
+   {
+    "form": "oublier",
+    "meaning": "to forget",
+    "example": "J'oublie toujours mes clés.",
+    "exampleMeaning": "I always forget my keys."
+   },
+   {
+    "form": "assez",
+    "meaning": "enough, quite",
+    "example": "C'est assez grand.",
+    "exampleMeaning": "It is big enough."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Voiture\" means \"car\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "voiture",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Yes, voiture means \"car\".",
+    "conceptId": null,
+    "targets": [
+     "voiture"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"head\"?",
+    "statement": null,
+    "options": [
+     "travail",
+     "tête",
+     "oublier",
+     "assez"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tête",
+    "meaning": "head",
+    "hint": null,
+    "explanation": "Tête means \"head\".",
+    "conceptId": null,
+    "targets": [
+     "tête"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'ai mal à la _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "tête",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tête",
+    "meaning": "head",
+    "hint": "I have a headache.",
+    "explanation": "\"Avoir mal à la tête\" means \"to have a headache\".",
+    "conceptId": null,
+    "targets": [
+     "tête"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:226.227.228.229.230"
+ }
+}

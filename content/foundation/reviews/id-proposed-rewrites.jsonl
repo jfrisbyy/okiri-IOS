@@ -1,0 +1,989 @@
+{"id": "men-prefix.7", "field": "fr", "old": "Ayah mengecat pintu pagar.", "new": "Ayah mengecat pintu rumah."}
+{"id": "men-prefix.7", "field": "ex", "old": "Ayah mengecat pintu pagar.", "new": "Ayah mengecat pintu rumah."}
+{"id": "men-prefix.7", "field": "en", "old": "Dad paints the gate.", "new": "Dad paints the front door."}
+{"id": "men-prefix.7", "field": "exEn", "old": "Dad paints the gate.", "new": "Dad paints the front door."}
+{"id": "men-prefix.p3", "field": "ex", "old": "Kami mengecat pagar.", "new": "Kami mengecat pintu."}
+{"id": "men-prefix.p3", "field": "exEn", "old": "We paint the fence.", "new": "We paint the door."}
+{"id": "di-passive.p2", "field": "en", "old": "Nasi dimasak Rina.", "new": "Ikan dimasak Rina."}
+{"id": "di-passive.p2", "field": "ex", "old": "Nasi dimasak Rina.", "new": "Ikan dimasak Rina."}
+{"id": "di-passive.p2", "field": "exEn", "old": "Rina cooks the rice.", "new": "Rina cooks the fish."}
+{"id": "di-passive.p2", "field": "ask", "old": "Which wording makes nasi the affected topic?", "new": "Which wording makes ikan the affected topic?"}
+{"id": "di-passive.p2", "field": "options", "old": "Rina memasak nasi.", "new": "Rina memasak ikan."}
+{"id": "di-passive.p2", "field": "options", "old": "Rina makan nasi.", "new": "Rina makan ikan."}
+{"id": "di-passive.p2", "field": "options", "old": "Sayur dimasak Rina.", "new": "Telur dimasak Rina."}
+{"id": "di-joined-or-apart.3", "field": "fr", "old": "Nama peserta ditulis di sini.", "new": "Nama murid ditulis di sini."}
+{"id": "di-joined-or-apart.3", "field": "ex", "old": "Nama peserta ditulis di sini.", "new": "Nama murid ditulis di sini."}
+{"id": "di-joined-or-apart.3", "field": "en", "old": "Participants' names are written here.", "new": "Pupils' names are written here."}
+{"id": "di-joined-or-apart.3", "field": "exEn", "old": "Participants' names are written here.", "new": "Pupils' names are written here."}
+{"id": "di-joined-or-apart", "field": "teaching.contrast.1.fr", "old": "Nama peserta ditulis di sini.", "new": "Nama murid ditulis di sini."}
+{"id": "di-joined-or-apart", "field": "teaching.contrast.1.en", "old": "Participants' names are written here.", "new": "Pupils' names are written here."}
+{"id": "di-joined-or-apart.4", "field": "fr", "old": "Jaketnya tertinggal di rumah.", "new": "Tasnya tertinggal di rumah."}
+{"id": "di-joined-or-apart.4", "field": "ex", "old": "Jaketnya tertinggal di rumah.", "new": "Tasnya tertinggal di rumah."}
+{"id": "di-joined-or-apart.4", "field": "en", "old": "The jacket was left at home.", "new": "The bag was left at home."}
+{"id": "di-joined-or-apart.4", "field": "exEn", "old": "The jacket was left at home.", "new": "The bag was left at home."}
+{"id": "di-joined-or-apart.p1", "field": "ex", "old": "Sayurnya dibeli di pasar.", "new": "Ikannya dibeli di pasar."}
+{"id": "di-joined-or-apart.p1", "field": "exEn", "old": "The vegetables are bought at the market.", "new": "The fish is bought at the market."}
+{"id": "suffix-kan.4", "field": "fr", "old": "Tolong nyalakan kipasnya.", "new": "Tolong nyalakan lampunya."}
+{"id": "suffix-kan.4", "field": "ex", "old": "Tolong nyalakan kipasnya.", "new": "Tolong nyalakan lampunya."}
+{"id": "suffix-kan.4", "field": "en", "old": "Please turn on the fan.", "new": "Please turn on the light."}
+{"id": "suffix-kan.4", "field": "exEn", "old": "Please turn on the fan.", "new": "Please turn on the light."}
+{"id": "suffix-kan.4", "field": "note", "old": "The fan changes state.", "new": "The light changes state."}
+{"id": "suffix-kan.p3", "field": "fr", "old": "Tolong nyalakan kipasnya.", "new": "Tolong nyalakan lampunya."}
+{"id": "suffix-kan.p3", "field": "en", "old": "Please turn on the fan.", "new": "Please turn on the light."}
+{"id": "suffix-kan.p3", "field": "ask", "old": "What does this Indonesian sentence mean? “Tolong nyalakan kipasnya.”", "new": "What does this Indonesian sentence mean? “Tolong nyalakan lampunya.”"}
+{"id": "suffix-kan.p3", "field": "ex", "old": "Tolong nyalakan kipasnya.", "new": "Tolong nyalakan lampunya."}
+{"id": "suffix-kan.p3", "field": "exEn", "old": "Please turn on the fan.", "new": "Please turn on the light."}
+{"id": "suffix-kan.p3", "field": "options", "old": "Please turn the fan off.", "new": "Please turn the light off."}
+{"id": "suffix-kan.p3", "field": "options", "old": "Please clean the fan.", "new": "Please clean the light."}
+{"id": "suffix-kan.p3", "field": "options", "old": "Please sell the fan.", "new": "Please sell the light."}
+{"id": "suffix-kan.8", "field": "fr", "old": "Ayah menurunkan koper dari mobil.", "new": "Ayah menurunkan tas dari mobil."}
+{"id": "suffix-kan.8", "field": "ex", "old": "Ayah menurunkan koper dari mobil.", "new": "Ayah menurunkan tas dari mobil."}
+{"id": "suffix-kan.8", "field": "en", "old": "Dad takes the suitcase down from the car.", "new": "Dad takes the bag down from the car."}
+{"id": "suffix-kan.8", "field": "exEn", "old": "Dad takes the suitcase down from the car.", "new": "Dad takes the bag down from the car."}
+{"id": "suffix-kan.8", "field": "note", "old": "Turun becomes an action on the suitcase.", "new": "Turun becomes an action on the bag."}
+{"id": "suffix-kan.10", "field": "fr", "old": "Tolong panaskan sup ini.", "new": "Tolong panaskan kopi ini."}
+{"id": "suffix-kan.10", "field": "ex", "old": "Tolong panaskan sup ini.", "new": "Tolong panaskan kopi ini."}
+{"id": "suffix-kan.10", "field": "en", "old": "Please heat this soup.", "new": "Please heat this coffee."}
+{"id": "suffix-kan.10", "field": "exEn", "old": "Please heat this soup.", "new": "Please heat this coffee."}
+{"id": "suffix-kan.p2", "field": "en", "old": "Panaskan supnya.", "new": "Panaskan kopinya."}
+{"id": "suffix-kan.p2", "field": "ex", "old": "Panaskan supnya dulu.", "new": "Panaskan kopinya dulu."}
+{"id": "suffix-kan.p2", "field": "exEn", "old": "Heat the soup first.", "new": "Heat the coffee first."}
+{"id": "suffix-kan.p2", "field": "ask", "old": "Which instruction asks someone to cause cold soup to become hot?", "new": "Which instruction asks someone to cause cold coffee to become hot?"}
+{"id": "suffix-kan.p2", "field": "options", "old": "Dinginkan supnya.", "new": "Dinginkan kopinya."}
+{"id": "suffix-kan.p2", "field": "options", "old": "Makan supnya.", "new": "Minum kopinya."}
+{"id": "suffix-kan.p2", "field": "options", "old": "Bawa mangkuknya.", "new": "Bawa gelasnya."}
+{"id": "ter-prefix.8", "field": "fr", "old": "Dia peserta termuda di kelas.", "new": "Dia murid termuda di kelas."}
+{"id": "ter-prefix.8", "field": "ex", "old": "Dia peserta termuda di kelas.", "new": "Dia murid termuda di kelas."}
+{"id": "ter-prefix.8", "field": "en", "old": "She is the youngest participant in class.", "new": "She is the youngest pupil in class."}
+{"id": "ter-prefix.8", "field": "exEn", "old": "She is the youngest participant in class.", "new": "She is the youngest pupil in class."}
+{"id": "comparatives.1", "field": "fr", "old": "Tas ini lebih ringan daripada koper itu.", "new": "Tas ini lebih ringan daripada kotak itu."}
+{"id": "comparatives.1", "field": "ex", "old": "Tas ini lebih ringan daripada koper itu.", "new": "Tas ini lebih ringan daripada kotak itu."}
+{"id": "comparatives.1", "field": "en", "old": "This bag is lighter than that suitcase.", "new": "This bag is lighter than that box."}
+{"id": "comparatives.1", "field": "exEn", "old": "This bag is lighter than that suitcase.", "new": "This bag is lighter than that box."}
+{"id": "comparatives", "field": "teaching.examples.1.fr", "old": "Tas ini lebih ringan daripada koper itu.", "new": "Tas ini lebih ringan daripada kotak itu."}
+{"id": "comparatives", "field": "teaching.examples.1.en", "old": "This bag is lighter than that suitcase.", "new": "This bag is lighter than that box."}
+{"id": "conjunctions-and-sequence.3", "field": "fr", "old": "Dia capek, tapi tetap datang.", "new": "Dia sakit, tapi tetap datang."}
+{"id": "conjunctions-and-sequence.3", "field": "ex", "old": "Dia capek, tapi tetap datang.", "new": "Dia sakit, tapi tetap datang."}
+{"id": "conjunctions-and-sequence.3", "field": "en", "old": "She's tired but still comes.", "new": "She's ill but still comes."}
+{"id": "conjunctions-and-sequence.3", "field": "exEn", "old": "She's tired but still comes.", "new": "She's ill but still comes."}
+{"id": "conjunctions-and-sequence", "field": "teaching.contrast.1.fr", "old": "Dia capek, tapi tetap datang.", "new": "Dia sakit, tapi tetap datang."}
+{"id": "conjunctions-and-sequence", "field": "teaching.contrast.1.en", "old": "She's tired but still comes.", "new": "She's ill but still comes."}
+{"id": "kalau-and-waktu.3", "field": "fr", "old": "Jika kursi masih tersedia, silakan duduk.", "new": "Jika kursi masih kosong, silakan duduk."}
+{"id": "kalau-and-waktu.3", "field": "ex", "old": "Jika kursi masih tersedia, silakan duduk.", "new": "Jika kursi masih kosong, silakan duduk."}
+{"id": "kalau-and-waktu.3", "field": "en", "old": "If a seat is still available, please sit down.", "new": "If a seat is still free, please sit down."}
+{"id": "kalau-and-waktu.3", "field": "exEn", "old": "If a seat is still available, please sit down.", "new": "If a seat is still free, please sit down."}
+{"id": "kalau-and-waktu.p3", "field": "fr", "old": "___ kursi masih tersedia, silakan duduk.", "new": "___ kursi masih kosong, silakan duduk."}
+{"id": "kalau-and-waktu.p3", "field": "ask", "old": "Complete the Indonesian for “If a seat is still available, please sit down.”: ___ kursi masih tersedia, silakan duduk.", "new": "Complete the Indonesian for “If a seat is still free, please sit down.”: ___ kursi masih kosong, silakan duduk."}
+{"id": "kalau-and-waktu.p3", "field": "ex", "old": "Jika kursi masih tersedia, silakan duduk.", "new": "Jika kursi masih kosong, silakan duduk."}
+{"id": "kalau-and-waktu.p3", "field": "exEn", "old": "If a seat is still available, please sit down.", "new": "If a seat is still free, please sit down."}
+{"id": "kalau-and-waktu", "field": "teaching.contrast.1.fr", "old": "Jika kursi masih tersedia, silakan duduk.", "new": "Jika kursi masih kosong, silakan duduk."}
+{"id": "kalau-and-waktu", "field": "teaching.contrast.1.en", "old": "If a seat is still available, please sit down.", "new": "If a seat is still free, please sit down."}
+{"id": "kalau-and-waktu.8", "field": "fr", "old": "Kalau kamu punya waktu, ayo mampir.", "new": "Kalau kamu punya waktu, ayo datang ke rumah."}
+{"id": "kalau-and-waktu.8", "field": "ex", "old": "Kalau kamu punya waktu, ayo mampir.", "new": "Kalau kamu punya waktu, ayo datang ke rumah."}
+{"id": "kalau-and-waktu.8", "field": "en", "old": "If you have time, stop by.", "new": "If you have time, come over."}
+{"id": "kalau-and-waktu.8", "field": "exEn", "old": "If you have time, stop by.", "new": "If you have time, come over."}
+{"id": "kalau-and-waktu.9", "field": "fr", "old": "Ibu tersenyum ketika melihat kami.", "new": "Ibu senang ketika melihat kami."}
+{"id": "kalau-and-waktu.9", "field": "ex", "old": "Ibu tersenyum ketika melihat kami.", "new": "Ibu senang ketika melihat kami."}
+{"id": "kalau-and-waktu.9", "field": "en", "old": "Mum smiled when she saw us.", "new": "Mum was happy when she saw us."}
+{"id": "kalau-and-waktu.9", "field": "exEn", "old": "Mum smiled when she saw us.", "new": "Mum was happy when she saw us."}
+{"id": "nya-functions.p2", "field": "ex", "old": "Sepertinya dia lelah.", "new": "Sepertinya dia sakit."}
+{"id": "nya-functions.p2", "field": "exEn", "old": "She seems tired.", "new": "She seems ill."}
+{"id": "doubling-for-meaning.4", "field": "fr", "old": "Seekor kupu-kupu hinggap di daun.", "new": "Seekor kupu-kupu terbang di taman."}
+{"id": "doubling-for-meaning.4", "field": "ex", "old": "Seekor kupu-kupu hinggap di daun.", "new": "Seekor kupu-kupu terbang di taman."}
+{"id": "doubling-for-meaning.4", "field": "en", "old": "A butterfly lands on a leaf.", "new": "A butterfly flies in the park."}
+{"id": "doubling-for-meaning.4", "field": "exEn", "old": "A butterfly lands on a leaf.", "new": "A butterfly flies in the park."}
+{"id": "juga-and-pun.p2", "field": "ex", "old": "Walaupun lelah, ia tersenyum.", "new": "Walaupun sakit, ia tetap datang."}
+{"id": "juga-and-pun.p2", "field": "exEn", "old": "Although tired, she smiled.", "new": "Although ill, she still came."}
+{"id": "purpose-untuk-and-biar.1", "field": "fr", "old": "Saya ke pasar untuk membeli beras.", "new": "Saya ke pasar untuk membeli ikan."}
+{"id": "purpose-untuk-and-biar.1", "field": "ex", "old": "Saya ke pasar untuk membeli beras.", "new": "Saya ke pasar untuk membeli ikan."}
+{"id": "purpose-untuk-and-biar.1", "field": "en", "old": "I go to the market to buy rice.", "new": "I go to the market to buy fish."}
+{"id": "purpose-untuk-and-biar.1", "field": "exEn", "old": "I go to the market to buy rice.", "new": "I go to the market to buy fish."}
+{"id": "purpose-untuk-and-biar", "field": "teaching.examples.1.fr", "old": "Saya ke pasar untuk membeli beras.", "new": "Saya ke pasar untuk membeli ikan."}
+{"id": "purpose-untuk-and-biar", "field": "teaching.examples.1.en", "old": "I go to the market to buy rice.", "new": "I go to the market to buy fish."}
+{"id": "purpose-untuk-and-biar.5", "field": "fr", "old": "Peserta diminta diam agar semua bisa mendengar.", "new": "Murid diminta diam agar semua bisa mendengar."}
+{"id": "purpose-untuk-and-biar.5", "field": "ex", "old": "Peserta diminta diam agar semua bisa mendengar.", "new": "Murid diminta diam agar semua bisa mendengar."}
+{"id": "purpose-untuk-and-biar.5", "field": "en", "old": "Participants are asked to be quiet so everyone can hear.", "new": "Pupils are asked to be quiet so everyone can hear."}
+{"id": "purpose-untuk-and-biar.5", "field": "exEn", "old": "Participants are asked to be quiet so everyone can hear.", "new": "Pupils are asked to be quiet so everyone can hear."}
+{"id": "purpose-untuk-and-biar.7", "field": "fr", "old": "Bawa payung supaya tidak kehujanan.", "new": "Bawa payung supaya tidak basah."}
+{"id": "purpose-untuk-and-biar.7", "field": "ex", "old": "Bawa payung supaya tidak kehujanan.", "new": "Bawa payung supaya tidak basah."}
+{"id": "purpose-untuk-and-biar.7", "field": "en", "old": "Take an umbrella so you won't get caught in the rain.", "new": "Take an umbrella so you won't get wet."}
+{"id": "purpose-untuk-and-biar.7", "field": "exEn", "old": "Take an umbrella so you won't get caught in the rain.", "new": "Take an umbrella so you won't get wet."}
+{"id": "purpose-untuk-and-biar.p2", "field": "ex", "old": "Bicara pelan supaya kami mengerti.", "new": "Bicara lebih jelas supaya kami mengerti."}
+{"id": "purpose-untuk-and-biar.p2", "field": "exEn", "old": "Speak slowly so that we understand.", "new": "Speak more clearly so that we understand."}
+{"id": "purpose-untuk-and-biar.p2", "field": "ask", "old": "Which connector gives a purpose in Bicara pelan ___ kami mengerti?", "new": "Which connector gives a purpose in Bicara lebih jelas ___ kami mengerti?"}
+{"id": "pe-and-an-nouns.7", "field": "fr", "old": "Saya perlu penghapus untuk pensil.", "new": "Saya perlu penghapus untuk papan tulis."}
+{"id": "pe-and-an-nouns.7", "field": "ex", "old": "Saya perlu penghapus untuk pensil.", "new": "Saya perlu penghapus untuk papan tulis."}
+{"id": "pe-and-an-nouns.7", "field": "en", "old": "I need an eraser for my pencil.", "new": "I need an eraser for the whiteboard."}
+{"id": "pe-and-an-nouns.7", "field": "exEn", "old": "I need an eraser for my pencil.", "new": "I need an eraser for the whiteboard."}
+{"id": "pe-and-an-nouns.p3", "field": "fr", "old": "Saya perlu penghapus untuk pensil.", "new": "Saya perlu penghapus untuk papan tulis."}
+{"id": "pe-and-an-nouns.p3", "field": "en", "old": "I need an eraser for my pencil.", "new": "I need an eraser for the whiteboard."}
+{"id": "pe-and-an-nouns.p3", "field": "ask", "old": "What does this Indonesian sentence mean? “Saya perlu penghapus untuk pensil.”", "new": "What does this Indonesian sentence mean? “Saya perlu penghapus untuk papan tulis.”"}
+{"id": "pe-and-an-nouns.p3", "field": "ex", "old": "Saya perlu penghapus untuk pensil.", "new": "Saya perlu penghapus untuk papan tulis."}
+{"id": "pe-and-an-nouns.p3", "field": "exEn", "old": "I need an eraser for my pencil.", "new": "I need an eraser for the whiteboard."}
+{"id": "pe-and-an-nouns.8", "field": "fr", "old": "Minuman dingin ada di kulkas.", "new": "Minuman dingin ada di dapur."}
+{"id": "pe-and-an-nouns.8", "field": "ex", "old": "Minuman dingin ada di kulkas.", "new": "Minuman dingin ada di dapur."}
+{"id": "pe-and-an-nouns.8", "field": "en", "old": "Cold drinks are in the fridge.", "new": "Cold drinks are in the kitchen."}
+{"id": "pe-and-an-nouns.8", "field": "exEn", "old": "Cold drinks are in the fridge.", "new": "Cold drinks are in the kitchen."}
+{"id": "shopping-money-vocab.3", "field": "fr", "old": "Boleh minta struk belanja?", "new": "Boleh minta struk?"}
+{"id": "shopping-money-vocab.3", "field": "ex", "old": "Boleh minta struk belanja?", "new": "Boleh minta struk?"}
+{"id": "shopping-money-vocab.3", "field": "en", "old": "May I have the shopping receipt?", "new": "May I have the receipt?"}
+{"id": "shopping-money-vocab.3", "field": "exEn", "old": "May I have the shopping receipt?", "new": "May I have the receipt?"}
+{"id": "shopping-money-vocab", "field": "teaching.contrast.1.fr", "old": "Boleh minta struk belanja?", "new": "Boleh minta struk?"}
+{"id": "shopping-money-vocab", "field": "teaching.contrast.1.en", "old": "May I have the shopping receipt?", "new": "May I have the receipt?"}
+{"id": "shopping-money-vocab.4", "field": "fr", "old": "Silakan pindai kode QR ini.", "new": "Silakan gunakan kode QR ini."}
+{"id": "shopping-money-vocab.4", "field": "ex", "old": "Silakan pindai kode QR ini.", "new": "Silakan gunakan kode QR ini."}
+{"id": "shopping-money-vocab.4", "field": "en", "old": "Please scan this QR code.", "new": "Please use this QR code."}
+{"id": "shopping-money-vocab.4", "field": "exEn", "old": "Please scan this QR code.", "new": "Please use this QR code."}
+{"id": "shopping-money-vocab.5", "field": "fr", "old": "Saldo dompet digital saya cukup.", "new": "Uang di dompet digital saya cukup."}
+{"id": "shopping-money-vocab.5", "field": "ex", "old": "Saldo dompet digital saya cukup.", "new": "Uang di dompet digital saya cukup."}
+{"id": "shopping-money-vocab.5", "field": "en", "old": "My digital wallet has enough balance.", "new": "My digital wallet has enough money."}
+{"id": "shopping-money-vocab.5", "field": "exEn", "old": "My digital wallet has enough balance.", "new": "My digital wallet has enough money."}
+{"id": "shopping-money-vocab.6", "field": "fr", "old": "Boleh cek harga sebelum bayar?", "new": "Boleh periksa harga sebelum bayar?"}
+{"id": "shopping-money-vocab.6", "field": "ex", "old": "Boleh cek harga sebelum bayar?", "new": "Boleh periksa harga sebelum bayar?"}
+{"id": "shopping-money-vocab.6", "field": "en", "old": "May I check the price before paying?", "new": "May I check the price before paying?"}
+{"id": "shopping-money-vocab.6", "field": "exEn", "old": "May I check the price before paying?", "new": "May I check the price before paying?"}
+{"id": "travel-transport-vocab.2", "field": "fr", "old": "Saya pesan ojek lewat aplikasi.", "new": "Saya pesan ojek lewat telepon."}
+{"id": "travel-transport-vocab.2", "field": "ex", "old": "Saya pesan ojek lewat aplikasi.", "new": "Saya pesan ojek lewat telepon."}
+{"id": "travel-transport-vocab.2", "field": "en", "old": "I book a motorcycle taxi through an app.", "new": "I book a motorcycle taxi by phone."}
+{"id": "travel-transport-vocab.2", "field": "exEn", "old": "I book a motorcycle taxi through an app.", "new": "I book a motorcycle taxi by phone."}
+{"id": "travel-transport-vocab", "field": "teaching.examples.2.fr", "old": "Saya pesan ojek lewat aplikasi.", "new": "Saya pesan ojek lewat telepon."}
+{"id": "travel-transport-vocab", "field": "teaching.examples.2.en", "old": "I book a motorcycle taxi through an app.", "new": "I book a motorcycle taxi by phone."}
+{"id": "travel-transport-vocab.p1", "field": "fr", "old": "Saya pesan ___ lewat aplikasi.", "new": "Saya pesan ___ lewat telepon."}
+{"id": "travel-transport-vocab.p1", "field": "ask", "old": "Complete the Indonesian for “I book a motorcycle taxi through an app.”: Saya pesan ___ lewat aplikasi.", "new": "Complete the Indonesian for “I book a motorcycle taxi by phone.”: Saya pesan ___ lewat telepon."}
+{"id": "travel-transport-vocab.p1", "field": "ex", "old": "Saya pesan ojek lewat aplikasi.", "new": "Saya pesan ojek lewat telepon."}
+{"id": "travel-transport-vocab.p1", "field": "exEn", "old": "I book a motorcycle taxi through an app.", "new": "I book a motorcycle taxi by phone."}
+{"id": "travel-transport-vocab.4", "field": "fr", "old": "Bus antarkota berangkat dari terminal.", "new": "Bus ini berangkat dari terminal."}
+{"id": "travel-transport-vocab.4", "field": "ex", "old": "Bus antarkota berangkat dari terminal.", "new": "Bus ini berangkat dari terminal."}
+{"id": "travel-transport-vocab.4", "field": "en", "old": "The intercity bus leaves from the terminal.", "new": "This bus leaves from the terminal."}
+{"id": "travel-transport-vocab.4", "field": "exEn", "old": "The intercity bus leaves from the terminal.", "new": "This bus leaves from the terminal."}
+{"id": "health-vocab.4", "field": "fr", "old": "Tenggorokan saya sakit kalau menelan.", "new": "Perut saya sakit kalau makan."}
+{"id": "health-vocab.4", "field": "ex", "old": "Tenggorokan saya sakit kalau menelan.", "new": "Perut saya sakit kalau makan."}
+{"id": "health-vocab.4", "field": "en", "old": "My throat hurts when I swallow.", "new": "My stomach hurts when I eat."}
+{"id": "health-vocab.4", "field": "exEn", "old": "My throat hurts when I swallow.", "new": "My stomach hurts when I eat."}
+{"id": "health-vocab.6", "field": "fr", "old": "Saya mengambil obat di apotek dekat klinik.", "new": "Saya mengambil obat di apotek dekat rumah."}
+{"id": "health-vocab.6", "field": "ex", "old": "Saya mengambil obat di apotek dekat klinik.", "new": "Saya mengambil obat di apotek dekat rumah."}
+{"id": "health-vocab.6", "field": "en", "old": "I pick up medicine at the pharmacy near the clinic.", "new": "I pick up medicine at the pharmacy near home."}
+{"id": "health-vocab.6", "field": "exEn", "old": "I pick up medicine at the pharmacy near the clinic.", "new": "I pick up medicine at the pharmacy near home."}
+{"id": "health-vocab.8", "field": "fr", "old": "Tolong baca aturan pakai pada label.", "new": "Tolong baca aturan pakai di sini."}
+{"id": "health-vocab.8", "field": "ex", "old": "Tolong baca aturan pakai pada label.", "new": "Tolong baca aturan pakai di sini."}
+{"id": "health-vocab.8", "field": "en", "old": "Please read the directions for use on the label.", "new": "Please read the directions for use here."}
+{"id": "health-vocab.8", "field": "exEn", "old": "Please read the directions for use on the label.", "new": "Please read the directions for use here."}
+{"id": "health-vocab.8", "field": "note", "old": "The instruction refers to the label.", "new": "The instruction tells you where to read."}
+{"id": "leisure-sports-vocab.4", "field": "fr", "old": "Mau nongkrong di warung nanti?", "new": "Mau nongkrong di taman nanti?"}
+{"id": "leisure-sports-vocab.4", "field": "ex", "old": "Mau nongkrong di warung nanti?", "new": "Mau nongkrong di taman nanti?"}
+{"id": "leisure-sports-vocab.4", "field": "en", "old": "Want to hang out at the stall later?", "new": "Want to hang out at the park later?"}
+{"id": "leisure-sports-vocab.4", "field": "exEn", "old": "Want to hang out at the stall later?", "new": "Want to hang out at the park later?"}
+{"id": "leisure-sports-vocab.p3", "field": "fr", "old": "Mau nongkrong di warung nanti?", "new": "Mau nongkrong di taman nanti?"}
+{"id": "leisure-sports-vocab.p3", "field": "en", "old": "Want to hang out at the stall later?", "new": "Want to hang out at the park later?"}
+{"id": "leisure-sports-vocab.p3", "field": "ask", "old": "What does this Indonesian sentence mean? “Mau nongkrong di warung nanti?”", "new": "What does this Indonesian sentence mean? “Mau nongkrong di taman nanti?”"}
+{"id": "leisure-sports-vocab.p3", "field": "ex", "old": "Mau nongkrong di warung nanti?", "new": "Mau nongkrong di taman nanti?"}
+{"id": "leisure-sports-vocab.p3", "field": "exEn", "old": "Want to hang out at the stall later?", "new": "Want to hang out at the park later?"}
+{"id": "leisure-sports-vocab.8", "field": "fr", "old": "Rudi latihan gitar sepulang sekolah.", "new": "Rudi latihan gitar setelah pulang sekolah."}
+{"id": "leisure-sports-vocab.8", "field": "ex", "old": "Rudi latihan gitar sepulang sekolah.", "new": "Rudi latihan gitar setelah pulang sekolah."}
+{"id": "leisure-sports-vocab.8", "field": "en", "old": "Rudi practises guitar after school.", "new": "Rudi practises guitar after school."}
+{"id": "leisure-sports-vocab.8", "field": "exEn", "old": "Rudi practises guitar after school.", "new": "Rudi practises guitar after school."}
+{"id": "two-e-sounds.6", "field": "fr", "old": "Enak sekali sup ini.", "new": "Enak sekali makanan ini."}
+{"id": "two-e-sounds.6", "field": "ex", "old": "Enak sekali sup ini.", "new": "Enak sekali makanan ini."}
+{"id": "two-e-sounds.6", "field": "en", "old": "This soup is really tasty.", "new": "This food is really tasty."}
+{"id": "two-e-sounds.6", "field": "exEn", "old": "This soup is really tasty.", "new": "This food is really tasty."}
+{"id": "two-e-sounds.8", "field": "fr", "old": "Rani mengupas nanas di teras.", "new": "Rani membaca buku di teras."}
+{"id": "two-e-sounds.8", "field": "ex", "old": "Rani mengupas nanas di teras.", "new": "Rani membaca buku di teras."}
+{"id": "two-e-sounds.8", "field": "en", "old": "Rani peels a pineapple on the terrace.", "new": "Rani reads a book on the terrace."}
+{"id": "two-e-sounds.8", "field": "exEn", "old": "Rani peels a pineapple on the terrace.", "new": "Rani reads a book on the terrace."}
+{"id": "diphthongs-ai-au-ei-oi.5", "field": "fr", "old": "Aku pake jaket sekarang.", "new": "Aku pake topi sekarang."}
+{"id": "diphthongs-ai-au-ei-oi.5", "field": "ex", "old": "Aku pake jaket sekarang.", "new": "Aku pake topi sekarang."}
+{"id": "diphthongs-ai-au-ei-oi.5", "field": "en", "old": "I'm wearing a jacket now.", "new": "I'm wearing a hat now."}
+{"id": "diphthongs-ai-au-ei-oi.5", "field": "exEn", "old": "I'm wearing a jacket now.", "new": "I'm wearing a hat now."}
+{"id": "diphthongs-ai-au-ei-oi.p1", "field": "ask", "old": "Which spelling is standard for informal pake in aku pake jaket?", "new": "Which spelling is standard for informal pake in aku pake topi?"}
+{"id": "diphthongs-ai-au-ei-oi.p1", "field": "ex", "old": "Saya pakai jaket.", "new": "Saya pakai topi."}
+{"id": "diphthongs-ai-au-ei-oi.p1", "field": "exEn", "old": "I wear a jacket.", "new": "I wear a hat."}
+{"id": "diphthongs-ai-au-ei-oi.7", "field": "fr", "old": "Kalo sempat, mampir ya.", "new": "Kalo sempat, datang ya."}
+{"id": "diphthongs-ai-au-ei-oi.7", "field": "ex", "old": "Kalo sempat, mampir ya.", "new": "Kalo sempat, datang ya."}
+{"id": "diphthongs-ai-au-ei-oi.7", "field": "en", "old": "If you have time, drop by.", "new": "If you have time, come."}
+{"id": "diphthongs-ai-au-ei-oi.7", "field": "exEn", "old": "If you have time, drop by.", "new": "If you have time, come."}
+{"id": "diphthongs-ai-au-ei-oi.p3", "field": "fr", "old": "Kalo sempat, mampir ya.", "new": "Kalo sempat, datang ya."}
+{"id": "diphthongs-ai-au-ei-oi.p3", "field": "en", "old": "If you have time, drop by.", "new": "If you have time, come."}
+{"id": "diphthongs-ai-au-ei-oi.p3", "field": "ask", "old": "What does this Indonesian sentence mean? “Kalo sempat, mampir ya.”", "new": "What does this Indonesian sentence mean? “Kalo sempat, datang ya.”"}
+{"id": "diphthongs-ai-au-ei-oi.p3", "field": "ex", "old": "Kalo sempat, mampir ya.", "new": "Kalo sempat, datang ya."}
+{"id": "diphthongs-ai-au-ei-oi.p3", "field": "exEn", "old": "If you have time, drop by.", "new": "If you have time, come."}
+{"id": "everyday-connectors.8", "field": "fr", "old": "Dompetnya tertinggal, jadi dia pulang dulu.", "new": "Tasnya tertinggal, jadi dia pulang dulu."}
+{"id": "everyday-connectors.8", "field": "ex", "old": "Dompetnya tertinggal, jadi dia pulang dulu.", "new": "Tasnya tertinggal, jadi dia pulang dulu."}
+{"id": "everyday-connectors.8", "field": "en", "old": "She left her wallet, so she goes home first.", "new": "She left her bag, so she goes home first."}
+{"id": "everyday-connectors.8", "field": "exEn", "old": "She left her wallet, so she goes home first.", "new": "She left her bag, so she goes home first."}
+{"id": "everyday-connectors.8", "field": "note", "old": "The return follows from the missing wallet.", "new": "The return follows from the missing bag."}
+{"id": "invitations-and-arrangements.1", "field": "fr", "old": "Yuk, makan siang bareng.", "new": "Yuk, makan siang bersama."}
+{"id": "invitations-and-arrangements.1", "field": "ex", "old": "Yuk, makan siang bareng.", "new": "Yuk, makan siang bersama."}
+{"id": "invitations-and-arrangements.1", "field": "en", "old": "Let's have lunch together.", "new": "Let's have lunch together."}
+{"id": "invitations-and-arrangements.1", "field": "exEn", "old": "Let's have lunch together.", "new": "Let's have lunch together."}
+{"id": "invitations-and-arrangements", "field": "teaching.examples.1.fr", "old": "Yuk, makan siang bareng.", "new": "Yuk, makan siang bersama."}
+{"id": "invitations-and-arrangements.3", "field": "fr", "old": "Boleh, jam berapa kita ketemu?", "new": "Boleh, jam berapa kita bertemu?"}
+{"id": "invitations-and-arrangements.3", "field": "ex", "old": "Boleh, jam berapa kita ketemu?", "new": "Boleh, jam berapa kita bertemu?"}
+{"id": "invitations-and-arrangements.3", "field": "en", "old": "Sure, what time shall we meet?", "new": "Sure, what time shall we meet?"}
+{"id": "invitations-and-arrangements.3", "field": "exEn", "old": "Sure, what time shall we meet?", "new": "Sure, what time shall we meet?"}
+{"id": "invitations-and-arrangements", "field": "teaching.contrast.1.fr", "old": "Boleh, jam berapa kita ketemu?", "new": "Boleh, jam berapa kita bertemu?"}
+{"id": "invitations-and-arrangements.10", "field": "fr", "old": "Jadi, kita ketemu Sabtu pagi, ya?", "new": "Jadi, kita bertemu Sabtu pagi, ya?"}
+{"id": "invitations-and-arrangements.10", "field": "ex", "old": "Jadi, kita ketemu Sabtu pagi, ya?", "new": "Jadi, kita bertemu Sabtu pagi, ya?"}
+{"id": "invitations-and-arrangements.10", "field": "en", "old": "So we're meeting on Saturday morning, right?", "new": "So we're meeting on Saturday morning, right?"}
+{"id": "invitations-and-arrangements.10", "field": "exEn", "old": "So we're meeting on Saturday morning, right?", "new": "So we're meeting on Saturday morning, right?"}
+{"id": "invitations-and-arrangements.7", "field": "fr", "old": "Kita bertemu di depan bioskop.", "new": "Kita bertemu di depan sekolah."}
+{"id": "invitations-and-arrangements.7", "field": "ex", "old": "Kita bertemu di depan bioskop.", "new": "Kita bertemu di depan sekolah."}
+{"id": "invitations-and-arrangements.7", "field": "en", "old": "We'll meet in front of the cinema.", "new": "We'll meet in front of the school."}
+{"id": "invitations-and-arrangements.7", "field": "exEn", "old": "We'll meet in front of the cinema.", "new": "We'll meet in front of the school."}
+{"id": "invitations-and-arrangements.7", "field": "blank", "old": "depan bioskop", "new": "depan sekolah"}
+{"id": "invitations-and-arrangements.p3", "field": "en", "old": "depan bioskop", "new": "depan sekolah"}
+{"id": "invitations-and-arrangements.p3", "field": "ask", "old": "Complete the Indonesian for “We'll meet in front of the cinema.”: Kita bertemu di ___.", "new": "Complete the Indonesian for “We'll meet in front of the school.”: Kita bertemu di ___."}
+{"id": "invitations-and-arrangements.p3", "field": "ex", "old": "Kita bertemu di depan bioskop.", "new": "Kita bertemu di depan sekolah."}
+{"id": "invitations-and-arrangements.p3", "field": "exEn", "old": "We'll meet in front of the cinema.", "new": "We'll meet in front of the school."}
+{"id": "invitations-and-arrangements.p3", "field": "options", "old": "samping sekolah", "new": "samping toko"}
+{"id": "invitations-and-arrangements.8", "field": "fr", "old": "Nanti dulu, aku cek jadwal.", "new": "Nanti dulu, aku lihat jadwal."}
+{"id": "invitations-and-arrangements.8", "field": "ex", "old": "Nanti dulu, aku cek jadwal.", "new": "Nanti dulu, aku lihat jadwal."}
+{"id": "invitations-and-arrangements.8", "field": "en", "old": "Let me check my schedule first.", "new": "Let me check my schedule first."}
+{"id": "invitations-and-arrangements.8", "field": "exEn", "old": "Let me check my schedule first.", "new": "Let me check my schedule first."}
+{"id": "invitations-and-arrangements.p1", "field": "ask", "old": "A friend says Nanti dulu, aku cek jadwal. What is settled?", "new": "A friend says Nanti dulu, aku lihat jadwal. What is settled?"}
+{"id": "invitations-and-arrangements.p1", "field": "ex", "old": "Aku cek jadwal dulu.", "new": "Aku lihat jadwal dulu."}
+{"id": "invitations-and-arrangements.p1", "field": "exEn", "old": "I'll check my schedule first.", "new": "I'll check my schedule first."}
+{"id": "online-transactions.5", "field": "fr", "old": "Saya mendapat nomor pesanan lewat email.", "new": "Saya mendapat nomor pesanan lewat telepon."}
+{"id": "online-transactions.5", "field": "ex", "old": "Saya mendapat nomor pesanan lewat email.", "new": "Saya mendapat nomor pesanan lewat telepon."}
+{"id": "online-transactions.5", "field": "en", "old": "I receive an order number by email.", "new": "I receive an order number by phone."}
+{"id": "online-transactions.5", "field": "exEn", "old": "I receive an order number by email.", "new": "I receive an order number by phone."}
+{"id": "online-transactions.10", "field": "fr", "old": "Aplikasi meminta konfirmasi sebelum saya keluar.", "new": "Toko meminta konfirmasi sebelum saya keluar."}
+{"id": "online-transactions.10", "field": "ex", "old": "Aplikasi meminta konfirmasi sebelum saya keluar.", "new": "Toko meminta konfirmasi sebelum saya keluar."}
+{"id": "online-transactions.10", "field": "en", "old": "The app asks for confirmation before I exit.", "new": "The shop asks for confirmation before I exit."}
+{"id": "online-transactions.10", "field": "exEn", "old": "The app asks for confirmation before I exit.", "new": "The shop asks for confirmation before I exit."}
+{"id": "relaying-the-main-point.6", "field": "fr", "old": "Kata petugas, kami harus antre di luar.", "new": "Kata petugas, kami harus menunggu di luar."}
+{"id": "relaying-the-main-point.6", "field": "ex", "old": "Kata petugas, kami harus antre di luar.", "new": "Kata petugas, kami harus menunggu di luar."}
+{"id": "relaying-the-main-point.6", "field": "en", "old": "The attendant says we must queue outside.", "new": "The attendant says we must wait outside."}
+{"id": "relaying-the-main-point.6", "field": "exEn", "old": "The attendant says we must queue outside.", "new": "The attendant says we must wait outside."}
+{"id": "relaying-the-main-point.6", "field": "blank", "old": "antre di luar", "new": "menunggu di luar"}
+{"id": "relaying-the-main-point.9", "field": "fr", "old": "Kita diminta membawa botol sendiri.", "new": "Kita diminta membawa tas sendiri."}
+{"id": "relaying-the-main-point.9", "field": "ex", "old": "Kita diminta membawa botol sendiri.", "new": "Kita diminta membawa tas sendiri."}
+{"id": "relaying-the-main-point.9", "field": "en", "old": "We're asked to bring our own bottles.", "new": "We're asked to bring our own bags."}
+{"id": "relaying-the-main-point.9", "field": "exEn", "old": "We're asked to bring our own bottles.", "new": "We're asked to bring our own bags."}
+{"id": "relaying-the-main-point.9", "field": "blank", "old": "botol sendiri", "new": "tas sendiri"}
+{"id": "relaying-the-main-point.p1", "field": "ask", "old": "A notice reads Kursus tetap Rabu pukul sembilan. Mulai pekan ini di ruang lima, bukan dua. What changed?", "new": "A notice reads Kelas tetap Rabu pukul sembilan. Mulai pekan ini di ruang lima, bukan dua. What changed?"}
+{"id": "relaying-the-main-point.p1", "field": "ex", "old": "Kursus pindah ke ruang lima.", "new": "Kelas pindah ke ruang lima."}
+{"id": "relaying-the-main-point.p1", "field": "exEn", "old": "The course moves to room five.", "new": "The class moves to room five."}
+{"id": "relaying-the-main-point.p1", "field": "options", "old": "the course day is now Tuesday", "new": "the class day is now Tuesday"}
+{"id": "relaying-the-main-point.p1", "field": "options", "old": "the course is cancelled", "new": "the class is cancelled"}
+{"id": "group-task-language.9", "field": "fr", "old": "Kamu pilih foto, saya tulis teks.", "new": "Kamu pilih foto, saya tulis cerita."}
+{"id": "group-task-language.9", "field": "ex", "old": "Kamu pilih foto, saya tulis teks.", "new": "Kamu pilih foto, saya tulis cerita."}
+{"id": "group-task-language.9", "field": "en", "old": "You choose the photo; I’ll write the text.", "new": "You choose the photo; I’ll write the story."}
+{"id": "group-task-language.9", "field": "exEn", "old": "You choose the photo; I’ll write the text.", "new": "You choose the photo; I’ll write the story."}
+{"id": "group-task-language.9", "field": "blank", "old": "teks", "new": "cerita"}
+{"id": "telling-what-you-did.4", "field": "fr", "old": "Terus kami membuka bekal.", "new": "Terus kami makan siang."}
+{"id": "telling-what-you-did.4", "field": "ex", "old": "Terus kami membuka bekal.", "new": "Terus kami makan siang."}
+{"id": "telling-what-you-did.4", "field": "en", "old": "Then we opened our packed food.", "new": "Then we had lunch."}
+{"id": "telling-what-you-did.4", "field": "exEn", "old": "Then we opened our packed food.", "new": "Then we had lunch."}
+{"id": "polite-requests.2", "field": "fr", "old": "Boleh saya meminjam pena sebentar?", "new": "Boleh saya meminjam buku sebentar?"}
+{"id": "polite-requests.2", "field": "ex", "old": "Boleh saya meminjam pena sebentar?", "new": "Boleh saya meminjam buku sebentar?"}
+{"id": "polite-requests.2", "field": "en", "old": "May I borrow a pen for a moment?", "new": "May I borrow a book for a moment?"}
+{"id": "polite-requests.2", "field": "exEn", "old": "May I borrow a pen for a moment?", "new": "May I borrow a book for a moment?"}
+{"id": "polite-requests", "field": "teaching.examples.2.fr", "old": "Boleh saya meminjam pena sebentar?", "new": "Boleh saya meminjam buku sebentar?"}
+{"id": "polite-requests", "field": "teaching.examples.2.en", "old": "May I borrow a pen for a moment?", "new": "May I borrow a book for a moment?"}
+{"id": "polite-requests.6", "field": "fr", "old": "Formulirnya tolong ditandatangani di sini.", "new": "Suratnya tolong ditandatangani di sini."}
+{"id": "polite-requests.6", "field": "ex", "old": "Formulirnya tolong ditandatangani di sini.", "new": "Suratnya tolong ditandatangani di sini."}
+{"id": "polite-requests.6", "field": "en", "old": "Please sign the form here.", "new": "Please sign the letter here."}
+{"id": "polite-requests.6", "field": "exEn", "old": "Please sign the form here.", "new": "Please sign the letter here."}
+{"id": "informal-messages.9", "field": "fr", "old": "Aku sudah sampai di halte.", "new": "Aku sudah sampai di rumah."}
+{"id": "informal-messages.9", "field": "ex", "old": "Aku sudah sampai di halte.", "new": "Aku sudah sampai di rumah."}
+{"id": "informal-messages.9", "field": "en", "old": "I've already arrived at the bus stop.", "new": "I've already arrived at home."}
+{"id": "informal-messages.9", "field": "exEn", "old": "I've already arrived at the bus stop.", "new": "I've already arrived at home."}
+{"id": "everyday-religious-formulas.3", "field": "fr", "old": "Ia menyapa, “Assalamualaikum.”", "new": "Ia berkata, “Assalamualaikum.”"}
+{"id": "everyday-religious-formulas.3", "field": "ex", "old": "Ia menyapa, “Assalamualaikum.”", "new": "Ia berkata, “Assalamualaikum.”"}
+{"id": "everyday-religious-formulas.3", "field": "en", "old": "He greeted them with “Peace be upon you.”", "new": "He said, “Peace be upon you.”"}
+{"id": "everyday-religious-formulas.3", "field": "exEn", "old": "He greeted them with “Peace be upon you.”", "new": "He said, “Peace be upon you.”"}
+{"id": "everyday-religious-formulas", "field": "teaching.contrast.1.fr", "old": "Ia menyapa, “Assalamualaikum.”", "new": "Ia berkata, “Assalamualaikum.”"}
+{"id": "everyday-religious-formulas", "field": "teaching.contrast.1.en", "old": "He greeted them with “Peace be upon you.”", "new": "He said, “Peace be upon you.”"}
+{"id": "everyday-religious-formulas.9", "field": "fr", "old": "Kami memilih sapaan “Selamat pagi” di kelas.", "new": "Kami memilih “Selamat pagi” di kelas."}
+{"id": "everyday-religious-formulas.9", "field": "ex", "old": "Kami memilih sapaan “Selamat pagi” di kelas.", "new": "Kami memilih “Selamat pagi” di kelas."}
+{"id": "everyday-religious-formulas.9", "field": "en", "old": "We chose “Good morning” as the classroom greeting.", "new": "We chose “Good morning” in class."}
+{"id": "everyday-religious-formulas.9", "field": "exEn", "old": "We chose “Good morning” as the classroom greeting.", "new": "We chose “Good morning” in class."}
+{"id": "jakarta-gue-lo.9", "field": "fr", "old": "Kalau ke dosen, aku biasa memakai kata “saya”.", "new": "Kalau ke guru, aku biasa memakai kata “saya”."}
+{"id": "jakarta-gue-lo.9", "field": "ex", "old": "Kalau ke dosen, aku biasa memakai kata “saya”.", "new": "Kalau ke guru, aku biasa memakai kata “saya”."}
+{"id": "jakarta-gue-lo.9", "field": "en", "old": "When speaking to my lecturer, I usually use saya.", "new": "When speaking to my teacher, I usually use saya."}
+{"id": "jakarta-gue-lo.9", "field": "exEn", "old": "When speaking to my lecturer, I usually use saya.", "new": "When speaking to my teacher, I usually use saya."}
+{"id": "jakarta-gue-lo.10", "field": "fr", "old": "Teman itu menyapa, “Lo sehat?”", "new": "Teman itu bertanya, “Lo sehat?”"}
+{"id": "jakarta-gue-lo.10", "field": "ex", "old": "Teman itu menyapa, “Lo sehat?”", "new": "Teman itu bertanya, “Lo sehat?”"}
+{"id": "jakarta-gue-lo.10", "field": "en", "old": "That friend greets the other with “Are you well?”", "new": "That friend asks the other, “Are you well?”"}
+{"id": "jakarta-gue-lo.10", "field": "exEn", "old": "That friend greets the other with “Are you well?”", "new": "That friend asks the other, “Are you well?”"}
+{"id": "frequency-and-habit-words.1", "field": "fr", "old": "Saya selalu cek kunci sebelum pergi.", "new": "Saya selalu memeriksa kunci sebelum pergi."}
+{"id": "frequency-and-habit-words.1", "field": "ex", "old": "Saya selalu cek kunci sebelum pergi.", "new": "Saya selalu memeriksa kunci sebelum pergi."}
+{"id": "frequency-and-habit-words.1", "field": "en", "old": "I always check the key before leaving.", "new": "I always check the key before leaving."}
+{"id": "frequency-and-habit-words.1", "field": "exEn", "old": "I always check the key before leaving.", "new": "I always check the key before leaving."}
+{"id": "frequency-and-habit-words", "field": "teaching.examples.1.fr", "old": "Saya selalu cek kunci sebelum pergi.", "new": "Saya selalu memeriksa kunci sebelum pergi."}
+{"id": "ordinals-fractions-and-approximates.3", "field": "fr", "old": "Buka halaman ke-3 pada formulir itu.", "new": "Buka halaman ke-3 pada buku itu."}
+{"id": "ordinals-fractions-and-approximates.3", "field": "ex", "old": "Buka halaman ke-3 pada formulir itu.", "new": "Buka halaman ke-3 pada buku itu."}
+{"id": "ordinals-fractions-and-approximates.3", "field": "en", "old": "Open the third page of that form.", "new": "Open the third page of that book."}
+{"id": "ordinals-fractions-and-approximates.3", "field": "exEn", "old": "Open the third page of that form.", "new": "Open the third page of that book."}
+{"id": "ordinals-fractions-and-approximates", "field": "teaching.contrast.1.fr", "old": "Buka halaman ke-3 pada formulir itu.", "new": "Buka halaman ke-3 pada buku itu."}
+{"id": "ordinals-fractions-and-approximates", "field": "teaching.contrast.1.en", "old": "Open the third page of that form.", "new": "Open the third page of that book."}
+{"id": "ordinals-fractions-and-approximates.5", "field": "fr", "old": "Isi botol sampai seperempat bagiannya.", "new": "Isi gelas sampai seperempat bagiannya."}
+{"id": "ordinals-fractions-and-approximates.5", "field": "ex", "old": "Isi botol sampai seperempat bagiannya.", "new": "Isi gelas sampai seperempat bagiannya."}
+{"id": "ordinals-fractions-and-approximates.5", "field": "en", "old": "Fill the bottle to a quarter of its capacity.", "new": "Fill the glass to a quarter of its capacity."}
+{"id": "ordinals-fractions-and-approximates.5", "field": "exEn", "old": "Fill the bottle to a quarter of its capacity.", "new": "Fill the glass to a quarter of its capacity."}
+{"id": "ordinals-fractions-and-approximates.6", "field": "fr", "old": "Harga mangga ini dua puluh ribu per kilo.", "new": "Harga kopi ini dua puluh ribu per gelas."}
+{"id": "ordinals-fractions-and-approximates.6", "field": "ex", "old": "Harga mangga ini dua puluh ribu per kilo.", "new": "Harga kopi ini dua puluh ribu per gelas."}
+{"id": "ordinals-fractions-and-approximates.6", "field": "en", "old": "These mangoes cost twenty thousand per kilo.", "new": "This coffee costs twenty thousand per glass."}
+{"id": "ordinals-fractions-and-approximates.6", "field": "exEn", "old": "These mangoes cost twenty thousand per kilo.", "new": "This coffee costs twenty thousand per glass."}
+{"id": "verb-chains.p1", "field": "en", "old": "to collect her umbrella", "new": "to collect her bag"}
+{"id": "verb-chains.p1", "field": "ask", "old": "In Dita datang mengambil payungnya, why does Dita come?", "new": "In Dita datang mengambil tasnya, why does Dita come?"}
+{"id": "verb-chains.p1", "field": "ex", "old": "Dita datang mengambil payungnya.", "new": "Dita datang mengambil tasnya."}
+{"id": "verb-chains.p1", "field": "exEn", "old": "Dita comes to collect her umbrella.", "new": "Dita comes to collect her bag."}
+{"id": "verb-chains.p1", "field": "options", "old": "to ask someone to buy a bag", "new": "to ask someone to buy a hat"}
+{"id": "holidays-and-calendar-vocab.3", "field": "fr", "old": "Kalender mencantumkan Hari Raya Nyepi.", "new": "Teman saya merayakan Hari Raya Nyepi."}
+{"id": "holidays-and-calendar-vocab.3", "field": "ex", "old": "Kalender mencantumkan Hari Raya Nyepi.", "new": "Teman saya merayakan Hari Raya Nyepi."}
+{"id": "holidays-and-calendar-vocab.3", "field": "en", "old": "The calendar lists the Day of Silence.", "new": "My friend celebrates the Day of Silence."}
+{"id": "holidays-and-calendar-vocab.3", "field": "exEn", "old": "The calendar lists the Day of Silence.", "new": "My friend celebrates the Day of Silence."}
+{"id": "holidays-and-calendar-vocab", "field": "teaching.contrast.1.fr", "old": "Kalender mencantumkan Hari Raya Nyepi.", "new": "Teman saya merayakan Hari Raya Nyepi."}
+{"id": "holidays-and-calendar-vocab", "field": "teaching.contrast.1.en", "old": "The calendar lists the Day of Silence.", "new": "My friend celebrates the Day of Silence."}
+{"id": "holidays-and-calendar-vocab.7", "field": "fr", "old": "Banyak orang mudik menjelang Lebaran.", "new": "Banyak orang mudik sebelum Lebaran."}
+{"id": "holidays-and-calendar-vocab.7", "field": "ex", "old": "Banyak orang mudik menjelang Lebaran.", "new": "Banyak orang mudik sebelum Lebaran."}
+{"id": "holidays-and-calendar-vocab.7", "field": "en", "old": "Many people travel to their hometowns before Eid.", "new": "Many people travel to their hometowns before Eid."}
+{"id": "holidays-and-calendar-vocab.7", "field": "exEn", "old": "Many people travel to their hometowns before Eid.", "new": "Many people travel to their hometowns before Eid."}
+{"id": "holidays-and-calendar-vocab.10", "field": "fr", "old": "Kami mengibarkan bendera pada Hari Kemerdekaan.", "new": "Kami merayakan Hari Kemerdekaan di sekolah."}
+{"id": "holidays-and-calendar-vocab.10", "field": "ex", "old": "Kami mengibarkan bendera pada Hari Kemerdekaan.", "new": "Kami merayakan Hari Kemerdekaan di sekolah."}
+{"id": "holidays-and-calendar-vocab.10", "field": "en", "old": "We raise the flag on Independence Day.", "new": "We celebrate Independence Day at school."}
+{"id": "holidays-and-calendar-vocab.10", "field": "exEn", "old": "We raise the flag on Independence Day.", "new": "We celebrate Independence Day at school."}
+{"id": "tahu-kenal-and-confusable-verbs.3", "field": "fr", "old": "Boleh saya pinjam pena kamu?", "new": "Boleh saya pinjam buku kamu?"}
+{"id": "tahu-kenal-and-confusable-verbs.3", "field": "ex", "old": "Boleh saya pinjam pena kamu?", "new": "Boleh saya pinjam buku kamu?"}
+{"id": "tahu-kenal-and-confusable-verbs.3", "field": "en", "old": "May I borrow your pen?", "new": "May I borrow your book?"}
+{"id": "tahu-kenal-and-confusable-verbs.3", "field": "exEn", "old": "May I borrow your pen?", "new": "May I borrow your book?"}
+{"id": "tahu-kenal-and-confusable-verbs.3", "field": "note", "old": "The speaker receives the pen temporarily.", "new": "The speaker receives the book temporarily."}
+{"id": "tahu-kenal-and-confusable-verbs", "field": "teaching.contrast.1.fr", "old": "Boleh saya pinjam pena kamu?", "new": "Boleh saya pinjam buku kamu?"}
+{"id": "tahu-kenal-and-confusable-verbs", "field": "teaching.contrast.1.en", "old": "May I borrow your pen?", "new": "May I borrow your book?"}
+{"id": "tahu-kenal-and-confusable-verbs", "field": "teaching.contrast.1.note", "old": "The speaker receives the pen temporarily.", "new": "The speaker receives the book temporarily."}
+{"id": "tahu-kenal-and-confusable-verbs.4", "field": "fr", "old": "Dita meminjamkan jaketnya kepada Rina.", "new": "Dita meminjamkan bukunya kepada Rina."}
+{"id": "tahu-kenal-and-confusable-verbs.4", "field": "ex", "old": "Dita meminjamkan jaketnya kepada Rina.", "new": "Dita meminjamkan bukunya kepada Rina."}
+{"id": "tahu-kenal-and-confusable-verbs.4", "field": "en", "old": "Dita lends her jacket to Rina.", "new": "Dita lends her book to Rina."}
+{"id": "tahu-kenal-and-confusable-verbs.4", "field": "exEn", "old": "Dita lends her jacket to Rina.", "new": "Dita lends her book to Rina."}
+{"id": "beliau-and-respectful-reference.8", "field": "fr", "old": "Dina teman sekelas saya. Dia duduk di depan.", "new": "Dina teman saya. Dia duduk di depan."}
+{"id": "beliau-and-respectful-reference.8", "field": "ex", "old": "Dina teman sekelas saya. Dia duduk di depan.", "new": "Dina teman saya. Dia duduk di depan."}
+{"id": "beliau-and-respectful-reference.8", "field": "en", "old": "Dina is my classmate. She sits in front.", "new": "Dina is my friend. She sits in front."}
+{"id": "beliau-and-respectful-reference.8", "field": "exEn", "old": "Dina is my classmate. She sits in front.", "new": "Dina is my friend. She sits in front."}
+{"id": "kami-vs-kita", "field": "teaching.examples.1.fr", "old": "Ayo, kita pulang bersama.", "new": "Mari, kita pulang bersama."}
+{"id": "kami-vs-kita.1", "field": "fr", "old": "Ayo, kita pulang bersama.", "new": "Mari, kita pulang bersama."}
+{"id": "kami-vs-kita.1", "field": "ex", "old": "Ayo, kita pulang bersama.", "new": "Mari, kita pulang bersama."}
+{"id": "kami-vs-kita.10", "field": "fr", "old": "Ayo masuk, kita sudah bisa mulai.", "new": "Mari masuk, kita sudah bisa mulai."}
+{"id": "kami-vs-kita.10", "field": "ex", "old": "Ayo masuk, kita sudah bisa mulai.", "new": "Mari masuk, kita sudah bisa mulai."}
+{"id": "kami-vs-kita.p2", "field": "ask", "old": "You invite the person beside you to eat together. Complete Ayo, ___ makan bersama.", "new": "You invite the person beside you to eat together. Complete Mari, ___ makan bersama."}
+{"id": "kami-vs-kita.p2", "field": "ex", "old": "Ayo, kita makan bersama.", "new": "Mari, kita makan bersama."}
+{"id": "personal-pronouns", "field": "teaching.examples.2.fr", "old": "Aku sudah di rumah, Dik.", "new": "Aku sudah di rumah, Rani."}
+{"id": "personal-pronouns", "field": "teaching.examples.2.en", "old": "I'm already home, little one.", "new": "I'm already home, Rani."}
+{"id": "personal-pronouns.2", "field": "fr", "old": "Aku sudah di rumah, Dik.", "new": "Aku sudah di rumah, Rani."}
+{"id": "personal-pronouns.2", "field": "en", "old": "I'm already home, little one.", "new": "I'm already home, Rani."}
+{"id": "personal-pronouns.2", "field": "ex", "old": "Aku sudah di rumah, Dik.", "new": "Aku sudah di rumah, Rani."}
+{"id": "personal-pronouns.2", "field": "exEn", "old": "I'm already home, little one.", "new": "I'm already home, Rani."}
+{"id": "question-words", "field": "teaching.contrast.1.fr", "old": "Paket ini datang dari mana?", "new": "Surat ini datang dari mana?"}
+{"id": "question-words", "field": "teaching.contrast.1.en", "old": "Where did this parcel come from?", "new": "Where did this letter come from?"}
+{"id": "question-words.3", "field": "fr", "old": "Paket ini datang dari mana?", "new": "Surat ini datang dari mana?"}
+{"id": "question-words.3", "field": "en", "old": "Where did this parcel come from?", "new": "Where did this letter come from?"}
+{"id": "question-words.3", "field": "ex", "old": "Paket ini datang dari mana?", "new": "Surat ini datang dari mana?"}
+{"id": "question-words.3", "field": "exEn", "old": "Where did this parcel come from?", "new": "Where did this letter come from?"}
+{"id": "question-words.7", "field": "fr", "old": "Harga dua roti ini berapa?", "new": "Harga dua kue ini berapa?"}
+{"id": "question-words.7", "field": "en", "old": "How much do these two rolls cost?", "new": "How much do these two cakes cost?"}
+{"id": "question-words.7", "field": "ex", "old": "Harga dua roti ini berapa?", "new": "Harga dua kue ini berapa?"}
+{"id": "question-words.7", "field": "exEn", "old": "How much do these two rolls cost?", "new": "How much do these two cakes cost?"}
+{"id": "question-words.p2", "field": "fr", "old": "Paket ini datang ___?", "new": "Surat ini datang ___?"}
+{"id": "question-words.p2", "field": "ask", "old": "Complete the Indonesian for “Where did this parcel come from?”: Paket ini datang ___?", "new": "Complete the Indonesian for “Where did this letter come from?”: Surat ini datang ___?"}
+{"id": "question-words.p2", "field": "ex", "old": "Paket ini datang dari mana?", "new": "Surat ini datang dari mana?"}
+{"id": "question-words.p2", "field": "exEn", "old": "Where did this parcel come from?", "new": "Where did this letter come from?"}
+{"id": "no-plural-and-reduplication.7", "field": "fr", "old": "Di pasar itu ada buah-buahan.", "new": "Di toko itu ada buah-buahan."}
+{"id": "no-plural-and-reduplication.7", "field": "en", "old": "There are various kinds of fruit at that market.", "new": "There are various kinds of fruit at that shop."}
+{"id": "no-plural-and-reduplication.7", "field": "ex", "old": "Di pasar itu ada buah-buahan.", "new": "Di toko itu ada buah-buahan."}
+{"id": "no-plural-and-reduplication.7", "field": "exEn", "old": "There are various kinds of fruit at that market.", "new": "There are various kinds of fruit at that shop."}
+{"id": "no-plural-and-reduplication.9", "field": "fr", "old": "Dua tiket ini untuk kami.", "new": "Dua buku ini untuk kami."}
+{"id": "no-plural-and-reduplication.9", "field": "en", "old": "These two tickets are for us.", "new": "These two books are for us."}
+{"id": "no-plural-and-reduplication.9", "field": "ex", "old": "Dua tiket ini untuk kami.", "new": "Dua buku ini untuk kami."}
+{"id": "no-plural-and-reduplication.9", "field": "exEn", "old": "These two tickets are for us.", "new": "These two books are for us."}
+{"id": "no-plural-and-reduplication.9", "field": "blank", "old": "tiket", "new": "buku"}
+{"id": "no-plural-and-reduplication.p3", "field": "fr", "old": "Di pasar itu ada buah-buahan.", "new": "Di toko itu ada buah-buahan."}
+{"id": "no-plural-and-reduplication.p3", "field": "en", "old": "There are various kinds of fruit at that market.", "new": "There are various kinds of fruit at that shop."}
+{"id": "no-plural-and-reduplication.p3", "field": "ask", "old": "What does this Indonesian sentence mean? “Di pasar itu ada buah-buahan.”", "new": "What does this Indonesian sentence mean? “Di toko itu ada buah-buahan.”"}
+{"id": "no-plural-and-reduplication.p3", "field": "ex", "old": "Di pasar itu ada buah-buahan.", "new": "Di toko itu ada buah-buahan."}
+{"id": "no-plural-and-reduplication.p3", "field": "exEn", "old": "There are various kinds of fruit at that market.", "new": "There are various kinds of fruit at that shop."}
+{"id": "no-plural-and-reduplication.p3", "field": "options", "old": "The market sells only juice.", "new": "The shop sells only juice."}
+{"id": "numeral-classifiers.10", "field": "fr", "old": "Kemarin kami membeli tiga tas.", "new": "Tadi kami membeli tiga tas."}
+{"id": "numeral-classifiers.10", "field": "en", "old": "Yesterday we bought three bags.", "new": "Earlier we bought three bags."}
+{"id": "numeral-classifiers.10", "field": "ex", "old": "Kemarin kami membeli tiga tas.", "new": "Tadi kami membeli tiga tas."}
+{"id": "numeral-classifiers.10", "field": "exEn", "old": "Yesterday we bought three bags.", "new": "Earlier we bought three bags."}
+{"id": "numeral-classifiers.p3", "field": "ask", "old": "In Kemarin kami membeli tiga tas, what shows the count even without a classifier?", "new": "In Tadi kami membeli tiga tas, what shows the count even without a classifier?"}
+{"id": "numeral-classifiers.p3", "field": "ex", "old": "Kemarin kami membeli tiga tas.", "new": "Tadi kami membeli tiga tas."}
+{"id": "numeral-classifiers.p3", "field": "exEn", "old": "Yesterday we bought three bags.", "new": "Earlier we bought three bags."}
+{"id": "demonstratives-ini-itu", "field": "teaching.examples.1.fr", "old": "Saya mau gelas ini.", "new": "Saya mau tas ini."}
+{"id": "demonstratives-ini-itu", "field": "teaching.examples.1.en", "old": "I want this glass.", "new": "I want this bag."}
+{"id": "demonstratives-ini-itu.1", "field": "fr", "old": "Saya mau gelas ini.", "new": "Saya mau tas ini."}
+{"id": "demonstratives-ini-itu.1", "field": "en", "old": "I want this glass.", "new": "I want this bag."}
+{"id": "demonstratives-ini-itu.1", "field": "ex", "old": "Saya mau gelas ini.", "new": "Saya mau tas ini."}
+{"id": "demonstratives-ini-itu.1", "field": "exEn", "old": "I want this glass.", "new": "I want this bag."}
+{"id": "demonstratives-ini-itu.5", "field": "fr", "old": "Coba roti ini, enak.", "new": "Coba kue ini, enak."}
+{"id": "demonstratives-ini-itu.5", "field": "en", "old": "Try this bread; it's good.", "new": "Try this cake; it's good."}
+{"id": "demonstratives-ini-itu.5", "field": "ex", "old": "Coba roti ini, enak.", "new": "Coba kue ini, enak."}
+{"id": "demonstratives-ini-itu.5", "field": "exEn", "old": "Try this bread; it's good.", "new": "Try this cake; it's good."}
+{"id": "demonstratives-ini-itu.6", "field": "fr", "old": "Jaket itu terlalu besar untuk saya.", "new": "Baju itu terlalu besar untuk saya."}
+{"id": "demonstratives-ini-itu.6", "field": "en", "old": "That jacket is too big for me.", "new": "That shirt is too big for me."}
+{"id": "demonstratives-ini-itu.6", "field": "ex", "old": "Jaket itu terlalu besar untuk saya.", "new": "Baju itu terlalu besar untuk saya."}
+{"id": "demonstratives-ini-itu.6", "field": "exEn", "old": "That jacket is too big for me.", "new": "That shirt is too big for me."}
+{"id": "demonstratives-ini-itu.8", "field": "fr", "old": "Tuh, ada bus di depan!", "new": "Tuh, ada mobil di depan!"}
+{"id": "demonstratives-ini-itu.8", "field": "en", "old": "Look, there's a bus up ahead!", "new": "Look, there's a car up ahead!"}
+{"id": "demonstratives-ini-itu.8", "field": "ex", "old": "Tuh, ada bus di depan!", "new": "Tuh, ada mobil di depan!"}
+{"id": "demonstratives-ini-itu.8", "field": "exEn", "old": "Look, there's a bus up ahead!", "new": "Look, there's a car up ahead!"}
+{"id": "demonstratives-ini-itu.p2", "field": "en", "old": "pointing out a bus", "new": "pointing out a car"}
+{"id": "demonstratives-ini-itu.p2", "field": "ask", "old": "In Tuh, ada bus!, what is the speaker doing?", "new": "In Tuh, ada mobil!, what is the speaker doing?"}
+{"id": "demonstratives-ini-itu.p2", "field": "ex", "old": "Tuh, ada bus di depan!", "new": "Tuh, ada mobil di depan!"}
+{"id": "demonstratives-ini-itu.p2", "field": "exEn", "old": "Look, there's a bus up ahead!", "new": "Look, there's a car up ahead!"}
+{"id": "possession-and-nya", "field": "teaching.examples.2.fr", "old": "Sepeda Rani rusak.", "new": "Mobil Rani rusak."}
+{"id": "possession-and-nya", "field": "teaching.examples.2.en", "old": "Rani's bicycle is broken.", "new": "Rani's car is broken."}
+{"id": "possession-and-nya", "field": "teaching.examples.2.note", "old": "The named owner follows sepeda.", "new": "The named owner follows mobil."}
+{"id": "possession-and-nya.2", "field": "fr", "old": "Sepeda Rani rusak.", "new": "Mobil Rani rusak."}
+{"id": "possession-and-nya.2", "field": "en", "old": "Rani's bicycle is broken.", "new": "Rani's car is broken."}
+{"id": "possession-and-nya.2", "field": "note", "old": "The named owner follows sepeda.", "new": "The named owner follows mobil."}
+{"id": "possession-and-nya.2", "field": "ex", "old": "Sepeda Rani rusak.", "new": "Mobil Rani rusak."}
+{"id": "possession-and-nya.2", "field": "exEn", "old": "Rani's bicycle is broken.", "new": "Rani's car is broken."}
+{"id": "possession-and-nya.2", "field": "blank", "old": "Sepeda Rani", "new": "Mobil Rani"}
+{"id": "possession-and-nya.6", "field": "fr", "old": "Bu, ini payung Ibu?", "new": "Bu, ini tas Ibu?"}
+{"id": "possession-and-nya.6", "field": "en", "old": "Ma'am, is this your umbrella?", "new": "Ma'am, is this your bag?"}
+{"id": "possession-and-nya.6", "field": "ex", "old": "Bu, ini payung Ibu?", "new": "Bu, ini tas Ibu?"}
+{"id": "possession-and-nya.6", "field": "exEn", "old": "Ma'am, is this your umbrella?", "new": "Ma'am, is this your bag?"}
+{"id": "possession-and-nya.6", "field": "blank", "old": "payung Ibu", "new": "tas Ibu"}
+{"id": "modal-words-mau-bisa-harus.6", "field": "fr", "old": "Saya ingin belajar memasak.", "new": "Saya ingin belajar berenang."}
+{"id": "modal-words-mau-bisa-harus.6", "field": "en", "old": "I would like to learn to cook.", "new": "I would like to learn to swim."}
+{"id": "modal-words-mau-bisa-harus.6", "field": "ex", "old": "Saya ingin belajar memasak.", "new": "Saya ingin belajar berenang."}
+{"id": "modal-words-mau-bisa-harus.6", "field": "exEn", "old": "I would like to learn to cook.", "new": "I would like to learn to swim."}
+{"id": "modal-words-mau-bisa-harus.7", "field": "fr", "old": "Busnya mau berangkat.", "new": "Keretanya mau berangkat."}
+{"id": "modal-words-mau-bisa-harus.7", "field": "en", "old": "The bus is about to leave.", "new": "The train is about to leave."}
+{"id": "modal-words-mau-bisa-harus.7", "field": "ex", "old": "Busnya mau berangkat.", "new": "Keretanya mau berangkat."}
+{"id": "modal-words-mau-bisa-harus.7", "field": "exEn", "old": "The bus is about to leave.", "new": "The train is about to leave."}
+{"id": "modal-words-mau-bisa-harus.p3", "field": "fr", "old": "Busnya mau berangkat.", "new": "Keretanya mau berangkat."}
+{"id": "modal-words-mau-bisa-harus.p3", "field": "en", "old": "The bus is about to leave.", "new": "The train is about to leave."}
+{"id": "modal-words-mau-bisa-harus.p3", "field": "ask", "old": "What does this Indonesian sentence mean? “Busnya mau berangkat.”", "new": "What does this Indonesian sentence mean? “Keretanya mau berangkat.”"}
+{"id": "modal-words-mau-bisa-harus.p3", "field": "ex", "old": "Busnya mau berangkat.", "new": "Keretanya mau berangkat."}
+{"id": "modal-words-mau-bisa-harus.p3", "field": "exEn", "old": "The bus is about to leave.", "new": "The train is about to leave."}
+{"id": "modal-words-mau-bisa-harus.p3", "field": "options", "old": "The bus has already arrived.", "new": "The train has already arrived."}
+{"id": "modal-words-mau-bisa-harus.p3", "field": "options", "old": "The bus has room for us.", "new": "The train has room for us."}
+{"id": "modal-words-mau-bisa-harus.p3", "field": "options", "old": "The bus never leaves.", "new": "The train never leaves."}
+{"id": "imperatives-and-ayo.7", "field": "fr", "old": "Mari kita mulai rapat ini.", "new": "Mari kita mulai acara ini."}
+{"id": "imperatives-and-ayo.7", "field": "en", "old": "Let us begin this meeting.", "new": "Let us begin this event."}
+{"id": "imperatives-and-ayo.7", "field": "ex", "old": "Mari kita mulai rapat ini.", "new": "Mari kita mulai acara ini."}
+{"id": "imperatives-and-ayo.7", "field": "exEn", "old": "Let us begin this meeting.", "new": "Let us begin this event."}
+{"id": "imperatives-and-ayo.9", "field": "fr", "old": "Jangan lupa bawa payung.", "new": "Jangan lupa bawa tas."}
+{"id": "imperatives-and-ayo.9", "field": "en", "old": "Don't forget to take an umbrella.", "new": "Don't forget to take a bag."}
+{"id": "imperatives-and-ayo.9", "field": "ex", "old": "Jangan lupa bawa payung.", "new": "Jangan lupa bawa tas."}
+{"id": "imperatives-and-ayo.9", "field": "exEn", "old": "Don't forget to take an umbrella.", "new": "Don't forget to take a bag."}
+{"id": "basic-prepositions-di-ke-dari", "field": "teaching.examples.2.fr", "old": "Besok kami naik bus ke kota.", "new": "Besok kami naik mobil ke kota."}
+{"id": "basic-prepositions-di-ke-dari", "field": "teaching.examples.2.en", "old": "Tomorrow we'll take the bus to town.", "new": "Tomorrow we'll take the car to town."}
+{"id": "basic-prepositions-di-ke-dari.2", "field": "fr", "old": "Besok kami naik bus ke kota.", "new": "Besok kami naik mobil ke kota."}
+{"id": "basic-prepositions-di-ke-dari.2", "field": "en", "old": "Tomorrow we'll take the bus to town.", "new": "Tomorrow we'll take the car to town."}
+{"id": "basic-prepositions-di-ke-dari.2", "field": "ex", "old": "Besok kami naik bus ke kota.", "new": "Besok kami naik mobil ke kota."}
+{"id": "basic-prepositions-di-ke-dari.2", "field": "exEn", "old": "Tomorrow we'll take the bus to town.", "new": "Tomorrow we'll take the car to town."}
+{"id": "basic-prepositions-di-ke-dari.8", "field": "fr", "old": "Kami jalan kaki ke pasar pagi ini.", "new": "Kami jalan kaki ke toko pagi ini."}
+{"id": "basic-prepositions-di-ke-dari.8", "field": "en", "old": "We're walking to the market this morning.", "new": "We're walking to the shop this morning."}
+{"id": "basic-prepositions-di-ke-dari.8", "field": "ex", "old": "Kami jalan kaki ke pasar pagi ini.", "new": "Kami jalan kaki ke toko pagi ini."}
+{"id": "basic-prepositions-di-ke-dari.8", "field": "exEn", "old": "We're walking to the market this morning.", "new": "We're walking to the shop this morning."}
+{"id": "basic-prepositions-di-ke-dari.p2", "field": "fr", "old": "Besok kami naik bus ___ kota.", "new": "Besok kami naik mobil ___ kota."}
+{"id": "basic-prepositions-di-ke-dari.p2", "field": "ask", "old": "Complete the Indonesian for “Tomorrow we'll take the bus to town.”: Besok kami naik bus ___ kota.", "new": "Complete the Indonesian for “Tomorrow we'll take the car to town.”: Besok kami naik mobil ___ kota."}
+{"id": "basic-prepositions-di-ke-dari.p2", "field": "ex", "old": "Besok kami naik bus ke kota.", "new": "Besok kami naik mobil ke kota."}
+{"id": "basic-prepositions-di-ke-dari.p2", "field": "exEn", "old": "Tomorrow we'll take the bus to town.", "new": "Tomorrow we'll take the car to town."}
+{"id": "verbs-as-whole-words", "field": "teaching.contrast.1.fr", "old": "Ayah menulis alamat kami.", "new": "Ayah menulis nama kami."}
+{"id": "verbs-as-whole-words", "field": "teaching.contrast.1.en", "old": "Dad writes our address.", "new": "Dad writes our name."}
+{"id": "verbs-as-whole-words.3", "field": "fr", "old": "Ayah menulis alamat kami.", "new": "Ayah menulis nama kami."}
+{"id": "verbs-as-whole-words.3", "field": "en", "old": "Dad writes our address.", "new": "Dad writes our name."}
+{"id": "verbs-as-whole-words.3", "field": "ex", "old": "Ayah menulis alamat kami.", "new": "Ayah menulis nama kami."}
+{"id": "verbs-as-whole-words.3", "field": "exEn", "old": "Dad writes our address.", "new": "Dad writes our name."}
+{"id": "verbs-as-whole-words.7", "field": "fr", "old": "Ibu memasak sayur di rumah.", "new": "Ibu memasak ikan di rumah."}
+{"id": "verbs-as-whole-words.7", "field": "en", "old": "Mum cooks vegetables at home.", "new": "Mum cooks fish at home."}
+{"id": "verbs-as-whole-words.7", "field": "ex", "old": "Ibu memasak sayur di rumah.", "new": "Ibu memasak ikan di rumah."}
+{"id": "verbs-as-whole-words.7", "field": "exEn", "old": "Mum cooks vegetables at home.", "new": "Mum cooks fish at home."}
+{"id": "adjective-predicates", "field": "teaching.contrast.1.fr", "old": "Baju itu mahal sekali.", "new": "Baju itu bagus sekali."}
+{"id": "adjective-predicates", "field": "teaching.contrast.1.en", "old": "That shirt is very expensive.", "new": "That shirt is very nice."}
+{"id": "adjective-predicates", "field": "teaching.contrast.1.note", "old": "Sekali follows mahal.", "new": "Sekali follows bagus."}
+{"id": "adjective-predicates.3", "field": "fr", "old": "Baju itu mahal sekali.", "new": "Baju itu bagus sekali."}
+{"id": "adjective-predicates.3", "field": "en", "old": "That shirt is very expensive.", "new": "That shirt is very nice."}
+{"id": "adjective-predicates.3", "field": "note", "old": "Sekali follows mahal.", "new": "Sekali follows bagus."}
+{"id": "adjective-predicates.3", "field": "ex", "old": "Baju itu mahal sekali.", "new": "Baju itu bagus sekali."}
+{"id": "adjective-predicates.3", "field": "exEn", "old": "That shirt is very expensive.", "new": "That shirt is very nice."}
+{"id": "adjective-predicates.7", "field": "fr", "old": "Kedua pintu itu lebar.", "new": "Kedua pintu itu besar."}
+{"id": "adjective-predicates.7", "field": "en", "old": "Both doors are wide.", "new": "Both doors are big."}
+{"id": "adjective-predicates.7", "field": "ex", "old": "Kedua pintu itu lebar.", "new": "Kedua pintu itu besar."}
+{"id": "adjective-predicates.7", "field": "exEn", "old": "Both doors are wide.", "new": "Both doors are big."}
+{"id": "adjective-predicates.7", "field": "blank", "old": "lebar", "new": "besar"}
+{"id": "adjective-predicates.8", "field": "fr", "old": "Tas kecil ini ringan.", "new": "Tas kecil ini baru."}
+{"id": "adjective-predicates.8", "field": "en", "old": "This small bag is light.", "new": "This small bag is new."}
+{"id": "adjective-predicates.8", "field": "note", "old": "Ringan is the description.", "new": "Baru is the description."}
+{"id": "adjective-predicates.8", "field": "ex", "old": "Tas kecil ini ringan.", "new": "Tas kecil ini baru."}
+{"id": "adjective-predicates.8", "field": "exEn", "old": "This small bag is light.", "new": "This small bag is new."}
+{"id": "adjective-predicates.8", "field": "blank", "old": "ringan", "new": "baru"}
+{"id": "yang-the-one.5", "field": "fr", "old": "Kami beli yang murah.", "new": "Kami beli yang baru."}
+{"id": "yang-the-one.5", "field": "en", "old": "We buy the inexpensive one.", "new": "We buy the new one."}
+{"id": "yang-the-one.5", "field": "note", "old": "Murah describes the chosen item.", "new": "Baru describes the chosen item."}
+{"id": "yang-the-one.5", "field": "ex", "old": "Kami beli yang murah.", "new": "Kami beli yang baru."}
+{"id": "yang-the-one.5", "field": "exEn", "old": "We buy the inexpensive one.", "new": "We buy the new one."}
+{"id": "yang-the-one.5", "field": "blank", "old": "yang murah", "new": "yang baru"}
+{"id": "yang-the-one.8", "field": "fr", "old": "Pak, yang pedas yang mana?", "new": "Pak, yang besar yang mana?"}
+{"id": "yang-the-one.8", "field": "en", "old": "Sir, which one is spicy?", "new": "Sir, which one is big?"}
+{"id": "yang-the-one.8", "field": "ex", "old": "Pak, yang pedas yang mana?", "new": "Pak, yang besar yang mana?"}
+{"id": "yang-the-one.8", "field": "exEn", "old": "Sir, which one is spicy?", "new": "Sir, which one is big?"}
+{"id": "yang-the-one.8", "field": "blank", "old": "yang pedas", "new": "yang besar"}
+{"id": "yang-the-one.p3", "field": "en", "old": "Yang murah, ya.", "new": "Yang baru, ya."}
+{"id": "yang-the-one.p3", "field": "ask", "old": "You have already named the shoes. How do you select the cheap ones?", "new": "You have already named the shoes. How do you select the new ones?"}
+{"id": "yang-the-one.p3", "field": "ex", "old": "Saya pilih yang murah.", "new": "Saya pilih yang baru."}
+{"id": "yang-the-one.p3", "field": "exEn", "old": "I choose the cheap ones.", "new": "I choose the new ones."}
+{"id": "yang-the-one.p3", "field": "options", "old": "Harganya murah.", "new": "Sepatunya baru."}
+{"id": "yang-the-one.p3", "field": "options", "old": "Yang murah berapa?", "new": "Yang baru berapa?"}
+{"id": "yang-the-one.p3", "field": "options", "old": "Sepatunya mahal.", "new": "Sepatunya besar."}
+{"id": "everyday-vocab.7", "field": "fr", "old": "Ada surat untuk Bapak.", "new": "Ada surat untuk Ibu."}
+{"id": "everyday-vocab.7", "field": "en", "old": "There's a letter for you, sir.", "new": "There's a letter for you, ma'am."}
+{"id": "everyday-vocab.7", "field": "ex", "old": "Ada surat untuk Bapak.", "new": "Ada surat untuk Ibu."}
+{"id": "everyday-vocab.7", "field": "exEn", "old": "There's a letter for you, sir.", "new": "There's a letter for you, ma'am."}
+{"id": "numbers-time", "field": "teaching.examples.1.fr", "old": "Rotinya seribu rupiah.", "new": "Kuenya seribu rupiah."}
+{"id": "numbers-time", "field": "teaching.examples.1.en", "old": "The bread costs one thousand rupiah.", "new": "The cake costs one thousand rupiah."}
+{"id": "numbers-time", "field": "teaching.examples.2.fr", "old": "Totalnya dua belas ribu rupiah.", "new": "Harganya dua belas ribu rupiah."}
+{"id": "numbers-time", "field": "teaching.examples.2.en", "old": "The total is twelve thousand rupiah.", "new": "The price is twelve thousand rupiah."}
+{"id": "numbers-time.1", "field": "fr", "old": "Rotinya seribu rupiah.", "new": "Kuenya seribu rupiah."}
+{"id": "numbers-time.1", "field": "en", "old": "The bread costs one thousand rupiah.", "new": "The cake costs one thousand rupiah."}
+{"id": "numbers-time.1", "field": "ex", "old": "Rotinya seribu rupiah.", "new": "Kuenya seribu rupiah."}
+{"id": "numbers-time.1", "field": "exEn", "old": "The bread costs one thousand rupiah.", "new": "The cake costs one thousand rupiah."}
+{"id": "numbers-time.2", "field": "fr", "old": "Totalnya dua belas ribu rupiah.", "new": "Harganya dua belas ribu rupiah."}
+{"id": "numbers-time.2", "field": "en", "old": "The total is twelve thousand rupiah.", "new": "The price is twelve thousand rupiah."}
+{"id": "numbers-time.2", "field": "ex", "old": "Totalnya dua belas ribu rupiah.", "new": "Harganya dua belas ribu rupiah."}
+{"id": "numbers-time.2", "field": "exEn", "old": "The total is twelve thousand rupiah.", "new": "The price is twelve thousand rupiah."}
+{"id": "numbers-time.5", "field": "fr", "old": "Harga sepeda itu satu juta rupiah.", "new": "Harga tas itu satu juta rupiah."}
+{"id": "numbers-time.5", "field": "en", "old": "That bicycle costs one million rupiah.", "new": "That bag costs one million rupiah."}
+{"id": "numbers-time.5", "field": "ex", "old": "Harga sepeda itu satu juta rupiah.", "new": "Harga tas itu satu juta rupiah."}
+{"id": "numbers-time.5", "field": "exEn", "old": "That bicycle costs one million rupiah.", "new": "That bag costs one million rupiah."}
+{"id": "numbers-time.8", "field": "fr", "old": "Di label tertulis Rp15.000.", "new": "Di sini tertulis Rp15.000."}
+{"id": "numbers-time.8", "field": "en", "old": "The label says fifteen thousand rupiah.", "new": "It says fifteen thousand rupiah here."}
+{"id": "numbers-time.8", "field": "ex", "old": "Di label tertulis Rp15.000.", "new": "Di sini tertulis Rp15.000."}
+{"id": "numbers-time.8", "field": "exEn", "old": "The label says fifteen thousand rupiah.", "new": "It says fifteen thousand rupiah here."}
+{"id": "food-drink-vocab", "field": "teaching.examples.2.fr", "old": "Ibu membeli beras di pasar.", "new": "Ibu membeli beras di toko."}
+{"id": "food-drink-vocab", "field": "teaching.examples.2.en", "old": "Mum buys uncooked rice at the market.", "new": "Mum buys uncooked rice at the shop."}
+{"id": "food-drink-vocab.2", "field": "fr", "old": "Ibu membeli beras di pasar.", "new": "Ibu membeli beras di toko."}
+{"id": "food-drink-vocab.2", "field": "en", "old": "Mum buys uncooked rice at the market.", "new": "Mum buys uncooked rice at the shop."}
+{"id": "food-drink-vocab.2", "field": "ex", "old": "Ibu membeli beras di pasar.", "new": "Ibu membeli beras di toko."}
+{"id": "food-drink-vocab.2", "field": "exEn", "old": "Mum buys uncooked rice at the market.", "new": "Mum buys uncooked rice at the shop."}
+{"id": "food-drink-vocab.8", "field": "fr", "old": "Es jeruknya tanpa gula, ya.", "new": "Es tehnya tanpa gula, ya."}
+{"id": "food-drink-vocab.8", "field": "en", "old": "No sugar in the iced orange drink, please.", "new": "No sugar in the iced tea, please."}
+{"id": "food-drink-vocab.8", "field": "ex", "old": "Es jeruknya tanpa gula, ya.", "new": "Es tehnya tanpa gula, ya."}
+{"id": "food-drink-vocab.8", "field": "exEn", "old": "No sugar in the iced orange drink, please.", "new": "No sugar in the iced tea, please."}
+{"id": "food-drink-vocab.10", "field": "fr", "old": "Saya beli dua telur untuk sarapan.", "new": "Saya beli dua telur untuk Ibu."}
+{"id": "food-drink-vocab.10", "field": "en", "old": "I'm buying two eggs for breakfast.", "new": "I'm buying two eggs for Mum."}
+{"id": "food-drink-vocab.10", "field": "ex", "old": "Saya beli dua telur untuk sarapan.", "new": "Saya beli dua telur untuk Ibu."}
+{"id": "food-drink-vocab.10", "field": "exEn", "old": "I'm buying two eggs for breakfast.", "new": "I'm buying two eggs for Mum."}
+{"id": "food-drink-vocab.p2", "field": "fr", "old": "Es jeruknya ___, ya.", "new": "Es tehnya ___, ya."}
+{"id": "food-drink-vocab.p2", "field": "ask", "old": "Complete the Indonesian for “No sugar in the iced orange drink, please.”: Es jeruknya ___, ya.", "new": "Complete the Indonesian for “No sugar in the iced tea, please.”: Es tehnya ___, ya."}
+{"id": "food-drink-vocab.p2", "field": "ex", "old": "Es jeruknya tanpa gula, ya.", "new": "Es tehnya tanpa gula, ya."}
+{"id": "food-drink-vocab.p2", "field": "exEn", "old": "No sugar in the iced orange drink, please.", "new": "No sugar in the iced tea, please."}
+{"id": "home-vocab.8", "field": "fr", "old": "Saya menaruh baju di lemari.", "new": "Saya menyimpan baju di lemari."}
+{"id": "home-vocab.8", "field": "en", "old": "I put clothes in the wardrobe.", "new": "I keep clothes in the wardrobe."}
+{"id": "home-vocab.8", "field": "ex", "old": "Saya menaruh baju di lemari.", "new": "Saya menyimpan baju di lemari."}
+{"id": "home-vocab.8", "field": "exEn", "old": "I put clothes in the wardrobe.", "new": "I keep clothes in the wardrobe."}
+{"id": "home-vocab.10", "field": "fr", "old": "Jendela kamar menghadap taman.", "new": "Jendela kamar itu besar."}
+{"id": "home-vocab.10", "field": "en", "old": "The bedroom window faces the garden.", "new": "The bedroom window is big."}
+{"id": "home-vocab.10", "field": "ex", "old": "Jendela kamar menghadap taman.", "new": "Jendela kamar itu besar."}
+{"id": "home-vocab.10", "field": "exEn", "old": "The bedroom window faces the garden.", "new": "The bedroom window is big."}
+{"id": "colors-vocab", "field": "teaching.examples.2.fr", "old": "Sepatu hitam saya basah.", "new": "Sepatu hitam saya baru."}
+{"id": "colors-vocab", "field": "teaching.examples.2.en", "old": "My black shoes are wet.", "new": "My black shoes are new."}
+{"id": "colors-vocab.2", "field": "fr", "old": "Sepatu hitam saya basah.", "new": "Sepatu hitam saya baru."}
+{"id": "colors-vocab.2", "field": "en", "old": "My black shoes are wet.", "new": "My black shoes are new."}
+{"id": "colors-vocab.2", "field": "ex", "old": "Sepatu hitam saya basah.", "new": "Sepatu hitam saya baru."}
+{"id": "colors-vocab.2", "field": "exEn", "old": "My black shoes are wet.", "new": "My black shoes are new."}
+{"id": "colors-vocab.6", "field": "fr", "old": "Mana payung kuning saya?", "new": "Mana tas kuning saya?"}
+{"id": "colors-vocab.6", "field": "en", "old": "Where is my yellow umbrella?", "new": "Where is my yellow bag?"}
+{"id": "colors-vocab.6", "field": "ex", "old": "Mana payung kuning saya?", "new": "Mana tas kuning saya?"}
+{"id": "colors-vocab.6", "field": "exEn", "old": "Where is my yellow umbrella?", "new": "Where is my yellow bag?"}
+{"id": "colors-vocab.7", "field": "fr", "old": "Dia memakai jaket cokelat.", "new": "Dia memakai baju cokelat."}
+{"id": "colors-vocab.7", "field": "en", "old": "She is wearing a brown jacket.", "new": "She is wearing a brown shirt."}
+{"id": "colors-vocab.7", "field": "ex", "old": "Dia memakai jaket cokelat.", "new": "Dia memakai baju cokelat."}
+{"id": "colors-vocab.7", "field": "exEn", "old": "She is wearing a brown jacket.", "new": "She is wearing a brown shirt."}
+{"id": "colors-vocab.8", "field": "fr", "old": "Topi abu-abu ini kecil.", "new": "Sepatu abu-abu ini kecil."}
+{"id": "colors-vocab.8", "field": "en", "old": "This grey cap is small.", "new": "These grey shoes are small."}
+{"id": "colors-vocab.8", "field": "ex", "old": "Topi abu-abu ini kecil.", "new": "Sepatu abu-abu ini kecil."}
+{"id": "colors-vocab.8", "field": "exEn", "old": "This grey cap is small.", "new": "These grey shoes are small."}
+{"id": "colors-vocab.10", "field": "fr", "old": "Pita merah muda itu untuk adik.", "new": "Tas merah muda itu untuk adik."}
+{"id": "colors-vocab.10", "field": "en", "old": "That pink ribbon is for my younger sibling.", "new": "That pink bag is for my younger sibling."}
+{"id": "colors-vocab.10", "field": "ex", "old": "Pita merah muda itu untuk adik.", "new": "Tas merah muda itu untuk adik."}
+{"id": "colors-vocab.10", "field": "exEn", "old": "That pink ribbon is for my younger sibling.", "new": "That pink bag is for my younger sibling."}
+{"id": "colors-vocab.p3", "field": "fr", "old": "Topi abu-abu ini kecil.", "new": "Sepatu abu-abu ini kecil."}
+{"id": "colors-vocab.p3", "field": "en", "old": "This grey cap is small.", "new": "These grey shoes are small."}
+{"id": "colors-vocab.p3", "field": "ask", "old": "What does this Indonesian sentence mean? “Topi abu-abu ini kecil.”", "new": "What does this Indonesian sentence mean? “Sepatu abu-abu ini kecil.”"}
+{"id": "colors-vocab.p3", "field": "ex", "old": "Topi abu-abu ini kecil.", "new": "Sepatu abu-abu ini kecil."}
+{"id": "colors-vocab.p3", "field": "exEn", "old": "This grey cap is small.", "new": "These grey shoes are small."}
+{"id": "body-vocab", "field": "teaching.examples.2.fr", "old": "Cuci tangan sebelum makan.", "new": "Makan pakai tangan kanan."}
+{"id": "body-vocab", "field": "teaching.examples.2.en", "old": "Wash your hands before eating.", "new": "Eat with your right hand."}
+{"id": "body-vocab", "field": "teaching.examples.2.note", "old": "Tangan refers to the hands here.", "new": "Tangan refers to the hand here."}
+{"id": "body-vocab.2", "field": "fr", "old": "Cuci tangan sebelum makan.", "new": "Makan pakai tangan kanan."}
+{"id": "body-vocab.2", "field": "en", "old": "Wash your hands before eating.", "new": "Eat with your right hand."}
+{"id": "body-vocab.2", "field": "note", "old": "Tangan refers to the hands here.", "new": "Tangan refers to the hand here."}
+{"id": "body-vocab.2", "field": "ex", "old": "Cuci tangan sebelum makan.", "new": "Makan pakai tangan kanan."}
+{"id": "body-vocab.2", "field": "exEn", "old": "Wash your hands before eating.", "new": "Eat with your right hand."}
+{"id": "body-vocab.7", "field": "fr", "old": "Saya sikat gigi sebelum tidur.", "new": "Saya sakit gigi sejak pagi."}
+{"id": "body-vocab.7", "field": "en", "old": "I brush my teeth before bed.", "new": "I've had a toothache since morning."}
+{"id": "body-vocab.7", "field": "note", "old": "Gigi means “teeth” here.", "new": "Gigi means “tooth” here."}
+{"id": "body-vocab.7", "field": "ex", "old": "Saya sikat gigi sebelum tidur.", "new": "Saya sakit gigi sejak pagi."}
+{"id": "body-vocab.7", "field": "exEn", "old": "I brush my teeth before bed.", "new": "I've had a toothache since morning."}
+{"id": "body-vocab.8", "field": "fr", "old": "Perut saya sudah kenyang.", "new": "Perut saya sakit."}
+{"id": "body-vocab.8", "field": "en", "old": "My stomach is full already.", "new": "My stomach hurts."}
+{"id": "body-vocab.8", "field": "ex", "old": "Perut saya sudah kenyang.", "new": "Perut saya sakit."}
+{"id": "body-vocab.8", "field": "exEn", "old": "My stomach is full already.", "new": "My stomach hurts."}
+{"id": "body-vocab.p1", "field": "fr", "old": "Cuci ___ sebelum makan.", "new": "Makan pakai ___ kanan."}
+{"id": "body-vocab.p1", "field": "ask", "old": "Complete the Indonesian for “Wash your hands before eating.”: Cuci ___ sebelum makan.", "new": "Complete the Indonesian for “Eat with your right hand.”: Makan pakai ___ kanan."}
+{"id": "body-vocab.p1", "field": "ex", "old": "Cuci tangan sebelum makan.", "new": "Makan pakai tangan kanan."}
+{"id": "body-vocab.p1", "field": "exEn", "old": "Wash your hands before eating.", "new": "Eat with your right hand."}
+{"id": "body-vocab.p3", "field": "fr", "old": "Saya sikat gigi sebelum tidur.", "new": "Saya sakit gigi sejak pagi."}
+{"id": "body-vocab.p3", "field": "en", "old": "I brush my teeth before bed.", "new": "I've had a toothache since morning."}
+{"id": "body-vocab.p3", "field": "ask", "old": "What does this Indonesian sentence mean? “Saya sikat gigi sebelum tidur.”", "new": "What does this Indonesian sentence mean? “Saya sakit gigi sejak pagi.”"}
+{"id": "body-vocab.p3", "field": "ex", "old": "Saya sikat gigi sebelum tidur.", "new": "Saya sakit gigi sejak pagi."}
+{"id": "body-vocab.p3", "field": "exEn", "old": "I brush my teeth before bed.", "new": "I've had a toothache since morning."}
+{"id": "body-vocab.p3", "field": "options", "old": "I comb my hair before sleeping.", "new": "I have had a headache since evening."}
+{"id": "weather-vocab", "field": "teaching.examples.2.fr", "old": "Di sini sering hujan sore-sore.", "new": "Di sini sering hujan pada malam hari."}
+{"id": "weather-vocab", "field": "teaching.examples.2.en", "old": "It often rains here in the late afternoon.", "new": "It often rains here at night."}
+{"id": "weather-vocab.2", "field": "fr", "old": "Di sini sering hujan sore-sore.", "new": "Di sini sering hujan pada malam hari."}
+{"id": "weather-vocab.2", "field": "en", "old": "It often rains here in the late afternoon.", "new": "It often rains here at night."}
+{"id": "weather-vocab.2", "field": "ex", "old": "Di sini sering hujan sore-sore.", "new": "Di sini sering hujan pada malam hari."}
+{"id": "weather-vocab.2", "field": "exEn", "old": "It often rains here in the late afternoon.", "new": "It often rains here at night."}
+{"id": "weather-vocab.7", "field": "fr", "old": "Kami membawa payung saat musim hujan.", "new": "Kami tinggal di rumah saat musim hujan."}
+{"id": "weather-vocab.7", "field": "en", "old": "We carry umbrellas during the rainy season.", "new": "We stay at home during the rainy season."}
+{"id": "weather-vocab.7", "field": "ex", "old": "Kami membawa payung saat musim hujan.", "new": "Kami tinggal di rumah saat musim hujan."}
+{"id": "weather-vocab.7", "field": "exEn", "old": "We carry umbrellas during the rainy season.", "new": "We stay at home during the rainy season."}
+{"id": "weather-vocab.p2", "field": "fr", "old": "Kami membawa payung saat musim hujan.", "new": "Kami tinggal di rumah saat musim hujan."}
+{"id": "weather-vocab.p2", "field": "en", "old": "We carry umbrellas during the rainy season.", "new": "We stay at home during the rainy season."}
+{"id": "weather-vocab.p2", "field": "ask", "old": "What does this Indonesian sentence mean? “Kami membawa payung saat musim hujan.”", "new": "What does this Indonesian sentence mean? “Kami tinggal di rumah saat musim hujan.”"}
+{"id": "weather-vocab.p2", "field": "ex", "old": "Kami membawa payung saat musim hujan.", "new": "Kami tinggal di rumah saat musim hujan."}
+{"id": "weather-vocab.p2", "field": "exEn", "old": "We carry umbrellas during the rainy season.", "new": "We stay at home during the rainy season."}
+{"id": "weather-vocab.p2", "field": "options", "old": "We put our umbrellas away for the dry season.", "new": "We go to the beach in the dry season."}
+{"id": "weather-vocab.p2", "field": "options", "old": "We have no umbrellas at home.", "new": "We never stay at home."}
+{"id": "places-town-vocab.8", "field": "fr", "old": "Dia menuju gereja di ujung jalan.", "new": "Dia menuju gereja dekat rumah."}
+{"id": "places-town-vocab.8", "field": "en", "old": "She heads to the church at the end of the street.", "new": "She heads to the church near the house."}
+{"id": "places-town-vocab.8", "field": "ex", "old": "Dia menuju gereja di ujung jalan.", "new": "Dia menuju gereja dekat rumah."}
+{"id": "places-town-vocab.8", "field": "exEn", "old": "She heads to the church at the end of the street.", "new": "She heads to the church near the house."}
+{"id": "directions-vocab", "field": "teaching.contrast.1.fr", "old": "Jalan lurus sampai jembatan.", "new": "Jalan lurus sampai sekolah."}
+{"id": "directions-vocab", "field": "teaching.contrast.1.en", "old": "Go straight as far as the bridge.", "new": "Go straight as far as the school."}
+{"id": "directions-vocab.3", "field": "fr", "old": "Jalan lurus sampai jembatan.", "new": "Jalan lurus sampai sekolah."}
+{"id": "directions-vocab.3", "field": "en", "old": "Go straight as far as the bridge.", "new": "Go straight as far as the school."}
+{"id": "directions-vocab.3", "field": "ex", "old": "Jalan lurus sampai jembatan.", "new": "Jalan lurus sampai sekolah."}
+{"id": "directions-vocab.3", "field": "exEn", "old": "Go straight as far as the bridge.", "new": "Go straight as far as the school."}
+{"id": "directions-vocab.4", "field": "fr", "old": "Pasarnya dekat dari sini.", "new": "Tokonya dekat dari sini."}
+{"id": "directions-vocab.4", "field": "en", "old": "The market is near here.", "new": "The shop is near here."}
+{"id": "directions-vocab.4", "field": "ex", "old": "Pasarnya dekat dari sini.", "new": "Tokonya dekat dari sini."}
+{"id": "directions-vocab.4", "field": "exEn", "old": "The market is near here.", "new": "The shop is near here."}
+{"id": "directions-vocab.p3", "field": "fr", "old": "Jalan lurus sampai jembatan.", "new": "Jalan lurus sampai sekolah."}
+{"id": "directions-vocab.p3", "field": "en", "old": "Go straight as far as the bridge.", "new": "Go straight as far as the school."}
+{"id": "directions-vocab.p3", "field": "ask", "old": "What does this Indonesian sentence mean? “Jalan lurus sampai jembatan.”", "new": "What does this Indonesian sentence mean? “Jalan lurus sampai sekolah.”"}
+{"id": "directions-vocab.p3", "field": "ex", "old": "Jalan lurus sampai jembatan.", "new": "Jalan lurus sampai sekolah."}
+{"id": "directions-vocab.p3", "field": "exEn", "old": "Go straight as far as the bridge.", "new": "Go straight as far as the school."}
+{"id": "directions-vocab.p3", "field": "options", "old": "Turn around at the bridge.", "new": "Turn around at the school."}
+{"id": "directions-vocab.p3", "field": "options", "old": "Cross under the bridge.", "new": "Cross under the school."}
+{"id": "directions-vocab.p3", "field": "options", "old": "Take a left before the bridge.", "new": "Take a left before the school."}
+{"id": "jobs-vocab", "field": "teaching.examples.2.fr", "old": "Paman saya sopir bus.", "new": "Paman saya sopir mobil."}
+{"id": "jobs-vocab", "field": "teaching.examples.2.en", "old": "My uncle is a bus driver.", "new": "My uncle is a car driver."}
+{"id": "jobs-vocab.2", "field": "fr", "old": "Paman saya sopir bus.", "new": "Paman saya sopir mobil."}
+{"id": "jobs-vocab.2", "field": "en", "old": "My uncle is a bus driver.", "new": "My uncle is a car driver."}
+{"id": "jobs-vocab.2", "field": "ex", "old": "Paman saya sopir bus.", "new": "Paman saya sopir mobil."}
+{"id": "jobs-vocab.2", "field": "exEn", "old": "My uncle is a bus driver.", "new": "My uncle is a car driver."}
+{"id": "jobs-vocab.5", "field": "fr", "old": "Petani menanam padi di sana.", "new": "Petani bekerja di sana."}
+{"id": "jobs-vocab.5", "field": "en", "old": "Farmers grow rice there.", "new": "Farmers work there."}
+{"id": "jobs-vocab.5", "field": "ex", "old": "Petani menanam padi di sana.", "new": "Petani bekerja di sana."}
+{"id": "jobs-vocab.5", "field": "exEn", "old": "Farmers grow rice there.", "new": "Farmers work there."}
+{"id": "jobs-vocab.6", "field": "fr", "old": "Penjual roti itu tetangga kami.", "new": "Penjual kue itu teman kami."}
+{"id": "jobs-vocab.6", "field": "en", "old": "That bread seller is our neighbour.", "new": "That cake seller is our friend."}
+{"id": "jobs-vocab.6", "field": "ex", "old": "Penjual roti itu tetangga kami.", "new": "Penjual kue itu teman kami."}
+{"id": "jobs-vocab.6", "field": "exEn", "old": "That bread seller is our neighbour.", "new": "That cake seller is our friend."}
+{"id": "jobs-vocab.8", "field": "fr", "old": "Koki itu memasak sup.", "new": "Koki itu bekerja di sini."}
+{"id": "jobs-vocab.8", "field": "en", "old": "That cook makes soup.", "new": "That cook works here."}
+{"id": "jobs-vocab.8", "field": "ex", "old": "Koki itu memasak sup.", "new": "Koki itu bekerja di sini."}
+{"id": "jobs-vocab.8", "field": "exEn", "old": "That cook makes soup.", "new": "That cook works here."}
+{"id": "jobs-vocab.p3", "field": "fr", "old": "Petani menanam padi di sana.", "new": "Petani bekerja di sana."}
+{"id": "jobs-vocab.p3", "field": "en", "old": "Farmers grow rice there.", "new": "Farmers work there."}
+{"id": "jobs-vocab.p3", "field": "ask", "old": "What does this Indonesian sentence mean? “Petani menanam padi di sana.”", "new": "What does this Indonesian sentence mean? “Petani bekerja di sana.”"}
+{"id": "jobs-vocab.p3", "field": "ex", "old": "Petani menanam padi di sana.", "new": "Petani bekerja di sana."}
+{"id": "jobs-vocab.p3", "field": "exEn", "old": "Farmers grow rice there.", "new": "Farmers work there."}
+{"id": "jobs-vocab.p3", "field": "options", "old": "The cooks buy rice there.", "new": "The cooks stay there."}
+{"id": "days-months-seasons", "field": "teaching.contrast.1.fr", "old": "Hari Minggu saya ke pasar.", "new": "Hari Minggu saya ke toko."}
+{"id": "days-months-seasons", "field": "teaching.contrast.1.en", "old": "On Sunday I go to the market.", "new": "On Sunday I go to the shop."}
+{"id": "days-months-seasons.3", "field": "fr", "old": "Hari Minggu saya ke pasar.", "new": "Hari Minggu saya ke toko."}
+{"id": "days-months-seasons.3", "field": "en", "old": "On Sunday I go to the market.", "new": "On Sunday I go to the shop."}
+{"id": "days-months-seasons.3", "field": "ex", "old": "Hari Minggu saya ke pasar.", "new": "Hari Minggu saya ke toko."}
+{"id": "days-months-seasons.3", "field": "exEn", "old": "On Sunday I go to the market.", "new": "On Sunday I go to the shop."}
+{"id": "days-months-seasons.5", "field": "fr", "old": "Rapatnya tanggal dua Mei.", "new": "Acaranya tanggal dua Mei."}
+{"id": "days-months-seasons.5", "field": "en", "old": "The meeting is on the second of May.", "new": "The event is on the second of May."}
+{"id": "days-months-seasons.5", "field": "ex", "old": "Rapatnya tanggal dua Mei.", "new": "Acaranya tanggal dua Mei."}
+{"id": "days-months-seasons.5", "field": "exEn", "old": "The meeting is on the second of May.", "new": "The event is on the second of May."}
+{"id": "days-months-seasons.10", "field": "fr", "old": "Waktu musim kemarau, jalan ini berdebu.", "new": "Waktu musim kemarau, jalan ini panas."}
+{"id": "days-months-seasons.10", "field": "en", "old": "During the dry season this road gets dusty.", "new": "During the dry season this road is hot."}
+{"id": "days-months-seasons.10", "field": "ex", "old": "Waktu musim kemarau, jalan ini berdebu.", "new": "Waktu musim kemarau, jalan ini panas."}
+{"id": "days-months-seasons.10", "field": "exEn", "old": "During the dry season this road gets dusty.", "new": "During the dry season this road is hot."}
+{"id": "common-adjectives", "field": "teaching.examples.1.fr", "old": "Tas belanja saya besar.", "new": "Tas saya besar."}
+{"id": "common-adjectives", "field": "teaching.examples.1.en", "old": "My shopping bag is big.", "new": "My bag is big."}
+{"id": "common-adjectives", "field": "teaching.contrast.1.fr", "old": "Tali merah ini panjang.", "new": "Baju merah ini panjang."}
+{"id": "common-adjectives", "field": "teaching.contrast.1.en", "old": "This red string is long.", "new": "This red shirt is long."}
+{"id": "common-adjectives.1", "field": "fr", "old": "Tas belanja saya besar.", "new": "Tas saya besar."}
+{"id": "common-adjectives.1", "field": "en", "old": "My shopping bag is big.", "new": "My bag is big."}
+{"id": "common-adjectives.1", "field": "ex", "old": "Tas belanja saya besar.", "new": "Tas saya besar."}
+{"id": "common-adjectives.1", "field": "exEn", "old": "My shopping bag is big.", "new": "My bag is big."}
+{"id": "common-adjectives.3", "field": "fr", "old": "Tali merah ini panjang.", "new": "Baju merah ini panjang."}
+{"id": "common-adjectives.3", "field": "en", "old": "This red string is long.", "new": "This red shirt is long."}
+{"id": "common-adjectives.3", "field": "ex", "old": "Tali merah ini panjang.", "new": "Baju merah ini panjang."}
+{"id": "common-adjectives.3", "field": "exEn", "old": "This red string is long.", "new": "This red shirt is long."}
+{"id": "common-adjectives.5", "field": "fr", "old": "Bus pagi lebih cepat.", "new": "Kereta pagi lebih cepat."}
+{"id": "common-adjectives.5", "field": "en", "old": "The morning bus is faster.", "new": "The morning train is faster."}
+{"id": "common-adjectives.5", "field": "ex", "old": "Bus pagi lebih cepat.", "new": "Kereta pagi lebih cepat."}
+{"id": "common-adjectives.5", "field": "exEn", "old": "The morning bus is faster.", "new": "The morning train is faster."}
+{"id": "common-adjectives.6", "field": "fr", "old": "Koneksi di kamar ini lambat.", "new": "Mobil itu lambat."}
+{"id": "common-adjectives.6", "field": "en", "old": "The connection in this room is slow.", "new": "That car is slow."}
+{"id": "common-adjectives.6", "field": "ex", "old": "Koneksi di kamar ini lambat.", "new": "Mobil itu lambat."}
+{"id": "common-adjectives.6", "field": "exEn", "old": "The connection in this room is slow.", "new": "That car is slow."}
+{"id": "common-adjectives.p1", "field": "fr", "old": "Tali merah ini ___.", "new": "Baju merah ini ___."}
+{"id": "common-adjectives.p1", "field": "ask", "old": "Complete the Indonesian for “This red string is long.”: Tali merah ini ___.", "new": "Complete the Indonesian for “This red shirt is long.”: Baju merah ini ___."}
+{"id": "common-adjectives.p1", "field": "ex", "old": "Tali merah ini panjang.", "new": "Baju merah ini panjang."}
+{"id": "common-adjectives.p1", "field": "exEn", "old": "This red string is long.", "new": "This red shirt is long."}
+{"id": "common-adjectives.p2", "field": "fr", "old": "Koneksi di kamar ini lambat.", "new": "Mobil itu lambat."}
+{"id": "common-adjectives.p2", "field": "en", "old": "The connection in this room is slow.", "new": "That car is slow."}
+{"id": "common-adjectives.p2", "field": "ask", "old": "What does this Indonesian sentence mean? “Koneksi di kamar ini lambat.”", "new": "What does this Indonesian sentence mean? “Mobil itu lambat.”"}
+{"id": "common-adjectives.p2", "field": "ex", "old": "Koneksi di kamar ini lambat.", "new": "Mobil itu lambat."}
+{"id": "common-adjectives.p2", "field": "exEn", "old": "The connection in this room is slow.", "new": "That car is slow."}
+{"id": "common-adjectives.p2", "field": "options", "old": "The room's connection is fast.", "new": "That car is fast."}
+{"id": "common-adjectives.p2", "field": "options", "old": "The room is too cold.", "new": "That car is too old."}
+{"id": "common-adjectives.p2", "field": "options", "old": "There is no chair in this room.", "new": "There is no car here."}
+{"id": "common-verbs.4", "field": "fr", "old": "Dita melihat teman lama di pasar.", "new": "Dita melihat teman lama di sekolah."}
+{"id": "common-verbs.4", "field": "en", "old": "Dita sees an old friend at the market.", "new": "Dita sees an old friend at school."}
+{"id": "common-verbs.4", "field": "ex", "old": "Dita melihat teman lama di pasar.", "new": "Dita melihat teman lama di sekolah."}
+{"id": "common-verbs.4", "field": "exEn", "old": "Dita sees an old friend at the market.", "new": "Dita sees an old friend at school."}
+{"id": "common-verbs.7", "field": "fr", "old": "Saya pergi setelah sarapan.", "new": "Saya pergi setelah makan malam."}
+{"id": "common-verbs.7", "field": "en", "old": "I leave after breakfast.", "new": "I leave after dinner."}
+{"id": "common-verbs.7", "field": "ex", "old": "Saya pergi setelah sarapan.", "new": "Saya pergi setelah makan malam."}
+{"id": "common-verbs.7", "field": "exEn", "old": "I leave after breakfast.", "new": "I leave after dinner."}
+{"id": "common-verbs.10", "field": "fr", "old": "Kami menunggu bus yang berikutnya.", "new": "Kami menunggu kereta yang berikutnya."}
+{"id": "common-verbs.10", "field": "en", "old": "We wait for the next bus.", "new": "We wait for the next train."}
+{"id": "common-verbs.10", "field": "ex", "old": "Kami menunggu bus yang berikutnya.", "new": "Kami menunggu kereta yang berikutnya."}
+{"id": "common-verbs.10", "field": "exEn", "old": "We wait for the next bus.", "new": "We wait for the next train."}
+{"id": "common-verbs.p2", "field": "fr", "old": "Saya ___ setelah sarapan.", "new": "Saya ___ setelah makan malam."}
+{"id": "common-verbs.p2", "field": "ask", "old": "Complete the Indonesian for “I leave after breakfast.”: Saya ___ setelah sarapan.", "new": "Complete the Indonesian for “I leave after dinner.”: Saya ___ setelah makan malam."}
+{"id": "common-verbs.p2", "field": "ex", "old": "Saya pergi setelah sarapan.", "new": "Saya pergi setelah makan malam."}
+{"id": "common-verbs.p2", "field": "exEn", "old": "I leave after breakfast.", "new": "I leave after dinner."}
+{"id": "full-final-a", "field": "teaching.examples.2.fr", "old": "Siapa yang punya sepeda ini?", "new": "Siapa yang punya mobil ini?"}
+{"id": "full-final-a", "field": "teaching.examples.2.en", "old": "Who owns this bicycle?", "new": "Who owns this car?"}
+{"id": "full-final-a.2", "field": "fr", "old": "Siapa yang punya sepeda ini?", "new": "Siapa yang punya mobil ini?"}
+{"id": "full-final-a.2", "field": "en", "old": "Who owns this bicycle?", "new": "Who owns this car?"}
+{"id": "full-final-a.2", "field": "ex", "old": "Siapa yang punya sepeda ini?", "new": "Siapa yang punya mobil ini?"}
+{"id": "full-final-a.2", "field": "exEn", "old": "Who owns this bicycle?", "new": "Who owns this car?"}
+{"id": "full-final-a.6", "field": "fr", "old": "Dia sudah lupa alamatnya.", "new": "Dia sudah lupa namanya."}
+{"id": "full-final-a.6", "field": "en", "old": "She has already forgotten the address.", "new": "She has already forgotten the name."}
+{"id": "full-final-a.6", "field": "ex", "old": "Dia sudah lupa alamatnya.", "new": "Dia sudah lupa namanya."}
+{"id": "full-final-a.6", "field": "exEn", "old": "She has already forgotten the address.", "new": "She has already forgotten the name."}
+{"id": "final-k-glottal-stop.6", "field": "fr", "old": "Dia naik bus ke pasar.", "new": "Dia naik mobil ke toko."}
+{"id": "final-k-glottal-stop.6", "field": "en", "old": "She takes a bus to the market.", "new": "She takes a car to the shop."}
+{"id": "final-k-glottal-stop.6", "field": "ex", "old": "Dia naik bus ke pasar.", "new": "Dia naik mobil ke toko."}
+{"id": "final-k-glottal-stop.6", "field": "exEn", "old": "She takes a bus to the market.", "new": "She takes a car to the shop."}
+{"id": "final-k-glottal-stop.7", "field": "fr", "old": "Tolong tutup botolnya.", "new": "Tolong tutup pintunya."}
+{"id": "final-k-glottal-stop.7", "field": "en", "old": "Please close the bottle.", "new": "Please close the door."}
+{"id": "final-k-glottal-stop.7", "field": "ex", "old": "Tolong tutup botolnya.", "new": "Tolong tutup pintunya."}
+{"id": "final-k-glottal-stop.7", "field": "exEn", "old": "Please close the bottle.", "new": "Please close the door."}
+{"id": "final-k-glottal-stop.8", "field": "fr", "old": "Kami tidak sempat singgah.", "new": "Kami tidak sempat makan."}
+{"id": "final-k-glottal-stop.8", "field": "en", "old": "We didn't have time to stop by.", "new": "We didn't have time to eat."}
+{"id": "final-k-glottal-stop.8", "field": "ex", "old": "Kami tidak sempat singgah.", "new": "Kami tidak sempat makan."}
+{"id": "final-k-glottal-stop.8", "field": "exEn", "old": "We didn't have time to stop by.", "new": "We didn't have time to eat."}
+{"id": "final-k-glottal-stop.10", "field": "fr", "old": "Supnya masih hangat.", "new": "Tehnya masih hangat."}
+{"id": "final-k-glottal-stop.10", "field": "en", "old": "The soup is still warm.", "new": "The tea is still warm."}
+{"id": "final-k-glottal-stop.10", "field": "ex", "old": "Supnya masih hangat.", "new": "Tehnya masih hangat."}
+{"id": "final-k-glottal-stop.10", "field": "exEn", "old": "The soup is still warm.", "new": "The tea is still warm."}
+{"id": "digraphs-ng-ny-kh-sy", "field": "teaching.examples.1.fr", "old": "Ibu menanam bunga.", "new": "Ibu membeli bunga."}
+{"id": "digraphs-ng-ny-kh-sy", "field": "teaching.examples.1.en", "old": "Mum plants flowers.", "new": "Mum buys flowers."}
+{"id": "digraphs-ng-ny-kh-sy.1", "field": "fr", "old": "Ibu menanam bunga.", "new": "Ibu membeli bunga."}
+{"id": "digraphs-ng-ny-kh-sy.1", "field": "en", "old": "Mum plants flowers.", "new": "Mum buys flowers."}
+{"id": "digraphs-ng-ny-kh-sy.1", "field": "ex", "old": "Ibu menanam bunga.", "new": "Ibu membeli bunga."}
+{"id": "digraphs-ng-ny-kh-sy.1", "field": "exEn", "old": "Mum plants flowers.", "new": "Mum buys flowers."}
+{"id": "digraphs-ng-ny-kh-sy.4", "field": "fr", "old": "Angin hari ini kencang.", "new": "Angin hari ini dingin."}
+{"id": "digraphs-ng-ny-kh-sy.4", "field": "en", "old": "The wind is strong today.", "new": "The wind is cold today."}
+{"id": "digraphs-ng-ny-kh-sy.4", "field": "ex", "old": "Angin hari ini kencang.", "new": "Angin hari ini dingin."}
+{"id": "digraphs-ng-ny-kh-sy.4", "field": "exEn", "old": "The wind is strong today.", "new": "The wind is cold today."}
+{"id": "digraphs-ng-ny-kh-sy.p1", "field": "ex", "old": "Bunganya mekar.", "new": "Bunganya merah."}
+{"id": "digraphs-ng-ny-kh-sy.p1", "field": "exEn", "old": "The flower blooms.", "new": "The flower is red."}
+{"id": "r-sound", "field": "teaching.examples.1.fr", "old": "Pasar itu tutup sore ini.", "new": "Pasar itu tutup hari ini."}
+{"id": "r-sound", "field": "teaching.examples.1.en", "old": "The market closes this afternoon.", "new": "The market closes today."}
+{"id": "r-sound", "field": "teaching.examples.2.fr", "old": "Saya beli roti hangat.", "new": "Saya beli roti tadi."}
+{"id": "r-sound", "field": "teaching.examples.2.en", "old": "I buy warm bread.", "new": "I bought bread earlier."}
+{"id": "r-sound.1", "field": "fr", "old": "Pasar itu tutup sore ini.", "new": "Pasar itu tutup hari ini."}
+{"id": "r-sound.1", "field": "en", "old": "The market closes this afternoon.", "new": "The market closes today."}
+{"id": "r-sound.1", "field": "ex", "old": "Pasar itu tutup sore ini.", "new": "Pasar itu tutup hari ini."}
+{"id": "r-sound.1", "field": "exEn", "old": "The market closes this afternoon.", "new": "The market closes today."}
+{"id": "r-sound.2", "field": "fr", "old": "Saya beli roti hangat.", "new": "Saya beli roti tadi."}
+{"id": "r-sound.2", "field": "en", "old": "I buy warm bread.", "new": "I bought bread earlier."}
+{"id": "r-sound.2", "field": "ex", "old": "Saya beli roti hangat.", "new": "Saya beli roti tadi."}
+{"id": "r-sound.2", "field": "exEn", "old": "I buy warm bread.", "new": "I bought bread earlier."}
+{"id": "r-sound.4", "field": "fr", "old": "Kami mau satu butir telur.", "new": "Kami mau satu telur."}
+{"id": "r-sound.4", "field": "ex", "old": "Kami mau satu butir telur.", "new": "Kami mau satu telur."}
+{"id": "r-sound.6", "field": "fr", "old": "Ayah membersihkan layar ponselnya.", "new": "Ayah membersihkan layar teleponnya."}
+{"id": "r-sound.6", "field": "ex", "old": "Ayah membersihkan layar ponselnya.", "new": "Ayah membersihkan layar teleponnya."}
+{"id": "r-sound.8", "field": "fr", "old": "Kami membeli beras kemarin.", "new": "Kami membeli beras tadi."}
+{"id": "r-sound.8", "field": "en", "old": "We bought uncooked rice yesterday.", "new": "We bought uncooked rice earlier."}
+{"id": "r-sound.8", "field": "ex", "old": "Kami membeli beras kemarin.", "new": "Kami membeli beras tadi."}
+{"id": "r-sound.8", "field": "exEn", "old": "We bought uncooked rice yesterday.", "new": "We bought uncooked rice earlier."}
+{"id": "r-sound.p2", "field": "ex", "old": "Telur itu segar.", "new": "Telur itu besar."}
+{"id": "r-sound.p2", "field": "exEn", "old": "That egg is fresh.", "new": "That egg is big."}
+{"id": "even-stress.8", "field": "fr", "old": "Dia sedang makan nasi.", "new": "Dia sedang makan kue."}
+{"id": "even-stress.8", "field": "en", "old": "She is eating rice.", "new": "She is eating cake."}
+{"id": "even-stress.8", "field": "note", "old": "Keep makan and nasi connected.", "new": "Keep makan and kue connected."}
+{"id": "even-stress.8", "field": "ex", "old": "Dia sedang makan nasi.", "new": "Dia sedang makan kue."}
+{"id": "even-stress.8", "field": "exEn", "old": "She is eating rice.", "new": "She is eating cake."}
+{"id": "even-stress.8", "field": "blank", "old": "makan nasi", "new": "makan kue"}
+{"id": "alphabet-and-spelling-aloud.9", "field": "fr", "old": "Pilih tombol X untuk menutup.", "new": "Tulis huruf X di sini."}
+{"id": "alphabet-and-spelling-aloud.9", "field": "en", "old": "Select the X button to close.", "new": "Write the letter X here."}
+{"id": "alphabet-and-spelling-aloud.9", "field": "ex", "old": "Pilih tombol X untuk menutup.", "new": "Tulis huruf X di sini."}
+{"id": "alphabet-and-spelling-aloud.9", "field": "exEn", "old": "Select the X button to close.", "new": "Write the letter X here."}
+{"id": "question-intonation.8", "field": "fr", "old": "Berapa harga jeruknya?", "new": "Berapa harga kuenya?"}
+{"id": "question-intonation.8", "field": "en", "old": "How much do the oranges cost?", "new": "How much does the cake cost?"}
+{"id": "question-intonation.8", "field": "ex", "old": "Berapa harga jeruknya?", "new": "Berapa harga kuenya?"}
+{"id": "question-intonation.8", "field": "exEn", "old": "How much do the oranges cost?", "new": "How much does the cake cost?"}
+{"id": "introducing-yourself.10", "field": "fr", "old": "Boleh tahu nama Bapak?", "new": "Boleh tahu nama Ibu?"}
+{"id": "introducing-yourself.10", "field": "en", "old": "May I ask your name, sir?", "new": "May I ask your name, ma'am?"}
+{"id": "introducing-yourself.10", "field": "note", "old": "The title addresses a man respectfully.", "new": "The title addresses a woman respectfully."}
+{"id": "introducing-yourself.10", "field": "ex", "old": "Boleh tahu nama Bapak?", "new": "Boleh tahu nama Ibu?"}
+{"id": "introducing-yourself.10", "field": "exEn", "old": "May I ask your name, sir?", "new": "May I ask your name, ma'am?"}
+{"id": "introducing-yourself.10", "field": "blank", "old": "nama Bapak", "new": "nama Ibu"}
+{"id": "likes-and-dislikes", "field": "teaching.examples.2.fr", "old": "Aku nggak suka kopi pahit.", "new": "Aku nggak suka kopi dingin."}
+{"id": "likes-and-dislikes", "field": "teaching.examples.2.en", "old": "I don't like bitter coffee.", "new": "I don't like cold coffee."}
+{"id": "likes-and-dislikes.2", "field": "fr", "old": "Aku nggak suka kopi pahit.", "new": "Aku nggak suka kopi dingin."}
+{"id": "likes-and-dislikes.2", "field": "en", "old": "I don't like bitter coffee.", "new": "I don't like cold coffee."}
+{"id": "likes-and-dislikes.2", "field": "ex", "old": "Aku nggak suka kopi pahit.", "new": "Aku nggak suka kopi dingin."}
+{"id": "likes-and-dislikes.2", "field": "exEn", "old": "I don't like bitter coffee.", "new": "I don't like cold coffee."}
+{"id": "likes-and-dislikes.8", "field": "fr", "old": "Kamu suka yang pedas?", "new": "Kamu suka yang manis?"}
+{"id": "likes-and-dislikes.8", "field": "en", "old": "Do you like spicy ones?", "new": "Do you like sweet ones?"}
+{"id": "likes-and-dislikes.8", "field": "ex", "old": "Kamu suka yang pedas?", "new": "Kamu suka yang manis?"}
+{"id": "likes-and-dislikes.8", "field": "exEn", "old": "Do you like spicy ones?", "new": "Do you like sweet ones?"}
+{"id": "likes-and-dislikes.8", "field": "blank", "old": "yang pedas", "new": "yang manis"}
+{"id": "everyday-transactions", "field": "teaching.examples.1.fr", "old": "Berapa harga satu mangga ini?", "new": "Berapa harga satu kue ini?"}
+{"id": "everyday-transactions", "field": "teaching.examples.1.en", "old": "How much is this mango?", "new": "How much is this cake?"}
+{"id": "everyday-transactions.1", "field": "fr", "old": "Berapa harga satu mangga ini?", "new": "Berapa harga satu kue ini?"}
+{"id": "everyday-transactions.1", "field": "en", "old": "How much is this mango?", "new": "How much is this cake?"}
+{"id": "everyday-transactions.1", "field": "ex", "old": "Berapa harga satu mangga ini?", "new": "Berapa harga satu kue ini?"}
+{"id": "everyday-transactions.1", "field": "exEn", "old": "How much is this mango?", "new": "How much is this cake?"}
+{"id": "everyday-transactions.4", "field": "fr", "old": "Nasi ayamnya bungkus, ya.", "new": "Kuenya bungkus, ya."}
+{"id": "everyday-transactions.4", "field": "en", "old": "The chicken and rice is to take away, please.", "new": "The cake is to take away, please."}
+{"id": "everyday-transactions.4", "field": "ex", "old": "Nasi ayamnya bungkus, ya.", "new": "Kuenya bungkus, ya."}
+{"id": "everyday-transactions.4", "field": "exEn", "old": "The chicken and rice is to take away, please.", "new": "The cake is to take away, please."}
+{"id": "everyday-transactions.9", "field": "fr", "old": "Saya pilih satu kilo jeruk.", "new": "Saya pilih satu kilo ikan."}
+{"id": "everyday-transactions.9", "field": "en", "old": "I'll choose one kilo of oranges.", "new": "I'll choose one kilo of fish."}
+{"id": "everyday-transactions.9", "field": "note", "old": "The weight comes before the fruit.", "new": "The weight comes before the fish."}
+{"id": "everyday-transactions.9", "field": "ex", "old": "Saya pilih satu kilo jeruk.", "new": "Saya pilih satu kilo ikan."}
+{"id": "everyday-transactions.9", "field": "exEn", "old": "I'll choose one kilo of oranges.", "new": "I'll choose one kilo of fish."}
+{"id": "everyday-transactions.9", "field": "blank", "old": "jeruk", "new": "ikan"}
+{"id": "everyday-transactions.p1", "field": "ex", "old": "Nasinya bungkus, ya.", "new": "Kuenya bungkus, ya."}
+{"id": "everyday-transactions.p1", "field": "exEn", "old": "The rice is to take away, please.", "new": "The cake is to take away, please."}
+{"id": "simple-online-posts", "field": "teaching.examples.2.fr", "old": "Tulis alamat email yang aktif.", "new": "Tulis alamat email kamu."}
+{"id": "simple-online-posts", "field": "teaching.examples.2.en", "old": "Enter an active email address.", "new": "Enter your email address."}
+{"id": "simple-online-posts.2", "field": "fr", "old": "Tulis alamat email yang aktif.", "new": "Tulis alamat email kamu."}
+{"id": "simple-online-posts.2", "field": "en", "old": "Enter an active email address.", "new": "Enter your email address."}
+{"id": "simple-online-posts.2", "field": "ex", "old": "Tulis alamat email yang aktif.", "new": "Tulis alamat email kamu."}
+{"id": "simple-online-posts.2", "field": "exEn", "old": "Enter an active email address.", "new": "Enter your email address."}
+{"id": "simple-online-posts.4", "field": "fr", "old": "Ketik nomor paspor tanpa spasi.", "new": "Tulis nomor paspor di sini."}
+{"id": "simple-online-posts.4", "field": "en", "old": "Type the passport number without spaces.", "new": "Write the passport number here."}
+{"id": "simple-online-posts.4", "field": "ex", "old": "Ketik nomor paspor tanpa spasi.", "new": "Tulis nomor paspor di sini."}
+{"id": "simple-online-posts.4", "field": "exEn", "old": "Type the passport number without spaces.", "new": "Write the passport number here."}
+{"id": "simple-online-posts.5", "field": "fr", "old": "Hari ini aku masak di rumah.", "new": "Hari ini aku makan di rumah."}
+{"id": "simple-online-posts.5", "field": "en", "old": "Today I cooked at home.", "new": "Today I ate at home."}
+{"id": "simple-online-posts.5", "field": "ex", "old": "Hari ini aku masak di rumah.", "new": "Hari ini aku makan di rumah."}
+{"id": "simple-online-posts.5", "field": "exEn", "old": "Today I cooked at home.", "new": "Today I ate at home."}
+{"id": "simple-online-posts.5", "field": "blank", "old": "masak", "new": "makan"}
+{"id": "simple-online-posts.6", "field": "fr", "old": "Tadi kami main di taman.", "new": "Tadi kami main di rumah."}
+{"id": "simple-online-posts.6", "field": "en", "old": "We played at the park earlier.", "new": "We played at home earlier."}
+{"id": "simple-online-posts.6", "field": "ex", "old": "Tadi kami main di taman.", "new": "Tadi kami main di rumah."}
+{"id": "simple-online-posts.6", "field": "exEn", "old": "We played at the park earlier.", "new": "We played at home earlier."}
+{"id": "simple-online-posts.7", "field": "fr", "old": "Foto ini bagus banget!", "new": "Foto ini bagus sekali!"}
+{"id": "simple-online-posts.7", "field": "en", "old": "This photo is really good!", "new": "This photo is very good!"}
+{"id": "simple-online-posts.7", "field": "ex", "old": "Foto ini bagus banget!", "new": "Foto ini bagus sekali!"}
+{"id": "simple-online-posts.7", "field": "exEn", "old": "This photo is really good!", "new": "This photo is very good!"}
+{"id": "simple-online-posts.p2", "field": "fr", "old": "Tulis ___ yang aktif.", "new": "Tulis ___ kamu."}
+{"id": "simple-online-posts.p2", "field": "ask", "old": "Complete the Indonesian for “Enter an active email address.”: Tulis ___ yang aktif.", "new": "Complete the Indonesian for “Enter your email address.”: Tulis ___ kamu."}
+{"id": "simple-online-posts.p2", "field": "ex", "old": "Tulis alamat email yang aktif.", "new": "Tulis alamat email kamu."}
+{"id": "simple-online-posts.p2", "field": "exEn", "old": "Enter an active email address.", "new": "Enter your email address."}
+{"id": "simple-online-posts.p3", "field": "fr", "old": "Tadi kami main di taman.", "new": "Tadi kami main di rumah."}
+{"id": "simple-online-posts.p3", "field": "en", "old": "We played at the park earlier.", "new": "We played at home earlier."}
+{"id": "simple-online-posts.p3", "field": "ask", "old": "What does this Indonesian sentence mean? “Tadi kami main di taman.”", "new": "What does this Indonesian sentence mean? “Tadi kami main di rumah.”"}
+{"id": "simple-online-posts.p3", "field": "ex", "old": "Tadi kami main di taman.", "new": "Tadi kami main di rumah."}
+{"id": "simple-online-posts.p3", "field": "exEn", "old": "We played at the park earlier.", "new": "We played at home earlier."}
+{"id": "simple-online-posts.p3", "field": "options", "old": "We play at home all day.", "new": "We play at school all day."}
+{"id": "relaying-simple-information", "field": "teaching.examples.1.fr", "old": "Di papan tertulis pukul tujuh.", "new": "Di sini tertulis pukul tujuh."}
+{"id": "relaying-simple-information", "field": "teaching.examples.1.en", "old": "The board says seven o'clock.", "new": "It says seven o'clock here."}
+{"id": "relaying-simple-information", "field": "teaching.contrast.1.fr", "old": "Satu tiket harganya sepuluh ribu rupiah.", "new": "Satu buku harganya sepuluh ribu rupiah."}
+{"id": "relaying-simple-information", "field": "teaching.contrast.1.en", "old": "One ticket costs ten thousand rupiah.", "new": "One book costs ten thousand rupiah."}
+{"id": "relaying-simple-information.1", "field": "fr", "old": "Di papan tertulis pukul tujuh.", "new": "Di sini tertulis pukul tujuh."}
+{"id": "relaying-simple-information.1", "field": "en", "old": "The board says seven o'clock.", "new": "It says seven o'clock here."}
+{"id": "relaying-simple-information.1", "field": "ex", "old": "Di papan tertulis pukul tujuh.", "new": "Di sini tertulis pukul tujuh."}
+{"id": "relaying-simple-information.1", "field": "exEn", "old": "The board says seven o'clock.", "new": "It says seven o'clock here."}
+{"id": "relaying-simple-information.3", "field": "fr", "old": "Satu tiket harganya sepuluh ribu rupiah.", "new": "Satu buku harganya sepuluh ribu rupiah."}
+{"id": "relaying-simple-information.3", "field": "en", "old": "One ticket costs ten thousand rupiah.", "new": "One book costs ten thousand rupiah."}
+{"id": "relaying-simple-information.3", "field": "ex", "old": "Satu tiket harganya sepuluh ribu rupiah.", "new": "Satu buku harganya sepuluh ribu rupiah."}
+{"id": "relaying-simple-information.3", "field": "exEn", "old": "One ticket costs ten thousand rupiah.", "new": "One book costs ten thousand rupiah."}
+{"id": "relaying-simple-information.4", "field": "fr", "old": "Busnya berangkat dari pintu tiga.", "new": "Keretanya berangkat dari pintu tiga."}
+{"id": "relaying-simple-information.4", "field": "en", "old": "The bus leaves from gate three.", "new": "The train leaves from gate three."}
+{"id": "relaying-simple-information.4", "field": "ex", "old": "Busnya berangkat dari pintu tiga.", "new": "Keretanya berangkat dari pintu tiga."}
+{"id": "relaying-simple-information.4", "field": "exEn", "old": "The bus leaves from gate three.", "new": "The train leaves from gate three."}
+{"id": "relaying-simple-information.6", "field": "fr", "old": "Katanya kita tunggu di depan apotek.", "new": "Katanya kita tunggu di depan toko."}
+{"id": "relaying-simple-information.6", "field": "en", "old": "They say we should wait in front of the pharmacy.", "new": "They say we should wait in front of the shop."}
+{"id": "relaying-simple-information.6", "field": "ex", "old": "Katanya kita tunggu di depan apotek.", "new": "Katanya kita tunggu di depan toko."}
+{"id": "relaying-simple-information.6", "field": "exEn", "old": "They say we should wait in front of the pharmacy.", "new": "They say we should wait in front of the shop."}
+{"id": "relaying-simple-information.6", "field": "blank", "old": "depan apotek", "new": "depan toko"}
+{"id": "relaying-simple-information.10", "field": "fr", "old": "Alamatnya nomor empat belas.", "new": "Rumahnya nomor empat belas."}
+{"id": "relaying-simple-information.10", "field": "en", "old": "The address is number fourteen.", "new": "The house is number fourteen."}
+{"id": "relaying-simple-information.10", "field": "ex", "old": "Alamatnya nomor empat belas.", "new": "Rumahnya nomor empat belas."}
+{"id": "relaying-simple-information.10", "field": "exEn", "old": "The address is number fourteen.", "new": "The house is number fourteen."}
+{"id": "address-terms", "field": "teaching.examples.1.fr", "old": "Pak, bus ini ke pasar?", "new": "Pak, kereta ini ke kota?"}
+{"id": "address-terms", "field": "teaching.examples.1.en", "old": "Sir, does this bus go to the market?", "new": "Sir, does this train go to town?"}
+{"id": "address-terms.1", "field": "fr", "old": "Pak, bus ini ke pasar?", "new": "Pak, kereta ini ke kota?"}
+{"id": "address-terms.1", "field": "en", "old": "Sir, does this bus go to the market?", "new": "Sir, does this train go to town?"}
+{"id": "address-terms.1", "field": "ex", "old": "Pak, bus ini ke pasar?", "new": "Pak, kereta ini ke kota?"}
+{"id": "address-terms.1", "field": "exEn", "old": "Sir, does this bus go to the market?", "new": "Sir, does this train go to town?"}
+{"id": "address-terms.10", "field": "fr", "old": "Bang, berapa ongkosnya?", "new": "Bang, berapa harganya?"}
+{"id": "address-terms.10", "field": "en", "old": "How much is the fare, sir?", "new": "How much is it, sir?"}
+{"id": "address-terms.10", "field": "ex", "old": "Bang, berapa ongkosnya?", "new": "Bang, berapa harganya?"}
+{"id": "address-terms.10", "field": "exEn", "old": "How much is the fare, sir?", "new": "How much is it, sir?"}
+{"id": "address-terms.p1", "field": "en", "old": "Permisi, Bu.", "new": "Maaf, Bu."}
+{"id": "address-terms.p1", "field": "ex", "old": "Permisi, Bu, saya mau bertanya.", "new": "Maaf, Bu, saya mau bertanya."}
+{"id": "formal-and-colloquial-pairs", "field": "teaching.examples.1.fr", "old": "Saya tidak membawa payung.", "new": "Saya tidak membawa tas."}
+{"id": "formal-and-colloquial-pairs", "field": "teaching.examples.1.en", "old": "I'm not carrying an umbrella.", "new": "I'm not carrying a bag."}
+{"id": "formal-and-colloquial-pairs", "field": "teaching.examples.2.fr", "old": "Aku nggak bawa payung hari ini.", "new": "Aku nggak bawa tas hari ini."}
+{"id": "formal-and-colloquial-pairs", "field": "teaching.examples.2.en", "old": "I'm not bringing an umbrella today.", "new": "I'm not bringing a bag today."}
+{"id": "formal-and-colloquial-pairs.1", "field": "fr", "old": "Saya tidak membawa payung.", "new": "Saya tidak membawa tas."}
+{"id": "formal-and-colloquial-pairs.1", "field": "en", "old": "I'm not carrying an umbrella.", "new": "I'm not carrying a bag."}
+{"id": "formal-and-colloquial-pairs.1", "field": "ex", "old": "Saya tidak membawa payung.", "new": "Saya tidak membawa tas."}
+{"id": "formal-and-colloquial-pairs.1", "field": "exEn", "old": "I'm not carrying an umbrella.", "new": "I'm not carrying a bag."}
+{"id": "formal-and-colloquial-pairs.2", "field": "fr", "old": "Aku nggak bawa payung hari ini.", "new": "Aku nggak bawa tas hari ini."}
+{"id": "formal-and-colloquial-pairs.2", "field": "en", "old": "I'm not bringing an umbrella today.", "new": "I'm not bringing a bag today."}
+{"id": "formal-and-colloquial-pairs.2", "field": "ex", "old": "Aku nggak bawa payung hari ini.", "new": "Aku nggak bawa tas hari ini."}
+{"id": "formal-and-colloquial-pairs.2", "field": "exEn", "old": "I'm not bringing an umbrella today.", "new": "I'm not bringing a bag today."}
+{"id": "formal-and-colloquial-pairs.10", "field": "fr", "old": "Warnanya kayak daun muda.", "new": "Warnanya kayak bunga."}
+{"id": "formal-and-colloquial-pairs.10", "field": "en", "old": "Its colour is like a young leaf.", "new": "Its colour is like a flower."}
+{"id": "formal-and-colloquial-pairs.10", "field": "ex", "old": "Warnanya kayak daun muda.", "new": "Warnanya kayak bunga."}
+{"id": "formal-and-colloquial-pairs.10", "field": "exEn", "old": "Its colour is like a young leaf.", "new": "Its colour is like a flower."}
+{"id": "formal-and-colloquial-pairs.p3", "field": "fr", "old": "Warnanya kayak daun muda.", "new": "Warnanya kayak bunga."}
+{"id": "formal-and-colloquial-pairs.p3", "field": "en", "old": "Its colour is like a young leaf.", "new": "Its colour is like a flower."}
+{"id": "formal-and-colloquial-pairs.p3", "field": "ask", "old": "What does this Indonesian sentence mean? “Warnanya kayak daun muda.”", "new": "What does this Indonesian sentence mean? “Warnanya kayak bunga.”"}
+{"id": "formal-and-colloquial-pairs.p3", "field": "ex", "old": "Warnanya kayak daun muda.", "new": "Warnanya kayak bunga."}
+{"id": "formal-and-colloquial-pairs.p3", "field": "exEn", "old": "Its colour is like a young leaf.", "new": "Its colour is like a flower."}
+{"id": "place-nouns-atas-bawah-dalam", "field": "teaching.examples.1.fr", "old": "Piringnya di atas lemari.", "new": "Bukunya di atas meja."}
+{"id": "place-nouns-atas-bawah-dalam", "field": "teaching.examples.1.en", "old": "The plate is on top of the cupboard.", "new": "The book is on top of the table."}
+{"id": "place-nouns-atas-bawah-dalam", "field": "teaching.contrast.1.fr", "old": "Uangnya ada di dalam dompet.", "new": "Uangnya ada di dalam tas."}
+{"id": "place-nouns-atas-bawah-dalam", "field": "teaching.contrast.1.en", "old": "The money is inside the wallet.", "new": "The money is inside the bag."}
+{"id": "place-nouns-atas-bawah-dalam.1", "field": "fr", "old": "Piringnya di atas lemari.", "new": "Bukunya di atas meja."}
+{"id": "place-nouns-atas-bawah-dalam.1", "field": "en", "old": "The plate is on top of the cupboard.", "new": "The book is on top of the table."}
+{"id": "place-nouns-atas-bawah-dalam.1", "field": "ex", "old": "Piringnya di atas lemari.", "new": "Bukunya di atas meja."}
+{"id": "place-nouns-atas-bawah-dalam.1", "field": "exEn", "old": "The plate is on top of the cupboard.", "new": "The book is on top of the table."}
+{"id": "place-nouns-atas-bawah-dalam.3", "field": "fr", "old": "Uangnya ada di dalam dompet.", "new": "Uangnya ada di dalam tas."}
+{"id": "place-nouns-atas-bawah-dalam.3", "field": "en", "old": "The money is inside the wallet.", "new": "The money is inside the bag."}
+{"id": "place-nouns-atas-bawah-dalam.3", "field": "ex", "old": "Uangnya ada di dalam dompet.", "new": "Uangnya ada di dalam tas."}
+{"id": "place-nouns-atas-bawah-dalam.3", "field": "exEn", "old": "The money is inside the wallet.", "new": "The money is inside the bag."}
+{"id": "place-nouns-atas-bawah-dalam.6", "field": "fr", "old": "Ada kebun di belakang rumah.", "new": "Ada pohon di belakang rumah."}
+{"id": "place-nouns-atas-bawah-dalam.6", "field": "en", "old": "There's a garden behind the house.", "new": "There's a tree behind the house."}
+{"id": "place-nouns-atas-bawah-dalam.6", "field": "ex", "old": "Ada kebun di belakang rumah.", "new": "Ada pohon di belakang rumah."}
+{"id": "place-nouns-atas-bawah-dalam.6", "field": "exEn", "old": "There's a garden behind the house.", "new": "There's a tree behind the house."}
+{"id": "place-nouns-atas-bawah-dalam.9", "field": "fr", "old": "Ayo masuk ke dalam dulu.", "new": "Mari masuk ke dalam dulu."}
+{"id": "place-nouns-atas-bawah-dalam.9", "field": "ex", "old": "Ayo masuk ke dalam dulu.", "new": "Mari masuk ke dalam dulu."}
+{"id": "unaspirated-stops-and-final-h.6", "field": "fr", "old": "Ini rumah murah dekat kampus.", "new": "Ini rumah murah dekat sekolah."}
+{"id": "unaspirated-stops-and-final-h.6", "field": "en", "old": "This is an inexpensive house near campus.", "new": "This is an inexpensive house near the school."}
+{"id": "unaspirated-stops-and-final-h.6", "field": "ex", "old": "Ini rumah murah dekat kampus.", "new": "Ini rumah murah dekat sekolah."}
+{"id": "unaspirated-stops-and-final-h.6", "field": "exEn", "old": "This is an inexpensive house near campus.", "new": "This is an inexpensive house near the school."}
+{"id": "home-vocab.p2", "field": "options", "old": "taman", "new": "ruang tamu"}
+{"id": "numeral-classifiers.p3", "field": "options", "old": "kemarin", "new": "tadi"}
+{"id": "final-k-glottal-stop.5", "field": "fr", "old": "Saya mengajak adik bermain.", "new": "Saya bermain dengan adik."}
+{"id": "final-k-glottal-stop.5", "field": "ex", "old": "Saya mengajak adik bermain.", "new": "Saya bermain dengan adik."}
+{"id": "final-k-glottal-stop.5", "field": "en", "old": "I invite my younger sibling to play.", "new": "I play with my younger sibling."}
+{"id": "final-k-glottal-stop.5", "field": "exEn", "old": "I invite my younger sibling to play.", "new": "I play with my younger sibling."}

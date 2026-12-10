@@ -104,7 +104,7 @@ struct SyntheticCatalogue: Sendable {
     let items: [SimItem]
     /// Synthetic vocabulary size: the language's last band edge (ranks above it are band 8).
     let vocabularySize: Int
-    /// Item index by feed id.
+    /// Array offset by feed id.
     let indexById: [String: Int]
     /// The Zipf tables for this vocabulary (also used to rewrite news at a level).
     let sampler: ZipfSampler
@@ -200,7 +200,26 @@ struct SyntheticCatalogue: Sendable {
                                  ranks: lex.ranks, counts: lex.counts, learnerFriendly: creator.learnerFriendly))
         }
         self.items = items
-        indexById = Dictionary(items.map { ($0.feedId, $0.index) }, uniquingKeysWith: { a, _ in a })
+        indexById = Self.offsets(for: items)
+    }
+
+    /// Preserve stable item, creator and lemma identities in inventory-only experiments.
+    func withInventory(_ items: [SimItem]) -> Self {
+        Self(language: language, creators: creators, items: items, vocabularySize: vocabularySize, sampler: sampler)
+    }
+
+    private init(language: TargetLanguageConfig, creators: [SimCreator], items: [SimItem], vocabularySize: Int,
+                 sampler: ZipfSampler) {
+        self.language = language
+        self.creators = creators
+        self.items = items
+        self.vocabularySize = vocabularySize
+        self.sampler = sampler
+        indexById = Self.offsets(for: items)
+    }
+
+    private static func offsets(for items: [SimItem]) -> [String: Int] {
+        Dictionary(items.enumerated().map { ($0.element.feedId, $0.offset) }, uniquingKeysWith: { first, _ in first })
     }
 
     func item(feedId: String) -> SimItem? { indexById[feedId].map { items[$0] } }

@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-022",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "cedde5d5-9296-4802-87ac-1745e492bfaf",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "surtout",
+   "honneur",
+   "vivant",
+   "normal",
+   "réponse"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Honour, Answers and Everyday Words",
+  "intro": null,
+  "entries": [
+   {
+    "form": "surtout",
+    "meaning": "especially; above all",
+    "example": "J'aime surtout le chocolat.",
+    "exampleMeaning": "I especially like chocolate."
+   },
+   {
+    "form": "honneur",
+    "meaning": "honour",
+    "example": "C'est un honneur pour moi.",
+    "exampleMeaning": "It is an honour for me."
+   },
+   {
+    "form": "vivant",
+    "meaning": "alive; living",
+    "example": "Le chat est vivant.",
+    "exampleMeaning": "The cat is alive."
+   },
+   {
+    "form": "normal",
+    "meaning": "normal; natural",
+    "example": "C'est normal.",
+    "exampleMeaning": "That is normal."
+   },
+   {
+    "form": "réponse",
+    "meaning": "answer",
+    "example": "Quelle est ta réponse ?",
+    "exampleMeaning": "What is your answer?"
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"especially\"?",
+    "statement": null,
+    "options": [
+     "normal",
+     "surtout",
+     "vivant",
+     "réponse"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "surtout",
+    "meaning": "especially; above all",
+    "hint": null,
+    "explanation": "Surtout means especially or above all.",
+    "conceptId": null,
+    "targets": [
+     "surtout"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Vivant\" means \"dead\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "vivant",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Vivant means alive, the opposite of dead.",
+    "conceptId": null,
+    "targets": [
+     "vivant"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "C'est un _____ pour moi.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "honneur",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "honneur",
+    "meaning": "honour",
+    "hint": "It is an honour for me.",
+    "explanation": "Honneur is a masculine noun, so it follows \"un\": un honneur.",
+    "conceptId": null,
+    "targets": [
+     "honneur"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:612.613.614.615.616"
+ }
+}

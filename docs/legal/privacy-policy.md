@@ -21,10 +21,14 @@ We decide how and why your personal data is used. Under European and UK law, tha
 
 - **No ads and no tracking.** We don't sell your data. We don't share it for advertising. We don't track you
   across other companies' apps or websites.
+- **Okiri is for adults 18 and over.**
 - **You can use Okiri without an account.** Then we know a random install ID, not who you are.
 - **AI features ask first.** Before Kiri (our AI tutor), scenes, the translator or speaking practice send your words
   or voice to our AI providers, the app asks for your permission.
+- **Web search uses an AI search service.** When you search the web in Okiri, your search words go to Perplexity,
+  through OpenRouter, without your name, email or account ID (section 3.7).
 - **We don't keep your voice recordings.** They are sent for speech recognition and are not stored by us.
+- **Okiri is currently free.** There are no purchases in the app today.
 - **Videos come from YouTube.** Okiri uses YouTube API Services, and videos play in YouTube's own player.
 - **You can delete your account in the app** (Profile → Account → Delete account), or by email.
 
@@ -91,7 +95,8 @@ Our servers pass the request on and send back the answer. We don't store your co
 
 The app asks for your permission before the first time it sends your own words or voice to these providers. You
 can turn this off at any time in **Profile → Settings → Privacy and legal**. Without it, the AI features stay off,
-and videos, captions and lessons still work.
+and videos, captions and lessons still work. Web search works differently: it does not use this permission, and
+your search words go to an AI search service each time you search the web (section 3.7).
 
 **Reporting a reply.** If you report a reply from Kiri or a scene, we store the reason, a one-way code (a "hash")
 of the reply, the app version and the language. We store the reply's text only if you tick "Include the
@@ -111,21 +116,30 @@ while it is being sent, then deleted from your phone.
   **Okiri's own speech-recognition service**, which runs on cloud servers we rent.
 
 **What we keep:** we do **not** keep your recordings. For our own speech service we keep short technical records
-of a speaking session (codes, timings and a fingerprint of each audio chunk), with no audio and no words, so the
-app can resume an interrupted upload. The written transcript goes back to your phone.
+of a speaking session (codes, timings and a fingerprint of each audio chunk), with no audio, so the app can resume
+an interrupted upload. The written transcript of what you said is kept on our speech service only until it is
+delivered to your phone, and is deleted within 24 hours at the latest.
 
-If we ever offer an option to keep recordings to improve our speech recognition, it will be a separate choice that
-is off by default, only for adults (18+), and you will be able to withdraw it and delete the recordings at any
-time. We will update this policy first.
+**Recordings for improving speech recognition.** The app does not offer this option today. If we offer it, it will
+be a separate choice that is off by default and only for adults. Our server will keep a recording only if your
+choice is on file with us; a request from the app alone is not enough. You will be able to withdraw it and delete
+the recordings at any time. We will update this policy first.
 
 ### 3.7 Search {#search}
 
-**What:** when you search for videos, your search words go to our server. If we don't already have good results,
-our server asks YouTube for them (see section 5).
+**Video search:** when you search for videos, your search words go to our server. If we don't already have good
+results, our server asks YouTube for them (see section 5).
+
+**Web search:** when you search the web in Okiri, your search words, the language you are learning and your level
+go to our server. Our server sends them to **Perplexity**, an AI search service, through **OpenRouter**, to find web
+pages and write a short answer. We send your search words, but **not your name, email, account ID or install ID**.
+Perplexity and OpenRouter handle the request under their own terms (section 6). Web search does not use the AI
+permission in section 3.5. If you don't want your search words sent to them, don't use web search. If you open a
+web result, your phone loads that page directly from its website.
 
 **How it's kept:** we keep a short-lived, shared list of recent searches and their results, **without any link to
-you**. We count how many searches each signed-in learner makes (to apply daily limits), but not what they searched
-for.
+you**. We count how many searches each install, signed-in learner and IP address makes (to apply limits), but not
+what they searched for.
 
 ### 3.8 Your feed and news {#feed}
 
@@ -138,12 +152,11 @@ topics are also counted per day **without any link to you**, so we know which ne
 
 ### 3.9 Purchases {#purchases}
 
-If you subscribe, **Apple** handles the payment. We never see your card details. We receive from Apple:
+Okiri is currently free, and the app sells nothing. We don't collect payment or purchase data.
 
-- your subscription status (plan, renewal date, trial, cancellation, refund);
-- transaction IDs and the App Store country or region.
-
-**Why:** to unlock paid features, apply your plan's allowances, support you, and keep accounting records.
+If we introduce paid plans, they will be sold through **Apple In-App Purchase**, and Apple will handle the payment.
+We would then receive your subscription status and transaction records from Apple, never your card details. We
+will update this policy before that happens.
 
 ### 3.10 Notifications {#notifications}
 
@@ -162,8 +175,10 @@ problems.
   (Cloudflare) processes your IP address and browser details to deliver and protect the site.
 - Some pages may count clicks on "Get the app" links, or log questions typed into a page's "How do you say…?" box,
   without your name or email. We use these to improve the site.
-- **Email newsletter (if you sign up):** we keep your email address and the language list you joined, through our
-  email provider. You confirm your sign-up by email, and every email has a one-tap unsubscribe link.
+- **Email newsletter (if you sign up):** we keep your email address and the language list you joined. Our newsletter
+  provider, **{{NEWSLETTER_PROVIDER}}**, stores and processes the email addresses of people who sign up, to send the
+  emails for us. You confirm your sign-up by email, and every email has a one-tap unsubscribe link. If you
+  unsubscribe, we stop sending you the newsletter.
 
 ### 3.13 Technical data {#technical}
 
@@ -223,7 +238,9 @@ them.
 
 **Captions.** To show subtitles and pick a good part of a video, our server may get the text of a video's existing
 captions from a transcript service (Supadata), using only the video's ID. No data about you is sent. Cached caption
-text is deleted after 30 days. Figures worked out from it (such as a difficulty estimate and where a clip starts) are
+text is deleted after 30 days. If no other source has captions, the app may ask a backup caption service run by
+**Rork** (the platform the app is built with) directly, sending only the video's ID and the language code. Rork sees
+your device's IP address, as any web service does, but no name, email, account ID or install ID. Figures worked out from it (such as a difficulty estimate and where a clip starts) are
 kept with the video's information and follow its refresh cycle.
 
 **When you watch a video:**
@@ -252,15 +269,19 @@ requires it.
 | **OpenRouter**, and the AI model companies it routes our requests to (for example OpenAI) | The words you send Kiri, scenes and the translator, your answers, and learning context (level, languages, skills). Not your name, email or account ID | Kiri, scenes, corrections, translations and level-adapted texts |
 | **ElevenLabs** | Your voice recordings (for speech recognition), and text we turn into speech | Speech recognition and voices |
 | **Our cloud server provider** for Okiri's own speech service | Your voice recordings, for a few languages | Speech recognition for languages big providers don't serve |
+| **OpenRouter** and **Perplexity** | Your web search words, the language you are learning and your level. Not your name, email, account ID or install ID | Web search results and short AI answers |
 | **Google / YouTube** | When you watch: your IP address, device and playback details, directly from YouTube's player. From our server: search words, without any identifier | Showing and finding videos |
 | **Supadata** | Video IDs only. No data about you | Getting caption text for videos |
-| **Apple** | Sign in with Apple; payments; App Store transactions | Sign-in and subscriptions |
+| **Rork** | Video IDs and a language code, plus your IP address, when the app uses the backup caption service | Backup caption text for videos |
+| **Apple** | Sign in with Apple | Sign-in |
 | **Google** | Google sign-in, if you choose it | Sign-in |
 | **Cloudflare** | IP address and browser details when you visit okiri.app | Hosting the website |
-| **Our email providers** | Your email address and messages, if you email us or join the newsletter | Support and newsletter emails |
+| **Our email provider** | Your email address and messages, if you email us | Support emails |
+| **{{NEWSLETTER_PROVIDER}}** | Your email address and the language list you joined, if you sign up for the newsletter | Sending the newsletter |
 
 We also use services that help us make learning content (for example stock photos, news sources and web
-research). We send them topics and search terms, never data about you.
+research). We send them topics and search terms that we choose, never data about you. (Web search that you type
+yourself is different; see section 3.7.)
 
 **AI providers and your data.** Each AI provider handles the data under its own terms and may keep it for a short
 time, for example for security and abuse monitoring. We don't allow them to use your data for advertising.
@@ -292,11 +313,11 @@ The app itself uses no advertising or tracking cookies. YouTube's player may sto
 | Follows, Kiri's memory, consent records, reports you sent | Until you remove them or delete your account |
 | Voice recordings | Not kept by us. Our speech providers process them under their own terms |
 | Speaking-session technical records (no audio, no words) | Until we clear them out, and at the latest when you delete your account |
+| Transcripts on our own speech service | Until delivered to your phone, and deleted within 24 hours at the latest |
 | Shared search cache (not linked to you) | A few days |
 | Usage counters for daily limits | Short-lived; cleared regularly, and at the latest when you delete your account |
 | Anonymous news counts | 30 days |
 | YouTube video information and cached caption text | Refreshed or deleted within about 30 days (see section 5 for exceptions) |
-| Subscription and transaction records | As long as tax and accounting law requires. When you delete your account they are no longer linked to it |
 | Support emails | Up to 2 years after our last message |
 | Deletion record | We keep a one-way code (not your account ID) showing that a deletion happened, so we can prove it |
 
@@ -315,8 +336,7 @@ address on your account (with Sign in with Apple, that may be a private relay ad
 account. We may ask you to confirm it's you. We aim to finish within 7 days, and always within 30 days. See also
 [{{SITE_URL}}/delete-account]({{SITE_URL}}/delete-account).
 
-**Deleting your account does not cancel an App Store subscription.** Cancel it in your iPhone's Settings → your name
-→ Subscriptions. Deleting your Okiri data doesn't affect anything on YouTube or in your Apple or Google account.
+Deleting your Okiri data doesn't affect anything on YouTube or in your Apple or Google account.
 
 ## 10. Your rights and choices {#rights}
 
@@ -351,8 +371,8 @@ rights.
 - use an authorised agent, and appeal if we refuse your request (reply to our answer to appeal).
 
 In the last 12 months, the categories of personal information we collected are the ones in section 3:
-identifiers (name, email, account ID, install ID, IP address), commercial information (subscription status),
-internet activity (how you use the app), audio (voice recordings, which we don't keep), and inferences about your
+identifiers (name, email, account ID, install ID, IP address), internet activity (how you use the app and what
+you search for), audio (voice recordings, which we don't keep), and inferences about your
 language level. We disclosed them only to the service providers in section 6, for the purposes in section 3.
 
 ## 11. Legal bases (EEA and UK) {#legal-bases}
@@ -362,7 +382,6 @@ language level. We disclosed them only to the service providers in section 6, fo
 | Your account, backup and the features you use | **Contract:** providing the service you asked for |
 | Sending your words and voice to AI providers | **Contract**, plus the **permission** the app asks for before the first use |
 | Usage events, feed ranking, measuring learning, security and preventing abuse | **Legitimate interests** in running, improving and protecting Okiri. You can object |
-| Subscription records | **Contract** and **legal obligation** (tax and accounting) |
 | Newsletter emails | **Consent**. Unsubscribe with one tap |
 
 ## 12. International transfers {#transfers}
@@ -374,11 +393,14 @@ addendum, or on the provider's certification under the EU-US Data Privacy Framew
 
 ## 13. Children {#children}
 
-Okiri is for people **13 and older** (or older, where the law in your country requires it). It is not directed to
-children under 13. We don't knowingly collect personal data from children under 13.
+Okiri is for adults **18 and older**. It is not directed to anyone under 18, and we don't knowingly collect
+personal data from anyone under 18.
 
-If you believe a child under 13 has given us personal data, email
-[{{PRIVACY_EMAIL}}](mailto:{{PRIVACY_EMAIL}}) and we will delete it.
+If we learn that someone under 18 is using Okiri, we will delete their account and the data linked to it. If you
+believe someone under 18 has given us personal data, email [{{PRIVACY_EMAIL}}](mailto:{{PRIVACY_EMAIL}}) and we
+will delete it.
+
+Okiri Kids, our separate app for children, has its own [Okiri Kids Privacy Policy](https://okiri.app/kids/privacy).
 
 ## 14. Security {#security}
 

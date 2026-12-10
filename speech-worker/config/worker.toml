@@ -160,3 +160,9 @@ sqlite_path = "data/speech.sqlite3"
 audio_dir = "data/audio"
 # Share of clips held out for evaluation, assigned by a hash of the clip id.
 heldout_fraction = 0.1
+# Caption job rows are deleted this many hours after they were created, whatever
+# their state (privacy policy: at most 24; the config refuses more). A finished
+# job's transcript is already nulled when it is first delivered.
+job_retention_hours = 24.0
+# How often the sweep runs, seconds (it also runs on job traffic).
+job_prune_interval_s = 600.0

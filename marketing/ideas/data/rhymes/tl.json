@@ -1,0 +1,366 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "tl",
+ "items": [
+  {
+   "id": "starr-12",
+   "kind": "riddle",
+   "title": "Kahoy cong Marigundong, na sangay ualang dahon.",
+   "title_en": "My tree in Marigundong has branches without leaves.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 12, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-12.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-14",
+   "kind": "riddle",
+   "title": "Nang hataken co ang baging nagkagulo ang matsing.",
+   "title_en": "When I pulled the vine the monkeys stirred up a commotion.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 14, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-14.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-31",
+   "kind": "riddle",
+   "title": "Naligo ang capitan hindi nabasa ang tian.",
+   "title_en": "The captain bathed without getting his belly wet.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 31, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-31.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-344",
+   "kind": "riddle",
+   "title": "Etuna-etuna hindi mo pa naqui-quita.",
+   "title_en": "Here it comes, here it comes; you still cannot see it.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 344, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-344.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-374",
+   "kind": "riddle",
+   "title": "Hiniguit co ang yantok, nag bibiling ang bundoc.",
+   "title_en": "I pulled the rattan and the mountain rolled.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 374, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-374.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-38",
+   "kind": "riddle",
+   "title": "Daluang balon hindi malingon.",
+   "title_en": "Two wells you cannot turn to look at.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 38, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-38.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-400",
+   "kind": "riddle",
+   "title": "Isda co sa Mariveles sapin-sapin ang caliskis.",
+   "title_en": "My fish in Mariveles has layers of scales.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 400, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-400.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-42",
+   "kind": "riddle",
+   "title": "Dalaua cong cahon bucsan ualang ugong.",
+   "title_en": "I open my two boxes without a sound.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 42, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-42.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-43",
+   "kind": "riddle",
+   "title": "Dalawang batong maitim malayo ang dinarating.",
+   "title_en": "Two dark stones that reach a long way.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 43, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-43.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-44",
+   "kind": "riddle",
+   "title": "Dalawang tindahan sabay na binubucsan.",
+   "title_en": "Two shops that are opened at the same time.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 44, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-44.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-51",
+   "kind": "riddle",
+   "title": "Isang biyabas pito ang butas.",
+   "title_en": "One guava with seven openings.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 51, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-51.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-52",
+   "kind": "riddle",
+   "title": "Limang puno nang niog; isay matayog.",
+   "title_en": "Five coconut trees, one of them taller.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 52, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-52.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-64",
+   "kind": "riddle",
+   "title": "Daluang bangiasan nag hahagaran.",
+   "title_en": "Two fence stakes chasing one another.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 64, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-64.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-85",
+   "kind": "riddle",
+   "title": "Isang butel na palay punong puno ang bahay.",
+   "title_en": "A single grain of unhusked rice, and the house is entirely full.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 85, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-85.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "starr-94",
+   "kind": "riddle",
+   "title": "Daluang pipit nag titimbangan sa isang siit.",
+   "title_en": "Two little birds balancing on a stick.",
+   "author": "Traditional; Frederick Starr, collector",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/14358/pg14358.txt",
+    "edition": "Frederick Starr, A Little Book of Filipino Riddles, World Book Company, 1909",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Riddle 94, marked (Tag.) in the edition"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/tl/starr-94.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

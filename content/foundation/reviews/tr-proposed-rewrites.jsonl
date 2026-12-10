@@ -1,0 +1,731 @@
+{"id": "no-gender-and-o.5", "field": "fr", "old": "Ali'yi tanıyorum. O komşum.", "new": "Ali'yi tanıyorum. O öğretmenim."}
+{"id": "no-gender-and-o.5", "field": "en", "old": "I know Ali. He is my neighbor.", "new": "I know Ali. He is my teacher."}
+{"id": "no-gender-and-o.5", "field": "ex", "old": "Ali'yi tanıyorum. O komşum.", "new": "Ali'yi tanıyorum. O öğretmenim."}
+{"id": "no-gender-and-o.5", "field": "exEn", "old": "I know Ali. He is my neighbor.", "new": "I know Ali. He is my teacher."}
+{"id": "no-gender-and-o.7", "field": "fr", "old": "Bu benim ablam. O öğretmen.", "new": "Bu benim kız kardeşim. O öğretmen."}
+{"id": "no-gender-and-o.7", "field": "en", "old": "This is my older sister. She is a teacher.", "new": "This is my sister. She is a teacher."}
+{"id": "no-gender-and-o.7", "field": "ex", "old": "Bu benim ablam. O öğretmen.", "new": "Bu benim kız kardeşim. O öğretmen."}
+{"id": "no-gender-and-o.7", "field": "exEn", "old": "This is my older sister. She is a teacher.", "new": "This is my sister. She is a teacher."}
+{"id": "no-gender-and-o.7", "field": "note", "old": "Ablam supplies the family relationship.", "new": "Kız kardeşim supplies the family relationship."}
+{"id": "no-gender-and-o.8", "field": "fr", "old": "Dedem yürüyor. O çok hızlı.", "new": "Amcam yürüyor. O çok hızlı."}
+{"id": "no-gender-and-o.8", "field": "en", "old": "My grandfather is walking. He is very fast.", "new": "My uncle is walking. He is very fast."}
+{"id": "no-gender-and-o.8", "field": "ex", "old": "Dedem yürüyor. O çok hızlı.", "new": "Amcam yürüyor. O çok hızlı."}
+{"id": "no-gender-and-o.8", "field": "exEn", "old": "My grandfather is walking. He is very fast.", "new": "My uncle is walking. He is very fast."}
+{"id": "no-gender-and-o.p1", "field": "fr", "old": "Teyzem geldi. ___ evde.", "new": "Annem geldi. ___ evde."}
+{"id": "no-gender-and-o.p1", "field": "ex", "old": "Teyzem geldi. O evde.", "new": "Annem geldi. O evde."}
+{"id": "no-gender-and-o.p1", "field": "exEn", "old": "My aunt has arrived. She is at home.", "new": "My mother has arrived. She is at home."}
+{"id": "no-gender-and-o.p1", "field": "ask", "old": "Choose the pronoun for my aunt. Teyzem geldi. ___ evde.", "new": "Choose the pronoun for my mother. Annem geldi. ___ evde."}
+{"id": "no-definite-article-bir.6", "field": "fr", "old": "Kırmızı bir elma istiyorum.", "new": "Kırmızı bir araba istiyorum."}
+{"id": "no-definite-article-bir.6", "field": "en", "old": "I want a red apple.", "new": "I want a red car."}
+{"id": "no-definite-article-bir.6", "field": "ex", "old": "Kırmızı bir elma istiyorum.", "new": "Kırmızı bir araba istiyorum."}
+{"id": "no-definite-article-bir.6", "field": "exEn", "old": "I want a red apple.", "new": "I want a red car."}
+{"id": "no-definite-article-bir.6", "field": "blank", "old": "Kırmızı bir elma", "new": "Kırmızı bir araba"}
+{"id": "no-definite-article-bir.7", "field": "fr", "old": "Pencere kapalı.", "new": "Okul kapalı."}
+{"id": "no-definite-article-bir.7", "field": "en", "old": "The window is closed.", "new": "The school is closed."}
+{"id": "no-definite-article-bir.7", "field": "ex", "old": "Pencere kapalı.", "new": "Okul kapalı."}
+{"id": "no-definite-article-bir.7", "field": "exEn", "old": "The window is closed.", "new": "The school is closed."}
+{"id": "no-definite-article-bir.7", "field": "blank", "old": "Pencere", "new": "Okul"}
+{"id": "no-definite-article-bir.p1", "field": "en", "old": "Mavi bir kalem", "new": "Mavi bir çanta"}
+{"id": "no-definite-article-bir.p1", "field": "options", "old": "Mavi kalem bir", "new": "Mavi çanta bir"}
+{"id": "no-definite-article-bir.p1", "field": "options", "old": "Bir kalem mavi", "new": "Bir çanta mavi"}
+{"id": "no-definite-article-bir.p1", "field": "options", "old": "Kalem bir mavi", "new": "Çanta bir mavi"}
+{"id": "no-definite-article-bir.p1", "field": "ex", "old": "Mavi bir kalem aldım.", "new": "Mavi bir çanta aldım."}
+{"id": "i-type-vowel-harmony", "field": "teaching.contrast.1.fr", "old": "Gözüm ağrıyor.", "new": "Gözüm iyi görüyor."}
+{"id": "i-type-vowel-harmony", "field": "teaching.contrast.1.en", "old": "My eye hurts.", "new": "My eye sees well."}
+{"id": "i-type-vowel-harmony.3", "field": "fr", "old": "Gözüm ağrıyor.", "new": "Gözüm iyi görüyor."}
+{"id": "i-type-vowel-harmony.3", "field": "en", "old": "My eye hurts.", "new": "My eye sees well."}
+{"id": "i-type-vowel-harmony.3", "field": "ex", "old": "Gözüm ağrıyor.", "new": "Gözüm iyi görüyor."}
+{"id": "i-type-vowel-harmony.3", "field": "exEn", "old": "My eye hurts.", "new": "My eye sees well."}
+{"id": "suffix-consonant-alternation", "field": "teaching.examples.1.fr", "old": "Parkta buluşuyoruz.", "new": "Parkta oturuyoruz."}
+{"id": "suffix-consonant-alternation", "field": "teaching.examples.1.en", "old": "We are meeting in the park.", "new": "We are sitting in the park."}
+{"id": "suffix-consonant-alternation.1", "field": "fr", "old": "Parkta buluşuyoruz.", "new": "Parkta oturuyoruz."}
+{"id": "suffix-consonant-alternation.1", "field": "en", "old": "We are meeting in the park.", "new": "We are sitting in the park."}
+{"id": "suffix-consonant-alternation.1", "field": "ex", "old": "Parkta buluşuyoruz.", "new": "Parkta oturuyoruz."}
+{"id": "suffix-consonant-alternation.1", "field": "exEn", "old": "We are meeting in the park.", "new": "We are sitting in the park."}
+{"id": "suffix-consonant-alternation.7", "field": "fr", "old": "Sepette elma var.", "new": "Cepte para var."}
+{"id": "suffix-consonant-alternation.7", "field": "en", "old": "There is an apple in the basket.", "new": "There is money in the pocket."}
+{"id": "suffix-consonant-alternation.7", "field": "ex", "old": "Sepette elma var.", "new": "Cepte para var."}
+{"id": "suffix-consonant-alternation.7", "field": "exEn", "old": "There is an apple in the basket.", "new": "There is money in the pocket."}
+{"id": "suffix-consonant-alternation.7", "field": "blank", "old": "Sepette", "new": "Cepte"}
+{"id": "buffer-consonants.8", "field": "fr", "old": "Masayı sildim.", "new": "Masayı gördüm."}
+{"id": "buffer-consonants.8", "field": "en", "old": "I wiped the table.", "new": "I saw the table."}
+{"id": "buffer-consonants.8", "field": "ex", "old": "Masayı sildim.", "new": "Masayı gördüm."}
+{"id": "buffer-consonants.8", "field": "exEn", "old": "I wiped the table.", "new": "I saw the table."}
+{"id": "consonant-softening.7", "field": "fr", "old": "Burnum üşüyor.", "new": "Burnum soğuk."}
+{"id": "consonant-softening.7", "field": "ex", "old": "Burnum üşüyor.", "new": "Burnum soğuk."}
+{"id": "consonant-softening.8", "field": "fr", "old": "Şehri gezdik.", "new": "Şehri gördük."}
+{"id": "consonant-softening.8", "field": "en", "old": "We toured the city.", "new": "We saw the city."}
+{"id": "consonant-softening.8", "field": "ex", "old": "Şehri gezdik.", "new": "Şehri gördük."}
+{"id": "consonant-softening.8", "field": "exEn", "old": "We toured the city.", "new": "We saw the city."}
+{"id": "consonant-softening.9", "field": "fr", "old": "Kâğıdı katladım.", "new": "Kâğıdı aldım."}
+{"id": "consonant-softening.9", "field": "en", "old": "I folded the paper.", "new": "I took the paper."}
+{"id": "consonant-softening.9", "field": "ex", "old": "Kâğıdı katladım.", "new": "Kâğıdı aldım."}
+{"id": "consonant-softening.9", "field": "exEn", "old": "I folded the paper.", "new": "I took the paper."}
+{"id": "consonant-softening.p2", "field": "ex", "old": "Ağzım kuru.", "new": "Ağzım açık."}
+{"id": "consonant-softening.p2", "field": "exEn", "old": "My mouth is dry.", "new": "My mouth is open."}
+{"id": "personal-endings-copula", "field": "teaching.examples.2.fr", "old": "Yorgunsun.", "new": "Uzunsun."}
+{"id": "personal-endings-copula", "field": "teaching.examples.2.en", "old": "You are tired.", "new": "You are tall."}
+{"id": "personal-endings-copula", "field": "teaching.contrast.1.fr", "old": "Ablam hastanede çalışıyor. O doktor.", "new": "Annem hastanede çalışıyor. O doktor."}
+{"id": "personal-endings-copula", "field": "teaching.contrast.1.en", "old": "My older sister works at a hospital. She is a doctor.", "new": "My mother works at a hospital. She is a doctor."}
+{"id": "personal-endings-copula.2", "field": "fr", "old": "Yorgunsun.", "new": "Uzunsun."}
+{"id": "personal-endings-copula.2", "field": "en", "old": "You are tired.", "new": "You are tall."}
+{"id": "personal-endings-copula.2", "field": "ex", "old": "Yorgunsun.", "new": "Uzunsun."}
+{"id": "personal-endings-copula.2", "field": "exEn", "old": "You are tired.", "new": "You are tall."}
+{"id": "personal-endings-copula.2", "field": "blank", "old": "Yorgunsun", "new": "Uzunsun"}
+{"id": "personal-endings-copula.3", "field": "fr", "old": "Ablam hastanede çalışıyor. O doktor.", "new": "Annem hastanede çalışıyor. O doktor."}
+{"id": "personal-endings-copula.3", "field": "en", "old": "My older sister works at a hospital. She is a doctor.", "new": "My mother works at a hospital. She is a doctor."}
+{"id": "personal-endings-copula.3", "field": "ex", "old": "Ablam hastanede çalışıyor. O doktor.", "new": "Annem hastanede çalışıyor. O doktor."}
+{"id": "personal-endings-copula.3", "field": "exEn", "old": "My older sister works at a hospital. She is a doctor.", "new": "My mother works at a hospital. She is a doctor."}
+{"id": "personal-endings-copula.p2", "field": "fr", "old": "Biz ___. (yorgun)", "new": "Biz ___. (uzun)"}
+{"id": "personal-endings-copula.p2", "field": "en", "old": "yorgunuz", "new": "uzunuz"}
+{"id": "personal-endings-copula.p2", "field": "options", "old": "yorgunum", "new": "uzunum"}
+{"id": "personal-endings-copula.p2", "field": "options", "old": "yorgunsun", "new": "uzunsun"}
+{"id": "personal-endings-copula.p2", "field": "options", "old": "yorgunsunuz", "new": "uzunsunuz"}
+{"id": "personal-endings-copula.p2", "field": "ex", "old": "Biz yorgunuz.", "new": "Biz uzunuz."}
+{"id": "personal-endings-copula.p2", "field": "exEn", "old": "We are tired.", "new": "We are tall."}
+{"id": "personal-endings-copula.p2", "field": "ask", "old": "Choose the ending for we. Biz ___. (yorgun)", "new": "Choose the ending for we. Biz ___. (uzun)"}
+{"id": "plural-lar-ler", "field": "teaching.rule", "old": "For an ordinary plural, use -lar or -ler according to the last vowel. After a numeral or a quantity such as birkaç, keep the noun singular. Üç elma already tells you there are three.", "new": "For an ordinary plural, use -lar or -ler according to the last vowel. After a numeral or a quantity such as birkaç, keep the noun singular. Üç çay already tells you there are three."}
+{"id": "plural-lar-ler", "field": "teaching.examples.1.fr", "old": "Kalemler masada.", "new": "Çiçekler masada."}
+{"id": "plural-lar-ler", "field": "teaching.examples.1.en", "old": "The pens are on the table.", "new": "The flowers are on the table."}
+{"id": "plural-lar-ler.1", "field": "fr", "old": "Kalemler masada.", "new": "Çiçekler masada."}
+{"id": "plural-lar-ler.1", "field": "en", "old": "The pens are on the table.", "new": "The flowers are on the table."}
+{"id": "plural-lar-ler.1", "field": "ex", "old": "Kalemler masada.", "new": "Çiçekler masada."}
+{"id": "plural-lar-ler.1", "field": "exEn", "old": "The pens are on the table.", "new": "The flowers are on the table."}
+{"id": "plural-lar-ler.1", "field": "blank", "old": "Kalemler", "new": "Çiçekler"}
+{"id": "plural-lar-ler.4", "field": "fr", "old": "Üç elma yedim.", "new": "Üç çay içtim."}
+{"id": "plural-lar-ler.4", "field": "en", "old": "I ate three apples.", "new": "I drank three teas."}
+{"id": "plural-lar-ler.4", "field": "ex", "old": "Üç elma yedim.", "new": "Üç çay içtim."}
+{"id": "plural-lar-ler.4", "field": "exEn", "old": "I ate three apples.", "new": "I drank three teas."}
+{"id": "plural-lar-ler.4", "field": "blank", "old": "elma", "new": "çay"}
+{"id": "plural-lar-ler.8", "field": "fr", "old": "Bardaklar temiz.", "new": "Odalar temiz."}
+{"id": "plural-lar-ler.8", "field": "en", "old": "The glasses are clean.", "new": "The rooms are clean."}
+{"id": "plural-lar-ler.8", "field": "ex", "old": "Bardaklar temiz.", "new": "Odalar temiz."}
+{"id": "plural-lar-ler.8", "field": "exEn", "old": "The glasses are clean.", "new": "The rooms are clean."}
+{"id": "plural-lar-ler.8", "field": "blank", "old": "Bardaklar", "new": "Odalar"}
+{"id": "plural-lar-ler.p2", "field": "fr", "old": "Bir sandalye, çok sayıda ___.", "new": "Bir masa, çok sayıda ___."}
+{"id": "plural-lar-ler.p2", "field": "en", "old": "sandalye", "new": "masa"}
+{"id": "plural-lar-ler.p2", "field": "options", "old": "sandalyeler", "new": "masalar"}
+{"id": "plural-lar-ler.p2", "field": "options", "old": "sandalyeleri", "new": "masaları"}
+{"id": "plural-lar-ler.p2", "field": "options", "old": "sandalyeye", "new": "masaya"}
+{"id": "plural-lar-ler.p2", "field": "ex", "old": "Çok sayıda sandalye var.", "new": "Çok sayıda masa var."}
+{"id": "plural-lar-ler.p2", "field": "ask", "old": "Which form follows çok sayıda? Bir sandalye, çok sayıda ___.", "new": "Which form follows çok sayıda? Bir masa, çok sayıda ___."}
+{"id": "var-and-yok", "field": "teaching.examples.2.fr", "old": "Evde ekmek yok.", "new": "Evde su yok."}
+{"id": "var-and-yok", "field": "teaching.examples.2.en", "old": "There is no bread at home.", "new": "There is no water at home."}
+{"id": "var-and-yok.2", "field": "fr", "old": "Evde ekmek yok.", "new": "Evde su yok."}
+{"id": "var-and-yok.2", "field": "en", "old": "There is no bread at home.", "new": "There is no water at home."}
+{"id": "var-and-yok.2", "field": "ex", "old": "Evde ekmek yok.", "new": "Evde su yok."}
+{"id": "var-and-yok.2", "field": "exEn", "old": "There is no bread at home.", "new": "There is no water at home."}
+{"id": "var-and-yok.5", "field": "fr", "old": "Markette süt var.", "new": "Evde çay var."}
+{"id": "var-and-yok.5", "field": "en", "old": "There is milk at the market.", "new": "There is tea at home."}
+{"id": "var-and-yok.5", "field": "ex", "old": "Markette süt var.", "new": "Evde çay var."}
+{"id": "var-and-yok.5", "field": "exEn", "old": "There is milk at the market.", "new": "There is tea at home."}
+{"id": "var-and-yok.9", "field": "fr", "old": "Buzdolabında peynir yok.", "new": "Odada kimse yok."}
+{"id": "var-and-yok.9", "field": "en", "old": "There is no cheese in the fridge.", "new": "There is nobody in the room."}
+{"id": "var-and-yok.9", "field": "ex", "old": "Buzdolabında peynir yok.", "new": "Odada kimse yok."}
+{"id": "var-and-yok.9", "field": "exEn", "old": "There is no cheese in the fridge.", "new": "There is nobody in the room."}
+{"id": "var-and-yok.10", "field": "fr", "old": "Boş sandalye var mı?", "new": "Boş oda var mı?"}
+{"id": "var-and-yok.10", "field": "en", "old": "Is there a free chair?", "new": "Is there a free room?"}
+{"id": "var-and-yok.10", "field": "ex", "old": "Boş sandalye var mı?", "new": "Boş oda var mı?"}
+{"id": "var-and-yok.10", "field": "exEn", "old": "Is there a free chair?", "new": "Is there a free room?"}
+{"id": "var-and-yok.p2", "field": "fr", "old": "Masada bir tabak görüyorum. Masada tabak ___.", "new": "Masada bir çanta görüyorum. Masada çanta ___."}
+{"id": "var-and-yok.p2", "field": "ex", "old": "Masada tabak var.", "new": "Masada çanta var."}
+{"id": "var-and-yok.p2", "field": "ask", "old": "Choose the word for presence. Masada bir tabak görüyorum. Masada tabak ___.", "new": "Choose the word for presence. Masada bir çanta görüyorum. Masada çanta ___."}
+{"id": "possessive-suffixes", "field": "teaching.examples.2.fr", "old": "Kalemin düştü.", "new": "Telefonun düştü."}
+{"id": "possessive-suffixes", "field": "teaching.examples.2.en", "old": "Your pen fell.", "new": "Your phone fell."}
+{"id": "possessive-suffixes.2", "field": "fr", "old": "Kalemin düştü.", "new": "Telefonun düştü."}
+{"id": "possessive-suffixes.2", "field": "en", "old": "Your pen fell.", "new": "Your phone fell."}
+{"id": "possessive-suffixes.2", "field": "ex", "old": "Kalemin düştü.", "new": "Telefonun düştü."}
+{"id": "possessive-suffixes.2", "field": "exEn", "old": "Your pen fell.", "new": "Your phone fell."}
+{"id": "possessive-suffixes.2", "field": "blank", "old": "Kalemin", "new": "Telefonun"}
+{"id": "possessive-suffixes.p1", "field": "fr", "old": "Benim ___ kayboldu. (bilet)", "new": "Benim ___ kayboldu. (çanta)"}
+{"id": "possessive-suffixes.p1", "field": "en", "old": "biletim", "new": "çantam"}
+{"id": "possessive-suffixes.p1", "field": "options", "old": "biletin", "new": "çantan"}
+{"id": "possessive-suffixes.p1", "field": "options", "old": "biletiniz", "new": "çantanız"}
+{"id": "possessive-suffixes.p1", "field": "options", "old": "bileti", "new": "çantası"}
+{"id": "possessive-suffixes.p1", "field": "ex", "old": "Benim biletim kayboldu.", "new": "Benim çantam kayboldu."}
+{"id": "possessive-suffixes.p1", "field": "ask", "old": "Choose my ticket. Benim ___ kayboldu. (bilet)", "new": "Choose my bag. Benim ___ kayboldu. (çanta)"}
+{"id": "genitive-possessive-construction.p3", "field": "fr", "old": "Senin ___ burada. (bilet)", "new": "Senin ___ burada. (çanta)"}
+{"id": "genitive-possessive-construction.p3", "field": "en", "old": "biletin", "new": "çantan"}
+{"id": "genitive-possessive-construction.p3", "field": "options", "old": "biletim", "new": "çantam"}
+{"id": "genitive-possessive-construction.p3", "field": "options", "old": "biletimiz", "new": "çantamız"}
+{"id": "genitive-possessive-construction.p3", "field": "options", "old": "bilet", "new": "çanta"}
+{"id": "genitive-possessive-construction.p3", "field": "ex", "old": "Senin biletin burada.", "new": "Senin çantan burada."}
+{"id": "genitive-possessive-construction.p3", "field": "ask", "old": "Choose your ticket. Senin ___ burada. (bilet)", "new": "Choose your bag. Senin ___ burada. (çanta)"}
+{"id": "noun-compounds-si", "field": "teaching.contrast.1.fr", "old": "Okul bahçesi geniş.", "new": "Okul bahçesi büyük."}
+{"id": "noun-compounds-si", "field": "teaching.contrast.1.en", "old": "The schoolyard is spacious.", "new": "The schoolyard is big."}
+{"id": "noun-compounds-si.3", "field": "fr", "old": "Okul bahçesi geniş.", "new": "Okul bahçesi büyük."}
+{"id": "noun-compounds-si.3", "field": "en", "old": "The schoolyard is spacious.", "new": "The schoolyard is big."}
+{"id": "noun-compounds-si.3", "field": "ex", "old": "Okul bahçesi geniş.", "new": "Okul bahçesi büyük."}
+{"id": "noun-compounds-si.3", "field": "exEn", "old": "The schoolyard is spacious.", "new": "The schoolyard is big."}
+{"id": "having-benim-var.5", "field": "fr", "old": "Biletiniz var mı?", "new": "Çantanız var mı?"}
+{"id": "having-benim-var.5", "field": "en", "old": "Do you have a ticket?", "new": "Do you have a bag?"}
+{"id": "having-benim-var.5", "field": "ex", "old": "Biletiniz var mı?", "new": "Çantanız var mı?"}
+{"id": "having-benim-var.5", "field": "exEn", "old": "Do you have a ticket?", "new": "Do you have a bag?"}
+{"id": "having-benim-var.5", "field": "blank", "old": "Biletiniz", "new": "Çantanız"}
+{"id": "having-benim-var.5", "field": "note", "old": "Biletiniz is appropriate for polite you.", "new": "Çantanız is appropriate for polite you."}
+{"id": "having-benim-var.6", "field": "fr", "old": "Kalemim yok.", "new": "Telefonum yok."}
+{"id": "having-benim-var.6", "field": "en", "old": "I do not have a pen.", "new": "I do not have a phone."}
+{"id": "having-benim-var.6", "field": "ex", "old": "Kalemim yok.", "new": "Telefonum yok."}
+{"id": "having-benim-var.6", "field": "exEn", "old": "I do not have a pen.", "new": "I do not have a phone."}
+{"id": "having-benim-var.6", "field": "blank", "old": "Kalemim", "new": "Telefonum"}
+{"id": "reported-past-mis.2", "field": "fr", "old": "Yerler ıslak. Yağmur yağmış.", "new": "Yerde su var. Yağmur yağmış."}
+{"id": "reported-past-mis.2", "field": "en", "old": "The ground is wet. It looks as though it rained.", "new": "There is water on the ground. It looks as though it rained."}
+{"id": "reported-past-mis.2", "field": "ex", "old": "Yerler ıslak. Yağmur yağmış.", "new": "Yerde su var. Yağmur yağmış."}
+{"id": "reported-past-mis.2", "field": "exEn", "old": "The ground is wet. It looks as though it rained.", "new": "There is water on the ground. It looks as though it rained."}
+{"id": "reported-past-mis.2", "field": "note", "old": "The wet ground is evidence.", "new": "The water on the ground is evidence."}
+{"id": "reported-past-mis.8", "field": "fr", "old": "Ece'ye göre otobüs gecikmiş.", "new": "Ece'ye göre otobüs gelmemiş."}
+{"id": "reported-past-mis.8", "field": "en", "old": "According to Ece, the bus was delayed.", "new": "According to Ece, the bus has not come."}
+{"id": "reported-past-mis.8", "field": "ex", "old": "Ece'ye göre otobüs gecikmiş.", "new": "Ece'ye göre otobüs gelmemiş."}
+{"id": "reported-past-mis.8", "field": "exEn", "old": "According to Ece, the bus was delayed.", "new": "According to Ece, the bus has not come."}
+{"id": "reported-past-mis.8", "field": "blank", "old": "gecikmiş", "new": "gelmemiş"}
+{"id": "reported-past-mis.9", "field": "fr", "old": "Biletler tükenmiş.", "new": "Biletler bitmiş."}
+{"id": "reported-past-mis.9", "field": "ex", "old": "Biletler tükenmiş.", "new": "Biletler bitmiş."}
+{"id": "reported-past-mis.9", "field": "blank", "old": "tükenmiş", "new": "bitmiş"}
+{"id": "reported-past-mis", "field": "teaching.examples.2.fr", "old": "Yerler ıslak. Yağmur yağmış.", "new": "Yerde su var. Yağmur yağmış."}
+{"id": "reported-past-mis", "field": "teaching.examples.2.en", "old": "The ground is wet. It looks as though it rained.", "new": "There is water on the ground. It looks as though it rained."}
+{"id": "reported-past-mis", "field": "teaching.examples.2.note", "old": "The wet ground is evidence.", "new": "The water on the ground is evidence."}
+{"id": "spatial-nouns-ust-alt.4", "field": "fr", "old": "Durak okulun önünde.", "new": "Park okulun önünde."}
+{"id": "spatial-nouns-ust-alt.4", "field": "en", "old": "The stop is in front of the school.", "new": "The park is in front of the school."}
+{"id": "spatial-nouns-ust-alt.4", "field": "ex", "old": "Durak okulun önünde.", "new": "Park okulun önünde."}
+{"id": "spatial-nouns-ust-alt.4", "field": "exEn", "old": "The stop is in front of the school.", "new": "The park is in front of the school."}
+{"id": "spatial-nouns-ust-alt.10", "field": "fr", "old": "Kitabı rafın üstüne bıraktım.", "new": "Kitabı masanın üstüne bıraktım."}
+{"id": "spatial-nouns-ust-alt.10", "field": "en", "old": "I left the book on top of the shelf.", "new": "I left the book on top of the table."}
+{"id": "spatial-nouns-ust-alt.10", "field": "ex", "old": "Kitabı rafın üstüne bıraktım.", "new": "Kitabı masanın üstüne bıraktım."}
+{"id": "spatial-nouns-ust-alt.10", "field": "exEn", "old": "I left the book on top of the shelf.", "new": "I left the book on top of the table."}
+{"id": "spatial-nouns-ust-alt.p3", "field": "ex", "old": "Kafe okulun karşısında.", "new": "Otel okulun karşısında."}
+{"id": "spatial-nouns-ust-alt.p3", "field": "exEn", "old": "The café is across from the school.", "new": "The hotel is across from the school."}
+{"id": "spatial-nouns-ust-alt.p3", "field": "ask", "old": "Where is the café? Okulun karşısında.", "new": "Where is the hotel? Okulun karşısında."}
+{"id": "postpositions-case-governed.2", "field": "fr", "old": "Yemekten önce ellerini yıka.", "new": "Yemekten önce biraz dinlen."}
+{"id": "postpositions-case-governed.2", "field": "en", "old": "Wash your hands before the meal.", "new": "Rest a little before the meal."}
+{"id": "postpositions-case-governed.2", "field": "ex", "old": "Yemekten önce ellerini yıka.", "new": "Yemekten önce biraz dinlen."}
+{"id": "postpositions-case-governed.2", "field": "exEn", "old": "Wash your hands before the meal.", "new": "Rest a little before the meal."}
+{"id": "postpositions-case-governed", "field": "teaching.examples.2.fr", "old": "Yemekten önce ellerini yıka.", "new": "Yemekten önce biraz dinlen."}
+{"id": "postpositions-case-governed", "field": "teaching.examples.2.en", "old": "Wash your hands before the meal.", "new": "Rest a little before the meal."}
+{"id": "comparative-superlative.1", "field": "fr", "old": "Bu yol ötekinden daha kısa.", "new": "Bu yol öbüründen daha kısa."}
+{"id": "comparative-superlative.1", "field": "ex", "old": "Bu yol ötekinden daha kısa.", "new": "Bu yol öbüründen daha kısa."}
+{"id": "comparative-superlative.p1", "field": "fr", "old": "Bu ev ötekinden ___ büyük.", "new": "Bu ev öbüründen ___ büyük."}
+{"id": "comparative-superlative.p1", "field": "ex", "old": "Bu ev ötekinden daha büyük.", "new": "Bu ev öbüründen daha büyük."}
+{"id": "comparative-superlative.p1", "field": "ask", "old": "Choose the comparative. Bu ev ötekinden ___ büyük.", "new": "Choose the comparative. Bu ev öbüründen ___ büyük."}
+{"id": "comparative-superlative", "field": "teaching.examples.1.fr", "old": "Bu yol ötekinden daha kısa.", "new": "Bu yol öbüründen daha kısa."}
+{"id": "necessity-mali-lazim.8", "field": "fr", "old": "Bu formu doldurmak zorundasınız.", "new": "Bu kitabı okumak zorundasınız."}
+{"id": "necessity-mali-lazim.8", "field": "en", "old": "You are required to fill out this form.", "new": "You are required to read this book."}
+{"id": "necessity-mali-lazim.8", "field": "ex", "old": "Bu formu doldurmak zorundasınız.", "new": "Bu kitabı okumak zorundasınız."}
+{"id": "necessity-mali-lazim.8", "field": "exEn", "old": "You are required to fill out this form.", "new": "You are required to read this book."}
+{"id": "necessity-mali-lazim.8", "field": "blank", "old": "doldurmak zorundasınız", "new": "okumak zorundasınız"}
+{"id": "optative-alim.p1", "field": "fr", "old": "Biz de ___ mı? (katılmak)", "new": "Biz de ___ mi? (gitmek)"}
+{"id": "optative-alim.p1", "field": "en", "old": "katılalım", "new": "gidelim"}
+{"id": "optative-alim.p1", "field": "options", "old": "katılayım", "new": "gideyim"}
+{"id": "optative-alim.p1", "field": "options", "old": "katılsın", "new": "gitsin"}
+{"id": "optative-alim.p1", "field": "options", "old": "katıldım", "new": "gittim"}
+{"id": "optative-alim.p1", "field": "ex", "old": "Biz de katılalım mı?", "new": "Biz de gidelim mi?"}
+{"id": "optative-alim.p1", "field": "exEn", "old": "Shall we join too?", "new": "Shall we go too?"}
+{"id": "optative-alim.p1", "field": "ask", "old": "Choose the shared suggestion. Biz de ___ mı? (katılmak)", "new": "Choose the shared suggestion. Biz de ___ mi? (gitmek)"}
+{"id": "shopping-money-vocab.p1", "field": "fr", "old": "Kilosu elli lira.", "new": "Kilosu yirmi lira."}
+{"id": "shopping-money-vocab.p1", "field": "en", "old": "It costs fifty lira per kilo.", "new": "It costs twenty lira per kilo."}
+{"id": "shopping-money-vocab.p1", "field": "options", "old": "There are fifty pieces.", "new": "There are twenty pieces."}
+{"id": "shopping-money-vocab.p1", "field": "ex", "old": "Kilosu elli lira.", "new": "Kilosu yirmi lira."}
+{"id": "shopping-money-vocab.p1", "field": "exEn", "old": "It costs fifty lira per kilo.", "new": "It costs twenty lira per kilo."}
+{"id": "shopping-money-vocab.p1", "field": "ask", "old": "What price is quoted? Kilosu elli lira.", "new": "What price is quoted? Kilosu yirmi lira."}
+{"id": "invitations-and-arrangements.6", "field": "fr", "old": "Durakta buluşuruz.", "new": "Okulda buluşuruz."}
+{"id": "invitations-and-arrangements.6", "field": "en", "old": "We can meet at the stop.", "new": "We can meet at school."}
+{"id": "invitations-and-arrangements.6", "field": "ex", "old": "Durakta buluşuruz.", "new": "Okulda buluşuruz."}
+{"id": "invitations-and-arrangements.6", "field": "exEn", "old": "We can meet at the stop.", "new": "We can meet at school."}
+{"id": "invitations-and-arrangements.6", "field": "note", "old": "The stop is the meeting place.", "new": "The school is the meeting place."}
+{"id": "olmak-as-be.6", "field": "fr", "old": "Dakik olmalıyız.", "new": "Hazır olmalıyız."}
+{"id": "olmak-as-be.6", "field": "en", "old": "We should be punctual.", "new": "We should be ready."}
+{"id": "olmak-as-be.6", "field": "ex", "old": "Dakik olmalıyız.", "new": "Hazır olmalıyız."}
+{"id": "olmak-as-be.6", "field": "exEn", "old": "We should be punctual.", "new": "We should be ready."}
+{"id": "olmak-as-be.10", "field": "fr", "old": "Meğer yer varmış.", "new": "Bak, yer varmış."}
+{"id": "olmak-as-be.10", "field": "en", "old": "It turns out there was room.", "new": "Look, it turns out there is room."}
+{"id": "olmak-as-be.10", "field": "ex", "old": "Meğer yer varmış.", "new": "Bak, yer varmış."}
+{"id": "olmak-as-be.10", "field": "exEn", "old": "It turns out there was room.", "new": "Look, it turns out there is room."}
+{"id": "olmak-as-be.p2", "field": "fr", "old": "İyi bir dinleyici ___ istiyorum.", "new": "İyi bir öğrenci ___ istiyorum."}
+{"id": "olmak-as-be.p2", "field": "ex", "old": "İyi bir dinleyici olmak istiyorum.", "new": "İyi bir öğrenci olmak istiyorum."}
+{"id": "olmak-as-be.p2", "field": "exEn", "old": "I want to be a good listener.", "new": "I want to be a good student."}
+{"id": "olmak-as-be.p2", "field": "ask", "old": "Choose the infinitive. İyi bir dinleyici ___ istiyorum.", "new": "Choose the infinitive. İyi bir öğrenci ___ istiyorum."}
+{"id": "ordinals-distributives-tane.7", "field": "fr", "old": "Yarım kilo pirinç istiyorum.", "new": "Yarım kilo şeker istiyorum."}
+{"id": "ordinals-distributives-tane.7", "field": "en", "old": "I want half a kilo of rice.", "new": "I want half a kilo of sugar."}
+{"id": "ordinals-distributives-tane.7", "field": "ex", "old": "Yarım kilo pirinç istiyorum.", "new": "Yarım kilo şeker istiyorum."}
+{"id": "ordinals-distributives-tane.7", "field": "exEn", "old": "I want half a kilo of rice.", "new": "I want half a kilo of sugar."}
+{"id": "ordinals-distributives-tane.9", "field": "fr", "old": "Yüzde on indirim var.", "new": "Bu ürün yüzde on daha ucuz."}
+{"id": "ordinals-distributives-tane.9", "field": "en", "old": "There is a ten percent discount.", "new": "This product is ten percent cheaper."}
+{"id": "ordinals-distributives-tane.9", "field": "ex", "old": "Yüzde on indirim var.", "new": "Bu ürün yüzde on daha ucuz."}
+{"id": "ordinals-distributives-tane.9", "field": "exEn", "old": "There is a ten percent discount.", "new": "This product is ten percent cheaper."}
+{"id": "ordinals-distributives-tane.9", "field": "blank", "old": "Yüzde on", "new": "yüzde on"}
+{"id": "telling-what-you-did.4", "field": "fr", "old": "Öğleden sonra çarşıya gittik.", "new": "Öğleden sonra parka gittik."}
+{"id": "telling-what-you-did.4", "field": "en", "old": "We went to the shops in the afternoon.", "new": "We went to the park in the afternoon."}
+{"id": "telling-what-you-did.4", "field": "ex", "old": "Öğleden sonra çarşıya gittik.", "new": "Öğleden sonra parka gittik."}
+{"id": "telling-what-you-did.4", "field": "exEn", "old": "We went to the shops in the afternoon.", "new": "We went to the park in the afternoon."}
+{"id": "relaying-the-main-point.8", "field": "fr", "old": "Bana trenin geciktiğini söylediler.", "new": "Bana trenin geç kaldığını söylediler."}
+{"id": "relaying-the-main-point.8", "field": "ex", "old": "Bana trenin geciktiğini söylediler.", "new": "Bana trenin geç kaldığını söylediler."}
+{"id": "relaying-the-main-point.p2", "field": "fr", "old": "Ece: Otobüs gecikecek.", "new": "Ece: Otobüs geç kalacak."}
+{"id": "relaying-the-main-point.p2", "field": "ex", "old": "Ece otobüsün gecikeceğini söylüyor.", "new": "Ece otobüsün geç kalacağını söylüyor."}
+{"id": "relaying-the-main-point.p2", "field": "ask", "old": "Which report preserves the message? Ece: Otobüs gecikecek.", "new": "Which report preserves the message? Ece: Otobüs geç kalacak."}
+{"id": "present-continuous-iyor", "field": "teaching.contrast.1.fr", "old": "Durakta bekliyor.", "new": "Kapıda bekliyor."}
+{"id": "present-continuous-iyor", "field": "teaching.contrast.1.en", "old": "She is waiting at the stop.", "new": "She is waiting at the door."}
+{"id": "present-continuous-iyor.3", "field": "fr", "old": "Durakta bekliyor.", "new": "Kapıda bekliyor."}
+{"id": "present-continuous-iyor.3", "field": "en", "old": "She is waiting at the stop.", "new": "She is waiting at the door."}
+{"id": "present-continuous-iyor.3", "field": "ex", "old": "Durakta bekliyor.", "new": "Kapıda bekliyor."}
+{"id": "present-continuous-iyor.3", "field": "exEn", "old": "She is waiting at the stop.", "new": "She is waiting at the door."}
+{"id": "question-particle-mi.p2", "field": "fr", "old": "Çorba tuzlu ___?", "new": "Su soğuk ___?"}
+{"id": "question-particle-mi.p2", "field": "ex", "old": "Çorba tuzlu mu?", "new": "Su soğuk mu?"}
+{"id": "question-particle-mi.p2", "field": "exEn", "old": "Is the soup salty?", "new": "Is the water cold?"}
+{"id": "question-particle-mi.p2", "field": "ask", "old": "Choose the particle after tuzlu. Çorba tuzlu ___?", "new": "Choose the particle after soğuk. Su soğuk ___?"}
+{"id": "sov-word-order.4", "field": "fr", "old": "Annem çorba yapıyor.", "new": "Annem yemek yapıyor."}
+{"id": "sov-word-order.4", "field": "en", "old": "My mother is making soup.", "new": "My mother is cooking."}
+{"id": "sov-word-order.4", "field": "ex", "old": "Annem çorba yapıyor.", "new": "Annem yemek yapıyor."}
+{"id": "sov-word-order.4", "field": "exEn", "old": "My mother is making soup.", "new": "My mother is cooking."}
+{"id": "sov-word-order.4", "field": "blank", "old": "çorba", "new": "yemek"}
+{"id": "sov-word-order.4", "field": "note", "old": "Çorba answers what she is making.", "new": "Yemek answers what she is making."}
+{"id": "sov-word-order.6", "field": "fr", "old": "Deniz resim çiziyor.", "new": "Deniz resim yapıyor."}
+{"id": "sov-word-order.6", "field": "ex", "old": "Deniz resim çiziyor.", "new": "Deniz resim yapıyor."}
+{"id": "sov-word-order.7", "field": "fr", "old": "Biz süt içiyoruz.", "new": "Biz su içiyoruz."}
+{"id": "sov-word-order.7", "field": "en", "old": "We are drinking milk.", "new": "We are drinking water."}
+{"id": "sov-word-order.7", "field": "ex", "old": "Biz süt içiyoruz.", "new": "Biz su içiyoruz."}
+{"id": "sov-word-order.7", "field": "exEn", "old": "We are drinking milk.", "new": "We are drinking water."}
+{"id": "sov-word-order.7", "field": "blank", "old": "süt", "new": "su"}
+{"id": "sov-word-order.p1", "field": "fr", "old": "Ayşe ekmek aldı.", "new": "Ayşe kitap aldı."}
+{"id": "sov-word-order.p1", "field": "en", "old": "Ayşe bought bread.", "new": "Ayşe bought a book."}
+{"id": "sov-word-order.p1", "field": "options", "old": "Bread bought Ayşe.", "new": "A book bought Ayşe."}
+{"id": "sov-word-order.p1", "field": "options", "old": "Ayşe is bread.", "new": "Ayşe is a book."}
+{"id": "sov-word-order.p1", "field": "options", "old": "Ayşe sold bread.", "new": "Ayşe sold a book."}
+{"id": "sov-word-order.p1", "field": "ex", "old": "Ayşe ekmek aldı.", "new": "Ayşe kitap aldı."}
+{"id": "sov-word-order.p1", "field": "exEn", "old": "Ayşe bought bread.", "new": "Ayşe bought a book."}
+{"id": "sov-word-order.p1", "field": "ask", "old": "What does this ordinary subject–object–verb sentence say? Ayşe ekmek aldı.", "new": "What does this ordinary subject–object–verb sentence say? Ayşe kitap aldı."}
+{"id": "sov-word-order.p3", "field": "en", "old": "elma", "new": "balık"}
+{"id": "sov-word-order.p3", "field": "ex", "old": "Can elma yedi.", "new": "Can balık yedi."}
+{"id": "sov-word-order.p3", "field": "exEn", "old": "Can ate an apple.", "new": "Can ate fish."}
+{"id": "locative-da", "field": "teaching.examples.2.fr", "old": "Saat beşte buluşalım.", "new": "Saat beşte gidelim."}
+{"id": "locative-da", "field": "teaching.examples.2.en", "old": "Let's meet at five.", "new": "Let's go at five."}
+{"id": "locative-da.2", "field": "fr", "old": "Saat beşte buluşalım.", "new": "Saat beşte gidelim."}
+{"id": "locative-da.2", "field": "en", "old": "Let's meet at five.", "new": "Let's go at five."}
+{"id": "locative-da.2", "field": "ex", "old": "Saat beşte buluşalım.", "new": "Saat beşte gidelim."}
+{"id": "locative-da.2", "field": "exEn", "old": "Let's meet at five.", "new": "Let's go at five."}
+{"id": "locative-da.4", "field": "fr", "old": "Bilet cebimde.", "new": "Para cebimde."}
+{"id": "locative-da.4", "field": "en", "old": "The ticket is in my pocket.", "new": "The money is in my pocket."}
+{"id": "locative-da.4", "field": "ex", "old": "Bilet cebimde.", "new": "Para cebimde."}
+{"id": "locative-da.4", "field": "exEn", "old": "The ticket is in my pocket.", "new": "The money is in my pocket."}
+{"id": "locative-da.p3", "field": "fr", "old": "Çorba nerede? ___. (mutfak)", "new": "Kedi nerede? ___. (park)"}
+{"id": "locative-da.p3", "field": "en", "old": "Mutfakta", "new": "Parkta"}
+{"id": "locative-da.p3", "field": "options", "old": "Mutfağa", "new": "Parka"}
+{"id": "locative-da.p3", "field": "options", "old": "Mutfaktan", "new": "Parktan"}
+{"id": "locative-da.p3", "field": "options", "old": "Mutfağı", "new": "Parkı"}
+{"id": "locative-da.p3", "field": "ex", "old": "Çorba mutfakta.", "new": "Kedi parkta."}
+{"id": "locative-da.p3", "field": "ask", "old": "Choose the location. Çorba nerede? ___. (mutfak)", "new": "Choose the location. Kedi nerede? ___. (park)"}
+{"id": "verb-negation-and-degil.5", "field": "fr", "old": "Biz yorgun değiliz.", "new": "Biz hazır değiliz."}
+{"id": "verb-negation-and-degil.5", "field": "en", "old": "We are not tired.", "new": "We are not ready."}
+{"id": "verb-negation-and-degil.5", "field": "ex", "old": "Biz yorgun değiliz.", "new": "Biz hazır değiliz."}
+{"id": "verb-negation-and-degil.5", "field": "exEn", "old": "We are not tired.", "new": "We are not ready."}
+{"id": "verb-negation-and-degil.10", "field": "fr", "old": "Çocuk ağlamıyor.", "new": "Çocuk uyumuyor."}
+{"id": "verb-negation-and-degil.10", "field": "en", "old": "The child is not crying.", "new": "The child is not sleeping."}
+{"id": "verb-negation-and-degil.10", "field": "ex", "old": "Çocuk ağlamıyor.", "new": "Çocuk uyumuyor."}
+{"id": "verb-negation-and-degil.10", "field": "exEn", "old": "The child is not crying.", "new": "The child is not sleeping."}
+{"id": "verb-negation-and-degil.10", "field": "blank", "old": "ağlamıyor", "new": "uyumuyor"}
+{"id": "dative-a.8", "field": "fr", "old": "Komşuma yazdım.", "new": "Arkadaşıma yazdım."}
+{"id": "dative-a.8", "field": "en", "old": "I wrote to my neighbor.", "new": "I wrote to my friend."}
+{"id": "dative-a.8", "field": "ex", "old": "Komşuma yazdım.", "new": "Arkadaşıma yazdım."}
+{"id": "dative-a.8", "field": "exEn", "old": "I wrote to my neighbor.", "new": "I wrote to my friend."}
+{"id": "dative-a.8", "field": "blank", "old": "Komşuma", "new": "Arkadaşıma"}
+{"id": "ablative-dan", "field": "teaching.contrast.1.fr", "old": "Marketten ekmek aldım.", "new": "Sokaktan geçtim."}
+{"id": "ablative-dan", "field": "teaching.contrast.1.en", "old": "I bought bread from the market.", "new": "I passed through the street."}
+{"id": "ablative-dan.3", "field": "fr", "old": "Marketten ekmek aldım.", "new": "Sokaktan geçtim."}
+{"id": "ablative-dan.3", "field": "en", "old": "I bought bread from the market.", "new": "I passed through the street."}
+{"id": "ablative-dan.3", "field": "ex", "old": "Marketten ekmek aldım.", "new": "Sokaktan geçtim."}
+{"id": "ablative-dan.3", "field": "exEn", "old": "I bought bread from the market.", "new": "I passed through the street."}
+{"id": "ablative-dan.3", "field": "blank", "old": "Marketten", "new": "Sokaktan"}
+{"id": "ablative-dan.8", "field": "fr", "old": "Pencereden bakıyorum.", "new": "Kapıdan bakıyorum."}
+{"id": "ablative-dan.8", "field": "en", "old": "I am looking out of the window.", "new": "I am looking through the door."}
+{"id": "ablative-dan.8", "field": "ex", "old": "Pencereden bakıyorum.", "new": "Kapıdan bakıyorum."}
+{"id": "ablative-dan.8", "field": "exEn", "old": "I am looking out of the window.", "new": "I am looking through the door."}
+{"id": "ablative-dan.8", "field": "blank", "old": "Pencereden", "new": "Kapıdan"}
+{"id": "ablative-dan.8", "field": "note", "old": "Pencereden marks the point you look out from.", "new": "Kapıdan marks the point you look out from."}
+{"id": "with-ile-la.5", "field": "fr", "old": "Kalemle yazdım.", "new": "Elle yazdım."}
+{"id": "with-ile-la.5", "field": "en", "old": "I wrote with a pen.", "new": "I wrote by hand."}
+{"id": "with-ile-la.5", "field": "ex", "old": "Kalemle yazdım.", "new": "Elle yazdım."}
+{"id": "with-ile-la.5", "field": "exEn", "old": "I wrote with a pen.", "new": "I wrote by hand."}
+{"id": "with-ile-la.5", "field": "blank", "old": "Kalemle", "new": "Elle"}
+{"id": "with-ile-la.6", "field": "fr", "old": "Kaşıkla ye.", "new": "Telefonla konuştum."}
+{"id": "with-ile-la.6", "field": "en", "old": "Eat with a spoon.", "new": "I spoke by phone."}
+{"id": "with-ile-la.6", "field": "ex", "old": "Kaşıkla ye.", "new": "Telefonla konuştum."}
+{"id": "with-ile-la.6", "field": "exEn", "old": "Eat with a spoon.", "new": "I spoke by phone."}
+{"id": "with-ile-la.6", "field": "blank", "old": "Kaşıkla", "new": "Telefonla"}
+{"id": "with-ile-la.8", "field": "fr", "old": "Arkadaşlarımla buluştum.", "new": "Arkadaşlarımla gittim."}
+{"id": "with-ile-la.8", "field": "en", "old": "I met up with my friends.", "new": "I went with my friends."}
+{"id": "with-ile-la.8", "field": "ex", "old": "Arkadaşlarımla buluştum.", "new": "Arkadaşlarımla gittim."}
+{"id": "with-ile-la.8", "field": "exEn", "old": "I met up with my friends.", "new": "I went with my friends."}
+{"id": "with-ile-la.9", "field": "fr", "old": "Bisikletle işe gidiyor.", "new": "Gemiyle gidiyor."}
+{"id": "with-ile-la.9", "field": "en", "old": "He goes to work by bicycle.", "new": "He is going by ship."}
+{"id": "with-ile-la.9", "field": "ex", "old": "Bisikletle işe gidiyor.", "new": "Gemiyle gidiyor."}
+{"id": "with-ile-la.9", "field": "exEn", "old": "He goes to work by bicycle.", "new": "He is going by ship."}
+{"id": "with-ile-la.9", "field": "blank", "old": "Bisikletle", "new": "Gemiyle"}
+{"id": "with-ile-la.10", "field": "fr", "old": "Bıçakla kestim.", "new": "Babamla geldim."}
+{"id": "with-ile-la.10", "field": "en", "old": "I cut it with a knife.", "new": "I came with my father."}
+{"id": "with-ile-la.10", "field": "ex", "old": "Bıçakla kestim.", "new": "Babamla geldim."}
+{"id": "with-ile-la.10", "field": "exEn", "old": "I cut it with a knife.", "new": "I came with my father."}
+{"id": "with-ile-la.10", "field": "blank", "old": "Bıçakla", "new": "Babamla"}
+{"id": "with-ile-la.p1", "field": "fr", "old": "Ben işe ___ gidiyorum. (metro)", "new": "Ben işe ___ gidiyorum. (araba)"}
+{"id": "with-ile-la.p1", "field": "en", "old": "metroyla", "new": "arabayla"}
+{"id": "with-ile-la.p1", "field": "options", "old": "metroya", "new": "arabaya"}
+{"id": "with-ile-la.p1", "field": "options", "old": "metrodan", "new": "arabadan"}
+{"id": "with-ile-la.p1", "field": "options", "old": "metroyu", "new": "arabayı"}
+{"id": "with-ile-la.p1", "field": "ex", "old": "Ben işe metroyla gidiyorum.", "new": "Ben işe arabayla gidiyorum."}
+{"id": "with-ile-la.p1", "field": "exEn", "old": "I go to work by metro.", "new": "I go to work by car."}
+{"id": "with-ile-la.p1", "field": "ask", "old": "Choose by metro. Ben işe ___ gidiyorum. (metro)", "new": "Choose by car. Ben işe ___ gidiyorum. (araba)"}
+{"id": "accusative-specific-object.5", "field": "fr", "old": "Kapıyı kapat.", "new": "Kapıyı görüyor musun."}
+{"id": "accusative-specific-object.5", "field": "en", "old": "Close the door.", "new": "Do you see the door."}
+{"id": "accusative-specific-object.5", "field": "ex", "old": "Kapıyı kapat.", "new": "Kapıyı görüyor musun."}
+{"id": "accusative-specific-object.5", "field": "exEn", "old": "Close the door.", "new": "Do you see the door."}
+{"id": "accusative-specific-object.9", "field": "fr", "old": "Annem çorba içiyor.", "new": "Annem çay içiyor."}
+{"id": "accusative-specific-object.9", "field": "en", "old": "My mother is having soup.", "new": "My mother is drinking tea."}
+{"id": "accusative-specific-object.9", "field": "ex", "old": "Annem çorba içiyor.", "new": "Annem çay içiyor."}
+{"id": "accusative-specific-object.9", "field": "exEn", "old": "My mother is having soup.", "new": "My mother is drinking tea."}
+{"id": "accusative-specific-object.9", "field": "blank", "old": "çorba", "new": "çay"}
+{"id": "accusative-specific-object.p1", "field": "fr", "old": "Bu ___ bitirdim. (öykü)", "new": "Bu ___ gördüm. (film)"}
+{"id": "accusative-specific-object.p1", "field": "en", "old": "öyküyü", "new": "filmi"}
+{"id": "accusative-specific-object.p1", "field": "options", "old": "öyküye", "new": "filme"}
+{"id": "accusative-specific-object.p1", "field": "options", "old": "öyküde", "new": "filmde"}
+{"id": "accusative-specific-object.p1", "field": "options", "old": "öyküden", "new": "filmden"}
+{"id": "accusative-specific-object.p1", "field": "ex", "old": "Bu öyküyü bitirdim.", "new": "Bu filmi gördüm."}
+{"id": "accusative-specific-object.p1", "field": "ask", "old": "Choose the specific direct object. Bu ___ bitirdim. (öykü)", "new": "Choose the specific direct object. Bu ___ gördüm. (film)"}
+{"id": "accusative-specific-object.5", "field": "fr", "old": "Kapıyı görüyor musun.", "new": "Kapıyı görüyor musun?"}
+{"id": "accusative-specific-object.5", "field": "ex", "old": "Kapıyı görüyor musun.", "new": "Kapıyı görüyor musun?"}
+{"id": "accusative-specific-object.5", "field": "en", "old": "Do you see the door.", "new": "Do you see the door?"}
+{"id": "accusative-specific-object.5", "field": "exEn", "old": "Do you see the door.", "new": "Do you see the door?"}
+{"id": "demonstratives-bu-su-o", "field": "teaching.examples.1.fr", "old": "Bu benim kalemim.", "new": "Bu benim çantam."}
+{"id": "demonstratives-bu-su-o", "field": "teaching.examples.1.en", "old": "This is my pen.", "new": "This is my bag."}
+{"id": "demonstratives-bu-su-o.1", "field": "fr", "old": "Bu benim kalemim.", "new": "Bu benim çantam."}
+{"id": "demonstratives-bu-su-o.1", "field": "en", "old": "This is my pen.", "new": "This is my bag."}
+{"id": "demonstratives-bu-su-o.1", "field": "ex", "old": "Bu benim kalemim.", "new": "Bu benim çantam."}
+{"id": "demonstratives-bu-su-o.1", "field": "exEn", "old": "This is my pen.", "new": "This is my bag."}
+{"id": "demonstratives-bu-su-o.5", "field": "fr", "old": "Şunu uzatır mısın?", "new": "Şunu verir misin?"}
+{"id": "demonstratives-bu-su-o.5", "field": "en", "old": "Could you pass me that one there?", "new": "Could you give me that one there?"}
+{"id": "demonstratives-bu-su-o.5", "field": "ex", "old": "Şunu uzatır mısın?", "new": "Şunu verir misin?"}
+{"id": "demonstratives-bu-su-o.5", "field": "exEn", "old": "Could you pass me that one there?", "new": "Could you give me that one there?"}
+{"id": "demonstratives-bu-su-o.8", "field": "fr", "old": "Şurada bir sandalye var.", "new": "Şurada bir masa var."}
+{"id": "demonstratives-bu-su-o.8", "field": "en", "old": "There is a chair right over there.", "new": "There is a table right over there."}
+{"id": "demonstratives-bu-su-o.8", "field": "ex", "old": "Şurada bir sandalye var.", "new": "Şurada bir masa var."}
+{"id": "demonstratives-bu-su-o.8", "field": "exEn", "old": "There is a chair right over there.", "new": "There is a table right over there."}
+{"id": "apostrophe-proper-nouns.p2", "field": "fr", "old": "Saat ___ buluşalım. (3)", "new": "Saat ___ gidelim. (3)"}
+{"id": "apostrophe-proper-nouns.p2", "field": "ex", "old": "Saat 3'te buluşalım.", "new": "Saat 3'te gidelim."}
+{"id": "apostrophe-proper-nouns.p2", "field": "exEn", "old": "Let's meet at three.", "new": "Let's go at three."}
+{"id": "apostrophe-proper-nouns.p2", "field": "ask", "old": "Choose the standard spelling with a digit. Saat ___ buluşalım. (3)", "new": "Choose the standard spelling with a digit. Saat ___ gidelim. (3)"}
+{"id": "want-istemek-infinitive", "field": "teaching.contrast.1.fr", "old": "Dinlenmek istiyoruz.", "new": "Kalmak istiyoruz."}
+{"id": "want-istemek-infinitive", "field": "teaching.contrast.1.en", "old": "We want to rest.", "new": "We want to stay."}
+{"id": "want-istemek-infinitive.3", "field": "fr", "old": "Dinlenmek istiyoruz.", "new": "Kalmak istiyoruz."}
+{"id": "want-istemek-infinitive.3", "field": "en", "old": "We want to rest.", "new": "We want to stay."}
+{"id": "want-istemek-infinitive.3", "field": "ex", "old": "Dinlenmek istiyoruz.", "new": "Kalmak istiyoruz."}
+{"id": "want-istemek-infinitive.3", "field": "exEn", "old": "We want to rest.", "new": "We want to stay."}
+{"id": "want-istemek-infinitive.3", "field": "blank", "old": "Dinlenmek", "new": "Kalmak"}
+{"id": "simple-past-di.5", "field": "fr", "old": "Bir elma yedim.", "new": "Bir balık yedim."}
+{"id": "simple-past-di.5", "field": "en", "old": "I ate an apple.", "new": "I ate a fish."}
+{"id": "simple-past-di.5", "field": "ex", "old": "Bir elma yedim.", "new": "Bir balık yedim."}
+{"id": "simple-past-di.5", "field": "exEn", "old": "I ate an apple.", "new": "I ate a fish."}
+{"id": "imperative-and-in.5", "field": "fr", "old": "Biraz dinlenin.", "new": "Biraz bekleyin."}
+{"id": "imperative-and-in.5", "field": "en", "old": "Please rest a little.", "new": "Please wait a little."}
+{"id": "imperative-and-in.5", "field": "ex", "old": "Biraz dinlenin.", "new": "Biraz bekleyin."}
+{"id": "imperative-and-in.5", "field": "exEn", "old": "Please rest a little.", "new": "Please wait a little."}
+{"id": "imperative-and-in.5", "field": "blank", "old": "dinlenin", "new": "bekleyin"}
+{"id": "imperative-and-in.6", "field": "fr", "old": "Girmeyin, yerler ıslak.", "new": "Girmeyin, oda dolu."}
+{"id": "imperative-and-in.6", "field": "en", "old": "Do not go in, the floor is wet.", "new": "Do not go in, the room is full."}
+{"id": "imperative-and-in.6", "field": "ex", "old": "Girmeyin, yerler ıslak.", "new": "Girmeyin, oda dolu."}
+{"id": "imperative-and-in.6", "field": "exEn", "old": "Do not go in, the floor is wet.", "new": "Do not go in, the room is full."}
+{"id": "imperative-and-in.9", "field": "fr", "old": "Kitabı kapat.", "new": "Kitabı al."}
+{"id": "imperative-and-in.9", "field": "en", "old": "Close the book.", "new": "Take the book."}
+{"id": "imperative-and-in.9", "field": "ex", "old": "Kitabı kapat.", "new": "Kitabı al."}
+{"id": "imperative-and-in.9", "field": "exEn", "old": "Close the book.", "new": "Take the book."}
+{"id": "imperative-and-in.9", "field": "blank", "old": "kapat", "new": "al"}
+{"id": "coordinating-conjunctions", "field": "teaching.examples.2.fr", "old": "Gitmek istiyorum ama yorgunum.", "new": "Gitmek istiyorum ama param yok."}
+{"id": "coordinating-conjunctions", "field": "teaching.examples.2.en", "old": "I want to go, but I am tired.", "new": "I want to go, but I have no money."}
+{"id": "coordinating-conjunctions.2", "field": "fr", "old": "Gitmek istiyorum ama yorgunum.", "new": "Gitmek istiyorum ama param yok."}
+{"id": "coordinating-conjunctions.2", "field": "en", "old": "I want to go, but I am tired.", "new": "I want to go, but I have no money."}
+{"id": "coordinating-conjunctions.2", "field": "ex", "old": "Gitmek istiyorum ama yorgunum.", "new": "Gitmek istiyorum ama param yok."}
+{"id": "coordinating-conjunctions.2", "field": "exEn", "old": "I want to go, but I am tired.", "new": "I want to go, but I have no money."}
+{"id": "coordinating-conjunctions.5", "field": "fr", "old": "Elma ve armut aldık.", "new": "Çanta ve masa aldık."}
+{"id": "coordinating-conjunctions.5", "field": "en", "old": "We bought apples and pears.", "new": "We bought a bag and a table."}
+{"id": "coordinating-conjunctions.5", "field": "ex", "old": "Elma ve armut aldık.", "new": "Çanta ve masa aldık."}
+{"id": "coordinating-conjunctions.5", "field": "exEn", "old": "We bought apples and pears.", "new": "We bought a bag and a table."}
+{"id": "coordinating-conjunctions.p2", "field": "fr", "old": "Ekmek ___ süt aldım.", "new": "Kitap ___ telefon aldım."}
+{"id": "coordinating-conjunctions.p2", "field": "ex", "old": "Ekmek ve süt aldım.", "new": "Kitap ve telefon aldım."}
+{"id": "coordinating-conjunctions.p2", "field": "exEn", "old": "I bought bread and milk.", "new": "I bought a book and a phone."}
+{"id": "coordinating-conjunctions.p2", "field": "ask", "old": "Choose the connector meaning and. Ekmek ___ süt aldım.", "new": "Choose the connector meaning and. Kitap ___ telefon aldım."}
+{"id": "need-lazim-gerek", "field": "teaching.examples.2.fr", "old": "Bir kalem gerek.", "new": "Bir telefon gerek."}
+{"id": "need-lazim-gerek", "field": "teaching.examples.2.en", "old": "A pen is needed.", "new": "A phone is needed."}
+{"id": "need-lazim-gerek.2", "field": "fr", "old": "Bir kalem gerek.", "new": "Bir telefon gerek."}
+{"id": "need-lazim-gerek.2", "field": "en", "old": "A pen is needed.", "new": "A phone is needed."}
+{"id": "need-lazim-gerek.2", "field": "ex", "old": "Bir kalem gerek.", "new": "Bir telefon gerek."}
+{"id": "need-lazim-gerek.2", "field": "exEn", "old": "A pen is needed.", "new": "A phone is needed."}
+{"id": "need-lazim-gerek.5", "field": "fr", "old": "Bana iki bilet gerek.", "new": "Bana iki çanta gerek."}
+{"id": "need-lazim-gerek.5", "field": "en", "old": "I need two tickets.", "new": "I need two bags."}
+{"id": "need-lazim-gerek.5", "field": "ex", "old": "Bana iki bilet gerek.", "new": "Bana iki çanta gerek."}
+{"id": "need-lazim-gerek.5", "field": "exEn", "old": "I need two tickets.", "new": "I need two bags."}
+{"id": "need-lazim-gerek.p2", "field": "fr", "old": "___ bir sandalye lazım. (we)", "new": "___ bir oda lazım. (we)"}
+{"id": "need-lazim-gerek.p2", "field": "ex", "old": "Bize bir sandalye lazım.", "new": "Bize bir oda lazım."}
+{"id": "need-lazim-gerek.p2", "field": "exEn", "old": "We need a chair.", "new": "We need a room."}
+{"id": "need-lazim-gerek.p2", "field": "ask", "old": "Choose the form that names us as the people who need it. ___ bir sandalye lazım. (we)", "new": "Choose the form that names us as the people who need it. ___ bir oda lazım. (we)"}
+{"id": "need-lazim-gerek.p3", "field": "fr", "old": "Bir bilet gerek.", "new": "Bir çanta gerek."}
+{"id": "need-lazim-gerek.p3", "field": "en", "old": "A ticket is needed.", "new": "A bag is needed."}
+{"id": "need-lazim-gerek.p3", "field": "options", "old": "The ticket is torn.", "new": "The bag is torn."}
+{"id": "need-lazim-gerek.p3", "field": "options", "old": "I found two tickets.", "new": "I found two bags."}
+{"id": "need-lazim-gerek.p3", "field": "ex", "old": "Bir bilet gerek.", "new": "Bir çanta gerek."}
+{"id": "need-lazim-gerek.p3", "field": "exEn", "old": "A ticket is needed.", "new": "A bag is needed."}
+{"id": "need-lazim-gerek.p3", "field": "ask", "old": "What does gerek express? Bir bilet gerek.", "new": "What does gerek express? Bir çanta gerek."}
+{"id": "numbers-time.8", "field": "fr", "old": "Bu kalem elli kuruş.", "new": "Bu çanta elli lira."}
+{"id": "numbers-time.8", "field": "en", "old": "This pen is fifty kuruş.", "new": "This bag is fifty lira."}
+{"id": "numbers-time.8", "field": "ex", "old": "Bu kalem elli kuruş.", "new": "Bu çanta elli lira."}
+{"id": "numbers-time.8", "field": "exEn", "old": "This pen is fifty kuruş.", "new": "This bag is fifty lira."}
+{"id": "numbers-time.9", "field": "fr", "old": "Biletim on iki lira.", "new": "Çantam on iki lira."}
+{"id": "numbers-time.9", "field": "en", "old": "My ticket costs twelve lira.", "new": "My bag costs twelve lira."}
+{"id": "numbers-time.9", "field": "ex", "old": "Biletim on iki lira.", "new": "Çantam on iki lira."}
+{"id": "numbers-time.9", "field": "exEn", "old": "My ticket costs twelve lira.", "new": "My bag costs twelve lira."}
+{"id": "home-vocab", "field": "teaching.contrast.1.fr", "old": "Yatak odası serin.", "new": "Yatak odası büyük."}
+{"id": "home-vocab", "field": "teaching.contrast.1.en", "old": "The bedroom is cool.", "new": "The bedroom is big."}
+{"id": "home-vocab.3", "field": "fr", "old": "Yatak odası serin.", "new": "Yatak odası büyük."}
+{"id": "home-vocab.3", "field": "en", "old": "The bedroom is cool.", "new": "The bedroom is big."}
+{"id": "home-vocab.3", "field": "ex", "old": "Yatak odası serin.", "new": "Yatak odası büyük."}
+{"id": "home-vocab.3", "field": "exEn", "old": "The bedroom is cool.", "new": "The bedroom is big."}
+{"id": "colors-vocab", "field": "teaching.examples.1.fr", "old": "Mavi gömleği seçtim.", "new": "Mavi çantayı aldım."}
+{"id": "colors-vocab", "field": "teaching.examples.1.en", "old": "I chose the blue shirt.", "new": "I took the blue bag."}
+{"id": "colors-vocab", "field": "teaching.examples.2.fr", "old": "Lacivert bir ceket giydi.", "new": "Lacivert bir araba gördü."}
+{"id": "colors-vocab", "field": "teaching.examples.2.en", "old": "She wore a navy-blue jacket.", "new": "She saw a navy-blue car."}
+{"id": "colors-vocab.1", "field": "fr", "old": "Mavi gömleği seçtim.", "new": "Mavi çantayı aldım."}
+{"id": "colors-vocab.1", "field": "en", "old": "I chose the blue shirt.", "new": "I took the blue bag."}
+{"id": "colors-vocab.1", "field": "ex", "old": "Mavi gömleği seçtim.", "new": "Mavi çantayı aldım."}
+{"id": "colors-vocab.1", "field": "exEn", "old": "I chose the blue shirt.", "new": "I took the blue bag."}
+{"id": "colors-vocab.2", "field": "fr", "old": "Lacivert bir ceket giydi.", "new": "Lacivert bir araba gördü."}
+{"id": "colors-vocab.2", "field": "en", "old": "She wore a navy-blue jacket.", "new": "She saw a navy-blue car."}
+{"id": "colors-vocab.2", "field": "ex", "old": "Lacivert bir ceket giydi.", "new": "Lacivert bir araba gördü."}
+{"id": "colors-vocab.2", "field": "exEn", "old": "She wore a navy-blue jacket.", "new": "She saw a navy-blue car."}
+{"id": "colors-vocab.5", "field": "fr", "old": "Yeşil elma ekşi.", "new": "Yeşil masa büyük."}
+{"id": "colors-vocab.5", "field": "en", "old": "The green apple is sour.", "new": "The green table is big."}
+{"id": "colors-vocab.5", "field": "ex", "old": "Yeşil elma ekşi.", "new": "Yeşil masa büyük."}
+{"id": "colors-vocab.5", "field": "exEn", "old": "The green apple is sour.", "new": "The green table is big."}
+{"id": "colors-vocab.7", "field": "fr", "old": "Kırmızı kalem sende mi?", "new": "Kırmızı kitap sende mi?"}
+{"id": "colors-vocab.7", "field": "en", "old": "Do you have the red pen?", "new": "Do you have the red book?"}
+{"id": "colors-vocab.7", "field": "ex", "old": "Kırmızı kalem sende mi?", "new": "Kırmızı kitap sende mi?"}
+{"id": "colors-vocab.7", "field": "exEn", "old": "Do you have the red pen?", "new": "Do you have the red book?"}
+{"id": "colors-vocab.8", "field": "fr", "old": "Gri pantolon temiz.", "new": "Gri tren temiz."}
+{"id": "colors-vocab.8", "field": "en", "old": "The gray trousers are clean.", "new": "The gray train is clean."}
+{"id": "colors-vocab.8", "field": "ex", "old": "Gri pantolon temiz.", "new": "Gri tren temiz."}
+{"id": "colors-vocab.8", "field": "exEn", "old": "The gray trousers are clean.", "new": "The gray train is clean."}
+{"id": "colors-vocab.10", "field": "fr", "old": "Pembe bir fincan aldım.", "new": "Pembe bir telefon aldım."}
+{"id": "colors-vocab.10", "field": "en", "old": "I bought a pink cup.", "new": "I bought a pink phone."}
+{"id": "colors-vocab.10", "field": "ex", "old": "Pembe bir fincan aldım.", "new": "Pembe bir telefon aldım."}
+{"id": "colors-vocab.10", "field": "exEn", "old": "I bought a pink cup.", "new": "I bought a pink phone."}
+{"id": "colors-vocab.p1", "field": "fr", "old": "Lacivert bir etek.", "new": "Lacivert bir çanta."}
+{"id": "colors-vocab.p1", "field": "en", "old": "A navy-blue skirt.", "new": "A navy-blue bag."}
+{"id": "colors-vocab.p1", "field": "options", "old": "A green skirt.", "new": "A green bag."}
+{"id": "colors-vocab.p1", "field": "options", "old": "A pink skirt.", "new": "A pink bag."}
+{"id": "colors-vocab.p1", "field": "options", "old": "A white skirt.", "new": "A white bag."}
+{"id": "colors-vocab.p1", "field": "ex", "old": "Lacivert bir etek aldım.", "new": "Lacivert bir çanta aldım."}
+{"id": "colors-vocab.p1", "field": "exEn", "old": "I bought a navy-blue skirt.", "new": "I bought a navy-blue bag."}
+{"id": "colors-vocab.p1", "field": "ask", "old": "Which color is specified? Lacivert bir etek.", "new": "Which color is specified? Lacivert bir çanta."}
+{"id": "body-vocab", "field": "teaching.examples.2.fr", "old": "Ayağım üşüyor.", "new": "Ayağım soğuk."}
+{"id": "body-vocab", "field": "teaching.contrast.1.fr", "old": "Burnum tıkalı.", "new": "Burnum kırmızı."}
+{"id": "body-vocab", "field": "teaching.contrast.1.en", "old": "My nose is blocked.", "new": "My nose is red."}
+{"id": "body-vocab.2", "field": "fr", "old": "Ayağım üşüyor.", "new": "Ayağım soğuk."}
+{"id": "body-vocab.2", "field": "ex", "old": "Ayağım üşüyor.", "new": "Ayağım soğuk."}
+{"id": "body-vocab.3", "field": "fr", "old": "Burnum tıkalı.", "new": "Burnum kırmızı."}
+{"id": "body-vocab.3", "field": "en", "old": "My nose is blocked.", "new": "My nose is red."}
+{"id": "body-vocab.3", "field": "ex", "old": "Burnum tıkalı.", "new": "Burnum kırmızı."}
+{"id": "body-vocab.3", "field": "exEn", "old": "My nose is blocked.", "new": "My nose is red."}
+{"id": "body-vocab.4", "field": "fr", "old": "Ağzım kuru.", "new": "Ağzım temiz."}
+{"id": "body-vocab.4", "field": "en", "old": "My mouth is dry.", "new": "My mouth is clean."}
+{"id": "body-vocab.4", "field": "ex", "old": "Ağzım kuru.", "new": "Ağzım temiz."}
+{"id": "body-vocab.4", "field": "exEn", "old": "My mouth is dry.", "new": "My mouth is clean."}
+{"id": "body-vocab.6", "field": "fr", "old": "Gözlerim yoruldu.", "new": "Gözlerim güzel."}
+{"id": "body-vocab.6", "field": "en", "old": "My eyes are tired.", "new": "My eyes are beautiful."}
+{"id": "body-vocab.6", "field": "ex", "old": "Gözlerim yoruldu.", "new": "Gözlerim güzel."}
+{"id": "body-vocab.6", "field": "exEn", "old": "My eyes are tired.", "new": "My eyes are beautiful."}
+{"id": "body-vocab.8", "field": "fr", "old": "Kulağım çınlıyor.", "new": "Kulağım ağrıyor."}
+{"id": "body-vocab.8", "field": "en", "old": "My ear is ringing.", "new": "My ear hurts."}
+{"id": "body-vocab.8", "field": "ex", "old": "Kulağım çınlıyor.", "new": "Kulağım ağrıyor."}
+{"id": "body-vocab.8", "field": "exEn", "old": "My ear is ringing.", "new": "My ear hurts."}
+{"id": "body-vocab.p1", "field": "options", "old": "My eyes are tired.", "new": "My eyes are beautiful."}
+{"id": "clothing-vocab.4", "field": "fr", "old": "Elbiseyi beğendim.", "new": "Elbiseyi aldım."}
+{"id": "clothing-vocab.4", "field": "en", "old": "I liked the dress.", "new": "I bought the dress."}
+{"id": "clothing-vocab.4", "field": "ex", "old": "Elbiseyi beğendim.", "new": "Elbiseyi aldım."}
+{"id": "clothing-vocab.4", "field": "exEn", "old": "I liked the dress.", "new": "I bought the dress."}
+{"id": "clothing-vocab.6", "field": "fr", "old": "Pantolonu değiştirdim.", "new": "Pantolonu aldım."}
+{"id": "clothing-vocab.6", "field": "en", "old": "I exchanged the trousers.", "new": "I bought the trousers."}
+{"id": "clothing-vocab.6", "field": "ex", "old": "Pantolonu değiştirdim.", "new": "Pantolonu aldım."}
+{"id": "clothing-vocab.6", "field": "exEn", "old": "I exchanged the trousers.", "new": "I bought the trousers."}
+{"id": "clothing-vocab.8", "field": "fr", "old": "Ayakkabılar dar.", "new": "Ayakkabılar yeni."}
+{"id": "clothing-vocab.8", "field": "en", "old": "The shoes are tight.", "new": "The shoes are new."}
+{"id": "clothing-vocab.8", "field": "ex", "old": "Ayakkabılar dar.", "new": "Ayakkabılar yeni."}
+{"id": "clothing-vocab.8", "field": "exEn", "old": "The shoes are tight.", "new": "The shoes are new."}
+{"id": "clothing-vocab.p3", "field": "fr", "old": "Gömlek dar.", "new": "Gömlek yeni."}
+{"id": "clothing-vocab.p3", "field": "en", "old": "The shirt is tight.", "new": "The shirt is new."}
+{"id": "clothing-vocab.p3", "field": "ex", "old": "Gömlek dar.", "new": "Gömlek yeni."}
+{"id": "clothing-vocab.p3", "field": "exEn", "old": "The shirt is tight.", "new": "The shirt is new."}
+{"id": "clothing-vocab.p3", "field": "ask", "old": "What is the problem? Gömlek dar.", "new": "What does this sentence say? Gömlek yeni."}
+{"id": "body-vocab.p2", "field": "fr", "old": "Elimi yıkıyorum.", "new": "Elimi açıyorum."}
+{"id": "body-vocab.p2", "field": "en", "old": "I am washing my hand.", "new": "I am opening my hand."}
+{"id": "body-vocab.p2", "field": "ex", "old": "Elimi yıkıyorum.", "new": "Elimi açıyorum."}
+{"id": "body-vocab.p2", "field": "exEn", "old": "I am washing my hand.", "new": "I am opening my hand."}
+{"id": "body-vocab.p2", "field": "ask", "old": "What is being washed? Elimi yıkıyorum.", "new": "What is being washed? Elimi açıyorum."}
+{"id": "body-vocab.p2", "field": "ask", "old": "What is being washed? Elimi açıyorum.", "new": "What is being opened? Elimi açıyorum."}
+{"id": "places-town-vocab.4", "field": "fr", "old": "Bakkaldan süt aldım.", "new": "Bakkaldan su aldım."}
+{"id": "places-town-vocab.4", "field": "en", "old": "I bought milk at the neighborhood grocery shop.", "new": "I bought water at the neighborhood grocery shop."}
+{"id": "places-town-vocab.4", "field": "ex", "old": "Bakkaldan süt aldım.", "new": "Bakkaldan su aldım."}
+{"id": "places-town-vocab.4", "field": "exEn", "old": "I bought milk at the neighborhood grocery shop.", "new": "I bought water at the neighborhood grocery shop."}
+{"id": "places-town-vocab.p2", "field": "fr", "old": "Fırında ekmek var.", "new": "Fırında insan var."}
+{"id": "places-town-vocab.p2", "field": "en", "old": "There is bread at the bakery.", "new": "There are people at the bakery."}
+{"id": "places-town-vocab.p2", "field": "ex", "old": "Fırında ekmek var.", "new": "Fırında insan var."}
+{"id": "places-town-vocab.p2", "field": "exEn", "old": "There is bread at the bakery.", "new": "There are people at the bakery."}
+{"id": "places-town-vocab.p2", "field": "ask", "old": "What place is meant? Fırında ekmek var.", "new": "What place is meant? Fırında insan var."}
+{"id": "directions-vocab", "field": "teaching.contrast.1.fr", "old": "Eczane sağda.", "new": "Kapı sağda."}
+{"id": "directions-vocab", "field": "teaching.contrast.1.en", "old": "The pharmacy is on the right.", "new": "The door is on the right."}
+{"id": "directions-vocab.3", "field": "fr", "old": "Eczane sağda.", "new": "Kapı sağda."}
+{"id": "directions-vocab.3", "field": "en", "old": "The pharmacy is on the right.", "new": "The door is on the right."}
+{"id": "directions-vocab.3", "field": "ex", "old": "Eczane sağda.", "new": "Kapı sağda."}
+{"id": "directions-vocab.3", "field": "exEn", "old": "The pharmacy is on the right.", "new": "The door is on the right."}
+{"id": "directions-vocab.7", "field": "fr", "old": "Biraz ileride durak var.", "new": "Biraz ileride okul var."}
+{"id": "directions-vocab.7", "field": "en", "old": "There is a stop a little further ahead.", "new": "There is a school a little further ahead."}
+{"id": "directions-vocab.7", "field": "ex", "old": "Biraz ileride durak var.", "new": "Biraz ileride okul var."}
+{"id": "directions-vocab.7", "field": "exEn", "old": "There is a stop a little further ahead.", "new": "There is a school a little further ahead."}
+{"id": "jobs-vocab.4", "field": "fr", "old": "Ablam öğretmen.", "new": "Kız kardeşim öğretmen."}
+{"id": "jobs-vocab.4", "field": "en", "old": "My older sister is a teacher.", "new": "My sister is a teacher."}
+{"id": "jobs-vocab.4", "field": "ex", "old": "Ablam öğretmen.", "new": "Kız kardeşim öğretmen."}
+{"id": "jobs-vocab.4", "field": "exEn", "old": "My older sister is a teacher.", "new": "My sister is a teacher."}
+{"id": "days-months-seasons.8", "field": "fr", "old": "Pazar günleri dinleniyorum.", "new": "Pazar günleri çalışmıyorum."}
+{"id": "days-months-seasons.8", "field": "en", "old": "I rest on Sundays.", "new": "I do not work on Sundays."}
+{"id": "days-months-seasons.8", "field": "ex", "old": "Pazar günleri dinleniyorum.", "new": "Pazar günleri çalışmıyorum."}
+{"id": "days-months-seasons.8", "field": "exEn", "old": "I rest on Sundays.", "new": "I do not work on Sundays."}
+{"id": "common-adjectives.10", "field": "fr", "old": "Temiz tabak var mı?", "new": "Temiz oda var mı?"}
+{"id": "common-adjectives.10", "field": "en", "old": "Is there a clean plate?", "new": "Is there a clean room?"}
+{"id": "common-adjectives.10", "field": "ex", "old": "Temiz tabak var mı?", "new": "Temiz oda var mı?"}
+{"id": "common-adjectives.10", "field": "exEn", "old": "Is there a clean plate?", "new": "Is there a clean room?"}
+{"id": "eight-vowels.4", "field": "fr", "old": "İki elma var.", "new": "İki oda var."}
+{"id": "eight-vowels.4", "field": "en", "old": "There are two apples.", "new": "There are two rooms."}
+{"id": "eight-vowels.4", "field": "ex", "old": "İki elma var.", "new": "İki oda var."}
+{"id": "eight-vowels.4", "field": "exEn", "old": "There are two apples.", "new": "There are two rooms."}
+{"id": "eight-vowels.8", "field": "fr", "old": "Üç bilet istiyorum.", "new": "Üç kitap istiyorum."}
+{"id": "eight-vowels.8", "field": "en", "old": "I want three tickets.", "new": "I want three books."}
+{"id": "eight-vowels.8", "field": "ex", "old": "Üç bilet istiyorum.", "new": "Üç kitap istiyorum."}
+{"id": "eight-vowels.8", "field": "exEn", "old": "I want three tickets.", "new": "I want three books."}
+{"id": "dotless-i", "field": "teaching.examples.2.fr", "old": "İp koptu.", "new": "İp burada."}
+{"id": "dotless-i", "field": "teaching.examples.2.en", "old": "The rope broke.", "new": "The rope is here."}
+{"id": "dotless-i.2", "field": "fr", "old": "İp koptu.", "new": "İp burada."}
+{"id": "dotless-i.2", "field": "en", "old": "The rope broke.", "new": "The rope is here."}
+{"id": "dotless-i.2", "field": "ex", "old": "İp koptu.", "new": "İp burada."}
+{"id": "dotless-i.2", "field": "exEn", "old": "The rope broke.", "new": "The rope is here."}
+{"id": "dotless-i.8", "field": "fr", "old": "Dil kursu başladı.", "new": "Dil dersi başladı."}
+{"id": "dotless-i.8", "field": "en", "old": "The language course has started.", "new": "The language class has started."}
+{"id": "dotless-i.8", "field": "ex", "old": "Dil kursu başladı.", "new": "Dil dersi başladı."}
+{"id": "dotless-i.8", "field": "exEn", "old": "The language course has started.", "new": "The language class has started."}
+{"id": "front-rounded-vowels", "field": "teaching.examples.2.fr", "old": "Gülü kokladım.", "new": "Gülü gördüm."}
+{"id": "front-rounded-vowels", "field": "teaching.examples.2.en", "old": "I smelled the rose.", "new": "I saw the rose."}
+{"id": "front-rounded-vowels.2", "field": "fr", "old": "Gülü kokladım.", "new": "Gülü gördüm."}
+{"id": "front-rounded-vowels.2", "field": "en", "old": "I smelled the rose.", "new": "I saw the rose."}
+{"id": "front-rounded-vowels.2", "field": "ex", "old": "Gülü kokladım.", "new": "Gülü gördüm."}
+{"id": "front-rounded-vowels.2", "field": "exEn", "old": "I smelled the rose.", "new": "I saw the rose."}
+{"id": "front-rounded-vowels.7", "field": "fr", "old": "Süt taze.", "new": "Süt soğuk."}
+{"id": "front-rounded-vowels.7", "field": "en", "old": "The milk is fresh.", "new": "The milk is cold."}
+{"id": "front-rounded-vowels.7", "field": "ex", "old": "Süt taze.", "new": "Süt soğuk."}
+{"id": "front-rounded-vowels.7", "field": "exEn", "old": "The milk is fresh.", "new": "The milk is cold."}
+{"id": "front-rounded-vowels.p2", "field": "ex", "old": "Kül soğudu.", "new": "Kül soğuk."}
+{"id": "front-rounded-vowels.p2", "field": "exEn", "old": "The ash cooled.", "new": "The ash is cold."}
+{"id": "front-rounded-vowels.p3", "field": "ex", "old": "Gül güzel kokuyor.", "new": "Gül çok güzel."}
+{"id": "front-rounded-vowels.p3", "field": "exEn", "old": "The rose smells lovely.", "new": "The rose is very beautiful."}
+{"id": "soft-g", "field": "teaching.examples.2.fr", "old": "Yağ ekleyin.", "new": "Yağ alalım."}
+{"id": "soft-g", "field": "teaching.examples.2.en", "old": "Add oil.", "new": "Let's get oil."}
+{"id": "soft-g.2", "field": "fr", "old": "Yağ ekleyin.", "new": "Yağ alalım."}
+{"id": "soft-g.2", "field": "en", "old": "Add oil.", "new": "Let's get oil."}
+{"id": "soft-g.2", "field": "ex", "old": "Yağ ekleyin.", "new": "Yağ alalım."}
+{"id": "soft-g.2", "field": "exEn", "old": "Add oil.", "new": "Let's get oil."}
+{"id": "soft-g.6", "field": "fr", "old": "Ağacı suladım.", "new": "Ağacı buldum."}
+{"id": "soft-g.6", "field": "en", "old": "I watered the tree.", "new": "I found the tree."}
+{"id": "soft-g.6", "field": "ex", "old": "Ağacı suladım.", "new": "Ağacı buldum."}
+{"id": "soft-g.6", "field": "exEn", "old": "I watered the tree.", "new": "I found the tree."}
+{"id": "c-c-s-letters.5", "field": "fr", "old": "Çorap giydim.", "new": "Çorap aldım."}
+{"id": "c-c-s-letters.5", "field": "en", "old": "I put on a sock.", "new": "I bought a sock."}
+{"id": "c-c-s-letters.5", "field": "ex", "old": "Çorap giydim.", "new": "Çorap aldım."}
+{"id": "c-c-s-letters.5", "field": "exEn", "old": "I put on a sock.", "new": "I bought a sock."}
+{"id": "c-c-s-letters.6", "field": "fr", "old": "Jilet keskin.", "new": "Jilet yeni."}
+{"id": "c-c-s-letters.6", "field": "en", "old": "The razor blade is sharp.", "new": "The razor blade is new."}
+{"id": "c-c-s-letters.6", "field": "ex", "old": "Jilet keskin.", "new": "Jilet yeni."}
+{"id": "c-c-s-letters.6", "field": "exEn", "old": "The razor blade is sharp.", "new": "The razor blade is new."}
+{"id": "c-c-s-letters.8", "field": "fr", "old": "Çay güzel kokuyor.", "new": "Çay çok güzel."}
+{"id": "c-c-s-letters.8", "field": "en", "old": "The tea smells good.", "new": "The tea is very good."}
+{"id": "c-c-s-letters.8", "field": "ex", "old": "Çay güzel kokuyor.", "new": "Çay çok güzel."}
+{"id": "c-c-s-letters.8", "field": "exEn", "old": "The tea smells good.", "new": "The tea is very good."}
+{"id": "word-stress-and-exceptions", "field": "teaching.examples.1.fr", "old": "Evler ucuz.", "new": "Evler büyük."}
+{"id": "word-stress-and-exceptions", "field": "teaching.examples.1.en", "old": "The houses are cheap.", "new": "The houses are big."}
+{"id": "word-stress-and-exceptions.1", "field": "fr", "old": "Evler ucuz.", "new": "Evler büyük."}
+{"id": "word-stress-and-exceptions.1", "field": "en", "old": "The houses are cheap.", "new": "The houses are big."}
+{"id": "word-stress-and-exceptions.1", "field": "ex", "old": "Evler ucuz.", "new": "Evler büyük."}
+{"id": "word-stress-and-exceptions.1", "field": "exEn", "old": "The houses are cheap.", "new": "The houses are big."}
+{"id": "word-stress-and-exceptions.9", "field": "fr", "old": "Gelme, bugün müsait değilim.", "new": "Gelme, bugün işim var."}
+{"id": "word-stress-and-exceptions.9", "field": "ex", "old": "Gelme, bugün müsait değilim.", "new": "Gelme, bugün işim var."}
+{"id": "alphabet-and-spelling-aloud.8", "field": "fr", "old": "Adreste alt çizgi var.", "new": "Burada alt çizgi var."}
+{"id": "alphabet-and-spelling-aloud.8", "field": "en", "old": "There is an underscore in the address.", "new": "There is an underscore here."}
+{"id": "alphabet-and-spelling-aloud.8", "field": "ex", "old": "Adreste alt çizgi var.", "new": "Burada alt çizgi var."}
+{"id": "alphabet-and-spelling-aloud.8", "field": "exEn", "old": "There is an underscore in the address.", "new": "There is an underscore here."}
+{"id": "alphabet-and-spelling-aloud.p3", "field": "ex", "old": "Adreste nokta var.", "new": "Burada nokta var."}
+{"id": "likes-and-dislikes.p1", "field": "fr", "old": "Çikolatayı sevmem.", "new": "Balığı sevmem."}
+{"id": "likes-and-dislikes.p1", "field": "en", "old": "I do not like chocolate.", "new": "I do not like fish."}
+{"id": "likes-and-dislikes.p1", "field": "options", "old": "I want some chocolate.", "new": "I want some fish."}
+{"id": "likes-and-dislikes.p1", "field": "options", "old": "I make chocolate.", "new": "I make fish."}
+{"id": "likes-and-dislikes.p1", "field": "options", "old": "I bought chocolate.", "new": "I bought fish."}
+{"id": "likes-and-dislikes.p1", "field": "ex", "old": "Çikolatayı sevmem.", "new": "Balığı sevmem."}
+{"id": "likes-and-dislikes.p1", "field": "exEn", "old": "I do not like chocolate.", "new": "I do not like fish."}
+{"id": "likes-and-dislikes.p1", "field": "ask", "old": "What is the preference? Çikolatayı sevmem.", "new": "What is the preference? Balığı sevmem."}
+{"id": "everyday-transactions.9", "field": "fr", "old": "Bir kilo domates lütfen.", "new": "Bir çay lütfen."}
+{"id": "everyday-transactions.9", "field": "en", "old": "A kilo of tomatoes, please.", "new": "One tea, please."}
+{"id": "everyday-transactions.9", "field": "ex", "old": "Bir kilo domates lütfen.", "new": "Bir çay lütfen."}
+{"id": "everyday-transactions.9", "field": "exEn", "old": "A kilo of tomatoes, please.", "new": "One tea, please."}
+{"id": "introducing-yourself.5", "field": "fr", "old": "Yirmi yaşındayım.", "new": "On yaşındayım."}
+{"id": "introducing-yourself.5", "field": "en", "old": "I am twenty years old.", "new": "I am ten years old."}
+{"id": "introducing-yourself.5", "field": "ex", "old": "Yirmi yaşındayım.", "new": "On yaşındayım."}
+{"id": "introducing-yourself.5", "field": "exEn", "old": "I am twenty years old.", "new": "I am ten years old."}
+{"id": "simple-online-posts", "field": "teaching.contrast.1.fr", "old": "Formda soyad yazıyor.", "new": "Burada soyad yazıyor."}
+{"id": "simple-online-posts", "field": "teaching.contrast.1.en", "old": "The form says surname.", "new": "It says surname here."}
+{"id": "simple-online-posts.3", "field": "fr", "old": "Formda soyad yazıyor.", "new": "Burada soyad yazıyor."}
+{"id": "simple-online-posts.3", "field": "en", "old": "The form says surname.", "new": "It says surname here."}
+{"id": "simple-online-posts.3", "field": "ex", "old": "Formda soyad yazıyor.", "new": "Burada soyad yazıyor."}
+{"id": "simple-online-posts.3", "field": "exEn", "old": "The form says surname.", "new": "It says surname here."}
+{"id": "simple-online-posts.7", "field": "fr", "old": "Yoruma teşekkürler.", "new": "Mesaja teşekkürler."}
+{"id": "simple-online-posts.7", "field": "en", "old": "Thanks for the comment.", "new": "Thanks for the message."}
+{"id": "simple-online-posts.7", "field": "ex", "old": "Yoruma teşekkürler.", "new": "Mesaja teşekkürler."}
+{"id": "simple-online-posts.7", "field": "exEn", "old": "Thanks for the comment.", "new": "Thanks for the message."}
+{"id": "simple-online-posts.p2", "field": "ex", "old": "Gezi çok güzeldi!", "new": "Gün çok güzeldi!"}
+{"id": "relaying-simple-information.9", "field": "fr", "old": "Kafe parkın yanında.", "new": "Okul parkın yanında."}
+{"id": "relaying-simple-information.9", "field": "en", "old": "The café is next to the park.", "new": "The school is next to the park."}
+{"id": "relaying-simple-information.9", "field": "ex", "old": "Kafe parkın yanında.", "new": "Okul parkın yanında."}
+{"id": "relaying-simple-information.9", "field": "exEn", "old": "The café is next to the park.", "new": "The school is next to the park."}
+{"id": "relaying-simple-information.p2", "field": "fr", "old": "Bilet: 20 TL.", "new": "Bilet: 5 TL."}
+{"id": "relaying-simple-information.p2", "field": "en", "old": "The ticket costs twenty lira.", "new": "The ticket costs five lira."}
+{"id": "relaying-simple-information.p2", "field": "ex", "old": "Bilet yirmi lira.", "new": "Bilet beş lira."}
+{"id": "relaying-simple-information.p2", "field": "exEn", "old": "The ticket costs twenty lira.", "new": "The ticket costs five lira."}
+{"id": "relaying-simple-information.p2", "field": "ask", "old": "Which message matches the sign? Bilet: 20 TL.", "new": "Which message matches the sign? Bilet: 5 TL."}
+{"id": "relaying-simple-information.p3", "field": "fr", "old": "Yer: kütüphane.", "new": "Yer: okul."}
+{"id": "relaying-simple-information.p3", "field": "en", "old": "It takes place at the library.", "new": "It takes place at the school."}
+{"id": "relaying-simple-information.p3", "field": "options", "old": "The library is closed.", "new": "The school is closed."}
+{"id": "relaying-simple-information.p3", "field": "ex", "old": "Toplantı kütüphanede.", "new": "Toplantı okulda."}
+{"id": "relaying-simple-information.p3", "field": "exEn", "old": "The meeting is at the library.", "new": "The meeting is at the school."}
+{"id": "relaying-simple-information.p3", "field": "ask", "old": "Which place does the notice give? Yer: kütüphane.", "new": "Which place does the notice give? Yer: okul."}
+{"id": "greetings-politeness", "field": "teaching.examples.2.fr", "old": "Hoş geldiniz, buyurun.", "new": "Hoş geldiniz, oturun."}
+{"id": "greetings-politeness", "field": "teaching.examples.2.en", "old": "Welcome, please come in.", "new": "Welcome, please sit down."}
+{"id": "greetings-politeness.2", "field": "fr", "old": "Hoş geldiniz, buyurun.", "new": "Hoş geldiniz, oturun."}
+{"id": "greetings-politeness.2", "field": "en", "old": "Welcome, please come in.", "new": "Welcome, please sit down."}
+{"id": "greetings-politeness.2", "field": "ex", "old": "Hoş geldiniz, buyurun.", "new": "Hoş geldiniz, oturun."}
+{"id": "greetings-politeness.2", "field": "exEn", "old": "Welcome, please come in.", "new": "Welcome, please sit down."}
+{"id": "greetings-politeness.5", "field": "fr", "old": "Kolay gelsin, usta.", "new": "Kolay gelsin, baba."}
+{"id": "greetings-politeness.5", "field": "ex", "old": "Kolay gelsin, usta.", "new": "Kolay gelsin, baba."}
+{"id": "greetings-politeness.6", "field": "fr", "old": "Teşekkür ederim, çok naziksiniz.", "new": "Teşekkür ederim, çok iyisiniz."}
+{"id": "greetings-politeness.6", "field": "en", "old": "Thank you, you are very kind.", "new": "Thank you, you are very good."}
+{"id": "greetings-politeness.6", "field": "ex", "old": "Teşekkür ederim, çok naziksiniz.", "new": "Teşekkür ederim, çok iyisiniz."}
+{"id": "greetings-politeness.6", "field": "exEn", "old": "Thank you, you are very kind.", "new": "Thank you, you are very good."}
+{"id": "greetings-politeness.8", "field": "fr", "old": "Affedersiniz, durak nerede?", "new": "Affedersiniz, okul nerede?"}
+{"id": "greetings-politeness.8", "field": "en", "old": "Excuse me, where is the stop?", "new": "Excuse me, where is the school?"}
+{"id": "greetings-politeness.8", "field": "ex", "old": "Affedersiniz, durak nerede?", "new": "Affedersiniz, okul nerede?"}
+{"id": "greetings-politeness.8", "field": "exEn", "old": "Excuse me, where is the stop?", "new": "Excuse me, where is the school?"}
+{"id": "sen-vs-siz.p1", "field": "ex", "old": "Nasılsınız, hocam?", "new": "Nasılsınız, efendim?"}
+{"id": "hanim-bey-titles.4", "field": "fr", "old": "Ahmet Bey müsait mi?", "new": "Ahmet Bey burada mı?"}
+{"id": "hanim-bey-titles.4", "field": "en", "old": "Is Mr. Ahmet available?", "new": "Is Mr. Ahmet here?"}
+{"id": "hanim-bey-titles.4", "field": "ex", "old": "Ahmet Bey müsait mi?", "new": "Ahmet Bey burada mı?"}
+{"id": "hanim-bey-titles.4", "field": "exEn", "old": "Is Mr. Ahmet available?", "new": "Is Mr. Ahmet here?"}
+{"id": "hanim-bey-titles.5", "field": "fr", "old": "Buyurun, Zeynep Hanım.", "new": "Hoş geldiniz, Zeynep Hanım."}
+{"id": "hanim-bey-titles.5", "field": "en", "old": "Please, go ahead, Ms. Zeynep.", "new": "Welcome, Ms. Zeynep."}
+{"id": "hanim-bey-titles.5", "field": "ex", "old": "Buyurun, Zeynep Hanım.", "new": "Hoş geldiniz, Zeynep Hanım."}
+{"id": "hanim-bey-titles.5", "field": "exEn", "old": "Please, go ahead, Ms. Zeynep.", "new": "Welcome, Ms. Zeynep."}

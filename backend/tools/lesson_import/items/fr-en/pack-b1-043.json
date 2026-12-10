@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-043",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "ffd30f3f-b58b-4e34-82ca-9d4cad1cd159",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "ah",
+   "main",
+   "mec",
+   "peur",
+   "question"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Hand, fear and a question",
+  "intro": null,
+  "entries": [
+   {
+    "form": "ah",
+    "meaning": "ah, oh (surprise or understanding)",
+    "example": "Ah, c'est toi !",
+    "exampleMeaning": "Ah, it's you!"
+   },
+   {
+    "form": "main",
+    "meaning": "hand",
+    "example": "Ma main est froide.",
+    "exampleMeaning": "My hand is cold."
+   },
+   {
+    "form": "mec",
+    "meaning": "guy, bloke (informal)",
+    "example": "Ce mec est mon ami.",
+    "exampleMeaning": "This guy is my friend."
+   },
+   {
+    "form": "peur",
+    "meaning": "fear (avoir peur = to be afraid)",
+    "example": "Elle a peur la nuit.",
+    "exampleMeaning": "She is afraid at night."
+   },
+   {
+    "form": "question",
+    "meaning": "question",
+    "example": "J'ai une question.",
+    "exampleMeaning": "I have a question."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means 'hand'?",
+    "statement": null,
+    "options": [
+     "mec",
+     "peur",
+     "main",
+     "question"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "main",
+    "meaning": "hand",
+    "hint": null,
+    "explanation": "La main is 'the hand'.",
+    "conceptId": null,
+    "targets": [
+     "main"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Un mec » is a formal word for a man you do not know.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mec",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Mec is informal, like 'guy'; it is used with friends, not in formal speech.",
+    "conceptId": null,
+    "targets": [
+     "mec"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'ai _____ du noir.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "peur",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "peur",
+    "meaning": "fear",
+    "hint": "I am afraid of the dark.",
+    "explanation": "French says 'to have fear' (avoir peur) where English says 'to be afraid'.",
+    "conceptId": null,
+    "targets": [
+     "peur"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:216.217.218.219.220"
+ }
+}

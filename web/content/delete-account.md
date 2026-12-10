@@ -37,10 +37,4 @@ We aim to finish within 7 days, and always within 30 days. We email you when it'
 of any purchase, and transaction records we must keep for tax and accounting, no longer linked to your account.
 Deleting your Okiri data doesn't affect anything on YouTube, or in your Apple or Google account.
 
-## Subscriptions {#subscriptions}
-
-**Deleting your account does not cancel an App Store subscription.** Cancel it first: iPhone Settings → your name →
-Subscriptions → Okiri → Cancel Subscription, or
-[https://apps.apple.com/account/subscriptions](https://apps.apple.com/account/subscriptions).
-
 More detail is in our [Privacy Policy]({{SITE_URL}}/privacy#delete).

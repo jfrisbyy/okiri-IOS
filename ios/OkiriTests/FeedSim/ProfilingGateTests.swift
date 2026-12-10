@@ -89,7 +89,8 @@ struct ProfilingGateTests {
         for language in TargetLanguageConfig.testRuns {
             for archetype in SimArchetype.allCases {
                 runs.append(await SimWorld.run(archetype, config: SimRunConfig(language: language, mode: FeedSimulationTests.gateMode,
-                                                                               days: Self.days, cardsPerSession: Self.cards, seed: 1)))
+                                                                               days: Self.days, cardsPerSession: Self.cards, seed: 1,
+                                                                               selectsTarget: true)))
             }
         }
         let gate = SimAsks.g11b(runs)

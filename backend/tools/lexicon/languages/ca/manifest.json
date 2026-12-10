@@ -1,0 +1,100 @@
+{
+  "language": "ca",
+  "status": "ready",
+  "plan_source": "FrequencyWords 2018 (hermitdave; OpenSubtitles 2018), content/2018/ca/ca_full.txt",
+  "resources": [
+    {
+      "id": "frequencies",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/ca/ca_full.txt",
+      "kind": "data",
+      "sha256": "af4cc4d9e44a3d40a5fe038d677003ae725aecc02d1fae37023f9264749c8c5f"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "kind": "evidence",
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Catalan-AnCora/r2.15/README.md",
+      "kind": "evidence",
+      "sha256": "655c2547a513087644b94315fca88a38a105ae11a1673f7f701d1659194ac1e3"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Catalan-AnCora/r2.15/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "653702c7fdee69f7d7a439c9ba4c178c26e745479f6e6d2943bed1a9b9c7bf67"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Catalan-AnCora/r2.15/ca_ancora-ud-dev.conllu",
+      "kind": "data",
+      "sha256": "bfcb95de30b6ea0b250619386a281add3e2bbd153804a89da4dbe2938ad28199"
+    },
+    {
+      "id": "morph1",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Catalan-AnCora/r2.15/ca_ancora-ud-test.conllu",
+      "kind": "data",
+      "sha256": "f68ff102b9bf8bc197be3262a1caf25682683c4db4c648663c7a791bfbfa115f"
+    },
+    {
+      "id": "morph2",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Catalan-AnCora/r2.15/ca_ancora-ud-train.conllu",
+      "kind": "data",
+      "sha256": "43e50ea30d09bd6d55c31f787c1b43cc36ca226f0168ec30f0e16c017f704dc8"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Hermit Dave, FrequencyWords 2018 (OPUS OpenSubtitles 2018).",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "quote": "CC-by-sa-4.0 for content.",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "frequencies"
+      ],
+      "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-4.0",
+      "attribution": "Universal Dependencies Catalan-AnCora r2.15; original treebank authors and contributors credited in the linked README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Catalan-AnCora/r2.15/README.md",
+      "quote": "License: CC BY 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0",
+        "morph1",
+        "morph2"
+      ],
+      "obligations": "Retain attribution and change notice; redistribute adaptation under CC BY-SA 4.0 when required."
+    }
+  ],
+  "frequency_file": "ca_full.txt",
+  "treebank": "Catalan-AnCora",
+  "version": "2018 / UD r2.15",
+  "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
+  "format": "observed",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/ca.md",
+  "planned_mapping": "spaCy ca_core_news_md (BSC-trained), GPL-3.0 [V: Hugging Face model tag license:gpl-3.0, read 2026-12-09], run server-side only; fallback simplemma 2.0.0, MIT code [V: PyPI metadata and LICENSE read 2026-12-09], Catalan data from mixed sources (Měchura lemmatization lists, ODbL [V]; others [I])",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
+}

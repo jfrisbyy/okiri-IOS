@@ -19,18 +19,21 @@ import { CONFIG } from "../_shared/config.ts";
 import { runLevelVersions } from "../_shared/rewrite_service.ts";
 import { SupabaseJudgeLog, SupabaseLevelVersions, SupabaseOriginals, SupabaseRewriteCache } from "../_shared/originals_store.ts";
 import { lexProfiler, meteredLlm } from "../_shared/originals_runtime.ts";
+import { closingRun } from "../_shared/run_log.ts";
 
 Deno.serve((req) =>
   runScheduled(req, "level_versions", async () => {
     const db = adminClient();
     const now = () => new Date();
     const runId = await startRun(db, "level_versions");
-    const { llm, caps } = meteredLlm(db, now);
-    const stats = await runLevelVersions({
-      store: new SupabaseOriginals(db), cache: new SupabaseRewriteCache(db), caps, llm, now, judgeLog: new SupabaseJudgeLog(db),
-      levels: new SupabaseLevelVersions(db), lexProfile: lexProfiler(db),
-    }, deadline(CONFIG.levelVersions.runBudgetMs));
-    await finishRun(db, runId, stats.stopped === "budget" || stats.stopped === "global_cap" ? "partial" : "ok", { ...stats });
+    // R3: a run that throws still closes its row (status 'error', the message in stats).
+    const stats = await closingRun((status, s) => finishRun(db, runId, status, s), () => {
+      const { llm, caps } = meteredLlm(db, now);
+      return runLevelVersions({
+        store: new SupabaseOriginals(db), cache: new SupabaseRewriteCache(db), caps, llm, now, judgeLog: new SupabaseJudgeLog(db),
+        levels: new SupabaseLevelVersions(db), lexProfile: lexProfiler(db),
+      }, deadline(CONFIG.levelVersions.runBudgetMs));
+    }, (s) => s.stopped === "budget" || s.stopped === "global_cap" ? "partial" : "ok");
     return { ...stats };
   })
 );

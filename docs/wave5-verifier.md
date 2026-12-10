@@ -135,3 +135,72 @@ iOS harness: 1,620 tests in 117 suites passed, 0 errors, 0 warnings, run twice (
 
 ## backendTests
 Node shim: 646 passed, 0 failed. deno task test: 646 passed. That is baseline 530 plus every package's tests plus my new reverse store-mode test. deno task check is clean. pg-checks: the 17 package scripts pass (account_deletion, availability, entitlements, feed_v2, first_open, follows, lesson_library, lexicon, measurement, news_quality, official, privacy, remote_config, reverse, source_pages, topics, tts_cache), and privacy_check now also asserts the per-learner counters are deleted. The new run_full_chain_check.sh applies 0002 to 0035 and then wave 5 again, and passes.
+
+## Session 02 independent adaptive-feed replay
+
+Starting checkout `0e52e432091f30903c6f12b9a1434a407f598b42`. The replay drives the normal `FeedModel.load`, card appearance, watch/tap/answer, exit and next-page paths. It uses the French synthetic catalogue, FE-1 v2 quotas, `beginnerSport`, three days of 40 cards, and seed 1 for diagnosis. Seeds 2, 3 and 4 are the held-out beginner cases.
+
+### Seed 1 diagnosis
+
+The daily results reproduced 25/36, 19/29 and 24/33. G17b averages those three daily fractions to get 69.23%, below its 75–95% band. Across the three days, the 40-card traces record 9, 11 and 7 neutral cards and 3, 0 and 0 cards with multiple outcomes. Graded answers contribute successes and failures separately from video and news exits.
+
+At the first retrieval the wire requested A1 with zero exclusions. The learner's ordinary A1 text-band prior started at 0.9560 for band 1. The composition used dual support, with mean expected token coverage 0.8976 on the same 150 retrieved videos whose mean hidden viewer coverage was 0.8050. All 150 estimates had zero tokens backed by a tracked lemma on that composition. In the same 0.80–0.95 window, 85 videos met the viewer's ground-truth comfort range and 142 met it by expected coverage. The model's separate dual-support flow zone classified 143 as comfortable.
+
+Three taps triggered 19 of the 21 video failures. Fifteen of those tapped failures were completed videos. The simulator draws taps from unknown word types and watch fraction, and its generic tap callback increments the flow count without supplying a lemma observation. Production books the threshold as a hard outcome before checking watch fraction. The trace keeps those counts intact and records per-card coverage, zone, observed token coverage, taps, watch fraction and answer outcomes. This supports a calibration diagnosis. It does not establish how often a real learner taps to explore versus to get help.
+
+### Frozen candidate
+
+The candidate uses the existing day-one vocabulary prior in the active feed snapshot for first-open A1 learners still in Foundation, with zero provisional placement seeds or graded target-word observations. It retains the actual target, request band, support, tolerance and learned words. The app sees only its existing state. Hidden simulated coverage and holdout outcomes never enter the scorer. Candidate runs replay the exact baseline batches by session, page and target, including rewrite truth, through the normal fetch entry. The test fails on an unrecorded fetch or a different ordered supply. It keeps the composer, flow classification and runner's seed policy fixed.
+
+The replay fixture has SHA-256 `eb436d65b070f6e9020ae6d606bb813b144266fd6bea82209085bba8c2eb1b01`. Its source changes were frozen before the held-out runs. Apply it in the S02 checkout to run the opt-in comparison and restore the files afterward.
+
+```sh
+patch=ios/OkiriTests/Fixtures/feed-cold-prior-experiment.patch
+git apply "$patch" && (
+  trap 'git apply --reverse "$patch"' EXIT
+  HARNESS_IMAGE=docker.io/library/swift:6.2-noble bash ios/tools/linuxbuild/run.sh \
+    --jobs 2 --scratch-path /tmp/okiri-build -c release --no-parallel \
+    -Xswiftc -DOKIRI_FEED_COLD_PRIOR_EXPERIMENT \
+    --filter 'coldPriorHoldoutsAndPlacedGates|FeedRecomposeBudget'
+)
+```
+
+### Release comparison
+
+Swift 6.2 Linux Docker passed the comparison and both G13 checks. All paired runs replayed the same ordered candidate batches. The displayed counts and exclusions below are synthetic. Comfort is the number of video impressions in the viewer's comfort window. Interest recall is the share of each day's content matching the viewer's top three topics. Timing is the main-actor per-swipe recomposition median and p90 in milliseconds.
+
+| Seed | Policy | Daily success counts | Daily mean | Comfort | Request exclusions | Daily interest recall | Nodes per 20, mean / min | Creator repeats / Gini | Median / p90 ms |
+| --- | --- | --- | ---: | ---: | --- | --- | --- | --- | --- |
+| 1 | Baseline | 25/36, 19/29, 24/33 | 69.23% | 44/76 | 0/40/80 | 0.0% / 3.2% / 29.0% | 12 / 10 | 0 / 0.229 | 4.09 / 38.58 |
+| 1 | Candidate | 25/41, 16/24, 23/33 | 65.78% | 46/78 | 0/40/80 | 3.4% / 0.0% / 26.7% | 14 / 13 | 0 / 0.168 | 3.93 / 42.17 |
+| 2 | Baseline | 27/36, 20/30, 24/36 | 69.44% | 51/77 | 0/40/80 | 0.0% / 19.4% / 34.5% | 13 / 11 | 0 / 0.212 | 5.20 / 43.42 |
+| 2 | Candidate | 27/35, 22/32, 21/32 | 70.51% | 55/72 | 0/40/80 | 0.0% / 6.5% / 9.7% | 15.75 / 15 | 0 / 0.161 | 4.07 / 39.26 |
+| 3 | Baseline | 20/34, 19/33, 25/37 | 61.32% | 50/74 | 0/40/80 | 0.0% / 12.9% / 25.0% | 13 / 13 | 0 / 0.195 | 3.24 / 37.65 |
+| 3 | Candidate | 23/39, 32/38, 28/37 | 72.95% | 50/73 | 0/40/80 | 0.0% / 6.9% / 20.7% | 14 / 12 | 0 / 0.200 | 3.36 / 42.60 |
+| 4 | Baseline | 21/29, 15/29, 28/35 | 68.05% | 50/74 | 0/40/80 | 0.0% / 0.0% / 3.2% | 12.5 / 9 | 0 / 0.204 | 3.16 / 36.01 |
+| 4 | Candidate | 25/39, 23/41, 26/35 | 64.83% | 47/69 | 0/40/80 | 0.0% / 3.4% / 6.9% | 13.75 / 12 | 0 / 0.152 | 3.06 / 40.19 |
+
+G17 passed for all nine placed French profiles in each arm. G13 recorded 2.21 ms for 200 candidates against a 5 ms cap and a 3.70 ms per-swipe median against an 8 ms cap. Its p90 was 31.61 ms over 31 simulated swipes. Across the three held-out seeds, the mean rose from 66.27% to 69.43%. All three still missed the 75% floor, seed 4 regressed, and some sessions lost interest recall. On day one of seed 1, the candidate lowered mean estimated coverage from 0.8976 to 0.6887 against the viewer's 0.8050 and moved all 150 videos outside estimated comfort. S02 retains the default policy. The trial is available through the test fixture.
+
+### Independent For You behavior
+
+| Normal entry and input | Observed acceptance | Test |
+| --- | --- | --- |
+| First page is empty, a refresh falls inside pool backoff, then inventory returns | Today stays available. The reason remains empty during backoff and clears after an eligible page arrives. | `practiceOnlyFeedShowsEmptyInventoryUntilThePoolRecovers` |
+| Today is available while the pool times out or the fallback reports offline | The feed distinguishes the two empty states. A later successful refresh clears the failure, returns content and exits the exhausted state. | `emptyFeedDistinguishesSourceFailureFromOffline` |
+| The preloaded exact asset is refused before visibility, then sends a stale useful-frame callback | No queue receipt, watch, seen, taste or learning credit. Already-shown cards stay in place. | `aPreloadedReturnRefusalPreservesShownCardsAndEarnsNoCredit` |
+| Return rights are withdrawn after staging, restored, then the completion is repeated | The first showing leaves the exact asset/window pending. A later qualified showing accepts once. Duplicate callbacks emit no second receipt. | `exactReturnWaitsForThePreparedWindowAndAnAcceptedPresentation` |
+| French and synthetic Spanish reuse `yt:AAAAAAAAB02` and an engagement ID across relaunch | French exposure and receipt survive restart. Spanish can still serve the item and write its own receipt. | `reusedMediaAndReceiptsStayWithTheirOwnTargetAcrossRestart` |
+| Following basketball in French and tennis in Spanish, then relaunching | The production pool client sends each Follow on the next authorized request for its target. A stale model or class scope cannot write it. | `aFollowReachesTheNextAuthorizedPoolRequestForItsTarget` |
+| Expired Personal input and yesterday's or current class input reach the scoped receiver | The next Personal request has the original taste, profile and Follow inputs. A current Personal control changes only its authorized topic lane. | `expiredAndClassSteeringNeverReachThePersonalPoolRequest` |
+| Day-two French recall is due and the learner selects watch-only | The same ordinary load offers recall with practice enabled and keeps the obligation pending when those cards are hidden. | `assistedRecognitionLeavesDayTwoRecallOwedAndIndependentRecallClearsIt` |
+
+The pool transport, rights callback and catalogue are deterministic test inputs. The branch still needs a physical iOS playback check for visibility and first useful frame, a trusted Library policy and approved cue for live acknowledgement, reviewed beginner supply and real unaided learning outcomes, and a verified classroom authority in the normal app path. The local class test checks the available scoped receiver and outbound Personal request.
+
+The default-policy Swift 6.2 Linux Docker run passed 119 tests across eight suites. The focused assertions for both pool recovery cases, the two comfort measurements, and the ordinary return, Follow and scope paths also passed.
+
+```sh
+HARNESS_IMAGE=docker.io/library/swift:6.2-noble bash ios/tools/linuxbuild/run.sh \
+  --jobs 2 --scratch-path /tmp/okiri-build \
+  --filter 'FeedSimulationFast|PoolFeedTests|PlaybackAvailabilityTests|FeedRecomposeTests|FeedProvingTests|LearningSlotPlannerTests|LanguagePlumbingTests|FollowsTests'
+```

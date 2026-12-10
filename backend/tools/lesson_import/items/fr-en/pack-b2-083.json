@@ -1,0 +1,159 @@
+{
+ "case": "pack-b2-083",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "d381ee57-9bea-463a-8095-5271396594ba",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "cuisine",
+   "construire",
+   "fenêtre",
+   "bouche",
+   "société"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Home, Body and Society",
+  "intro": null,
+  "entries": [
+   {
+    "form": "cuisine",
+    "meaning": "kitchen; cooking",
+    "example": "La cuisine est grande.",
+    "exampleMeaning": "The kitchen is big."
+   },
+   {
+    "form": "construire",
+    "meaning": "to build",
+    "example": "Ils veulent construire une maison.",
+    "exampleMeaning": "They want to build a house."
+   },
+   {
+    "form": "fenêtre",
+    "meaning": "window",
+    "example": "La fenêtre est ouverte.",
+    "exampleMeaning": "The window is open."
+   },
+   {
+    "form": "bouche",
+    "meaning": "mouth",
+    "example": "Ouvre la bouche.",
+    "exampleMeaning": "Open your mouth."
+   },
+   {
+    "form": "société",
+    "meaning": "company; society",
+    "example": "Il travaille dans une société.",
+    "exampleMeaning": "He works in a company."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"mouth\"?",
+    "statement": null,
+    "options": [
+     "bouche",
+     "cuisine",
+     "société"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bouche",
+    "meaning": "mouth",
+    "hint": null,
+    "explanation": "Bouche means \"mouth\". Cuisine is kitchen and société is company.",
+    "conceptId": null,
+    "targets": [
+     "bouche"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word \"société\" can mean \"company\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "société",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Société means \"society\" and also \"company\", as in il travaille dans une société.",
+    "conceptId": null,
+    "targets": [
+     "société"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Elle ouvre la _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "fenêtre",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "fenêtre",
+    "meaning": "window",
+    "hint": "She opens the window.",
+    "explanation": "La fenêtre is the window. The hint says window, so bouche (mouth) does not fit.",
+    "conceptId": null,
+    "targets": [
+     "fenêtre"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:919.920.921.922.923"
+ }
+}

@@ -89,6 +89,9 @@ struct WatchView: View {
     /// (talkmedia-10-10, the read-9-3 rule).
     @State private var searchToken = 0
     @State private var playingVideo: YTVideo? = nil
+#if DEBUG
+    @State private var nativeFixture: NativePlaybackFixture?
+#endif
 
     private enum SearchState: Equatable {
         case idle
@@ -106,6 +109,17 @@ struct WatchView: View {
             VStack(spacing: 0) {
                 header
                 searchToggle
+#if DEBUG
+                if NativePlaybackFixture.isEnabled {
+                    Menu("Local playback fixture", systemImage: "film") {
+                        ForEach(NativePlaybackFixture.allCases) { fixture in
+                            Button(fixture.title) { nativeFixture = fixture }
+                        }
+                    }
+                    .padding(.vertical, Space.sm)
+                    .accessibilityIdentifier("native-playback-fixture")
+                }
+#endif
                 ScrollView {
                     VStack(spacing: 0) {
                         if searching {
@@ -125,6 +139,11 @@ struct WatchView: View {
             WatchPlayerView(video: video)
                 .environment(store)
         }
+#if DEBUG
+        .fullScreenCover(item: $nativeFixture) { fixture in
+            NativePlaybackFixtureView(fixture: fixture).environment(store)
+        }
+#endif
         .task {
             reachability.start()
             if model.sections.isEmpty { await model.load(language: store.activeLanguageCode, level: store.learnerLevel) }
@@ -138,7 +157,7 @@ struct WatchView: View {
     private var header: some View {
         GlassHeader(
             title: "Watch & Learn",
-            subtitle: "Immerse yourself in French video",
+            subtitle: "Watch video in \(store.currentTargetLanguage.displayName)",
             glow: Theme.primaryGradient,
             leadingSymbol: "xmark",
             leadingLabel: "Close",
@@ -155,7 +174,7 @@ struct WatchView: View {
             HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass").font(.callout).foregroundStyle(Theme.textSecondary)
                     .accessibilityHidden(true)
-                Text(searching ? "Close search" : "Search YouTube in French…")
+                Text(searching ? "Close search" : "Search YouTube in \(store.currentTargetLanguage.displayName)…")
                     .font(.subheadline).foregroundStyle(Theme.textSecondary)
                 Spacer()
                 // Not an "xmark": the header's close button is the one "xmark",
@@ -169,7 +188,7 @@ struct WatchView: View {
         }
         .buttonStyle(.plain)
         .padding(.horizontal, 20).padding(.bottom, 6)
-        .accessibilityLabel(searching ? "Close search" : "Search YouTube in French")
+        .accessibilityLabel(searching ? "Close search" : "Search YouTube in \(store.currentTargetLanguage.displayName)")
     }
 
     // MARK: - Search
@@ -177,7 +196,7 @@ struct WatchView: View {
     private var searchBarInline: some View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").foregroundStyle(.white.opacity(0.5)).accessibilityHidden(true)
-            TextField("", text: $searchText, prompt: Text("Search in French…").foregroundColor(.white.opacity(0.7)))
+            TextField("", text: $searchText, prompt: Text("Search in \(store.currentTargetLanguage.displayName)…").foregroundColor(.white.opacity(0.7)))
                 .foregroundStyle(.white).font(.subheadline).autocorrectionDisabled()
                 .submitLabel(.search)
                 .onSubmit { Task { await runSearch() } }
@@ -264,8 +283,13 @@ struct WatchView: View {
                     .padding(.horizontal, 20)
                 }
             case .unavailable(let failure):
-                notice(title: VideoFeedCopy.searchTitle(failure), message: VideoFeedCopy.searchMessage(failure),
-                       icon: icon(for: failure), retry: searchRetry(for: failure))
+                if failure == .noKey, store.guestAccess(on: .video).asksToSignIn {
+                    notice(title: VideoFeedCopy.signedOutTitle, message: VideoFeedCopy.signedOutMessage,
+                           icon: "person.crop.circle.badge.plus", retry: nil)
+                } else {
+                    notice(title: VideoFeedCopy.searchTitle(failure), message: VideoFeedCopy.searchMessage(failure),
+                           icon: icon(for: failure), retry: searchRetry(for: failure))
+                }
                 if failure == .noKey { suggestedGrid.opacity(0.5).disabled(true) }
             }
         }
@@ -300,8 +324,13 @@ struct WatchView: View {
                 feedSkeleton
             } else {
                 if let failure = model.feedFailure {
-                    notice(title: VideoFeedCopy.title(failure), message: VideoFeedCopy.message(failure),
-                           icon: icon(for: failure), retry: feedRetry(for: failure))
+                    if failure == .noKey, store.guestAccess(on: .video).asksToSignIn {
+                        notice(title: VideoFeedCopy.signedOutTitle, message: VideoFeedCopy.signedOutMessage,
+                               icon: "person.crop.circle.badge.plus", retry: nil)
+                    } else {
+                        notice(title: VideoFeedCopy.title(failure), message: VideoFeedCopy.message(failure),
+                               icon: icon(for: failure), retry: feedRetry(for: failure))
+                    }
                 }
                 ForEach(model.sections) { section in
                     sectionView(section)

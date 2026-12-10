@@ -207,6 +207,7 @@ struct MasteryRegressionTests {
         let erring = !wrongOn.isEmpty
         let model = FeedModel(store: s, sources: stubSources(prefix: "r\(d)"), seed: UInt64(300 + d),
                               sceneResponder: responder(erring ? .rejected : .confirmed))
+        model.guestAccessOverride = .open   // the fixture store has no account; scenes need a session (store phase B)
         await model.load(now: when)
         var session = Session()
         var index = 0
@@ -280,7 +281,8 @@ struct MasteryRegressionTests {
         _ = try #require(lapsedOn, "repeated errors must unmaster the concept")
         let lapsed = try #require(s.concept(concept))
         #expect(lapsed.state == .learning && lapsed.lapsedAt != nil && lapsed.provenAt != nil)
-        #expect(s.provenConceptIds == proven && s.certifiedLevel == level)
+        // Nothing proven is ever lost; other concepts may have been proven meanwhile.
+        #expect(proven.isSubset(of: s.provenConceptIds) && s.certifiedLevel == level)
 
         // 3. The feed brings it back as a refresher, and answering right re-masters it.
         var refreshers: [FeedItem] = []

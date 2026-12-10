@@ -108,13 +108,14 @@ struct SimRequestHints: Sendable {
 
     /// §2.2 interest: items on the hinted nodes (or children of hinted domains), the quota
     /// shared in proportion to affinity; within a node, quality and freshness first.
-    func interest(_ eligible: [SimItem], want: Int, fresh: (SimItem) -> Double) -> [SimItem] {
+    func interest(_ eligible: [SimItem], want: Int, fresh: (SimItem) -> Double,
+                  quality: (SimItem) -> Double = { $0.quality }) -> [SimItem] {
         guard want > 0 else { return [] }
         var byNode: [Int: [SimItem]] = [:]
         for item in eligible where interestAffinity(node: item.node) > 0 { byNode[item.node, default: []].append(item) }
         for key in byNode.keys {
             byNode[key]!.sort { a, b in
-                let sa = 0.5 * a.quality + 0.5 * fresh(a), sb = 0.5 * b.quality + 0.5 * fresh(b)
+                let sa = 0.5 * quality(a) + 0.5 * fresh(a), sb = 0.5 * quality(b) + 0.5 * fresh(b)
                 return sa != sb ? sa > sb : a.index < b.index
             }
         }

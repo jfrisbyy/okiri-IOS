@@ -1,0 +1,2800 @@
+{
+ "version": 1,
+ "readers": [
+  {
+   "id": "fr:A1:collier",
+   "language": "fr",
+   "level": "A1",
+   "title": "La marque au cou",
+   "words": 145,
+   "source": {
+    "work": "Le Loup et le Chien",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Le_Loup_et_le_Chien",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/17941"
+   },
+   "paragraphs": [
+    "Un loup marche dans la forêt. Il a faim. Sur le chemin, il voit un gros chien. Le chien a des pattes fortes. Ses poils brillent au soleil. « Où trouves-tu à manger ? » demande le loup. Le chien habite chez des gens. Ils lui donnent de la viande et du pain. Il garde leur maison. « Viens avec moi. Tu peux faire comme moi. »",
+    "Le loup pense déjà à son prochain repas. Les deux animaux avancent ensemble. Puis le loup voit une marque sur le cou du chien. À cet endroit, il n’y a presque plus de poils. « Qu’est-ce que tu as au cou ? »",
+    "Le chien explique que son maître l’attache parfois. Alors il ne peut pas aller où il veut. Le loup s’arrête. La viande et le pain lui font encore envie. Mais il tourne le dos à la maison et rentre seul dans la forêt."
+   ],
+   "glossary": [
+    {
+     "term": "loup",
+     "meaning": "wolf"
+    },
+    {
+     "term": "marque",
+     "meaning": "mark"
+    },
+    {
+     "term": "cou",
+     "meaning": "neck"
+    },
+    {
+     "term": "l’attache",
+     "meaning": "ties him up"
+    },
+    {
+     "term": "poils",
+     "meaning": "fur"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Quel travail fait le chien ?",
+     "options": [
+      "Il cherche du pain dans la forêt.",
+      "Il apporte de l’eau.",
+      "Il garde une maison.",
+      "Il conduit le loup chez lui chaque jour."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Que propose le chien au loup ?",
+     "options": [
+      "De courir seul dans la forêt.",
+      "De vendre de la viande.",
+      "De trouver un autre maître ensemble.",
+      "De venir vivre comme lui."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Qu’est-ce que le loup remarque sur le chien ?",
+     "options": [
+      "Une marque au cou.",
+      "Une blessure à la patte.",
+      "Un morceau de pain dans la bouche.",
+      "De la terre sur le dos."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Pourquoi le loup fait-il demi-tour ?",
+     "options": [
+      "Il n’aime plus la viande.",
+      "Il veut pouvoir aller où il veut.",
+      "Il veut dormir près de la maison.",
+      "Il a peur des pattes du chien."
+     ],
+     "answer": 1
+    }
+   ],
+   "discussion": "Qu’est-ce qui te plaît quand tu peux choisir ton chemin ?"
+  },
+  {
+   "id": "fr:A1:deux-assiettes",
+   "language": "fr",
+   "level": "A1",
+   "title": "Un drôle de dîner",
+   "words": 138,
+   "source": {
+    "work": "Le Renard et la Cigogne",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Le_Renard_et_la_Cigogne",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/17941"
+   },
+   "paragraphs": [
+    "Le renard invite une cigogne à manger. Il pose deux assiettes sur la table. Dans chaque assiette, il y a un peu de soupe. Le renard mange vite. La cigogne essaie aussi. Son bec est long et fin. Il touche le fond de l’assiette. La soupe reste là. Le renard finit les deux assiettes.",
+    "Quelques jours plus tard, la cigogne prépare un repas chez elle. « Viens ce soir ! » dit-elle au renard. Il arrive le premier. Quelle bonne odeur ! Sur la table, il y a de la viande en petits morceaux. Mais elle est dans un grand vase avec une petite ouverture.",
+    "La cigogne met son bec dans le vase. Le renard approche le nez. Il essaie de tourner la tête. Impossible ! Il rentre chez lui le ventre vide. Cette fois, la cigogne mange et le renard la regarde."
+   ],
+   "glossary": [
+    {
+     "term": "cigogne",
+     "meaning": "stork"
+    },
+    {
+     "term": "bec",
+     "meaning": "beak"
+    },
+    {
+     "term": "vase",
+     "meaning": "tall vessel"
+    },
+    {
+     "term": "ouverture",
+     "meaning": "opening"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Que sert le renard ?",
+     "options": [
+      "De la soupe.",
+      "De la viande en morceaux.",
+      "Du fromage.",
+      "Du pain chaud."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Pourquoi la cigogne mange-t-elle mal chez le renard ?",
+     "options": [
+      "La soupe est trop chaude.",
+      "Son bec touche le fond de l’assiette.",
+      "Le renard oublie son assiette.",
+      "La table est trop haute."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Où est la viande ?",
+     "options": [
+      "Au fond d’une assiette.",
+      "Dans un sac.",
+      "Dans un vase.",
+      "Sous la table."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Comment le renard rentre-t-il chez lui ?",
+     "options": [
+      "Il emporte la viande.",
+      "Il porte le vase.",
+      "Il part avec la cigogne.",
+      "Il a encore faim."
+     ],
+     "answer": 3
+    }
+   ],
+   "discussion": "Comment prépares-tu une table où tout le monde peut manger facilement ?"
+  },
+  {
+   "id": "fr:A1:deux-rats",
+   "language": "fr",
+   "level": "A1",
+   "title": "Deux places à table",
+   "words": 144,
+   "source": {
+    "work": "Le Rat de ville et le Rat des champs",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Le_Rat_de_ville_et_le_Rat_des_champs",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/17941"
+   },
+   "paragraphs": [
+    "Un rat de la ville invite un rat de la campagne. « Ce soir, tu manges chez moi. Tu vas voir, il y a de bonnes choses ! » Dans la grande maison, personne ne reste à table. Les gens sont dans une autre pièce. Sur un beau tapis, les deux amis trouvent des restes du repas. Le rat de la campagne ouvre de grands yeux.",
+    "Les deux rats commencent à manger. Tout à coup, un bruit vient de la porte. Le rat de la ville court dans un trou. Son ami le suit. Ils attendent en silence. Derrière la porte, le bruit s’arrête enfin.",
+    "« Viens, dit le rat de la ville. Nous pouvons finir le repas. » Son ami secoue la tête. Chez lui, le dîner est simple. Mais il peut le manger du début à la fin sans courir se cacher. « Demain, viens manger chez moi ! »"
+   ],
+   "glossary": [
+    {
+     "term": "campagne",
+     "meaning": "countryside"
+    },
+    {
+     "term": "restes",
+     "meaning": "leftovers"
+    },
+    {
+     "term": "trou",
+     "meaning": "hole"
+    },
+    {
+     "term": "se cacher",
+     "meaning": "to hide"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Qui lance la première invitation ?",
+     "options": [
+      "Le rat de la campagne.",
+      "Le rat de la ville.",
+      "Un habitant de la maison.",
+      "Un autre invité."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Qu’est-ce qui interrompt le repas ?",
+     "options": [
+      "Une voix dans le trou.",
+      "Une assiette vide.",
+      "Un bruit à la porte.",
+      "Un tapis qui tombe."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Où vont les deux amis quand ils ont peur ?",
+     "options": [
+      "Dans une autre maison.",
+      "Sous une assiette.",
+      "À la campagne.",
+      "Dans un trou."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Qu’est-ce que le rat de la campagne préfère ?",
+     "options": [
+      "Un repas simple et calme.",
+      "Un repas dans une grande maison.",
+      "Un beau tapis de la ville.",
+      "Un dîner derrière la porte."
+     ],
+     "answer": 0
+    }
+   ],
+   "discussion": "Quel endroit aimes-tu pour manger tranquillement ?"
+  },
+  {
+   "id": "fr:A1:fromage",
+   "language": "fr",
+   "level": "A1",
+   "title": "Un fromage pour une chanson",
+   "words": 130,
+   "source": {
+    "work": "Le Corbeau et le Renard",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Le_Corbeau_et_le_Renard",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/17941"
+   },
+   "paragraphs": [
+    "Un corbeau trouve un fromage. Il monte dans un arbre avec son déjeuner. En bas, un renard passe. Il ne voit pas bien le fromage, mais il le sent. Il regarde la branche. Comment faire descendre ce bon repas ? Il ne sait pas monter dans l’arbre.",
+    "« Bonjour ! dit le renard. Quel bel oiseau ! J’aime beaucoup tes plumes. Et ta voix ? Est-ce que tu chantes aussi bien que tu es beau ? » Le corbeau regarde à droite, puis à gauche. Personne ne parle des autres oiseaux. Ces mots sont pour lui ! Il veut montrer sa belle voix.",
+    "Il ouvre grand le bec. Le fromage tombe. Le renard le prend et commence à manger. En haut, le corbeau ferme le bec. Il a encore toutes ses plumes. Son déjeuner, lui, est en bas."
+   ],
+   "glossary": [
+    {
+     "term": "corbeau",
+     "meaning": "crow"
+    },
+    {
+     "term": "renard",
+     "meaning": "fox"
+    },
+    {
+     "term": "bec",
+     "meaning": "beak"
+    },
+    {
+     "term": "plumes",
+     "meaning": "feathers"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Où est le corbeau quand le renard lui parle ?",
+     "options": [
+      "Sur une table.",
+      "Dans un arbre.",
+      "Derrière une porte.",
+      "Près d’une rivière."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Comment le renard découvre-t-il le fromage ?",
+     "options": [
+      "Il touche la branche.",
+      "Il écoute le corbeau chanter.",
+      "Il le sent.",
+      "Il voit le fromage tomber."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Pourquoi le corbeau ouvre-t-il le bec ?",
+     "options": [
+      "Il veut donner son déjeuner.",
+      "Il veut appeler un autre oiseau.",
+      "Il veut parler de ses plumes.",
+      "Il veut faire entendre sa voix."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Qui mange le fromage ?",
+     "options": [
+      "Le renard.",
+      "Le corbeau.",
+      "Un autre oiseau.",
+      "Les deux amis ensemble."
+     ],
+     "answer": 0
+    }
+   ],
+   "discussion": "Quelles paroles gentilles te font plaisir ?"
+  },
+  {
+   "id": "fr:A1:hiver",
+   "language": "fr",
+   "level": "A1",
+   "title": "À la porte de la fourmi",
+   "words": 131,
+   "source": {
+    "work": "La Cigale et la Fourmi",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#La_Cigale_et_la_Fourmi",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/17941"
+   },
+   "paragraphs": [
+    "Tout l’été, la cigale chante dans le jardin. Le matin, elle chante au soleil. Le soir, elle chante encore pour les animaux qui passent. Sa voisine, la fourmi, rentre des grains dans sa maison.",
+    "Un jour, le vent devient froid. La cigale cherche à manger. Elle regarde sous une feuille, puis sous une autre. Elle ne trouve rien. Elle va chez sa voisine. « Tu as des grains chez toi. Est-ce que tu peux me prêter quelques grains ? Au printemps, je te rends les grains. »",
+    "La fourmi reste à sa porte. Elle demande à la cigale comment elle passe ses journées en été. « Je chante pour tout le monde ! » répond la cigale. La fourmi écoute, puis dit simplement : « Alors, maintenant, tu peux danser. » Elle garde ses grains. Dehors, le vent souffle toujours."
+   ],
+   "glossary": [
+    {
+     "term": "cigale",
+     "meaning": "cicada"
+    },
+    {
+     "term": "fourmi",
+     "meaning": "ant"
+    },
+    {
+     "term": "grains",
+     "meaning": "grains of food"
+    },
+    {
+     "term": "prêter",
+     "meaning": "to lend"
+    },
+    {
+     "term": "souffle",
+     "meaning": "blows"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Que fait la cigale pendant l’été ?",
+     "options": [
+      "Elle rentre des grains.",
+      "Elle danse à la porte.",
+      "Elle chante.",
+      "Elle cherche une maison."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Que trouve-t-elle sous les feuilles quand il fait froid ?",
+     "options": [
+      "Quelques grains.",
+      "Une fourmi.",
+      "Un peu de pain.",
+      "Rien à manger."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Que promet la cigale ?",
+     "options": [
+      "De rendre les grains.",
+      "De revenir chaque soir pour chanter.",
+      "De fermer la porte.",
+      "De travailler dans la maison."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Que fait finalement la fourmi de ses grains ?",
+     "options": [
+      "Elle les met dehors.",
+      "Elle les garde.",
+      "Elle les donne aux voisins.",
+      "Elle les porte dans le jardin."
+     ],
+     "answer": 1
+    }
+   ],
+   "discussion": "À la place de la fourmi, que réponds-tu à ta voisine ?"
+  },
+  {
+   "id": "fr:A1:miel",
+   "language": "fr",
+   "level": "A1",
+   "title": "Qui sait faire du miel ?",
+   "words": 137,
+   "source": {
+    "work": "Les frelons et les mouches à miel",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Les_frelons_et_les_mouches_a_miel",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/17941"
+   },
+   "paragraphs": [
+    "À qui est le miel ? Les abeilles disent : « Il est à nous. » Les frelons répondent : « Pas du tout ! C’est notre miel. » Une guêpe écoute les deux groupes. C’est elle qui doit choisir. Des voisins arrivent. Ils parlent de petits animaux avec des ailes. Ils parlent aussi du bruit de leurs ailes. Mais les abeilles et les frelons ont tous des ailes !",
+    "Les jours passent. Le miel attend toujours. Une abeille commence à perdre patience. Elle dit : « Nous parlons depuis longtemps. Essayons autre chose. Nous pouvons travailler ici, les frelons et nous. Regardez bien : qui peut construire une petite maison pleine de miel ? »",
+    "Les abeilles sont prêtes. Les frelons regardent le miel, mais ils ne veulent pas essayer. La guêpe comprend enfin. Elle laisse le miel aux abeilles. Un petit essai lui dit plus que les grands discours."
+   ],
+   "glossary": [
+    {
+     "term": "miel",
+     "meaning": "honey"
+    },
+    {
+     "term": "abeilles",
+     "meaning": "bees"
+    },
+    {
+     "term": "frelons",
+     "meaning": "hornets"
+    },
+    {
+     "term": "guêpe",
+     "meaning": "wasp"
+    },
+    {
+     "term": "ailes",
+     "meaning": "wings"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Qui doit décider à qui est le miel ?",
+     "options": [
+      "Un frelon.",
+      "Une abeille.",
+      "Un voisin.",
+      "La guêpe."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Pourquoi les voisins ne peuvent-ils pas aider ?",
+     "options": [
+      "Les deux groupes ont des ailes.",
+      "Ils ne voient pas le miel.",
+      "Ils arrivent trop tard.",
+      "Ils ne parlent pas aux abeilles."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Que propose l’abeille ?",
+     "options": [
+      "Un autre jour de discussion.",
+      "Un essai devant tout le monde.",
+      "Un repas avec les voisins.",
+      "Un partage en deux."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Comment réagissent les frelons ?",
+     "options": [
+      "Ils fabriquent du miel.",
+      "Ils donnent un nouveau discours.",
+      "Ils refusent d’essayer.",
+      "Ils appellent d’autres voisins."
+     ],
+     "answer": 2
+    }
+   ],
+   "discussion": "Qu’est-ce que tu préfères montrer avec tes mains ?"
+  },
+  {
+   "id": "fr:A1:perle",
+   "language": "fr",
+   "level": "A1",
+   "title": "De quoi a-t-on besoin ?",
+   "words": 136,
+   "source": {
+    "work": "Le coq et la perle",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Le_coq_et_la_perle",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/17941"
+   },
+   "paragraphs": [
+    "Un coq cherche son petit déjeuner. Avec ses pattes, il remue la terre. Quelque chose de rond brille à ses pieds. Est-ce un grain ? Le coq regarde de plus près. Non, c’est une perle ! Il la prend et va voir un homme qui connaît les pierres. « Elle est peut-être très belle, dit le coq. Mais avec un petit grain, je peux manger. »",
+    "Dans la même histoire, un homme reçoit un vieux livre. Il tourne les pages. Il voit des lignes et des lignes de mots. D’autres personnes aiment lire ces mots. Lui, il pense surtout à ce qu’il peut acheter. Il porte le livre chez un libraire.",
+    "Le coq avec sa perle, l’homme avec son livre : chacun a quelque chose de précieux dans les mains ou dans le bec. Pourtant, chacun veut repartir avec autre chose."
+   ],
+   "glossary": [
+    {
+     "term": "coq",
+     "meaning": "rooster"
+    },
+    {
+     "term": "grain",
+     "meaning": "grain of cereal"
+    },
+    {
+     "term": "perle",
+     "meaning": "pearl"
+    },
+    {
+     "term": "libraire",
+     "meaning": "bookseller"
+    },
+    {
+     "term": "précieux",
+     "meaning": "valuable"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Que cherche le coq au début ?",
+     "options": [
+      "De quoi manger.",
+      "Une belle pierre.",
+      "Un vieux livre.",
+      "Un autre coq."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Que trouve le coq dans la terre ?",
+     "options": [
+      "Un livre.",
+      "Une perle.",
+      "Une pièce.",
+      "Un grain de riz."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "À qui l’homme apporte-t-il le livre ?",
+     "options": [
+      "À un jardinier.",
+      "Au coq.",
+      "À un libraire.",
+      "À un voisin qui garde des pierres."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Que veulent le coq et l’homme ?",
+     "options": [
+      "Ils aiment tous les deux les livres.",
+      "Ils cherchent tous les deux une perle.",
+      "Ils veulent tous les deux lire les mêmes mots.",
+      "Autre chose que leur perle ou leur livre."
+     ],
+     "answer": 3
+    }
+   ],
+   "discussion": "Quel objet tout simple a beaucoup de valeur pour toi ?"
+  },
+  {
+   "id": "fr:A1:roseau",
+   "language": "fr",
+   "level": "A1",
+   "title": "Celui qui se penche",
+   "words": 136,
+   "source": {
+    "work": "Le chêne et le roseau",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Le_chene_et_le_roseau",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/17941"
+   },
+   "paragraphs": [
+    "Près de l’eau, un grand chêne parle à un roseau. « Tu es bien petit ! Un oiseau se pose sur toi et tu baisses la tête. Regarde mes branches. Elles sont fortes. Le vent ne me fait pas peur. Tu peux venir près de moi pour être à l’abri. » Le roseau écoute le grand arbre. Il reste à sa place au bord de l’eau.",
+    "Le ciel devient sombre. Un vent fort arrive. Les feuilles du chêne font beaucoup de bruit. Le roseau se penche très bas. Sa tête touche presque l’eau. Le chêne, lui, reste droit.",
+    "Mais le vent devient encore plus fort. La terre bouge au pied du chêne. Le grand arbre tombe avec ses racines. Quand le vent s’arrête enfin, le roseau se redresse. Il est toujours là, petit et souple, au bord de l’eau."
+   ],
+   "glossary": [
+    {
+     "term": "chêne",
+     "meaning": "oak tree"
+    },
+    {
+     "term": "roseau",
+     "meaning": "reed"
+    },
+    {
+     "term": "à l’abri",
+     "meaning": "sheltered"
+    },
+    {
+     "term": "racines",
+     "meaning": "roots"
+    },
+    {
+     "term": "se redresse",
+     "meaning": "stands upright again"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Où pousse le roseau ?",
+     "options": [
+      "Sur une grande branche.",
+      "Au milieu du chemin.",
+      "Derrière une maison.",
+      "Au bord de l’eau."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Que propose le chêne au roseau ?",
+     "options": [
+      "De venir se protéger près de lui.",
+      "De porter un oiseau.",
+      "De faire tomber ses feuilles.",
+      "De s’éloigner de l’eau."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Que fait le roseau pendant le vent ?",
+     "options": [
+      "Il monte sur l’arbre.",
+      "Il se penche très bas.",
+      "Il garde la tête droite.",
+      "Il sort de la terre."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "À la fin, lequel est encore debout ?",
+     "options": [
+      "Le chêne.",
+      "Les deux plantes.",
+      "Le roseau.",
+      "Aucune des deux plantes."
+     ],
+     "answer": 2
+    }
+   ],
+   "discussion": "Et toi, que fais-tu quand il y a beaucoup de vent ?"
+  },
+  {
+   "id": "fr:A2:demain-au-champ",
+   "language": "fr",
+   "level": "A2",
+   "title": "Il reviendra demain",
+   "words": 219,
+   "source": {
+    "work": "The Lark and her Young Ones",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Lark%20and%20her%20Young%20Ones.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/18732"
+   },
+   "paragraphs": [
+    "Au milieu d’un champ de blé, une alouette a fait son nid. Ses petits ont grandi entre les longues tiges. Ils connaissent déjà le bruit des pas de leur mère et celui de la pluie. Un matin, ils entendent des pas beaucoup plus lourds. Leur mère est partie chercher à manger. Ils regardent à travers le blé sans faire de bruit.",
+    "C’est le propriétaire du champ. Il prend un peu de blé dans sa main et dit : « Il est temps de commencer la récolte. Je vais demander à mes voisins de venir m’aider. » Le plus jeune des oiseaux retient chaque mot. Le soir, quand sa mère arrive, il demande : « Où allons-nous dormir cette nuit ? » Sa mère écoute son histoire. « Ici, répond-elle. Nous avons encore un peu de temps. »",
+    "Pendant plusieurs jours, personne ne vient. Les petits finissent presque par oublier la visite. Puis les mêmes pas reviennent. Cette fois, le propriétaire regarde le champ en silence avant de parler. « Demain, je viendrai moi-même couper le blé. »",
+    "Le petit répète ces mots à sa mère. Elle regarde le ciel puis se lève. « Préparez-vous. Cette nuit, nous dormirons ailleurs. » Un autre petit demande pourquoi ils doivent partir maintenant. « La première fois, il attendait ses voisins. Aujourd’hui, il a choisi ce qu’il va faire lui-même. » Avant la nuit, le nid est vide."
+   ],
+   "glossary": [
+    {
+     "term": "alouette",
+     "meaning": "lark, a bird that nests on the ground"
+    },
+    {
+     "term": "blé",
+     "meaning": "wheat"
+    },
+    {
+     "term": "nid",
+     "meaning": "nest"
+    },
+    {
+     "term": "tiges",
+     "meaning": "stalks"
+    },
+    {
+     "term": "récolte",
+     "meaning": "harvest"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Où se cache la famille ?",
+     "options": [
+      "Sous un pont.",
+      "Dans la maison du voisin.",
+      "En haut d’un arbre.",
+      "Au milieu du blé."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Pourquoi leur mère n’a-t-elle pas entendu le propriétaire elle-même ?",
+     "options": [
+      "Elle était partie chercher à manger.",
+      "Elle dormait près du propriétaire.",
+      "Elle avait perdu son chemin.",
+      "Elle connaissait déjà le visiteur."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Quel est le premier projet du propriétaire ?",
+     "options": [
+      "Laisser le blé aux oiseaux.",
+      "Demander de l’aide aux voisins.",
+      "Venir avec ses enfants.",
+      "Couper le blé tout seul."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Qu’est-ce qui décide la mère à partir ?",
+     "options": [
+      "Les voisins arrivent dans le champ.",
+      "Le blé est déjà coupé.",
+      "Le propriétaire compte désormais faire le travail lui-même.",
+      "La pluie entre dans le nid."
+     ],
+     "answer": 2
+    }
+   ],
+   "discussion": "Quand est-il plus facile de commencer un travail soi-même que d’attendre quelqu’un ?"
+  },
+  {
+   "id": "fr:A2:la-course-du-renard",
+   "language": "fr",
+   "level": "A2",
+   "title": "La course que le renard organise",
+   "words": 225,
+   "source": {
+    "work": "The Hare and the Tortoise",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Hare%20and%20the%20Tortoise.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/18732"
+   },
+   "paragraphs": [
+    "Un lièvre rencontre une tortue sur le chemin et ralentit pour marcher à côté d’elle. Même comme ça, il doit s’arrêter tous les trois pas pour l’attendre. « Comment fais-tu pour arriver quelque part avec des jambes aussi courtes ? » lui demande-t-il en riant. La tortue ne lui répond pas tout de suite. Quand elle arrive enfin à sa hauteur, elle lui propose de faire la course.",
+    "Le renard choisit le chemin et leur montre un arbre au bout du champ. Le premier qui y arrive a gagné. Au signal, le lièvre part si vite qu’en quelques secondes la tortue ne voit plus que ses oreilles au loin. Elle continue pourtant à la même vitesse. Elle ne coupe pas à travers le champ et ne quitte pas le chemin.",
+    "Le lièvre se retourne. Personne derrière lui ! Si la tortue passe près de lui, il aura bien le temps de repartir. Il trouve un endroit agréable au bord du chemin. Il s’allonge, ferme les yeux et s’endort.",
+    "Quand il se réveille, la lumière a changé. Il se met à courir aussi vite que possible. L’arbre est juste devant lui. Pourtant, quelque chose se trouve déjà au pied de l’arbre. C’est la tortue. Elle a fini sa course et commence à s’endormir à son tour. Pour la première fois de la journée, c’est le lièvre qui doit la réveiller."
+   ],
+   "glossary": [
+    {
+     "term": "lièvre",
+     "meaning": "hare"
+    },
+    {
+     "term": "tortue",
+     "meaning": "tortoise"
+    },
+    {
+     "term": "à sa hauteur",
+     "meaning": "level with him"
+    },
+    {
+     "term": "au signal",
+     "meaning": "at the starting signal"
+    },
+    {
+     "term": "s’allonge",
+     "meaning": "lies down"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Qui choisit le chemin de la course ?",
+     "options": [
+      "Le lièvre.",
+      "La tortue.",
+      "Le renard.",
+      "Un oiseau."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Où se termine la course ?",
+     "options": [
+      "Devant une maison.",
+      "Au bord de la rivière.",
+      "À l’entrée du village.",
+      "Près d’un arbre."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Pourquoi le lièvre s’arrête-t-il ?",
+     "options": [
+      "Il pense avoir assez de temps pour se reposer.",
+      "Le renard lui demande d’attendre.",
+      "La tortue lui barre le chemin.",
+      "Il cherche un chemin plus court."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Que fait la tortue quand le lièvre arrive enfin ?",
+     "options": [
+      "Elle attend le signal du départ.",
+      "Elle se repose après avoir terminé.",
+      "Elle cherche encore le bon arbre.",
+      "Elle revient demander de l’aide."
+     ],
+     "answer": 1
+    }
+   ],
+   "discussion": "Dans quelle activité préfères-tu avancer lentement et régulièrement ?"
+  },
+  {
+   "id": "fr:A2:le-manteau",
+   "language": "fr",
+   "level": "A2",
+   "title": "Le manteau du voyageur",
+   "words": 226,
+   "source": {
+    "work": "The North Wind and the Sun",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20North%20Wind%20and%20the%20Sun.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/18732"
+   },
+   "paragraphs": [
+    "Comment savoir qui est le plus fort ? Le vent du nord et le soleil discutent depuis le matin. Le vent parle des arbres qu’il fait bouger. Le soleil répond que, sans lui, personne ne voudrait rester longtemps dehors. En bas, un voyageur marche le long d’une rivière. Il porte un manteau sur les épaules. Le soleil propose une épreuve : « Celui qui lui fera enlever son manteau aura gagné. »",
+    "Le vent demande à commencer. Il souffle une première fois. Un coin du manteau se soulève. Le voyageur s’arrête pour le remettre en place. Le vent souffle plus fort et la poussière monte du chemin. Cette fois, l’homme ferme son manteau et le serre contre lui avec ses deux mains. Le vent essaie encore. Le voyageur baisse la tête et continue à marcher sans rien enlever.",
+    "Quand le vent s’arrête enfin, on entend de nouveau l’eau de la rivière. Le soleil sort de derrière un nuage. Au début, le voyageur semble heureux de sentir un peu de chaleur sur son visage. Puis il ouvre son manteau. Quelques pas plus loin, il l’enlève et le pose sur son bras. Bientôt il a si chaud qu’il descend jusqu’à la rivière pour se baigner.",
+    "Le vent ne demande pas une nouvelle épreuve. Il a vu le même homme garder son manteau de toutes ses forces, puis l’enlever de son plein gré."
+   ],
+   "glossary": [
+    {
+     "term": "manteau",
+     "meaning": "coat"
+    },
+    {
+     "term": "épaules",
+     "meaning": "shoulders"
+    },
+    {
+     "term": "épreuve",
+     "meaning": "contest or test"
+    },
+    {
+     "term": "poussière",
+     "meaning": "dust"
+    },
+    {
+     "term": "serre",
+     "meaning": "holds tightly"
+    },
+    {
+     "term": "de son plein gré",
+     "meaning": "of his own free will"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Quel objet les deux personnages observent-ils ?",
+     "options": [
+      "Le bateau sur la rivière.",
+      "Le manteau du voyageur.",
+      "Le chapeau du fermier.",
+      "Le sac d’un enfant."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Que fait le voyageur quand le vent devient plus fort ?",
+     "options": [
+      "Il pose son manteau dans l’eau.",
+      "Il enlève ses chaussures.",
+      "Il serre son manteau contre lui.",
+      "Il se couche sur le chemin."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Pourquoi descend-il vers l’eau ?",
+     "options": [
+      "Il cherche un manteau tombé.",
+      "Il attend le retour du vent.",
+      "Il cherche un pont pour traverser.",
+      "Il veut se baigner parce qu’il a chaud."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Qui réussit à faire enlever le manteau ?",
+     "options": [
+      "Le soleil, en réchauffant le voyageur.",
+      "Le vent, au premier essai.",
+      "Le vent et le soleil en même temps.",
+      "La rivière, quand elle déborde."
+     ],
+     "answer": 0
+    }
+   ],
+   "discussion": "Quand quelqu’un veut te faire changer d’avis, qu’est-ce qui t’aide à l’écouter ?"
+  },
+  {
+   "id": "fr:A2:le-tresor-de-la-vigne",
+   "language": "fr",
+   "level": "A2",
+   "title": "Les fils cherchent partout",
+   "words": 212,
+   "source": {
+    "work": "The Farmer and His Sons",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Farmer%20and%20His%20Sons.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/18732"
+   },
+   "paragraphs": [
+    "Avant sa mort, un père réunit ses fils autour de son lit. Il leur parle de la vigne qu’il a soignée pendant tant d’années. Il baisse la voix : « Il y a là-bas un trésor. Je voudrais que vous le trouviez. » Les fils se regardent. Aucun d’eux ne se rappelle avoir vu une pièce d’or dans les rangs de vigne. Ils voudraient demander où il faut chercher. Leur père ferme les yeux, fatigué.",
+    "Après sa mort, les fils se rendent à la vigne. Chacun choisit un rang et commence à creuser. Là où l’un vient de passer, son frère regarde encore une fois. Ils cassent la terre dure et retirent les pierres. Au bout de plusieurs jours, ils ont travaillé partout. Ils rentrent les mains vides, sans avoir trouvé le moindre morceau d’or.",
+    "Ils sont déçus, mais la vigne, elle, a changé. La terre est bien retournée. Les semaines passent et de lourdes grappes apparaissent. À la fin de l’été, il faut plus de paniers que d’habitude pour emporter tout le raisin. Les frères regardent les rangs où ils ont tant cherché. Le trésor de leur père n’était pas une chose qu’on trouve une fois et qu’on emporte dans sa poche. Ce trésor, c’est le raisin qu’ils ont récolté grâce à leur travail."
+   ],
+   "glossary": [
+    {
+     "term": "vigne",
+     "meaning": "vineyard"
+    },
+    {
+     "term": "trésor",
+     "meaning": "treasure"
+    },
+    {
+     "term": "rangs",
+     "meaning": "rows"
+    },
+    {
+     "term": "creuser",
+     "meaning": "dig"
+    },
+    {
+     "term": "grappes",
+     "meaning": "bunches of grapes"
+    },
+    {
+     "term": "raisin",
+     "meaning": "grapes"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Où le père dit-il aux fils de chercher ?",
+     "options": [
+      "Sous son lit.",
+      "Au fond du puits.",
+      "Dans la maison d’un voisin.",
+      "Dans sa vigne."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Que font les frères pendant leur recherche ?",
+     "options": [
+      "Ils retournent la terre de chaque rang.",
+      "Ils coupent toutes les branches.",
+      "Ils vendent leurs paniers.",
+      "Ils construisent un mur autour des arbres."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Après leur première recherche, qu’ont-ils trouvé ?",
+     "options": [
+      "Un morceau d’or.",
+      "Rien.",
+      "Un sac de pièces.",
+      "Quelques bijoux."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Pourquoi faut-il plus de paniers à la fin de l’été ?",
+     "options": [
+      "Les frères ont perdu les anciens paniers.",
+      "Les pierres doivent être transportées ailleurs.",
+      "La récolte de raisin est plus grande.",
+      "Les frères décident de déménager."
+     ],
+     "answer": 2
+    }
+   ],
+   "discussion": "As-tu déjà obtenu un bon résultat en cherchant autre chose ?"
+  },
+  {
+   "id": "fr:A2:les-projets-du-lait",
+   "language": "fr",
+   "level": "A2",
+   "title": "Combien vaut un pot de lait ?",
+   "words": 225,
+   "source": {
+    "work": "The Milkmaid and her Pot of Milk",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Milkmaid%20and%20her%20Pot%20of%20Milk.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/18732"
+   },
+   "paragraphs": [
+    "Une jeune femme quitte la maison avec un pot de lait sur la tête. Elle marche d’un pas régulier pour ne rien perdre en route. Le chemin est assez long pour penser à autre chose. « Si je vends bien ce lait, dit-elle tout bas, qu’est-ce que je pourrai acheter avec l’argent ? »",
+    "Elle imagine un panier rempli d’œufs. Elle n’a pas besoin de les compter un par un pour savoir qu’il y en a beaucoup. Bien sûr, tous ne donneront pas un poussin. Mais même si quelques œufs se cassent, il restera assez de poulets à vendre. Elle choisit déjà le meilleur moment pour les porter au marché. Avec l’argent des poulets, elle pourra enfin acheter du tissu et se faire une belle robe.",
+    "Le chemin, lui, n’a pas changé. Pourtant, dans sa tête, la jeune femme est déjà à une fête. Plusieurs jeunes hommes viennent l’inviter. Elle imagine leurs visages quand elle leur dira non. Elle redresse le dos et fait, sans y penser, un petit mouvement de la tête.",
+    "Le bruit du pot qui se casse la ramène sur le chemin. À ses pieds, le lait coule entre les morceaux. Un instant plus tôt, elle s’imaginait déjà avec des œufs, des poulets et une robe. En fait, elle n’avait encore que ce pot. Elle n’a même pas eu le temps de vendre le lait."
+   ],
+   "glossary": [
+    {
+     "term": "poussin",
+     "meaning": "chick"
+    },
+    {
+     "term": "poulets",
+     "meaning": "chickens"
+    },
+    {
+     "term": "tissu",
+     "meaning": "fabric"
+    },
+    {
+     "term": "redresse le dos",
+     "meaning": "straightens her back"
+    },
+    {
+     "term": "morceaux",
+     "meaning": "broken pieces"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Au début, que transporte la jeune femme ?",
+     "options": [
+      "Des œufs.",
+      "Du lait.",
+      "Du tissu.",
+      "Des poulets."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Qu’espère-t-elle acheter avec l’argent des poulets ?",
+     "options": [
+      "Un autre pot de lait.",
+      "Une table pour le marché.",
+      "De quoi faire une robe.",
+      "Un deuxième panier."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Quel mouvement fait tomber le pot ?",
+     "options": [
+      "Elle court derrière un poussin.",
+      "Elle se baisse pour ramasser un œuf.",
+      "Elle se retourne pour saluer le vendeur.",
+      "Elle bouge la tête en pensant à la fête."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Laquelle de ces phrases est vraie quand le pot tombe ?",
+     "options": [
+      "Elle n’a encore réalisé aucun de ses projets.",
+      "Elle a déjà vendu le lait.",
+      "Elle a déjà acheté des œufs.",
+      "Elle a déjà choisi son tissu au magasin."
+     ],
+     "answer": 0
+    }
+   ],
+   "discussion": "Quel projet aimerais-tu réaliser en plusieurs petites étapes ?"
+  },
+  {
+   "id": "fr:A2:qui-a-fait-la-statue",
+   "language": "fr",
+   "level": "A2",
+   "title": "La question du lion",
+   "words": 209,
+   "source": {
+    "work": "The Man and the Lion",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Man%20and%20the%20Lion.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/18732"
+   },
+   "paragraphs": [
+    "Un homme et un lion marchent sur le même chemin, à travers une forêt. Au début, ils parlent du temps et de la route. Puis l’homme raconte qu’avec ses deux mains il peut construire une maison, ouvrir une porte et porter un sac très lourd. Le lion avance une de ses grosses pattes. « Regarde, dit-il. Moi aussi, je sais faire des choses avec ça. » Bientôt, chacun veut prouver qu’il est le plus fort.",
+    "À la sortie de la forêt, ils passent devant une statue. Elle représente un homme et un lion en pleine bataille. L’homme de pierre a gagné : il tient le lion et l’empêche de se relever. Le voyageur s’arrête, ravi. « Nous cherchions une réponse. Elle est là, devant nous ! Même le plus grand des lions peut perdre contre un homme. »",
+    "Son compagnon fait lentement le tour de la statue. Il regarde le visage de pierre, les mains et la patte du lion. « J’ai juste une question, répond-il. Qui a fait cette statue ? » L’homme reconnaît qu’une personne a travaillé la pierre. Le lion reprend : « Et si un lion savait faire des statues ? Où crois-tu qu’il placerait l’homme ? »",
+    "Le voyageur regarde une deuxième fois les deux personnages. Rien n’a bougé. Pourtant, il ne voit plus une réponse aussi simple."
+   ],
+   "glossary": [
+    {
+     "term": "forêt",
+     "meaning": "forest"
+    },
+    {
+     "term": "pattes",
+     "meaning": "paws"
+    },
+    {
+     "term": "statue",
+     "meaning": "statue"
+    },
+    {
+     "term": "en pleine bataille",
+     "meaning": "in the middle of a fight"
+    },
+    {
+     "term": "se relever",
+     "meaning": "get back up"
+    },
+    {
+     "term": "pierre",
+     "meaning": "stone"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Quel sujet les amène à se disputer ?",
+     "options": [
+      "Du prix d’une statue.",
+      "De la longueur de la rivière.",
+      "Du chemin qui mène chez le roi.",
+      "De leur force."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Que représente la statue ?",
+     "options": [
+      "Un homme qui a gagné contre un lion.",
+      "Deux voyageurs assis ensemble.",
+      "Un lion qui construit une maison.",
+      "Un homme qui ouvre une porte."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Quelle question le lion pose-t-il d’abord devant la statue ?",
+     "options": [
+      "Combien pèse la pierre ?",
+      "Qui a fait la statue ?",
+      "Pourquoi le voyageur a-t-il un sac ?",
+      "Combien de lions vivent ici ?"
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Pourquoi la statue ne suffit-elle plus à convaincre le voyageur ?",
+     "options": [
+      "Il voit la statue bouger.",
+      "Il découvre que la statue représente un chien.",
+      "Il comprend que son créateur a choisi ce qu’elle montre.",
+      "Il apprend qu’un lion a taillé la pierre."
+     ],
+     "answer": 2
+    }
+   ],
+   "discussion": "Quand deux personnes racontent le même match, à qui aimes-tu poser des questions ?"
+  },
+  {
+   "id": "fr:A2:trois-avis-au-moulin",
+   "language": "fr",
+   "level": "A2",
+   "title": "Les avis du chemin",
+   "words": 233,
+   "source": {
+    "work": "The Miller, his Son and their Ass",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Miller%2C%20his%20Son%20and%20their%20Ass.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/18732"
+   },
+   "paragraphs": [
+    "Un meunier part à la foire avec son fils et son âne. Tous les trois avancent tranquillement. Un groupe de jeunes filles les regarde passer. « Pourquoi marcher quand on a un âne ? » demande l’une d’elles. Le meunier trouve la remarque assez juste et aide son fils à monter sur le dos de l’animal.",
+    "Plus loin, des hommes âgés les arrêtent. Ils trouvent triste de voir un père à pied pendant que son fils se laisse porter. Sans discuter, le père prend la place du garçon. Ils viennent à peine de repartir que d’autres voyageurs protestent : « Regardez ce pauvre enfant ! Il n’arrive pas à suivre son père. » Le meunier tend la main à son fils, qui monte derrière lui. Cette fois, pense-t-il, personne ne trouvera rien à dire.",
+    "À l’entrée de la ville, un homme les regarde avec surprise. Est-ce vraiment leur âne ? À deux, ils sont si lourds que ce serait plutôt à eux de porter l’animal. Le père et son fils descendent. Ils essaient de porter l’âne sur une longue barre de bois. Sur un pont, les gens se mettent à rire. L’âne prend peur, remue les jambes et tombe dans la rivière.",
+    "Le père et son fils rentrent à pied, sans leur âne. À chaque rencontre, ils avaient essayé de faire plaisir à une nouvelle personne. À aucun moment ils ne s’étaient demandé si le conseil convenait à leur propre voyage."
+   ],
+   "glossary": [
+    {
+     "term": "meunier",
+     "meaning": "miller"
+    },
+    {
+     "term": "foire",
+     "meaning": "fair or market"
+    },
+    {
+     "term": "âne",
+     "meaning": "donkey"
+    },
+    {
+     "term": "se laisse porter",
+     "meaning": "lets himself be carried"
+    },
+    {
+     "term": "barre",
+     "meaning": "pole"
+    },
+    {
+     "term": "convenait",
+     "meaning": "was suited"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Qui monte sur l’âne en premier ?",
+     "options": [
+      "Le père.",
+      "Le fils.",
+      "Une jeune fille.",
+      "Un homme de la ville."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Pourquoi le fils monte-t-il ensuite derrière son père ?",
+     "options": [
+      "Il doit guider l’âne jusqu’au moulin.",
+      "La route est fermée devant eux.",
+      "Des voyageurs disent que l’enfant a du mal à suivre.",
+      "Les jeunes filles lui demandent de chanter."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Que font les passants sur le pont ?",
+     "options": [
+      "Ils portent les sacs du père.",
+      "Ils ferment la route.",
+      "Ils donnent une barre au garçon.",
+      "Ils rient en voyant l’âne porté."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Qu’est-ce qui a conduit le père et son fils à porter leur âne ?",
+     "options": [
+      "Ils ont voulu suivre chaque nouveau conseil.",
+      "Ils savaient que l’âne avait mal à la patte.",
+      "Ils avaient perdu le chemin de la foire.",
+      "Ils devaient traverser une route sans pont."
+     ],
+     "answer": 0
+    }
+   ],
+   "discussion": "Comment décides-tu quel conseil suivre quand deux personnes ne sont pas d’accord ?"
+  },
+  {
+   "id": "fr:A2:un-conseil-en-foret",
+   "language": "fr",
+   "level": "A2",
+   "title": "Une conversation avec un ours ?",
+   "words": 220,
+   "source": {
+    "work": "The Bear and the Two Travelers",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Bear%20and%20the%20Two%20Travelers.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/18732"
+   },
+   "paragraphs": [
+    "Ils sont deux à partir ce matin-là. Deux amis, deux sacs, la même route à travers la forêt. Tantôt l’un marche devant, tantôt l’autre. Ils se racontent leurs voyages et chacun se dit qu’il est agréable d’avoir quelqu’un à qui parler si loin des maisons.",
+    "Au détour du chemin, un ours apparaît. Sans rien dire, le premier voyageur grimpe dans un arbre. Il se cache derrière les feuilles et regarde en bas. Son ami est encore sur le chemin. Il n’a plus le temps de monter. Alors, dans cette histoire, il se couche par terre et reste complètement immobile. L’ours s’approche de son visage. Depuis son arbre, l’autre voyageur croit presque voir le museau de l’animal toucher l’oreille de son ami.",
+    "Un long moment passe. Puis l’ours s’éloigne entre les arbres. Quand le chemin est de nouveau vide, le voyageur descend et retrouve son ami qui se relève. Il voudrait reprendre leur conversation comme si rien ne s’était passé. Il lui demande en riant : « On aurait dit que cet ours te parlait. Quel secret t’a-t-il confié ? »",
+    "Son ami prend son sac et enlève les feuilles de sa veste. « Rien qu’un conseil, répond-il. Avant de partir en voyage avec quelqu’un, demande-toi s’il restera avec toi quand tu auras besoin de lui. » Cette fois, le premier voyageur ne trouve rien à répondre."
+   ],
+   "glossary": [
+    {
+     "term": "au détour du chemin",
+     "meaning": "around a bend in the path"
+    },
+    {
+     "term": "grimpe",
+     "meaning": "climbs"
+    },
+    {
+     "term": "immobile",
+     "meaning": "still"
+    },
+    {
+     "term": "museau",
+     "meaning": "snout"
+    },
+    {
+     "term": "confié",
+     "meaning": "shared in confidence"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Que font les amis avant de voir l’ours ?",
+     "options": [
+      "Ils se reposent dans un arbre.",
+      "Ils cherchent un troisième voyageur.",
+      "Ils marchent et se parlent.",
+      "Ils construisent une maison."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Où le premier voyageur se cache-t-il ?",
+     "options": [
+      "Derrière une porte.",
+      "Sous un pont.",
+      "Dans un sac.",
+      "Dans un arbre."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Pourquoi demande-t-il si l’ours a parlé ?",
+     "options": [
+      "Il a vu le museau de l’ours près de l’oreille de son ami.",
+      "Il a entendu une voix humaine dans l’arbre.",
+      "Son ami lui a déjà raconté le secret.",
+      "L’ours s’est retourné pour lui parler."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "À qui le conseil de la fin s’adresse-t-il aussi ?",
+     "options": [
+      "À un enfant resté au village.",
+      "À l’ami qui s’est mis à l’abri tout seul.",
+      "Au propriétaire de la forêt.",
+      "À un nouveau voyageur qui les rejoint."
+     ],
+     "answer": 1
+    }
+   ],
+   "discussion": "Qu’est-ce qu’un ami peut faire pour toi dans un moment difficile ?"
+  },
+  {
+   "id": "id:A1:anjing-di-jembatan",
+   "language": "id",
+   "level": "A1",
+   "title": "Makan siang di atas air",
+   "words": 123,
+   "source": {
+    "work": "Koira ja varjo",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KOIRA%20JA%20VARJO",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/74326"
+   },
+   "paragraphs": [
+    "Seekor anjing membawa daging. Ia ingin makan di tempat yang tenang. Ada air di depan dan sebuah jembatan kecil di atas air. Anjing berjalan ke sana. Di tengah jembatan ia berhenti. Ada anjing lain di bawah! Anjing itu juga membawa daging di mulut. Dari atas, daging yang di bawah terlihat besar.",
+    "Anjing itu ingin punya dua potong daging. Ia melihat ke kiri dan ke kanan. Tidak ada orang di jalan. Ia membuka mulut untuk mengambil daging yang di bawah. Saat itu juga dagingnya sendiri jatuh ke air.",
+    "Anjing melihat lagi. Air bergerak dan gambar di bawah hilang. Tadi ia hanya melihat dirinya sendiri di dalam air. Sekarang ia tidak punya apa-apa untuk dimakan. Ia sampai di tempat yang tenang itu dengan mulut kosong."
+   ],
+   "glossary": [
+    {
+     "term": "jembatan",
+     "meaning": "bridge"
+    },
+    {
+     "term": "daging",
+     "meaning": "meat"
+    },
+    {
+     "term": "potong",
+     "meaning": "piece"
+    },
+    {
+     "term": "kosong",
+     "meaning": "empty"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Apa yang dibawa anjing di mulutnya?",
+     "options": [
+      "Daging",
+      "Roti",
+      "Batu",
+      "Kayu"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Di mana anjing berhenti?",
+     "options": [
+      "Di dalam rumah",
+      "Di tengah jembatan",
+      "Di bawah pohon",
+      "Di depan pintu"
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Mengapa ia membuka mulut?",
+     "options": [
+      "Ia ingin memanggil orang.",
+      "Ia ingin minum susu.",
+      "Ia ingin mengambil daging yang lain.",
+      "Ia ingin tidur."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Apa yang sebenarnya ia lihat di air?",
+     "options": [
+      "Anjing milik temannya",
+      "Seekor ikan besar",
+      "Makanan di dasar air",
+      "Dirinya sendiri"
+     ],
+     "answer": 3
+    }
+   ],
+   "discussion": "Pernahkah kamu mengira sesuatu di dalam air itu nyata?"
+  },
+  {
+   "id": "id:A1:bulan-dan-ular",
+   "language": "id",
+   "level": "A1",
+   "title": "Bulan memberi jawaban",
+   "words": 133,
+   "source": {
+    "work": "Hala na godang, Toba legend in Nieuwe maan",
+    "author": "Traditional tale; recorded by C. M. Pleyte",
+    "edition": "Bataksche vertellingen, Amsterdam, 1894 · printed p. 76",
+    "year": 1894,
+    "url": "https://archive.org/details/batakschevertel00tuukgoog/page/n94/mode/1up",
+    "rights": "The digitization metadata says “NOT_IN_COPYRIGHT”. The digitized 1894 edition identifies compiler Cornelis Marinus Pleyte (1863–1917). Original Indonesian retelling of the indicated episode. US text evidence only.",
+    "rightsUrl": "https://archive.org/metadata/batakschevertel00tuukgoog"
+   },
+   "paragraphs": [
+    "Seorang laki-laki menjaga hewan di dekat hutan. Tiba-tiba hujan turun. Ia berlari ke bawah pohon yang besar. Di sana ada seekor ular. Di dekat badan ular ada beberapa telur. Laki-laki itu takut. Ia mengambil batu dan melemparkannya. Telur-telur itu pecah. Ular melihat telurnya. Sekarang ia marah dan mulai mengejar laki-laki itu.",
+    "Laki-laki itu lari sampai ke ujung dunia. Ia melihat bulan di atas dan minta tolong. Ular juga naik. Bulan mendengar mereka satu per satu. Laki-laki itu memang takut, tetapi telur itu sudah pecah. Ular masih ingin mengambil laki-laki itu.",
+    "“Aku punya jalan lain,” kata Bulan kepada Ular. “Ambil aku saja. Kamu boleh kembali setiap bulan.” Ular setuju. Laki-laki itu bisa pulang. Dalam cerita ini, setiap kali Ular datang, Bulan hilang dari langit. Orang melihat langit yang gelap, lalu menunggu cahaya bulan kembali."
+   ],
+   "glossary": [
+    {
+     "term": "ular",
+     "meaning": "snake"
+    },
+    {
+     "term": "telur",
+     "meaning": "egg"
+    },
+    {
+     "term": "pecah",
+     "meaning": "broken"
+    },
+    {
+     "term": "mengejar",
+     "meaning": "chase"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Mengapa laki-laki itu pergi ke bawah pohon?",
+     "options": [
+      "Ia mencari bulan.",
+      "Ia ingin mengambil telur.",
+      "Hewannya tidur di sana.",
+      "Hujan turun."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Apa yang terjadi saat ia melempar batu?",
+     "options": [
+      "Telur pecah.",
+      "Pohon jatuh.",
+      "Bulan hilang.",
+      "Ular pulang."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Siapa yang mendengarkan cerita laki-laki itu dan cerita Ular?",
+     "options": [
+      "Penjaga lain",
+      "Bulan",
+      "Seorang anak",
+      "Seekor burung"
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Dalam cerita, kapan bulan hilang?",
+     "options": [
+      "Ketika penjaga tidur",
+      "Ketika pohon tumbuh",
+      "Ketika ular datang kembali",
+      "Ketika telur baru muncul"
+     ],
+     "answer": 2
+    }
+   ],
+   "discussion": "Kalau dua teman datang membawa masalah, siapa yang kamu dengarkan lebih dulu?"
+  },
+  {
+   "id": "id:A1:kancil-di-kebun",
+   "language": "id",
+   "level": "A1",
+   "title": "Siapa di bawah keranjang?",
+   "words": 127,
+   "source": {
+    "work": "Serat kantjil episode in notes to the Djonaha tale, Java",
+    "author": "Traditional tale; recorded by C. M. Pleyte",
+    "edition": "Bataksche vertellingen, Amsterdam, 1894 · printed p. 305",
+    "year": 1894,
+    "url": "https://archive.org/details/batakschevertel00tuukgoog/page/n323/mode/1up",
+    "rights": "The digitization metadata says “NOT_IN_COPYRIGHT”. The digitized 1894 edition identifies compiler Cornelis Marinus Pleyte (1863–1917). Original Indonesian retelling of the indicated episode. US text evidence only.",
+    "rightsUrl": "https://archive.org/metadata/batakschevertel00tuukgoog"
+   },
+   "paragraphs": [
+    "Petani melihat kebunnya. Ada banyak tanaman rusak. Pagi berikutnya ia memasang orang-orangan di kebun. Ada lem pada badannya. Malam itu Kancil datang lagi untuk makan. Ia melihat orang-orangan itu dan tidak mau pergi. Ia menyentuhnya. Kakinya tidak bisa lepas.",
+    "Pagi hari petani datang membawa keranjang. Kancil tidak bisa lari. Petani membawanya pulang dan menutupnya dengan keranjang. Besok ada pesta untuk anak petani. Kancil mendengar suara anjing dari luar. “Kamu mau masuk?” tanya Kancil. “Mereka ingin aku menikah dengan anak petani. Aku tidak mau. Kamu mau menggantikan aku?”",
+    "Anjing mengangkat keranjang. Ia sangat senang karena mengira akan ikut pesta sebagai pengantin. Ia masuk ke bawah keranjang. Kancil lewat di sampingnya lalu lari ke kebun. Petani kembali dan mengangkat keranjang. Di sana hanya ada anjing yang masih menunggu pesta."
+   ],
+   "glossary": [
+    {
+     "term": "petani",
+     "meaning": "farmer"
+    },
+    {
+     "term": "kebun",
+     "meaning": "vegetable garden"
+    },
+    {
+     "term": "orang-orangan",
+     "meaning": "human-shaped figure"
+    },
+    {
+     "term": "lem",
+     "meaning": "glue"
+    },
+    {
+     "term": "keranjang",
+     "meaning": "basket"
+    },
+    {
+     "term": "pengantin",
+     "meaning": "person getting married"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Untuk apa petani memasang orang-orangan?",
+     "options": [
+      "Untuk memberi tanda jalan",
+      "Untuk menghias rumah",
+      "Untuk menangkap hewan yang merusak tanaman",
+      "Untuk memanggil anjing"
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Apa yang membuat Kancil sulit pergi?",
+     "options": [
+      "Air di dalam keranjang",
+      "Pintu rumah yang berat",
+      "Anjing yang tidur dekat kebun",
+      "Lem pada orang-orangan"
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Menurut cerita Kancil kepada Anjing, siapa yang akan menikah?",
+     "options": [
+      "Kancil dan anak petani",
+      "Dua orang petani",
+      "Anak petani dan seorang guru",
+      "Anak petani dan seorang teman lama"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Setelah petani mengangkat keranjang, hewan apa yang ia temukan?",
+     "options": [
+      "Kancil",
+      "Anjing",
+      "Kucing",
+      "Burung"
+     ],
+     "answer": 1
+    }
+   ],
+   "discussion": "Apa yang sebaiknya ditanyakan Anjing sebelum percaya kepada Kancil?"
+  },
+  {
+   "id": "id:A1:piring-dan-botol",
+   "language": "id",
+   "level": "A1",
+   "title": "Dua cara makan",
+   "words": 121,
+   "source": {
+    "work": "Kettu ja haikara",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KETTU%20JA%20HAIKARA",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/74326"
+   },
+   "paragraphs": [
+    "Rubah mengajak Bangau makan di rumahnya. Ia membawa dua piring lebar. Di setiap piring ada sedikit sup. “Silakan makan,” katanya. Rubah bisa makan dengan mudah. Bangau mencoba. Paruhnya panjang, tetapi sup di piring itu terlalu sedikit untuk ia ambil. Ia pulang dengan perut kosong.",
+    "Besok Bangau mengajak Rubah datang ke rumahnya. Makanan sudah siap. Baunya enak. Di atas meja ada dua botol yang tinggi. Leher botol itu panjang dan kecil. Bangau memasukkan paruhnya dan mulai makan. Rubah mencoba memasukkan hidungnya. Tidak bisa. Ia mengitari meja, tetapi kedua botol itu sama.",
+    "“Silakan makan,” kata Bangau. Sekarang Rubah tahu bagaimana rasanya datang sebagai tamu dan melihat orang lain makan sendirian. Dulu ia mengira piring yang baik untuk dirinya juga cukup baik untuk tamunya."
+   ],
+   "glossary": [
+    {
+     "term": "bangau",
+     "meaning": "stork"
+    },
+    {
+     "term": "rubah",
+     "meaning": "fox"
+    },
+    {
+     "term": "paruhnya",
+     "meaning": "its beak"
+    },
+    {
+     "term": "piring",
+     "meaning": "plate"
+    },
+    {
+     "term": "sup",
+     "meaning": "soup"
+    },
+    {
+     "term": "botol",
+     "meaning": "bottle"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Apa yang ada di rumah Rubah?",
+     "options": [
+      "Air di botol tinggi",
+      "Nasi di gelas",
+      "Sup di piring lebar",
+      "Buah di tas"
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Mengapa Bangau pulang tanpa makan?",
+     "options": [
+      "Ia harus segera tidur.",
+      "Ia tidak datang ke rumah Rubah.",
+      "Ia lupa membawa piring.",
+      "Ia sulit mengambil sup dengan paruhnya."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Benda apa yang membuat Rubah sulit makan di rumah Bangau?",
+     "options": [
+      "Botol dengan leher kecil",
+      "Meja yang rendah",
+      "Pintu yang kecil",
+      "Kursi yang tinggi"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Mengapa Bangau bisa makan di sana?",
+     "options": [
+      "Ia memecahkan botol.",
+      "Paruhnya bisa masuk ke botol.",
+      "Ia membawa piring dari rumah.",
+      "Ia menunggu Rubah pergi."
+     ],
+     "answer": 1
+    }
+   ],
+   "discussion": "Temanmu tidak bisa makan sup dari piring. Kamu memberi dia apa?"
+  },
+  {
+   "id": "id:A1:siapa-yang-mulai",
+   "language": "id",
+   "level": "A1",
+   "title": "Siapa yang mulai?",
+   "words": 139,
+   "source": {
+    "work": "Der Streit der Glieder des Menschen (Nias), no. 35",
+    "author": "Traditional tale; collected or retold by Paul Hambruch",
+    "edition": "Malaiische Märchen aus Madagaskar und Insulinde, 1922 · printed p. 124",
+    "year": 1922,
+    "url": "https://archive.org/details/malaiischemarchen/page/n159/mode/1up",
+    "rights": "The Archive metadata marks this edition “http://creativecommons.org/publicdomain/mark/1.0/”. The Indiana University digitization identifies the 1922 edition and its compiler Paul Hambruch (1882–1933). The adaptation is original Indonesian prose. The rights determination covers the period text in the United States.",
+    "rightsUrl": "https://archive.org/metadata/malaiischemarchen"
+   },
+   "paragraphs": [
+    "Mata membuka rapat pagi itu. “Aku mau tahu siapa yang paling penting di antara kita,” katanya. “Aku bisa melihat jalan sebelum Kaki mulai berjalan.” Telinga punya jawaban lain. “Aku bisa mendengar orang datang sebelum kamu melihat orang itu.” Hidung juga ingin bicara. Hidung bisa tahu ada makanan di rumah sebelah.",
+    "Tangan tidak setuju. “Kalau ada nasi di atas meja, siapa yang mengambilnya?” Mulut langsung terbuka. “Ya, tapi siapa yang makan?” Kaki sudah berdiri. Dari pagi sampai malam semua ingin bicara. Besok mereka mulai lagi. Sudah sembilan hari mereka terus bicara.",
+    "Selama itu Jantung hanya diam. Sekarang mereka mendengar bunyi kecil di dalam dada. “Kalian tahu dari mana gerakan pertama datang?” tanya Jantung. “Saat aku diam, apa Kaki masih bisa melangkah? Apa Tangan bisa membawa nasi ke Mulut?” Kaki duduk. Untuk pertama kali dalam sembilan hari, semua diam dan mendengarkan."
+   ],
+   "glossary": [
+    {
+     "term": "jantung",
+     "meaning": "heart"
+    },
+    {
+     "term": "dada",
+     "meaning": "chest"
+    },
+    {
+     "term": "melangkah",
+     "meaning": "take a step"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Siapa yang membuka rapat?",
+     "options": [
+      "Kaki",
+      "Tangan",
+      "Mulut",
+      "Mata"
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Apa yang bisa dilakukan Telinga lebih dulu?",
+     "options": [
+      "Mendengar orang datang",
+      "Mengambil nasi",
+      "Membuka pintu",
+      "Melihat jalan"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Berapa lama mereka bicara sebelum Jantung ikut bicara?",
+     "options": [
+      "Satu pagi",
+      "Sembilan hari",
+      "Dua malam",
+      "Satu bulan"
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Apa yang ditanyakan Jantung kepada Kaki?",
+     "options": [
+      "Apa Kaki suka makan nasi?",
+      "Apa Kaki bisa melihat rumah?",
+      "Apa Kaki bisa melangkah saat Jantung diam?",
+      "Apa Kaki bisa mendengar dari jauh?"
+     ],
+     "answer": 2
+    }
+   ],
+   "discussion": "Siapa yang membantumu di rumah? Apa yang ia lakukan?"
+  },
+  {
+   "id": "id:A1:singa-dan-tikus",
+   "language": "id",
+   "level": "A1",
+   "title": "Gigi kecil, jalan keluar",
+   "words": 133,
+   "source": {
+    "work": "Jalopeura ja hiiri",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=JALOPEURA%20JA%20HIIRI",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/74326"
+   },
+   "paragraphs": [
+    "Singa sedang tidur. Tikus kecil lewat dan naik ke badannya. Singa bangun. Ia menahan tikus itu dengan kaki. “Biarkan aku pulang,” kata Tikus. “Mungkin suatu hari aku bisa menolongmu.” Singa tertawa. Badan Tikus kecil sekali. Bagaimana mungkin hewan kecil menolong hewan sebesar dia? Tetapi ia mengangkat kakinya, dan Tikus bisa pergi.",
+    "Beberapa hari kemudian Tikus mendengar suara Singa. Kali ini Singa tidak tertawa. Ia ada di dalam jaring. Setiap kali ia mencoba keluar, tali di depan mukanya ikut bergerak. Tikus masuk dari bawah. Ia mulai bekerja dengan giginya. Satu tali putus, lalu satu lagi. Lama-lama ada jalan keluar yang cukup besar.",
+    "Singa bisa berdiri lagi. Di depan kakinya ada Tikus. Sekarang Singa mengerti apa yang waktu itu belum ia mengerti. Untuk memutus tali itu, gigi kecil Tikus lebih berguna daripada kaki besarnya sendiri."
+   ],
+   "glossary": [
+    {
+     "term": "singa",
+     "meaning": "lion"
+    },
+    {
+     "term": "tikus",
+     "meaning": "mouse"
+    },
+    {
+     "term": "jaring",
+     "meaning": "net"
+    },
+    {
+     "term": "tali",
+     "meaning": "cord"
+    },
+    {
+     "term": "memutus",
+     "meaning": "break through"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Mengapa Singa bangun di awal cerita?",
+     "options": [
+      "Jaring jatuh ke air.",
+      "Ada hujan.",
+      "Tali putus.",
+      "Tikus naik ke badannya."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Apa yang dilakukan Singa setelah mendengar Tikus?",
+     "options": [
+      "Membiarkannya pergi",
+      "Meminta tali baru",
+      "Masuk ke jaring",
+      "Mengajaknya tidur"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Apa tanda bagi Tikus bahwa Singa perlu bantuan?",
+     "options": [
+      "Jejak di air",
+      "Suara Singa",
+      "Rumput yang basah",
+      "Bau makanan"
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Bagaimana Tikus membuat jalan keluar?",
+     "options": [
+      "Ia menarik Singa dengan kaki.",
+      "Ia memanggil orang.",
+      "Ia memutus tali dengan gigi.",
+      "Ia mengangkat seluruh jaring."
+     ],
+     "answer": 2
+    }
+   ],
+   "discussion": "Apa yang bisa kamu lakukan untuk membantu teman?"
+  },
+  {
+   "id": "id:A1:suara-dari-pohon",
+   "language": "id",
+   "level": "A1",
+   "title": "Suara dari pohon",
+   "words": 125,
+   "source": {
+    "work": "Kettu ja korppi",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KETTU%20JA%20KORPPI",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/74326"
+   },
+   "paragraphs": [
+    "Burung gagak duduk di atas pohon. Ada makanan di paruhnya. Di bawah pohon seekor rubah berhenti. Ia melihat makanan itu. Rubah tidak bisa mengambilnya dari tanah. Ia juga tidak punya sayap untuk terbang ke atas. Jadi ia mulai bicara.",
+    "“Bagus sekali bulumu!” kata Rubah. Burung itu melihat ke bawah. Rubah tersenyum dan berkata lagi, “Aku bisa melihat bulumu, tetapi aku belum pernah mendengar suaramu. Apa suaramu juga bagus?” Burung itu ingin agar Rubah mendengar suaranya. Ia lupa bahwa ada makanan di paruhnya, lalu membuka mulut.",
+    "Makanan jatuh tepat di depan kaki Rubah. Sekarang Rubah tidak bicara lagi. Ia makan. Burung gagak melihatnya dari atas pohon. Tadi ia ingin didengar, tetapi ternyata yang menarik bagi Rubah hanya makanannya. Sekarang suara Burung terdengar jelas. Makanannya sudah habis."
+   ],
+   "glossary": [
+    {
+     "term": "gagak",
+     "meaning": "crow"
+    },
+    {
+     "term": "paruhnya",
+     "meaning": "its beak"
+    },
+    {
+     "term": "rubah",
+     "meaning": "fox"
+    },
+    {
+     "term": "bulumu",
+     "meaning": "your feathers"
+    },
+    {
+     "term": "sayap",
+     "meaning": "wings"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Pada awal cerita, di mana makanan berada?",
+     "options": [
+      "Di bawah kaki Rubah",
+      "Di dalam rumah",
+      "Di paruh Gagak",
+      "Di ujung jalan"
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Mengapa Rubah bicara kepada Gagak?",
+     "options": [
+      "Ia mencari jalan pulang.",
+      "Ia ingin belajar terbang.",
+      "Ia takut pada pohon.",
+      "Ia ingin Gagak membuka paruh."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Hal apa yang ingin ditunjukkan Gagak?",
+     "options": [
+      "Suaranya",
+      "Kakinya",
+      "Rumahnya",
+      "Makanannya"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Siapa yang akhirnya makan?",
+     "options": [
+      "Gagak",
+      "Rubah",
+      "Keduanya bersama",
+      "Burung kecil lain"
+     ],
+     "answer": 1
+    }
+   ],
+   "discussion": "Apa yang kamu katakan kepada Gagak setelah makanan itu jatuh?"
+  },
+  {
+   "id": "id:A1:teman-di-lubang",
+   "language": "id",
+   "level": "A1",
+   "title": "Jalan keluar dari lubang",
+   "words": 127,
+   "source": {
+    "work": "Der Zwerghirsch im Loch, episode 17 in the mouse-deer cycle",
+    "author": "Traditional tale; collected or retold by Paul Hambruch",
+    "edition": "Malaiische Märchen aus Madagaskar und Insulinde, 1922 · printed p. 59",
+    "year": 1922,
+    "url": "https://archive.org/details/malaiischemarchen/page/n90/mode/1up",
+    "rights": "The Archive metadata marks this edition “http://creativecommons.org/publicdomain/mark/1.0/”. The Indiana University digitization identifies the 1922 edition and its compiler Paul Hambruch (1882–1933). The adaptation is original Indonesian prose. The rights determination covers the period text in the United States.",
+    "rightsUrl": "https://archive.org/metadata/malaiischemarchen"
+   },
+   "paragraphs": [
+    "Kancil jatuh ke lubang yang dalam. Ia mencoba naik, tetapi kakinya tidak sampai ke atas. Seekor sapi liar lewat. “Sedang apa kamu di sana?” tanyanya. Kancil punya ide. “Aku datang untuk melihat ayah dan ibuku,” jawabnya. “Keluargaku ada di sini.”",
+    "Sapi ingin melihat keluarganya juga. Kancil mula-mula menyuruhnya menunggu, tetapi Sapi sudah ingin turun. Hewan lain datang. Satu per satu mereka bertanya kepada Kancil, lalu ikut masuk ke lubang itu. Setelah masuk, mereka tidak menemukan keluarga mereka. Yang ada hanya hewan lain dan tempat yang semakin sempit.",
+    "Sapi berada paling bawah. Hewan berikutnya berdiri di atas punggung Sapi. Kancil naik dari satu punggung ke punggung yang lain. Kini kakinya bisa sampai ke atas. Ia keluar dan berlari pergi. Hewan-hewan yang percaya pada ceritanya masih di dalam lubang."
+   ],
+   "glossary": [
+    {
+     "term": "kancil",
+     "meaning": "mouse-deer"
+    },
+    {
+     "term": "lubang",
+     "meaning": "pit"
+    },
+    {
+     "term": "sapi",
+     "meaning": "cow or ox"
+    },
+    {
+     "term": "punggung",
+     "meaning": "back of a person or animal"
+    },
+    {
+     "term": "sempit",
+     "meaning": "cramped"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Apa masalah Kancil pada awal cerita?",
+     "options": [
+      "Ia kehilangan makanan.",
+      "Ia tidak bisa keluar dari lubang.",
+      "Ia tidak bisa melihat karena malam.",
+      "Ia mencari petani."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Menurut Kancil, siapa yang ada di dalam lubang?",
+     "options": [
+      "Seorang guru",
+      "Seorang petani",
+      "Keluarganya",
+      "Seekor anjing"
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Apa yang terjadi ketika hewan lain masuk?",
+     "options": [
+      "Kancil langsung tidur.",
+      "Mereka menemukan rumah Kancil.",
+      "Sapi bisa langsung keluar.",
+      "Lubang menjadi penuh."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Bagaimana Kancil bisa naik?",
+     "options": [
+      "Ia naik lewat punggung hewan lain.",
+      "Ia memanggil petani.",
+      "Ia menunggu hujan.",
+      "Ia menggali jalan baru."
+     ],
+     "answer": 0
+    }
+   ],
+   "discussion": "Apa yang bisa dilakukan Kancil supaya hewan lain juga bisa keluar?"
+  },
+  {
+   "id": "id:A2:dua-meja-makan",
+   "language": "id",
+   "level": "A2",
+   "title": "Makan malam di dua rumah",
+   "words": 209,
+   "source": {
+    "work": "Maalaishiiri ja kaupunkilaishiiri",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=MAALAISHIIRI%20JA%20KAUPUNKILAISHIIRI",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/74326"
+   },
+   "paragraphs": [
+    "Tikus desa mengundang saudaranya dari kota untuk makan. Ia sudah mencari makanan di semua tempat yang ia kenal. Di atas meja kecil ada roti kering, sisa keju, dan sedikit daging. Tikus kota mencicipi semuanya. Ia tidak ingin membuat saudaranya sedih. Namun, sebelum pulang ia berkata, “Ikutlah denganku malam ini. Di kotaku, kamu bisa memilih makanan apa saja.”",
+    "Mereka berjalan sampai hampir tengah malam. Tikus kota menunjukkan tempat menyimpan makanan, lalu dapur dan ruang makan. Di sana ada sebuah meja besar. Orang-orang sudah selesai makan, tetapi masih banyak makanan di atasnya. “Kita duduk di sini saja,” kata tikus kota. Kedua saudara itu naik ke tempat duduk yang empuk. Tikus desa bahkan belum tahu makanan mana yang mau ia coba lebih dulu.",
+    "Tiba-tiba pintu terbuka. Beberapa orang masuk bersama anjing mereka. Tikus kota langsung tahu harus lari ke mana. Saudaranya melihat ke bawah meja, lalu ke arah pintu. Akhirnya ia menemukan tempat kecil di sudut ruangan. Di sana ia menunggu lama sekali sebelum berani keluar.",
+    "Sesudah semuanya sepi, tikus kota mengajaknya kembali ke meja. Tetapi tikus desa sudah mengambil keputusan. “Terima kasih untuk makanannya,” katanya. “Besok aku mau makan roti kering di rumah. Di sana aku bisa duduk sampai selesai tanpa harus melihat ke arah pintu setiap kali aku mendengar suara.”"
+   ],
+   "glossary": [
+    {
+     "term": "tikus",
+     "meaning": "mouse"
+    },
+    {
+     "term": "keju",
+     "meaning": "cheese"
+    },
+    {
+     "term": "empuk",
+     "meaning": "soft and comfortable"
+    },
+    {
+     "term": "sudut",
+     "meaning": "corner"
+    },
+    {
+     "term": "kering",
+     "meaning": "dry"
+    },
+    {
+     "term": "mencicipi",
+     "meaning": "to taste a little"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Apa yang dilakukan tikus kota saat makan di desa?",
+     "options": [
+      "Ia membawa semua sisa makanan pulang.",
+      "Ia mencoba makanan yang ada.",
+      "Ia langsung kembali ke kota.",
+      "Ia meminta anjing menjaga meja."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Kapan mereka sampai di kota?",
+     "options": [
+      "Pagi sebelum makan",
+      "Siang setelah memasak",
+      "Menjelang tengah malam",
+      "Sore sebelum berjalan"
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Mengapa tikus desa lama bersembunyi?",
+     "options": [
+      "Ia ingin mencari keju lain.",
+      "Ia menunggu pintu dapur terbuka.",
+      "Ia ingin tidur di kursi yang empuk.",
+      "Ia takut pada orang-orang dan anjing."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Apa yang paling penting bagi tikus desa pada akhir cerita?",
+     "options": [
+      "Bisa makan dengan tenang",
+      "Bisa memilih banyak makanan",
+      "Bisa tinggal dekat saudaranya",
+      "Bisa duduk di kursi yang lembut"
+     ],
+     "answer": 0
+    }
+   ],
+   "discussion": "Apa yang membuat kamu merasa nyaman ketika makan di tempat baru?"
+  },
+  {
+   "id": "id:A2:ekor-yang-hilang",
+   "language": "id",
+   "level": "A2",
+   "title": "Usul Rubah di depan teman-temannya",
+   "words": 216,
+   "source": {
+    "work": "Hännätön kettu",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=H%C3%84NN%C3%84T%C3%96N%20KETTU",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/74326"
+   },
+   "paragraphs": [
+    "Seekor rubah pernah terkena perangkap. Ia berhasil menyelamatkan diri, tetapi ekornya tertinggal di sana. Setelah kembali ke hutan, ia memikirkan bagaimana teman-temannya akan melihat dirinya. Semua rubah lain punya ekor. Ia tahu ia tetap bisa makan dan berjalan seperti biasa. Namun ia malu membayangkan dirinya berdiri di antara teman-teman dengan ekor mereka yang panjang.",
+    "Rubah lalu mendapat ide. Ia meminta ketua kelompok rubah mengadakan pertemuan. Ketika semua sudah berkumpul, ia berdiri dan berbicara seperti orang yang sudah lama memikirkan sebuah masalah besar. Menurutnya, ekor tidak banyak gunanya bagi rubah mana pun. Kalau semua rubah mau melepaskan ekor mereka, katanya, kehidupan mereka akan menjadi lebih mudah.",
+    "Beberapa rubah melihat ekor mereka masing-masing. Sebagian lagi memperhatikan rubah yang sedang berbicara. Ia terus menjelaskan pendapatnya sampai akhirnya tidak ada lagi yang ingin ia tambahkan. Saat itu seekor rubah lain mengangkat suara. Ia tidak bertanya bagaimana mereka harus melepaskan ekor. Ia juga tidak bertanya kapan mereka harus mulai.",
+    "“Aku hanya ingin tahu untuk siapa usul ini,” katanya. “Apakah usul ini akan membuat hidup kami lebih mudah? Atau apakah kamu sendiri akan merasa lebih nyaman kalau kami semua terlihat seperti kamu?” Kini para rubah punya dua hal untuk dipikirkan. Mereka sudah mendengar alasan yang disampaikan dalam pertemuan. Mereka juga dapat melihat siapa yang akan mendapat keuntungan pertama jika usul itu diterima."
+   ],
+   "glossary": [
+    {
+     "term": "rubah",
+     "meaning": "fox"
+    },
+    {
+     "term": "ekor",
+     "meaning": "tail"
+    },
+    {
+     "term": "perangkap",
+     "meaning": "trap"
+    },
+    {
+     "term": "malu",
+     "meaning": "embarrassed"
+    },
+    {
+     "term": "usul",
+     "meaning": "proposal"
+    },
+    {
+     "term": "keuntungan",
+     "meaning": "benefit"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Bagaimana rubah itu kehilangan ekornya?",
+     "options": [
+      "Saat berlari ke pertemuan",
+      "Saat menyelamatkan diri dari perangkap",
+      "Saat mencoba membantu ketua",
+      "Saat berenang di sungai"
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Mengapa ia mula-mula tidak ingin dilihat teman-temannya?",
+     "options": [
+      "Ia takut diminta menjadi ketua.",
+      "Ia sedang membawa makanan.",
+      "Ia malu karena terlihat berbeda.",
+      "Ia terlambat datang ke hutan."
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Apa usulnya dalam pertemuan?",
+     "options": [
+      "Semua rubah meninggalkan hutan.",
+      "Ketua mengganti waktu pertemuan.",
+      "Teman-teman mencari perangkap baru.",
+      "Semua rubah melepaskan ekor."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Apa yang dipertanyakan rubah lain?",
+     "options": [
+      "Siapa sebenarnya yang mendapat manfaat dari usul itu",
+      "Berapa panjang ekor ketua kelompok",
+      "Di mana kelompok itu bisa pindah",
+      "Siapa yang terlambat hadir"
+     ],
+     "answer": 0
+    }
+   ],
+   "discussion": "Apa yang bisa kamu katakan kepada rubah itu? Kamu tidak perlu setuju dengan usulnya."
+  },
+  {
+   "id": "id:A2:jejak-di-pasir",
+   "language": "id",
+   "level": "A2",
+   "title": "Jejak kaki di pasir",
+   "words": 205,
+   "source": {
+    "work": "Der Zwerghirsch und das Krokodil (episode 16)",
+    "author": "Traditional tale; collected or retold by Paul Hambruch",
+    "edition": "Malaiische Märchen aus Madagaskar und Insulinde, 1922 · printed p. 58",
+    "year": 1922,
+    "url": "https://archive.org/details/malaiischemarchen/page/n89/mode/1up",
+    "rights": "The Archive metadata marks this edition “http://creativecommons.org/publicdomain/mark/1.0/”. The Indiana University digitization identifies the 1922 edition and its compiler Paul Hambruch (1882–1933). The adaptation is original Indonesian prose. The rights determination covers the period text in the United States.",
+    "rightsUrl": "https://archive.org/metadata/malaiischemarchen"
+   },
+   "paragraphs": [
+    "Kancil melihat sebatang pohon di seberang sungai. Ada buah yang ingin sekali ia makan. Ia hampir masuk ke dalam air ketika melihat kepala Buaya. Kalau ia berenang, tentu Buaya akan menangkapnya sebelum ia sampai ke pohon itu. Dari tepi sungai ia berseru, “Tujuh hari lagi keluargaku akan datang. Bawa juga semua temanmu. Kita akan lihat siapa yang lebih kuat!”",
+    "Seminggu kemudian Kancil datang pagi sekali. Ia berlari ke sana kemari di atas pasir. Ketika Buaya dan teman-temannya tiba, ada banyak sekali jejak kaki. “Kalian terlambat,” kata Kancil. “Teman-temanku sudah lelah menunggu. Lihat sendiri pasir ini kalau kalian tidak percaya.” Buaya memandang ke kiri dan ke kanan. Memang ada banyak jejak, tetapi ia tidak melihat siapa yang membuatnya.",
+    "“Sekarang aku harus tahu berapa banyak temanmu,” sambung Kancil. “Berbarislah dari sini sampai ke seberang.” Para buaya mengambil tempat di air. Kancil melompat ke punggung yang pertama. “Satu!” Lalu ia pindah ke punggung berikutnya dan terus menghitung keras-keras. Dari punggung terakhir ia langsung melompat ke darat.",
+    "Buaya masih menunggu hasil hitungan ketika Kancil berdiri di bawah pohon. Baru saat itu Buaya mengerti mengapa Kancil memintanya datang bersama begitu banyak teman. Kancil tidak pernah ingin berkelahi. Yang ia perlukan sejak awal hanyalah jalan untuk mengambil buah di seberang sungai."
+   ],
+   "glossary": [
+    {
+     "term": "kancil",
+     "meaning": "mouse-deer"
+    },
+    {
+     "term": "buaya",
+     "meaning": "crocodile"
+    },
+    {
+     "term": "jejak",
+     "meaning": "track left by a foot"
+    },
+    {
+     "term": "seberang",
+     "meaning": "the opposite bank"
+    },
+    {
+     "term": "punggung",
+     "meaning": "back"
+    },
+    {
+     "term": "berbarislah",
+     "meaning": "line up (a command)"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Apa yang mula-mula menarik perhatian Kancil?",
+     "options": [
+      "Pasir di bawah pohon",
+      "Jejak keluarga Buaya",
+      "Temannya yang sedang berenang",
+      "Buah di seberang sungai"
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Siapa yang membuat banyak jejak di pasir?",
+     "options": [
+      "Kancil sendiri",
+      "Seluruh keluarga Kancil",
+      "Buaya yang datang pagi",
+      "Teman-teman Buaya"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Mengapa Kancil minta para buaya berbaris?",
+     "options": [
+      "Supaya ia dapat melihat siapa yang paling tua",
+      "Supaya ia dapat lewat di atas punggung mereka",
+      "Supaya mereka bersiap mencari Kancil lain",
+      "Supaya mereka menjaga pohon dari hewan lain"
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Kapan Buaya mengerti tujuan Kancil?",
+     "options": [
+      "Saat melihat buah pertama kali",
+      "Sebelum keluarganya tiba",
+      "Setelah Kancil sampai di darat",
+      "Ketika Kancil mulai membuat jejak"
+     ],
+     "answer": 2
+    }
+   ],
+   "discussion": "Kalau kamu menjadi Buaya, apa yang bisa kamu tanyakan sebelum mengikuti permintaan Kancil?"
+  },
+  {
+   "id": "id:A2:musik-di-tepi-air",
+   "language": "id",
+   "level": "A2",
+   "title": "Musik di tepi air",
+   "words": 201,
+   "source": {
+    "work": "Pillinpuhaltaja ja kalat",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=PILLINPUHALTAJA%20JA%20KALAT",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/74326"
+   },
+   "paragraphs": [
+    "Seorang nelayan membawa dua benda ke tepi air. Yang pertama adalah jaring yang biasa ia pakai untuk menangkap ikan. Yang kedua adalah seruling kecil. Hari itu ia ingin mencoba sesuatu yang baru. Ia akan bermain musik untuk ikan-ikan. Dalam pikirannya, ikan-ikan itu akan menyukai musiknya, lalu menari keluar dari air dan masuk ke jaring.",
+    "Ia membuka jaring di tepi air dan memilih tempat yang enak untuk berdiri. Lalu ia mulai memainkan lagu. Sesudah beberapa saat ia melihat ke dalam jaring. Belum ada seekor ikan pun. Mungkin permainannya kurang lama. Ia mencoba lagi sambil melihat permukaan air. Tidak ada ikan yang melompat mengikuti lagunya. Jaring itu tetap kosong.",
+    "Akhirnya ia meletakkan seruling dan mengambil jaring. Ia kembali bekerja dengan cara yang biasa ia lakukan. Kali ini saat menarik jaring, ia mendapat banyak ikan. Tangan yang tadi sibuk memainkan seruling sekarang sibuk menahan jaring supaya ikan-ikan tidak lepas.",
+    "Anehnya, justru saat itulah ia melihat ikan-ikan bergerak seperti sedang menari. “Tadi waktu aku bermain musik, kalian diam saja,” katanya. “Sekarang aku sudah berhenti, mengapa kalian baru mau menari?” Ikan-ikan tidak menjawab. Mereka tidak mendengar musik apa pun sekarang. Mereka hanya ingin bergerak keluar dari jaring yang membuat mereka tidak bisa bebas berenang seperti tadi."
+   ],
+   "glossary": [
+    {
+     "term": "nelayan",
+     "meaning": "fisherman"
+    },
+    {
+     "term": "seruling",
+     "meaning": "flute"
+    },
+    {
+     "term": "jaring",
+     "meaning": "net"
+    },
+    {
+     "term": "menari",
+     "meaning": "to dance"
+    },
+    {
+     "term": "melompat",
+     "meaning": "to jump"
+    },
+    {
+     "term": "permukaan",
+     "meaning": "surface"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Apa yang biasanya dipakai nelayan itu untuk menangkap ikan?",
+     "options": [
+      "Seruling",
+      "Batu",
+      "Tali dari pohon",
+      "Jaring"
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Apa yang ia harapkan ketika memainkan lagu?",
+     "options": [
+      "Ikan melompat masuk ke jaring.",
+      "Ikan membawanya ke tempat dalam.",
+      "Ikan membawa serulingnya pergi.",
+      "Ikan menunggu sampai malam."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Kapan ia berhasil menangkap ikan?",
+     "options": [
+      "Begitu memainkan lagu pertama",
+      "Sesudah memakai jaring dengan cara biasa",
+      "Saat seruling jatuh ke air",
+      "Sebelum ia membuka jaring"
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Mengapa gerakan ikan terlihat seperti tarian pada akhir cerita?",
+     "options": [
+      "Ikan mengikuti bunyi seruling.",
+      "Ikan ingin mengajak nelayan masuk ke air.",
+      "Ikan sedang berusaha keluar dari jaring.",
+      "Ikan menunggu lagu yang lebih cepat."
+     ],
+     "answer": 2
+    }
+   ],
+   "discussion": "Jika kamu bisa menjawab sebagai seekor ikan, apa yang akan kamu katakan kepada nelayan itu?"
+  },
+  {
+   "id": "id:A2:siapa-membawa-lonceng",
+   "language": "id",
+   "level": "A2",
+   "title": "Siapa yang akan membawa lonceng?",
+   "words": 205,
+   "source": {
+    "work": "Hiirien kokous",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=HIIRIEN%20KOKOUS",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/74326"
+   },
+   "paragraphs": [
+    "Tikus-tikus menutup pintu rapat-rapat. Hari itu mereka ingin membicarakan seekor kucing. Kucing itu tidak perlu berlari untuk menangkap mereka. Cukup dengan berjalan pelan, ia bisa sampai di dekat mereka sebelum ada yang sempat melihatnya. Satu demi satu, para tikus berbicara tentang cara menjaga rumah dan keluarga mereka.",
+    "Seekor tikus muda berdiri. “Masalah kita bukan karena kita tidak bisa berlari,” katanya. “Masalahnya, kita tidak tahu kapan kita harus mulai berlari.” Ia punya rencana. Kalau ada lonceng kecil di leher Kucing, lonceng itu akan berbunyi setiap kali Kucing bergerak. Semua tikus akan mendengarnya. Bahkan tikus yang sedang makan membelakangi pintu akan punya cukup waktu untuk berlari masuk ke lubangnya.",
+    "Semua menyukai rencana itu. Mereka mulai berbicara tentang betapa bagusnya ide tikus muda. Ada yang ingin namanya ditulis supaya anak-anak mereka juga tahu siapa yang membuat keluarga tikus aman. Tikus muda belum sempat duduk ketika seekor tikus tua meminta kesempatan bicara.",
+    "“Aku juga ingin mendengar Kucing dari jauh,” katanya. “Sekarang aku ingin mendengar nama tikus yang bersedia membawa lonceng dan memasangnya di leher Kucing.” Ia menunggu jawaban. Ruangan yang sejak tadi penuh suara menjadi sepi. Banyak yang ingin menikmati bunyi lonceng itu dari rumah masing-masing. Tetapi untuk memasangnya, satu tikus harus mendekati Kucing sebelum lonceng itu bisa berbunyi."
+   ],
+   "glossary": [
+    {
+     "term": "tikus",
+     "meaning": "mouse"
+    },
+    {
+     "term": "lonceng",
+     "meaning": "small bell"
+    },
+    {
+     "term": "leher",
+     "meaning": "neck"
+    },
+    {
+     "term": "lubangnya",
+     "meaning": "its hole"
+    },
+    {
+     "term": "membelakangi",
+     "meaning": "to have one's back to"
+    },
+    {
+     "term": "bersedia",
+     "meaning": "to be willing"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Apa yang membuat Kucing berbahaya bagi para tikus?",
+     "options": [
+      "Ia bisa mendekat tanpa terdengar.",
+      "Ia bisa masuk ke lubang mereka.",
+      "Ia datang hanya pada malam hari.",
+      "Ia selalu membawa kucing lain."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Untuk apa tikus muda mengusulkan lonceng?",
+     "options": [
+      "Sebagai tanda bahwa pintu sudah dikunci",
+      "Sebagai tanda bahwa Kucing bergerak",
+      "Sebagai alat untuk memanggil tikus tua",
+      "Sebagai hadiah untuk keluarga tikus"
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Apa yang ingin dilakukan beberapa tikus sebelum rencana dijalankan?",
+     "options": [
+      "Mengganti pintu rumah",
+      "Memindahkan semua keluarga",
+      "Menulis nama pemberi ide",
+      "Mencari kucing lain"
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Apa yang belum dijawab oleh rencana itu?",
+     "options": [
+      "Di rumah siapa mereka bertemu",
+      "Bagaimana mencari jalan pulang",
+      "Siapa yang mendengar usul pertama",
+      "Siapa yang akan memasang lonceng"
+     ],
+     "answer": 3
+    }
+   ],
+   "discussion": "Pernahkah kamu mendengar ide bagus yang ternyata sulit dilakukan? Di bagian mana sulitnya?"
+  },
+  {
+   "id": "id:A2:suara-di-empat-sudut",
+   "language": "id",
+   "level": "A2",
+   "title": "Suara di empat sudut",
+   "words": 213,
+   "source": {
+    "work": "Der Zwerghirsch und der Einsiedlerkrebs (episode 18), first circuit",
+    "author": "Traditional tale; collected or retold by Paul Hambruch",
+    "edition": "Malaiische Märchen aus Madagaskar und Insulinde, 1922 · printed p. 61",
+    "year": 1922,
+    "url": "https://archive.org/details/malaiischemarchen/page/n92/mode/1up",
+    "rights": "The Archive metadata marks this edition “http://creativecommons.org/publicdomain/mark/1.0/”. The Indiana University digitization identifies the 1922 edition and its compiler Paul Hambruch (1882–1933). The adaptation is original Indonesian prose. The rights determination covers the period text in the United States.",
+    "rightsUrl": "https://archive.org/metadata/malaiischemarchen"
+   },
+   "paragraphs": [
+    "Bisakah seekor kelomang mengalahkan Kancil dalam lomba lari? Hewan-hewan datang ke pantai untuk menyaksikannya sendiri. Di atas pasir mereka membuat lintasan dengan empat sudut. Di setiap sudut ada satu tiang. Kancil yakin bahwa ia akan menang. Seekor kelomang membawa rumahnya sendiri ke mana-mana. Bagaimana mungkin hewan kecil itu berlari lebih cepat daripada Kancil?",
+    "Ketika Kancil berbicara dengan teman-temannya, Kelomang memilih tiga teman yang ukuran dan warnanya hampir sama dengan dirinya. Ia meminta mereka bersembunyi di pasir dekat tiga tiang. Ia sendiri akan tetap berada dekat tiang yang keempat, tempat lomba dimulai. Para penonton berdiri agak jauh. Mereka tidak dapat melihat apa yang terjadi di dekat tiap tiang.",
+    "“Aturannya mudah,” kata Kelomang kepada Kancil. “Setiap kali sampai di tiang, panggil aku. Kalau tidak ada jawaban, berarti kamu sudah mendahului aku.” Begitu lomba dimulai, Kancil berlari sekuat tenaga. Sesampainya di tiang pertama, ia memanggil Kelomang. “Aku di sini!” terdengar jawaban dari pasir.",
+    "Hal yang sama terjadi di sudut kedua dan ketiga. Kancil berlari semakin cepat karena ia ingin sampai lebih dulu di tiang terakhir. Di sana Kelomang yang pertama sudah menunggu, tepat di tempat mereka mulai tadi. Dari jauh, semua yang melihat Kancil berlari mengira mereka juga sudah melihat Kelomang menang. Padahal siapa pun yang ingin tahu seluruh ceritanya harus melihat keempat sudut itu sekaligus."
+   ],
+   "glossary": [
+    {
+     "term": "kelomang",
+     "meaning": "hermit crab"
+    },
+    {
+     "term": "kancil",
+     "meaning": "mouse-deer"
+    },
+    {
+     "term": "lintasan",
+     "meaning": "race course"
+    },
+    {
+     "term": "tiang",
+     "meaning": "post marking a corner"
+    },
+    {
+     "term": "sudut",
+     "meaning": "corner"
+    },
+    {
+     "term": "pasir",
+     "meaning": "sand"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Di mana hewan-hewan menonton lomba?",
+     "options": [
+      "Di pantai",
+      "Di kebun",
+      "Di jalan desa",
+      "Di tepi hutan"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Berapa teman yang membantu Kelomang?",
+     "options": [
+      "Dua",
+      "Tiga",
+      "Empat",
+      "Satu"
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Apa yang harus dilakukan Kancil saat tiba di tiang?",
+     "options": [
+      "Menggali pasir",
+      "Menunggu penonton",
+      "Memanggil Kelomang",
+      "Membalik tiang"
+     ],
+     "answer": 2
+    },
+    {
+     "prompt": "Mengapa Kelomang yang pertama sudah ada di tiang terakhir?",
+     "options": [
+      "Kancil membawanya di punggung.",
+      "Ia mengambil jalan melalui laut.",
+      "Temannya memindahkan tiang terakhir.",
+      "Ia tetap di tempat lomba dimulai."
+     ],
+     "answer": 3
+    }
+   ],
+   "discussion": "Apa yang mungkin terlihat berbeda jika ada satu penonton di setiap sudut?"
+  },
+  {
+   "id": "id:A2:tamu-di-depan-pintu",
+   "language": "id",
+   "level": "A2",
+   "title": "Tamu yang tetap di luar",
+   "words": 203,
+   "source": {
+    "work": "Kettu ja sairas jalopeura",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KETTU%20JA%20SAIRAS%20JALOPEURA",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/74326"
+   },
+   "paragraphs": [
+    "Suatu hari Singa ingin agar hewan-hewan hutan datang ke tempat tinggalnya. Ia berpura-pura sakit. Berita itu cepat menyebar. Banyak hewan datang untuk menanyakan keadaannya. Ada yang datang sendiri dan ada yang datang bersama teman. Dari tempatnya berbaring, Singa memperhatikan setiap tamu. Akhirnya ia sadar bahwa satu hewan belum juga datang. Hewan itu Rubah, teman lamanya.",
+    "Singa mengirim pesan kepada Rubah. Katanya ia sakit sekali dan kesepian. Ia akan senang sekali kalau teman lamanya itu mau datang menemaninya sebentar. Sesudah membaca pesan itu, Rubah berjalan mendekati tempat tinggal Singa. Ia tidak langsung masuk. Ia berhenti untuk melihat tanah di dekat pintu. Di sana ia menemukan banyak jejak kaki. Ada jejak besar dan ada jejak kecil. Semuanya datang dari arah hutan.",
+    "Rubah memeriksa tanah sedikit lebih jauh. Ia ingin menemukan satu saja jejak yang kembali ke hutan. Setelah mencari beberapa kali, ia tetap tidak menemukannya. Ia sekarang tahu jawaban yang akan ia kirimkan kepada Singa.",
+    "“Aku harap kamu segera sehat,” begitu isi pesannya. “Banyak teman sudah datang menjengukmu. Aku bisa melihatnya dari jejak mereka di depan pintu. Tapi aku ingin tahu sesuatu sebelum aku ikut masuk. Kalau mereka semua masuk lewat pintu ini, mengapa tidak ada satu pun jejak kaki mereka yang menuju ke luar?”"
+   ],
+   "glossary": [
+    {
+     "term": "singa",
+     "meaning": "lion"
+    },
+    {
+     "term": "rubah",
+     "meaning": "fox"
+    },
+    {
+     "term": "jejak",
+     "meaning": "footprint"
+    },
+    {
+     "term": "berpura-pura",
+     "meaning": "to pretend"
+    },
+    {
+     "term": "menjengukmu",
+     "meaning": "to visit you when you are sick"
+    },
+    {
+     "term": "kesepian",
+     "meaning": "lonely"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Apa yang dilakukan Singa supaya hewan-hewan datang?",
+     "options": [
+      "Ia membuka jalan baru.",
+      "Ia mengajak mereka makan.",
+      "Ia membawa teman keluar dari hutan.",
+      "Ia berpura-pura sakit."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Mengapa Singa mengirim pesan khusus kepada Rubah?",
+     "options": [
+      "Rubah belum datang.",
+      "Rubah membuat jejak paling besar.",
+      "Rubah tinggal di dalam rumahnya.",
+      "Rubah sudah menjawab pesannya."
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Ke mana arah semua jejak yang dilihat Rubah?",
+     "options": [
+      "Kembali ke hutan",
+      "Ke pintu tempat tinggal Singa",
+      "Menjauhi rumah Singa",
+      "Ke tempat Rubah menulis pesan"
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Apa yang membuat Rubah tetap di luar?",
+     "options": [
+      "Ia tidak dapat menemukan pintunya.",
+      "Ia tidak tahu cara menjawab pesan.",
+      "Ia tidak melihat tanda para tamu keluar lagi.",
+      "Ia mendengar Singa sudah sehat."
+     ],
+     "answer": 2
+    }
+   ],
+   "discussion": "Apa yang pertama kali akan kamu periksa jika berada di tempat Rubah?"
+  },
+  {
+   "id": "id:A2:tanda-di-leher",
+   "language": "id",
+   "level": "A2",
+   "title": "Tanda di leher Anjing",
+   "words": 209,
+   "source": {
+    "work": "Koira ja susi",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KOIRA%20JA%20SUSI",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rightsUrl": "https://www.gutenberg.org/ebooks/74326"
+   },
+   "paragraphs": [
+    "Seekor serigala berjalan di jalan besar dengan perut kosong. Di sana ia bertemu seekor anjing. Anjing tampak sehat dan selalu cukup makan. Serigala ingin tahu bagaimana Anjing bisa mendapat makanan sebanyak itu. “Aku juga ingin hidup seperti kamu,” katanya sambil berjalan di samping Anjing.",
+    "“Tidak sulit,” jawab Anjing. “Aku menjaga rumah orang. Kalau ada pencuri, aku harus memberi tahu pemilik rumah. Sebagai gantinya, mereka memberiku daging yang enak dan tempat tidur yang baik. Kalau mau, kamu bisa ikut denganku dan melakukan pekerjaan yang sama.” Serigala langsung setuju. Membayangkan makan malam saja sudah membuatnya lupa betapa lelah kakinya.",
+    "Sambil berjalan, Serigala melihat sesuatu pada leher Anjing. Di satu bagian kecil tidak ada bulu. Bagian yang lain baik-baik saja. “Apa yang terjadi dengan lehermu?” tanyanya. “Itu bukan masalah besar. Biasanya ada rantai di leherku. Mungkin karena itu buluku hilang di sana,” kata Anjing.",
+    "Serigala berhenti. Ia menoleh lagi ke leher Anjing, lalu ke jalan di belakangnya. Baru sekarang ia tahu ada harga lain untuk makanan dan tempat tidur itu. “Kalau begitu, aku memilih jalan ini,” katanya. “Aku mungkin belum tahu di mana aku akan makan malam. Tapi kalau ingin pergi ke tempat lain, aku bisa pergi.” Anjing meneruskan perjalanan ke rumah pemiliknya, sementara Serigala memutar badan dan berjalan ke arah lain."
+   ],
+   "glossary": [
+    {
+     "term": "serigala",
+     "meaning": "wolf"
+    },
+    {
+     "term": "pencuri",
+     "meaning": "thief"
+    },
+    {
+     "term": "leher",
+     "meaning": "neck"
+    },
+    {
+     "term": "bulu",
+     "meaning": "fur"
+    },
+    {
+     "term": "rantai",
+     "meaning": "chain"
+    },
+    {
+     "term": "perut",
+     "meaning": "stomach"
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Apa yang pertama membuat Serigala tertarik pada hidup Anjing?",
+     "options": [
+      "Anjing boleh tidur di hutan.",
+      "Anjing tahu jalan menuju sungai.",
+      "Anjing tidak punya pekerjaan.",
+      "Anjing tampak selalu cukup makan."
+     ],
+     "answer": 3
+    },
+    {
+     "prompt": "Apa pekerjaan Anjing?",
+     "options": [
+      "Menjaga rumah",
+      "Mencari daging di hutan",
+      "Mengantar makanan",
+      "Menjual tempat tidur"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Apa yang diperhatikan Serigala pada leher Anjing?",
+     "options": [
+      "Ada makanan yang belum habis.",
+      "Ada bagian kecil yang tidak berbulu.",
+      "Ada luka dari seorang pencuri.",
+      "Ada tanda dari jalan yang panjang."
+     ],
+     "answer": 1
+    },
+    {
+     "prompt": "Mengapa Serigala akhirnya berbalik?",
+     "options": [
+      "Ia takut tidak bisa menjaga rumah.",
+      "Ia lebih suka makanan yang dingin.",
+      "Ia ingin bebas memilih ke mana ia pergi.",
+      "Ia tidak ingin tinggal jauh dari sungai."
+     ],
+     "answer": 2
+    }
+   ],
+   "discussion": "Apa yang akan kamu tanyakan sebelum menerima tawaran seperti tawaran Anjing?"
+  }
+ ]
+}

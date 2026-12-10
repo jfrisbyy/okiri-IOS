@@ -173,6 +173,7 @@ nonisolated struct FeedRankContext: Sendable {
     /// Context signals (wave 4): added to a content card's value per kind (this learner's habits
     /// in this context, the connection, a moving vehicle). Empty = neutral.
     var kindBias: [FeedKind: Double] = [:]
+    var declaredInterests: Set<FeedTopic> = []
 }
 
 /// What composition carries from one page to the next, so spacing and insert
@@ -188,6 +189,8 @@ nonisolated struct FeedCadence: Hashable, Sendable {
     var recentKinds: [FeedKind] = []
     /// Content cards since the last micro lesson.
     var sinceMicroLesson: Int = 0
+    /// Eligible videos composed since the last script exercise.
+    var videosSinceScriptTeaching: Int = 0
     /// Content cards since the last progress card.
     var sinceProgress: Int = 0
     /// Content cards composed so far (the insert-share cap counts against it).
@@ -289,6 +292,7 @@ nonisolated struct FeedRanker {
                           scenes: [FeedItem] = [],
                           plan: FeedSlotPlan? = nil,
                           follows: FollowShare? = nil,
+                          scriptTeaching: FeedItem? = nil,
                           afterContent: Bool = false) -> FeedComposition {
         let taste = context.taste
         var unique = Set<String>()
@@ -344,6 +348,12 @@ nonisolated struct FeedRanker {
         var quickPool = Self.insertPool(quickChecks, kind: .quickCheck, taste: taste, excluding: excluding, seen: seenIds, seenOrder: seenOrder)
         var speakPool = Self.insertPool(speakPrompts, kind: .speakPrompt, taste: taste, excluding: excluding, seen: seenIds, seenOrder: seenOrder)
         var microPool = Self.insertPool(microLessons, kind: .microLesson, taste: taste, excluding: excluding, seen: seenIds, seenOrder: seenOrder)
+            .filter { $0.scriptTeaching == nil }
+        var scriptCard = scriptTeaching.flatMap { card in
+            card.kind == .microLesson && card.scriptTeaching != nil
+                && card.scriptTeachingScope?.targetCode == context.language.code
+                && taste.allows(card) && !excluding.contains(card.id) ? card : nil
+        }
         var progressPool = Self.insertPool(progress, kind: .progress, taste: taste, excluding: excluding, seen: seenIds, seenOrder: seenOrder)
             .filter { !seenIds.contains($0.id) }
         // Talk and Text scenes share one slot (pass 3), each kind hideable on its own.
@@ -413,12 +423,13 @@ nonisolated struct FeedRanker {
             return false
         }
 
-        func append(_ ranked: Ranked, exploration: Bool = false) {
+        func append(_ ranked: Ranked, slotPropensity: Double? = nil) {
             var item = ranked.item
+            let exploration = slotPropensity != nil
             // FE-11: an exploration slot says so honestly (the value read on the slot).
             let reason = exploration ? scorer.value(item, explorationSlot: true).reason : ranked.score.reason
             item.why = reason.line(language: context.language, kind: item.kind)
-            FeedComposer.book(ranked, exploration: exploration, into: &state)
+            FeedComposer.book(ranked, exploration: exploration, slotPropensity: slotPropensity, into: &state)
             marks[item.id] = state.recentMarks.last
             out.append(item)
             contentCount += 1
@@ -433,6 +444,7 @@ nonisolated struct FeedRanker {
             state.sinceQuickCheck += 1
             state.sinceSpeakPrompt += 1
             state.sinceMicroLesson += 1
+            if item.kind.isVideo, item.video != nil { state.videosSinceScriptTeaching += 1 }
             state.sinceProgress += 1
             state.sinceScene += 1
             state.contentCards += 1
@@ -451,6 +463,14 @@ nonisolated struct FeedRanker {
         func insertAfterContent() {
             guard insertAllowed() else { return }
             if let plan, state.contentCards < plan.firstLearningAfter { return }   // FE-15
+            if let card = scriptCard, state.videosSinceScriptTeaching >= Tuning.feedScriptTeachingEvery {
+                out.append(card)
+                scriptCard = nil
+                state.videosSinceScriptTeaching = 0
+                state.insertCards += 1
+                state.learningCards += 1
+                return
+            }
             if let plan {
                 // FE-12: one learning slot opens whenever the learning cards fall behind
                 // the session mix's share of every card so far; progress cards keep their
@@ -538,44 +558,52 @@ nonisolated struct FeedRanker {
         // FE-22: the follow share (`FollowShare`) picks which candidates a slot looks at
         // first; every rule above still decides among them.
         var followShare = follows
-        var slotExplores = false
+        let scripted = context.scriptRank?.isEmpty == false
+        let declaredInterests = scripted ? [] : context.declaredInterests
         // FE-11: a recomposed tail follows the locked cards; when the last of them is a content
         // card, a learning card that is due may open the tail (else it would be pushed back on
         // every swipe and never reach the learner).
         if afterContent && state.contentCards > 0 { insertAfterContent() }
-        func nextUnseen() -> Int? {
-            slotExplores = FeedComposer.isExplorationSlot(state, context: composerContext)
-            let explore = slotExplores
+        func nextUnseen() -> FeedComposerChoice? {
+            let explore = FeedComposer.isExplorationSlot(state, context: composerContext)
+            var selectedPropensity: Double?
             func pick(_ positions: [Int]) -> Int? {
                 guard !positions.isEmpty else { return nil }
                 let subset = positions.count == unseen.count ? unseen : positions.map { unseen[$0] }
                 let wanted = composerContext.bored && explore ? FeedSlotZone.comfort : wantedZone()
-                return FeedComposer.nextIndex(in: subset, state: state, wanted: wanted, context: composerContext,
+                guard let choice = FeedComposer.nextChoice(in: subset, state: state, wanted: wanted, context: composerContext,
                                               exploration: explore, lastResort: emptyFeed() || unseenCannotSpace,
                                               slotsLeft: limit - contentCount, zoneFirm: slotBias == .ease,
-                                              exempt: { follows?.isFollowed($0) ?? false })
-                    .map { positions.count == unseen.count ? $0 : positions[$0] }
+                                              declaredInterests: declaredInterests, scripted: scripted,
+                                              exempt: { follows?.isFollowed($0) ?? false }) else { return nil }
+                selectedPropensity = choice.slotPropensity
+                return positions[choice.index]
             }
-            guard let share = followShare else { return pick(Array(unseen.indices)) }
-            return share.choose(among: unseen.map(\.item), pick: pick)
+            let index: Int?
+            if let share = followShare {
+                index = share.choose(among: unseen.map(\.item), pick: pick)
+            } else {
+                index = pick(Array(unseen.indices))
+            }
+            return index.map { FeedComposerChoice(index: $0, slotPropensity: selectedPropensity) }
         }
-        while contentCount < limit, let index = nextUnseen() {
-            let next = unseen.remove(at: index)
+        while contentCount < limit, let choice = nextUnseen() {
+            let next = unseen.remove(at: choice.index)
             followShare?.placed(next.item)
-            append(next, exploration: slotExplores && next.facts.explorable)
+            append(next, slotPropensity: choice.slotPropensity)
         }
         let floor = min(limit, Tuning.feedMinimumContentCards)
         // FE-10: what the learner would not understand comes back only to avoid a
         // short page, before anything already seen.
         while contentCount < floor,
-              let index = FeedComposer.nextIndex(in: ineligible, state: state, wanted: wantedZone(), context: composerContext,
+              let choice = FeedComposer.nextChoice(in: ineligible, state: state, wanted: wantedZone(), context: composerContext,
                                                  lastResort: emptyFeed() || unseenCannotSpace) {
-            append(ineligible.remove(at: index))
+            append(ineligible.remove(at: choice.index))
         }
         while contentCount < floor,
-              let index = FeedComposer.nextIndex(in: seen, state: state, wanted: wantedZone(), context: composerContext,
+              let choice = FeedComposer.nextChoice(in: seen, state: state, wanted: wantedZone(), context: composerContext,
                                                  lastResort: emptyFeed()) {
-            append(seen.remove(at: index))
+            append(seen.remove(at: choice.index))
         }
         return FeedComposition(items: out, cadence: state, marks: marks)
     }

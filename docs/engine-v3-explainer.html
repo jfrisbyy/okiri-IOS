@@ -1,0 +1,399 @@
+<title>Okiri Engine v3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Okiri Engine v3 is a plain-language explainer of how the Okiri language-learning app chooses what a learner sees today and how it will at launch. It shows a step-by-step picture of the feed engine, charts comparing three engine states (main today, main with the accuracy fixes, and the launch upgrades), the work needed, and the decisions for the owner. Also called the engine study, feed algorithm scorecard, recommendation engine design.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column (max 62rem) of stacked sections; flows are step rows that wrap; charts are a grid of small panels sharing one colour key. */
+:root {
+  --bg: #f4f6f5; --surface: #ffffff; --ink: #15201d; --muted: #586662; --line: #dce3e0; --soft: #eaf0ee;
+  --accent: #0a7d68; --accent-soft: #dff2ed;
+  --a: #257de0; --b: #f47230; --c: #00b894;
+  --good: #17803d; --warn: #a15c00; --warn-bg: #fff4e0;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1413; --surface: #171d1b; --ink: #e8eeec; --muted: #9aa8a3; --line: #2a3431; --soft: #1e2623;
+    --accent: #3fcbad; --accent-soft: #14312b;
+    --a: #338ced; --b: #e76624; --c: #00a888;
+    --good: #4cc47a; --warn: #f0b35a; --warn-bg: #3a2a10; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1413; --surface: #171d1b; --ink: #e8eeec; --muted: #9aa8a3; --line: #2a3431; --soft: #1e2623;
+  --accent: #3fcbad; --accent-soft: #14312b;
+  --a: #338ced; --b: #e76624; --c: #00a888;
+  --good: #4cc47a; --warn: #f0b35a; --warn-bg: #3a2a10; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 62rem; margin: 0 auto; padding-block: 2.5rem 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 3rem; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.lede { font-size: 1.15rem; color: var(--ink); }
+.muted { color: var(--muted); }
+section { display: flex; flex-direction: column; gap: 1.1rem; }
+.stack { display: flex; flex-direction: column; gap: 0.7rem; }
+header.top { display: flex; flex-direction: column; gap: 1rem; }
+
+/* three states */
+.states { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.75rem; }
+.state { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.state .tag { display: flex; align-items: center; gap: 0.5rem; font-family: var(--display); font-weight: 600; }
+.dot { width: 0.8rem; height: 0.8rem; border-radius: 3px; flex: none; }
+.dot.a { background: var(--a); } .dot.b { background: var(--b); } .dot.c { background: var(--c); }
+.state .big { font-family: var(--display); font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.state small { color: var(--muted); font-size: 0.86rem; }
+
+/* flows */
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 0.6rem; counter-reset: step; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; position: relative; }
+.step::before { counter-increment: step; content: counter(step); font-family: var(--display); font-weight: 700; color: var(--muted); font-size: 0.85rem; }
+.step h3 { font-size: 1rem; }
+.step p { font-size: 0.92rem; color: var(--muted); }
+.step.new { border-color: var(--accent); background: var(--accent-soft); }
+.step.new::before { content: "New"; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.72rem; }
+.step.new p { color: var(--ink); }
+.where { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+
+/* charts */
+.key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.9rem; align-items: center; }
+.key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.75rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.panel h3 { font-size: 0.98rem; }
+.panel .sub { font-size: 0.82rem; color: var(--muted); min-height: 2.4em; }
+.panel .src { font-size: 0.74rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 0.45rem; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--body); fill: var(--ink); font-variant-numeric: tabular-nums; }
+svg .axis { fill: var(--muted); font-size: 11px; }
+svg .val { font-size: 12.5px; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .target { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+svg .bar { cursor: default; }
+.chartwide { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; overflow-x: auto; }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 0.8rem; padding: 0.35rem 0.55rem; border-radius: 6px; max-width: 16rem; z-index: 20; }
+
+/* tables */
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 34rem; }
+th, td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; font-size: 0.74rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+.pill.need { background: var(--warn-bg); color: var(--warn); }
+.pill.ok { background: var(--accent-soft); color: var(--accent); }
+.note { background: var(--warn-bg); color: var(--ink); border-radius: 10px; padding: 0.9rem 1.1rem; font-size: 0.95rem; }
+.note strong { color: var(--warn); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.2rem; }
+ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; max-width: 68ch; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 1rem; }
+summary { cursor: pointer; font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Okiri · engine study · 9–10 December 2026</div>
+    <h1>The smartest engine Okiri can launch with</h1>
+    <p class="lede">Okiri launches with no users and no history. This page explains, without the maths, how Okiri chooses what a learner sees today, what changes for launch, and what the tests say about each step.</p>
+    <p>The short answer: Okiri already has a real recommendation engine. The gains available for day one do not come from a cleverer taste algorithm. They come from <strong>knowing the content before anyone watches it</strong>, from <strong>the engine checking its own guesses</strong>, and above all from <strong>having enough content</strong>.</p>
+  </header>
+
+  <section>
+    <h2>Three versions were compared</h2>
+    <div class="states" id="states"></div>
+    <p class="muted" style="font-size:0.9rem">A and B were measured on the real engine. C cannot run on the real engine yet (no product code was changed in this study), so its upgrades were built into a copy of the engine's decision logic and measured there, next to that copy's own A and B.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Today</div>
+    <h2>How Okiri picks what you see today</h2>
+    <p>The server suggests; your phone decides. Everything personal is worked out on the phone, and the list of words you know never leaves it.</p>
+    <div class="flow">
+      <div class="step"><div class="where">Server</div><h3>Shortlist about 150 items</h3><p>From nine sources: your interests, things near them, trending, fresh, something new, news and more. Only items around your level.</p></div>
+      <div class="step"><div class="where">Phone</div><h3>Score each one for you</h3><p>Will you finish it? Like it? Skip it? Can you follow it with the words you know? Does it hold words you are learning?</p></div>
+      <div class="step"><div class="where">Phone</div><h3>Keep the feed varied</h3><p>No creator twice within four cards, no topic three times running, a few easy and a few stretching items, about one card in seven something new.</p></div>
+      <div class="step"><div class="where">Phone</div><h3>Add learning cards</h3><p>Quick checks, word packs and short lessons take about one card in five, chosen from what you are close to mastering.</p></div>
+      <div class="step"><div class="where">Phone</div><h3>Learn from every swipe</h3><p>Watching to the end, skipping fast, liking, tapping a word: each one updates your taste and your level, and the rest of the feed is re-ordered at once.</p></div>
+    </div>
+    <div class="cols">
+      <div class="stack">
+        <h3>What the accuracy fixes (version B) repair</h3>
+        <ul>
+          <li>The placement test now places an A1 learner correctly 93% of the time, up from 47%.</li>
+          <li>A lucky guess no longer counts as knowing something.</li>
+          <li>Answering the same word twice in a minute no longer pushes its next review weeks away.</li>
+          <li>Short videos no longer look more liked than long ones for the same attention.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <h3>What still does not work on day one</h3>
+        <ul>
+          <li>Every video starts out looking equally good, because "good" is learned from viewers and there are none yet.</li>
+          <li>Once you are placed, your level does not move, even if the placement was a band off.</li>
+          <li>The engine never checks whether its own predictions came true.</li>
+          <li>It does not write down why it chose each card, so nothing can be learned from the first weeks later.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">At launch</div>
+    <h2>How it will pick at launch</h2>
+    <p>The same five steps, with six additions. The green cards are new.</p>
+    <div class="flow">
+      <div class="step new"><div class="where">Before anyone watches</div><h3>Rate and tag every item</h3><p>Each item gets a starting quality estimate from what is already known about it, and clearer topic tags. When real viewers arrive, their behaviour takes over by itself.</p></div>
+      <div class="step"><div class="where">Server</div><h3>Shortlist about 150 items</h3><p>Now ordered by the starting estimate, plus a new source: items similar to the ones you liked.</p></div>
+      <div class="step new"><div class="where">Phone</div><h3>Check its own guesses</h3><p>After each card the phone compares "I thought you would finish this" with what you did, and corrects itself for you personally.</p></div>
+      <div class="step new"><div class="where">Phone</div><h3>Explore where it looks promising</h3><p>The "something new" card goes to areas with a good record so far, not simply to the area shown least.</p></div>
+      <div class="step new"><div class="where">Phone</div><h3>Keep checking your level</h3><p>A few short questions a day in the first week, on things you were not just taught. Your level moves when the answers say so.</p></div>
+      <div class="step new"><div class="where">Phone</div><h3>One honest prediction per answer</h3><p>Before each exercise the engine predicts whether you will get it right, then scores itself, so practice can sit at the right difficulty.</p></div>
+      <div class="step new"><div class="where">Phone and server</div><h3>Write down every decision</h3><p>What it knew, what it chose between, and what happened. This is what later, learned versions will be trained on. No one outside Okiri receives it.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">The scorecard</div>
+    <h2>What the tests say</h2>
+    <div class="key" aria-label="Colour key">
+      <span><i class="dot a"></i>A · main today</span>
+      <span><i class="dot b"></i>B · with the accuracy fixes</span>
+      <span><i class="dot c"></i>C · with the launch upgrades</span>
+      <span class="muted">Dashed line: the bar to clear</span>
+    </div>
+
+    <h3>Accuracy tests on the real engine</h3>
+    <p>Share of tests passed in each area. Each test puts simulated learners, whose true level, taste and memory are known, through the real engine and compares what the engine concluded with the truth.</p>
+    <div class="chartwide"><div id="areas"></div></div>
+    <p class="muted" style="font-size:0.9rem" id="areasNote"></p>
+
+    <h3>What the launch upgrades change</h3>
+    <div class="panels" id="panels"></div>
+
+    <div class="note"><strong>One correction from the real engine.</strong> The lab said starting quality estimates would make a new learner's first 20 cards much better. Run through the real engine, they did not: the first session is a fixed opening script over a hand-picked starter set, so the estimates have little to choose between. Over the rest of the week they did what the lab said: more cards finished, and better "something new" cards. The other upgrades could only be measured in the lab so far, and carry the same caution.</div>
+
+    <h3>What they do not change</h3>
+    <div class="tablewrap"><table id="same"></table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">The bigger lever</div>
+    <h2>Content supply matters more than the algorithm</h2>
+    <p>On 9 December the live French catalogue had 188 ready videos, 113 news items and 12 Discover pieces, with 3,808 videos waiting to be processed. The chart shows what a learner's week looks like at different catalogue sizes, for the same engine.</p>
+    <div class="chartwide"><div id="supply"></div></div>
+    <div class="note"><strong>What this means.</strong> With about 300 items, a beginner uses up what suits them within days, and after that close to half of their week is content they cannot follow, whichever version of the engine runs. Getting the waiting videos processed is worth more than any single upgrade on this page.</div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Tested and left out</div>
+    <h2>Ideas that did not earn a place</h2>
+    <p>Each idea was built as a switch and kept only if it moved a result beyond chance. These did not.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Idea</th><th>What the test showed</th></tr>
+      <tr><td>A "taste fingerprint" on the phone built from content similarity</td><td>No better feed, even when a quarter of topic tags were wrong. Similarity helps as a way to <em>find</em> items (kept), not as a second taste model.</td></tr>
+      <tr><td>Reacting harder to your mood within one session</td><td>Faster reaction to a like, but a worse week overall and more of what you said you did not want.</td></tr>
+      <tr><td>Choosing the first twelve cards adaptively</td><td>No better first twenty cards.</td></tr>
+      <tr><td>Scoring by value per minute, or by words taught per minute</td><td>No reliable gain in words learned per 15 minutes.</td></tr>
+      <tr><td>Guessing a video's difficulty from behaviour when its words are unknown</td><td>Did not reduce too-hard content. Videos without a word profile need a content fix, not a ranking trick.</td></tr>
+      <tr><td>A different way to predict answers (ability score with memory)</td><td>The worst calibrated of six; replaced by the one in the launch design.</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">The work</div>
+    <h2>What it takes</h2>
+    <p>Hours are AI-agent hours including tests. The first seven are the launch set: about <strong id="launchHours"></strong>.</p>
+    <div class="tablewrap"><table id="backlog"></table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">For you</div>
+    <h2>Four decisions</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Decision</th><th>If you say nothing</th></tr>
+      <tr><td><strong>Allow a level check.</strong> A few short questions a day on things the learner was not just taught, including one level above. This reverses an earlier choice not to ask anything above A1 early on.</td><td>Not built. A learner placed one band off stays there; in the tests 4 of 8 steady learners sat one band off for the whole month.</td></tr>
+      <tr><td><strong>Keep anonymised decision records for 24 months</strong> and say in the privacy policy that activity is used to improve recommendations.</td><td>Kept 180 days only.</td></tr>
+      <tr><td><strong>Let YouTube's public view and like counts feed an item's starting estimate.</strong></td><td>The estimate uses the channel's tier and an AI judge only.</td></tr>
+      <tr><td><strong>Fund the AI tagger and judge.</strong> All AI writing paths were down on 9 December.</td><td>Tags stay as they are; the starting estimate uses fewer inputs.</td></tr>
+    </table></div>
+    <p><strong>Okiri Kids.</strong> Everything personal in this design runs on the device, so it fits the Kids rules as they stand: no child's data goes to anyone, nothing is logged per card, and no model is ever trained on children's data.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Later</div>
+    <h2>What waits for real users</h2>
+    <p>These need data that does not exist yet. Each starts to pay at roughly the size shown.</p>
+    <div class="tablewrap"><table>
+      <tr><th>When Okiri has about</th><th>It becomes worth building</th></tr>
+      <tr><td class="num">200 learners for a week</td><td>Weights learned from real behaviour instead of set by hand</td></tr>
+      <tr><td class="num">300 daily learners</td><td>Each item's own track record replacing its starting estimate</td></tr>
+      <tr><td class="num">500 daily learners</td><td>Testing each new original on a small audience first</td></tr>
+      <tr><td class="num">2,000 daily learners</td><td>"Learners who finished this also finished…"</td></tr>
+      <tr><td class="num">5,000 daily learners</td><td>A ranking model learned from a million recorded decisions</td></tr>
+      <tr><td class="num">10,000+ daily learners and 50,000+ items</td><td>Learned retrieval (the "two-tower" method used by large video apps)</td></tr>
+      <tr><td class="num">Tens of thousands per language</td><td>Deep-learning models of what each learner knows</td></tr>
+    </table></div>
+  </section>
+
+  <details>
+    <summary>How the numbers were measured, and their limits</summary>
+    <div class="stack" style="padding-top:0.8rem">
+      <p>Real engine: the engine's own code, compiled and run on Linux against simulated learners whose truth is known. Versions A and B were both run this way (50 accuracy tests, 17 launch tests over three runs each, with and without viewers' statistics). One launch upgrade, the starting estimates, was also run this way because it is data, not code.</p>
+      <p>Lab: a Python copy of the feed's decision logic with each launch upgrade as a switch. Six viewers, eight runs each, one simulated week. Its absolute values differ from the real engine's; the comparison between columns is what counts.</p>
+      <p>The simulated learners are assumptions. They will be re-fitted once real learners exist, which is one reason decision logging is first on the list.</p>
+      <p>One viewer's week is noisy. Differences smaller than the gaps drawn here were treated as no difference.</p>
+    </div>
+  </details>
+
+  <footer>Full study, all tables, sources and the logging schema: <code>docs/engine-v3-design.md</code> on branch <code>claude/p24-engine-v3-study</code>.</footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const DATA = {"states": [{"id": "A", "name": "main today", "big": "34 of 46", "small": "accuracy tests passed on the real engine"}, {"id": "B", "name": "with the accuracy fixes", "big": "45 of 50", "small": "accuracy tests passed on the real engine (the fixes now being finished)"}, {"id": "C", "name": "with the launch upgrades", "big": "+22% feed fit", "small": "over B in the lab. On the real engine, the one upgrade that can run there today raised cards finished from 65% to 68%. A wrong level corrects in about 5 days"}], "areas": [{"name": "Placement", "what": "where you start", "a": [13, 17], "b": [17, 17]}, {"name": "Level", "what": "does it stay right", "a": [3, 5], "b": [6, 9]}, {"name": "Mastery", "what": "what you know", "a": [8, 9], "b": [9, 9]}, {"name": "Review", "what": "when to revise", "a": [4, 6], "b": [6, 6]}, {"name": "Feed", "what": "what you see", "a": [6, 9], "b": [7, 9]}], "panels": [{"title": "The first 20 cards for a brand-new learner, in the lab", "sub": "0 = picked at random, 1 = the best 20 possible. Launch conditions: no viewers yet.", "values": [{"k": "A", "v": 0.318}, {"k": "B", "v": 0.3062}, {"k": "C", "v": 0.4057}], "max": 0.6, "target": 0.25, "targetLabel": "bar 0.25", "digits": 2, "better": "higher", "src": "Lab, 48 simulated viewer-weeks per version"}, {"title": "The same first-20-cards test on the real engine", "sub": "Here C is B plus one upgrade, the starting quality estimates: the only one that can run on the real engine today. The lab's gain does not appear.", "values": [{"k": "A", "v": 0.2868}, {"k": "B", "v": 0.2768}, {"k": "C", "v": 0.2942}], "max": 0.6, "target": 0.25, "targetLabel": "bar 0.25", "digits": 2, "better": "higher", "src": "Real engine, launch conditions, 18 simulated viewer-weeks per version"}, {"title": "Cards finished over the week, real engine", "sub": "Share of cards watched to the end, days 2 to 6. Same C as the panel before: starting estimates only.", "values": [{"k": "A", "v": 0.6362}, {"k": "B", "v": 0.6522}, {"k": "C", "v": 0.6826}], "max": 1.0, "target": null, "digits": 2, "better": "higher", "src": "Real engine, launch conditions. With viewers' statistics available: A 0.70, B 0.72"}, {"title": "How well a week of feed fits the learner", "sub": "Same scale: 0 = random, 1 = the best possible.", "values": [{"k": "A", "v": 0.3086}, {"k": "B", "v": 0.3017}, {"k": "C", "v": 0.3695}], "max": 0.6, "target": 0.35, "targetLabel": "bar 0.35", "digits": 2, "better": "higher", "src": "Lab, days 2 to 6"}, {"title": "“Something new” cards the learner truly likes", "sub": "Times the chance rate. 1.0 means no better than a random pick.", "values": [{"k": "A", "v": 1.2778}, {"k": "B", "v": 0.9451}, {"k": "C", "v": 1.6037}], "max": 2.0, "target": 1.5, "targetLabel": "bar 1.5", "digits": 2, "better": "higher", "src": "Lab. Real engine: A 1.20, B 1.40"}, {"title": "How wrong “you will finish this” is", "sub": "Error of the engine's own prediction. Lower is better.", "values": [{"k": "A", "v": 0.2797}, {"k": "B", "v": 0.2761}, {"k": "C", "v": 0.2326}], "max": 0.35, "target": 0.22, "targetLabel": "bar 0.22", "digits": 2, "better": "lower", "src": "Lab, each viewer's first 100 cards"}, {"title": "Days until a wrongly placed learner is at the right level", "sub": "Placed two bands too high. On A one learner in eight came down by day 14; on B none moved in a month.", "values": [{"k": "A", "v": 30, "label": "30+ days"}, {"k": "B", "v": 30, "label": "30+ days"}, {"k": "C", "v": 5, "label": "5 days"}], "max": 42, "target": null, "digits": 0, "better": "lower", "src": "A and B: real engine traces. C: level lab, 200 learners"}, {"title": "Error when predicting your next answer", "sub": "Log loss of “will this answer be right?”. Lower is better.", "values": [{"k": "A", "v": 0.578}, {"k": "B", "v": 0.571}, {"k": "C", "v": 0.52}], "max": 0.7, "target": null, "digits": 3, "better": "lower", "src": "Knowledge-tracing lab, 300 learners x 300 answers"}], "same": [{"name": "Different subject areas in any 12 cards", "a": "6.3", "b": "6.5", "c": "6.3", "note": "Variety holds. The bar is 4."}, {"name": "Largest share of one creator in a week", "a": "7%", "b": "7%", "c": "6%", "note": "No creator takes over. The bar is 10%."}, {"name": "Watch time on content at the right difficulty", "a": "80%", "b": "80%", "c": "79%", "note": "Already good; unchanged."}, {"name": "Words picked up per 15 minutes of feed", "a": "3.7", "b": "3.7", "c": "3.4", "note": "Slightly lower for C in the lab, at the edge of chance; to be watched on the real engine. Two ideas aimed at raising it were tested and dropped."}, {"name": "Cards until the feed follows today's mood", "a": "18", "b": "18", "c": "19", "note": "Not solved by any version (the bar is 8). An open problem."}], "supply": [{"items": 300, "b": 0.467, "c": 0.444}, {"items": 600, "b": 0.338, "c": 0.325}, {"items": 1000, "b": 0.215, "c": 0.215}, {"items": 2000, "b": 0.042, "c": 0.049}, {"items": 5000, "b": 0.028, "c": 0.021}], "backlog": [{"name": "Write down every decision", "notice": "Nothing at first. It is what every later, learned improvement is trained on, and it cannot be back-filled.", "hours": "12–16", "need": ""}, {"name": "Starting quality estimate for every item", "notice": "More cards worth finishing from day two (65% to 68% on the real engine). To improve the very first session too, the opening script must use the estimates as well.", "hours": "8–10", "need": "your call on YouTube counts"}, {"name": "Level check", "notice": "A few quick questions a day in week one. A wrong level corrects itself in about five days.", "hours": "10–12", "need": "your approval"}, {"name": "Self-checking predictions", "notice": "The feed settles to your habits sooner, whether you finish everything or skip a lot.", "hours": "5–6", "need": ""}, {"name": "Smarter “something new”", "notice": "The new things you are shown are more often things you like.", "hours": "2–3", "need": ""}, {"name": "Steadier tests", "notice": "Nothing in the app. Engineers can tell a real change from luck. Delivered with this study.", "hours": "1–2", "need": ""}, {"name": "Wire three buttons the engine already understands", "notice": "“Too hard”, subtitles on or off, and replaying a line start to shape the feed.", "hours": "3–4", "need": ""}, {"name": "AI topic tagger", "notice": "Topics you like are found more reliably. Worth it only if today's tags turn out to be poor: measure 100 items first.", "hours": "6–8", "need": "funding"}, {"name": "Answer predictor", "notice": "Practice lands at the right difficulty more often. Runs silently first, scoring itself.", "hours": "12–14", "need": ""}, {"name": "“More like what you liked” source", "notice": "More of what you liked, including across topics.", "hours": "10–12", "need": ""}, {"name": "Small-audience trials for new originals", "notice": "Nothing until there are learners; then each new original is tried on a few before many.", "hours": "5–6", "need": ""}], "launchHours": "41 to 53 hours", "areasNote": "C leaves placement, mastery and review as B has them. The level check is aimed at the three level tests B still fails; in the level lab all three pass with it."};
+
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const tip = document.getElementById("tip");
+function hover(node, text) {
+  node.addEventListener("pointerenter", () => { tip.textContent = text; tip.hidden = false; });
+  node.addEventListener("pointermove", (ev) => {
+    const x = Math.min(window.innerWidth - tip.offsetWidth - 8, ev.clientX + 12);
+    tip.style.left = Math.max(8, x) + "px"; tip.style.top = (ev.clientY + 14) + "px";
+  });
+  node.addEventListener("pointerleave", () => { tip.hidden = true; });
+}
+const COLORS = { A: "var(--a)", B: "var(--b)", C: "var(--c)" };
+const fmt = (v, d) => v == null ? "–" : (d === 0 ? Math.round(v).toString() : v.toFixed(d));
+
+// states
+(function () {
+  const host = document.getElementById("states");
+  for (const s of DATA.states) {
+    const d = document.createElement("div"); d.className = "state";
+    d.innerHTML = `<div class="tag"><i class="dot ${s.id.toLowerCase()}"></i>${s.id} · ${s.name}</div><div class="big">${s.big}</div><small>${s.small}</small>`;
+    host.appendChild(d);
+  }
+})();
+
+// horizontal bar trio panel
+function panel(host, p) {
+  const box = document.createElement("div"); box.className = "panel";
+  box.innerHTML = `<h3>${p.title}</h3><div class="sub">${p.sub}</div>`;
+  const W = 300, rowH = 30, left = 26, right = 58, top = 6;
+  const rows = p.values.filter(v => v.v != null || v.label);
+  const H = top + rows.length * rowH + 22;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": p.title });
+  const max = p.max;
+  const x = v => left + (W - left - right) * Math.min(1, Math.max(0, v / max));
+  svg.appendChild(el("line", { x1: left, x2: left, y1: top, y2: top + rows.length * rowH, class: "grid" }));
+  if (p.target != null) {
+    const tx = x(p.target);
+    svg.appendChild(el("line", { x1: tx, x2: tx, y1: top - 2, y2: top + rows.length * rowH + 2, class: "target" }));
+    svg.appendChild(el("text", { x: tx, y: top + rows.length * rowH + 16, class: "axis", "text-anchor": "middle" }, p.targetLabel));
+  }
+  rows.forEach((r, i) => {
+    const y = top + i * rowH + 5;
+    svg.appendChild(el("text", { x: 0, y: y + 14, class: "axis" }, r.k));
+    const w = Math.max(2, x(r.v == null ? 0 : r.v) - left);
+    const bar = el("rect", { x: left, y: y, width: w, height: rowH - 12, rx: 4, fill: COLORS[r.k], class: "bar" });
+    svg.appendChild(bar);
+    const label = r.label || fmt(r.v, p.digits);
+    svg.appendChild(el("text", { x: left + w + 6, y: y + 14, class: "val" }, label));
+    hover(bar, `${r.k}: ${label}${p.unit ? " " + p.unit : ""}. ${p.better === "lower" ? "Lower is better." : "Higher is better."}`);
+  });
+  box.appendChild(svg);
+  const src = document.createElement("div"); src.className = "src"; src.textContent = p.src; box.appendChild(src);
+  host.appendChild(box);
+}
+DATA.panels.forEach(p => panel(document.getElementById("panels"), p));
+
+// grouped bars by area (A, B)
+(function () {
+  const host = document.getElementById("areas");
+  const areas = DATA.areas, W = 720, H = 250, left = 40, bottom = 46, top = 16, right = 10;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Share of accuracy tests passed by area, versions A and B", style: "min-width:520px" });
+  const y = v => top + (H - top - bottom) * (1 - v);
+  [0, 0.25, 0.5, 0.75, 1].forEach(t => {
+    svg.appendChild(el("line", { x1: left, x2: W - right, y1: y(t), y2: y(t), class: "grid" }));
+    svg.appendChild(el("text", { x: left - 6, y: y(t) + 4, class: "axis", "text-anchor": "end" }, Math.round(t * 100) + "%"));
+  });
+  const gw = (W - left - right) / areas.length, bw = Math.min(46, gw / 3.2);
+  areas.forEach((a, i) => {
+    const cx = left + gw * i + gw / 2;
+    [["A", a.a], ["B", a.b]].forEach(([k, pair], j) => {
+      const share = pair[0] / pair[1];
+      const bx = cx + (j === 0 ? -bw - 1 : 1), by = y(share);
+      const bar = el("rect", { x: bx, y: by, width: bw, height: Math.max(2, y(0) - by), rx: 4, fill: COLORS[k], class: "bar" });
+      svg.appendChild(bar);
+      svg.appendChild(el("text", { x: bx + bw / 2, y: by - 5, class: "val", "text-anchor": "middle" }, `${pair[0]}/${pair[1]}`));
+      hover(bar, `${k}, ${a.name}: ${pair[0]} of ${pair[1]} tests passed`);
+    });
+    svg.appendChild(el("text", { x: cx, y: H - bottom + 18, class: "axis", "text-anchor": "middle" }, a.name));
+    svg.appendChild(el("text", { x: cx, y: H - bottom + 33, class: "axis", "text-anchor": "middle" }, a.what));
+  });
+  host.appendChild(svg);
+  document.getElementById("areasNote").textContent = DATA.areasNote;
+})();
+
+// supply chart: two lines over catalogue size, one axis (share of cards too hard)
+(function () {
+  const host = document.getElementById("supply");
+  const pts = DATA.supply, W = 720, H = 270, left = 44, bottom = 44, top = 18, right = 120;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Share of cards truly too hard for the worst-served learner, by catalogue size", style: "min-width:520px" });
+  const xs = pts.map(p => p.items), lx = v => Math.log(v);
+  const x = v => left + (W - left - right) * (lx(v) - lx(xs[0])) / (lx(xs[xs.length - 1]) - lx(xs[0]));
+  const ymax = 0.6, y = v => top + (H - top - bottom) * (1 - v / ymax);
+  [0, 0.2, 0.4, 0.6].forEach(t => {
+    svg.appendChild(el("line", { x1: left, x2: W - right, y1: y(t), y2: y(t), class: "grid" }));
+    svg.appendChild(el("text", { x: left - 6, y: y(t) + 4, class: "axis", "text-anchor": "end" }, Math.round(t * 100) + "%"));
+  });
+  pts.forEach(p => svg.appendChild(el("text", { x: x(p.items), y: H - bottom + 18, class: "axis", "text-anchor": "middle" }, p.items.toLocaleString("en-US"))));
+  svg.appendChild(el("text", { x: (left + W - right) / 2, y: H - 6, class: "axis", "text-anchor": "middle" }, "items in the catalogue"));
+  svg.appendChild(el("line", { x1: left, x2: W - right, y1: y(0.05), y2: y(0.05), class: "target" }));
+  svg.appendChild(el("text", { x: left + 6, y: y(0.05) - 6, class: "axis" }, "bar: at most 5%"));
+  [["B", "b"], ["C", "c"]].forEach(([k, f], si) => {
+    const d = pts.map((p, i) => (i ? "L" : "M") + x(p.items).toFixed(1) + " " + y(p[f]).toFixed(1)).join(" ");
+    svg.appendChild(el("path", { d, fill: "none", stroke: COLORS[k], "stroke-width": 2 }));
+    pts.forEach(p => {
+      const c = el("circle", { cx: x(p.items), cy: y(p[f]), r: 5, fill: COLORS[k], stroke: "var(--surface)", "stroke-width": 2, class: "bar" });
+      svg.appendChild(c);
+      hover(c, `${k}, ${p.items.toLocaleString("en-US")} items: ${Math.round(p[f] * 100)}% of cards truly too hard`);
+    });
+  });
+  const last = pts[pts.length - 1];
+  svg.appendChild(el("text", { x: x(last.items) + 12, y: y(Math.max(last.b, last.c)) - 2, class: "val" }, `${Math.round(last.b * 100)}% (B)`));
+  svg.appendChild(el("text", { x: x(last.items) + 12, y: y(Math.max(last.b, last.c)) + 14, class: "val" }, `${Math.round(last.c * 100)}% (C)`));
+  const first = pts[0];
+  svg.appendChild(el("text", { x: x(first.items) + 10, y: y(Math.max(first.b, first.c)) - 8, class: "val" }, `${Math.round(first.b * 100)}% (B), ${Math.round(first.c * 100)}% (C)`));
+  host.appendChild(svg);
+  const cap = document.createElement("p"); cap.className = "muted"; cap.style.fontSize = "0.85rem"; cap.style.marginTop = "0.5rem";
+  cap.textContent = "Share of the week's cards that were truly too hard, for the worst-served learner (usually the beginner). Lab, a simulated week of 24 content cards a day. The two versions sit almost on top of each other.";
+  host.appendChild(cap);
+})();
+
+// tables
+(function () {
+  const t = document.getElementById("same");
+  t.innerHTML = "<tr><th>Measure</th><th>A</th><th>B</th><th>C</th><th>Reading</th></tr>" + DATA.same.map(r =>
+    `<tr><td>${r.name}</td><td class="num">${r.a}</td><td class="num">${r.b}</td><td class="num">${r.c}</td><td>${r.note}</td></tr>`).join("");
+  const b = document.getElementById("backlog");
+  b.innerHTML = "<tr><th>#</th><th>Work</th><th>What you would notice</th><th>Hours</th><th>Needs</th></tr>" + DATA.backlog.map((r, i) =>
+    `<tr><td class="num">${i + 1}</td><td><strong>${r.name}</strong></td><td>${r.notice}</td><td class="num">${r.hours}</td><td>${r.need ? `<span class="pill need">${r.need}</span>` : `<span class="pill ok">nothing</span>`}</td></tr>`).join("");
+  document.getElementById("launchHours").textContent = DATA.launchHours;
+})();
+</script>

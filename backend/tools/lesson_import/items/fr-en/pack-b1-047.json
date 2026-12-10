@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-047",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "65c75874-4b10-4456-8136-3190fa412fc3",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "minute",
+   "meilleur",
+   "manger",
+   "entre",
+   "quelle"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Time, Eating and Questions",
+  "intro": null,
+  "entries": [
+   {
+    "form": "minute",
+    "meaning": "minute",
+    "example": "Attends une minute !",
+    "exampleMeaning": "Wait a minute!"
+   },
+   {
+    "form": "meilleur",
+    "meaning": "best, better",
+    "example": "C'est le meilleur gâteau.",
+    "exampleMeaning": "It is the best cake."
+   },
+   {
+    "form": "manger",
+    "meaning": "to eat",
+    "example": "Je veux manger.",
+    "exampleMeaning": "I want to eat."
+   },
+   {
+    "form": "entre",
+    "meaning": "between",
+    "example": "Il est entre Paul et moi.",
+    "exampleMeaning": "He is between Paul and me."
+   },
+   {
+    "form": "quelle",
+    "meaning": "which, what (feminine)",
+    "example": "Quelle heure est-il ?",
+    "exampleMeaning": "What time is it?"
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"between\"?",
+    "statement": null,
+    "options": [
+     "minute",
+     "entre",
+     "quelle",
+     "manger"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "entre",
+    "meaning": "between",
+    "hint": null,
+    "explanation": "Entre means \"between\".",
+    "conceptId": null,
+    "targets": [
+     "entre"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Manger\" means \"to sleep\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "manger",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Manger means \"to eat\".",
+    "conceptId": null,
+    "targets": [
+     "manger"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "_____ heure est-il ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Quelle",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "quelle",
+    "meaning": "what, which",
+    "hint": "What time is it?",
+    "explanation": "Heure is feminine, so we use quelle.",
+    "conceptId": null,
+    "targets": [
+     "quelle"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:236.237.238.239.240"
+ }
+}

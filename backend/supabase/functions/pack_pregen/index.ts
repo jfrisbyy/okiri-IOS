@@ -15,6 +15,7 @@ import { adminClient, deadline, finishRun, isScheduler, json, runScheduled, star
 import { PACK_PREGEN_CONFIG } from "../_shared/config.ts";
 import { libraryDeps } from "../_shared/lesson_runtime.ts";
 import { parsePregenPlan, runPackPregen } from "../_shared/pack_pregen.ts";
+import { closingRun } from "../_shared/run_log.ts";
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
@@ -31,8 +32,12 @@ Deno.serve(async (req) => {
     const db = adminClient();
     const now = () => new Date();
     const runId = await startRun(db, "pack_pregen");
-    const stats = await runPackPregen(libraryDeps(db, now), plan.value, deadline(PACK_PREGEN_CONFIG.runBudgetMs));
-    await finishRun(db, runId, stats.stopped === "done" || stats.stopped === "max_per_run" ? "ok" : "partial", { ...stats });
+    // R3: a run that throws still closes its row (status 'error', the message in stats).
+    const stats = await closingRun(
+      (status, s) => finishRun(db, runId, status, s),
+      () => runPackPregen(libraryDeps(db, now), plan.value, deadline(PACK_PREGEN_CONFIG.runBudgetMs)),
+      (s) => s.stopped === "done" || s.stopped === "max_per_run" ? "ok" : "partial",
+    );
     return { ...stats };
   });
 });

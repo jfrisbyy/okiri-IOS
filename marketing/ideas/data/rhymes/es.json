@@ -85,6 +85,381 @@
    "sensitivity": [],
    "note_en": "A bird in the hand: the wolf lets the thin dog go to fatten up and never sees him again.",
    "status": "candidate"
+  },
+  {
+   "id": "bohn-11461",
+   "kind": "proverb",
+   "title": "A chico pajarillo, chico nidillo.",
+   "title_en": "For a little bird, a little nest.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 11461"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-11461.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-11504",
+   "kind": "proverb",
+   "title": "Agua passada no muele molino.",
+   "title_en": "Water that has passed does not turn a mill.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 11504"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-11504.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-11538",
+   "kind": "proverb",
+   "title": "A la primera azadonada quiere sacar agua.",
+   "title_en": "At the first stroke of the hoe, he wants to draw water.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 11538"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-11538.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-11640",
+   "kind": "proverb",
+   "title": "A lo que puedes solo, no esperes á otro.",
+   "title_en": "For what you can do alone, do not wait for someone else.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 11640"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-11640.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-12233",
+   "kind": "proverb",
+   "title": "Cayósele el pan en la miel.",
+   "title_en": "The bread fell into the honey.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 12233"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-12233.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-12397",
+   "kind": "proverb",
+   "title": "De la mano á la boca se pierde la sopa.",
+   "title_en": "From the hand to the mouth, the soup gets lost.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 12397"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-12397.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-12400",
+   "kind": "proverb",
+   "title": "De la nieve, ni cocida, ni majada, no sacarás sino agua.",
+   "title_en": "From snow, boiled or crushed, you will get only water.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 12400"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-12400.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-12604",
+   "kind": "proverb",
+   "title": "Do va mas hondo el rio, hace menos ruido.",
+   "title_en": "Where the river runs deeper, it makes less noise.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 12604"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-12604.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-13119",
+   "kind": "proverb",
+   "title": "Hilo y aguja, media vestidura.",
+   "title_en": "Thread and needle, half a garment.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 13119"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-13119.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-13313",
+   "kind": "proverb",
+   "title": "La piedra es dura, y la gota menuda, mas cayendo de continuo, hace cavadura.",
+   "title_en": "The stone is hard and the drop tiny, but by falling continually it makes a hollow.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 13313"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-13313.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-13353",
+   "kind": "proverb",
+   "title": "La una mano á la otra lava, y las dos á la cara.",
+   "title_en": "One hand washes the other, and both wash the face.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 13353"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-13353.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-13620",
+   "kind": "proverb",
+   "title": "Nace en la huerta lo que no siembra el hortelano.",
+   "title_en": "In the vegetable garden grows what the gardener does not sow.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 13620"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-13620.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-14015",
+   "kind": "proverb",
+   "title": "Poco á poco se va léjos.",
+   "title_en": "Little by little one goes far.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 14015"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-14015.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-14491",
+   "kind": "proverb",
+   "title": "Quien la miel menea, siempre se le pega de ella.",
+   "title_en": "Whoever stirs the honey always gets some of it stuck on them.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 14491"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-14491.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bohn-15070",
+   "kind": "proverb",
+   "title": "Una golondrina no hace verano.",
+   "title_en": "One swallow does not make summer.",
+   "author": "Traditional; Henry G. Bohn, compiler",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/51090/pg51090.txt",
+    "edition": "Henry G. Bohn (compiler), A Polyglot of Foreign Proverbs, London, 1857",
+    "license": "Public-domain historical text; Project Gutenberg catalogue confirms US public domain. See the per-piece rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at es section, plain-text line 15070"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical spelling",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/es/bohn-15070.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
   }
  ]
 }

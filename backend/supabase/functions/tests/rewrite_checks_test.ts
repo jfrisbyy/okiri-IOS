@@ -1,5 +1,5 @@
 import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
-import { blockingProblems, checkRewrite, longestCopiedRun, simplifiedNote, stripCopiedQuotes, targetWordsIn, trigramShare, validateRewritePayload } from "../_shared/rewrite_checks.ts";
+import { blockingProblems, checkRewrite, longestCopiedRun, namesOutlet, simplifiedNote, stripCopiedQuotes, targetWordsIn, trigramShare, validateRewritePayload } from "../_shared/rewrite_checks.ts";
 import { SOURCE_BODY, SOURCE_PARAGRAPHS } from "./originals_fixtures.ts";
 
 Deno.test("overlap metrics: verbatim copy is 1.0 share; unrelated French is 0", () => {
@@ -65,4 +65,28 @@ Deno.test("payload validation and target-word detection", () => {
 Deno.test("the 'simplified for your level' note appears at A1–B1 only", () => {
   for (const l of ["A1", "A2", "B1"] as const) assertEquals(simplifiedNote(l)[0].code, "simplified_for_level");
   for (const l of ["B2", "C1", "C2"] as const) assertEquals(simplifiedNote(l), []);
+});
+
+Deno.test("outlet names that are everyday phrases: common uses pass, real mentions are caught (audit D3)", () => {
+  // Common words, not the outlet.
+  assert(!namesOutlet("Tout le monde parle de ce match.", "Le Monde"));
+  assert(!namesOutlet("L'équipe a gagné hier soir.", "L'Équipe"));
+  assert(!namesOutlet("Le point important est simple.", "Le Point"));
+  assert(!namesOutlet("Il a attendu 20 minutes.", "20 Minutes"));
+  assert(!namesOutlet("Le pays fête sa libération.", "Libération"));
+  assert(!namesOutlet("Libération ! Le pays fête.", "Libération"), "a sentence-initial capital the sentence explains");
+  assert(!namesOutlet("C'est important pour le monde.", "Le Monde"));
+  // Real mentions: the outlet's casing, an attribution, or the typographic apostrophe on either side.
+  assert(namesOutlet("Selon Le Monde, le match est fini.", "Le Monde"));
+  assert(namesOutlet("Le Monde rapporte que le match est fini.", "Le Monde"), "an inner capital a sentence start does not explain");
+  assert(namesOutlet("L’Équipe rapporte que le match est fini.", "L'Équipe"));
+  assert(namesOutlet("Selon L'Équipe, c'est fini.", "L’Équipe"));
+  assert(namesOutlet("Le match, dit Libération, est fini.", "Libération"));
+  assert(namesOutlet("d'après libération, c'est fini.", "Libération"), "an attribution in lower case");
+  assert(namesOutlet("Le site 20 Minutes l'annonce.", "20 Minutes"));
+  assert(namesOutlet("harbour times dit", "Harbour Times"), "a multi-word name with no short word or number: any casing");
+  // The checker reports it.
+  const check = (text: string) => checkRewrite({ headline: "Le match", paragraphs: [text] }, SOURCE_BODY, "A2", "Le Monde").problems;
+  assert(!check("Tout le monde parle de ce match.").includes("names_outlet"));
+  assert(check("Selon Le Monde, le match est fini.").includes("names_outlet"));
 });

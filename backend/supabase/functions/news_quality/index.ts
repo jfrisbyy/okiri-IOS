@@ -19,23 +19,26 @@ import { runNewsQuality } from "../_shared/news_quality_job.ts";
 import { SupabaseNewsQuality } from "../_shared/news_quality_store.ts";
 import { SupabaseJudgeLog, SupabaseOriginals } from "../_shared/originals_store.ts";
 import { meteredLlm, stockProviders } from "../_shared/originals_runtime.ts";
+import { closingRun } from "../_shared/run_log.ts";
 
 Deno.serve((req) =>
   runScheduled(req, "news_quality", async () => {
     const db = adminClient();
     const now = () => new Date();
     const runId = await startRun(db, "news_quality");
-    const { llm, caps } = meteredLlm(db, now);
-    const stats = await runNewsQuality({
-      store: new SupabaseNewsQuality(db),
-      llm,
-      caps,
-      fetch: (input, init) => fetch(input, init),
-      stock: stockProviders(new SupabaseOriginals(db), now),
-      now,
-      judgeLog: new SupabaseJudgeLog(db),
-    }, deadline(NEWS_QUALITY_CONFIG.job.runBudgetMs));
-    await finishRun(db, runId, stats.stopped === null ? "ok" : "partial", { ...stats });
+    // R3: a run that throws still closes its row (status 'error', the message in stats).
+    const stats = await closingRun((status, s) => finishRun(db, runId, status, s), () => {
+      const { llm, caps } = meteredLlm(db, now);
+      return runNewsQuality({
+        store: new SupabaseNewsQuality(db),
+        llm,
+        caps,
+        fetch: (input, init) => fetch(input, init),
+        stock: stockProviders(new SupabaseOriginals(db), now),
+        now,
+        judgeLog: new SupabaseJudgeLog(db),
+      }, deadline(NEWS_QUALITY_CONFIG.job.runBudgetMs));
+    }, (s) => s.stopped === null ? "ok" : "partial");
     return { ...stats };
   })
 );

@@ -1,0 +1,142 @@
+{
+  "language": "id",
+  "cutoffs": {
+    "A1": 1000,
+    "A2": 2000,
+    "B1": 3000
+  },
+  "tables": {
+    "lemmas.tsv": "45f4c607cbdfd03c21cb368d5b86e7aeda5474103c7c725cfa69b6204346138b",
+    "forms.tsv": "3e4665fea6060c8d62d647d48a55a6c9ab7a3c33cb3522863fe5c16b8d7078b2"
+  },
+  "readers": [
+    {
+      "id": "id:A1:anjing-di-jembatan",
+      "sha256": "4bf854017506ba6a173a4aab7647aa9cb6f435e7c9eca8496961d11a513b71ae",
+      "story": {
+        "all_above": 1,
+        "all_in_band": 59,
+        "mixed": 1,
+        "unmatched": 2
+      },
+      "assessment": {
+        "all_above": 4,
+        "all_in_band": 41,
+        "mixed": 1,
+        "unmatched": 4
+      }
+    },
+    {
+      "id": "id:A1:bulan-dan-ular",
+      "sha256": "127fd0a1ef8586f85ddf62e63fd243ab73453bdd6ffc3fc6489986c52a560fad",
+      "story": {
+        "all_above": 5,
+        "all_in_band": 74,
+        "mixed": 5,
+        "unmatched": 3
+      },
+      "assessment": {
+        "all_above": 2,
+        "all_in_band": 52,
+        "mixed": 2,
+        "unmatched": 1
+      }
+    },
+    {
+      "id": "id:A1:kancil-di-kebun",
+      "sha256": "41ca10135bd00dfc1f78c82904e69379351a5ac6cd27505c574c4a862fdf7017",
+      "story": {
+        "all_above": 4,
+        "all_in_band": 60,
+        "mixed": 1,
+        "unmatched": 12
+      },
+      "assessment": {
+        "all_above": 3,
+        "all_in_band": 45,
+        "mixed": 2,
+        "unmatched": 6
+      }
+    },
+    {
+      "id": "id:A1:piring-dan-botol",
+      "sha256": "084e0dd3413432e60f7b398879631fb43242cd8cbc596d91b943816d76c09bbe",
+      "story": {
+        "all_above": 5,
+        "all_in_band": 55,
+        "mixed": 1,
+        "unmatched": 12
+      },
+      "assessment": {
+        "all_above": 5,
+        "all_in_band": 42,
+        "mixed": 1,
+        "unmatched": 5
+      }
+    },
+    {
+      "id": "id:A1:siapa-yang-mulai",
+      "sha256": "c106dfaaf0d55830c00dd1a71913219bfd0eb4ad0b7ad9a36d75acb8ff6dbe41",
+      "story": {
+        "all_above": 7,
+        "all_in_band": 80,
+        "mixed": 1,
+        "unmatched": 2
+      },
+      "assessment": {
+        "all_above": 4,
+        "all_in_band": 44,
+        "mixed": 1,
+        "unmatched": 1
+      }
+    },
+    {
+      "id": "id:A1:singa-dan-tikus",
+      "sha256": "592dddb56cdf3497c2b205ff0843df9e60bd26c2ff8a606a6d9901388ba2e32d",
+      "story": {
+        "all_above": 6,
+        "all_in_band": 67,
+        "mixed": 2,
+        "unmatched": 10
+      },
+      "assessment": {
+        "all_above": 7,
+        "all_in_band": 47,
+        "mixed": 2,
+        "unmatched": 4
+      }
+    },
+    {
+      "id": "id:A1:suara-dari-pohon",
+      "sha256": "b54dbe6b517d5b55d3d8d04dbacaf8e7c76c16a6290b542205fc8d487348b186",
+      "story": {
+        "all_above": 1,
+        "all_in_band": 62,
+        "mixed": 1,
+        "unmatched": 9
+      },
+      "assessment": {
+        "all_above": 2,
+        "all_in_band": 40,
+        "mixed": 1,
+        "unmatched": 6
+      }
+    },
+    {
+      "id": "id:A1:teman-di-lubang",
+      "sha256": "f236d7762b439a12ff574c14c2297dc9351ffd7740d3f85de811cedae8cc7d12",
+      "story": {
+        "all_above": 5,
+        "all_in_band": 66,
+        "mixed": 1,
+        "unmatched": 9
+      },
+      "assessment": {
+        "all_above": 4,
+        "all_in_band": 48,
+        "mixed": 2,
+        "unmatched": 2
+      }
+    }
+  ]
+}

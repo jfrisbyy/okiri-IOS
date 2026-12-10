@@ -49,9 +49,10 @@ export const EVENTS_V2: Pick<EventsContractV2, "common" | "catalog"> = {
     feed_card_view: {
       required: { kind: "token", itemId: "id", position: "integer" },
       optional: {
-        source: "enum:follows|interest|adjacent|trending|fresh|explore|search|vocab|starter|news|packs|direct|curated",
+        source: "enum:follows|interest|adjacent|trending|fresh|explore|search|vocab|starter|news|packs|official|discover|reverse|direct|curated",
         sourceScore: "number",
         propensity: "number",
+        slotPropensity: "number",
         value: "number",
         valueTerms: "map<number>",
         coverage: "number",

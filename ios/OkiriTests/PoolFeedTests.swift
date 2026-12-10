@@ -44,6 +44,37 @@ nonisolated final class StubPoolTransport: PoolFeedTransport, @unchecked Sendabl
     }
 }
 
+private actor DelayedFrenchPoolTransport: PoolFeedTransport {
+    let french: FeedV2Response
+    let spanish: FeedV2Response
+    private var frenchReply: CheckedContinuation<PoolFetchResult, Never>?
+    private var start: CheckedContinuation<Void, Never>?
+
+    init(french: FeedV2Response, spanish: FeedV2Response) {
+        self.french = french
+        self.spanish = spanish
+    }
+
+    func fetch(_ request: FeedV2Request) async -> PoolFetchResult {
+        guard request.language == "fr" else { return .response(spanish) }
+        return await withCheckedContinuation { continuation in
+            frenchReply = continuation
+            start?.resume()
+            start = nil
+        }
+    }
+
+    func waitForFrenchRequest() async {
+        guard frenchReply == nil else { return }
+        await withCheckedContinuation { start = $0 }
+    }
+
+    func finishFrenchRequest() {
+        frenchReply?.resume(returning: .response(french))
+        frenchReply = nil
+    }
+}
+
 /// Counts the fallback paths' calls.
 nonisolated final class FallbackLog: @unchecked Sendable {
     private let lock = NSLock()
@@ -321,6 +352,7 @@ struct PoolFeedTests {
             direct: { request in
                 log.hit("direct", page: request.page)
                 var batch = FeedSourceBatch()
+                batch.fallbackLanguageCode = request.language.code
                 batch.items = [FeedItem(id: "yt:DIRECT00001", kind: .short, topic: .comedy, level: nil, title: "d",
                                         source: FeedSource(creator: "d", platform: .youtube, url: nil),
                                         video: FeedVideo(videoId: "DIRECT00001", durationSeconds: 30, isShort: true, thumbnailUrl: "",
@@ -330,6 +362,7 @@ struct PoolFeedTests {
             curated: { request in
                 log.hit("curated", page: request.page)
                 var batch = FeedSourceBatch()
+                batch.fallbackLanguageCode = request.language.code
                 batch.items = [curatedCard]
                 return batch
             },
@@ -339,6 +372,7 @@ struct PoolFeedTests {
     private func request(_ language: TargetLanguageConfig, page: Int = 0, requestId: String) throws -> FeedSourceRequest {
         var poolInputs = inputs(language)
         poolInputs.requestId = requestId
+        poolInputs.exclude = []
         let wire: FeedV2Request = try #require(PoolFeedRequests.request(poolInputs))
         var request = FeedSourceRequest(language: language, page: page)
         request.pool = wire
@@ -355,6 +389,125 @@ struct PoolFeedTests {
         #expect(batch.pool?.requestId == response.requestId && batch.poolFailure == nil && !batch.isFallback)
         #expect(batch.items.count == (language.code == "xx" ? 2 : 5) && log.count("direct") == 0 && log.count("curated") == 0)
         #expect(batch.chartTokens.isEmpty)
+    }
+
+    // MARK: Guest fallback (store phase B)
+
+    /// A guest's source: no session, one retry, the bundled starter set; the direct and curated paths are logged.
+    private func guestSource(_ transport: StubPoolTransport, circuit: PoolFeedCircuit, clock: StubClock, log: FallbackLog,
+                             signedIn: Bool = false) throws -> @Sendable (FeedSourceRequest) async -> FeedSourceBatch {
+        PoolFeedService.poolFirst(
+            transport: transport, circuit: circuit, tree: try tree(), enabled: true, directFallback: true,
+            guestRetries: 1, hasSession: { signedIn },
+            direct: { request in log.hit("direct", page: request.page); return FeedSourceBatch() },
+            curated: { request in log.hit("curated", page: request.page); return FeedSourceBatch() },
+            guestStarter: { request, failure in
+                log.hit("starter", page: request.page)
+                return GuestFeedFallback.starterBatch(request, failure: failure)
+            },
+            clock: { clock.now })
+    }
+
+    @Test func aGuestsFeedAsksThePoolAgainBeforeFallingBack() async throws {
+        let response = try fixture(.french)
+        let transport = StubPoolTransport([.failed(.timedOut), .response(response)])
+        let log = FallbackLog()
+        let fetch = try guestSource(transport, circuit: PoolFeedCircuit(), clock: StubClock(now), log: log)
+        let batch = await fetch(try request(.french, requestId: response.requestId))
+        #expect(transport.requests.count == 2 && batch.pool?.requestId == response.requestId && batch.poolFailure == nil)
+        #expect(log.count("starter") == 0 && log.count("direct") == 0)
+    }
+
+    @Test func aGuestGetsTheStarterSetNeverTheDirectPathAndAShortRest() async throws {
+        let response = try fixture(.french)
+        let transport = StubPoolTransport([.failed(.network), .failed(.network), .response(response)])
+        let log = FallbackLog()
+        let clock = StubClock(now)
+        let fetch = try guestSource(transport, circuit: PoolFeedCircuit(retryAfter: 300), clock: clock, log: log)
+
+        let first = await fetch(try request(.french, requestId: response.requestId))
+        #expect(transport.requests.count == 2, "one retry, then the starter set")
+        #expect(first.poolFailure == .network && first.pool == nil && first.videoFailure == .offline,
+                "the reason is honest: never the no-key copy")
+        #expect(log.count("starter") == 1 && log.count("direct") == 0 && log.count("curated") == 0)
+
+        let resting = await fetch(try request(.french, requestId: response.requestId))
+        #expect(resting.poolFailure == .skipped && transport.requests.count == 2 && log.count("starter") == 2)
+
+        clock.advance(Tuning.feedPoolGuestRetryAfterSeconds + 1)
+        let later = await fetch(try request(.french, requestId: response.requestId))
+        #expect(later.pool != nil && later.poolFailure == nil, "a guest's pool rests for seconds, not minutes")
+    }
+
+    @Test func aSignedInLearnerKeepsTheDirectPathAndNoRetry() async throws {
+        let transport = StubPoolTransport([.failed(.timedOut)])
+        let log = FallbackLog()
+        let fetch = try guestSource(transport, circuit: PoolFeedCircuit(), clock: StubClock(now), log: log, signedIn: true)
+        let batch = await fetch(try request(.french, requestId: "6f1c2a7e-0b4d-4c39-9a51-2e8f7d3b9c10"))
+        #expect(transport.requests.count == 1 && batch.poolFailure == .timedOut)
+        #expect(log.count("direct") == 1 && log.count("starter") == 0)
+    }
+
+    @Test func theGuestFallbackRetriesOnlyPassingFailuresAndNamesAnHonestReason() {
+        #expect(GuestFeedFallback.isTransient(.timedOut) && GuestFeedFallback.isTransient(.network)
+                && GuestFeedFallback.isTransient(.http(503)))
+        for failure in [PoolFetchFailure.http(400), .http(429), .notConfigured, .invalidResponse, .emptyFirstPage, .skipped, .disabled] {
+            #expect(!GuestFeedFallback.isTransient(failure))
+        }
+        #expect(GuestFeedFallback.mediaFailure(for: .network) == .offline)
+        for failure in [PoolFetchFailure.timedOut, .http(500), .invalidResponse, .emptyFirstPage, .skipped] {
+            #expect(GuestFeedFallback.mediaFailure(for: failure) == .serviceError)
+        }
+        var newsOnly = FeedSourceRequest(language: .french, page: 0)
+        newsOnly.kinds = [.news]
+        #expect(GuestFeedFallback.starterBatch(newsOnly, failure: .network).videoFailure == nil)
+        #expect(GuestFeedFallback.starterBatch(FeedSourceRequest(language: .french, page: 0), failure: .timedOut).newsFailure == nil,
+                "no sample news in the starter set")
+    }
+
+    /// The bundled starter set: with no content at all, a guest's first page is Today and Okiri's own practice
+    /// cards, never a scene or Say-it card (they need a session), with an honest notice.
+    @Test func aGuestWithNoPoolStillGetsOkirisOwnCards() async throws {
+        let store = EngineFixtures.store()
+        let transport = StubPoolTransport([], fallback: .failed(.network))
+        let sources = FeedSources(
+            fetch: try guestSource(transport, circuit: PoolFeedCircuit(), clock: StubClock(now), log: FallbackLog()),
+            transcript: { _ in .noCaptions })
+        let model = FeedModel(store: store, language: .french, sources: sources, seed: 3)
+        await model.load(now: now)
+        let kinds = model.items.map(\.kind)
+        #expect(kinds.first == .today && kinds.filter { $0 == .today }.count == 1, "kinds: \(kinds.map(\.rawValue))")
+        #expect(kinds.contains { $0 == .microLesson || $0 == .quickCheck || $0 == .speakPrompt }, "kinds: \(kinds.map(\.rawValue))")
+        #expect(!kinds.contains(.talkScene) && !kinds.contains(.textScene))
+        #expect(!model.items.contains { $0.kind.isContent })
+        #expect(model.fallbackNotice == VideoFeedCopy.title(.offline), "never the no-key notice")
+    }
+
+    @Test func poolCountsDescribeRetainedCandidatesAfterExclusion() async throws {
+        let response = try fixture(.french)
+        let transport = StubPoolTransport([.response(response)])
+        let fetch = try source(transport, circuit: PoolFeedCircuit(), clock: StubClock(now), log: FallbackLog())
+        var request = try request(.french, requestId: response.requestId)
+        request.pool?.exclude = ["yt:AAAAAAAAB01"]
+        let batch = await fetch(request)
+        #expect(batch.items.map(\.id) == ["yt:AAAAAAAAB02", "yt:AAAAAAAAB03", "yt:AAAAAAAAB04", "news:fixture-story-0001:fr:A2"])
+        #expect(batch.pool?.countsBySource == ["interest": 1, "explore": 1, "vocab": 1, "news": 1])
+        #expect(batch.pool?.droppedItems == 2)
+    }
+
+    /// Scene and Say-it cards need a session: composed for a learner with one, never for a guest.
+    @Test func sceneAndSayItCardsAreNotComposedForAGuest() async throws {
+        func kinds(open: Bool) async throws -> [FeedItem] {
+            let store = EngineFixtures.store()
+            let model = try poolModel(store, .french, transport: EchoPoolTransport(fixture: try fixture(.french)), seed: 21)
+            if open { model.guestAccessOverride = .open }
+            await model.load(now: now)
+            for index in 0..<40 { await model.loadMoreIfNeeded(currentIndex: index, now: now) }
+            return model.items
+        }
+        let guest = try await kinds(open: false)
+        #expect(!guest.contains { $0.kind == .talkScene || $0.kind == .textScene || $0.sayIt != nil })
+        #expect(guest.contains { $0.kind.isContent })
     }
 
     @Test func aFailedPoolFallsBackAndRestsBeforeAskingAgain() async throws {
@@ -393,16 +546,90 @@ struct PoolFeedTests {
         let log = FallbackLog()
         let circuit = PoolFeedCircuit(retryAfter: 300)
         let clock = StubClock(now)
+        let scope = PoolFeedScope(languageCode: "fr")
         let fetch = try source(transport, circuit: circuit, clock: clock, log: log)
         let later = await fetch(try request(.french, page: 3, requestId: empty.requestId))
-        #expect(later.poolFailure == .emptyFirstPage && circuit.allows(clock.now), "a later page that ran dry keeps the pool on")
+        #expect(later.poolFailure == .emptyFirstPage && circuit.allows(clock.now, scope: scope), "a later page that ran dry keeps the pool on")
         let first = await fetch(try request(.french, page: 0, requestId: empty.requestId))
-        #expect(first.poolFailure == .emptyFirstPage && !circuit.allows(clock.now) && log.count("direct") == 2)
+        #expect(first.poolFailure == .emptyFirstPage && !circuit.allows(clock.now, scope: scope) && log.count("direct") == 2)
         let mismatched = StubPoolTransport([.response(try fixture(.synthetic()))])
         let other = try source(mismatched, circuit: PoolFeedCircuit(), clock: clock, log: log)
         #expect(await other(try request(.french, requestId: empty.requestId)).poolFailure == .invalidResponse)
         let noPool = await other(FeedSourceRequest(language: .french, page: 0))
         #expect(noPool.poolFailure == .disabled && mismatched.requests.count == 1)
+    }
+
+    @Test func lateFrenchWithdrawalDoesNotRestTheSpanishPool() async throws {
+        let french = try scopedTwinResponse("fr")
+        let spanish = try scopedTwinResponse("es")
+        let tree = try tree()
+        let stableID = try #require(french.items.first?.id)
+        let creator = try #require(french.items.first?.channelId)
+        let transport = DelayedFrenchPoolTransport(french: french, spanish: spanish)
+        let clock = StubClock(now)
+        let fetch = PoolFeedService.poolFirst(transport: transport, circuit: PoolFeedCircuit(), tree: tree, enabled: true,
+                                              directFallback: true, direct: { _ in FeedSourceBatch() },
+                                              curated: { _ in FeedSourceBatch() }, clock: { clock.now })
+        var frenchRequest = try request(.french, requestId: french.requestId)
+        frenchRequest.pool?.exclude = [stableID]
+        frenchRequest.pool?.blocked.creators = [creator]
+        let frenchTask = Task { [frenchRequest] in await fetch(frenchRequest) }
+        await transport.waitForFrenchRequest()
+
+        let spanishRequest = try request(.synthetic("es"), requestId: spanish.requestId)
+        let beforeLateFrench = await fetch(spanishRequest)
+        await transport.finishFrenchRequest()
+        let lateFrench = await frenchTask.value
+        let afterLateFrench = await fetch(spanishRequest)
+        #expect(beforeLateFrench.items.map(\.id) == [stableID])
+        #expect(beforeLateFrench.items.first?.channelId == creator)
+        #expect(lateFrench.items.isEmpty && lateFrench.poolFailure == .emptyFirstPage)
+        #expect(afterLateFrench.items == beforeLateFrench.items && afterLateFrench.poolFailure == nil)
+    }
+
+    @Test func failuresKeepSeenUnavailableAndBlockedCardsOutOfTheFallback() async throws {
+        let wire = try scopedTwinResponse("fr")
+        let template = try #require(wire.items.first)
+        let card = try #require(PoolFeedDecoding.item(from: template, language: .french, tree: try tree()))
+        func sibling(_ id: String, channel: String? = nil, video: FeedVideo? = nil) -> FeedItem {
+            var item = FeedItem(id: id, kind: card.kind, topic: card.topic, level: card.level, title: card.title,
+                                source: card.source, video: video)
+            item.channelId = channel
+            return item
+        }
+        let allowed = sibling("yt:ALLOWVIDEO1", channel: "UCallowed00000000000000a")
+        let seen = sibling("yt:SEENVIDEO01", channel: allowed.channelId)
+        let unavailable = sibling("yt:OFFVIDEO001", channel: allowed.channelId, video: card.video)
+        let unidentified = sibling("yt:NOCHAN00001")
+        var taste = FeedTaste()
+        taste.markSeen(seen.id)
+        taste.markUnplayable(videoId: try #require(card.video?.videoId))
+        var request = try request(.french, requestId: wire.requestId)
+        request.pool?.blocked.creators = [try #require(card.channelId)]
+        request.poolEligibility = PoolFeedEligibility(taste: taste, excludedIds: [])
+        let transport = StubPoolTransport([.failed(.network)])
+        let fallback = PoolFeedService.poolFirst(transport: transport, circuit: PoolFeedCircuit(), tree: try tree(), enabled: true,
+                                                  directFallback: true, direct: { _ in
+            FeedSourceBatch(items: [allowed, seen, unavailable, card, unidentified], chartTokens: ["all": "french-token"],
+                            fallbackLanguageCode: "fr")
+        }, curated: { _ in FeedSourceBatch() })
+        let frozen = await fallback(request)
+        #expect(frozen.items.map(\.id) == [allowed.id] && frozen.poolFailure == .network)
+
+        let spanish = try self.request(.synthetic("es"), requestId: wire.requestId)
+        let wrongLanguage = await fallback(spanish)
+        #expect(wrongLanguage.items.isEmpty && wrongLanguage.chartTokens.isEmpty,
+                "a French fallback batch cannot answer or advance a Spanish request")
+    }
+
+    private func scopedTwinResponse(_ language: String) throws -> FeedV2Response {
+        var response = try #require(FeedContractFixtures.json("feed_v2_response.json") as? [String: Any])
+        var twin = try #require((response["items"] as? [[String: Any]])?.first)
+        twin["language"] = language
+        response["language"] = language
+        response["items"] = [twin]
+        response["countsBySource"] = ["follows": 1]
+        return try PoolFeedDecoding.response(from: JSONSerialization.data(withJSONObject: response))
     }
 
     @Test func theTimeoutRaceGivesUp() async {
@@ -440,6 +667,54 @@ struct PoolFeedTests {
                                              curated: { _ in FeedSourceBatch() }, clock: { start }),
             transcript: { _ in transcript })
         return FeedModel(store: store, language: language, sources: sources, seed: seed)
+    }
+
+    @Test func practiceOnlyFeedShowsEmptyInventoryUntilThePoolRecovers() async throws {
+        let store = EngineFixtures.store()
+        let transport = EchoPoolTransport(fixture: try fixture(.french), emptyRequests: 2)
+        let clock = StubClock(now)
+        let fetch = PoolFeedService.poolFirst(
+            transport: transport, circuit: PoolFeedCircuit(retryAfter: 300), tree: try tree(), enabled: true,
+            directFallback: false, direct: { _ in FeedSourceBatch() },
+            curated: { FeedSourceBatch(fallbackLanguageCode: $0.language.code) }, clock: { clock.now })
+        let model = FeedModel(store: store, sources: FeedSources(fetch: fetch, transcript: { _ in .noCaptions }), seed: 11)
+
+        await model.load(now: now)
+        #expect(model.items.contains { $0.kind == .today })
+        #expect(model.isExhausted && !model.items.contains { $0.kind.isContent })
+        #expect(model.emptyInventoryMessage == "There are no videos or stories available for this feed right now.")
+        let requests = transport.requests.count
+        await model.refresh(now: now)
+        #expect(transport.requests.count == requests, "refresh respects the scoped circuit")
+        #expect(model.emptyInventoryMessage == "There are no videos or stories available for this feed right now.")
+
+        clock.advance(301)
+        await model.refresh(now: clock.now)
+        #expect(model.items.contains { $0.kind.isContent })
+        #expect(!model.isExhausted && model.emptyInventoryMessage == nil)
+    }
+
+    @Test(arguments: [false, true])
+    func emptyFeedDistinguishesSourceFailureFromOffline(_ offline: Bool) async throws {
+        let transport = EchoPoolTransport(fixture: try fixture(.french), firstFailure: .timedOut)
+        let clock = StubClock(now)
+        let fetch = PoolFeedService.poolFirst(
+            transport: transport, circuit: PoolFeedCircuit(retryAfter: 300), tree: try tree(), enabled: true,
+            directFallback: false, direct: { _ in FeedSourceBatch() },
+            curated: { FeedSourceBatch(videoFailure: offline ? .offline : nil, fallbackLanguageCode: $0.language.code) },
+            clock: { clock.now })
+        let model = FeedModel(store: EngineFixtures.store(),
+                              sources: FeedSources(fetch: fetch, transcript: { _ in .noCaptions }), seed: 12)
+        await model.load(now: now)
+        #expect(model.items.contains { $0.kind == .today })
+        #expect(model.isExhausted && !model.items.contains { $0.kind.isContent })
+        #expect(model.videoFailure == (offline ? .offline : nil))
+        #expect(model.emptyInventoryMessage == (offline ? nil : "Videos and stories are temporarily unavailable. Try again in a moment."))
+
+        clock.advance(301)
+        await model.refresh(now: clock.now)
+        #expect(model.items.contains { $0.kind.isContent })
+        #expect(!model.isExhausted && model.videoFailure == nil && model.emptyInventoryMessage == nil)
     }
 
     @Test(arguments: TargetLanguageConfig.testRuns)
@@ -607,12 +882,16 @@ struct PoolFeedTests {
 nonisolated final class EchoPoolTransport: PoolFeedTransport, @unchecked Sendable {
     private let lock = NSLock()
     private let fixture: Data
+    private let emptyRequests: Int
+    private let firstFailure: PoolFetchFailure?
     private var seen: [FeedV2Request] = []
 
-    init(fixture: FeedV2Response) {
+    init(fixture: FeedV2Response, emptyRequests: Int = 0, firstFailure: PoolFetchFailure? = nil) {
         // Re-read the bytes so the request id can be swapped in.
         let name = fixture.language == "xx" ? "feed_v2_response_xx.json" : "feed_v2_response.json"
         self.fixture = FeedContractFixtures.data(name) ?? Data()
+        self.emptyRequests = emptyRequests
+        self.firstFailure = firstFailure
     }
 
     var requests: [FeedV2Request] {
@@ -625,8 +904,14 @@ nonisolated final class EchoPoolTransport: PoolFeedTransport, @unchecked Sendabl
     private func answer(_ request: FeedV2Request) -> PoolFetchResult {
         lock.lock(); defer { lock.unlock() }
         seen.append(request)
+        if seen.count == 1, let firstFailure { return .failed(firstFailure) }
         guard var json = (try? JSONSerialization.jsonObject(with: fixture)) as? [String: Any] else { return .failed(.network) }
         json["requestId"] = request.requestId
+        if seen.count <= emptyRequests {
+            json["items"] = []
+            json["packs"] = []
+            json["countsBySource"] = [:]
+        }
         guard let data = try? JSONSerialization.data(withJSONObject: json),
               let response = try? PoolFeedDecoding.response(from: data) else { return .failed(.network) }
         return .response(response)

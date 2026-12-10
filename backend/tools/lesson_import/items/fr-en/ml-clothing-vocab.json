@@ -1,0 +1,142 @@
+{
+ "case": "ml-clothing-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "2a2971fa-e0cf-484c-8371-20e1d2c3ab51",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "clothing-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Clothing",
+  "intro": {
+   "rule": "Learn each clothing word with its article, such as le pantalon, la robe and les chaussures. Use porter to say what someone is wearing.",
+   "example": "Il porte une veste noire.",
+   "exampleMeaning": "He is wearing a black jacket.",
+   "commonMistake": "Using être instead of porter to say what someone is wearing."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means 'shoes'?",
+    "statement": null,
+    "options": [
+     "les chaussures",
+     "les chaussettes",
+     "les gants",
+     "les lunettes"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "les chaussures",
+    "meaning": "shoes",
+    "hint": null,
+    "explanation": "Les chaussures are shoes; les chaussettes are socks, les gants gloves and les lunettes glasses.",
+    "conceptId": "clothing-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Une robe is something you wear on your feet.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "une robe",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Une robe is a dress; things for the feet are les chaussures.",
+    "conceptId": "clothing-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il fait froid : je mets mon _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "manteau",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "manteau",
+    "meaning": "It is cold: I am putting on my coat.",
+    "hint": "It is cold: I am putting on my coat.",
+    "explanation": "Un manteau is a coat, and it is masculine, which fits mon.",
+    "conceptId": "clothing-vocab",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I am wearing a skirt.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je porte une jupe.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Je porte une jupe",
+    "meaning": "I am wearing a skirt.",
+    "hint": null,
+    "explanation": "Porter means to wear, and une jupe is a skirt.",
+    "conceptId": "clothing-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "case": "ml-present-ir-re-verbs",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.9,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "9bd99203-3ee9-46ac-879b-3b9badd081df",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "present-ir-re-verbs",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Present tense: -ir and -re verbs",
+  "intro": {
+   "rule": "Verbs like finir and choisir take -is, -is, -it, -issons, -issez, -issent. Verbs like vendre and attendre take -s, -s, no ending, -ons, -ez, -ent.",
+   "example": "Le cours finit à midi.",
+   "exampleMeaning": "The class ends at noon.",
+   "commonMistake": "Adding a final -t to -re verbs in the il/elle form, or dropping -iss- from the plural -ir forms."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Choose the correct form of attendre (to wait) with il.",
+    "statement": null,
+    "options": [
+     "attend",
+     "attends",
+     "attendent"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "il attend",
+    "meaning": "he waits",
+    "hint": null,
+    "explanation": "With il or elle, -re verbs take no ending: il attend. Attendent is for ils.",
+    "conceptId": "present-ir-re-verbs",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The nous form of finir is « nous finons ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "nous finissons",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Plural -ir forms add -iss-: nous finissons.",
+    "conceptId": "present-ir-re-verbs",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Nous _____ nos vieux livres au marché.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "vendons",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "vendons",
+    "meaning": "we sell",
+    "hint": "We sell our old books at the market.",
+    "explanation": "Vendre is a -re verb, so with nous the ending is -ons: nous vendons.",
+    "conceptId": "present-ir-re-verbs",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "They choose a gift.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Ils choisissent un cadeau.",
+    "accepted": [
+     "Elles choisissent un cadeau."
+    ],
+    "closeEnough": [],
+    "form": "ils choisissent",
+    "meaning": "they choose",
+    "hint": null,
+    "explanation": "Choisir is an -ir verb, so with ils or elles it takes -issent.",
+    "conceptId": "present-ir-re-verbs",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

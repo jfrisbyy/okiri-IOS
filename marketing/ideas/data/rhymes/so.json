@@ -1,0 +1,390 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "so",
+ "items": [
+  {
+   "id": "a-brother-is-a-shoulder",
+   "kind": "proverb",
+   "title": "Wålā́l wā gárab.",
+   "title_en": "A brother is a shoulder",
+   "author": "Traditional Somali; dictated by Ibrahim Abdillah as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n89.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at “Sprichwörter”, printed p. 76, line 6"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/so/a-brother-is-a-shoulder.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "advice-comes-in-time",
+   "kind": "proverb",
+   "title": "Tálo mar kū má wada timā́do.",
+   "title_en": "Advice comes in time",
+   "author": "Traditional Somali; dictated by Ibrahim Abdillah as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n89.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at “Sprichwörter”, printed p. 76, line 32"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/so/advice-comes-in-time.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "birds-and-milk",
+   "kind": "riddle",
+   "title": "Wáḥ ḍala an dámbar lahǽyn; wá-",
+   "title_en": "Birds and milk",
+   "author": "Traditional Somali; dictated by Jusuf Ali as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n269.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at the printed riddle and its answer, p. 256, §119.2. Printed note markers are omitted and typographic line breaks retained"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/so/birds-and-milk.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "chewing-cud",
+   "kind": "riddle",
+   "title": "Waḥ lá lī́qæy ṓ misá-na sṓ nóqdæy.",
+   "title_en": "Chewing cud",
+   "author": "Traditional Somali; dictated by Jusuf Ali as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n270.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at the printed riddle and its answer, p. 257, §119.6. Printed note markers are omitted and typographic line breaks retained"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/so/chewing-cud.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "count-at-home",
+   "kind": "proverb",
+   "title": "Wíḥi áqqalka yāl tíri!",
+   "title_en": "Count at home",
+   "author": "Traditional Somali; dictated by Ibrahim Abdillah as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n87.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at “Sprichwörter”, printed p. 74, line 16"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/so/count-at-home.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "date-king-of-fruits",
+   "kind": "proverb",
+   "title": "Timírtu wā bóqorka miḍáha.",
+   "title_en": "Date king of fruits",
+   "author": "Traditional Somali; dictated by Ibrahim Abdillah as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n90.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at “Sprichwörter”, printed p. 77, line 22"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/so/date-king-of-fruits.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "fire-and-grass",
+   "kind": "riddle",
+   "title": "Dáb lá šidæy, an dambás laháyn.",
+   "title_en": "Fire and grass",
+   "author": "Traditional Somali; dictated by Jusuf Ali as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n270.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at the printed riddle and its answer, p. 257, §119.5. Printed note markers are omitted and typographic line breaks retained"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/so/fire-and-grass.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "honey-and-myrrh",
+   "kind": "proverb",
+   "title": "Béyni márka hóre wā málab, márka dam-",
+   "title_en": "Honey and myrrh",
+   "author": "Traditional Somali; dictated by Ibrahim Abdillah as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n88.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at “Sprichwörter”, printed p. 75, line 25–26"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/so/honey-and-myrrh.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "rain-and-tracks",
+   "kind": "riddle",
+   "title": "Mḗša mar ō rā́dka lṓ wā. Wáḥāsu",
+   "title_en": "Rain and tracks",
+   "author": "Traditional Somali; dictated by Jusuf Ali as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n270.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at the printed riddle and its answer, p. 257, §119.3. Printed note markers are omitted and typographic line breaks retained"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/so/rain-and-tracks.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "take-what-is-good",
+   "kind": "proverb",
+   "title": "Wíḥi wånā́gsan qā́do!",
+   "title_en": "Take what is good",
+   "author": "Traditional Somali; dictated by Ibrahim Abdillah as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n87.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at “Sprichwörter”, printed p. 74, line 14"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/so/take-what-is-good.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-book-with-wings",
+   "kind": "riddle",
+   "title": "Waḥ kun bā́l-la, án bad ká bṓdin.",
+   "title_en": "The book with wings",
+   "author": "Traditional Somali; dictated by Jusuf Ali as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n270.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at the printed riddle and its answer, p. 257, §119.4. Printed note markers are omitted and typographic line breaks retained"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/so/the-book-with-wings.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-tiny-cutter",
+   "kind": "riddle",
+   "title": "Báhal yær ṓ waḥ án bírri gṓynin",
+   "title_en": "The tiny cutter",
+   "author": "Traditional Somali; dictated by Jusuf Ali as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n270.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at the printed riddle and its answer, p. 257, §119.10. Printed note markers are omitted and typographic line breaks retained"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/so/the-tiny-cutter.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "travel-and-experience",
+   "kind": "proverb",
+   "title": "Nim án ḍūl márini dáya má-la.",
+   "title_en": "Travel and experience",
+   "author": "Traditional Somali; dictated by Ibrahim Abdillah as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n88.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at “Sprichwörter”, printed p. 75, line 8"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/so/travel-and-experience.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "water-and-sea",
+   "kind": "proverb",
+   "title": "Bad bíyo la gu má-bḗryo.",
+   "title_en": "Water and sea",
+   "author": "Traditional Somali; dictated by Ibrahim Abdillah as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n89.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at “Sprichwörter”, printed p. 76, line 1"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/so/water-and-sea.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "what-you-see",
+   "kind": "proverb",
+   "title": "Wíḥi ad áraktid húbso!",
+   "title_en": "What you see",
+   "author": "Traditional Somali; dictated by Ibrahim Abdillah as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n87.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at “Sprichwörter”, printed p. 74, line 10"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/so/what-you-see.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "wind-and-light-things",
+   "kind": "proverb",
+   "title": "Wíḥi fudúd-bā dabǽyli qā́ta.",
+   "title_en": "Wind and light things",
+   "author": "Traditional Somali; dictated by Ibrahim Abdillah as named in the preface, collected by Leo Reinisch",
+   "source": {
+    "url": "https://archive.org/download/diesomalisprache01rein/page/n87.jpg",
+    "edition": "Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at “Sprichwörter”, printed p. 74, line 11"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Somali transcription and typography, not modern standard orthography"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/so/wind-and-light-things.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

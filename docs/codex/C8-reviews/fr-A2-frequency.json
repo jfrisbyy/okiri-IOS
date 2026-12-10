@@ -1,0 +1,142 @@
+{
+  "language": "fr",
+  "cutoffs": {
+    "A1": 1000,
+    "A2": 2000,
+    "B1": 3000
+  },
+  "tables": {
+    "lemmas.tsv": "4c97528f37a796a998e3bab43370af3b510612403cc9999f13b353e9da12c32c",
+    "forms.tsv": "e32d4d9a64cc940b976e24062d9504eec331b0bf4706a47e35ff9c28679d32a7"
+  },
+  "readers": [
+    {
+      "id": "fr:A2:demain-au-champ",
+      "sha256": "af3a02b023e730b5083ce59d0c22751c339181f10e57fa5b8c8cf7b9069b8ac3",
+      "story": {
+        "all_above": 5,
+        "all_in_band": 117,
+        "mixed": 10,
+        "unmatched": 7
+      },
+      "assessment": {
+        "all_above": 5,
+        "all_in_band": 70,
+        "mixed": 5,
+        "unmatched": 6
+      }
+    },
+    {
+      "id": "fr:A2:la-course-du-renard",
+      "sha256": "5b0fd7d5e09255cb4c29d6ad7e3b72aff87fc032a414094ec667163bb78ff2a8",
+      "story": {
+        "all_above": 5,
+        "all_in_band": 98,
+        "mixed": 15,
+        "unmatched": 11
+      },
+      "assessment": {
+        "all_above": 5,
+        "all_in_band": 50,
+        "mixed": 8,
+        "unmatched": 6
+      }
+    },
+    {
+      "id": "fr:A2:le-manteau",
+      "sha256": "44147ced34a7b07a798cfbe41377583778d663cef2b6daf8be200f3017f49165",
+      "story": {
+        "all_above": 8,
+        "all_in_band": 103,
+        "mixed": 12,
+        "unmatched": 7
+      },
+      "assessment": {
+        "all_above": 6,
+        "all_in_band": 57,
+        "mixed": 8,
+        "unmatched": 9
+      }
+    },
+    {
+      "id": "fr:A2:le-tresor-de-la-vigne",
+      "sha256": "cfa0ced9bf04aa21cb4dfc3eb494ddf2f9ec304db96b21c470de9c8184204b22",
+      "story": {
+        "all_above": 7,
+        "all_in_band": 98,
+        "mixed": 16,
+        "unmatched": 10
+      },
+      "assessment": {
+        "all_above": 9,
+        "all_in_band": 63,
+        "mixed": 7,
+        "unmatched": 7
+      }
+    },
+    {
+      "id": "fr:A2:les-projets-du-lait",
+      "sha256": "03d7a09f41735a03de0147becf5d25202b1a92c2ed8bea1c36991d896b983bd7",
+      "story": {
+        "all_above": 6,
+        "all_in_band": 103,
+        "mixed": 12,
+        "unmatched": 11
+      },
+      "assessment": {
+        "all_above": 7,
+        "all_in_band": 58,
+        "mixed": 7,
+        "unmatched": 6
+      }
+    },
+    {
+      "id": "fr:A2:qui-a-fait-la-statue",
+      "sha256": "cfc738d0852de45a7a5d1926d0eb87e63ccc3aac9bfd9b2461d71dab7623d103",
+      "story": {
+        "all_above": 8,
+        "all_in_band": 94,
+        "mixed": 10,
+        "unmatched": 11
+      },
+      "assessment": {
+        "all_above": 8,
+        "all_in_band": 61,
+        "mixed": 8,
+        "unmatched": 7
+      }
+    },
+    {
+      "id": "fr:A2:trois-avis-au-moulin",
+      "sha256": "160b6e701e5c5f98feb52a1fa929269d32ef7c9a9db109fc8a53da5eef03868a",
+      "story": {
+        "all_above": 9,
+        "all_in_band": 112,
+        "mixed": 12,
+        "unmatched": 7
+      },
+      "assessment": {
+        "all_above": 8,
+        "all_in_band": 65,
+        "mixed": 14,
+        "unmatched": 6
+      }
+    },
+    {
+      "id": "fr:A2:un-conseil-en-foret",
+      "sha256": "c2ff6282ca240e7457391d67b044c606b3ab5fef6788b8dc62508ccbe5e41333",
+      "story": {
+        "all_above": 7,
+        "all_in_band": 112,
+        "mixed": 11,
+        "unmatched": 16
+      },
+      "assessment": {
+        "all_above": 2,
+        "all_in_band": 64,
+        "mixed": 6,
+        "unmatched": 11
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+ "case": "pack-b2-028",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "02e16c08-7677-4be3-8e49-12630d9dac20",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "rouge",
+   "probablement",
+   "ligne",
+   "relation",
+   "cheveu"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Red, Lines and Probably",
+  "intro": null,
+  "entries": [
+   {
+    "form": "rouge",
+    "meaning": "red",
+    "example": "J'aime ta robe rouge.",
+    "exampleMeaning": "I like your red dress."
+   },
+   {
+    "form": "probablement",
+    "meaning": "probably",
+    "example": "Il est probablement chez lui.",
+    "exampleMeaning": "He is probably at home."
+   },
+   {
+    "form": "ligne",
+    "meaning": "line",
+    "example": "Je prends la ligne 4.",
+    "exampleMeaning": "I take line 4."
+   },
+   {
+    "form": "relation",
+    "meaning": "relationship",
+    "example": "Nous avons une bonne relation.",
+    "exampleMeaning": "We have a good relationship."
+   },
+   {
+    "form": "cheveu",
+    "meaning": "hair (one single strand; the plural cheveux means the hair on your head)",
+    "example": "Elle a un cheveu blanc.",
+    "exampleMeaning": "She has one white hair."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"probably\"?",
+    "statement": null,
+    "options": [
+     "rouge",
+     "ligne",
+     "probablement",
+     "cheveu"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "probablement",
+    "meaning": "probably",
+    "hint": null,
+    "explanation": "Probablement means probably.",
+    "conceptId": null,
+    "targets": [
+     "probablement"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Ligne\" means \"hair\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ligne",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Ligne means line. A single hair is un cheveu.",
+    "conceptId": null,
+    "targets": [
+     "ligne",
+     "cheveu"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "La voiture est _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "rouge",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "rouge",
+    "meaning": "red",
+    "hint": "The car is red.",
+    "explanation": "Rouge means red. It stays the same for masculine and feminine nouns.",
+    "conceptId": null,
+    "targets": [
+     "rouge"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:642.643.644.645.646"
+ }
+}

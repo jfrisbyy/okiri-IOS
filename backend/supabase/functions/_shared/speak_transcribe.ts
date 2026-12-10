@@ -20,6 +20,14 @@
 // The limits are a safety cap only, counted per SESSION (the first chunk of a new session id), never per chunk or poll.
 // The store keeps job ids, byte digests and times, never audio or a transcript; a recording is kept by the worker only
 // with the learner's training consent. The function never logs a body, a transcript or a job id.
+//
+// Training consent is enforced HERE, not trusted from the app: `consent=training` in the body is only a request. A chunk
+// is sent to the worker as one to keep only when the caller is a signed-in (non-anonymous) learner, from the verified
+// JWT, AND `user_consents` holds a live (not withdrawn) row of CONFIG.speak.transcribe.trainingConsentKind at or above
+// its min version (granting it needs the 18+ box, ai_consent.ts). Otherwise the chunk is silently sent as `none`: the
+// request still succeeds. It is re-checked for every new chunk, so a withdrawal stops the keeping at once; a failed
+// lookup or an unwired port counts as no consent. The session row keeps the consent the app ASKED for (so a session
+// still keeps its consent, 409 otherwise); it is never read as permission.
 
 import { CONFIG } from "./config.ts";
 import { jsonResponse, type ProxyDeps, rateLimit } from "./proxy.ts";
@@ -62,6 +70,31 @@ export interface TranscribeStore {
 
 export interface TranscribeDeps extends ProxyDeps {
   store: TranscribeStore;
+  /** Whether the user holds a live (not withdrawn) consent row of `kind` at `minVersion` or above. Throws on failure.
+   *  Not wired → no learner's chunk is ever kept. */
+  liveConsent?(userId: string, kind: string, minVersion: number): Promise<boolean>;
+}
+
+/**
+ * The consent a chunk is actually sent with: `training` only for a signed-in learner (the id from the verified JWT,
+ * never the body) holding a live training consent row; else `none`. Never throws.
+ */
+export async function effectiveConsent(deps: Pick<TranscribeDeps, "liveConsent">, userId: string | null, requested: Consent,
+  cfg = CONFIG): Promise<Consent> {
+  if (requested !== "training") return "none";
+  const c = cfg.speak.transcribe;
+  let ok = false;
+  if (userId && deps.liveConsent) {
+    try {
+      ok = await deps.liveConsent(userId, c.trainingConsentKind, c.trainingConsentMinVersion);
+    } catch (e) {
+      console.error(`speak-transcribe: training consent lookup failed, chunk not kept: ${e instanceof Error ? e.message : String(e)}`);
+      return "none";
+    }
+  }
+  // No user id, body or job id in the line: only that a request for training was downgraded.
+  if (!ok) console.info("speak-transcribe: consent=training without a live training consent on file; sent as none");
+  return ok ? "training" : "none";
 }
 
 /** An in-memory store (tests, local runs). */
@@ -170,7 +203,7 @@ async function upstream(deps: ProxyDeps, url: string, init: RequestInit, timeout
   }
 }
 
-async function sha256Hex(bytes: ArrayBuffer): Promise<string> {
+async function sha256Hex(bytes: BufferSource): Promise<string> {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   return [...digest].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -272,7 +305,7 @@ async function chunk(req: Request, deps: TranscribeDeps, cfg: typeof CONFIG, use
   const existing = (await deps.store.chunks(userId, sessionId)).find((x) => x.seq === seq);
   if (existing) return existing.digest === digest ? accepted(true, 200) : fail(409, "another chunk already has this seq");
 
-  const keep = consent === "training";
+  const keep = (await effectiveConsent(deps, userId, consent, cfg)) === "training";
   const out = new FormData();
   out.set("lang", language);
   out.set("store", keep ? "true" : "false");
@@ -280,12 +313,16 @@ async function chunk(req: Request, deps: TranscribeDeps, cfg: typeof CONFIG, use
   out.set("consent_scope", keep ? "training" : "none");
   if (keep) out.set("licence", c.learnerClipLicence);
   out.set("file", new Blob([bytes], { type: file.type || "application/octet-stream" }), file instanceof File && file.name ? file.name : "chunk.m4a");
+  // Workers can receive this request twice before either Edge invocation records
+  // the job. Use the worker database's existing job key to claim it once.
+  const jobKey = await sha256Hex(new TextEncoder().encode(JSON.stringify(["speak-transcribe", userId, sessionId, seq])));
   const res = await upstream(deps, `${worker.baseUrl}/v1/captions/jobs/upload`, {
     method: "POST",
-    headers: { authorization: `Bearer ${worker.token}` },
+    headers: { authorization: `Bearer ${worker.token}`, "idempotency-key": jobKey },
     body: out,
   }, c.timeoutMs);
   if (!res) return fail(504, "speech worker unavailable");
+  if (res.status === 409) return fail(409, "another chunk already has this seq");
   if (!res.ok) return fail(res.status === 400 ? 400 : 502, "speech worker refused the chunk");
   let jobId: unknown;
   try {
@@ -297,7 +334,8 @@ async function chunk(req: Request, deps: TranscribeDeps, cfg: typeof CONFIG, use
   const stored = await deps.store.putChunk(userId, sessionId, { seq, start, end, digest, jobId });
   // A concurrent re-send may have won the insert: the stored row is the answer either way.
   if (stored.digest !== digest) return fail(409, "another chunk already has this seq");
-  return accepted(stored.jobId !== jobId, stored.jobId === jobId ? 202 : 200);
+  const duplicate = res.status === 200 || stored.jobId !== jobId;
+  return accepted(duplicate, duplicate ? 200 : 202);
 }
 
 interface ChunkResult {

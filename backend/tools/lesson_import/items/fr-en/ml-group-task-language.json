@@ -1,0 +1,153 @@
+{
+ "case": "ml-group-task-language",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.84,
+  "issues": [
+   {
+    "question": "q3",
+    "code": "level"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [
+    {
+     "question": "q3",
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "eb614131-8d25-4b6b-8a1d-2d82dd856938",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "group-task-language",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Working on a task together",
+  "intro": {
+   "rule": "When you work in a group, ask for the other person's opinion, offer ideas as suggestions rather than orders, and say clearly when you agree.",
+   "example": "Je propose de dessiner l'affiche. Et toi ?",
+   "exampleMeaning": "I suggest drawing the poster. And you?",
+   "commonMistake": "Giving an order instead of a suggestion, or staying silent instead of saying whether you agree."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Your partner asks you « Qu'est-ce que tu en penses ? » What do they want?",
+    "statement": null,
+    "options": [
+     "Your opinion",
+     "Your phone number",
+     "Your help to move a table"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Qu'est-ce que tu en penses ?",
+    "meaning": "What do you think about it?",
+    "hint": null,
+    "explanation": "Qu'est-ce que tu en penses ? asks someone for their opinion on an idea or a piece of work.",
+    "conceptId": "group-task-language",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« On pourrait commencer par les photos ? » is a way of refusing an idea.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "On pourrait commencer par les photos ?",
+    "meaning": null,
+    "hint": null,
+    "explanation": "On pourrait... is a soft suggestion meaning \"we could...\". It offers an idea and does not refuse one.",
+    "conceptId": "group-task-language",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Et si on _____ par le texte ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "commençait",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "commençait",
+    "meaning": "started",
+    "hint": "What if we started with the text?",
+    "explanation": "A suggestion with Et si on... takes the imparfait: Et si on commençait par le texte ?",
+    "conceptId": "group-task-language",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I agree with you.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je suis d'accord avec toi.",
+    "accepted": [
+     "Je suis d'accord avec vous."
+    ],
+    "closeEnough": [],
+    "form": "Je suis d'accord avec toi.",
+    "meaning": "I agree with you.",
+    "hint": null,
+    "explanation": "Je suis d'accord is the everyday way to say you agree, followed by avec toi or avec vous.",
+    "conceptId": "group-task-language",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

@@ -71,6 +71,14 @@ the app's dark look and any light-mode token change.
 
 NewsService (NewsAPI, retired) is not used.
 
+### Typed catalogue discovery
+
+`POST /functions/v1/typed-search` accepts `{v: 1, language: "fr", scope: {kind: "personal"}, query: {kind: "hashtag", value: "#example"}}`. A whole authored tag uses Unicode NFC and lowercase while preserving accents and script. `C#` is a text query. `lookup` remains delegated to the existing lesson and language lookup surfaces.
+
+A response echoes the query kind, target language and scope. `matched` carries typed hits, `empty` means the selected catalogue had no eligible match, and `unsupported` means the selected catalogue or query kind is unavailable in this configuration. A reviewed tag can return a numeric topic route and eligible video, publisher, story and source hits. The tag’s personal Follow handle uses `kind: "topic"` and the topic ID as a decimal string. Preview and deep open send `target` and `purpose` (`preview` or `open`) in place of `query`, and resolve the target against the current eligible catalogue.
+
+The public adapter reads eligible pool videos and their channels, plus current, quality-approved news from owner-approved publishers. News uses the original target-language headline or a ready shared headline in the target language. Publisher provenance supplies the outlet credit and HTTPS article URL. It rechecks video, channel and publisher restrictions for preview and open. Publisher items use the original UUID. Publisher sources use the canonical outlet domain and require an eligible article. A typed match confirms catalogue eligibility. The source page loads a ready summary at the learner’s current CEFR or queues that level when missing. Reviewed tag mappings, story series identities and classroom discovery depend on their backing catalogues. The paired fixture uses synthetic approvals, rights and scope IDs. Classroom requests require a matching server-verified scope and target language, recheck membership before returning, and have no public or provider fallback. Responses use `Cache-Control: private, no-store`.
+
 ### `web-search` contract
 
 ```
@@ -119,8 +127,8 @@ workstream owns. See the follow-ups.
 
 - Search history and search topics stay on the device in UserDefaults (`ff.searchHistory.v1`),
   beside the feed taste. "Clear" removes both.
-- The query text goes only to `search` and `web-search`, which need it. Each keeps it only in its
-  shared cache, never with a user, install or IP.
+- Legacy `search` and `web-search` keep queries only in their shared caches, without a user, install
+  or IP. Typed catalogue queries are uncached.
 - The rate limiter stores `i:<install uuid>` and `ip:<salted sha-256, 40 hex>`, never an address,
   in `anon_usage`, and prunes the rows daily.
 
@@ -259,3 +267,15 @@ If it conflicts, re-apply these three changes by hand.
   the FeedView edit minimal.
 - **A device test of the layout** is still needed: these views were only parsed on Linux. Check
   the icon-to-field match against the ring and avatar sizes on a real device in both text sizes.
+
+
+## Catalogue validation
+
+Run `ios/tools/linuxbuild/run.sh --filter 'SmartSearch|SourcePage'` for request scope, source paging,
+exact item identity and query submission. Run `PG_IMAGE=postgres:17 bash backend/tools/pg-check/run_source_pages_check.sh`
+for the catalogue SQL, and the backend Node test shim for handler coverage.
+
+The iOS selectors `OkiriUITests/OkiriUITests/testSmartSearchOpensCreatorProfilePlaysItemAndReturns`
+and `OkiriUITests/OkiriUITests/testSearchSourceArticleAndBack` exercise the Search button with
+injected public catalogue fixtures. They check accepted keyboard submission, a clip offset,
+and scroll and query restoration on Back. The creator fixture suppresses the media provider.

@@ -1,0 +1,85 @@
+{
+  "id": "fr:A1:roseau",
+  "language": "fr",
+  "level": "A1",
+  "title": "Celui qui se penche",
+  "source": {
+    "work": "Le chêne et le roseau",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Le_chene_et_le_roseau",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rights_url": "https://www.gutenberg.org/ebooks/17941"
+  },
+  "paragraphs": [
+    "Près de l’eau, un grand chêne parle à un roseau. « Tu es bien petit ! Un oiseau se pose sur toi et tu baisses la tête. Regarde mes branches. Elles sont fortes. Le vent ne me fait pas peur. Tu peux venir près de moi pour être à l’abri. » Le roseau écoute le grand arbre. Il reste à sa place au bord de l’eau.",
+    "Le ciel devient sombre. Un vent fort arrive. Les feuilles du chêne font beaucoup de bruit. Le roseau se penche très bas. Sa tête touche presque l’eau. Le chêne, lui, reste droit.",
+    "Mais le vent devient encore plus fort. La terre bouge au pied du chêne. Le grand arbre tombe avec ses racines. Quand le vent s’arrête enfin, le roseau se redresse. Il est toujours là, petit et souple, au bord de l’eau."
+  ],
+  "glossary": [
+    {
+      "term": "chêne",
+      "meaning_en": "oak tree"
+    },
+    {
+      "term": "roseau",
+      "meaning_en": "reed"
+    },
+    {
+      "term": "à l’abri",
+      "meaning_en": "sheltered"
+    },
+    {
+      "term": "racines",
+      "meaning_en": "roots"
+    },
+    {
+      "term": "se redresse",
+      "meaning_en": "stands upright again"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Où pousse le roseau ?",
+      "options": [
+        "Sur une grande branche.",
+        "Au milieu du chemin.",
+        "Derrière une maison.",
+        "Au bord de l’eau."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Que propose le chêne au roseau ?",
+      "options": [
+        "De venir se protéger près de lui.",
+        "De porter un oiseau.",
+        "De faire tomber ses feuilles.",
+        "De s’éloigner de l’eau."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Que fait le roseau pendant le vent ?",
+      "options": [
+        "Il monte sur l’arbre.",
+        "Il se penche très bas.",
+        "Il garde la tête droite.",
+        "Il sort de la terre."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "À la fin, lequel est encore debout ?",
+      "options": [
+        "Le chêne.",
+        "Les deux plantes.",
+        "Le roseau.",
+        "Aucune des deux plantes."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Et toi, que fais-tu quand il y a beaucoup de vent ?"
+}

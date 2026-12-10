@@ -1,0 +1,32 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "ln",
+ "items": [
+  {
+   "id": "care-for-lingala",
+   "kind": "proverb",
+   "title": "Sémbólá Lingála",
+   "title_en": "Taking care with Lingala",
+   "author": "Anonymous; documented by James E. Redden, F. Bongo and associates",
+   "source": {
+    "url": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/Lingala/Basic/FSI%20-%20Lingala%20Basic%20Course%20-%20Student%20Text.pdf#page=97",
+    "edition": "James E. Redden, F. Bongo and associates, Lingala Basic Course, Foreign Service Institute, US Department of State, Washington, 1963",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 82, Unit 8, §8.7 “Proverb Concordance”; the earlier occurrence and alternative translations on p. 78 and the verb on p. 79 give context. The final o has a separate typewritten vertical mark below it and an acute above"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "1963 FSI transcription with tone and an under-stroke",
+    "literary subject agreement",
+    "metaphor about learning the language; do not stigmatize dialect or speakers"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ln/care-for-lingala.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

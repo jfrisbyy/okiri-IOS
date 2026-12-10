@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-062",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.83,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.83,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "3611d94e-2d70-4dde-844f-14d9ec51c410",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "eux",
+   "côté",
+   "jeune",
+   "chaque",
+   "retrouver"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Young, Every and Meeting Up",
+  "intro": null,
+  "entries": [
+   {
+    "form": "eux",
+    "meaning": "them (after a word like \"with\" or \"for\")",
+    "example": "Je pars avec eux.",
+    "exampleMeaning": "I'm leaving with them."
+   },
+   {
+    "form": "côté",
+    "meaning": "side",
+    "example": "Le chat est à côté de moi.",
+    "exampleMeaning": "The cat is next to me."
+   },
+   {
+    "form": "jeune",
+    "meaning": "young",
+    "example": "Elle est très jeune.",
+    "exampleMeaning": "She is very young."
+   },
+   {
+    "form": "chaque",
+    "meaning": "each, every",
+    "example": "Chaque jour, je lis un peu.",
+    "exampleMeaning": "Every day, I read a little."
+   },
+   {
+    "form": "retrouver",
+    "meaning": "to meet up with, to find again",
+    "example": "Je retrouve mes amis ici.",
+    "exampleMeaning": "I'm meeting my friends here."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"young\"?",
+    "statement": null,
+    "options": [
+     "côté",
+     "chaque",
+     "jeune"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "jeune",
+    "meaning": "young",
+    "hint": null,
+    "explanation": "Jeune means young. Chaque means each and côté means side.",
+    "conceptId": null,
+    "targets": [
+     "jeune"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word \"eux\" means \"them\" and is used after words like \"avec\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "eux",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Eux means them, as in avec eux (with them).",
+    "conceptId": null,
+    "targets": [
+     "eux"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "Every day.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Chaque jour",
+    "accepted": [
+     "Tous les jours"
+    ],
+    "closeEnough": [],
+    "form": "chaque",
+    "meaning": "each, every",
+    "hint": null,
+    "explanation": "Chaque means each or every and comes before a singular noun: chaque jour.",
+    "conceptId": null,
+    "targets": [
+     "chaque"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:311.312.313.314.315"
+ }
+}

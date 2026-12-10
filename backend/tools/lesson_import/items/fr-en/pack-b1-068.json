@@ -1,0 +1,162 @@
+{
+ "case": "pack-b1-068",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.9,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "f7417877-cf24-4456-8de1-b8764ed8d08d",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "matin",
+   "chambre",
+   "voici",
+   "quitter",
+   "heureux"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Morning, Room and Happy",
+  "intro": null,
+  "entries": [
+   {
+    "form": "matin",
+    "meaning": "morning",
+    "example": "Le matin, je bois du café.",
+    "exampleMeaning": "In the morning, I drink coffee."
+   },
+   {
+    "form": "chambre",
+    "meaning": "bedroom, room",
+    "example": "Ma chambre est petite.",
+    "exampleMeaning": "My bedroom is small."
+   },
+   {
+    "form": "voici",
+    "meaning": "here is, here are",
+    "example": "Voici mon ami.",
+    "exampleMeaning": "Here is my friend."
+   },
+   {
+    "form": "quitter",
+    "meaning": "to leave (a place or person)",
+    "example": "Je quitte la maison à huit heures.",
+    "exampleMeaning": "I leave the house at eight o'clock."
+   },
+   {
+    "form": "heureux",
+    "meaning": "happy",
+    "example": "Je suis très heureux.",
+    "exampleMeaning": "I'm very happy."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"bedroom\"?",
+    "statement": null,
+    "options": [
+     "matin",
+     "chambre",
+     "voici"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "chambre",
+    "meaning": "bedroom, room",
+    "hint": null,
+    "explanation": "Chambre means bedroom. Matin means morning.",
+    "conceptId": null,
+    "targets": [
+     "chambre"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word \"heureux\" means \"sad\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "heureux",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Heureux means happy, the opposite of sad.",
+    "conceptId": null,
+    "targets": [
+     "heureux"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "Here is my bedroom.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Voici ma chambre",
+    "accepted": [
+     "Voilà ma chambre"
+    ],
+    "closeEnough": [],
+    "form": "voici",
+    "meaning": "here is, here are",
+    "hint": null,
+    "explanation": "Voici introduces something close by; chambre is feminine, so we say ma chambre.",
+    "conceptId": null,
+    "targets": [
+     "voici",
+     "chambre"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:341.342.343.344.345"
+ }
+}

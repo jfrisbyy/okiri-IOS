@@ -1,0 +1,62 @@
+{
+  "language": "ceb",
+  "status": "blocked",
+  "reason": "The current primary is FineWeb-2 ceb_Latn under ODC-By-1.0, outside the explicit C1 source grant list. The previous FLEURS speech companion remains available for internal cross-checks with --companion.",
+  "plan_source": "Filtered FineWeb-2 ceb_Latn, train and test",
+  "version": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/ceb.md",
+  "planned_mapping": "Okiri's own Cebuano affix analyser on the Tagalog analyser engine (Okiri code, okiri-own; rules not derived from a licensed database)",
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09",
+  "band_edges": [
+    1000,
+    2000,
+    3000,
+    5000,
+    7000,
+    10000
+  ],
+  "resources": [
+    {
+      "id": "train",
+      "kind": "data",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ceb_Latn/train/000_00000.parquet",
+      "sha256": "4982dae9f61107d1f9c60725bb8434e1d0d4b990f596c8fd1e890ebef5f98a3a",
+      "digest_basis": "Publisher Git-LFS object identifier"
+    },
+    {
+      "id": "test",
+      "kind": "data",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ceb_Latn/test/000_00000.parquet",
+      "sha256": "6306e28bc11a70aafe22f6aebcd84a9d40d12e778106dd08b7702411e35c077b",
+      "digest_basis": "Publisher Git-LFS object identifier"
+    },
+    {
+      "id": "dataset_declaration",
+      "kind": "evidence",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/raw/af9c13333eb981300149d5ca60a8e9d659b276b9/README.md",
+      "sha256": "08d38a7e5cb7aae4b6fcc284fec4dd636ea653e4e5e74ef66a60d9616005b090"
+    },
+    {
+      "id": "licence",
+      "kind": "terms",
+      "url": "https://opendatacommons.org/licenses/by/1-0/",
+      "sha256": "d19b417c9ae059c2ed8c5a97f1e87b59574e0fe478191cc8544d5b13f4737c3b"
+    }
+  ],
+  "grants": [
+    {
+      "license": "ODC-By-1.0",
+      "attribution": "HuggingFaceFW FineWeb-2 contributors and original web publishers.",
+      "quote": "These rights explicitly include commercial use, and do not exclude any field of endeavour.",
+      "url": "https://opendatacommons.org/licenses/by/1-0/",
+      "terms_resource": "licence",
+      "covers": [
+        "train",
+        "test"
+      ],
+      "obligations": "The dataset card declares license: odc-by and additionally points to Common Crawl terms. Individual web contents have their own rights. The current package does not admit this grant."
+    }
+  ]
+}

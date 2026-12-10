@@ -1,5 +1,7 @@
 # Catalan (`ca`): launch readiness brief
 
+> **Update, 9 December 2026 (session 7):** this language passed the curriculum gate of `docs/languages/STANDARD.md`. The current map, notes, phonology, frequency plan and review log are `docs/curriculum/ca.md`, `notes/ca.md`, `phonology/ca.md`, `frequency/ca.md` and `reviews/ca.md`; where this brief disagrees with them (concept counts, the frequency source, comma or variety rules), those files win. Status per check: `docs/languages/acceptance-report.md`.
+
 **Status:** for owner review, 8 December 2026. Documents only; nothing here changes code.
 The concept map is `docs/curriculum/ca.md` (216 concepts, A1–C2, passes `validate.py`).
 

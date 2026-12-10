@@ -84,7 +84,9 @@ struct FirstSessionTests {
 
     @Test(arguments: TargetLanguageConfig.testRuns)
     func theFirstSessionAsksTheStarterSetAndHoldsLearningBack(_ language: TargetLanguageConfig) async throws {
-        let store = EngineFixtures.store()
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
+        store.probeContent = EngineFixtures.syntheticProbes
+        try #require(store.switchTargetLanguage(to: language.code, now: EngineFixtures.now))
         let source = SimCandidateSource(catalogue: SimWorld.catalogue(for: language), mode: .v2Quotas, dayZero: EngineFixtures.now)
         source.setContext(SimRequestContext(day: 1, level: store.learnerLevel))
         let model = FeedModel(store: store, language: language, sources: source.feedSources, seed: 5)
@@ -210,6 +212,23 @@ struct FeedContextTests {
         #expect(fresh == .neutral, "no history: no tilt")
     }
 
+    /// A learner who has only ever used the feed in one context has no "here" to compare
+    /// with "overall": however many learning cards they answer, the moment does not change
+    /// the learning share. (The overall rate used to be smoothed toward one half and the
+    /// bucket was not, so a learner who answered most learning cards got 5–10 % more of
+    /// them everywhere: the one card too many of gate G2.)
+    @Test func oneContextDoesNotTiltTheLearningShare() {
+        for answered in [1, 4, 9, 10] {
+            var memory = FeedContextMemory()
+            for i in 0..<10 { memory.learningCard(answered: i < answered, in: key) }
+            let tilt = FeedContextTilt.make(memory: memory, key: key, connectivity: .unmetered, sessionMinutes: 2)
+            #expect(abs(tilt.learningShare - 1) < 1e-9, "answered \(answered) of 10: \(tilt.learningShare)")
+            // A context never seen before reads the learner's overall habits: no tilt either.
+            let elsewhere = FeedContextTilt.make(memory: memory, key: work, connectivity: .unmetered, sessionMinutes: 2)
+            #expect(abs(elsewhere.learningShare - 1) < 1e-9)
+        }
+    }
+
     @Test func fixedRulesForTheConnectionTheSittingAndAMovingVehicle() {
         let memory = FeedContextMemory()
         let constrained = FeedContextTilt.make(memory: memory, key: key, connectivity: .constrained, sessionMinutes: 1)
@@ -263,7 +282,7 @@ struct FeedContextTests {
         let batch = await fetch(request)
         #expect(batch.poolFailure == nil && !batch.items.isEmpty, "the ordinary request's page is served")
         #expect(transport.requests.map(\.starter) == [true, false], "one starter ask, then one ordinary ask")
-        #expect(circuit.allows(Date()), "the pool is not rested")
+        #expect(circuit.allows(Date(), scope: PoolFeedScope(languageCode: language.code)), "the pool is not rested")
         // A curated starter set answers at once: no second ask.
         let curated = StubPoolTransport([.response(full)])
         let again = PoolFeedService.poolFirst(

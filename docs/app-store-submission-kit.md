@@ -5,6 +5,19 @@ languages, six interface languages). This is a spec: no code was changed. It bec
 engine-wave package (wave 5, "beta readiness", in `docs/beta-plan.md`), and parts of it are
 needed before the first external TestFlight build.
 
+> **Revision, 9 Dec 2026 (24-hour push, store session). These override the rest of this kit where they differ:**
+> - **Okiri is 18+.** Owner rule (`docs/launch-handoff.md` §3): under-18s use Okiri Kids. The 13+ recommendation in §0,
+>   §3.2, §3.4 and §11 row 3 is withdrawn. Rate 18+ (questionnaire override), Terms and policy say 18+, and the app
+>   states "Okiri is for adults 18 and over" on every way into an account (`LegalLinks.ageStatement`).
+> - **The v1 build launches all-open** (no StoreKit products, `Tuning.paywallAllOpen`). The metadata, description and
+>   review notes make no subscription, trial or price claims until a paywall ships.
+> - **Demo path: guest mode plus Sign in with Apple** (no email login exists; D7 unanswered, so the default holds). The
+>   "Continue with email" and `review@okiri.app` plan in §6 and §10.1 is parked unless the owner picks a review login.
+> - **Metadata names only languages whose readiness flag is on** (today: French). The Lingala/Swahili titles in §2.2
+>   are parked until those languages pass the gate.
+> - **The v1 submission sheet** (final metadata, age answers, review notes, URLs, screenshots) is
+>   `docs/launch-kit/okiri-18-submission.md`; the checklist is `docs/launch-kit/submission-checklist.md`.
+
 **Companion files:**
 - `docs/legal/privacy-policy-draft.md`;
 - `docs/legal/terms-draft.md`.
@@ -47,15 +60,15 @@ Both are DRAFTS, not legal advice, with placeholders for the legal entity.
 - `ITSAppUsesNonExemptEncryption = NO` is set.
 
 **Recommendations, in one line each:**
-- **Age rating:** 13+ (not 16+ or 18+), Terms minimum age 13, no Kids category, and the Declared
-  Age Range signal used where the OS provides it.
+- **Age rating:** ~~13+~~ **18+ (revised 9 Dec, owner rule)**, Terms minimum age 18, no Kids category
+  (Okiri Kids is a separate app), and the Declared Age Range signal used where the OS provides it.
 - **Privacy label:** collected and linked: contact info, user content (audio, other), usage data,
   identifiers, purchases and (later) diagnostics. Not linked: search history. Tracking: none.
 - **Account deletion:** a `delete-account` Edge Function plus a `delete_user_data()` SQL function
   that removes every user-linked row, including the events by user id and install id. It also
   revokes the Apple token, calls the speech worker and then hard-deletes `auth.users`.
-- **Demo:** add a visible "Continue with email" sign-in, and a seeded demo account with an
-  `owner` entitlement.
+- **Demo:** ~~add a visible "Continue with email" sign-in~~ **(revised 9 Dec)** guest mode plus the
+  reviewer's own Sign in with Apple; see `docs/launch-kit/okiri-18-submission.md` §5.
 
 ---
 
@@ -330,7 +343,7 @@ content (`_shared/config.ts:1164,1170`). [V, same page]
 | Chance | Gambling, simulated gambling, contests, loot boxes | None | |
 | Dating | Dating and relationships, or a romantic companion | **No** | Guardrails: no romantic role-play |
 | Age categories | Made for Kids | **No** | |
-| Age categories | Override to higher rating | **13+ if the calculated rating comes out lower** | See §3.4 |
+| Age categories | Override to higher rating | ~~13+~~ **18+ (revised 9 Dec: owner rule)** | See §3.4 and the revision note at the top |
 | Age suitability URL | | `https://okiri.app/age` (optional) | |
 
 **Calculated result:** infrequent realistic violence, alcohol and medical information each put
@@ -355,8 +368,10 @@ player appears.
 
 ### 3.4 Age gate: COPPA, Apple's kids rules, and the recommendation
 
-**Recommendation: rate 13+, set the Terms minimum age to 13, don't enter the Kids category,
-and add a light age signal rather than a hard birth-date gate.**
+**Recommendation (revised 9 Dec, owner rule): rate 18+, set the Terms minimum age to 18, don't enter the Kids
+category, state "Okiri is for adults 18 and over" at every account entry, and add the Declared Age Range signal
+where the OS provides it.** The 13+ reasoning below is kept for the record; under-18 learners are served by
+Okiri Kids, not by teen defaults in this app.
 
 **Why not the Kids category, and not 4+ or 9+:**
 - Kids-category apps "should not include third-party analytics" and must not show purchase
@@ -954,6 +969,9 @@ beta can run on them if they are accurate.
 
 ### 10.2 App Review Information: Notes (draft, under 4,000 characters)
 
+> **Superseded 9 Dec:** the notes to paste are in `docs/launch-kit/okiri-18-submission.md` §5 (guest
+> mode plus Sign in with Apple, all-open, 18+). The draft below is kept for the record.
+>
 > **Sign-in:** Use "Continue with email" with the demo account above. It has an active
 > subscription granted by us (no purchase needed) and sample progress in French. To test the
 > purchase and 7-day free trial, sign in with any new Apple ID (sandbox).
@@ -1016,8 +1034,8 @@ Kiri isn't a content-sharing app, but a report path heads off the question.
 |---|---|---|
 | 1 | **Developer account type:** an organisation (company as seller; needs D-U-N-S) or an individual (owner's legal name shown) | **Organisation,** if the company exists or can exist within about 2 weeks. Otherwise launch the beta as an individual and transfer the app later (an app transfer is possible but fiddly [I]). It also decides `[LEGAL ENTITY NAME]` in the drafts |
 | 2 | **Bundle ID:** keep `app.rork.apgxcsnbqfp5hbx27xamf` or switch to `app.okiri.ios` before the first upload | **Switch now,** if Rork can build and upload with a custom ID. It can't be changed after the record exists, and it appears in the SIWA config, Referer (Y3), deep links and analytics. If Rork can't, keep it: users never see it |
-| 3 | **Age rating** | **13+**, Terms minimum 13, no Kids category, the Declared Age Range API where available, the training opt-in 18+ only |
-| 4 | **"Continue with email"** for users and the review demo | **Yes** (AS-4) |
+| 3 | **Age rating** | **Decided (owner): 18+.** Terms minimum 18, no Kids category (Okiri Kids is its own app), the Declared Age Range API where available |
+| 4 | **"Continue with email"** for users and the review demo | **Parked (9 Dec):** guest mode plus Sign in with Apple is the demo path unless the owner picks a hidden review login (plan D7) |
 | 5 | **YouTube overlay** (RMF forbids overlays in front of the player) | Move Okiri's captions and controls **outside the player frame** before the compliance audit. Keep the overlay only for the closed beta if the redesign can't land in time |
 | 6 | **Supadata captions** versus YouTube's terms | **Disclose in the audit, and plan the fallback** (own-recogniser captions from the speech worker) for languages where the audit objects. Don't hide it |
 | 7 | **Storefronts:** all except China mainland | **Yes.** Revisit China only with a local partner and a filing. Keep Korea (needs the SIWA notifications endpoint, §6) |

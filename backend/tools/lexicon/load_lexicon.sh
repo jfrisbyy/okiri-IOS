@@ -32,6 +32,20 @@ LANGUAGE="$1"; VERSION="$2"; DIR="$3"; HOLD="${HOLD_BANDS:-1}"
 for f in lemmas.tsv forms.tsv PROVENANCE.json LICENSE.txt; do
   [ -f "$DIR/$f" ] || { echo "missing $DIR/$f (run ios/tools/build_frequency_resource.py first)" >&2; exit 2; }
 done
+python3 -I - "$DIR/PROVENANCE.json" "$LANGUAGE" <<'PY'
+import json
+import sys
+
+path, target = sys.argv[1:]
+try:
+    with open(path, encoding="utf-8") as source:
+        provenance = json.load(source)
+except (OSError, ValueError) as error:
+    sys.exit(f"{path}: {error}")
+language = provenance.get("language") if isinstance(provenance, dict) else None
+if language != target:
+    sys.exit(f"{path}: recorded language {language!r} does not match target {target!r}")
+PY
 [ "$(head -1 "$DIR/lemmas.tsv")" = "$(printf 'lemma\tpos\trank\tbook_rank\tflags\tsyllables')" ] \
   || { echo "lemmas.tsv: unexpected header" >&2; exit 2; }
 [ "$(head -1 "$DIR/forms.tsv")" = "$(printf 'form\tlemma\tshare\tpos\tsyllables')" ] \
@@ -54,6 +68,8 @@ OPTS="(format csv, delimiter E'\\t', header true, quote E'\\x01')"
 {
   echo "\\set ON_ERROR_STOP 1"
   echo "begin;"
+  # Serialise imports for this target before any staging or version checks.
+  echo "select pg_advisory_xact_lock(hashtextextended('okiri:lexicon:$LANGUAGE', 0)) as acquired \\gset"
   echo "delete from public.lexicon_stage_lemmas where language = '$LANGUAGE';"
   echo "delete from public.lexicon_stage_forms where language = '$LANGUAGE';"
   echo "create temp table lexicon_load_lemmas (lemma text, pos text, rank integer, book_rank integer, flags text, syllables smallint) on commit drop;"

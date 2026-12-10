@@ -99,13 +99,31 @@ nonisolated struct MasteryProof: Codable, Hashable, Sendable {
 
     /// Book one correct answer showing `kinds` on `dayKey`.
     mutating func record(_ kinds: Set<MasteryEvidenceKind>, dayKey: String) {
-        guard !dayKey.isEmpty else { return }
         for kind in kinds { append(dayKey, to: kind) }
+    }
+
+    /// The day a correct answer on `dayKey` at `now` is booked under (engine audit B9).
+    /// A day already in the ledger is itself. A NEW day counts only when it is at least
+    /// `Tuning.masteryProofMinSpacing` away from the last proof (`lastProofAt`);
+    /// closer than that it is the same sitting, booked on the nearest earlier day the
+    /// ledger holds (the nearest later one for a replayed older answer).
+    func sittingDay(for dayKey: String, at now: Date, lastProofAt: Date?) -> String {
+        let days = correctDays
+        guard !days.contains(dayKey), !days.isEmpty, let lastProofAt,
+              abs(now.timeIntervalSince(lastProofAt)) < Tuning.masteryProofMinSpacing else { return dayKey }
+        return days.filter { $0 < dayKey }.max() ?? days.min() ?? dayKey
+    }
+
+    /// Merge proof from another snapshot of the same concept.
+    mutating func formUnion(_ other: MasteryProof) {
+        for kind in MasteryEvidenceKind.allCases {
+            for day in other.days(kind) { append(day, to: kind) }
+        }
     }
 
     private mutating func append(_ day: String, to kind: MasteryEvidenceKind) {
         var list = days(kind)
-        guard !list.contains(day) else { return }
+        guard !day.isEmpty, !list.contains(day) else { return }
         list.append(day)
         list.sort()
         let keep = max(Tuning.masteryProofMinDays, Tuning.masteryProofDaysKept)
@@ -127,10 +145,13 @@ nonisolated enum MasteryRule {
     /// recognition on `Tuning.masteryProofMinDays` days.
     static func missingProof(_ proof: MasteryProof, category: GapCategory, productive: Bool = true) -> [MasteryRequirement] {
         var missing: [MasteryRequirement] = []
-        if !proof.has(.recognition) { missing.append(.recognition) }
+        // For a recognition-only concept any correct answer recognised it (engine audit
+        // E3): a record whose second day was a typed answer keeps its proof.
+        if !(productive ? proof.has(.recognition) : !proof.isEmpty) { missing.append(.recognition) }
         if productive && !proof.has(.recall) { missing.append(.recall) }
         if productive && Tuning.masteryRequiresProductiveUse(category) && !proof.has(.productive) { missing.append(.productive) }
-        if proof.correctDays.count < max(1, Tuning.masteryProofMinDays) { missing.append(.anotherDay) }
+        let qualifyingDays = proof.correctDays
+        if qualifyingDays.count < max(1, Tuning.masteryProofMinDays) { missing.append(.anotherDay) }
         return missing
     }
 

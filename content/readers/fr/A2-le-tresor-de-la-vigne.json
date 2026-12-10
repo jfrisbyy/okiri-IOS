@@ -1,0 +1,89 @@
+{
+  "id": "fr:A2:le-tresor-de-la-vigne",
+  "language": "fr",
+  "level": "A2",
+  "title": "Les fils cherchent partout",
+  "source": {
+    "work": "The Farmer and His Sons",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Farmer%20and%20His%20Sons.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rights_url": "https://www.gutenberg.org/ebooks/18732"
+  },
+  "paragraphs": [
+    "Avant sa mort, un père réunit ses fils autour de son lit. Il leur parle de la vigne qu’il a soignée pendant tant d’années. Il baisse la voix : « Il y a là-bas un trésor. Je voudrais que vous le trouviez. » Les fils se regardent. Aucun d’eux ne se rappelle avoir vu une pièce d’or dans les rangs de vigne. Ils voudraient demander où il faut chercher. Leur père ferme les yeux, fatigué.",
+    "Après sa mort, les fils se rendent à la vigne. Chacun choisit un rang et commence à creuser. Là où l’un vient de passer, son frère regarde encore une fois. Ils cassent la terre dure et retirent les pierres. Au bout de plusieurs jours, ils ont travaillé partout. Ils rentrent les mains vides, sans avoir trouvé le moindre morceau d’or.",
+    "Ils sont déçus, mais la vigne, elle, a changé. La terre est bien retournée. Les semaines passent et de lourdes grappes apparaissent. À la fin de l’été, il faut plus de paniers que d’habitude pour emporter tout le raisin. Les frères regardent les rangs où ils ont tant cherché. Le trésor de leur père n’était pas une chose qu’on trouve une fois et qu’on emporte dans sa poche. Ce trésor, c’est le raisin qu’ils ont récolté grâce à leur travail."
+  ],
+  "glossary": [
+    {
+      "term": "vigne",
+      "meaning_en": "vineyard"
+    },
+    {
+      "term": "trésor",
+      "meaning_en": "treasure"
+    },
+    {
+      "term": "rangs",
+      "meaning_en": "rows"
+    },
+    {
+      "term": "creuser",
+      "meaning_en": "dig"
+    },
+    {
+      "term": "grappes",
+      "meaning_en": "bunches of grapes"
+    },
+    {
+      "term": "raisin",
+      "meaning_en": "grapes"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Où le père dit-il aux fils de chercher ?",
+      "options": [
+        "Sous son lit.",
+        "Au fond du puits.",
+        "Dans la maison d’un voisin.",
+        "Dans sa vigne."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Que font les frères pendant leur recherche ?",
+      "options": [
+        "Ils retournent la terre de chaque rang.",
+        "Ils coupent toutes les branches.",
+        "Ils vendent leurs paniers.",
+        "Ils construisent un mur autour des arbres."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Après leur première recherche, qu’ont-ils trouvé ?",
+      "options": [
+        "Un morceau d’or.",
+        "Rien.",
+        "Un sac de pièces.",
+        "Quelques bijoux."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Pourquoi faut-il plus de paniers à la fin de l’été ?",
+      "options": [
+        "Les frères ont perdu les anciens paniers.",
+        "Les pierres doivent être transportées ailleurs.",
+        "La récolte de raisin est plus grande.",
+        "Les frères décident de déménager."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "As-tu déjà obtenu un bon résultat en cherchant autre chose ?"
+}

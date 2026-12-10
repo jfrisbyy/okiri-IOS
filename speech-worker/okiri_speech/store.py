@@ -103,8 +103,10 @@ create table if not exists jobs (
   result      text,
   error       text,
   created_at  real not null,
-  updated_at  real not null
+  updated_at  real not null,
+  delivered_at real           -- set when the finished result was handed to the caller (then result is null)
 );
+create index if not exists jobs_created on jobs (created_at);
 """
 
 
@@ -132,6 +134,10 @@ class Store:
         self._db.execute("pragma foreign_keys = on")
         self._db.execute("pragma journal_mode = wal")
         self._db.executescript(SCHEMA)
+        # Additive upgrade of a database made before delivered_at existed.
+        cols = {r[1] for r in self._db.execute("pragma table_info(jobs)")}
+        if "delivered_at" not in cols:
+            self._db.execute("alter table jobs add column delivered_at real")
 
     @classmethod
     def from_config(cls, cfg) -> "Store":
@@ -331,10 +337,57 @@ class Store:
                    "values (?,?,?,?,?,?,?)", (jid, kind, "queued", lang, json.dumps(inp), now, now))
         return jid
 
+    def put_caption_upload(self, jid: str, lang: str, inp: dict, request_digest: str) -> tuple[bool, str]:
+        """Claim one caption job across worker processes sharing this database."""
+        now = time.time()
+        cursor = self._exec(
+            "insert into jobs (id, kind, status, lang, input, created_at, updated_at) "
+            "values (?, 'caption', 'queued', ?, ?, ?, ?) on conflict(id) do nothing",
+            (jid, lang, json.dumps({**inp, "request_digest": request_digest}), now, now),
+        )
+        if cursor.rowcount:
+            return True, "queued"
+        existing = self._exec("select kind, status, input from jobs where id = ?", (jid,)).fetchone()
+        if (existing is None or existing["kind"] != "caption"
+                or json.loads(existing["input"]).get("request_digest") != request_digest):
+            raise StoreError("idempotency key already has another caption request")
+        return False, existing["status"]
+
+    def start_job(self, jid: str) -> bool:
+        return self._exec("update jobs set status = 'running', updated_at = ? where id = ? and status = 'queued'",
+                          (time.time(), jid)).rowcount == 1
+
     def update_job(self, jid: str, status: str, result: dict | None = None, error: str | None = None) -> None:
         self._exec("update jobs set status = ?, result = coalesce(?, result), error = ?, updated_at = ? "
                    "where id = ?", (status, json.dumps(result, ensure_ascii=False) if result is not None else None,
                                     error, time.time(), jid))
+
+    def deliver_job(self, jid: str) -> Optional[dict]:
+        """The job for its caller; a finished job's result is handed over ONCE.
+
+        Privacy promise: a transcript is kept only until it is delivered. When the
+        job is done or failed, the returned copy carries the result and the row's
+        result and input (audio URL, file name; only the retry fingerprint stays) are nulled in the same step, with
+        delivered_at set. A later read sees the status with result None and
+        delivered True. A clip kept with consent is untouched (it lives in clips
+        and captions, not in jobs).
+        """
+        with self._lock:
+            job = self.get_job(jid)
+            if job and job["status"] in ("done", "failed") and job["delivered_at"] is None:
+                # Only the upload retry fingerprint survives (a hash, no audio, URL or name), so a retried
+                # upload with the same Idempotency-Key still matches its job until the row is pruned.
+                kept = {k: v for k, v in job["input"].items() if k == "request_digest"}
+                self._exec("update jobs set result = null, input = ?, delivered_at = ? where id = ?",
+                           (json.dumps(kept), time.time(), jid))
+        if job:
+            job["delivered"] = job["delivered_at"] is not None or job["status"] in ("done", "failed")
+        return job
+
+    def prune_jobs(self, max_age_s: float, now: float | None = None) -> int:
+        """Delete every job row created more than max_age_s ago, whatever its state. Returns the count."""
+        cutoff = (time.time() if now is None else now) - max_age_s
+        return self._exec("delete from jobs where created_at < ?", (cutoff,)).rowcount
 
     def get_job(self, jid: str) -> Optional[dict]:
         r = self._exec("select * from jobs where id = ?", (jid,)).fetchone()

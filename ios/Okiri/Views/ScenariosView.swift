@@ -139,6 +139,7 @@ struct ScenariosView: View {
     private var searchView: some View {
         VStack(alignment: .leading, spacing: 22) {
             if !serviceAvailable { unavailableCard }
+            else if store.guestAccess().asksToSignIn, failure == nil { GuestSignInCard(feature: .scenes) }
 
             HStack(spacing: 10) {
                 HStack(spacing: 10) {
@@ -190,7 +191,9 @@ struct ScenariosView: View {
                 }
             }
 
-            if let failure {
+            if failure == .noKey, store.guestAccess().asksToSignIn {
+                GuestSignInCard(feature: .scenes)
+            } else if let failure {
                 VStack(spacing: 10) {
                     Text(failure.title).font(.system(.subheadline, weight: .bold)).foregroundStyle(Theme.text)
                     Text(failure.message).font(.system(.subheadline)).foregroundStyle(Theme.textSecondary).multilineTextAlignment(.center)
@@ -626,7 +629,8 @@ struct ScenariosView: View {
                 }
             case .unavailable(let failure):
                 translateResult = nil
-                translateNotice = failure.message
+                translateNotice = failure == .notConfigured && store.guestAccess().asksToSignIn
+                    ? GuestAccessCopy.hint(.translation) : failure.message
             }
         }
     }

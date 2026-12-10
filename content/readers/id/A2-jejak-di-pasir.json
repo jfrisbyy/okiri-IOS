@@ -1,0 +1,90 @@
+{
+  "id": "id:A2:jejak-di-pasir",
+  "language": "id",
+  "level": "A2",
+  "title": "Jejak kaki di pasir",
+  "source": {
+    "work": "Der Zwerghirsch und das Krokodil (episode 16)",
+    "author": "Traditional tale; collected or retold by Paul Hambruch",
+    "edition": "Malaiische Märchen aus Madagaskar und Insulinde, 1922 · printed p. 58",
+    "year": 1922,
+    "url": "https://archive.org/details/malaiischemarchen/page/n89/mode/1up",
+    "rights": "The Archive metadata marks this edition “http://creativecommons.org/publicdomain/mark/1.0/”. The Indiana University digitization identifies the 1922 edition and its compiler Paul Hambruch (1882–1933). The adaptation is original Indonesian prose. The rights determination covers the period text in the United States.",
+    "rights_url": "https://archive.org/metadata/malaiischemarchen"
+  },
+  "paragraphs": [
+    "Kancil melihat sebatang pohon di seberang sungai. Ada buah yang ingin sekali ia makan. Ia hampir masuk ke dalam air ketika melihat kepala Buaya. Kalau ia berenang, tentu Buaya akan menangkapnya sebelum ia sampai ke pohon itu. Dari tepi sungai ia berseru, “Tujuh hari lagi keluargaku akan datang. Bawa juga semua temanmu. Kita akan lihat siapa yang lebih kuat!”",
+    "Seminggu kemudian Kancil datang pagi sekali. Ia berlari ke sana kemari di atas pasir. Ketika Buaya dan teman-temannya tiba, ada banyak sekali jejak kaki. “Kalian terlambat,” kata Kancil. “Teman-temanku sudah lelah menunggu. Lihat sendiri pasir ini kalau kalian tidak percaya.” Buaya memandang ke kiri dan ke kanan. Memang ada banyak jejak, tetapi ia tidak melihat siapa yang membuatnya.",
+    "“Sekarang aku harus tahu berapa banyak temanmu,” sambung Kancil. “Berbarislah dari sini sampai ke seberang.” Para buaya mengambil tempat di air. Kancil melompat ke punggung yang pertama. “Satu!” Lalu ia pindah ke punggung berikutnya dan terus menghitung keras-keras. Dari punggung terakhir ia langsung melompat ke darat.",
+    "Buaya masih menunggu hasil hitungan ketika Kancil berdiri di bawah pohon. Baru saat itu Buaya mengerti mengapa Kancil memintanya datang bersama begitu banyak teman. Kancil tidak pernah ingin berkelahi. Yang ia perlukan sejak awal hanyalah jalan untuk mengambil buah di seberang sungai."
+  ],
+  "glossary": [
+    {
+      "term": "kancil",
+      "meaning_en": "mouse-deer"
+    },
+    {
+      "term": "buaya",
+      "meaning_en": "crocodile"
+    },
+    {
+      "term": "jejak",
+      "meaning_en": "track left by a foot"
+    },
+    {
+      "term": "seberang",
+      "meaning_en": "the opposite bank"
+    },
+    {
+      "term": "punggung",
+      "meaning_en": "back"
+    },
+    {
+      "term": "berbarislah",
+      "meaning_en": "line up (a command)"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa yang mula-mula menarik perhatian Kancil?",
+      "options": [
+        "Pasir di bawah pohon",
+        "Jejak keluarga Buaya",
+        "Temannya yang sedang berenang",
+        "Buah di seberang sungai"
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Siapa yang membuat banyak jejak di pasir?",
+      "options": [
+        "Kancil sendiri",
+        "Seluruh keluarga Kancil",
+        "Buaya yang datang pagi",
+        "Teman-teman Buaya"
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Mengapa Kancil minta para buaya berbaris?",
+      "options": [
+        "Supaya ia dapat melihat siapa yang paling tua",
+        "Supaya ia dapat lewat di atas punggung mereka",
+        "Supaya mereka bersiap mencari Kancil lain",
+        "Supaya mereka menjaga pohon dari hewan lain"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Kapan Buaya mengerti tujuan Kancil?",
+      "options": [
+        "Saat melihat buah pertama kali",
+        "Sebelum keluarganya tiba",
+        "Setelah Kancil sampai di darat",
+        "Ketika Kancil mulai membuat jejak"
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Kalau kamu menjadi Buaya, apa yang bisa kamu tanyakan sebelum mengikuti permintaan Kancil?"
+}

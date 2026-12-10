@@ -36,6 +36,8 @@ nonisolated enum ReadRegion: String, CaseIterable, Identifiable {
     // `tunisia` files "Histoire de Carthage" where Carthage stood, not under
     // France and the Europe filter (read-10-9).
     case france, senegal, morocco, tunisia, quebec, haiti, martinique, ivoryCoast, belgium, switzerland
+    /// Codex integration (C8): the Indonesian graded readers.
+    case indonesia
     var id: String { rawValue }
     var label: String {
         switch self {
@@ -49,6 +51,7 @@ nonisolated enum ReadRegion: String, CaseIterable, Identifiable {
         case .ivoryCoast: return "Ivory Coast"
         case .belgium: return "Belgium"
         case .switzerland: return "Switzerland"
+        case .indonesia: return "Indonesia"
         }
     }
     var flag: String {
@@ -62,6 +65,7 @@ nonisolated enum ReadRegion: String, CaseIterable, Identifiable {
         case .martinique, .ivoryCoast: return "🌍"
         case .belgium: return "🇧🇪"
         case .switzerland: return "🇨🇭"
+        case .indonesia: return "🇮🇩"
         }
     }
     var group: ReadRegionGroup {
@@ -70,12 +74,13 @@ nonisolated enum ReadRegion: String, CaseIterable, Identifiable {
         case .senegal, .morocco, .tunisia, .ivoryCoast: return .africa
         case .haiti, .martinique: return .caribbean
         case .quebec: return .canada
+        case .indonesia: return .asia
         }
     }
 }
 
 nonisolated enum ReadRegionGroup: String, CaseIterable, Identifiable {
-    case all, europe, africa, caribbean, canada
+    case all, europe, africa, caribbean, canada, asia
     var id: String { rawValue }
     var label: String { self == .all ? "All" : rawValue.capitalized }
     var emoji: String {
@@ -85,6 +90,7 @@ nonisolated enum ReadRegionGroup: String, CaseIterable, Identifiable {
         case .africa: return "🌍"
         case .caribbean: return "🏝️"
         case .canada: return "🇨🇦"
+        case .asia: return "🌏"
         }
     }
 
@@ -165,7 +171,52 @@ nonisolated struct ReadingPiece: Identifiable, Hashable {
     let minutes: Int
     let level: CEFRLevel
     let body: String
+    /// The language the piece is written in. The curated shelf is French.
+    var languageCode: String = "fr"
+    /// Codex integration (C8): a graded reader's source credit, printed in the reader's footer.
+    var sourceCredit: String? = nil
+    /// The source edition, linked under the credit.
+    var sourceURL: String? = nil
+    var sourceName: String? = nil
     var tint: Color { difficulty.color }
+    /// True for a graded reader (an Okiri retelling with a source), false for a curated piece.
+    var isGradedReader: Bool { sourceCredit != nil }
+}
+
+// MARK: - Codex integration: graded readers on the shelf (C8)
+
+nonisolated extension ReadingPiece {
+    /// A bundled graded reader as a library piece. Nil for a language the shelf has no
+    /// region for, so an unplanned language never appears under another country's flag.
+    init?(_ reader: GradedReader) {
+        guard let region = ReadingLibrary.gradedReaderRegions[reader.language] else { return nil }
+        let difficulty: ReadDifficulty
+        switch reader.level {
+        case .A1: difficulty = .beginner
+        case .A2: difficulty = .easy
+        case .B1: difficulty = .medium
+        default: return nil
+        }
+        self.init(id: reader.id, title: reader.title, subtitle: reader.subtitle, category: .story, region: region,
+                  difficulty: difficulty, minutes: reader.minutes, level: reader.level, body: reader.body,
+                  languageCode: reader.language, sourceCredit: reader.sourceCredit, sourceURL: reader.source.url,
+                  sourceName: reader.sourceHost)
+    }
+}
+
+nonisolated extension ReadingLibrary {
+    /// Where each graded-reader language is shelved.
+    static let gradedReaderRegions: [String: ReadRegion] = ["fr": .france, "id": .indonesia]
+
+    /// The bundled graded readers of every language, as library pieces.
+    static let gradedPieces: [ReadingPiece] = GradedReaderLibrary.bundled.compactMap { ReadingPiece($0) }
+
+    /// The library of one target language: its curated pieces, then its graded readers.
+    /// The language gate of the Read section: nothing of another language is ever returned,
+    /// and callers pass the learner's active language, which admission already cleared.
+    static func pieces(for languageCode: String, graded: [ReadingPiece] = gradedPieces) -> [ReadingPiece] {
+        pieces.filter { $0.languageCode == languageCode } + graded.filter { $0.languageCode == languageCode }
+    }
 }
 
 // MARK: - Level-aware shelf (E20 / D5)

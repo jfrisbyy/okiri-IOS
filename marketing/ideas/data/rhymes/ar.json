@@ -1,0 +1,482 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "ar",
+ "items": [
+  {
+   "id": "a-day-of-victory",
+   "kind": "proverb",
+   "title": "يوم النصر ما فيه تعب",
+   "title_en": "A day of victory",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n289.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 278, numbered saying 768. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/a-day-of-victory.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-drinking-well",
+   "kind": "proverb",
+   "title": "بير تشرب منه لا ترمي فيه حجر",
+   "title_en": "A drinking well",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n59.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 48, numbered saying 151. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/a-drinking-well.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-handspan-of-water",
+   "kind": "proverb",
+   "title": "يعوّم في شبر ماء",
+   "title_en": "A handspan of water",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n276.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 265, numbered saying 746. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language",
+    "use a picture for the metaphor; no water activity"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/a-handspan-of-water.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "a-knock-and-an-answer",
+   "kind": "proverb",
+   "title": "مَن دق الباب سمع الجواب",
+   "title_en": "A knock and an answer",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n224.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, numbered saying 604. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/a-knock-and-an-answer.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "basket-and-grapes",
+   "kind": "proverb",
+   "title": "ردّوا لنا مقطفنا ما نريد عنب",
+   "title_en": "Basket and grapes",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n106.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 95, numbered saying 299. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/basket-and-grapes.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bread-and-jug",
+   "kind": "proverb",
+   "title": "خبزه مخبوز و ماءه في الكوز",
+   "title_en": "Bread and jug",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n91.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 80, numbered saying 253. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/bread-and-jug.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "craftsmans-work",
+   "kind": "proverb",
+   "title": "ذا شغل المعلّم لابنّه",
+   "title_en": "Craftsmans work",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n101.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 90, numbered saying 281. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/craftsmans-work.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "knowing-and-telling",
+   "kind": "proverb",
+   "title": "ما كل ما يُعلم يُقال",
+   "title_en": "Knowing and telling",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n224.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 213, numbered saying 605. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language",
+    "use a neutral example; never use to discourage telling a trusted adult"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/knowing-and-telling.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "mustard-seed",
+   "kind": "proverb",
+   "title": "لا يسقط من كفّه الخردلة",
+   "title_en": "Mustard seed",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n222.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 211, numbered saying 596. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/mustard-seed.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "patience-with-a-loved-one",
+   "kind": "proverb",
+   "title": "الصبر علي الحبيب و لا فقده",
+   "title_en": "Patience with a loved one",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n48.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 37, numbered saying 120. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language",
+    "theme of loss; offer a different piece if needed"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/patience-with-a-loved-one.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "roasting-coffee",
+   "kind": "proverb",
+   "title": "بس تحمّصها لا تحرقها",
+   "title_en": "Roasting coffee",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n59.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 48, numbered saying 152. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language",
+    "coffee roasting is figurative; no heat or cooking activity"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/roasting-coffee.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "sun-and-the-bleachers",
+   "kind": "proverb",
+   "title": "اين تروح الشمس من القصارين",
+   "title_en": "Sun and the bleachers",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n52.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 41, numbered saying 130. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language",
+    "the historical occupation used sunlight to bleach cloth"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/sun-and-the-bleachers.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-empty-board",
+   "kind": "proverb",
+   "title": "بيع و شرا و ما في الطبلة شيء",
+   "title_en": "The empty board",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n59.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 48, numbered saying 153. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language",
+    "طبلة denotes a seller’s round display board here"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/the-empty-board.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-uncovered-sun",
+   "kind": "proverb",
+   "title": "عين الشمس لم تتغطّي",
+   "title_en": "The uncovered sun",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n158.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 147, numbered saying 439. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language",
+    "only the self-contained saying is included; its historical context is a poem about wine"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/the-uncovered-sun.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "wool-and-ewes",
+   "kind": "proverb",
+   "title": "هات اليوم صوف و خذ غدا نعاج",
+   "title_en": "Wool and ewes",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n258.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 247, numbered saying 697. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/wool-and-ewes.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "working-for-oil",
+   "kind": "proverb",
+   "title": "العمل بالزيت و لا القعاد في البيت",
+   "title_en": "Working for oil",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n31.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 20, numbered saying 61. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language",
+    "historical judgement about work; avoid judging rest or disability"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/working-for-oil.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "writing-on-a-cucumber-leaf",
+   "kind": "proverb",
+   "title": "مكتوب علي ورق الخيار مَن سهر الليل نام النهار",
+   "title_en": "Writing on a cucumber leaf",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n243.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 232, numbered saying 660. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/writing-on-a-cucumber-leaf.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "yesterday-and-sunlight",
+   "kind": "proverb",
+   "title": "مَن يقدر علي ردّ امس و تطيين عين الشمس",
+   "title_en": "Yesterday and sunlight",
+   "author": "Traditional; collected by John Lewis Burckhardt (1784–1817)",
+   "source": {
+    "url": "https://archive.org/download/arabicproverbsor00burc_0/page/n250.jpg",
+    "edition": "John Lewis Burckhardt, Arabic Proverbs, or The Manners and Customs of the Modern Egyptians, second edition, London: Bernard Quaritch, 1875. Princeton Theological Seminary Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 239, numbered saying 678. Egyptian dialect saying as printed. The following commentary and period English translation are excluded"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Egyptian Arabic as dialect media",
+    "not a Modern Standard Arabic exemplar",
+    "period spelling and figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ar/yesterday-and-sunlight.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

@@ -1,13 +1,14 @@
 // The user-data registry check (AS-1a; docs/app-store-submission-kit.md §5.3): every table column that can
-// identify a learner must be covered by `delete_user_data` (migration 0021). This scans EVERY migration (and the
+// identify a learner must have a deletion or retention path. This scans EVERY migration (and the
 // speech worker's schema) on each run, so a table another package adds later fails here until it is covered:
-//   • a uuid `user_id` column is covered by the function's sweep (any table in public or speech);
+//   • a uuid `user_id` column in public or speech is covered by the main account sweep;
 //   • any other learner column (a foreign key to auth.users not named user_id, an install id, a `subject`,
 //     an owner/account/device reference, an email) must be in the explicit list, which must equal the
 //     `explicit` list in `user_data_coverage()` (the same rule, checked live by the pg-check).
+//   • separately authorized school columns belong to the school registry below.
 // The live check (backend/tools/pg-check/account_deletion_check.sql) runs the function on a seeded database.
 
-import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
+import { deepStrictEqual as assertEquals, ok as assert } from "node:assert/strict";
 
 const MIGRATIONS = new URL("../../../migrations/", import.meta.url);
 const SPEECH_SQL = new URL("../../../../speech-worker/sql/", import.meta.url);
@@ -28,7 +29,33 @@ const EXPLICIT = [
   "public.store_subscriptions.user_id",
 ];
 
-const LEARNER_NAME = /^(user_id|install_id|subject|owner|owner_id|account_id|learner_id|created_by|device_id|device_token|email)$|user_id$|install_id$|learner_id$/;
+const SCHOOL_SCOPE = {
+  "school.org_memberships.actor_id": "authorization; revoke with organization membership or remove with login",
+  "school.enrollment_receipts.actor_id": "redemption receipt; remove with login",
+  "school.class_memberships.actor_id": "authorization; revoke with class membership or remove with login",
+  "school.support_class_grants.actor_id": "authorization; revoke with support grant or remove with login",
+  "school.data_access_log.actor_id": "school audit; retain under the school's DPA and legal holds",
+  "school.data_access_log.subject_id": "school audit; retain under the school's DPA and legal holds",
+};
+
+// School-owned records stay scoped to their DPA and legal holds, and have a cleanup path.
+const SCHOOL_RECORDS = new Set([
+  // Education-record audit identities follow the term and hold cleanup in 0062.
+  "school.social_audit.actor_id",
+]);
+
+// OPEN DELETION GAPS (audit codex-school-0912, "account deletion coverage"; roadmap §10.3, item SCH-1).
+// These learner columns have NO deletion or retention path yet: when a student's account is deleted, the
+// rows stay. They pass here only while the school stack is dark (migrations 0048–0068 are not deployed).
+// Never add to this list. SCH-1 sweeps or cascades each column and empties it BEFORE any school migration
+// is deployed; the pin test at the end of this file fails if the list grows. `classroom_focus_plans.target_id`
+// and the gradebook snapshots are part of the same gap (a `target_id` may name a student).
+const SCHOOL_DELETION_GAPS = new Set([
+  "public.classroom_activity_ledger.student_id",
+  "public.classroom_assignments.target_id",
+]);
+
+const LEARNER_NAME = /^(user_id|install_id|subject|owner|owner_id|account_id|learner_id|created_by|device_id|device_token|email|actor_id|subject_id|child_ref)$|user_id$|install_id$|learner_id$/;
 
 interface Column {
   file: string;
@@ -36,6 +63,8 @@ interface Column {
   column: string;
   type: string;
   authFk: boolean;
+  authDeleteCascade?: boolean;
+  authDeleteSetNull?: boolean;
 }
 
 function sqlFiles(dir: URL): { name: string; text: string }[] {
@@ -102,7 +131,9 @@ export function learnerColumns(file: string, sql: string): Column[] {
         continue;
       }
       const [name, type = ""] = def.split(" ");
-      cols.push({ file, table, column: name.replace(/"/g, "").toLowerCase(), type: type.toLowerCase(), authFk: /references auth\.users/i.test(def) });
+      cols.push({ file, table, column: name.replace(/"/g, "").toLowerCase(), type: type.toLowerCase(), authFk: /references auth\.users/i.test(def),
+        authDeleteCascade: /references auth\.users\s*\([^)]*\) on delete cascade\b/i.test(def),
+        authDeleteSetNull: /references auth\.users\s*\([^)]*\) on delete set null\b/i.test(def) });
     }
   }
   const alter = /alter\s+table\s+(?:if\s+exists\s+)?(?:only\s+)?([a-z_][a-z0-9_]*\.)?([a-z_][a-z0-9_]*)\s+add\s+column\s+(?:if\s+not\s+exists\s+)?([a-z_][a-z0-9_]*)\s+([a-z0-9_]+)([^;,]*)/gi;
@@ -110,12 +141,56 @@ export function learnerColumns(file: string, sql: string): Column[] {
     const table = `${(m[1] ?? "public.").toLowerCase()}${m[2].toLowerCase()}`;
     cols.push({ file, table, column: m[3].toLowerCase(), type: m[4].toLowerCase(), authFk: /references auth\.users/i.test(m[5]) });
   }
-  return cols.filter((c) => c.authFk || LEARNER_NAME.test(c.column));
+  return cols.filter((c) => {
+    const name = `${c.table}.${c.column}`;
+    return c.authFk || LEARNER_NAME.test(c.column) || SCHOOL_RECORDS.has(name) || SCHOOL_DELETION_GAPS.has(name);
+  });
 }
 
+// Account deletion drops these school links through the declared auth foreign keys.
+const SCHOOL_DISCUSSION_CASCADES = new Set([
+  "school.discussion_posts.author_id",
+  "school.discussion_identities.actor_id",
+  "school.social_parent_links.parent_id",
+  "school.social_ballots.learner_id",
+  "school.discussion_reactions.author_id",
+  "school.discussion_reports.reporter_id",
+  "school.discussion_blocks.blocker_id",
+  "school.discussion_blocks.blocked_id",
+  "school.class_export_extra_grants.account_id",
+]);
+
+const LIVE_CLASS_ACCOUNT_CASCADES = new Set([
+  "school.live_class_answers.student_id",
+  "school.live_class_scores.student_id",
+]);
+
 function covered(c: Column): boolean {
+  const schoolColumn = `${c.table}.${c.column}`;
+  if (SCHOOL_DISCUSSION_CASCADES.has(schoolColumn) || LIVE_CLASS_ACCOUNT_CASCADES.has(schoolColumn)) {
+    return c.authDeleteCascade === true;
+  }
+  if (schoolColumn === "school.discussion_moderation_audit.actor_id") return c.authDeleteSetNull === true;
+  // The school cleanup worker needs the origin until it removes private objects and the reservation.
+  if (schoolColumn === "school.class_media_reservations.account_id") return c.type === "uuid";
+  // Expiry removes the artifacts before account-deleted export tombstones can be purged.
+  if (schoolColumn === "school.class_export_jobs.account_id") return c.type === "uuid";
+
+  if (Object.hasOwn(SCHOOL_SCOPE, schoolColumn) || SCHOOL_RECORDS.has(schoolColumn)) return true;
+  if (SCHOOL_DELETION_GAPS.has(schoolColumn)) return true; // Tolerated while the school stack is dark; see the list.
+  if (schoolColumn === "school.class_export_audit.actor_id") return c.type === "uuid"; // 0052 purge_class_export_audit.
+  // 0044: Kids rows hang off the parent's family. families.user_id cascades from auth.users and delete_user_data's
+  // guarded Kids block deletes the family; consent_records cascade from the family (family_id on delete cascade).
+  if (schoolColumn === "kids.families.user_id") return c.authDeleteCascade === true;
+  if (schoolColumn === "kids.consent_records.user_id") return c.type === "uuid";
+  // 0080: an HQ owner-admin's audit row keeps the bare uuid (no FK) after their account goes; never a learner.
+  if (schoolColumn === "public.hq_audit_log.actor_id") return c.type === "uuid" && !c.authFk;
+  if (schoolColumn === "public.classroom_assignments.subject_id") return c.type === "text"; // Content item or concept.
   if (EXPLICIT.includes(`${c.table}.${c.column}`)) return true;
-  return c.column === "user_id" && c.type === "uuid";
+  if (c.table === "school.classroom_join_codes" && (c.column === "issuer_id" || c.column === "learner_id")) {
+    return c.authDeleteCascade === true;
+  }
+  return /^(public|speech)\./.test(c.table) && c.column === "user_id" && c.type === "uuid";
 }
 
 const files = [...sqlFiles(MIGRATIONS), ...sqlFiles(SPEECH_SQL).map((f) => ({ ...f, name: `speech-worker/${f.name}` }))];
@@ -130,7 +205,7 @@ Deno.test("registry: the scan sees the known learner tables", () => {
   }
 });
 
-Deno.test("registry: every learner column in every migration is covered by delete_user_data", () => {
+Deno.test("registry: every learner column in every migration has a scoped disposition", () => {
   const uncovered = files.flatMap((f) => learnerColumns(f.name, f.text)).filter((c) => !covered(c));
   assertEquals(
     uncovered.map((c) => `${c.file}: ${c.table}.${c.column} (${c.type}${c.authFk ? ", references auth.users" : ""})`),
@@ -191,4 +266,35 @@ Deno.test("registry: the parser catches a learner column that is not named user_
     create table public.ok (user_id uuid not null, x text, check (x <> ''));`;
   const cols = learnerColumns("x.sql", sql).filter((c) => !covered(c)).map((c) => `${c.table}.${c.column}`);
   assertEquals(cols, ["public.push_tokens.learner", "public.push_tokens.device_token", "public.extra.owner_id"]);
+});
+
+
+Deno.test("registry: private classroom join codes cascade on staff or learner deletion", () => {
+  const migration = files.find((file) => file.name === "0056_classroom_join_codes.sql");
+  assert(migration);
+  const parties = learnerColumns(migration.name, migration.text).filter((column) =>
+    column.table === "school.classroom_join_codes" && ["issuer_id", "learner_id"].includes(column.column)
+  );
+  assertEquals(parties.map((column) => column.column).sort(), ["issuer_id", "learner_id"]);
+  assert(parties.every((column) => column.authFk && column.authDeleteCascade && covered(column)));
+});
+
+Deno.test("registry: the main account sweep does not cover learner keys in independent stores", () => {
+  const sql = `create table school.data_access_log (actor_id uuid not null, subject_id uuid not null);
+    create table school.pending_work (user_id uuid not null);
+    create table kids.profiles (child_ref uuid not null);`;
+  const cols = learnerColumns("scope.sql", sql);
+  assertEquals(cols.filter(covered).map((c) => `${c.table}.${c.column}`), [
+    "school.data_access_log.actor_id", "school.data_access_log.subject_id",
+  ]);
+  assertEquals(cols.filter((c) => !covered(c)).map((c) => `${c.table}.${c.column}`), [
+    "school.pending_work.user_id", "kids.profiles.child_ref",
+  ]);
+});
+
+Deno.test("registry: the open school deletion gaps are pinned and may only shrink (SCH-1, before any school deploy)", () => {
+  const allowed = ["public.classroom_activity_ledger.student_id", "public.classroom_assignments.target_id"];
+  assert([...SCHOOL_DELETION_GAPS].every((column) => allowed.includes(column)), "no new deletion gap may be exempted");
+  assert([...SCHOOL_DELETION_GAPS].every((column) => !SCHOOL_RECORDS.has(column) && !Object.hasOwn(SCHOOL_SCOPE, column)),
+    "a gap is not a retention scope");
 });

@@ -1,0 +1,151 @@
+{
+ "case": "ml-c-est-il-y-a",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [
+   {
+    "question": "q2",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [
+    {
+     "question": "q2",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "80da2042-48c2-47e3-8c2f-76cc6f9f6ab7",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "c-est-il-y-a",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "C'est and il y a",
+  "intro": {
+   "rule": "Use c'est to point out or identify someone or something: 'it is', 'this is'. Use il y a to say that something exists or is present: 'there is', 'there are'. Il y a never changes for the plural.",
+   "example": "Il y a un parc près d'ici.",
+   "exampleMeaning": "There is a park near here.",
+   "commonMistake": "Using c'est for 'there is', as in 'C'est un chat dans le jardin'."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which sentence means 'There are two bakeries in my street'?",
+    "statement": null,
+    "options": [
+     "C'est deux boulangeries dans ma rue.",
+     "Il y a deux boulangeries dans ma rue.",
+     "Ils y a deux boulangeries dans ma rue."
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Il y a",
+    "meaning": "there is, there are",
+    "hint": null,
+    "explanation": "To say that things exist in a place, use il y a, which stays the same for plurals.",
+    "conceptId": "c-est-il-y-a",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Il y a un problème means 'There is a problem'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Il y a un problème",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Il y a introduces something that exists or is present.",
+    "conceptId": "c-est-il-y-a",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Mon voisin ? _____ un homme très gentil.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "C'est",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "C'est",
+    "meaning": "it is, he is",
+    "hint": "My neighbour? He is a very nice man.",
+    "explanation": "C'est identifies a person with un or une plus a noun.",
+    "conceptId": "c-est-il-y-a",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "There is a car here.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Il y a une voiture ici.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Il y a",
+    "meaning": "there is",
+    "hint": null,
+    "explanation": "Saying that something is present uses il y a.",
+    "conceptId": "c-est-il-y-a",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

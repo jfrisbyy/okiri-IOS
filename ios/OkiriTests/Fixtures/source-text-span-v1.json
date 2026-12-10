@@ -1,0 +1,26 @@
+{
+  "cue": {
+    "reference": {
+      "targetLanguage": "ko",
+      "itemId": "synthetic-item",
+      "cueId": "cue-1",
+      "textRevision": "synthetic-r1",
+      "sourceLanguage": "ko"
+    },
+    "text": "e\u0301\ud83d\ude00 \u1112\u1161\u11ab\uae00"
+  },
+  "span": {
+    "reference": {
+      "targetLanguage": "ko",
+      "itemId": "synthetic-item",
+      "cueId": "cue-1",
+      "textRevision": "synthetic-r1",
+      "sourceLanguage": "ko"
+    },
+    "offsetUnit": "utf16",
+    "start": 5,
+    "end": 9
+  },
+  "expectedText": "\u1112\u1161\u11ab\uae00",
+  "nonBoundaryOffsets": [1, 3, 6, 7]
+}

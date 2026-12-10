@@ -193,15 +193,23 @@ nonisolated struct FeedContextTilt: Hashable, Sendable {
         var tilt = FeedContextTilt()
         let bucket = memory.buckets[key.id] ?? FeedContextCounts()
         let shrink = max(0, Tuning.feedContextShrinkEvidence)
-        // Learning: answered share here vs overall.
-        func answerRate(_ c: FeedContextCounts, prior: Double, weight: Double) -> Double {
-            (c.learningAnswered + prior * weight) / (c.learningEvidence + weight)
-        }
-        let overallRate = answerRate(memory.overall, prior: 0.5, weight: 2)
-        let hereRate = answerRate(bucket, prior: overallRate, weight: shrink)
+        // Learning: answered share here vs overall. The bucket is shrunk toward the learner's
+        // OWN overall rate, read as it stands (one half with no evidence). It used to be
+        // compared with an overall rate smoothed toward one half, which made "here" differ
+        // from "overall" for a learner who has only ever used the feed in one context, where
+        // the two are the same cards: someone who answers nine learning cards in ten then
+        // got 5–10 % more of them everywhere, on no evidence about the moment (gate G2).
+        let evidence = memory.overall.learningEvidence
+        let overallRate = evidence > 0 ? memory.overall.learningAnswered / evidence : 0.5
+        let hereRate = (bucket.learningAnswered + overallRate * shrink) / max(1e-9, bucket.learningEvidence + shrink)
         let span = max(0, Tuning.feedContextLearningTiltMax)
         tilt.learningShare = min(1 + span, max(1 - span, 1 + 2 * (hereRate - overallRate)))
-        // Kinds: completion share here vs overall, per kind.
+        // Kinds: completion share here vs overall, per kind. (The overall rate here IS still
+        // smoothed toward one half, so with one context a kind the learner mostly finishes
+        // gets a small bonus and one they mostly leave a small penalty. That is a preference
+        // for a kind, not a fact about the moment. It is left as it was: removing it changed
+        // the mix of kinds in the simulation with no measured gain, and the preference
+        // belongs in the taste model before it is taken out of here.)
         for kind in FeedKind.allCases where kind.isContent {
             let k = kind.rawValue
             let overallDone = memory.overall.completed[k] ?? 0, overallSkip = memory.overall.skipped[k] ?? 0

@@ -151,7 +151,8 @@ nonisolated enum LessonLibraryCards {
                                  correctIndex: index, explanation: trimmed(q.explanation), claimedMeaning: nil)
         case .tf:
             guard let truth = q.correct, let statement = trimmed(q.statement) else { return nil }
-            return FeedMicroItem(gapId: id, kind: .trueFalse, prompt: q.prompt, statement: statement,
+            // The server may leave a true/false line empty (prompt v2): the app supplies its own.
+            return FeedMicroItem(gapId: id, kind: .trueFalse, prompt: trimmed(q.prompt) ?? "True or false?", statement: statement,
                                  options: ["True", "False"], correctIndex: truth ? 0 : 1,
                                  explanation: trimmed(q.explanation), claimedMeaning: trimmed(q.meaning))
         case .fillBlank, .translate:
@@ -350,13 +351,6 @@ nonisolated enum LessonLibraryRequests {
             return .article(originalId: String(parts[1]).lowercased())
         }
         return nil
-    }
-
-    /// A stable cache key for a need (its encoded form).
-    static func key(_ need: LibraryNeed) -> String {
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.sortedKeys]
-        return (try? encoder.encode(need)).flatMap { String(data: $0, encoding: .utf8) } ?? "\(need.type.rawValue)"
     }
 }
 

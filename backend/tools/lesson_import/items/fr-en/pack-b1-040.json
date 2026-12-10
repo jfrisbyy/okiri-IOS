@@ -1,0 +1,182 @@
+{
+ "case": "pack-b1-040",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [
+   {
+    "question": "q3",
+    "code": "other"
+   },
+   {
+    "question": null,
+    "code": "level"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [
+    {
+     "question": "q3",
+     "code": "other"
+    },
+    {
+     "question": null,
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "080b45a5-a92b-4bde-8be7-8f22d6496f0b",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "désoler",
+   "bonjour",
+   "moins",
+   "plaire",
+   "maman"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Hello, Mom and Sorry",
+  "intro": null,
+  "entries": [
+   {
+    "form": "désoler",
+    "meaning": "to sadden, to upset (je suis désolé = I am sorry)",
+    "example": "Ça me désole.",
+    "exampleMeaning": "That saddens me."
+   },
+   {
+    "form": "bonjour",
+    "meaning": "hello, good morning",
+    "example": "Bonjour, madame.",
+    "exampleMeaning": "Hello, madam."
+   },
+   {
+    "form": "moins",
+    "meaning": "less, minus",
+    "example": "Il fait moins froid aujourd'hui.",
+    "exampleMeaning": "It is less cold today."
+   },
+   {
+    "form": "plaire",
+    "meaning": "to please, to be liked",
+    "example": "Ce livre me plaît.",
+    "exampleMeaning": "I like this book."
+   },
+   {
+    "form": "maman",
+    "meaning": "mom, mum",
+    "example": "Maman est à la maison.",
+    "exampleMeaning": "Mom is at home."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"mom\"?",
+    "statement": null,
+    "options": [
+     "bonjour",
+     "moins",
+     "maman",
+     "plaire"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "maman",
+    "meaning": "mom",
+    "hint": null,
+    "explanation": "Maman is the everyday word for mom.",
+    "conceptId": null,
+    "targets": [
+     "maman"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Bonjour\" means \"less\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bonjour",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Bonjour means \"hello\"; \"moins\" is the word for \"less\".",
+    "conceptId": null,
+    "targets": [
+     "bonjour",
+     "moins"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "Hello, mom!",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Bonjour, maman !",
+    "accepted": [
+     "Salut, maman !"
+    ],
+    "closeEnough": [],
+    "form": "bonjour",
+    "meaning": "hello",
+    "hint": null,
+    "explanation": "Bonjour means \"hello\" and maman means \"mom\".",
+    "conceptId": null,
+    "targets": [
+     "bonjour",
+     "maman"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:201.202.203.204.205"
+ }
+}

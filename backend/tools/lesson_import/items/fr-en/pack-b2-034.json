@@ -1,0 +1,162 @@
+{
+ "case": "pack-b2-034",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "aecf03e4-dd3f-4b66-85d2-424c2ed08eb9",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "bout",
+   "spécial",
+   "présent",
+   "attaquer",
+   "simplement"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Simply Special",
+  "intro": null,
+  "entries": [
+   {
+    "form": "bout",
+    "meaning": "end, tip, bit",
+    "example": "Au bout de la rue, il y a un café.",
+    "exampleMeaning": "At the end of the street, there is a café."
+   },
+   {
+    "form": "spécial",
+    "meaning": "special",
+    "example": "Ce jour est spécial.",
+    "exampleMeaning": "This day is special."
+   },
+   {
+    "form": "présent",
+    "meaning": "present, here (in a place)",
+    "example": "Tout le monde est présent.",
+    "exampleMeaning": "Everyone is here."
+   },
+   {
+    "form": "attaquer",
+    "meaning": "to attack",
+    "example": "Le chien peut attaquer.",
+    "exampleMeaning": "The dog can attack."
+   },
+   {
+    "form": "simplement",
+    "meaning": "simply, just",
+    "example": "Je veux simplement dormir.",
+    "exampleMeaning": "I just want to sleep."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means “simply, just”?",
+    "statement": null,
+    "options": [
+     "simplement",
+     "spécial",
+     "présent"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "simplement",
+    "meaning": "simply, just",
+    "hint": null,
+    "explanation": "“Simplement” is an adverb meaning simply or just.",
+    "conceptId": null,
+    "targets": [
+     "simplement"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Bout » can mean “end” or “tip”.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bout",
+    "meaning": null,
+    "hint": null,
+    "explanation": "“Bout” is the end or tip of something, as in “au bout de la rue”.",
+    "conceptId": null,
+    "targets": [
+     "bout"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "It is simply special.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "C'est simplement spécial.",
+    "accepted": [
+     "Il est simplement spécial."
+    ],
+    "closeEnough": [],
+    "form": "simplement",
+    "meaning": "simply, just",
+    "hint": null,
+    "explanation": "“C'est” means “it is”, and “simplement” goes after the verb.",
+    "conceptId": null,
+    "targets": [
+     "simplement",
+     "spécial"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:672.673.674.675.676"
+ }
+}

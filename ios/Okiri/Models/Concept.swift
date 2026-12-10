@@ -76,6 +76,8 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
     /// Which kinds of correct answer landed on which days. Written only by
     /// `AppStore.recordConceptAnswer` from graded evidence; read by `MasteryRule`.
     var proof: MasteryProof = MasteryProof()
+    /// Last correct independent answer with a qualifying proof kind on this record.
+    var lastQualifyingEvidenceAt: Date? = nil
     /// When the rule first counted the concept mastered; nil until then. Kept if the
     /// skill later slips: it counts toward the level it earned (`AppStore.provenConceptIds`).
     var provenAt: Date? = nil
@@ -138,9 +140,119 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
     }
 
     /// The estimate stands at or above the rule's earn line (`Tuning.masteryEarnThreshold`)
-    /// on enough answered evidence (`Tuning.minObservations`).
+    /// on enough answered evidence (`Tuning.masteryEarnMinObservations`: more than the
+    /// engine's own belief asks for, because what is earned here is shown to the learner
+    /// and counts toward the level for good; engine audit B2).
     var meetsEarnLine: Bool {
-        mastery >= Tuning.masteryEarnThreshold && testedObservations >= Tuning.minObservations
+        mastery >= Tuning.masteryEarnThreshold && testedObservations >= Tuning.masteryEarnMinObservations
+    }
+
+    /// Apply one observation to this record's estimate, proof and check-in state.
+    /// The caller selects the authorized record and supplies the observation's original day.
+    ///
+    /// `guessRate` (engine audit B2): the chance of answering right WITHOUT knowing, so
+    /// the estimate tracks P(knows) rather than P(answers right). A correct answer on an
+    /// item that can be guessed counts for the share of it that knowledge explains,
+    /// `L / (L + (1 − L)·g)`, read at the earn line L (`Tuning.masteryEarnThreshold`),
+    /// and a miss, which is rarer than not knowing, counts `1 / (1 − g)`. With both, a
+    /// learner who truly knows the earn line's share of a concept settles exactly ON the
+    /// line whatever the format mix: the estimate is unbiased where the decision is made.
+    /// Nil reads the rate off the evidence: an answer that shows recognition only was
+    /// picked among options (`Tuning.masteryRecognitionGuessRate`); anything produced,
+    /// and untested evidence, has no guess floor. A caller that knows the option count
+    /// passes the exact rate.
+    mutating func applyMasteryAnswer(correct: Bool, weight: Double, isCheckIn: Bool,
+                                     untested: Bool, evidence: Set<MasteryEvidenceKind>,
+                                     at now: Date, dayKey: String, guessRate: Double? = nil) {
+        guard weight.isFinite, weight > 0 else { return }
+        let wasMastered = state == .mastered
+        let wasProvenMastered = isProvenMastered
+        let guess = untested ? 0 : Tuning.masteryGuessRate(guessRate, evidence: evidence)
+        let line = Tuning.masteryEarnThreshold
+        let lambda = Tuning.evidenceRecency
+        alpha = 1 + (alpha - 1) * lambda
+        beta = 1 + (beta - 1) * lambda
+        if correct {
+            alpha += weight * line / (line + (1 - line) * guess)
+        } else {
+            // A check-in miss already counts `checkInMissWeight`; the two do not compound.
+            beta += weight * max(1 / (1 - guess), isCheckIn ? Tuning.checkInMissWeight : 1)
+        }
+        observationCount += weight
+        if untested { inferredObservations += weight }
+        lastTestedAt = max(lastTestedAt ?? now, now)
+        // A recognition-only concept is proven by recognising it, and PRODUCING a form is
+        // at least recognising it: a correct typed answer books recognition there. It
+        // used to book nothing, so such a concept answered by typing on its second day
+        // stayed unproven until a multiple-choice item happened along (engine audit E3).
+        let proofKinds: Set<MasteryEvidenceKind> = productive ? evidence : (evidence.isEmpty ? [] : [.recognition])
+        if correct && !untested && !proofKinds.isEmpty && !dayKey.isEmpty {
+            // Engine audit B9: "another day" means another SITTING. A correct answer on a
+            // new calendar day that lands within `Tuning.masteryProofMinSpacing` of the
+            // last proof (23:55, then 00:05) is the same sitting: the kinds it shows are
+            // booked on that earlier day, and no new day is counted.
+            let sitting = proof.sittingDay(for: dayKey, at: now, lastProofAt: lastQualifyingEvidenceAt)
+            proof.record(proofKinds, dayKey: sitting)
+            if sitting == dayKey { lastQualifyingEvidenceAt = max(lastQualifyingEvidenceAt ?? now, now) }
+        }
+        // Wave 2 hysteresis: mastery the rule counted is held until it really slips.
+        settleMasteryHold(wasMastered: wasProvenMastered, graded: !untested, now: now)
+        if !wasMastered && state == .mastered {
+            // Newly mastered through practice: verify it in a week.
+            isProvisional = false
+            provisionalPasses = 0
+            checkInIntervalDays = Tuning.checkInInitialDays
+            nextCheckInAt = now.addingTimeInterval(Tuning.checkInInitialDays * 86_400)
+            stallAttempts = 0
+            lapsedAt = nil
+        } else if wasMastered && state != .mastered {
+            // Lost mastery: it is real evidence now, not a seed, and the schedule
+            // restarts when it is earned again. Mastery that PRACTICE had earned is
+            // marked lapsed so the selector re-teaches it (engine-8-3): one missed
+            // check-in at `Tuning.checkInMissWeight` is enough to drop the engine's
+            // belief, and nothing else brings the ranker back to it. (What the learner
+            // sees does not move with it: the rule's hysteresis holds their mastery
+            // until it really slips, `Concept.settleMasteryHold`.) A failed
+            // placement seed is not marked: it was a guess, and its own Foundation
+            // items open up for teaching (B7/B9).
+            if !isProvisional { lapsedAt = now }
+            isProvisional = false
+            provisionalPasses = 0
+            nextCheckInAt = nil
+            checkInIntervalDays = nil
+        }
+    }
+
+    /// Merge snapshots of the same concept in the same personal language record.
+    /// Without observation IDs in legacy estimates, keep the newer estimate as a unit.
+    /// Proof days and earned mastery can be merged without counting an answer twice.
+    func mergingEvidence(from other: Concept) -> Concept {
+        guard id == other.id else { return self }
+        var merged = self
+        if (other.lastTestedAt ?? .distantPast) > (lastTestedAt ?? .distantPast) {
+            merged.alpha = other.alpha
+            merged.beta = other.beta
+            merged.observationCount = other.observationCount
+            merged.inferredObservations = other.inferredObservations
+            merged.lastTestedAt = other.lastTestedAt
+            merged.isProvisional = other.isProvisional
+            merged.provisionalPasses = other.provisionalPasses
+            merged.nextCheckInAt = other.nextCheckInAt
+            merged.checkInIntervalDays = other.checkInIntervalDays
+            merged.lapsedAt = other.lapsedAt
+            merged.holdsMastery = other.holdsMastery
+            merged.answersSinceEarnLine = other.answersSinceEarnLine
+            merged.slippedAt = other.slippedAt
+        }
+        merged.proof.formUnion(other.proof)
+        merged.provenAt = [provenAt, other.provenAt].compactMap { $0 }.min()
+        merged.lastQualifyingEvidenceAt = [lastQualifyingEvidenceAt, other.lastQualifyingEvidenceAt]
+            .compactMap { $0 }.max()
+        if merged.meetsEarnLine && !merged.isProvisional, let at = merged.lastTestedAt {
+            merged.settleMasteryHold(wasMastered: false, graded: false, now: at)
+            if merged.provenAt == nil && merged.isProvenMastered { merged.provenAt = at }
+        }
+        return merged
     }
 
     /// Re-read the hysteresis hold after evidence landed (`recordConceptAnswer`, after
@@ -149,9 +261,14 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
     /// (a model's opinion moves the estimate but never counts toward slipping).
     ///  • A provisional seed holds nothing: the rule never counts a placement guess.
     ///  • At the earn line: held (count 0) once the proof is complete.
-    ///  • Below it: a held concept counts the answer, and slips only when the estimate
+    ///  • Below it: a held concept counts the answer, and slips when the estimate
     ///    is under `Tuning.masterySlipThreshold` after `Tuning.masterySlipMinAnswers`;
     ///    the slip is stamped (`slippedAt`) for the "Needs a refresh" card.
+    ///  • Engine audit B3: the hold is not for ever. A concept the engine itself has
+    ///    stopped believing in (estimate under `Tuning.masteryThreshold`) for
+    ///    `Tuning.masteryHoldPatienceAnswers` graded answers slips too: before,
+    ///    "Mastered" stood for months at 61 % accuracy while the selector was
+    ///    re-teaching the concept as lapsed. One or two misses still never take it away.
     mutating func settleMasteryHold(wasMastered: Bool, graded: Bool, now: Date) {
         if isProvisional {
             holdsMastery = false
@@ -170,7 +287,8 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
             return
         }
         let answers = answersSinceEarnLine + (graded ? 1 : 0)
-        let slips = mastery < Tuning.masterySlipThreshold && answers >= Tuning.masterySlipMinAnswers
+        let slips = (mastery < Tuning.masterySlipThreshold && answers >= Tuning.masterySlipMinAnswers)
+            || (mastery < Tuning.masteryThreshold && answers >= Tuning.masteryHoldPatienceAnswers)
         holdsMastery = !slips
         answersSinceEarnLine = slips ? 0 : answers
         if slips { slippedAt = now }
@@ -191,7 +309,7 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
         case lastTaughtSession, newlyUnlocked
         case isProvisional, provisionalPasses, nextCheckInAt, checkInIntervalDays, lapsedAt
         case stallAttempts, lastTaughtState
-        case proof, provenAt, holdsMastery, answersSinceEarnLine, slippedAt
+        case proof, lastQualifyingEvidenceAt, provenAt, holdsMastery, answersSinceEarnLine, slippedAt
     }
 }
 
@@ -223,6 +341,7 @@ nonisolated extension Concept {
         stallAttempts = try c.decodeIfPresent(Int.self, forKey: .stallAttempts) ?? 0
         lastTaughtState = try c.decodeIfPresent(MasteryState.self, forKey: .lastTaughtState)
         proof = try c.decodeIfPresent(MasteryProof.self, forKey: .proof) ?? MasteryProof()
+        lastQualifyingEvidenceAt = try c.decodeIfPresent(Date.self, forKey: .lastQualifyingEvidenceAt)
         provenAt = try c.decodeIfPresent(Date.self, forKey: .provenAt)
         answersSinceEarnLine = try c.decodeIfPresent(Int.self, forKey: .answersSinceEarnLine) ?? 0
         slippedAt = try c.decodeIfPresent(Date.self, forKey: .slippedAt)

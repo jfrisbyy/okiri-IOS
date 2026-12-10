@@ -344,8 +344,12 @@ struct TalkSurfaceTests {
         #expect(store.speechGaps.count == 2)
 
         let mastered = try #require(store.gaps.first { $0.frenchWord == "s-one" })
+        // The badge is not earned inside one sitting (engine audit B11): each answer
+        // lands when the phrase is next due.
+        var at = now
         for _ in 0..<Tuning.gapMasteryStreak {
-            store.recordAnswer(gapId: mastered.id, correct: true, format: .translation, firstTry: true, now: now)
+            store.recordAnswer(gapId: mastered.id, correct: true, format: .translation, firstTry: true, now: at)
+            at = store.gaps.first { $0.id == mastered.id }?.nextReviewAt ?? at.addingTimeInterval(86_400)
         }
         #expect(store.gaps.first { $0.frenchWord == "s-one" }?.isMastered == true)
         #expect(store.activeGaps.filter { $0.sourceType == .speech }.count == 1, "one is off the review list")

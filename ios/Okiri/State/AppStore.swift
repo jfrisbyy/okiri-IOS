@@ -10,6 +10,12 @@ import Foundation
 import SwiftUI
 import Observation
 
+/// Captured before starting work that may write into the active learner record.
+nonisolated struct LearnerActivation: Hashable, Sendable {
+    let languageCode: String
+    let epoch: UUID
+}
+
 /// Why a persisted blob could not be read at launch. The raw blob is always kept
 /// under "<key>.corrupt" so nothing is lost. A BLOCKING error (learner progress:
 /// gaps, skills, mistakes) also stops every write and push and puts the UI in a
@@ -65,6 +71,18 @@ nonisolated enum DayKey {
 @MainActor
 @Observable
 final class AppStore {
+    /// Installed by a host with current source revisions, rights and workspace
+    /// authority. The pinned app has no approved contextual producer yet.
+    var maySaveContextualSelection: ((ContextualCaptureSelection, LibraryAccess) -> Bool)?
+    /// Resolves current source identity and return rights for the active personal Library.
+    var libraryMediaReturnPolicy: ((String, MediaReturnCue?, LibraryAccess) -> MediaReturnTarget?)?
+    private var reviewedScriptSurfaces: [ReviewedScriptSurface] = []
+    private var managedReviewedScriptRoutes: [LibraryAccess: [ReviewedScriptRoute]] = [:]
+    @ObservationIgnored private var reviewedScriptLoads: [UUID: UUID] = [:]
+
+    /// Installed by the active, reviewed script pack host. A missing pack leaves its
+    /// reading milestone pending while ordinary practice and watching stay available.
+    var scriptTeachingMilestone: ((String) -> Bool)?
     var gaps: [GapItem] = []
     var concepts: [Concept] = []
     var errors: [ErrorRecord] = []
@@ -78,6 +96,9 @@ final class AppStore {
     /// band edge — from one answer to the next or from one launch to the next
     /// (engine-10-2). Read it through `learnerLevel`.
     private(set) var latchedLevel: CEFRLevel = ConceptSelector.level(forTheta: Tuning.defaultAbilityTheta)
+    /// The level belief of each target language, fed by cold answers (`LevelBelief`):
+    /// the only thing that moves the level read after placement.
+    @ObservationIgnored private var levelBeliefs = LevelBeliefLedger()
     /// ISO "yyyy-MM-dd" days the learner did a learning action (pass 2: any answer,
     /// lesson, quick check, micro lesson or speaking prompt) — a
     /// PRACTICE record, not a mastery one (a gap is mastered by `Tuning.gapMasteryStreak`
@@ -151,7 +172,16 @@ final class AppStore {
     /// A wipe only happens when a DIFFERENT learner signs in — an involuntary
     /// sign-out (expired/revoked refresh token) must never destroy unsynced
     /// progress (store-1-2).
-    private(set) var lastSignedInUserId: String? = nil
+    private(set) var lastSignedInUserId: String? = nil {
+        didSet {
+            if lastSignedInUserId != oldValue { invalidateLearnerActivation() }
+        }
+    }
+
+    /// Identifies this feed's learner record and target activation for async work. One token
+    /// with `learnerActivation` (s01): the feed, its taste scope and follows are invalidated by
+    /// exactly what invalidates every other piece of delayed learner work.
+    var feedActivationID: UUID { learnerActivation.epoch }
 
     /// Timestamp of the last real, user-driven mutation. Drives newest-wins cloud
     /// reconciliation. Nil until the learner has actually changed something.
@@ -173,6 +203,8 @@ final class AppStore {
     var journeyStartedAt: Date? = nil
     /// Where probe content comes from (B13): the bundled content by default;
     /// tests inject synthetic probes here. Not observable state.
+    /// Optional current authority for placement. An installed provider can deny eligibility.
+    @ObservationIgnored var placementInventory: ((String) -> PlacementInput?)?
     @ObservationIgnored var probeContent: (String) -> [FoundationProbeContent] = { FoundationContentLoader.probes(for: $0) }
 
     /// Cloud backup coordinator. Set once the learner is signed in; nil otherwise.
@@ -245,6 +277,7 @@ final class AppStore {
     /// The feed tastes of the OTHER target languages this learner has used (FE-21):
     /// `feedTaste` is always the current language's, and a language switch swaps them.
     @ObservationIgnored private var otherLanguageFeedTastes = LanguageKeyed<FeedTaste>()
+    @ObservationIgnored private var declaredFeedInterestsCache: [String: DeclaredFeedInterests] = [:]
     /// The target language `feedTaste` belongs to (FE-21).
     @ObservationIgnored private(set) var feedTasteLanguageCode: String = TargetLanguageConfig.legacySaveLanguageCode
     /// Cards saved from the feed, newest first, for the Profile grid.
@@ -294,6 +327,10 @@ final class AppStore {
     /// Every language's speaking-evidence ledger (`SpeakEvidenceLedger`), loaded on first
     /// use (nil = not read yet). Device-only, written through on each booking.
     @ObservationIgnored fileprivate var speakEvidenceLedgersStore: LanguageKeyed<SpeakEvidenceLedger>? = nil
+    /// Idempotency receipts encoded with the corresponding local concept record.
+    /// Current reviewed edition for each target. A withdrawn edition resolves to nil.
+    @ObservationIgnored var speakPackInventory: ((String) -> SpeakEvidencePack?)?
+    @ObservationIgnored private var speakEvidenceReceipts = LanguageKeyed<[SpeakEvidenceReceipt]>()
 
     // MARK: - First open stored state (wave 5; edit only inside this block)
     /// The account ask's device state (`SignUpPrompt.swift`), made on first use (`signUpPrompt`).
@@ -304,6 +341,7 @@ final class AppStore {
     @ObservationIgnored var mergedGuestRecordIdsCache: [String]? = nil
     /// The account a guest record signed in to and still owes its merge (`GuestMigration.swift`).
     @ObservationIgnored var guestMergeOwedCache: String? = nil
+    @ObservationIgnored var stagedGuestCounters: GuestRecordMerge.GuestCounters?
 
     // MARK: - Monetization stored state (MZ-7; edit only inside this block)
     /// The entitlement store (the server's last `entitlements` row, persisted), built on first use
@@ -316,13 +354,20 @@ final class AppStore {
     /// The learner's target languages and the active one. The live properties above hold
     /// the ACTIVE language's record (under the keys every earlier build used); the other
     /// languages' records wait in `parkedLanguageRecords` (multi-language block below).
-    var learnerLanguages = LearnerLanguages(active: TargetLanguageConfig.legacySaveLanguageCode)
+    var learnerLanguages = LearnerLanguages(active: TargetLanguageConfig.legacySaveLanguageCode) {
+        didSet {
+            // Any route that changes the active target (switch, relabel, restore) is a new activation.
+            if learnerLanguages.active != oldValue.active { invalidateLearnerActivation() }
+        }
+    }
+    private var learnerActivationEpoch = UUID()
     /// Every non-active language's record, keyed by code.
     @ObservationIgnored fileprivate var parkedLanguageRecords = LanguageKeyed<LanguageRecord>()
     /// The parked records or the language list changed since the last write.
     @ObservationIgnored fileprivate var learnerLanguagesDirty = false
     /// The languages this store may run on: the shipped configs (tests add "xx").
     let languageRegistry: [TargetLanguageConfig]
+    private let allowsSyntheticLanguages: Bool
 
     // MARK: - Pass 2 rules stored state (languages, guest, level-up)
     /// The learner's own language and the one they learn; nil until onboarding asks.
@@ -388,15 +433,37 @@ final class AppStore {
     private let accountAskedKey = "ff.accountAsked.v1"
     /// Suffix under which an unreadable blob is preserved (never overwritten).
     private let corruptSuffix = ".corrupt"
+    private let libraryReviewSetsKey = "ff.libraryReviewSets.v1"
 
     /// Where state persists. `nil` means in-memory only: nothing is read from or
     /// written to UserDefaults. The headless driver and tests use that so the
     /// REAL engine runs on synthetic gaps/concepts without touching a device.
     private let persistence: UserDefaults?
+    @ObservationIgnored private(set) lazy var libraryMediaReturns = persistence.map { MediaReturnStore(defaults: $0) }
+
+    /// Local personal memberships only. Card schedules live in the learner's gaps.
+    private(set) var libraryReviewSetsByLanguage = LanguageKeyed<[LibraryReviewSet]>()
+    private(set) var libraryReviewRecordID = UUID()
+    private let continuousPlacement: ContinuousPlacementStore
     /// The content seeded gaps are refreshed against (engine-10-6): on launch, and
     /// whenever a cloud row is applied (store-11-4). The bundled file in the app;
     /// nil (the inline fallback) refreshes nothing. Tests inject a file.
     @ObservationIgnored var seededContentFile: FoundationContentFile? = FoundationContentLoader.file
+
+    // MARK: - Codex integration: per-language curriculum (stored state; edit only inside this block)
+    /// Where a language's own curriculum pack comes from: the bundle's target-qualified
+    /// `FoundationContent.<code>.<variety>.json` by default; tests inject a pack. French is
+    /// never asked: it keeps its bundled taxonomy and content. Not observable state.
+    @ObservationIgnored var curriculumProvider: (String) -> LanguageCurriculum? = { LanguageCurriculum.bundled(code: $0) } {
+        didSet {
+            invalidateCurriculumCaches()
+            // A record nothing has been learned on yet takes the new provider's map at once
+            // (a provider is injected after `init` has already seeded the concepts).
+            if gaps.isEmpty, concepts.allSatisfy({ $0.observationCount == 0 }) { concepts = curriculumSeedConcepts() }
+        }
+    }
+    /// One lookup per language per process: a pack is a megabyte of immutable JSON.
+    @ObservationIgnored private var curriculumPacks: [String: LanguageCurriculum?] = [:]
 
     // Coalesced persistence (A9): `save()` only marks the store dirty and schedules a
     // write; `flush()` performs it. The cloud push rides on the flush.
@@ -423,10 +490,22 @@ final class AppStore {
     @ObservationIgnored var activityCreditCarrySeconds: [String: TimeInterval] = [:]
 
     init(persistence: UserDefaults? = .standard,
-         languageRegistry: [TargetLanguageConfig] = TargetLanguageConfig.shipped) {
+         languageRegistry: [TargetLanguageConfig] = TargetLanguageConfig.shipped,
+         allowsSyntheticLanguages: Bool = false) {
         self.persistence = persistence
+        self.continuousPlacement = ContinuousPlacementStore(defaults: persistence)
         self.languageRegistry = languageRegistry   // task #36
+        self.allowsSyntheticLanguages = allowsSyntheticLanguages
         load()
+    }
+
+    func writeLibraryReviewSets(_ sets: [LibraryReviewSet]) {
+        guard loadError == nil else { return }
+        var updated = libraryReviewSetsByLanguage
+        updated[activeLanguageCode] = sets.isEmpty ? nil : sets
+        guard let data = try? Self.makeEncoder().encode(updated) else { return }
+        persistence?.set(data, forKey: libraryReviewSetsKey)
+        libraryReviewSetsByLanguage = updated
     }
 
     // MARK: - Derived collections
@@ -535,7 +614,7 @@ final class AppStore {
 
     /// True when the content has at least one usable diagnostic probe for a concept.
     func hasProbeContent(for conceptId: String) -> Bool {
-        !probeContent(conceptId).isEmpty
+        !curriculumProbes(conceptId).isEmpty
     }
 
     /// The concepts the app can actually TEACH: those the content file has items
@@ -548,7 +627,7 @@ final class AppStore {
     /// definition of teachable and tests can move it.
     func teachableConceptIds(now: Date = Date()) -> Set<String> {
         if let teachableConceptIdCache { return teachableConceptIdCache }
-        let ids = Set(foundationContent(now).compactMap { $0.conceptId })
+        let ids = Set(curriculumContent(now).compactMap { $0.conceptId })
         teachableConceptIdCache = ids
         return ids
     }
@@ -586,7 +665,7 @@ final class AppStore {
     @discardableResult
     func materializeProbeGap(id: String, for concept: Concept, now: Date = Date()) -> GapItem? {
         if let existing = gaps.first(where: { $0.id == id }) { return existing }
-        let probes = probeContent(concept.id)
+        let probes = curriculumProbes(concept.id)
         guard !probes.isEmpty else { return nil }
         // Rotate through the concept's probes across sessions so a re-probe is not
         // the same item again.
@@ -876,13 +955,21 @@ final class AppStore {
     /// or a probe, is never re-tagged.
     func tagConcept(for gapId: String) {
         guard let gap = gaps.first(where: { $0.id == gapId }), gap.conceptId == nil, !gap.isProbe else { return }
+        let access = personalLibraryAccess
         let previous = tagChain
         tagChain = Task { [weak self] in
             await previous?.value
             guard let self,
+                  access == self.personalLibraryAccess,
                   let current = self.gaps.first(where: { $0.id == gapId }),
                   current.conceptId == nil else { return }
-            let result = await self.conceptTagger(current, self.concepts, self.tagLexicon)
+            let result: ConceptTagResult?
+            if current.contextualSelection != nil {
+                result = HeuristicTagger.tag(gap: current, concepts: self.concepts, lexicon: self.tagLexicon)
+            } else {
+                result = await self.conceptTagger(current, self.concepts, self.tagLexicon)
+            }
+            guard access == self.personalLibraryAccess else { return }
             guard let result else { return }
             self.applyConceptTag(result, to: gapId)
         }
@@ -928,7 +1015,7 @@ final class AppStore {
     /// pay for the `Tuning.minObservations` floor (talkmedia-11-3, the engine-9-3 rule).
     ///
     /// `evidence` (D6, `MasteryRule`): the kinds of proof a CORRECT, tested answer
-    /// shows — recognition, recall, a productive use — booked on today's day key in
+    /// shows — recognition, recall, a productive use — booked on its original day in
     /// the concept's proof ledger. Untested evidence and misses never write proof, and
     /// evidence with no kinds (a swipe, a watched clip) proves nothing. When the
     /// concept crosses into mastery under the rule its `provenAt` is stamped, and a
@@ -936,49 +1023,14 @@ final class AppStore {
     /// came from (lesson, feed card, scene).
     func recordConceptAnswer(conceptId: String?, correct: Bool, weight: Double = 1,
                              isCheckIn: Bool = false, untested: Bool = false,
-                             evidence: Set<MasteryEvidenceKind> = [], now: Date = Date()) {
-        guard let conceptId, weight > 0,
+                             evidence: Set<MasteryEvidenceKind> = [], now: Date = Date(),
+                             originalDayKey: String? = nil, guessRate: Double? = nil) {
+        guard let conceptId, weight.isFinite, weight > 0,
               let idx = concepts.firstIndex(where: { $0.id == conceptId }) else { return }
         var concept = concepts[idx]
-        let wasMastered = concept.state == .mastered
-        let wasProvenMastered = concept.isProvenMastered
-        let lambda = Tuning.evidenceRecency
-        concept.alpha = 1 + (concept.alpha - 1) * lambda
-        concept.beta = 1 + (concept.beta - 1) * lambda
-        let applied = (isCheckIn && !correct) ? weight * Tuning.checkInMissWeight : weight
-        if correct { concept.alpha += applied } else { concept.beta += applied }
-        concept.observationCount += weight
-        if untested { concept.inferredObservations += weight }
-        concept.lastTestedAt = now
-        if correct && !untested && !evidence.isEmpty {
-            concept.proof.record(evidence, dayKey: dayKey(now))
-        }
-        // Wave 2 hysteresis: mastery the rule counted is held until it really slips.
-        concept.settleMasteryHold(wasMastered: wasProvenMastered, graded: !untested, now: now)
-        if !wasMastered && concept.state == .mastered {
-            // Newly mastered through practice: verify it in a week.
-            concept.isProvisional = false
-            concept.provisionalPasses = 0
-            concept.checkInIntervalDays = Tuning.checkInInitialDays
-            concept.nextCheckInAt = now.addingTimeInterval(Tuning.checkInInitialDays * 86_400)
-            concept.stallAttempts = 0
-            concept.lapsedAt = nil
-        } else if wasMastered && concept.state != .mastered {
-            // Lost mastery: it is real evidence now, not a seed, and the schedule
-            // restarts when it is earned again. Mastery that PRACTICE had earned is
-            // marked lapsed so the selector re-teaches it (engine-8-3): one missed
-            // check-in at `Tuning.checkInMissWeight` is enough to drop the engine's
-            // belief, and nothing else brings the ranker back to it. (What the learner
-            // sees does not move with it: the rule's hysteresis holds their mastery
-            // until it really slips, `Concept.settleMasteryHold`.) A failed
-            // placement seed is not marked: it was a guess, and its own Foundation
-            // items open up for teaching (B7/B9).
-            if !concept.isProvisional { concept.lapsedAt = now }
-            concept.isProvisional = false
-            concept.provisionalPasses = 0
-            concept.nextCheckInAt = nil
-            concept.checkInIntervalDays = nil
-        }
+        concept.applyMasteryAnswer(correct: correct, weight: weight, isCheckIn: isCheckIn,
+                                   untested: untested, evidence: evidence, at: now,
+                                   dayKey: originalDayKey ?? dayKey(now), guessRate: guessRate)
         commitConcept(concept, at: idx, now: now)
         // Whatever surface produced this evidence (lesson, probe, placement retake,
         // Speak, Converse), the concept is now observed — so it leaves the frontier
@@ -987,6 +1039,40 @@ final class AppStore {
         // the plan forever with an empty spine and could never become a lesson target
         // (engine-5-1). The first evidence therefore opens the skill's material too.
         seedConceptContentIfNeeded(conceptId, now: now)
+    }
+
+    /// Apply a grade after intake has authorized the learner and personal scope.
+    /// A missing grade exposes what is still required without changing the estimate or proof.
+    /// Intake saves this mutation together with its receipt.
+    @discardableResult
+    func recordAuthorizedPersonalConceptAnswer(conceptId: String, correct: Bool?, weight: Double,
+                                               evidence: Set<MasteryEvidenceKind>,
+                                               targetLanguageCode: String, occurredAt: Date,
+                                               originalDayKey: String? = nil) -> [MasteryRequirement]? {
+        let code = targetLanguageCode.trimmingCharacters(in: .whitespaces).lowercased()
+        guard isLearning(code) else { return nil }
+        let day = originalDayKey ?? dayKey(occurredAt)
+        if code == activeLanguageCode {
+            if let correct {
+                recordConceptAnswer(conceptId: conceptId, correct: correct, weight: weight,
+                                    evidence: evidence, now: occurredAt, originalDayKey: day)
+            }
+            return concept(conceptId).map(MasteryRule.needs)
+        }
+        guard var record = parkedLanguageRecords[code] else { return nil }
+        var parkedConcepts = refreshedConcepts(record.concepts ?? [], language: code)
+        guard let idx = parkedConcepts.firstIndex(where: { $0.id == conceptId }) else { return nil }
+        if let correct, weight.isFinite, weight > 0 {
+            parkedConcepts[idx].applyMasteryAnswer(correct: correct, weight: weight, isCheckIn: false,
+                                                  untested: false, evidence: evidence, at: occurredAt, dayKey: day)
+            if parkedConcepts[idx].provenAt == nil && parkedConcepts[idx].isProvenMastered {
+                parkedConcepts[idx].provenAt = occurredAt
+            }
+            record.concepts = parkedConcepts
+            parkedLanguageRecords[code] = record
+            learnerLanguagesDirty = true
+        }
+        return MasteryRule.needs(parkedConcepts[idx])
     }
 
     /// Store an updated concept. The first time the rule counts it mastered
@@ -1132,7 +1218,7 @@ final class AppStore {
     /// reading opens on evidence, not on what placement guessed. Stands in for
     /// lexical coverage: the readiness gate keys off it.
     var baseCoverage: Double {
-        let base = concepts.filter { ConceptTaxonomy.baseConceptIds.contains($0.id) }
+        let base = concepts.filter { curriculumBaseConceptIds.contains($0.id) }
         guard !base.isEmpty else { return 1 }
         return Double(base.filter { $0.isVerifiedMastered }.count) / Double(base.count)
     }
@@ -1274,10 +1360,10 @@ final class AppStore {
 
     /// Base concepts with VERIFIED mastery — the same count coverage is built from.
     var foundationMastered: Int {
-        concepts.filter { ConceptTaxonomy.baseConceptIds.contains($0.id) && $0.isVerifiedMastered }.count
+        concepts.filter { curriculumBaseConceptIds.contains($0.id) && $0.isVerifiedMastered }.count
     }
 
-    var foundationTotal: Int { ConceptTaxonomy.baseConceptIds.count }
+    var foundationTotal: Int { curriculumBaseConceptIds.count }
 
     /// How many base concepts must be VERIFIED before Reading opens — the gate's own
     /// arithmetic (`baseCoverage >= ReadinessConfig.readingUnlock`) expressed as a
@@ -1369,7 +1455,10 @@ final class AppStore {
     }
 
     func dueGaps(at now: Date) -> [GapItem] {
-        visibleGaps.filter { $0.nextReviewAt <= now && $0.nextReviewAt >= now.addingTimeInterval(-86_400) }
+        // Engine audit B8: everything reviewed and due, however long overdue. The
+        // 24-hour window dropped the backlog from the reminder's count exactly when
+        // it was largest. Never-answered items are not reviews (B6).
+        visibleGaps.filter { $0.nextReviewAt <= now && !$0.isNew }
     }
 
     /// The spaced-repetition queue: everything due within the window, weakest first.
@@ -1573,41 +1662,58 @@ final class AppStore {
     /// `format` is how the item was asked: it decides the proof the answer shows
     /// (`Tuning.masteryEvidence`, D6). Nil — a self-judged swipe, or a caller that
     /// does not know — books concept evidence but proves nothing.
+    /// A correct retry keeps its review grade and can move the concept estimate.
+    /// It cannot qualify as independent proof, a vocabulary sample or a passed check-in.
     func recordReview(gapId: String, correct: Bool, grade: ReviewGrade? = nil, conceptWeight: Double = 1,
-                      isCheckIn: Bool? = nil, format: AnswerFormat? = nil, now: Date = Date()) {
+                      isCheckIn: Bool? = nil, format: AnswerFormat? = nil, now: Date = Date(),
+                      independentAnswer: Bool = true) {
         guard let idx = gaps.firstIndex(where: { $0.id == gapId }) else { return }
         var gap = gaps[idx]
         let g = grade ?? (correct ? .good : .again)
         let checkIn = isCheckIn ?? (concept(gap.conceptId)?.state == .mastered)
 
+        let firstAnswer = gap.reviewCount == 0
+        let spacedAnswer = gap.fsrs.map { $0.reps == 0 || FSRS.spacingCredit(retrievability: FSRS.retrievability(state: $0, now: now)) >= Tuning.gapMasterySpacingCredit } ?? true
         gap.fsrs = FSRS.review(state: gap.fsrs, grade: g, now: now)
         gap.lastReviewedAt = now
+        if correct, independentAnswer, gap.reviewedSense != nil, let format,
+           Tuning.masteryEvidence(for: format).contains(.recall) {
+            gap.lastIndependentRecallAt = max(gap.lastIndependentRecallAt ?? now, now)
+        }
         gap.nextReviewAt = gap.fsrs?.dueAt ?? now.addingTimeInterval(86_400)
         gap.reviewCount += 1
         // Pass 2: any answered item is a learning action, so the day counts toward
         // the streak whether or not the answer was right (`recordLearningActivity`).
         masteryDays.insert(dayKey(now))
 
+        let levelEvidence: AbilityEstimate.Independence =
+            (checkIn || format == .probe) ? .cold : firstAnswer ? .justTaught : spacedAnswer ? .spaced : .sameSitting
         if correct {
             gap.consecutiveCorrect += 1
-            // Update learner ability (IRT-style nudge), bounded by the EVIDENCE: an
-            // item at difficulty b says nothing about ability far above b, so the
-            // gain stops at `b + Tuning.thetaEvidenceCeiling`. Without this the
-            // gain/loss ratchet has a fixed point well above the material — a
-            // beginner drilling A1 Foundation items (b ≈ −1.4…−0.7) would read as B1
-            // inside a week while still locked inside Foundation. Ability is never
-            // LOWERED here: a learner placed high keeps their placement.
-            let evidenceCeiling = gap.irtDifficulty + Tuning.thetaEvidenceCeiling
-            if abilityTheta < evidenceCeiling {
-                let gain = Tuning.thetaGainOnCorrect * (1 - successProbability(theta: abilityTheta, b: gap.irtDifficulty))
-                abilityTheta = min(evidenceCeiling, min(Tuning.abilityThetaCeiling, abilityTheta + gain))
-            }
-            if gap.consecutiveCorrect >= Tuning.gapMasteryStreak && gap.masteredAt == nil {
+            // The working level follows the evidence (`AbilityEstimate`, engine audit
+            // C4–C5): gain and loss are symmetric around the success rate a band means,
+            // and a correct answer never carries ability past the centre of the item's
+            // own band, so easy material answered well is not a promotion.
+            abilityTheta = LevelBelief.held(AbilityEstimate.updated(theta: abilityTheta, correct: true,
+                                                                    level: gap.cefrLevel, difficulty: gap.irtDifficulty,
+                                                                    independence: levelEvidence), in: latchedLevel)
+            // Engine audit B11: the badge is not earned inside one sitting. The streak's
+            // closing answer must be a spaced one (`FSRS.spacingCredit`).
+            if gap.consecutiveCorrect >= Tuning.gapMasteryStreak && gap.masteredAt == nil && spacedAnswer {
                 gap.masteredAt = now
             }
         } else {
             gap.consecutiveCorrect = 0
-            abilityTheta = max(Tuning.abilityThetaFloor, abilityTheta - Tuning.thetaLossOnMiss * successProbability(theta: abilityTheta, b: gap.irtDifficulty))
+            abilityTheta = LevelBelief.held(AbilityEstimate.updated(theta: abilityTheta, correct: false,
+                                                                    level: gap.cefrLevel, difficulty: gap.irtDifficulty,
+                                                                    independence: levelEvidence), in: latchedLevel)
+        }
+        // The level READ follows cold answers only (`LevelBelief`): the nudges above stay
+        // inside the band it reads, so a lesson's successes on what it has just taught
+        // cannot carry the level back up after cold checks brought it down. A correct
+        // retry is not a cold answer.
+        if levelEvidence == .cold, !(correct && !independentAnswer) {
+            noteColdLevelEvidence(gap, correct: correct, format: format, now: now)
         }
         if g == .again {
             // A lapse un-masters: the badge is earned again with a fresh streak.
@@ -1615,7 +1721,10 @@ final class AppStore {
             gap.masteredAt = nil
         }
         gaps[idx] = gap
-        recordGapVocabularyEvidence(gap, correct: correct, format: format, now: now)   // FE-6
+        let assistedSuccess = correct && !independentAnswer
+        if !assistedSuccess {
+            recordGapVocabularyEvidence(gap, correct: correct, format: format, now: now)
+        }
         // Concept mastery moves only when the concept is actually re-tested here
         // (no timer-based decay) — weight scales slightly with item difficulty.
         let weight: Double
@@ -1625,11 +1734,30 @@ final class AppStore {
         case .okay: weight = 1.0
         }
         recordConceptAnswer(conceptId: gap.conceptId, correct: correct, weight: weight * conceptWeight,
-                            isCheckIn: checkIn, evidence: format.map(Tuning.masteryEvidence(for:)) ?? [], now: now)
-        if checkIn, let cid = gap.conceptId {
+                            isCheckIn: checkIn, untested: assistedSuccess,
+                            evidence: format.map(Tuning.masteryEvidence(for:)) ?? [], now: now,
+                            guessRate: format.flatMap { Tuning.masteryGuessRate(format: $0, options: optionCount) })
+        if checkIn, !assistedSuccess, let cid = gap.conceptId {
             recordCheckIn(conceptId: cid, passed: correct, now: now)
         }
         save()
+    }
+
+    /// One cold answer as a fact about the level (`LevelBelief`): the skill, the item's
+    /// band and its guess rate. When the belief's read level moves, ability moves to the
+    /// centre of the new band (which re-latches `learnerLevel`).
+    private func noteColdLevelEvidence(_ gap: GapItem, correct: Bool, format: AnswerFormat?, now: Date) {
+        let band = AbilityEstimate.band(level: gap.cefrLevel, difficulty: gap.irtDifficulty)
+        let guess = format.flatMap { Tuning.masteryGuessRate(format: $0, options: optionCount) } ?? 0
+        guard let moved = levelBeliefs.observe(language: activeLanguageCode, level: latchedLevel,
+                                               key: gap.conceptId ?? gap.id, band: band, correct: correct,
+                                               guess: guess, now: now, defaults: persistence) else { return }
+        abilityTheta = AbilityEstimate.centre(of: moved)
+    }
+
+    /// The level belief for the active target, if cold answers have begun one (diagnostics, tests).
+    func levelBelief() -> LevelBelief? {
+        levelBeliefs.belief(for: activeLanguageCode, defaults: persistence)
     }
 
     /// The lesson's evidence entry point: derives the FSRS grade from HOW the item
@@ -1642,7 +1770,8 @@ final class AppStore {
         let grade = Tuning.gradeMapping(format: format, correct: correct, firstTry: firstTry)
         let weight = Tuning.formatEvidenceWeight(format) * conceptWeight
         recordReview(gapId: gapId, correct: correct, grade: grade, conceptWeight: weight,
-                     isCheckIn: Self.checkInRole(isCheckIn, format: format), format: format, now: now)
+                     isCheckIn: Self.checkInRole(isCheckIn, format: format), format: format, now: now,
+                     independentAnswer: firstTry)
     }
 
     /// The check-in role an answer in this format is allowed to carry. A format that
@@ -2065,7 +2194,7 @@ final class AppStore {
     private func load() {
         guard let defaults = persistence else {
             // In-memory: the seed taxonomy and nothing else, so fixtures are explicit.
-            concepts = ConceptTaxonomy.seed()
+            concepts = curriculumSeedConcepts()
             abilityTheta = Tuning.defaultAbilityTheta
             return
         }
@@ -2083,6 +2212,10 @@ final class AppStore {
 
         // Task #36: which language the live keys hold, before anything reads the active language.
         loadLearnerLanguages(from: defaults, decoder: decoder)
+        if let data = defaults.data(forKey: libraryReviewSetsKey),
+           let sets = try? decoder.decode(LanguageKeyed<[LibraryReviewSet]>.self, from: data) {
+            libraryReviewSetsByLanguage = sets
+        }
         switch decodeArray(GapItem.self, key: gapsKey, defaults: defaults, decoder: decoder) {
         case .absent: gaps = []
         case .decoded(let items):
@@ -2090,14 +2223,14 @@ final class AppStore {
             // curriculum (engine-10-6). Only against the real content file: the
             // inline fallback must never overwrite what the learner was seeded with.
             // Seeded cards also follow a re-levelled concept to its new band.
-            gaps = FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(items))
+            gaps = packSeededGaps(items) ?? FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(items))
         case .corrupt: gaps = []; fail(.corruptGaps)
         }
 
-        switch decodeArray(Concept.self, key: conceptsKey, defaults: defaults, decoder: decoder) {
-        case .absent: concepts = ConceptTaxonomy.seed()
+        switch loadConcepts(from: defaults, decoder: decoder) {
+        case .absent: concepts = curriculumSeedConcepts()
         case .decoded(let items): concepts = items
-        case .corrupt: concepts = ConceptTaxonomy.seed(); fail(.corruptConcepts)
+        case .corrupt: concepts = curriculumSeedConcepts(); fail(.corruptConcepts)
         }
         syncConceptsWithTaxonomy()
         sessionIndex = defaults.integer(forKey: sessionKey)
@@ -2183,7 +2316,9 @@ final class AppStore {
         if let data = defaults.data(forKey: languagePairKey),
            let pair = try? decoder.decode(LanguagePair.self, from: data) {
             languagePair = pair
+            syncLanguagePairTarget()
         }
+        if languagePair != nil { syncLanguagePairTarget() }
         // The current language's taste is live; the others wait (FE-21).
         installFeedTastes(keyedFeedTastes)
         if let data = defaults.data(forKey: fullLessonPassesKey),
@@ -2210,7 +2345,7 @@ final class AppStore {
     /// learner evidence is kept (`ConceptTaxonomy.refreshed`). Appending alone left a
     /// re-levelled concept at its old band on every device that had saved it.
     private func syncConceptsWithTaxonomy() {
-        concepts = ConceptTaxonomy.refreshed(concepts)
+        concepts = activePack?.refreshed(concepts) ?? ConceptTaxonomy.refreshed(concepts)
     }
 
     /// Clear a launch-time load error so writes resume. `discard: true` deletes the
@@ -2331,12 +2466,13 @@ final class AppStore {
     /// A known-good cloud snapshot supersedes an unreadable local blob, so any
     /// launch-time load error is acknowledged here (the corrupt copy is kept).
     func apply(snapshot: ProgressSnapshot) {
+        invalidateLearnerActivation()
         // store-11-4: the same content refresh as `load()`. A row written by an
         // older build, or by a device that had not saved since its content update,
         // otherwise put the pre-correction headword, example and blank back on
         // this device until the next cold launch (engine-10-6).
         prepareAccountLanguages(for: snapshot)   // task #36: the row's top-level record is its active language's
-        gaps = FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(snapshot.gaps))
+        gaps = packSeededGaps(snapshot.gaps) ?? FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(snapshot.gaps))
         concepts = snapshot.concepts
         errors = snapshot.errors
         if errors.count > Tuning.errorHistoryCap {
@@ -2400,15 +2536,25 @@ final class AppStore {
     /// deliberate wipe (`resetProgress`) or another learner taking over the device
     /// removes them.
     private func resetAllState(discardCorruptBlobs: Bool) {
+        if let libraryMediaReturns, let context = libraryMediaReturnContext {
+            try? libraryMediaReturns.removePersonalRequests(learnerID: context.learnerID)
+        }
+        continuousPlacement.discard(learner: speakEvidenceLearner)
+        reviewedScriptSurfaces = []
+        managedReviewedScriptRoutes = [:]
+        reviewedScriptLoads = [:]
+        invalidateLearnerActivation()
+        speakPackInventory = nil   // learning loop: the reviewed edition is re-installed for the next record
         saveTask?.cancel()
         saveTask = nil
         // A background encode of the OLD record must never land after the wipe.
         cancelPendingBlobWrite()
         pendingCloudPush = false
         gaps = []
-        concepts = ConceptTaxonomy.seed()
+        concepts = curriculumSeedConcepts()
         errors = []
         abilityTheta = Tuning.defaultAbilityTheta
+        levelBeliefs.reset(defaults: persistence)
         // A fresh record has no band history: the bare mapping, never one latched
         // from the previous learner's θ (store-11-3, engine-10-2).
         latchedLevel = ConceptSelector.level(forTheta: abilityTheta)
@@ -2436,6 +2582,7 @@ final class AppStore {
         journeyStartedAt = nil
         feedTaste = FeedTaste()
         otherLanguageFeedTastes = LanguageKeyed()
+        clearDeclaredFeedInterestsForOutgoingRecord()
         resetVocabularyModels()   // FE-6: a learner's words go with their record
         resetSpeakEvidenceLedgers()   // wave 2 speaking: the speaking ledger goes with the record
         resetFollows()   // FE-22: the follow list goes with the record (the account keeps its copy)
@@ -2443,6 +2590,11 @@ final class AppStore {
         resetLearnerProfiles()   // FE-17: the profile and Kiri's memory go with the record (the account keeps its copy)
         resetLearnerLanguages()   // task #36: the other languages' records go with the record
         resetFirstOpenRecord()   // wave 5: a new guest record (its id, the account ask)
+        libraryReviewSetsByLanguage = LanguageKeyed()
+        libraryReviewRecordID = UUID()
+        persistence?.removeObject(forKey: libraryReviewSetsKey)
+        maySaveContextualSelection = nil
+        libraryMediaReturnPolicy = nil
         savedFeedItems = []
         // `languagePair` stays: it is the device's choice, not the learner's record.
         fullLessonPasses = [:]
@@ -2496,7 +2648,11 @@ final class AppStore {
             persistence?.set(userId, forKey: lastSignedInUserKey)
             needsAccount = false        // pass 2: the account the guest was asked for now exists
         }
-        guard let previous = lastSignedInUserId, previous != userId else { return false }
+        guard let previous = lastSignedInUserId else {
+            invalidateLearnerActivation()
+            return false
+        }
+        guard previous != userId else { return false }
         // A different learner is taking over the device: nothing of the previous
         // one may linger, the preserved unreadable copies included.
         resetAllState(discardCorruptBlobs: true)
@@ -2590,6 +2746,33 @@ final class AppStore {
     /// Seeded concepts keep their Foundation gaps too: they are the items the
     /// verification check-ins ride on, and what gets taught if a seed fails.
     func applyPlacement(_ result: PlacementResult, isFirstRun: Bool, now: Date = Date()) {
+        guard result.targetLanguageCode == activeLanguageCode else { return }
+        if let activation = result.activation, !isCurrentActivation(activation) { return }
+        let scopedInput = placementInventory == nil ? nil : authorizedPlacementInput()
+        if let identity = result.packIdentity {
+            guard identity == (scopedInput?.identity ?? (placementInventory == nil ? bundledPlacementIdentity : nil)) else { return }
+        } else {
+            // A declared beginner answered nothing, so no pack has to vouch for the
+            // result: any offered target can start at A1 without a placement pack
+            // (Foundation seeding still only reaches the authored language).
+            guard result.isDeclaredBeginner || (placementInventory == nil && bundledPlacementIdentity != nil) else { return }
+        }
+        guard result.isDeclaredBeginner || result.askedCount > 0 else { return }
+        let scopedConceptIDs = scopedInput.map { Set($0.concepts.map(\.id)) }
+        if let scopedInput {
+            for authored in scopedInput.concepts {
+                if let index = concepts.firstIndex(where: { $0.id == authored.id }) {
+                    concepts[index].name = authored.name
+                    concepts[index].category = authored.category
+                    concepts[index].cefrLevel = authored.cefrLevel
+                    concepts[index].prerequisites = authored.prerequisites
+                    concepts[index].description = authored.description
+                    concepts[index].productive = authored.productive
+                } else {
+                    concepts.append(authored)
+                }
+            }
+        }
         // A7: a "first run" is only a first run while nothing has placed this
         // learner yet. If a reconcile applied an account snapshot that already
         // completed placement (another device) while the first-run assessment was
@@ -2618,12 +2801,14 @@ final class AppStore {
         // for the check-ins that confirm or reject the guess, and a concept with no
         // material is never ranked, targeted or announced (store-6-2).
         let seeds = result.masteredConceptIds.filter { cid in
-            !missedConcepts.contains(cid)
-                && (ConceptTaxonomy.baseConceptIds.contains(cid) || isTeachable(cid, now: now))
+            !missedConcepts.contains(cid) && (scopedConceptIDs?.contains(cid) ?? true)
+                && (scopedInput.map { $0.baseConceptIds.contains(cid) || !($0.items[cid] ?? []).isEmpty }
+                    ?? (curriculumBaseConceptIds.contains(cid) || isTeachable(cid, now: now)))
         }
         let mastered = Set(seeds)
         for cid in seeds { seedMastered(cid, now: now) }
-        for cid in result.inferredConceptIds where !missedConcepts.contains(cid) && !mastered.contains(cid) {
+        for cid in result.inferredConceptIds
+            where !missedConcepts.contains(cid) && !mastered.contains(cid) && (scopedConceptIDs?.contains(cid) ?? true) {
             seedInferred(cid, now: now)
         }
 
@@ -2645,11 +2830,18 @@ final class AppStore {
             // day one shows `Tuning.foundationSeedBatch` items as due, not the whole
             // curriculum. An item the placement already captured as missed, or the
             // guest already holds, is not seeded a second time.
-            if isInFoundation {
-                seeded.append(contentsOf: foundationSlice(
-                    conceptIds: FoundationSeeder.firstRunConceptIds(seededMastered: seeds),
-                    excludedHeadwords: keptHeadwords.union(seeded.map { FoundationSeeder.headwordKey($0.frenchWord) }),
-                    existingIds: Set(kept.map { $0.id } + seeded.map { $0.id }), now: now))
+            let excluded = keptHeadwords.union(seeded.map { FoundationSeeder.headwordKey($0.frenchWord) })
+            let existing = Set((kept + seeded).map(\.id))
+            if let scopedInput {
+                let ids = scopedInput.concepts.map(\.id).filter {
+                    mastered.contains($0) || (isInFoundation && scopedInput.baseConceptIds.contains($0))
+                }
+                let slice = FoundationSeeder.slice(from: scopedInput.reviewGaps(now: now), conceptIds: ids,
+                                                  excludedHeadwords: excluded, existingIds: existing)
+                seeded += FoundationSeeder.staggered(slice, batch: Tuning.foundationSeedBatch, now: now, calendar: calendar)
+            } else if isInFoundation {
+                seeded += foundationSlice(conceptIds: curriculumFirstRunConceptIds(seededMastered: seeds),
+                                          excludedHeadwords: excluded, existingIds: existing, now: now)
             }
             gaps = kept + seeded
             journeyStartedAt = min(journeyStartedAt ?? now, now)
@@ -2680,11 +2872,16 @@ final class AppStore {
             // pulled an ordinarily practised skill (alpha ≈ 7.7, the ceiling of an
             // unbroken weight-1 streak) out of mastery, while the screen promised that
             // practice outweighs one bad answer. The next graded check-in decides.
-            for cid in result.missedConceptIds {
+            for cid in result.missedConceptIds where scopedConceptIDs?.contains(cid) ?? true {
                 guard let idx = concepts.firstIndex(where: { $0.id == cid }) else { continue }
                 let wasMastered = concepts[idx].state == .mastered
                 let isSeedGuess = wasMastered && concepts[idx].isProvisional
-                recordConceptAnswer(conceptId: cid, correct: false, isCheckIn: isSeedGuess, now: now)
+                if scopedInput == nil {
+                    recordConceptAnswer(conceptId: cid, correct: false, isCheckIn: isSeedGuess, now: now)
+                } else {
+                    concepts[idx].applyMasteryAnswer(correct: false, weight: 1, isCheckIn: isSeedGuess,
+                                                     untested: false, evidence: [], at: now, dayKey: dayKey(now))
+                }
                 if wasMastered && concepts[idx].state == .mastered { concepts[idx].nextCheckInAt = now }
                 // Bring its material forward — the same dose a first placement seeds
                 // for a missed probe (`Tuning.placementMissSeedItems`), earliest
@@ -2707,7 +2904,7 @@ final class AppStore {
         hasCompletedAssessment = true
         // A learner whose reading is open gets the A2 bridge slice (D4) — a
         // straight-to-reading placement never ends with zero gaps and no-op buttons.
-        seedBridgeContentIfNeeded(now: now)
+        if scopedInput == nil { seedBridgeContentIfNeeded(now: now) }
         // No `refreshUnlocks()` here (B8): placement seeds are provisional and never
         // count toward coverage, so the first check-in that verifies one is the first
         // bookkeeping point that can record an open modality.
@@ -2844,10 +3041,7 @@ final class AppStore {
         } else {
             defaults.removeObject(forKey: journeyStartedAtKey)
         }
-        if let data = try? encoder.encode(allFeedTastes) {
-            defaults.set(data, forKey: feedTastesByLanguageKey)
-            defaults.removeObject(forKey: feedTasteKey)   // migrated (FE-21)
-        }
+        _ = writeFeedTastes(allFeedTastes, to: defaults, encoder: encoder)
         if let data = try? encoder.encode(savedFeedItems) { defaults.set(data, forKey: savedFeedItemsKey) }
         writeLearnerLanguages(to: defaults, encoder: encoder)   // task #36
         if let languagePair, let data = try? encoder.encode(languagePair) {
@@ -2858,11 +3052,14 @@ final class AppStore {
         if let data = try? encoder.encode(fullLessonPasses) { defaults.set(data, forKey: fullLessonPassesKey) }
         defaults.set(hasAskedForAccount, forKey: accountAskedKey)
         // The three big blobs last, either here or off the MainActor (store-5-1).
+        let receipts = speakEvidenceReceipts[activeLanguageCode] ?? []
         if encodeBlobsInline {
             cancelPendingBlobWrite()
-            write(Self.encodeBlobs(gaps: gaps, concepts: concepts, errors: errors), to: defaults)
+            write(Self.encodeBlobs(gaps: gaps, concepts: concepts, errors: errors,
+                                   language: activeLanguageCode, receipts: receipts), to: defaults)
         } else {
-            scheduleBlobWrite(gaps: gaps, concepts: concepts, errors: errors)
+            scheduleBlobWrite(gaps: gaps, concepts: concepts, errors: errors,
+                              language: activeLanguageCode, receipts: receipts)
         }
     }
 
@@ -2871,7 +3068,8 @@ final class AppStore {
     /// land in the order they were requested; a generation stamp lets a newer
     /// request (or an inline `flush()`) drop an older one, whose data it already
     /// supersedes.
-    private func scheduleBlobWrite(gaps: [GapItem], concepts: [Concept], errors: [ErrorRecord]) {
+    private func scheduleBlobWrite(gaps: [GapItem], concepts: [Concept], errors: [ErrorRecord],
+                                   language: String, receipts: [SpeakEvidenceReceipt]) {
         blobWriteGeneration &+= 1
         let generation = blobWriteGeneration
         let previous = blobWriteTask
@@ -2879,7 +3077,8 @@ final class AppStore {
             await previous?.value
             guard !Task.isCancelled, let self, self.blobWriteGeneration == generation,
                   let defaults = self.persistence else { return }
-            let blobs = await Self.encodeBlobsOffMainActor(gaps: gaps, concepts: concepts, errors: errors)
+            let blobs = await Self.encodeBlobsOffMainActor(gaps: gaps, concepts: concepts, errors: errors,
+                                                          language: language, receipts: receipts)
             guard !Task.isCancelled, self.blobWriteGeneration == generation else { return }
             self.write(blobs, to: defaults)
             self.blobWriteTask = nil
@@ -2899,18 +3098,20 @@ final class AppStore {
         if let data = blobs.errors { defaults.set(data, forKey: errorsKey) }
     }
 
-    private nonisolated static func encodeBlobs(gaps: [GapItem], concepts: [Concept],
-                                                errors: [ErrorRecord]) -> EncodedBlobs {
+    private nonisolated static func encodeBlobs(gaps: [GapItem], concepts: [Concept], errors: [ErrorRecord],
+                                               language: String, receipts: [SpeakEvidenceReceipt]) -> EncodedBlobs {
         let encoder = makeEncoder()
+        let savedConcepts = receipts.isEmpty ? try? encoder.encode(concepts)
+            : try? encoder.encode(SpeakEvidenceConceptsBlob(language: language, concepts: concepts, receipts: receipts))
         return EncodedBlobs(gaps: try? encoder.encode(gaps),
-                            concepts: try? encoder.encode(concepts),
+                            concepts: savedConcepts,
                             errors: try? encoder.encode(errors))
     }
 
-    private nonisolated static func encodeBlobsOffMainActor(gaps: [GapItem], concepts: [Concept],
-                                                            errors: [ErrorRecord]) async -> EncodedBlobs {
+    private nonisolated static func encodeBlobsOffMainActor(gaps: [GapItem], concepts: [Concept], errors: [ErrorRecord],
+                                                           language: String, receipts: [SpeakEvidenceReceipt]) async -> EncodedBlobs {
         await Task.detached(priority: .utility) {
-            encodeBlobs(gaps: gaps, concepts: concepts, errors: errors)
+            encodeBlobs(gaps: gaps, concepts: concepts, errors: errors, language: language, receipts: receipts)
         }.value
     }
 
@@ -2951,6 +3152,36 @@ private nonisolated struct EncodedBlobs: Sendable {
     var errors: Data?
 }
 
+/// Local envelopes that commit the updated concepts and their idempotency receipts in one value.
+private nonisolated struct SpeakEvidenceConceptsBlob: Codable {
+    let language: String
+    let concepts: [Concept]
+    let receipts: [SpeakEvidenceReceipt]
+
+    init(language: String, concepts: [Concept], receipts: [SpeakEvidenceReceipt]) {
+        self.language = language
+        self.concepts = concepts
+        self.receipts = receipts
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        language = try container.decode(String.self, forKey: .language)
+        receipts = try container.decode([SpeakEvidenceReceipt].self, forKey: .receipts)
+        let wrapped = try container.decode([FailableDecodable<Concept>].self, forKey: .concepts)
+        concepts = wrapped.compactMap(\.value)
+        if !wrapped.isEmpty && concepts.isEmpty {
+            throw DecodingError.dataCorruptedError(forKey: .concepts, in: container,
+                                                   debugDescription: "No saved concepts could be read")
+        }
+    }
+}
+
+private nonisolated struct SpeakEvidenceParkedBlob: Codable {
+    let records: LanguageKeyed<LanguageRecord>
+    let receipts: LanguageKeyed<[SpeakEvidenceReceipt]>
+}
+
 /// Outcome of reading one persisted blob.
 private nonisolated enum BlobResult<T> {
     case absent
@@ -2978,10 +3209,12 @@ extension AppStore {
     /// weight, exactly as `recordAnswer` does for a format-derived grade. `.again`
     /// is a miss; every other grade is a correct answer.
     func recordGradedAnswer(gapId: String, grade: ReviewGrade, format: AnswerFormat,
-                            conceptWeight: Double = 1, isCheckIn: Bool? = nil, now: Date = Date()) {
+                            conceptWeight: Double = 1, isCheckIn: Bool? = nil, now: Date = Date(),
+                            firstTry: Bool = true) {
         let weight = Tuning.formatEvidenceWeight(format) * conceptWeight
         recordReview(gapId: gapId, correct: grade != .again, grade: grade, conceptWeight: weight,
-                     isCheckIn: Self.checkInRole(isCheckIn, format: format), format: format, now: now)
+                     isCheckIn: Self.checkInRole(isCheckIn, format: format), format: format, now: now,
+                     independentAnswer: firstTry)
     }
 }
 
@@ -3206,7 +3439,11 @@ extension AppStore {
             guard !isPrerequisiteBlocked(gap, blocked: blocked) else { continue }
             if gap.isMastered {
                 if gap.isDueForMasteryCheck(at: now) { count += 1 }
-            } else if gap.nextReviewAt <= now && !gap.needsTranslation {
+            } else if gap.nextReviewAt <= now && !gap.needsTranslation && !gap.isNew {
+                // Engine audit B6: a never-answered item is not a review. Forty seeded
+                // items used to read "50 reviews due" beside ten real ones. `dueNow`
+                // still lists them, after the reviews (`ConceptSelector.selectScoped`),
+                // so a Review lesson with room left tops up with them.
                 count += 1
             }
         }
@@ -3241,8 +3478,8 @@ extension AppStore {
     func foundationSlice(conceptIds: [String], excludedHeadwords: Set<String> = [],
                          existingIds: Set<String> = [], now: Date = Date()) -> [GapItem] {
         // Task #36: the bundled curriculum is one language's; it never seeds another's record.
-        guard activeLanguageHasAuthoredContent else { return [] }
-        let slice = FoundationSeeder.slice(from: foundationContent(now), conceptIds: conceptIds,
+        guard activeLanguageHasAuthoredContent || activePack != nil else { return [] }
+        let slice = FoundationSeeder.slice(from: curriculumContent(now), conceptIds: conceptIds,
                                            excludedHeadwords: excludedHeadwords, existingIds: existingIds)
         return FoundationSeeder.staggered(slice, batch: Tuning.foundationSeedBatch, now: now, calendar: calendar)
     }
@@ -3258,7 +3495,7 @@ extension AppStore {
             guard gap.sourceType == .foundation, !gap.isProbe else { return nil }
             return gap.conceptId
         })
-        return FoundationSeeder.bridgeConceptIds.allSatisfy { seeded.contains($0) }
+        return curriculumBridgeConceptIds.allSatisfy { seeded.contains($0) }
     }
 
     /// Seed the A2 bridge slice once reading is open (D3/D4): the Foundation gaps of
@@ -3270,7 +3507,7 @@ extension AppStore {
     func seedBridgeContentIfNeeded(now: Date = Date()) -> Int {
         guard readiness(for: .reading) == .unlocked, !hasBridgeContent else { return 0 }
         let existingHeadwords = Set(gaps.map { FoundationSeeder.headwordKey($0.frenchWord) })
-        let slice = foundationSlice(conceptIds: FoundationSeeder.bridgeConceptIds,
+        let slice = foundationSlice(conceptIds: curriculumBridgeConceptIds,
                                     excludedHeadwords: existingHeadwords,
                                     existingIds: Set(gaps.map { $0.id }), now: now)
         guard !slice.isEmpty else { return 0 }
@@ -3321,7 +3558,7 @@ extension AppStore {
         if let contentKeyCache {
             keys = contentKeyCache
         } else {
-            keys = FoundationSeeder.contentKeys(foundationContent(now))
+            keys = FoundationSeeder.contentKeys(curriculumContent(now))
             contentKeyCache = keys
         }
         return FoundationSeeder.holdsCurriculum(keys[conceptId] ?? [], conceptGaps: gaps(forConcept: conceptId))
@@ -3333,11 +3570,11 @@ extension AppStore {
     var foundationSeedConceptIds: [String] {
         let seeded = Set(gaps.compactMap { gap -> String? in
             guard gap.sourceType == .foundation, !gap.isProbe, let cid = gap.conceptId,
-                  ConceptTaxonomy.baseConceptIds.contains(cid) else { return nil }
+                  curriculumBaseConceptIds.contains(cid) else { return nil }
             return cid
         })
-        let ordered = FoundationSeeder.baseConceptIds.filter { seeded.contains($0) }
-        return ordered.isEmpty ? FoundationSeeder.baseConceptIds : ordered
+        let ordered = curriculumBaseOrder.filter { seeded.contains($0) }
+        return ordered.isEmpty ? curriculumBaseOrder : ordered
     }
 
     /// Denominator of the Foundation progress bar: seeded base concepts (D10).
@@ -3376,7 +3613,7 @@ extension AppStore {
     /// The content lexicon the tagger reads (built once, on first use).
     var tagLexicon: [String: String] {
         if let cachedTagLexicon { return cachedTagLexicon }
-        let built = tagLexiconProvider()
+        let built = activePack.map { HeuristicTagger.lexicon(from: $0.file) } ?? tagLexiconProvider()
         cachedTagLexicon = built
         return built
     }
@@ -3392,6 +3629,163 @@ extension AppStore {
 
     // MARK: Capture from a draft (E4 / E6 / E7)
 
+    /// The context of the caller opening its own on-device Library. Classroom
+    /// contexts have no access to the learner's private Library.
+    var personalLibraryAccess: LibraryAccess { libraryAccess(in: .personal) }
+
+    func libraryAccess(in scope: ContextualCaptureScope) -> LibraryAccess {
+        LibraryAccess(ownerID: lastSignedInUserId, guestRecordID: lastSignedInUserId == nil ? guestRecordId : nil,
+                      targetLanguageCode: activeLanguageCode, scope: scope, activationEpoch: learnerActivation.epoch)
+    }
+
+    private func isInPersonalLibrary(_ gap: GapItem) -> Bool {
+        LibraryCatalog.hasMet(gap)
+            && (gap.language ?? LanguageOffer.authoredContentLanguageCode) == activeLanguageCode
+    }
+
+    func libraryMatches(query: String, access: LibraryAccess,
+                        limit: Int = Tuning.smartSearchMaxOnDevice) -> [LibraryCardMatch] {
+        guard access == personalLibraryAccess else { return [] }
+        let folded = SmartSearchText.fold(query)
+        guard !folded.isEmpty else { return [] }
+        let matches = gaps.filter {
+            isInPersonalLibrary($0) && (SmartSearchLocal.matches($0.frenchWord, query: query)
+                                        || SmartSearchLocal.matches($0.englishTranslation, query: query))
+        }.sorted { lhs, rhs in
+            let leftExact = SmartSearchText.fold(lhs.frenchWord) == folded
+            let rightExact = SmartSearchText.fold(rhs.frenchWord) == folded
+            if leftExact != rightExact { return leftExact }
+            if lhs.frenchWord.count != rhs.frenchWord.count { return lhs.frenchWord.count < rhs.frenchWord.count }
+            return lhs.id < rhs.id
+        }
+        return matches.prefix(max(0, limit)).map { gap in
+            LibraryCardMatch(reference: LibraryCardReference(cardID: gap.id, access: access),
+                             surfaceForm: gap.frenchWord, meaning: gap.englishTranslation, isMastered: gap.isMastered)
+        }
+    }
+
+    func openLibraryCard(_ reference: LibraryCardReference, access: LibraryAccess) -> GapItem? {
+        guard access == personalLibraryAccess, reference.access == access else { return nil }
+        return gaps.first { $0.id == reference.cardID && isInPersonalLibrary($0) }
+    }
+
+    /// Replace the item's current approved projection. A cleared or replaced
+    /// cue is checked again before an open sheet can show meaning or save.
+    func setReviewedScriptSurface(_ surface: ReviewedScriptSurface?, for route: ReviewedScriptRoute) {
+        let access = personalLibraryAccess
+        if managedReviewedScriptRoutes[access]?.contains(where: { $0.exactlyMatches(route) }) != true {
+            managedReviewedScriptRoutes[access, default: []].append(route)
+        }
+        reviewedScriptSurfaces.removeAll { $0.route.exactlyMatches(route) }
+        if let surface, surface.route.exactlyMatches(route), surface.access == personalLibraryAccess {
+            reviewedScriptSurfaces.append(surface)
+        }
+    }
+
+    func reviewedScriptSurface(for route: ReviewedScriptRoute) -> ReviewedScriptSurface? {
+        let access = personalLibraryAccess
+        return reviewedScriptSurfaces.first { $0.access == access && $0.route.exactlyMatches(route) }
+    }
+
+    func managesReviewedScriptRoute(_ route: ReviewedScriptRoute) -> Bool {
+        managedReviewedScriptRoutes[personalLibraryAccess]?.contains { $0.exactlyMatches(route) } == true
+    }
+
+    /// A return from the shared analysis endpoint may only enrich the same
+    /// registered authority, while the same account and pack remain current.
+    @discardableResult
+    func loadReviewedScriptSurface(
+        for route: ReviewedScriptRoute, onlyCue reference: ReviewedSourceAnalysis.Reference? = nil
+    ) async -> Bool {
+        guard var snapshot = reviewedScriptSurface(for: route), let pack = reviewedScriptPackVersion else { return false }
+        let indices = snapshot.cues.indices.filter {
+            reference == nil || snapshot.cues[$0].authority?.reference == reference
+        }
+        if reference != nil && indices.count != 1 { return false }
+        let surfaceID = snapshot.id
+        let loadID = UUID()
+        reviewedScriptLoads[surfaceID] = loadID
+        defer {
+            if reviewedScriptLoads[surfaceID] == loadID { reviewedScriptLoads[surfaceID] = nil }
+        }
+        for index in indices {
+            guard let authority = snapshot.cues[index].authority,
+                  authority.reference.packVersion.utf8.elementsEqual(pack.utf8) else { continue }
+            let analysis = await ReviewedSourceAnalysis.load(authority.reference)
+            guard !Task.isCancelled, reviewedScriptLoads[surfaceID] == loadID,
+                  reviewedScriptSurface(for: route)?.id == surfaceID,
+                  reviewedScriptPackVersion?.utf8.elementsEqual(pack.utf8) == true else { return false }
+            snapshot.cues[index].analysis = analysis.flatMap {
+                $0.matches(snapshot.cues[index].original, active: authority) ? $0 : nil
+            }
+        }
+        guard reviewedScriptLoads[surfaceID] == loadID,
+              let index = reviewedScriptSurfaces.firstIndex(where: { $0.id == surfaceID }),
+              reviewedScriptSurface(for: route)?.id == surfaceID else { return false }
+        reviewedScriptSurfaces[index] = snapshot
+        return true
+    }
+
+    var reviewedScriptPackVersion: String? {
+        currentTargetLanguage.profile?.packVersion
+    }
+
+    func reviewedScriptMeaning(for selection: ContextualCaptureSelection) -> ReviewedCaptureGloss? {
+        guard let route = selection.reviewedRoute, let pack = reviewedScriptPackVersion else { return nil }
+        return reviewedScriptSurface(for: route)?.meaning(for: selection, activePack: pack)
+    }
+
+    func reviewedScriptReading(for selection: ContextualCaptureSelection) -> String? {
+        guard let route = selection.reviewedRoute, let pack = reviewedScriptPackVersion else { return nil }
+        return reviewedScriptSurface(for: route)?.reading(for: selection, activePack: pack)
+    }
+
+    func canSaveContextualSelection(_ selection: ContextualCaptureSelection, access: LibraryAccess) -> Bool {
+        guard selection.isValid, access == libraryAccess(in: selection.scope),
+              selection.targetLanguageCode == activeLanguageCode else { return false }
+        if selection.reviewedRoute != nil || selection.spans.contains(where: { $0.reviewedReference != nil }) {
+            guard let route = selection.reviewedRoute, let pack = reviewedScriptPackVersion,
+                  let surface = reviewedScriptSurface(for: route) else { return false }
+            return surface.allowsSave(selection, activePack: pack)
+        }
+        if case .classroom = selection.scope, access.ownerID == nil { return false }
+        return maySaveContextualSelection?(selection, access) == true
+    }
+
+    func reviewedContextualGloss(for selection: ContextualCaptureSelection, access: LibraryAccess?,
+                                 reviewed: ReviewedCaptureGloss?) -> ReviewedCaptureGloss? {
+        guard let access, canSaveContextualSelection(selection, access: access) else { return nil }
+        if selection.reviewedRoute != nil { return reviewedScriptMeaning(for: selection) }
+        guard let reviewed, reviewed.attests(selection) else { return nil }
+        return reviewed
+    }
+
+    func isCaptureSaved(_ draft: CaptureDraft) -> Bool {
+        if let selection = draft.contextualSelection {
+            guard let access = draft.captureAccess, canSaveContextualSelection(selection, access: access) else { return false }
+        }
+        return existingCard(matching: draft) != nil
+    }
+
+    private func existingCard(matching draft: CaptureDraft) -> GapItem? {
+        if let selection = draft.contextualSelection {
+            return savedContextualCard(selection: selection, sense: draft.reviewedGloss?.sense)
+        }
+        let key = Self.captureKey(draft.frenchWord)
+        // Legacy cards were keyed by headword within their personal target record.
+        return gaps.first { !$0.isProbe && $0.contextualSelection == nil && Self.captureKey($0.frenchWord) == key }
+    }
+
+    private func savedContextualCard(selection: ContextualCaptureSelection, sense: ReviewedSense?) -> GapItem? {
+        gaps.first { gap in
+            guard isInPersonalLibrary(gap), let original = gap.contextualSelection else { return false }
+            if let sense, let saved = gap.reviewedSense {
+                return sense.inventoryID == saved.inventoryID && sense.senseID == saved.senseID
+            }
+            return sense == nil && original.exactlyMatches(selection)
+        }
+    }
+
     /// Turn a capture draft into a scheduled, deduped gap. Category, level and
     /// difficulty come from `CaptureBuilder` (gloss detail + source level + the
     /// learner's level); `irtDifficulty` and the FSRS state from the store
@@ -3402,7 +3796,39 @@ extension AppStore {
     /// confidence); otherwise tagging is queued. Returns what happened so the
     /// surface can say "Saved" / "Already in your deck".
     @discardableResult
-    func capture(_ draft: CaptureDraft, now: Date = Date()) -> CaptureOutcome {
+    func capture(_ requested: CaptureDraft, currentCue: SourceTextCue? = nil, now: Date = Date()) -> CaptureOutcome {
+        var draft = requested
+        if let selection = draft.contextualSelection {
+            guard let access = draft.captureAccess, canSaveContextualSelection(selection, access: access) else { return .rejected }
+            if selection.reviewedRoute != nil, let gloss = draft.reviewedGloss, gloss != reviewedScriptMeaning(for: selection) {
+                return .rejected
+            }
+            if let reviewed = draft.reviewedGloss {
+                guard let attested = CaptureBuilder.contextualDraft(selection: selection, access: access,
+                    sourceType: draft.sourceType, sourceTab: draft.sourceTab, lookup: .gloss(reviewed.gloss),
+                    reviewed: reviewed, sourceLevel: draft.sourceLevel, note: draft.note) else { return .rejected }
+                draft = attested
+            }
+            draft.frenchWord = selection.surfaceForm
+            draft.contextSentence = selection.spans.map(\.sourceText).joined(separator: "\n")
+        } else if draft.reviewedGloss != nil {
+            return .rejected
+        }
+        if let span = draft.sourceSpan {
+            // Use the host's current cue. A pending draft carries its old snapshot.
+            guard let currentCue,
+                  span.reference.targetLanguage == activeLanguageCode,
+                  span.reference.targetLanguage == currentTargetLanguage.code,
+                  currentCue.text.utf8.elementsEqual(draft.contextSentence.utf8),
+                  let selected = span.text(in: currentCue),
+                  selected.utf8.elementsEqual(draft.frenchWord.utf8) else { return .rejected }
+            if let existing = gaps.first(where: { !$0.isProbe && $0.originalContext?.sourceSpan == span }) {
+                guard existing.originalContext?.sentence.utf8.elementsEqual(currentCue.text.utf8) == true else {
+                    return .rejected
+                }
+                return .duplicate(existing)
+            }
+        }
         let word = draft.frenchWord.trimmingCharacters(in: .whitespacesAndNewlines)
         // A headword has to be a word or a short phrase: "2030" or "%" picked out
         // of an article body is text, not vocabulary, and a whole paragraph swept
@@ -3414,12 +3840,12 @@ extension AppStore {
         // away in every format the scheduler can build for it, while still booking
         // FSRS progress and concept evidence — so it is never a card (read-8-2).
         guard !CaptureBuilder.isSelfGlossed(headword: word, meaning: draft.englishTranslation) else { return .rejected }
-        if let existing = existingGap(forWord: word) {
+        if draft.sourceSpan == nil, let existing = existingCard(matching: draft) {
             // A form that two tenses spell the same way is ONE card in a deck
             // keyed by headword, so the conjugation tables ask for the second
             // reading to be folded into the card that already holds it (read-4-2)
             // rather than the page claiming the tense on screen is already saved.
-            if draft.mergeIntoExisting, let extended = extendCard(existing, with: draft) {
+            if draft.contextualSelection == nil, draft.mergeIntoExisting, let extended = extendCard(existing, with: draft) {
                 return .saved(extended)
             }
             return .duplicate(existing)
@@ -3434,7 +3860,9 @@ extension AppStore {
         let explanation = [draft.explanation.trimmingCharacters(in: .whitespacesAndNewlines),
                            note.isEmpty ? "" : "Note: \(note)"]
             .filter { !$0.isEmpty }.joined(separator: " · ")
-        let context = draft.contextSentence.trimmingCharacters(in: .whitespacesAndNewlines)
+        let context = draft.sourceSpan == nil && draft.contextualSelection == nil
+            ? draft.contextSentence.trimmingCharacters(in: .whitespacesAndNewlines)
+            : draft.contextSentence
         // The example is the gloss's own sentence, else the sentence the word was
         // met in — never the bare term.
         let example = draft.exampleSentence.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -3462,21 +3890,57 @@ extension AppStore {
             relatedWords: draft.relatedWords,
             originalContext: context.isEmpty ? nil : OriginalContext(sentence: context, translation: nil,
                                                                       sourceTab: draft.sourceTab, capturedAt: now,
-                                                                      reExposureCount: 0),
+                                                                      reExposureCount: 0, sourceSpan: draft.sourceSpan),
             conceptId: linked?.id,
             now: now
         )
         gap.needsTranslation = translation.isEmpty
         gap.isTestable = draft.isTestable
+        if let span = draft.sourceSpan { gap.language = span.reference.targetLanguage }
+        if let selection = draft.contextualSelection {
+            gap.contextualSelection = selection
+            gap.language = selection.targetLanguageCode
+            gap.reviewedSense = draft.reviewedGloss?.sense
+        }
         let alternatives = (draft.acceptedAnswers ?? [])
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty && $0 != word }
         gap.acceptedAnswers = alternatives.isEmpty ? nil : alternatives
-        guard captureGap(gap) else {
-            return existingGap(forWord: word).map { .duplicate($0) } ?? .rejected
+        if let selection = gap.contextualSelection, gap.reviewedSense != nil,
+           let index = gaps.firstIndex(where: {
+               $0.needsTranslation && isInPersonalLibrary($0) && $0.contextualSelection?.exactlyMatches(selection) == true
+           }) {
+            finishContextualCapture(gap, at: index)
+            return .saved(gaps[index])
         }
+        addGap(gap)
         noteLearnerSave()
         return .saved(gaps.first { $0.id == gap.id } ?? gap)
+    }
+
+    /// A newly reviewed lookup may complete an offline save for this exact
+    /// selection. Keep the original identity, encounter and review state.
+    private func finishContextualCapture(_ resolved: GapItem, at index: Int) {
+        gaps[index].englishTranslation = resolved.englishTranslation
+        if !resolved.explanation.isEmpty {
+            let previous = gaps[index].explanation
+            gaps[index].explanation = [resolved.explanation, previous].filter { !$0.isEmpty }.joined(separator: " · ")
+        }
+        gaps[index].exampleSentence = resolved.exampleSentence
+        gaps[index].exampleTranslation = resolved.exampleTranslation
+        gaps[index].pronunciation = resolved.pronunciation
+        gaps[index].category = resolved.category
+        gaps[index].partOfSpeech = resolved.partOfSpeech
+        gaps[index].gender = resolved.gender
+        gaps[index].article = resolved.article
+        gaps[index].baseForm = resolved.baseForm
+        gaps[index].register = resolved.register
+        gaps[index].relatedWords = resolved.relatedWords
+        gaps[index].reviewedSense = resolved.reviewedSense
+        gaps[index].needsTranslation = false
+        gapsSinceLastLesson += 1
+        save()
+        tagConcept(for: gaps[index].id)
     }
 
     /// Fold a second reading of a headword the deck already holds into that card:
@@ -3531,7 +3995,9 @@ extension AppStore {
     /// no longer pending — filled in, or dropped as self-glossed (below).
     @discardableResult
     func applyResolvedTranslation(gapId: String, gloss: WordGloss) -> Bool {
-        guard gloss.isUsable, let idx = gaps.firstIndex(where: { $0.id == gapId }) else { return false }
+        guard gloss.isUsable,
+              let idx = gaps.firstIndex(where: { $0.id == gapId && $0.needsTranslation && $0.contextualSelection == nil })
+        else { return false }
         // The meaning came back as the headword itself ("situation" → "situation").
         // `capture` refuses such a draft outright and the save buttons grey out for
         // it (read-8-2), but a word saved offline is only glossed later — and a live
@@ -3595,7 +4061,10 @@ extension AppStore {
         guard !isResolvingTranslations else { return 0 }
         isResolvingTranslations = true
         defer { isResolvingTranslations = false }
-        let batch = pendingTranslations
+        let access = personalLibraryAccess
+        // The original contextual source may be private, synthetic or in a
+        // different language than the legacy French lookup supports.
+        let batch = pendingTranslations.filter { $0.contextualSelection == nil }
             .sorted { a, b in
                 let ta = translationAttempts[a.id] ?? 0, tb = translationAttempts[b.id] ?? 0
                 if ta != tb { return ta < tb }
@@ -3606,7 +4075,9 @@ extension AppStore {
         var failureStreak = 0
         for gap in batch {
             let context = gap.originalContext?.sentence ?? ""
-            switch await resolver(gap.frenchWord, context) {
+            let lookup = await resolver(gap.frenchWord, context)
+            guard access == personalLibraryAccess else { return resolved }
+            switch lookup {
             case .gloss(let g):
                 if applyResolvedTranslation(gapId: gap.id, gloss: g) {
                     resolved += 1
@@ -4112,9 +4583,15 @@ extension AppStore {
     /// that is not on offer — a "Coming soon" language can never be saved.
     @discardableResult
     func chooseLanguages(native: AppLanguage, target: AppLanguage) -> Bool {
-        guard let pair = LanguagePair.resolve(native: native, target: target) else { return false }
-        languagePair = pair
-        adoptChosenTargetLanguage(pair.target.code)   // task #36: the learner's language list follows
+        chooseLanguages(native: native, targetCode: target.code)
+    }
+
+    @discardableResult
+    func chooseLanguages(native: AppLanguage, targetCode: String) -> Bool {
+        guard let code = TargetLanguageProfile.normalizedCode(targetCode),
+              native.isAvailableAsNative, native.code != code, targetAdmission(code: code).available,
+              adoptChosenTargetLanguage(code) else { return false }
+        languagePair = LanguagePair(native: native, targetCode: code)
         switchFeedTasteToCurrentLanguage()   // FE-21: each target language keeps its own taste
         // A device choice, not learner progress: it never bumps the sync clock.
         save(pushToCloud: false)
@@ -4155,25 +4632,222 @@ extension AppStore {
         !isGuest && !hasCompletedAssessment && loadError == nil
     }
 
-    /// "Take a placement test": the existing adaptive placement on the bundled
-    /// probes — the same bank `AssessmentView` builds. Feed it answers, then hand
-    /// its `result()` to `applyPlacementTest(_:)`.
+    private var bundledPlacementIdentity: PlacementPackIdentity? {
+        if let pack = activePack { return pack.placementIdentity }   // Codex integration: the language's own pack
+        guard activeLanguageHasAuthoredContent else { return nil }
+        // These assets are shipped together and cannot change during the running build.
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "local"
+        return PlacementPackIdentity(languageCode: activeLanguageCode, variety: "standard-european",
+                                     revision: "bundled-foundation-\(build)")
+    }
+
+    private func authorizedPlacementInput() -> PlacementInput? {
+        guard let config = languageConfig(code: activeLanguageCode),
+              let input = placementInventory?(activeLanguageCode),
+              input.identity.languageCode == activeLanguageCode,
+              !input.identity.variety.isEmpty, !input.identity.revision.isEmpty,
+              config.allowedVarieties.isEmpty || config.allowedVarieties.contains(input.identity.variety)
+        else { return nil }
+        return input
+    }
+
+    private var currentPlacementPackIdentity: PlacementPackIdentity? {
+        if placementInventory != nil { return authorizedPlacementInput()?.identity }
+        return bundledPlacementIdentity
+    }
+
+    private func currentPlacementInput() -> PlacementInput? {
+        if placementInventory != nil { return authorizedPlacementInput() }
+        if let pack = activePack { return pack.placementInput }   // Codex integration: the language's own pack
+        guard let identity = bundledPlacementIdentity else { return nil }
+        let taxonomy = ConceptTaxonomy.seed()
+        let probes = taxonomy.reduce(into: [String: [FoundationProbeContent]]()) { $0[$1.id] = probeContent($1.id) }
+        let items = taxonomy.reduce(into: [String: [FoundationItemContent]]()) { $0[$1.id] = FoundationContentLoader.items(for: $1.id) }
+        return PlacementInput(identity: identity, concepts: taxonomy, baseConceptIds: ConceptTaxonomy.baseConceptIds,
+                              probes: probes, items: items, usesBundledFallback: true)
+    }
+
+    var canTakePlacementTest: Bool { currentPlacementPackIdentity != nil }
+
     func makePlacementTest(seed: UInt64? = nil) -> PlacementEngine {
-        PlacementEngine(bank: AssessmentService.placementBank(concepts: concepts, probes: probeContent), seed: seed)
+        let input = currentPlacementInput()
+        let bank = input.map { snapshot in
+            AssessmentService.placementBank(concepts: snapshot.concepts,
+                                            targetLanguageCode: snapshot.identity.languageCode,
+                                            includeBundledFallback: snapshot.usesBundledFallback,
+                                            probes: { (snapshot.probes[$0] ?? []).filter(\.isUsable) })
+        } ?? []
+        return PlacementEngine(bank: bank, seed: seed, targetLanguageCode: activeLanguageCode,
+                               activation: learnerActivation, input: input)
     }
 
-    /// Apply a finished placement test: a first placement, or a retake that only
-    /// adds evidence (`applyPlacement`).
+    @discardableResult
+    func recordPlacementAnswer(_ question: AssessmentQuestion, correct: Bool, in engine: inout PlacementEngine) -> Bool {
+        guard let activation = engine.activation, isCurrentActivation(activation),
+              let identity = engine.packIdentity, identity == currentPlacementPackIdentity else { return false }
+        let count = engine.asked.count
+        engine.record(question, correct: correct)
+        return engine.asked.count > count
+    }
+
+    /// Apply a finished placement only while the captured activation and pack are eligible.
     func applyPlacementTest(_ result: PlacementResult, now: Date = Date()) {
+        guard let activation = result.activation, isCurrentActivation(activation),
+              result.isDeclaredBeginner || result.packIdentity != nil else { return }
         applyPlacement(result, isFirstRun: !hasCompletedAssessment, now: now)
+        // A taken test supersedes the no-test estimate: its evidence is the record now.
+        if !result.isDeclaredBeginner, hasStartedContinuousPlacement {
+            continuousPlacement.discard(learner: speakEvidenceLearner)
+        }
     }
 
-    /// "Let Okiri figure it out": the existing declared-beginner placement. The
-    /// learner starts in Foundation at A1 and the level then adapts from feed and
-    /// lesson answers. A learner already placed keeps their placement.
+    var hasStartedContinuousPlacement: Bool {
+        continuousPlacement.hasStarted(learner: speakEvidenceLearner, languageCode: activeLanguageCode)
+    }
+
+    /// "Let Okiri figure it out". The learner is placed exactly as a declared
+    /// beginner (Foundation at A1, `hasCompletedAssessment`), so every surface
+    /// that waits for placement — Home, Profile, ListenView's "easiest first",
+    /// CloudSync — treats them as placed from the first tap. On top of that
+    /// placement the continuous estimator starts listening to eligible graded
+    /// lesson answers; once it commits a starting point above the placed level,
+    /// `commitContinuousStartingPoint` raises the level (never lowers it, D8).
+    /// A learner already placed by a test keeps their placement and gets no ledger.
+    func startContinuousPlacement(now: Date = Date()) {
+        guard loadError == nil else { return }
+        if !hasStartedContinuousPlacement {
+            guard !hasCompletedAssessment else { return }
+            placeAsDeclaredBeginner(now: now)
+            guard hasCompletedAssessment else { return }
+        }
+        let variety = currentPlacementPackIdentity?.variety
+            ?? languageConfig(code: activeLanguageCode)?.allowedVarieties.first ?? ""
+        activateContinuousPlacement(variety: variety)
+        continuousPlacement.start(now: now)
+    }
+
+    /// The estimate's first committed starting point, applied to the placed
+    /// record once. It only raises the level and ability (the declared-beginner
+    /// floor is A1); it never touches certified mastery.
+    @discardableResult
+    func commitContinuousStartingPoint(now: Date = Date()) -> CEFRLevel? {
+        guard hasStartedContinuousPlacement, hasCompletedAssessment, loadError == nil,
+              let band = continuousPlacementStartingPoint(now: now) else { return nil }
+        if band.order > assessedLevel.order {
+            assessedLevel = band
+            abilityTheta = max(abilityTheta, theta(for: band))
+            save()
+        }
+        return band
+    }
+
+    private func activateContinuousPlacement(variety: String) {
+        continuousPlacement.activate(
+            ContinuousPlacementScope(learner: speakEvidenceLearner, workspace: .personal,
+                                     languageCode: activeLanguageCode, variety: variety),
+            epoch: learnerActivation.epoch
+        )
+    }
+
+    /// Existing Personal lesson entry point. Only exact authored, first-exposure
+    /// tasks supply a seed estimate. Generated and saved user material need
+    /// their own verified assessment inventory.
+    func beginContinuousLessonAttempt(
+        _ question: LessonQuestion, previouslyExposed: Bool, now: Date = Date()
+    ) -> ContinuousPlacementAttempt? {
+        guard hasStartedContinuousPlacement, loadError == nil,
+              !previouslyExposed, question.source == .local, !question.isRemedial,
+              let pack = currentPlacementPackIdentity,
+              let item = continuousLessonItem(question) else { return nil }
+        activateContinuousPlacement(variety: pack.variety)
+        continuousPlacement.start(now: now)
+        return continuousPlacement.begin(itemID: item.id, inventory: .init(pack: pack, items: [item]), now: now)
+    }
+
+    func recordContinuousLessonOutcome(
+        _ attempt: ContinuousPlacementAttempt, correct: Bool, assisted: Bool, now: Date = Date()
+    ) {
+        guard hasStartedContinuousPlacement, loadError == nil,
+              let pack = currentPlacementPackIdentity else { return }
+        activateContinuousPlacement(variety: pack.variety)
+        continuousPlacement.record(attempt, outcome: .graded(correct: correct, assisted: assisted),
+                                   inventory: .init(pack: pack, items: [attempt.capturedItem]), now: now)
+        commitContinuousStartingPoint(now: now)
+    }
+
+    /// A working estimate for Personal content selection. Callers can use the
+    /// individual reading and listening beliefs independently.
+    func continuousPlacementEstimate(now: Date = Date()) -> ContinuousPlacementEstimate? {
+        guard hasStartedContinuousPlacement, let pack = currentPlacementPackIdentity else { return nil }
+        activateContinuousPlacement(variety: pack.variety)
+        return continuousPlacement.estimate(pack: pack, now: now)
+    }
+
+    func continuousPlacementStartingPoint(now: Date = Date()) -> CEFRLevel? {
+        guard hasStartedContinuousPlacement, let pack = currentPlacementPackIdentity else { return nil }
+        activateContinuousPlacement(variety: pack.variety)
+        return continuousPlacement.startingPoint(pack: pack, now: now)
+    }
+
+    private func continuousLessonItem(_ question: LessonQuestion) -> ContinuousPlacementItem? {
+        let gap = question.gap
+        guard gap.sourceType == .foundation, gap.reviewCount == 0, gap.lastReviewedAt == nil,
+              !gaps.contains(where: { $0.id == gap.id && $0.reviewCount > 0 }),
+              let id = gap.contentItemId, let concept = gap.conceptId,
+              let level = gap.cefrLevel, gap.category == .vocabulary || gap.category == .grammar else { return nil }
+        if question.isProbe {
+            let probes = placementInventory == nil ? (activePack?.probes(for: concept) ?? FoundationContentLoader.probes(for: concept))
+                : authorizedPlacementInput()?.probes[concept] ?? []
+            guard question.kind == .multipleChoice,
+                  let authored = probes.first(where: { $0.id == id && $0.isUsable }),
+                  authored.fr == gap.frenchWord, authored.en == question.correctAnswer,
+                  authored.ask == gap.probePrompt,
+                  Set(question.options) == Set(authored.options + [authored.en]),
+                  question.options.count == authored.options.count + 1 else { return nil }
+            let skill: ContinuousPlacementSkill = gap.category == .grammar ? .grammar : .vocabulary
+            return ContinuousPlacementItem(id: id, stimulusID: id, skill: skill,
+                                           difficulty: Tuning.irtDifficulty(for: level),
+                                           guess: 1 / Double(question.options.count))
+        }
+        let items: [FoundationItemContent]
+        if placementInventory != nil {
+            guard let input = authorizedPlacementInput() else { return nil }
+            items = input.items[concept] ?? []
+        } else {
+            items = activePack?.items(for: concept) ?? FoundationContentLoader.items(for: concept)
+        }
+        guard let source = items.first(where: { $0.id == id }), source.fr == gap.frenchWord,
+              source.en == gap.englishTranslation, source.ex == gap.exampleSentence else { return nil }
+        let skill: ContinuousPlacementSkill
+        let guess: Double
+        switch question.kind {
+        case .multipleChoice:
+            guard Set(question.options).count == question.options.count, question.options.count >= 2,
+                  question.correctAnswer == (question.isReversed ? source.fr : source.en),
+                  question.options.contains(question.correctAnswer) else { return nil }
+            skill = gap.category == .grammar ? .grammar : .vocabulary
+            guess = 1 / Double(question.options.count)
+        case .trueFalse:
+            guard let shown = question.claimedMeaning,
+                  question.correctAnswer == (shown == source.en ? "True" : "False") else { return nil }
+            skill = gap.category == .grammar ? .grammar : .vocabulary
+            guess = 0.5
+        case .fillBlank, .translation:
+            let expected = question.kind == .fillBlank ? source.verifiedBlank : source.fr
+            guard question.correctAnswer == expected else { return nil }
+            skill = gap.category == .grammar ? .grammar : .writing
+            guess = 0
+        case .arrange, .match:
+            return nil
+        }
+        return ContinuousPlacementItem(id: id, stimulusID: id, skill: skill,
+                                       difficulty: Tuning.irtDifficulty(for: level), guess: guess)
+    }
+
+    /// Explicit beginner declaration keeps the existing Foundation entry and floor.
     func placeAsDeclaredBeginner(now: Date = Date()) {
         guard !hasCompletedAssessment else { return }
-        var engine = PlacementEngine(bank: [])
+        var engine = makePlacementTest()
         engine.declareBeginner()
         applyPlacement(engine.result(), isFirstRun: true, now: now)
     }
@@ -4213,7 +4887,22 @@ extension AppStore {
     var certifiedLevel: CEFRLevel {
         LevelProgress.certifiedLevel(floor: levelFloor, authoredByBand: authoredConceptsByBand,
                                      mastered: provenConceptIds,
-                                     vocabularyHeld: { self.vocabularyHoldsLevel($0) })   // FE-18
+                                     scriptMilestoneMet: { self.scriptTeachingMilestoneMet },
+                                     vocabularyHeld: { self.vocabularyHoldsLevel($0) })
+    }
+
+    /// The script-reading gate on leaving A1. It only holds a learner back when a
+    /// reviewed script pack host is installed and says the milestone is not met.
+    /// With no host (no reviewed pack for the target, which is every target today)
+    /// the gate is open: a missing course must never cap a learner at A1.
+    var scriptTeachingMilestoneMet: Bool {
+        let target = activeLanguageCode
+        switch GraderLanguageRules.rules(for: target).scriptComparison {
+        case .legacy: return true
+        case .hangul, .cyrillic:
+            guard let milestone = scriptTeachingMilestone else { return true }
+            return milestone(target)
+        }
     }
 
     /// Progress through the displayed level's skills (the level ring), with the vocabulary
@@ -4311,8 +5000,104 @@ extension AppStore {
     /// After the target language changes: park the old language's taste and bring
     /// back (or start) the new one's. A no-op when the language is unchanged.
     fileprivate func switchFeedTasteToCurrentLanguage() {
-        guard currentTargetLanguage.code != feedTasteLanguageCode else { return }
-        installFeedTastes(allFeedTastes)
+        let code = currentTargetLanguage.code
+        guard code != feedTasteLanguageCode else { return }
+        let all = allFeedTastes
+        installFeedTastes(all)
+        if all[code] == nil {
+            updateDeclaredFeedInterests { $0.startTarget(code) }
+        }
+    }
+
+    func feedTasteScope(targetLanguageCode: String, context: FeedTasteScope.Context = .personal) -> FeedTasteScope {
+        let learnerID = lastSignedInUserId.map { "account:\($0)" } ?? "guest:\(guestRecordId)"
+        return FeedTasteScope(learnerID: learnerID, targetLanguageCode: targetLanguageCode, context: context,
+                              activationID: feedActivationID)
+    }
+
+    func canUsePersonalFollows(in scope: FeedTasteScope) -> Bool {
+        isCurrentPersonalTasteScope(scope)
+    }
+
+    func isCurrentPersonalTasteScope(_ scope: FeedTasteScope) -> Bool {
+        scope.context == .personal && scope.targetLanguageCode == currentTargetLanguage.code
+            && scope == feedTasteScope(targetLanguageCode: scope.targetLanguageCode)
+    }
+
+    /// Called only with the learner's own broad interest declaration.
+    func setDeclaredFeedInterests(_ topics: Set<FeedTopic>, in scope: FeedTasteScope, tree: FeedTopicTree) {
+        guard isCurrentPersonalTasteScope(scope) else { return }
+        updateDeclaredFeedInterests { $0.declare(topics, tree: tree) }
+    }
+
+    func declaredFeedInterests(in scope: FeedTasteScope) -> Set<FeedTopic> {
+        guard isCurrentPersonalTasteScope(scope) else { return [] }
+        return declaredFeedInterests(for: scope.learnerID).declaration
+    }
+
+    func declaredFeedInterestSeed(in scope: FeedTasteScope) -> Set<FeedTopic> {
+        guard isCurrentPersonalTasteScope(scope), feedTaste.allowsDeclaredInterestTieBreak, followList.isEmpty else {
+            return []
+        }
+        return declaredFeedInterests(for: scope.learnerID).targetSeeds[scope.targetLanguageCode] ?? []
+    }
+
+    private func declaredFeedInterests(for learnerID: String) -> DeclaredFeedInterests {
+        if let cached = declaredFeedInterestsCache[learnerID] { return cached }
+        let stored = persistence?.data(forKey: declaredFeedInterestsKey(learnerID))
+            .flatMap { try? JSONDecoder().decode(DeclaredFeedInterests.self, from: $0) }
+        let interests = stored ?? DeclaredFeedInterests()
+        declaredFeedInterestsCache[learnerID] = interests
+        return interests
+    }
+
+    private func updateDeclaredFeedInterests(_ change: (inout DeclaredFeedInterests) -> Void) {
+        let learnerID = feedTasteScope(targetLanguageCode: currentTargetLanguage.code).learnerID
+        var interests = declaredFeedInterests(for: learnerID)
+        change(&interests)
+        declaredFeedInterestsCache[learnerID] = interests
+        if let data = try? JSONEncoder().encode(interests) {
+            persistence?.set(data, forKey: declaredFeedInterestsKey(learnerID))
+        }
+    }
+
+    private func declaredFeedInterestsKey(_ learnerID: String) -> String {
+        "ff.declaredFeedInterests.v1.\(learnerID)"
+    }
+
+    private func clearDeclaredFeedInterestsForOutgoingRecord() {
+        let account = lastSignedInUserId.map { "account:\($0)" }
+        let guest = (guestRecordIdCache ?? persistence?.string(forKey: Self.guestRecordIdKey)).map { "guest:\($0)" }
+        for learnerID in [account, guest].compactMap({ $0 }) {
+            declaredFeedInterestsCache[learnerID] = nil
+            persistence?.removeObject(forKey: declaredFeedInterestsKey(learnerID))
+        }
+    }
+
+    /// Qualifying services capture the scope before starting their work. The
+    /// activation check also rejects responses from an earlier visit to this target.
+    @discardableResult
+    func receiveFeedTasteSignal(_ signal: ScopedFeedTasteSignal, tree: FeedTopicTree, now: Date = Date()) -> Bool {
+        guard loadError == nil, isCurrentPersonalTasteScope(signal.scope) else { return false }
+        var taste = feedTaste
+        guard taste.recordQualified(signal, tree: tree, now: now) else { return false }
+        if let defaults = persistence {
+            // Persist the effect and the event ID together before a producer can acknowledge it.
+            var tastes = allFeedTastes
+            tastes[feedTasteLanguageCode] = taste
+            guard writeFeedTastes(tastes, to: defaults, encoder: Self.makeEncoder()) else { return false }
+        }
+        feedTaste = taste
+        save(pushToCloud: false)
+        return true
+    }
+
+    private func writeFeedTastes(_ tastes: LanguageKeyed<FeedTaste>, to defaults: UserDefaults,
+                                 encoder: JSONEncoder) -> Bool {
+        guard let data = try? encoder.encode(tastes) else { return false }
+        defaults.set(data, forKey: feedTastesByLanguageKey)
+        defaults.removeObject(forKey: feedTasteKey)   // migrated (FE-21)
+        return true
     }
 }
 
@@ -4369,6 +5154,12 @@ extension AppStore {
 
     /// The level the vocabulary prior reads: the ranking level once placed, nil (day
     /// one, the beginner prior) before any placement.
+    /// Engine audit C7 stays open: a declared beginner gets the A1 prior, which is
+    /// stronger than an unplaced guest's. Giving A1 learners in Foundation the day-one
+    /// prior was tried and reverted: it under-reads them (estimated coverage 0.69
+    /// against a simulated truth of 0.81), no card reads as comfortable for two days,
+    /// and the flow gates G14 and G17 fail. The fix is a calibrated beginner prior
+    /// between the two, not a switch.
     var vocabularyPriorLevel: CEFRLevel? { hasCompletedAssessment ? learnerLevel : nil }
 
     /// The `VocabularyDay` of `date` in this store's calendar.
@@ -4549,7 +5340,98 @@ extension AppStore {
 
 extension AppStore {
     /// Defaults key of every language's speaking-evidence ledger. Device-only.
-    static let speakEvidenceLedgersKey = "ff.speakEvidence.v1"
+    nonisolated static let speakEvidenceLedgersKey = "ff.speakEvidence.v1"
+
+    var speakEvidenceLearner: SpeakEvidenceLearner {
+        lastSignedInUserId.map(SpeakEvidenceLearner.account) ?? .guest(guestRecordId)
+    }
+
+    var activePackSpeakReceipts: [SpeakEvidenceReceipt] {
+        guard let pack = activeSpeakEvidencePack else { return [] }
+        return (speakEvidenceReceipts[activeLanguageCode] ?? []).filter {
+            $0.origin.learner == speakEvidenceLearner && $0.origin.scope == .personal && $0.origin.pack == pack
+        }
+    }
+
+    func speakEvidenceConcepts(for language: String) -> [Concept]? {
+        if language == activeLanguageCode { return concepts }
+        guard let record = parkedLanguageRecords[language] else { return nil }
+        return refreshedConcepts(record.concepts ?? [], language: language)
+    }
+
+    func speakEvidenceReceipt(for origin: SpeakEvidenceOrigin) -> SpeakEvidenceReceipt? {
+        speakEvidenceReceipts[origin.languageCode]?.first { $0.origin.identifiesSameEvent(as: origin) }
+    }
+
+    func recordSpeakLearningActivity(_ origin: SpeakEvidenceOrigin) {
+        guard masteryDays.insert(origin.dayKey).inserted else { return }
+        if origin.languageCode == activeLanguageCode {
+            if journeyStartedAt == nil { journeyStartedAt = origin.occurredAt }
+        } else if var record = parkedLanguageRecords[origin.languageCode], record.journeyStartedAt == nil {
+            record.journeyStartedAt = origin.occurredAt
+            parkedLanguageRecords[origin.languageCode] = record
+            learnerLanguagesDirty = true
+        }
+        save()
+    }
+
+    func applySpeakEvidence(_ decisions: [SpeakEvidenceDecision], blockedMatches: [SpeakMatchOutcome],
+                           origin: SpeakEvidenceOrigin) {
+        let language = origin.languageCode
+        for decision in decisions {
+            recordAuthorizedPersonalConceptAnswer(conceptId: decision.conceptId, correct: decision.correct,
+                                                  weight: decision.weight, evidence: decision.correct ? [.productive] : [],
+                                                  targetLanguageCode: language, occurredAt: origin.occurredAt,
+                                                  originalDayKey: origin.dayKey)
+        }
+        var receipts = speakEvidenceReceipts[language] ?? []
+        if let index = receipts.firstIndex(where: { $0.origin.identifiesSameEvent(as: origin) }) {
+            receipts[index].decisions += decisions
+            if !blockedMatches.isEmpty { receipts[index].blockedMatches = (receipts[index].blockedMatches ?? []) + blockedMatches }
+        } else {
+            receipts.append(SpeakEvidenceReceipt(origin: origin, decisions: decisions,
+                                                 blockedMatches: blockedMatches.isEmpty ? nil : blockedMatches))
+        }
+        speakEvidenceReceipts[language] = receipts
+        save()
+    }
+
+    private func loadConcepts(from defaults: UserDefaults, decoder: JSONDecoder) -> BlobResult<[Concept]> {
+        if let data = defaults.data(forKey: conceptsKey),
+           let saved = try? decoder.decode(SpeakEvidenceConceptsBlob.self, from: data) {
+            guard saved.language == activeLanguageCode else {
+                preserveCorrupt(data, key: conceptsKey, in: defaults)
+                return .corrupt
+            }
+            speakEvidenceReceipts[saved.language] = saved.receipts
+            return .decoded(saved.concepts)
+        }
+        return decodeArray(Concept.self, key: conceptsKey, defaults: defaults, decoder: decoder)
+    }
+
+    /// Verify the receipt before the independent planner ledger may mark it processed.
+    func persistSpeakEvidenceBooking(_ receipt: SpeakEvidenceReceipt) -> Bool {
+        guard let defaults = persistence else { return true }
+        let language = receipt.origin.languageCode
+        let active = language == activeLanguageCode
+        let decoder = Self.makeDecoder()
+        func committed() -> Bool {
+            if active, let data = defaults.data(forKey: conceptsKey),
+               let saved = try? decoder.decode(SpeakEvidenceConceptsBlob.self, from: data) {
+                return saved.language == language && saved.receipts.contains(receipt)
+            }
+            if !active, let data = defaults.data(forKey: Self.languageRecordsKey),
+               let saved = try? decoder.decode(SpeakEvidenceParkedBlob.self, from: data) {
+                return saved.receipts[language]?.contains(receipt) == true
+            }
+            return false
+        }
+        guard !committed() else { return true }
+        if !active { learnerLanguagesDirty = true }
+        if !hasPendingWrite { save() }
+        flush()
+        return committed()
+    }
 
     /// Every language's ledger, read from this store's defaults domain on first use (an
     /// in-memory store starts empty; an unreadable blob starts over).
@@ -4570,18 +5452,23 @@ extension AppStore {
     }
 
     /// Replace one language's ledger and write every ledger through.
-    func storeSpeakEvidenceLedger(_ ledger: SpeakEvidenceLedger, language code: String) {
+    @discardableResult
+    func storeSpeakEvidenceLedger(_ ledger: SpeakEvidenceLedger, language code: String) -> Bool {
         var keyed = speakEvidenceLedgers
         keyed[code] = ledger
-        speakEvidenceLedgersStore = keyed
-        if let defaults = persistence, let data = try? JSONEncoder().encode(keyed) {
+        if let defaults = persistence {
+            guard let data = try? JSONEncoder().encode(keyed) else { return false }
             defaults.set(data, forKey: Self.speakEvidenceLedgersKey)
+            guard defaults.data(forKey: Self.speakEvidenceLedgersKey) == data else { return false }
         }
+        speakEvidenceLedgersStore = keyed
+        return true
     }
 
     /// A reset, sign-out or another learner taking over: every language's ledger goes.
     fileprivate func resetSpeakEvidenceLedgers() {
         speakEvidenceLedgersStore = LanguageKeyed()
+        speakEvidenceReceipts = LanguageKeyed()
         persistence?.removeObject(forKey: Self.speakEvidenceLedgersKey)
     }
 }
@@ -4595,7 +5482,9 @@ extension AppStore {
     /// shown to anyone, never sent to YouTube.
     var follows: FollowStore {
         if let handle = followStoreHandle { return handle }
-        let made = FollowStore(defaults: persistence, isSignedIn: { [weak self] in self?.lastSignedInUserId != nil })
+        let made = FollowStore(defaults: persistence, isSignedIn: { [weak self] in self?.lastSignedInUserId != nil },
+                               accountID: { [weak self] in self?.lastSignedInUserId },
+                               allowsPersonalScope: { [weak self] scope in self?.canUsePersonalFollows(in: scope) == true })
         followStoreHandle = made
         return made
     }
@@ -4717,6 +5606,18 @@ extension AppStore {
     /// The code of the language the app runs on.
     var activeLanguageCode: String { learnerLanguages.active }
 
+    var learnerActivation: LearnerActivation {
+        LearnerActivation(languageCode: activeLanguageCode, epoch: learnerActivationEpoch)
+    }
+
+    func isCurrentActivation(_ origin: LearnerActivation) -> Bool {
+        learnerActivation == origin
+    }
+
+    func invalidateLearnerActivation() {
+        learnerActivationEpoch = UUID()
+    }
+
     /// The config of a language this store may run on, nil when it has none.
     func languageConfig(code: String) -> TargetLanguageConfig? {
         let wanted = code.trimmingCharacters(in: .whitespaces).lowercased()
@@ -4726,10 +5627,25 @@ extension AppStore {
     /// True when the learner learns `code` (active or parked).
     func isLearning(_ code: String) -> Bool { learnerLanguages.contains(code) }
 
+    func targetAdmission(code: String, effectiveConfig: RemoteConfig = RemoteConfigState.current) -> TargetAdmission {
+        let normalized = code.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return TargetAdmission.check(code: normalized, config: languageConfig(code: normalized),
+                                     effectiveConfig: effectiveConfig, allowsSynthetic: allowsSyntheticLanguages)
+    }
+
+    func firstLaunchTargetOptions(native: AppLanguage) -> [TargetLanguageOption] {
+        LanguageOffer.options(registry: languageRegistry, nativeCode: native.code,
+                              allowsSynthetic: allowsSyntheticLanguages)
+    }
+
+    var addLanguageOptions: [TargetLanguageOption] {
+        LanguageOffer.options(registry: languageRegistry, nativeCode: currentLanguagePair.native.code,
+                              learned: learnerLanguages, allowsSynthetic: allowsSyntheticLanguages)
+    }
+
     /// What "Learn a new language" may offer: the ready languages not learned yet.
     var addableTargetLanguages: [TargetLanguageConfig] {
-        LanguageOffer.addable(registry: languageRegistry, learned: learnerLanguages,
-                              nativeCode: currentLanguagePair.native.code)
+        addLanguageOptions.filter(\.isSelectable).compactMap { languageConfig(code: $0.code) }
     }
 
     /// One parked language's record (nil for the active language or one not learned).
@@ -4764,10 +5680,12 @@ extension AppStore {
     /// device could not be read. True when `code` is (now) the active language.
     @discardableResult
     func switchTargetLanguage(to code: String, now: Date = Date()) -> Bool {
-        let wanted = code.trimmingCharacters(in: .whitespaces).lowercased()
+        guard let wanted = TargetLanguageProfile.normalizedCode(code) else { return false }
         if wanted == learnerLanguages.active { return true }
-        guard loadError == nil, !isLessonInProgress,
-              LanguageOffer.isOffered(wanted, registry: languageRegistry) else { return false }
+        guard loadError == nil, !isLessonInProgress, wanted != currentLanguagePair.native.code,
+              isLearning(wanted) ? languageConfig(code: wanted) != nil : targetAdmission(code: wanted).available
+        else { return false }
+        invalidateLearnerActivation()
         swapActiveLanguage(to: wanted, now: now)
         // Account state: the language list and the parked record travel with the row.
         save()
@@ -4777,14 +5695,16 @@ extension AppStore {
 
     /// Onboarding chose `code` as the language to learn. A first pick before anything was
     /// learned relabels the empty record; otherwise it is a switch.
-    fileprivate func adoptChosenTargetLanguage(_ code: String) {
-        guard code != learnerLanguages.active else { return }
+    fileprivate func adoptChosenTargetLanguage(_ code: String) -> Bool {
+        guard code != learnerLanguages.active else { return true }
+        guard loadError == nil, !isLessonInProgress else { return false }
         if isLearning(code) || !makeLanguageRecord(now: Date()).holdsNoLearnerActivity {
-            _ = switchTargetLanguage(to: code)
-        } else {
-            learnerLanguages.relabelActive(as: code)
-            learnerLanguagesDirty = true
+            return switchTargetLanguage(to: code)
         }
+        invalidateLearnerActivation()
+        learnerLanguages.relabelActive(as: code)
+        learnerLanguagesDirty = true
+        return true
     }
 
     /// Park the active record and install `code`'s (or a fresh one). No save.
@@ -4800,6 +5720,7 @@ extension AppStore {
         syncLanguagePairTarget()
         switchFeedTasteToCurrentLanguage()   // FE-21: the taste follows the active language
         foundationLemmaBandsCache = nil      // FE-6: the bands are the language's
+        invalidateCurriculumCaches()         // Codex integration: so are the curriculum and its content
     }
 
     /// The active language's record as it stands (what a switch parks).
@@ -4836,10 +5757,10 @@ extension AppStore {
     /// Make `record` the live state. The caller has already made its language active.
     fileprivate func installLanguageRecord(_ record: LanguageRecord, now: Date) {
         // The same content refresh as `load()` (only for the authored-content language).
-        gaps = activeLanguageHasAuthoredContent
+        gaps = packSeededGaps(record.gaps, now: now) ?? (activeLanguageHasAuthoredContent
             ? FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(record.gaps, now: now))
-            : record.gaps
-        concepts = record.concepts ?? ConceptTaxonomy.seed()
+            : record.gaps)
+        concepts = record.concepts ?? curriculumSeedConcepts()
         syncConceptsWithTaxonomy()
         errors = record.errors
         abilityTheta = record.abilityTheta
@@ -4875,12 +5796,12 @@ extension AppStore {
         refreshUnlocks(now: now)
     }
 
-    /// Keep the pair's target in step with the active language when the picker has a case
-    /// for it (the native side is shared by every language).
+    /// Keep the pair's target in step with the active record, including data-driven codes.
     fileprivate func syncLanguagePairTarget() {
-        guard let target = AppLanguage.allCases.first(where: { $0.code == learnerLanguages.active }) else { return }
+        let targetCode = learnerLanguages.active
+        guard languagePair?.targetCode != targetCode else { return }
         let native = languagePair?.native ?? LanguagePair.default.native
-        if languagePair?.target != target { languagePair = LanguagePair(native: native, target: target) }
+        languagePair = LanguagePair(native: native, targetCode: targetCode)
     }
 
     /// Stamp every card on the live record that has no language with the active one
@@ -4916,9 +5837,8 @@ extension AppStore {
     /// overwritten) and the row's language becomes active, with whatever this device holds
     /// for it as the base the row's fields land on.
     fileprivate func prepareAccountLanguages(for snapshot: ProgressSnapshot) {
-        let incoming = (snapshot.activeLanguage ?? LanguageOffer.authoredContentLanguageCode)
-            .trimmingCharacters(in: .whitespaces).lowercased()
-        guard !incoming.isEmpty, incoming != learnerLanguages.active else { return }
+        let incoming = GuestRecordMerge.activeCode(snapshot)
+        guard incoming != learnerLanguages.active else { return }
         swapActiveLanguage(to: incoming, now: Date())
     }
 
@@ -4931,7 +5851,7 @@ extension AppStore {
         if let account = snapshot.languages {
             for code in account.languageCodes where code != learnerLanguages.active {
                 guard var record = account[code] else { continue }
-                if record.metricsLog == nil { record.metricsLog = parked[code]?.metricsLog }   // device-only
+                record.metricsLog = parked[code]?.metricsLog   // device-only
                 parked[code] = record
             }
         }
@@ -4947,19 +5867,21 @@ extension AppStore {
 
     // MARK: Persistence
 
-    /// Read the language list and the parked records. A save from before several languages
-    /// existed has neither: its live record is the first language's (the chosen pair's
-    /// target, or the language every earlier save was made in), and nothing moves.
+    /// Without a saved language list the live keys use the documented pre-language scope.
+    /// The old picker could encode a target choice, which does not identify the progress.
     fileprivate func loadLearnerLanguages(from defaults: UserDefaults, decoder: JSONDecoder) {
         if let data = defaults.data(forKey: Self.learnerLanguagesKey),
            let stored = try? decoder.decode(LearnerLanguages.self, from: data) {
             learnerLanguages = stored
         } else {
-            let pair = defaults.data(forKey: languagePairKey).flatMap { try? decoder.decode(LanguagePair.self, from: $0) }
-            learnerLanguages = .migrating(legacyActive: pair?.target.code ?? TargetLanguageConfig.legacySaveLanguageCode)
+            learnerLanguages = .migrating(legacyActive: TargetLanguageConfig.legacySaveLanguageCode)
         }
         if let data = defaults.data(forKey: Self.languageRecordsKey) {
-            if let keyed = try? decoder.decode(LanguageKeyed<LanguageRecord>.self, from: data) {
+            if let saved = try? decoder.decode(SpeakEvidenceParkedBlob.self, from: data) {
+                parkedLanguageRecords = saved.records
+                speakEvidenceReceipts = saved.receipts
+                speakEvidenceReceipts[learnerLanguages.active] = nil
+            } else if let keyed = try? decoder.decode(LanguageKeyed<LanguageRecord>.self, from: data) {
                 parkedLanguageRecords = keyed
             } else {
                 // Never lose a language: the unreadable blob is kept beside its key.
@@ -4981,8 +5903,12 @@ extension AppStore {
         if let data = try? encoder.encode(learnerLanguages) { defaults.set(data, forKey: Self.learnerLanguagesKey) }
         if parkedLanguageRecords.languageCodes.isEmpty {
             defaults.removeObject(forKey: Self.languageRecordsKey)
-        } else if let data = try? encoder.encode(parkedLanguageRecords) {
-            defaults.set(data, forKey: Self.languageRecordsKey)
+        } else {
+            var receipts = LanguageKeyed<[SpeakEvidenceReceipt]>()
+            for code in parkedLanguageRecords.languageCodes { receipts[code] = speakEvidenceReceipts[code] }
+            let data = receipts.languageCodes.isEmpty ? try? encoder.encode(parkedLanguageRecords)
+                : try? encoder.encode(SpeakEvidenceParkedBlob(records: parkedLanguageRecords, receipts: receipts))
+            if let data { defaults.set(data, forKey: Self.languageRecordsKey) }
         }
     }
 
@@ -5006,4 +5932,78 @@ extension AppStore {
 
     /// The store's defaults domain (nil for an in-memory store), for the first-open state.
     var firstOpenDefaults: UserDefaults? { persistence }
+}
+
+// MARK: - Codex integration: per-language curriculum
+//
+// French keeps every path it had: `ConceptTaxonomy`, the bundled `FoundationContent.json` and the
+// injected `foundationContent` / `probeContent` closures. A language with its own pack
+// (`LanguageCurriculum`) reads its concept map, items, probes and placement bank from that pack
+// instead. A language with neither behaves exactly as before this block existed.
+extension AppStore {
+    /// The pack of `code`, nil for French and for a language that has none.
+    func curriculumPack(for code: String) -> LanguageCurriculum? {
+        guard code != LanguageOffer.authoredContentLanguageCode else { return nil }
+        if let known = curriculumPacks[code] { return known }
+        let pack = curriculumProvider(code).flatMap { $0.languageCode == code ? $0 : nil }
+        curriculumPacks[code] = pack
+        return pack
+    }
+
+    /// The active language's own pack.
+    var activePack: LanguageCurriculum? { curriculumPack(for: activeLanguageCode) }
+
+    /// True when the active language has a curriculum to teach from: French's bundled one, or a pack.
+    var activeLanguageHasCurriculum: Bool { activeLanguageHasAuthoredContent || activePack != nil }
+
+    fileprivate func invalidateCurriculumCaches() {
+        curriculumPacks = [:]
+        teachableConceptIdCache = nil
+        contentKeyCache = nil
+        cachedTagLexicon = nil
+    }
+
+    /// The curriculum's seedable gaps for the active language.
+    fileprivate func curriculumContent(_ now: Date) -> [GapItem] {
+        activePack?.gaps(now: now) ?? foundationContent(now)
+    }
+
+    fileprivate func curriculumProbes(_ conceptId: String) -> [FoundationProbeContent] {
+        activePack?.probes(for: conceptId) ?? probeContent(conceptId)
+    }
+
+    /// The skill card of a concept in the active language.
+    func curriculumTeaching(for conceptId: String) -> FoundationTeachingContent? {
+        if let pack = activePack { return pack.teaching(for: conceptId) }
+        return FoundationContentLoader.teaching(for: conceptId)
+    }
+
+    /// A fresh record's concepts in the active language.
+    fileprivate func curriculumSeedConcepts() -> [Concept] {
+        activePack?.concepts ?? ConceptTaxonomy.seed()
+    }
+
+    /// `stored` brought in line with the map of `language`.
+    fileprivate func refreshedConcepts(_ stored: [Concept], language: String) -> [Concept] {
+        curriculumPack(for: language)?.refreshed(stored) ?? ConceptTaxonomy.refreshed(stored)
+    }
+
+    var curriculumBaseConceptIds: Set<String> { activePack?.baseConceptIds ?? ConceptTaxonomy.baseConceptIds }
+
+    fileprivate var curriculumBaseOrder: [String] { activePack?.baseOrder ?? FoundationSeeder.baseConceptIds }
+
+    fileprivate var curriculumBridgeConceptIds: [String] { activePack?.bridgeOrder ?? FoundationSeeder.bridgeConceptIds }
+
+    fileprivate func curriculumFirstRunConceptIds(seededMastered: [String]) -> [String] {
+        activePack?.firstRunConceptIds(seededMastered: seededMastered)
+            ?? FoundationSeeder.firstRunConceptIds(seededMastered: seededMastered)
+    }
+
+    /// A pack language's cards with the pack's current content and levels applied (the same
+    /// refresh French gets from its bundled file); nil when the active language has no pack.
+    fileprivate func packSeededGaps(_ items: [GapItem], now: Date = Date()) -> [GapItem]? {
+        guard let pack = activePack else { return nil }
+        let refreshed = FoundationContentLoader.refreshSeeded(items, content: pack.gaps(now: now), now: now)
+        return FoundationContentLoader.relevelledSeeded(refreshed, levelOf: { pack.level(of: $0) })
+    }
 }

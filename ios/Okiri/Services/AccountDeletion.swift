@@ -140,10 +140,12 @@ nonisolated enum AccountDeletionCopy {
         "Your account and sign-in",
         "Your progress, words, skills and level",
         "Your Kiri and scene history, follows and saved items on our servers",
+        "The private speaking journals on this device",
         "Any recordings we kept, and your usage data",
     ]
     static let guestGoes = [
         "Your progress, words and saved items on this device",
+        "The private speaking journals on this device",
         "The usage data this device sent us",
     ]
     static let stays = "What stays: anonymous statistics that can't be linked to you, and Apple's own record of any purchase."
@@ -194,8 +196,13 @@ final class AccountDeletionFlow {
     /// True once the device has been wiped (only ever after the server confirmed).
     private(set) var didWipeDevice = false
 
-    init(isGuest: Bool, usesSignInWithApple: Bool, hasStoreSubscription: Bool?) {
+    /// False in the all-open launch build: there are no products, so no learner can be a subscriber.
+    let storeSellsSubscriptions: Bool
+
+    init(isGuest: Bool, usesSignInWithApple: Bool, hasStoreSubscription: Bool?,
+         storeSellsSubscriptions: Bool = !Tuning.paywallAllOpen) {
         self.isGuest = isGuest
+        self.storeSellsSubscriptions = storeSellsSubscriptions
         self.usesSignInWithApple = usesSignInWithApple
         self.hasStoreSubscription = hasStoreSubscription
     }
@@ -204,8 +211,9 @@ final class AccountDeletionFlow {
     var whatGoes: [String] { isGuest ? AccountDeletionCopy.guestGoes : AccountDeletionCopy.accountGoes }
     var deleteButton: String { isGuest ? AccountDeletionCopy.guestDeleteButton : AccountDeletionCopy.deleteButton }
     var confirmTitle: String { isGuest ? AccountDeletionCopy.guestConfirmTitle : AccountDeletionCopy.confirmTitle }
-    /// A subscriber (or a learner the device cannot rule out) is told billing continues through Apple.
-    var showsSubscriptionNote: Bool { !isGuest && hasStoreSubscription != false }
+    /// A subscriber (or a learner the device cannot rule out) is told billing continues through Apple. Never in a
+    /// build that sells nothing (store review: no subscription copy in an all-open app).
+    var showsSubscriptionNote: Bool { !isGuest && storeSellsSubscriptions && hasStoreSubscription != false }
     /// After confirming, a Sign in with Apple learner sees the Apple sheet once more.
     var needsAppleReauthorization: Bool { !isGuest && usesSignInWithApple }
     var isWorking: Bool { step == .working }
@@ -224,7 +232,7 @@ final class AccountDeletionFlow {
     /// Apple sheet (deletion goes ahead without revocation). `wipeDevice` runs only after the server
     /// confirmed, never before and never on a failure.
     func delete(appleCode: String?, installId: String, transport: AccountDeletionTransport,
-                wipeDevice: () -> Void) async {
+                wipeDevice: () async -> Void) async {
         guard !isWorking else { return }
         step = .working
         let result = isGuest
@@ -232,7 +240,7 @@ final class AccountDeletionFlow {
             : await transport.deleteAccount(scope: .account, appleAuthorizationCode: appleCode)
         switch result {
         case .success(let receipt):
-            wipeDevice()
+            await wipeDevice()
             didWipeDevice = true
             step = .done(receipt)
         case .failure(let failure):

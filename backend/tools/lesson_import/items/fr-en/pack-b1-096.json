@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-096",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "b0503151-591c-4726-86b3-670e4cb4291b",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "terminer",
+   "facile",
+   "difficile",
+   "présenter",
+   "meurtre"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Easy, Hard and Finishing",
+  "intro": null,
+  "entries": [
+   {
+    "form": "terminer",
+    "meaning": "to finish",
+    "example": "Je termine à six heures.",
+    "exampleMeaning": "I finish at six o'clock."
+   },
+   {
+    "form": "facile",
+    "meaning": "easy",
+    "example": "Ce livre est facile.",
+    "exampleMeaning": "This book is easy."
+   },
+   {
+    "form": "difficile",
+    "meaning": "difficult, hard",
+    "example": "Ce mot est difficile.",
+    "exampleMeaning": "This word is difficult."
+   },
+   {
+    "form": "présenter",
+    "meaning": "to introduce, to present",
+    "example": "Je te présente mon ami.",
+    "exampleMeaning": "Let me introduce my friend to you."
+   },
+   {
+    "form": "meurtre",
+    "meaning": "murder",
+    "example": "Il y a un meurtre dans ce film.",
+    "exampleMeaning": "There is a murder in this film."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"easy\"?",
+    "statement": null,
+    "options": [
+     "difficile",
+     "facile",
+     "terminer"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "facile",
+    "meaning": "easy",
+    "hint": null,
+    "explanation": "Facile means easy. Difficile is its opposite.",
+    "conceptId": null,
+    "targets": [
+     "facile",
+     "difficile"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word \"meurtre\" means \"murder\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "meurtre",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Meurtre means murder.",
+    "conceptId": null,
+    "targets": [
+     "meurtre"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Ce mot est très _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "difficile",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "difficile",
+    "meaning": "difficult, hard",
+    "hint": "This word is very hard.",
+    "explanation": "Difficile means hard or difficult, and it does not change for masculine or feminine.",
+    "conceptId": null,
+    "targets": [
+     "difficile"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:482.483.484.485.486"
+ }
+}

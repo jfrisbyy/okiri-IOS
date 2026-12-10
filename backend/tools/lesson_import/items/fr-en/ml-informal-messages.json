@@ -1,0 +1,146 @@
+{
+ "case": "ml-informal-messages",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "51c73c6e-ab8b-4ec8-826d-42dd2926d108",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "informal-messages",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Texts and informal messages",
+  "intro": {
+   "rule": "Messages to friends open with a casual greeting and end with a friendly closing, and texts often shorten words. Formal emails use polite openings and closings and no shortenings.",
+   "example": "Coucou Julie ! Tu viens samedi ?",
+   "exampleMeaning": "Hi Julie! Are you coming on Saturday?",
+   "commonMistake": "Using a stiff formal closing in a message to a friend, or texting shortenings in a formal email."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "You are texting a close friend. Which closing fits best?",
+    "statement": null,
+    "options": [
+     "Cordialement",
+     "Bisous",
+     "Veuillez agréer mes salutations distinguées"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Bisous",
+    "meaning": "Kisses (a friendly sign-off)",
+    "hint": null,
+    "explanation": "Bisous is a warm, casual closing for friends and family. The other two are for formal letters and emails.",
+    "conceptId": "informal-messages",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« stp » is the polite way to end a formal letter.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "stp",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Stp is a texting shortening of s'il te plaît (please). It belongs in informal messages, not formal letters.",
+    "conceptId": "informal-messages",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Merci _____ pour ton aide !",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "bcp",
+    "accepted": [
+     "beaucoup"
+    ],
+    "closeEnough": [],
+    "form": "bcp",
+    "meaning": "a lot (texting shortening of beaucoup)",
+    "hint": "Thanks a lot for your help!",
+    "explanation": "In a text to a friend, bcp is the usual shortening of beaucoup.",
+    "conceptId": "informal-messages",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "See you later!",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "À plus !",
+    "accepted": [
+     "À plus tard !",
+     "À tout à l'heure !"
+    ],
+    "closeEnough": [],
+    "form": "À plus !",
+    "meaning": "See you later!",
+    "hint": null,
+    "explanation": "À plus ! is a casual way to sign off a message to a friend.",
+    "conceptId": "informal-messages",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

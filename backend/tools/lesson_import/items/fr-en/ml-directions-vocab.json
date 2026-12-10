@@ -1,0 +1,156 @@
+{
+ "case": "ml-directions-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [
+   {
+    "question": null,
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [
+    {
+     "question": null,
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "abd4995c-8e67-4d65-8516-7b65c03a54dd",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "directions-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Asking for directions",
+  "intro": {
+   "rule": "To ask the way, start with 'où est...?'. To answer, use short words for straight ahead, left, right, near and far.",
+   "example": "Excusez-moi, où est le musée ?",
+   "exampleMeaning": "Excuse me, where is the museum?",
+   "commonMistake": "Mixing up the two sides when giving directions."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "A passer-by says \"Tournez à droite.\" What should you do?",
+    "statement": null,
+    "options": [
+     "Turn left",
+     "Turn right",
+     "Go straight on",
+     "Stop here"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "à droite",
+    "meaning": "to the right",
+    "hint": null,
+    "explanation": "À droite means to the right; the left side is à gauche.",
+    "conceptId": "directions-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"C'est loin\" means the place is very close.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "loin",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Loin means far; the word for close is près.",
+    "conceptId": "directions-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Someone asks where the pharmacy is. It is just a few steps away. What do you say?",
+    "statement": null,
+    "options": [
+     "C'est tout près.",
+     "C'est très loin.",
+     "Je ne sais pas."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "C'est tout près.",
+    "meaning": "It's very close.",
+    "hint": null,
+    "explanation": "Tout près means very close, which fits a place a few steps away.",
+    "conceptId": "directions-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Allez _____, puis tournez à gauche.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "tout droit",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tout droit",
+    "meaning": "straight on",
+    "hint": "Go straight on, then turn left.",
+    "explanation": "Tout droit means straight ahead, before the turn.",
+    "conceptId": "directions-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

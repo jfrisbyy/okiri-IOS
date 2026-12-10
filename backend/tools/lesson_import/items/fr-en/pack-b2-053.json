@@ -1,0 +1,169 @@
+{
+ "case": "pack-b2-053",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [
+   {
+    "question": null,
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [
+    {
+     "question": null,
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "eddd6289-30e3-431e-81ac-04416fea1d67",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "information",
+   "professeur",
+   "tranquille",
+   "vol",
+   "or"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Teachers, Flights and Gold",
+  "intro": null,
+  "entries": [
+   {
+    "form": "information",
+    "meaning": "a piece of information",
+    "example": "J'ai une information pour toi.",
+    "exampleMeaning": "I have a piece of information for you."
+   },
+   {
+    "form": "professeur",
+    "meaning": "teacher, professor",
+    "example": "Mon professeur est gentil.",
+    "exampleMeaning": "My teacher is kind."
+   },
+   {
+    "form": "tranquille",
+    "meaning": "quiet, calm",
+    "example": "Le village est tranquille.",
+    "exampleMeaning": "The village is quiet."
+   },
+   {
+    "form": "vol",
+    "meaning": "flight, theft",
+    "example": "Le vol est à midi.",
+    "exampleMeaning": "The flight is at noon."
+   },
+   {
+    "form": "or",
+    "meaning": "gold",
+    "example": "Cette bague est en or.",
+    "exampleMeaning": "This ring is made of gold."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"quiet, calm\"?",
+    "statement": null,
+    "options": [
+     "professeur",
+     "vol",
+     "tranquille"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tranquille",
+    "meaning": "quiet, calm",
+    "hint": null,
+    "explanation": "Tranquille describes a calm, quiet place or person: \"Le village est tranquille.\"",
+    "conceptId": null,
+    "targets": [
+     "tranquille"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word vol can mean a flight.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "vol",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Vol means a flight, as in \"Le vol est à midi.\" It can also mean theft.",
+    "conceptId": null,
+    "targets": [
+     "vol"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Cette bague est en _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "or",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "or",
+    "meaning": "gold",
+    "hint": "This ring is made of gold.",
+    "explanation": "Or is the word for gold. Être en or means to be made of gold.",
+    "conceptId": null,
+    "targets": [
+     "or"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:769.770.771.772.773"
+ }
+}

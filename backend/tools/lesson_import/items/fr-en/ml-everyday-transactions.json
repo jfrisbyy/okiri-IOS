@@ -1,0 +1,148 @@
+{
+ "case": "ml-everyday-transactions",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "18ee6fac-6703-464f-8a07-8ce0b16fc8d1",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "everyday-transactions",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Getting served",
+  "intro": {
+   "rule": "Cafés, shops and ticket windows use short fixed lines: greet, say what you want politely, ask the price, and say thanks.",
+   "example": "Bonjour, un café, s'il vous plaît.",
+   "exampleMeaning": "Hello, a coffee, please.",
+   "commonMistake": "Skipping the greeting and the polite s'il vous plaît, which sounds abrupt."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "At the bakery you want to know the price of a loaf. What do you ask?",
+    "statement": null,
+    "options": [
+     "C'est combien ?",
+     "Il est quelle heure ?",
+     "Où est la boulangerie ?"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "C'est combien ?",
+    "meaning": "How much is it?",
+    "hint": null,
+    "explanation": "C'est combien ? is the everyday way to ask the price.",
+    "conceptId": "everyday-transactions",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Je voudrais un billet pour Lyon\" is a polite way to ask for a ticket.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Je voudrais un billet pour Lyon",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Je voudrais means I would like, the polite way to order or ask for something.",
+    "conceptId": "everyday-transactions",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "The waiter puts your coffee on the table and says \"Voilà !\". What does he mean?",
+    "statement": null,
+    "options": [
+     "Here you are.",
+     "Goodbye.",
+     "It is expensive."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Voilà",
+    "meaning": "here you are",
+    "hint": null,
+    "explanation": "Voilà is what people say when they hand you something.",
+    "conceptId": "everyday-transactions",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Bonjour, _____ une baguette, s'il vous plaît.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "je voudrais",
+    "accepted": [
+     "je prends",
+     "je prendrais"
+    ],
+    "closeEnough": [],
+    "form": "je voudrais",
+    "meaning": "I would like",
+    "hint": "Hello, I'd like a baguette, please.",
+    "explanation": "Je voudrais is the polite line for ordering; je prends (I'll have) is also normal in a shop.",
+    "conceptId": "everyday-transactions",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

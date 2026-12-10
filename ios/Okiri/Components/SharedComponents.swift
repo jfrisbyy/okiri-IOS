@@ -662,8 +662,26 @@ struct LookupUnavailableView: View {
     let failure: TranslationFailure
     var accent: Color = Theme.primary
     var onRetry: (() -> Void)? = nil
+    /// Where the card sits: on a video surface a guest gets the quiet sign-in line, never a button or a sheet.
+    var surface: GateSurface = .screen
+    /// The translator's feature when it stands for a sentence rather than a word.
+    var feature: PaidFeature = .tapToLearn
+    @Environment(AppStore.self) private var store: AppStore?
+
+    /// A guest's lookup was never sent (no session): the sign-in call to action replaces "not available".
+    private var asksToSignIn: Bool {
+        failure == .notConfigured && store?.guestAccess(on: surface).asksToSignIn == true
+    }
 
     var body: some View {
+        if asksToSignIn {
+            GuestSignInCard(feature: feature, surface: surface)
+        } else {
+            failureCard
+        }
+    }
+
+    private var failureCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Image(systemName: icon).font(.subheadline.weight(.bold)).foregroundStyle(Theme.warning)
@@ -715,6 +733,7 @@ struct SaveToDeckButton: View {
 
     @Environment(AppStore.self) private var store
     @State private var outcome: CaptureOutcome? = nil
+    @State private var revalidation: Task<Void, Never>? = nil
 
     private var isDone: Bool {
         if alreadySaved { return true }
@@ -746,7 +765,9 @@ struct SaveToDeckButton: View {
         if isBusy || draft == nil { return HomeCopy.saveToMyWords }
         if isTooLong { return "Too long to save as a card" }
         if isSelfGlossed { return "Same word in English" }
-        if draft?.needsTranslation == true { return "Save now, translate later" }
+        if draft?.needsTranslation == true {
+            return isReviewedScript ? "Save original" : "Save now, translate later"
+        }
         return HomeCopy.saveToMyWords
     }
 
@@ -758,7 +779,9 @@ struct SaveToDeckButton: View {
         return "plus.circle.fill"
     }
 
-    private var isDisabled: Bool { isDone || isBusy || draft == nil || isTooLong || isSelfGlossed }
+    private var isReviewedScript: Bool { draft?.contextualSelection?.reviewedRoute != nil }
+
+    private var isDisabled: Bool { isDone || isBusy || revalidation != nil || draft == nil || isTooLong || isSelfGlossed }
 
     /// Says what the button will do — or why it cannot yet be used.
     private var hint: String {
@@ -771,6 +794,7 @@ struct SaveToDeckButton: View {
             return "This word is spelled the same in English, so a card could only ask you to translate it into itself"
         }
         if draft?.needsTranslation == true {
+            if isReviewedScript { return "Saves the original selection with its source" }
             return "Saves the word without a meaning; it is translated once translation is available"
         }
         return HomeCopy.addsToMyWords("word")
@@ -779,10 +803,17 @@ struct SaveToDeckButton: View {
     var body: some View {
         Button {
             guard let draft, !isDisabled else { return }
-            let result = store.capture(draft)
-            outcome = result
-            if case .saved = result { Haptics.success() } else { Haptics.tap() }
-            onSaved?(result)
+            if let route = draft.contextualSelection?.reviewedRoute,
+               store.reviewedScriptSurface(for: route)?.locator != nil {
+                revalidation = Task { @MainActor in
+                    let current = await store.loadReviewedScriptSurface(for: route, onlyCue: draft.contextualSelection?.spans.first?.reviewedReference)
+                    guard !Task.isCancelled else { return }
+                    revalidation = nil
+                    finish(current ? store.capture(draft) : .rejected)
+                }
+            } else {
+                finish(store.capture(draft))
+            }
         } label: {
             Label(title, systemImage: symbol)
                 .font(.body.weight(.bold)).foregroundStyle(.white)
@@ -795,6 +826,16 @@ struct SaveToDeckButton: View {
         .opacity(isDisabled && !isDone ? 0.55 : 1)
         .accessibilityLabel(title)
         .accessibilityHint(hint)
+        .onDisappear {
+            revalidation?.cancel()
+            revalidation = nil
+        }
+    }
+
+    private func finish(_ result: CaptureOutcome) {
+        outcome = result
+        if case .saved = result { Haptics.success() } else { Haptics.tap() }
+        onSaved?(result)
     }
 }
 

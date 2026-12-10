@@ -1,0 +1,90 @@
+{
+  "id": "fr:A2:qui-a-fait-la-statue",
+  "language": "fr",
+  "level": "A2",
+  "title": "La question du lion",
+  "source": {
+    "work": "The Man and the Lion",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Man%20and%20the%20Lion.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rights_url": "https://www.gutenberg.org/ebooks/18732"
+  },
+  "paragraphs": [
+    "Un homme et un lion marchent sur le même chemin, à travers une forêt. Au début, ils parlent du temps et de la route. Puis l’homme raconte qu’avec ses deux mains il peut construire une maison, ouvrir une porte et porter un sac très lourd. Le lion avance une de ses grosses pattes. « Regarde, dit-il. Moi aussi, je sais faire des choses avec ça. » Bientôt, chacun veut prouver qu’il est le plus fort.",
+    "À la sortie de la forêt, ils passent devant une statue. Elle représente un homme et un lion en pleine bataille. L’homme de pierre a gagné : il tient le lion et l’empêche de se relever. Le voyageur s’arrête, ravi. « Nous cherchions une réponse. Elle est là, devant nous ! Même le plus grand des lions peut perdre contre un homme. »",
+    "Son compagnon fait lentement le tour de la statue. Il regarde le visage de pierre, les mains et la patte du lion. « J’ai juste une question, répond-il. Qui a fait cette statue ? » L’homme reconnaît qu’une personne a travaillé la pierre. Le lion reprend : « Et si un lion savait faire des statues ? Où crois-tu qu’il placerait l’homme ? »",
+    "Le voyageur regarde une deuxième fois les deux personnages. Rien n’a bougé. Pourtant, il ne voit plus une réponse aussi simple."
+  ],
+  "glossary": [
+    {
+      "term": "forêt",
+      "meaning_en": "forest"
+    },
+    {
+      "term": "pattes",
+      "meaning_en": "paws"
+    },
+    {
+      "term": "statue",
+      "meaning_en": "statue"
+    },
+    {
+      "term": "en pleine bataille",
+      "meaning_en": "in the middle of a fight"
+    },
+    {
+      "term": "se relever",
+      "meaning_en": "get back up"
+    },
+    {
+      "term": "pierre",
+      "meaning_en": "stone"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Quel sujet les amène à se disputer ?",
+      "options": [
+        "Du prix d’une statue.",
+        "De la longueur de la rivière.",
+        "Du chemin qui mène chez le roi.",
+        "De leur force."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Que représente la statue ?",
+      "options": [
+        "Un homme qui a gagné contre un lion.",
+        "Deux voyageurs assis ensemble.",
+        "Un lion qui construit une maison.",
+        "Un homme qui ouvre une porte."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Quelle question le lion pose-t-il d’abord devant la statue ?",
+      "options": [
+        "Combien pèse la pierre ?",
+        "Qui a fait la statue ?",
+        "Pourquoi le voyageur a-t-il un sac ?",
+        "Combien de lions vivent ici ?"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Pourquoi la statue ne suffit-elle plus à convaincre le voyageur ?",
+      "options": [
+        "Il voit la statue bouger.",
+        "Il découvre que la statue représente un chien.",
+        "Il comprend que son créateur a choisi ce qu’elle montre.",
+        "Il apprend qu’un lion a taillé la pierre."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Quand deux personnes racontent le même match, à qui aimes-tu poser des questions ?"
+}

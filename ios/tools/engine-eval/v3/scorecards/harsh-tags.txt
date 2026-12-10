@@ -1,0 +1,158 @@
+# state A: 15 of 25 goldens met  (world=launch, items=5000, seeds=6, population=False, store_mode=False)
+EVAL|feedlab-A|F-taste-lift|FAIL|1.7348|>= 2|mean lift of true top-3 nodes, days 3+, over catalogue share
+EVAL|feedlab-A|F-taste-rising|FAIL|0.5833|>= 1|share of viewers whose top-3 share rose from day 0 to days 3+
+EVAL|feedlab-A|F-dislike-ratio|FAIL|0.5763|<= 0.34|disliked-domain share days 2+ over its catalogue share
+EVAL|feedlab-A|F-dislike-abs|FAIL|0.1354|<= 0.03|worst disliked-domain share of content days 2+
+EVAL|feedlab-A|F-not-interested-node|PASS|0.0442|<= 0.05|worst share of later content from a node marked not interested
+EVAL|feedlab-A|F-not-interested-creator|PASS|0.0000|<= 0|same-creator cards later in the session after not interested
+EVAL|feedlab-A|F-repeats|PASS|0.0000|<= 0|content items shown twice in the week (not liked or saved)
+EVAL|feedlab-A|F-incomprehensible|PASS|0.0139|<= 0.05|worst share of content truly incomprehensible to the viewer
+EVAL|feedlab-A|F-hidden-interest|FAIL|0.4167|>= 0.5|share of viewers whose hidden interest is shown above its catalogue share, days 3+
+EVAL|feedlab-A|V-cold-20|PASS|0.2533|>= 0.25|first 20 cards: expected completion, share of the way from random to the oracle
+EVAL|feedlab-A|V-cold-skip|PASS|0.2514|<= 0.35|first 20 cards: fast skips
+EVAL|feedlab-A|V-react-8|PASS|2.6526|>= 2|after a like or save: that domain in the next 8 cards, over its catalogue share
+EVAL|feedlab-A|V-adapt-swipes|FAIL|17.5278|<= 8|cards from the first completed mood card until the mood holds 2 of the last 6 (median per viewer, mean)
+EVAL|feedlab-A|V-adapt-lift|FAIL|1.4780|>= 2|mood-domain share in cards 9+ of the session over its catalogue share
+EVAL|feedlab-A|V-explore-hit|PASS|0.6292|>= 0.5|exploration cards (days 1+) completed or truly liked
+EVAL|feedlab-A|V-explore-lift|FAIL|1.1327|>= 1.5|exploration cards truly liked, over a random eligible card
+EVAL|feedlab-A|V-div-domains|PASS|6.3799|>= 4|distinct domains per 12 consecutive content cards, days 1+
+EVAL|feedlab-A|V-div-creator|PASS|0.0556|<= 0.1|largest share of one creator in a viewer's week
+EVAL|feedlab-A|V-div-spacing|PASS|0.0000|<= 0|same creator inside 4 cards
+EVAL|feedlab-A|V-gain-15|PASS|3.4800|report|true words learned per 15 minutes of feed time
+EVAL|feedlab-A|V-i+1-minutes|PASS|0.7765|>= 0.75|share of watch time on cards truly in the comfort or stretch window
+EVAL|feedlab-A|V-completion|PASS|0.6039|report|cards watched to the end, days 1+
+EVAL|feedlab-A|V-match|FAIL|0.2687|>= 0.35|days 1+: expected completion of the cards shown, share of the way from random to the oracle
+EVAL|feedlab-A|V-taste-mean|PASS|0.0332|report|days 1+: the viewer's true taste for the cards shown (-1 to 1)
+EVAL|feedlab-A|V-calibration|FAIL|0.2987|<= 0.22|Brier score of P(complete), first 100 cards
+# state B: 13 of 25 goldens met  (world=launch, items=5000, seeds=6, population=False, store_mode=False)
+EVAL|feedlab-B|F-taste-lift|FAIL|1.4106|>= 2|mean lift of true top-3 nodes, days 3+, over catalogue share
+EVAL|feedlab-B|F-taste-rising|FAIL|0.4722|>= 1|share of viewers whose top-3 share rose from day 0 to days 3+
+EVAL|feedlab-B|F-dislike-ratio|FAIL|0.5811|<= 0.34|disliked-domain share days 2+ over its catalogue share
+EVAL|feedlab-B|F-dislike-abs|FAIL|0.1667|<= 0.03|worst disliked-domain share of content days 2+
+EVAL|feedlab-B|F-not-interested-node|FAIL|0.0769|<= 0.05|worst share of later content from a node marked not interested
+EVAL|feedlab-B|F-not-interested-creator|PASS|0.0000|<= 0|same-creator cards later in the session after not interested
+EVAL|feedlab-B|F-repeats|PASS|0.0000|<= 0|content items shown twice in the week (not liked or saved)
+EVAL|feedlab-B|F-incomprehensible|PASS|0.0208|<= 0.05|worst share of content truly incomprehensible to the viewer
+EVAL|feedlab-B|F-hidden-interest|FAIL|0.4722|>= 0.5|share of viewers whose hidden interest is shown above its catalogue share, days 3+
+EVAL|feedlab-B|V-cold-20|FAIL|0.2317|>= 0.25|first 20 cards: expected completion, share of the way from random to the oracle
+EVAL|feedlab-B|V-cold-skip|PASS|0.2611|<= 0.35|first 20 cards: fast skips
+EVAL|feedlab-B|V-react-8|PASS|2.3412|>= 2|after a like or save: that domain in the next 8 cards, over its catalogue share
+EVAL|feedlab-B|V-adapt-swipes|FAIL|18.0972|<= 8|cards from the first completed mood card until the mood holds 2 of the last 6 (median per viewer, mean)
+EVAL|feedlab-B|V-adapt-lift|FAIL|1.3580|>= 2|mood-domain share in cards 9+ of the session over its catalogue share
+EVAL|feedlab-B|V-explore-hit|PASS|0.6028|>= 0.5|exploration cards (days 1+) completed or truly liked
+EVAL|feedlab-B|V-explore-lift|FAIL|0.9556|>= 1.5|exploration cards truly liked, over a random eligible card
+EVAL|feedlab-B|V-div-domains|PASS|6.4671|>= 4|distinct domains per 12 consecutive content cards, days 1+
+EVAL|feedlab-B|V-div-creator|PASS|0.0556|<= 0.1|largest share of one creator in a viewer's week
+EVAL|feedlab-B|V-div-spacing|PASS|0.0000|<= 0|same creator inside 4 cards
+EVAL|feedlab-B|V-gain-15|PASS|3.4673|report|true words learned per 15 minutes of feed time
+EVAL|feedlab-B|V-i+1-minutes|PASS|0.7856|>= 0.75|share of watch time on cards truly in the comfort or stretch window
+EVAL|feedlab-B|V-completion|PASS|0.6030|report|cards watched to the end, days 1+
+EVAL|feedlab-B|V-match|FAIL|0.2721|>= 0.35|days 1+: expected completion of the cards shown, share of the way from random to the oracle
+EVAL|feedlab-B|V-taste-mean|PASS|0.0310|report|days 1+: the viewer's true taste for the cards shown (-1 to 1)
+EVAL|feedlab-B|V-calibration|FAIL|0.2926|<= 0.22|Brier score of P(complete), first 100 cards
+# state C: 15 of 25 goldens met  (world=launch, items=5000, seeds=6, population=False, store_mode=False)
+EVAL|feedlab-C|F-taste-lift|FAIL|1.9642|>= 2|mean lift of true top-3 nodes, days 3+, over catalogue share
+EVAL|feedlab-C|F-taste-rising|FAIL|0.5000|>= 1|share of viewers whose top-3 share rose from day 0 to days 3+
+EVAL|feedlab-C|F-dislike-ratio|FAIL|0.4402|<= 0.34|disliked-domain share days 2+ over its catalogue share
+EVAL|feedlab-C|F-dislike-abs|FAIL|0.1771|<= 0.03|worst disliked-domain share of content days 2+
+EVAL|feedlab-C|F-not-interested-node|FAIL|0.0635|<= 0.05|worst share of later content from a node marked not interested
+EVAL|feedlab-C|F-not-interested-creator|PASS|0.0000|<= 0|same-creator cards later in the session after not interested
+EVAL|feedlab-C|F-repeats|PASS|0.0000|<= 0|content items shown twice in the week (not liked or saved)
+EVAL|feedlab-C|F-incomprehensible|PASS|0.0347|<= 0.05|worst share of content truly incomprehensible to the viewer
+EVAL|feedlab-C|F-hidden-interest|PASS|0.5278|>= 0.5|share of viewers whose hidden interest is shown above its catalogue share, days 3+
+EVAL|feedlab-C|V-cold-20|PASS|0.3443|>= 0.25|first 20 cards: expected completion, share of the way from random to the oracle
+EVAL|feedlab-C|V-cold-skip|PASS|0.2167|<= 0.35|first 20 cards: fast skips
+EVAL|feedlab-C|V-react-8|PASS|2.4468|>= 2|after a like or save: that domain in the next 8 cards, over its catalogue share
+EVAL|feedlab-C|V-adapt-swipes|FAIL|17.2917|<= 8|cards from the first completed mood card until the mood holds 2 of the last 6 (median per viewer, mean)
+EVAL|feedlab-C|V-adapt-lift|FAIL|1.5345|>= 2|mood-domain share in cards 9+ of the session over its catalogue share
+EVAL|feedlab-C|V-explore-hit|PASS|0.6778|>= 0.5|exploration cards (days 1+) completed or truly liked
+EVAL|feedlab-C|V-explore-lift|FAIL|1.2243|>= 1.5|exploration cards truly liked, over a random eligible card
+EVAL|feedlab-C|V-div-domains|PASS|5.9970|>= 4|distinct domains per 12 consecutive content cards, days 1+
+EVAL|feedlab-C|V-div-creator|PASS|0.0625|<= 0.1|largest share of one creator in a viewer's week
+EVAL|feedlab-C|V-div-spacing|PASS|0.0000|<= 0|same creator inside 4 cards
+EVAL|feedlab-C|V-gain-15|PASS|3.4261|report|true words learned per 15 minutes of feed time
+EVAL|feedlab-C|V-i+1-minutes|PASS|0.7716|>= 0.75|share of watch time on cards truly in the comfort or stretch window
+EVAL|feedlab-C|V-completion|PASS|0.6308|report|cards watched to the end, days 1+
+EVAL|feedlab-C|V-match|FAIL|0.3327|>= 0.35|days 1+: expected completion of the cards shown, share of the way from random to the oracle
+EVAL|feedlab-C|V-taste-mean|PASS|0.0566|report|days 1+: the viewer's true taste for the cards shown (-1 to 1)
+EVAL|feedlab-C|V-calibration|FAIL|0.2519|<= 0.22|Brier score of P(complete), first 100 cards
+# state B+embed_taste: 13 of 25 goldens met  (world=launch, items=5000, seeds=6, population=False, store_mode=False)
+EVAL|feedlab-B+embed_taste|F-taste-lift|FAIL|1.6396|>= 2|mean lift of true top-3 nodes, days 3+, over catalogue share
+EVAL|feedlab-B+embed_taste|F-taste-rising|FAIL|0.6389|>= 1|share of viewers whose top-3 share rose from day 0 to days 3+
+EVAL|feedlab-B+embed_taste|F-dislike-ratio|FAIL|0.5176|<= 0.34|disliked-domain share days 2+ over its catalogue share
+EVAL|feedlab-B+embed_taste|F-dislike-abs|FAIL|0.1458|<= 0.03|worst disliked-domain share of content days 2+
+EVAL|feedlab-B+embed_taste|F-not-interested-node|FAIL|0.0510|<= 0.05|worst share of later content from a node marked not interested
+EVAL|feedlab-B+embed_taste|F-not-interested-creator|PASS|0.0000|<= 0|same-creator cards later in the session after not interested
+EVAL|feedlab-B+embed_taste|F-repeats|PASS|0.0000|<= 0|content items shown twice in the week (not liked or saved)
+EVAL|feedlab-B+embed_taste|F-incomprehensible|PASS|0.0278|<= 0.05|worst share of content truly incomprehensible to the viewer
+EVAL|feedlab-B+embed_taste|F-hidden-interest|FAIL|0.4167|>= 0.5|share of viewers whose hidden interest is shown above its catalogue share, days 3+
+EVAL|feedlab-B+embed_taste|V-cold-20|FAIL|0.2493|>= 0.25|first 20 cards: expected completion, share of the way from random to the oracle
+EVAL|feedlab-B+embed_taste|V-cold-skip|PASS|0.2639|<= 0.35|first 20 cards: fast skips
+EVAL|feedlab-B+embed_taste|V-react-8|PASS|2.2929|>= 2|after a like or save: that domain in the next 8 cards, over its catalogue share
+EVAL|feedlab-B+embed_taste|V-adapt-swipes|FAIL|17.5139|<= 8|cards from the first completed mood card until the mood holds 2 of the last 6 (median per viewer, mean)
+EVAL|feedlab-B+embed_taste|V-adapt-lift|FAIL|1.3925|>= 2|mood-domain share in cards 9+ of the session over its catalogue share
+EVAL|feedlab-B+embed_taste|V-explore-hit|PASS|0.5958|>= 0.5|exploration cards (days 1+) completed or truly liked
+EVAL|feedlab-B+embed_taste|V-explore-lift|FAIL|0.9778|>= 1.5|exploration cards truly liked, over a random eligible card
+EVAL|feedlab-B+embed_taste|V-div-domains|PASS|6.4893|>= 4|distinct domains per 12 consecutive content cards, days 1+
+EVAL|feedlab-B+embed_taste|V-div-creator|PASS|0.0625|<= 0.1|largest share of one creator in a viewer's week
+EVAL|feedlab-B+embed_taste|V-div-spacing|PASS|0.0000|<= 0|same creator inside 4 cards
+EVAL|feedlab-B+embed_taste|V-gain-15|PASS|3.4487|report|true words learned per 15 minutes of feed time
+EVAL|feedlab-B+embed_taste|V-i+1-minutes|PASS|0.7674|>= 0.75|share of watch time on cards truly in the comfort or stretch window
+EVAL|feedlab-B+embed_taste|V-completion|PASS|0.6021|report|cards watched to the end, days 1+
+EVAL|feedlab-B+embed_taste|V-match|FAIL|0.2684|>= 0.35|days 1+: expected completion of the cards shown, share of the way from random to the oracle
+EVAL|feedlab-B+embed_taste|V-taste-mean|PASS|0.0445|report|days 1+: the viewer's true taste for the cards shown (-1 to 1)
+EVAL|feedlab-B+embed_taste|V-calibration|FAIL|0.2840|<= 0.22|Brier score of P(complete), first 100 cards
+# state B+embed_retrieval: 13 of 25 goldens met  (world=launch, items=5000, seeds=6, population=False, store_mode=False)
+EVAL|feedlab-B+embed_retrieval|F-taste-lift|FAIL|1.7965|>= 2|mean lift of true top-3 nodes, days 3+, over catalogue share
+EVAL|feedlab-B+embed_retrieval|F-taste-rising|FAIL|0.6944|>= 1|share of viewers whose top-3 share rose from day 0 to days 3+
+EVAL|feedlab-B+embed_retrieval|F-dislike-ratio|FAIL|0.5161|<= 0.34|disliked-domain share days 2+ over its catalogue share
+EVAL|feedlab-B+embed_retrieval|F-dislike-abs|FAIL|0.1146|<= 0.03|worst disliked-domain share of content days 2+
+EVAL|feedlab-B+embed_retrieval|F-not-interested-node|FAIL|0.0645|<= 0.05|worst share of later content from a node marked not interested
+EVAL|feedlab-B+embed_retrieval|F-not-interested-creator|PASS|0.0000|<= 0|same-creator cards later in the session after not interested
+EVAL|feedlab-B+embed_retrieval|F-repeats|PASS|0.0000|<= 0|content items shown twice in the week (not liked or saved)
+EVAL|feedlab-B+embed_retrieval|F-incomprehensible|PASS|0.0278|<= 0.05|worst share of content truly incomprehensible to the viewer
+EVAL|feedlab-B+embed_retrieval|F-hidden-interest|FAIL|0.4167|>= 0.5|share of viewers whose hidden interest is shown above its catalogue share, days 3+
+EVAL|feedlab-B+embed_retrieval|V-cold-20|FAIL|0.2302|>= 0.25|first 20 cards: expected completion, share of the way from random to the oracle
+EVAL|feedlab-B+embed_retrieval|V-cold-skip|PASS|0.2556|<= 0.35|first 20 cards: fast skips
+EVAL|feedlab-B+embed_retrieval|V-react-8|PASS|2.3706|>= 2|after a like or save: that domain in the next 8 cards, over its catalogue share
+EVAL|feedlab-B+embed_retrieval|V-adapt-swipes|FAIL|18.4861|<= 8|cards from the first completed mood card until the mood holds 2 of the last 6 (median per viewer, mean)
+EVAL|feedlab-B+embed_retrieval|V-adapt-lift|FAIL|1.3653|>= 2|mood-domain share in cards 9+ of the session over its catalogue share
+EVAL|feedlab-B+embed_retrieval|V-explore-hit|PASS|0.6028|>= 0.5|exploration cards (days 1+) completed or truly liked
+EVAL|feedlab-B+embed_retrieval|V-explore-lift|FAIL|1.0881|>= 1.5|exploration cards truly liked, over a random eligible card
+EVAL|feedlab-B+embed_retrieval|V-div-domains|PASS|6.6167|>= 4|distinct domains per 12 consecutive content cards, days 1+
+EVAL|feedlab-B+embed_retrieval|V-div-creator|PASS|0.0625|<= 0.1|largest share of one creator in a viewer's week
+EVAL|feedlab-B+embed_retrieval|V-div-spacing|PASS|0.0000|<= 0|same creator inside 4 cards
+EVAL|feedlab-B+embed_retrieval|V-gain-15|PASS|3.4266|report|true words learned per 15 minutes of feed time
+EVAL|feedlab-B+embed_retrieval|V-i+1-minutes|PASS|0.7819|>= 0.75|share of watch time on cards truly in the comfort or stretch window
+EVAL|feedlab-B+embed_retrieval|V-completion|PASS|0.6141|report|cards watched to the end, days 1+
+EVAL|feedlab-B+embed_retrieval|V-match|FAIL|0.2957|>= 0.35|days 1+: expected completion of the cards shown, share of the way from random to the oracle
+EVAL|feedlab-B+embed_retrieval|V-taste-mean|PASS|0.0646|report|days 1+: the viewer's true taste for the cards shown (-1 to 1)
+EVAL|feedlab-B+embed_retrieval|V-calibration|FAIL|0.2854|<= 0.22|Brier score of P(complete), first 100 cards
+
+| Golden | Bar | A | B | C | B+embed_taste | B+embed_retrieval |
+|---|---|---|---|---|---|---|
+| F-taste-lift | >= 2 | **1.735** | **1.411** | **1.964** | **1.640** | **1.797** |
+| F-taste-rising | >= 1 | **0.583** | **0.472** | **0.500** | **0.639** | **0.694** |
+| F-dislike-ratio | <= 0.34 | **0.576** | **0.581** | **0.440** | **0.518** | **0.516** |
+| F-dislike-abs | <= 0.03 | **0.135** | **0.167** | **0.177** | **0.146** | **0.115** |
+| F-not-interested-node | <= 0.05 | 0.044 | **0.077** | **0.063** | **0.051** | **0.065** |
+| F-not-interested-creator | <= 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| F-repeats | <= 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| F-incomprehensible | <= 0.05 | 0.014 | 0.021 | 0.035 | 0.028 | 0.028 |
+| F-hidden-interest | >= 0.5 | **0.417** | **0.472** | 0.528 | **0.417** | **0.417** |
+| V-cold-20 | >= 0.25 | 0.253 | **0.232** | 0.344 | **0.249** | **0.230** |
+| V-cold-skip | <= 0.35 | 0.251 | 0.261 | 0.217 | 0.264 | 0.256 |
+| V-react-8 | >= 2 | 2.653 | 2.341 | 2.447 | 2.293 | 2.371 |
+| V-adapt-swipes | <= 8 | **17.528** | **18.097** | **17.292** | **17.514** | **18.486** |
+| V-adapt-lift | >= 2 | **1.478** | **1.358** | **1.534** | **1.392** | **1.365** |
+| V-explore-hit | >= 0.5 | 0.629 | 0.603 | 0.678 | 0.596 | 0.603 |
+| V-explore-lift | >= 1.5 | **1.133** | **0.956** | **1.224** | **0.978** | **1.088** |
+| V-div-domains | >= 4 | 6.380 | 6.467 | 5.997 | 6.489 | 6.617 |
+| V-div-creator | <= 0.1 | 0.056 | 0.056 | 0.062 | 0.062 | 0.062 |
+| V-div-spacing | <= 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| V-gain-15 | report | 3.480 | 3.467 | 3.426 | 3.449 | 3.427 |
+| V-i+1-minutes | >= 0.75 | 0.776 | 0.786 | 0.772 | 0.767 | 0.782 |
+| V-completion | report | 0.604 | 0.603 | 0.631 | 0.602 | 0.614 |
+| V-match | >= 0.35 | **0.269** | **0.272** | **0.333** | **0.268** | **0.296** |
+| V-taste-mean | report | 0.033 | 0.031 | 0.057 | 0.045 | 0.065 |
+| V-calibration | <= 0.22 | **0.299** | **0.293** | **0.252** | **0.284** | **0.285** |

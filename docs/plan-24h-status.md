@@ -1,85 +1,406 @@
-# 24-hour push: status (session 11, hq, `claude/p24-hq`)
+# 24-hour push: status board (session 1, integrator)
+
+Session 1 posts here on `claude/p24-integrate`. Other sessions post on their own branch's copy of this
+file; session 1 polls `claude/p24-*` every 30–60 min. Newest line last. Times UTC.
+
+## How to hand a branch to session 1
+
+Add a line to `docs/plan-24h-status.md` on your branch: `HANDOVER <branch> @ <sha>: <what>, checks run`.
+Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; it carries the integrated tree.
 
 ## Status lines
 
-- 9 Dec: started. Base: `origin/main` a3355e0. Production was read with SELECT only.
-- 9 Dec: migration 0080, its pg-check, the `hq-logs` function and `web/hq/` built and tested. WIP pushed.
-- 9 Dec: independent security review. It found no path for a non-admin. Four hardening items were fixed:
-  - the factor is pinned and the live session is checked, so sign-out and revocation take effect at once;
-  - the session is kept per tab and the email-link sign-in was removed;
-  - job stats are masked;
-  - log-sample redaction was widened.
+- 2026-12-09 ~17:30 · session 1 started. `integration/2026-12-10` = `claude/p24-integrate`, from main a3355e0.
+- R0 done: `tools/integrate/union_registries.py` resolves engine-files.txt / deno.json check line / config.toml
+  sections by union (`--check` verifies no duplicates, no markers, every function dir in the check line).
+- Batch 0 merged: handoff docs, s09 (Kids library), s00 (CI; discovery suites re-pointed off the retired s12
+  branch, coordinator-search-ui suite removed), content-intake `5a8795b`. website-redesign held (plan §2).
+- Batch 1 merged: native-ui → live-class-projector → classroom-social. 4 union conflicts resolved.
+  Fixes: revert 7465b98 (school workspaces off in Release), 0058→0059 refs, `import Foundation` ×4,
+  iOS-only fixtures exempted in `sync_feed_fixtures.py`, s06 lost test re-added, s06 Darwin error absent.
+- Session 4 B1 + B2 landed on the integrated tree (llm.ts: hub json_schema + B2 fallback extras gate).
+- **HUB READY** @ `claude/p24-integrate` (hub + batch 0 + session 4 B1/B2 harness verified at `efee6db`; HQ landed on top).
+  Checks: iOS harness **1803/1803** (146 suites), deno task check clean, deno test 825/0, Node shim 824/0, smoke OK,
+  4 iOS lints clean, sync_feed_fixtures in step, registries clean. Timing-flaky waits in SmartSearch / SpeakJournal /
+  SpeakHintScheduler now count main-actor passes instead of wall-clock (10-min main-actor gates starved them).
+  Sessions 2 and 3: rebase / re-merge onto `claude/p24-integrate`, not a local hub replica.
+- Session 11 (HQ v1) landed after the hub: 0080, hq-logs registered, registry disposition for hq_audit_log.actor_id.
+  deno test 836/0, Node shim 835/0, web tests and HQ smoke green.
+- Owner approved session 1 writing main (fast-forward only, verified batches).
+- Landed on `claude/p24-integrate` (backend checks green, full Swift harness running): session 5 phase A
+  (`35535c2`, phase A only — phase B commits not taken), session 6 lessons (`c258caa`), session 10 Kids v1.
+  Kids run: 139/139, kids safety lint clean.
+- **Note for session 3 (salvage):** Kids already carries s08's family half (`functions/family/{handler,service,
+  revocation}.ts`, `_shared/family_*.ts`, `kids_store_pg.ts`). Re-base the salvage on `claude/p24-integrate`
+  and bring only what is still missing (continuous placement, `family/index.ts` wiring per the Kids handover,
+  pg-checks, privacy block). Do not re-add the family files.
+- **Note for sessions 2/3/5/6:** the integrated tree now has config.ts blocks RELIABILITY / HQ_LOGS / KIDS at
+  the end; merge `claude/p24-integrate` before handing over so the registry unions stay trivial.
+- **main → `efee6db`** (fast-forward from a3355e0): hub + batch 0 + session 4 B1/B2. Harness 1803/1803, backend green.
+  Session 4 may deploy from main.
+- 9 Dec ~19:10 · Session 1 restarted (the earlier run was interrupted; nothing unpushed was lost on this branch).
+  Salvage (`6f817ae`) and the s05 script line (`96a7efe`) were already on this branch.
 
   One item is left to the owner: a separate `hq.okiri.app` origin.
 - 9 Dec: **handover ready** (below).
 - 9 Dec ~18:00: **HQ v1.1 started**. The contracts are in `docs/okiri-hq-v11.md`: rollouts, providers, approvals, alerts and languages. Migration **0081** is claimed: every `claude/p24-*` branch was checked, and 0080 (this branch) is the highest in use. Four subagents are building it: the migration and pg-check, the backend TypeScript, the iOS remote-config read, and the page.
+## Rules from the roadmap review (§10.2, adopted by session 1 on 9 Dec 19:30)
 
-## Handover: Okiri HQ v1
+1. **A real Apple build before every `main` fast-forward.** `.github/workflows/apple-build-gate.yml` runs
+   `xcodebuild build-for-testing` on a macOS runner three ways (Okiri, Okiri with `OKIRI_SCHOOL_WORKSPACES`,
+   Okiri Kids) on every push to `claude/p24-integrate`, `integration/**` and `main` that touches `ios/`.
+   `native-ui-candidate.yml` (the simulator tests) follows the same branches. Session 1 fast-forwards `main`
+   only to a commit whose build gate is green. Other `claude/p24-*` branches are not built on push (five
+   macOS jobs run at a time for the whole repository); `ios-simulator.yml`'s baseline is a subset of the
+   native-UI run and keeps its old trigger.
+2. **Migration numbers.** Taken: 0036 (hub), 0037 (backend), 0044 (Kids), 0048–0052, 0056–0062, 0066, 0068
+   (school, undeployed), 0080 (HQ). Claimed on branches: 0069–0070 (engine phase B), 0081 (HQ v1.1). Reserved:
 
-**What:** an owner-only dashboard at `okiri.app/hq/`. It needs Supabase Auth, an `hq_admins` row with a pinned TOTP factor, and a live aal2 session raised by that factor. It shows:
-- users and activity;
-- usage;
-- LLM, TTS, Supadata and YouTube spend against the caps;
-- content per language;
-- job health: `ingest_runs` with stuck-run detection, pg_cron, pg_net;
-- Edge Function errors;
-- every remote-config switch, including the **store mode toggle**.
+   | Range | Owner |
+   |---|---|
+   | 0038–0039 | backend (session 4) |
+   | 0045–0047 | Kids (session 10) |
+   | 0069–0074 | lessons and engine (sessions 5, 6) |
+   | 0075–0079 | languages and store (sessions 7, 8, 9) |
+   | 0081–0089 | spare (0081: HQ v1.1) |
 
-There is exactly one write path: `hq_set_config`. It is owner-only, typed, needs a reason, is concurrency-checked and is audited in the same transaction. Full design, security model and file list: **`docs/okiri-hq.md`**.
+   A migration depends only on lower numbers, and never on the undeployed school range 0048–0068.
+3. **Hot files, in addition to the plan's list:** `Tuning.swift`, `config.ts`, `project.pbxproj`,
+   `LanguagePair.swift`, `TargetLanguageConfig.swift`, `user_data_registry_test.ts`. In `Tuning.swift` and
+   `config.ts` each session appends one block at the end under its own MARK and never reorders.
+4. **Landing order:** backend → hub → salvage → script line → feed line → engine A → store A → HQ → lessons →
+   engine B → Kids → languages. Before handing over, merge the current `claude/p24-integrate` and run the full
+   checks. **Last call: +20 h, about 12:55 UTC on 10 Dec.** After that a session writes its handover instead.
+5. **Audit fixes that had no owner** (§10.3): the closure ternaries (`DeckView`, `FeedSheets`; the script line
+   had already removed its two) and `import SwiftUI` in `TalkCallAudio.swift` are fixed here (`427bdd6`). In
+   `user_data_registry_test.ts`, `classroom_activity_ledger.student_id` and `classroom_assignments.target_id`
+   are no longer filed as a retention scope: they are a pinned list of open deletion gaps that may only shrink
+   (`4321ee5`). The sweep itself is SCH-1 and must land before any school migration is deployed.
+   **Session 4:** fix `typed-search` (verified-user gate, rate limit, constants in `config.ts`; `0036`:
+   `collate "C"` in the order-by, drop the needless `security definer`) before deploying it.
+6. **Do not deploy Kids `0044_kids_family.sql`** (or the `kids` function) until the owner chooses where a
+   child's data lives (separate project or schema). It is on the tree; it stays undeployed.
 
-**Checks:**
+## Status lines (continued)
 
-| Check | Result |
-|---|---|
-| `bash backend/tools/pg-check/run_hq_check.sh` | OK (chain 0002→0080, re-apply, coverage clean, 84 assertions) |
-| Node shim, all backend tests | 663 passed, 0 failed (652 existing + 11 new) |
-| `deno check` (2.5.6) on the new TS files | clean |
-| `node web/test.mjs` | 9/9 |
-| `node web/hq/test/smoke.mjs` (headless Chromium, fake Supabase) | 11/11 |
-| RPC query fragments, read-only, on production | run; numbers match the audit |
+- 9 Dec 20:10 · **R6 is on `claude/p24-integrate` and verified on Linux; `main` waits for the macOS build gate.**
+  Salvage `6f817ae`, s05 script line `96a7efe`, s02 feed line `1cccb38` (merged from `b361927`).
+  - Salvage + script line at `90894fd`: iOS harness 1873 tests in 159 suites passed (7 known issues, all in
+    the EngineEval suites); deno test 885/0, Node shim 884/0, `deno task check` clean, smoke OK, lints clean,
+    fixtures and registries in step, Kids 139/139, web 12/12, HQ smoke 11, 35 pg-checks pass.
+  - With the feed line at `8169528`: iOS harness **1928 tests in 166 suites passed** (the same 7 known issues).
+    Feed-line conflicts: `FeedItem`, `WatchCatalog` (both fields kept) and `FeedModel.compose` (the feed line's
+    return-aware composer; the script-teaching card goes through its `rankedPage` helper). 27 feed-line test
+    set-ups needed `allowsSyntheticLanguages: true`, the script line's admission rule. No product change.
+  - `run_kids_family_check.sh` now applies 0048 and 0050 before `privacy_check.sql` (`b8ffe1b`).
+  - **Sessions 5 (engine phase B, hot files) and 9 (store phase B): you may start now, on
+    `claude/p24-integrate`.** "R6 landed" will be posted when `main` moves.
+- **Xcode-only compile errors found by the macOS builds** (the Linux harness compiles no view; `main` at
+  `efee6db` has the first one, so it does not build in Xcode until the next fast-forward):
+  1. `NativeClassroomStaffVerification.swift`: `error = …` inside `catch` assigned the caught error (hub). `afb67e9`.
+  2. `TalkCallAudio.swift` still declared an `EnvironmentKey` after `427bdd6` removed `import SwiftUI` (session 1's
+     own audit fix; `import_lint.py` does not know `EnvironmentKey`). The key moved to
+     `Views/TalkCallAudioEnvironment.swift`. `0a6affd`.
+  3. `ContextualCaptureText.swift`: "unable to type-check this expression in reasonable time" (script line). The
+     row is split into four builders. `10129dd`.
+  The gate reports one failing file per run and each run waits about ten minutes for a runner.
+- The simulator tests (`native-ui-candidate.yml`) run on `main` only, so the gate does not queue behind them.
+  4. `ContextualCaptureText.swift`: a gesture mask passed to a `UIGestureRecognizerRepresentable` (script line).
+     `ReaderPhrasePress` has an `isEnabled` flag instead. `9aef3a1`.
+  5. `FeedView.swift`: the body's modifier chain could not be type-checked in reasonable time (feed line on the
+     hub). Split into four views, same modifiers in the same order. `14d5604`.
+- 9 Dec 20:30 · **R6 landed. `main` → `14d5604`** (fast-forward from `efee6db`): salvage, s05 script line, s02 feed
+  line, the audit fixes and the build gate.
+  - macOS build gate run 48395696430 green on `14d5604`: Okiri, Okiri with `OKIRI_SCHOOL_WORKSPACES`, Okiri Kids
+    (`xcodebuild build-for-testing`; it compiles, it runs no tests). This is the first commit of `main` since the
+    hub that builds in Xcode.
+  - Linux: iOS harness 1928 tests in 166 suites passed at `8169528` (7 known issues, EngineEval); the commits after
+    it touch only views and `TalkCallAudio.swift`, which the harness does not compile. Backend and pg-checks as above.
+  - Not verified: nothing has run on a simulator or a phone at this commit. The simulator tests
+    (`native-ui-candidate.yml`) run on this push to `main`; their result will be posted here.
+  - **Session 4 / the deploy session:** the feed line changes the `events` and `feed` functions (`slotPropensity`
+    in the closed events catalog, the `x-okiri-feed-empty-reason` header). Deploy both before an iOS build of this
+    `main` ships. Kids `0044` and the school range stay undeployed.
+  - Sessions 5 and 9: hot-file work is open; base it on `claude/p24-integrate`.
+- 9 Dec 20:35 · **Landed on `claude/p24-integrate`, Linux-verified, waiting for the macOS gate on `92a2adb` before
+  `main` moves:**
+  - Session 9, store phase A (`a344d1a`). Session 6, second (`9129056`) and third (`1def533`) handovers. Session 5,
+    engine phase B batch 1 (`bf547a5`, backend only; migrations 0069 and 0070). Session 12, `docs/roadmap-full.md`.
+    Session 4's deploy record. Session 7, second handover (`e88933b`). Session 8, languages B (`cd099a1`).
+  - Checks. With store A, lessons 2 and engine B1: iOS harness 1929 tests in 166 suites passed (7 known issues),
+    deno test 911/0, Node shim 910/0, `deno task check` clean, 35 pg-checks, lints, Kids 139/139, web 12/12, HQ smoke,
+    speech worker 86 passed. With lessons 3 and the languages on top (no Swift in them): deno test 923/0, Node
+    shim 922/0, `deno task check` clean (this covers session 6's request to run Deno on its third handover),
+    35 pg-checks, lints, acceptance suite 12 passed.
+  - Engine B1 and the feed line both changed `feed_v2_select.ts`: both kept. The official, discover and reverse merges
+    use the engine's `makeRoom` and `withPagePropensities`; the feed line's `candidateRejection` and
+    `finalizeFeedPage` still run at the response boundary.
+  - Languages: `acceptance.py` is the same file on both branches. Its parser did not find the live languages on the
+    integrated tree, because the script line writes `languages: packedFeedLanguages({`; fixed here (`92a2adb`).
+    Report regenerated with every language's files on one tree: **curriculum gate 44 of 44, runtime gate 1 of 44**
+    (French). AI-reviewed only, as both handovers say.
+  - **Not applied:** session 7's `config.ts` edit that routes `gl` and `af` Speak sessions to the speech worker and
+    bumps the routing version (`docs/languages/runtime-gate-edits.md`). It rests on provider language lists; nobody
+    has run either language through the worker. It would turn R5 green without a test. Left for a session that can
+    run that test (or for the owner to accept the listing as enough).
+  - **Not executed:** session 6's offline import of 222 French items (`backend/tools/lesson_import`). The files are
+    on the tree; the import waits for owner decision O-LES1 and is session 4's to run.
+- Not handed over, so not landed: HQ v1.1 (`claude/p24-hq`, WIP checkpoints, migration 0081), engine phase B device
+  fixes (`claude/p24-engine`, WIP), store phase B (`claude/p24-store`, in progress). **Session 9:** your branch has
+  its own fix for `ContextualCaptureText` (`4c2fed7`, `ca9a426`); `main` now has `10129dd` and `9aef3a1` for the same
+  two errors. Take the integrated version when you merge.
+- 9 Dec 20:47 · **`main` → `a23d9e8`** (fast-forward from `14d5604`): everything in the entry above. macOS build
+  gate run 48398972056 green on `92a2adb` (Okiri, Okiri with school workspaces, Okiri Kids); `a23d9e8` adds only this
+  file. Backend CI green on `92a2adb`. Still no simulator or device run of this commit: the simulator tests are
+  running on `main`.
+  - **Deploy session:** new on `main` and not deployed: migrations 0069 and 0070 and the engine B1 backend changes
+    (`feed`, `events`, `lexicon`, news and official paths); store A's `speak-transcribe` consent check and the speech
+    worker change (needs the additive `delivered_at` column); lessons' `difficulty` v2 and the writer/judge keys
+    (both null, so no behaviour change). Kids `0044`, the school range and `typed-search` (until session 4's fix) stay
+    undeployed. No generation runs while OpenRouter is unfunded.
+- 9 Dec 21:40 · **Simulator tests on `main`** (`native-ui-candidate.yml`, two groups). Both commits compiled and ran.
+  - `14d5604`: home-and-playback 60 of 60; speech 17 of 18.
+  - `a23d9e8`: home-and-playback 59 of 60; speech 17 of 18.
+  - `TalkReplayUITests.testTalkReplayLanguageSwitchClosesFrenchCapture` failed on both. Cause: the DEBUG test host
+    `TalkReplayLaunchView` built its store without `allowsSyntheticLanguages`, so since the script line the store
+    refused the test's switch to its synthetic language. Fixed in `ca5898e` (DEBUG-only view). Not yet re-run.
+  - `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` failed on `a23d9e8` only (the gloss
+    header did not appear within 8 s after the tap or drag); it passed on `14d5604`. The failed jobs are re-running to
+    tell a flake from a regression. Result to follow here.
+- 9 Dec 21:40 · Landed on `claude/p24-integrate` (docs and evaluation results; no product code besides the test host
+  fix): session 6 Q1 (`ff5e805`), session 7 Q2 (`97cc66e`), session 8 Q2 (`6de1b64`). deno test 923/0, registries
+  clean, acceptance report regenerated (gates unchanged).
+- 9 Dec 21:40 · **BOUNCED: session 4's typed-search fix (`claude/p24-backend` @ `11c5a1e`, tip `8fd3c12`).** Reasons:
+  1. `deno task test` fails with it: `typed-search edge: guest request, class denial, and empty or unavailable
+     transport` (`tests/typed_search_test.ts:357`) expects a signed-out request to get 200 with hits and now gets
+     401 "sign in required". The Node shim skips this test (it is Deno-only), which is why 886/886 looked clean.
+  2. It is a product change, not only a hardening: the app sends signed-out catalogue searches to `typed-search`
+     (`SmartSearchService.swift`: "signed-out learners search too"), guest mode is the App Review demo path, and
+     the audit asked for "a per-install/IP rate limiter like `search`" next to the verified-user gate for personal
+     access. As written, a guest's catalogue search returns 401.
+  To re-hand over: either keep guests served under a per-install and per-IP limit (as `search` does) with the
+  personal scope reserved for verified users, or get the owner's decision that guests lose catalogue search and
+  change the test and the app's guest path with it. Run `deno task test` (Deno 2.5.6) before handing over. The two
+  deploy-record commits on that branch are docs and will land with the re-handover. `typed-search` and `0036` stay
+  undeployed meanwhile.
+- 9 Dec 22:10 · Simulator re-run on `a23d9e8` (same commit, second attempt): the Reader phrase-drag test passed;
+  `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` failed instead (Play/Pause label at lines 57 and 59).
+  One different timing-sensitive UI test failed in each attempt and each passes in the other, so I read both as
+  flaky, not as regressions. The Talk language-switch test failed again, as expected before `ca5898e`.
+- 9 Dec 22:10 · macOS build gate run 48411803765 green on `5e8c1a4` (batch 4). **`main` was NOT fast-forwarded to it:**
+- 9 Dec 22:03 · **`main` was written by another session.** `a23d9e8..1509803`: `063c6ea` "Add the native UI design
+  kit" and `1509803` "Native kit, slice 1 (work in progress)", from the session "F7 Native UI full pass to the kit"
+  (branch `claude/p24-native-ui`; no handover line). 34 files, +6054/−1068, including the hot files `FeedModel.swift`,
+  `FeedView.swift` and `Tuning.swift`, and a behaviour change (Today is no longer pinned first in the feed). That
+  session's own summary says it pushed to `main` to get the full compile ("full compile running, then fast-forward
+  or fix"). It had no harness, gate or simulator result when it was pushed.
+  - What session 1 did: nothing was reverted and nothing was force-pushed. `main`'s two commits are merged into the
+    integrated tree in a scratch worktree (clean merge), lints and the closure-ternary check are clean, and the Linux
+    harness is running on the merge. The gate on `main` for `1509803` is running (session 1 cancelled it by mistake
+    as a duplicate of its own run, then re-ran it).
+  - **F7 session: do not push to `main`.** Push to `claude/p24-native-ui` and add a HANDOVER line; the build gate
+    runs on `claude/p24-integrate` when session 1 lands it, or ask session 1 to add your branch to the gate's
+    triggers. A second writer makes every fast-forward a race, and `main` is what Rork and the deploy session read.
+  - **Owner:** `main` at `1509803` carries a work-in-progress UI rewrite that nobody has verified. If that push was
+    your instruction, say so and session 1 keeps merging `main` back; if not, decide whether slice 1 stays on `main`
+    (session 1 will not remove it without your word).
+- 9 Dec 22:30 · Update on `main`. It moved again at 22:10: `1509803..090938a` (native kit slice 2, the class
+  workspace, the Speak journal and Talk call restyles, Kids style, a screenshot workflow and test; 19 files,
+  +5003/−1860). Session F3's status section, now on `main`, says the owner asked it to push to `main` so they can
+  test on a phone. Session 1 takes that as given: it does not undo those pushes, and from here it merges `main` into
+  the integrated tree before each fast-forward. The gate on `main` was green for `1509803` (all three builds, second
+  attempt) and is running for `090938a`. F3's own notes say the commits after `1509803` had not been through Xcode
+  when `main` was pushed.
+  - Merge of `main` (`090938a`) into the integrated tree: one conflict, this file (session 1's lines kept, F3's
+    section appended). Lints, fixtures, registries and the closure-ternary check are clean; every changed Swift file
+    parses. Linux harness running.
+  - Session 9, store phase B (`8c67ad0`) is staged on top of that merge. Conflicts with the kit: `Tuning.swift`
+    (both blocks kept) and `FeedSceneCards.swift` (the kit's type and spacing, phase B's guest sign-in line).
+    Linux harness running.
+  - Both go to `claude/p24-integrate` when their harness runs are green, then through the gate, then to `main`
+    together with batch 4.
 
-The iOS harness was not run: no Swift changed.
+## Session F3 (native UI, `claude/p24-native-ui`)
 
-**For session 1 (landing):**
-- New files only, apart from these small additive edits:
-  - a `HQ_LOGS_CONFIG` block appended to the end of `_shared/config.ts`;
-  - the `web/build.mjs` HQ copy and `/hq/*` headers;
-  - new tests in `web/test.mjs`.
-- No hot file was touched. **Please add to `backend/supabase/config.toml`:**
-  ```toml
-  [functions.hq-logs]
-  verify_jwt = false
-  ```
-- Also add `hq-logs/index.ts` to the `deno.json` check list if functions are listed there.
-- The migration is numbered **0080** because the reserved 0057–0058 are used by the school branches. No branch uses 0080.
-
-**For session 4 (deploy):**
-- Apply `backend/migrations/0080_okiri_hq.sql`. It is additive and idempotent: new tables and functions only, and no existing object changes.
-- Deploy `hq-logs`.
-- Nothing else is needed. The page is static and ships with the okiri.app Cloudflare Pages build.
-
-**For the owner (after deploy):**
-Full steps are in `docs/okiri-hq.md` under "To go live".
-1. Create a dedicated HQ email + password user and check that TOTP MFA is on.
-2. Add its `hq_admins` row with one SQL line.
-3. Sign in at `/hq/` and enrol the authenticator.
-4. Pin that factor with one SQL line, then reload.
-5. Optional: set the Edge Function secret `HQ_MANAGEMENT_TOKEN` (a Supabase personal access token) to turn on the Function errors panel.
-
-Store mode stays **off** until the owner flips it in HQ (plan Revision 1).
-
-**Known limits and next steps:**
-- The `hq-logs` Management API log SQL (`function_edge_logs` / `function_logs` field paths) follows Supabase's documented schema, but it could not be run here. If the panel shows "management api 400" after deploy, adjust `countsSql` / `samplesSql` in `_shared/hq_logs.ts`. Nothing else depends on it.
-- **Recommended (owner, small):** serve HQ from its own origin, `hq.okiri.app`, as a second Cloudflare Pages project pointing at `web/hq`.
-  - Then change `HQ_LOGS_CONFIG.allowedOrigin` to match.
-  - Per-tab `sessionStorage` already keeps other tabs from reading the HQ session. A separate origin also isolates HQ from any script on the main site's pages in the same tab.
-- Budgets and prices in `web/hq/config.js` mirror code constants in `config.ts` and `costs-and-pricing.md`. Keep them in step until the caps become remote config.
-- Not in v1 (launch-handoff §11):
-  - revenue from App Store Connect;
-  - per-plan unit economics;
-  - per-language and per-app switches and rollout percentages;
-  - provider routing;
-  - marketing, CRM, newsletters and support;
-  - the approvals queue;
-  - alerts with push;
-  - "Ask".
+- 9 Dec ~22:05 UTC · **Owner asked this session to push to `main` so they can test on a phone.** `main` fast-forwarded
+  `a23d9e8 → 1509803` (non-force) by this session at the owner's request, outside the usual integrator path.
+  Session 1: `claude/p24-integrate` no longer contains `main`; merge `origin/main` before the next fast-forward.
+- HANDOVER claude/p24-native-ui @ 1509803: native kit slice 1 (feed opens on a post, Today un-pinned via
+  `FeedModel.pinsTodayCard`; post chrome with caption, byline, Follow, bookmark, Show again; toolbar with avatar
+  disclosure, centred selector, one Search; account menu, feed picker, My learning, creator page on the kit's paper;
+  guest Following empty state). Checks run: Apple build gate `okiri-school-workspaces` green on `1509803` (run
+  48411451843; the `okiri` and `okiri-kids` jobs of that run were cancelled by this session to free a runner and have
+  NOT been built); Linux harness 84/84 in FeedSelection, FeedPassTwo, FeedCardDesign, FeedEngine; 4 iOS lints clean;
+  sync_feed_fixtures in step. NOT yet run on this SHA: simulator tests and screenshots (native-kit-screenshots run
+  48411892686 in progress on `0be41b4`), the full harness (running).
+- Known gaps at `1509803`: Show again later stores a scoped request (`FeedSelectionScope.toggleShowAgain`) that the
+  ranker does not consume yet (session F2: please bind); no like control on store-mode video pages.
+- `71fe162` (card families, native player, Talk call, Speak journal, class workspace, Kids style): Apple build gate
+  green on all three configurations (run 48415269806). It is on `main` (`090938a`, pushed at the owner's request).
+- 10 Dec ~00:20 UTC · HANDOVER claude/p24-native-ui @ dfe4ff8: the owner's second round (store mode off).
+  Video posts carry the line being spoken on the picture in a stable per-post look (`Services/FeedLooks.swift`,
+  `Views/FeedCaptionViews.swift`: caption, quote, cover, words, lyrics, podcast), a wide post lists the next lines and
+  opens a transcript sheet, a phone on its side puts the line on the picture. The Talk call and the Speak prompt run
+  inside their post (no cover): `FeedTalkSceneCard(isActive:)` hosts `ConverseCallView` inline and leaves through the
+  existing `leaveCall()`; `FeedSpeakPromptCard(isActive:)` hosts `SpeakView(embeddedPrompt:)` and finishes a recording
+  through `finishRecording(reason: .swipe)`. Search, the full player, the word sheet, the reader, Learn and the
+  lesson stages are on the kit's paper and forest. More looks: news quote-led report and three-line brief, lesson
+  "listen and respond" and "match the pairs", text-scenario picture opening, an audio post card awaiting a source.
+  Checks run on `dfe4ff8`: Apple build gate green on `okiri`, `okiri-school-workspaces`, `okiri-kids` (run
+  48430731835); simulator UI tests 11 of 12 passed (run 48430733774: all ten `NativeKitScreenshotTests` and
+  `NativeHomeUITests.testGuestHomeMenusAndLearning`); Linux harness 1935 tests, exit 0, on `f512504` (models
+  unchanged since); foundation, import, language, privacy-manifest and Kids safety lints clean; feed fixtures in step.
+  FAILING: `NativeHomeUITests.testGuestSlowDragAndSwipe`. Its recording shows the feed snapping back after a short
+  drag and then moving one post on about a third of a second later while the starting post stays current. Cause not
+  yet found; a DEBUG-only state trail (`-okiri-feed-debug`) is in the next run. Not verified on a device.
+- For session F2 (engine): (1) the English line under captions asks `TranslationService` per line and is off until
+  the learner turns it on (`Tuning.feedCaptionTranslationDefaultOn`); only French and English are translated today.
+  (2) "Match the pairs" only shows when every pair tap maps onto an item's own options, which real lessons rarely
+  allow; making it common needs lesson items that share distractors. (3) `FeedAudioPost` (`Views/FeedAudioCards.swift`)
+  is a plain value type for an audio-only song or episode; nothing produces one yet. (4) Still open from before:
+  Show again later is stored but not consumed by the ranker.
+- For session F4 (store): the in-feed Speak card shows the same privacy disclosure as the Speak screen before a
+  recording; the in-feed call and recording stop when a sheet covers the feed or the app leaves the foreground.
+- 9 Dec 23:15 · **`main` → `155b039`** (fast-forward from `090938a`). It now holds, on top of F3's native kit commits:
+  batch 4 (session 6 Q1, sessions 7 and 8 Q2, the Talk replay test-host fix `ca5898e`) and session 9's store phase B
+  (`8c67ad0`).
+  - macOS build gate run 48425307848 green on `155b039` (Okiri, Okiri with school workspaces, Okiri Kids). The gate on
+    `main` was also green for F3's `1509803` and `090938a`.
+  - Linux harness on the same tree: **1940 tests in 167 suites passed** (7 known issues, EngineEval). With `main`'s
+    kit commits merged and before store phase B: 1932 in 167. Lints, fixtures, registries clean; Kids 139/139. No
+    backend file changed in this step (deno test 923/0 stands from batch 4).
+  - Simulator tests on `main` at `090938a` (F3's tip, before this fast-forward), both groups failed, three tests:
+    `TalkReplayUITests.testTalkReplayLanguageSwitchClosesFrenchCapture` (fixed by `ca5898e`, now on `main`);
+    `NativeHomeUITests.testGuestSlowDragAndSwipe` ("a short drag should settle back on the starting post" timed out;
+    first failure is with the kit commits, which also edited this test. **Session F3: yours**);
+    `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` (no gloss header after the tap or
+    drag; failed in 2 of 4 runs across `14d5604`, `a23d9e8` twice and `090938a`: intermittent, cause not found).
+    The run on `155b039` will show whether the Talk fix holds.
+  - Session F3: `claude/p24-integrate` contains `main` again. If you push to `main` again, the next fast-forward
+    waits for another merge; a HANDOVER line on `claude/p24-native-ui` gets the same result without the race.
+- 10 Dec 00:15 · **Simulator tests on `main` at `155b039`** (run 48428310444): both groups failed.
+  - speech: `TalkReplayUITests.testTalkReplayLanguageSwitchClosesFrenchCapture` **still failed**. Session 1's first
+    fix (`ca5898e`) was incomplete: the test host's synthetic Spanish also needs a versioned profile with ready
+    activation surfaces before the store admits the switch. Fixed in `143ce94` and, this time, checked in the Linux
+    harness with a throwaway test (refused without the profile, accepted with it). Not yet re-run on a simulator.
+  - home-and-playback, four tests:
+    - `OkiriUITests.testGuestOpensLiveWatchCatalogueAndReturns`: no video appeared within 35 s; the screen read "The
+      video service didn't…", "Nothing to show here right now.", "Try again". This test calls the **live** backend
+      as a guest. It passed on `090938a` about an hour earlier. **Deploy session / session 4: please check the
+      guest video search path in production** (the R6 function deploy ran 20:40–22:20 UTC); session 1 cannot tell a
+      passing outage from a broken deploy.
+    - `NativeHomeUITests.testGuestSlowDragAndSwipe`: as before (F3 has a test change on its branch, `3d30f1c`).
+    - `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses`: failed again; 3 of 5 runs now.
+      More than a rare flake. Cause not found; not investigated beyond the logs.
+    - `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause`: Play/Pause label timing; 2 of 5 runs.
+  - No new handover lines on any branch at 00:00 UTC. `main` had not moved.
+- 10 Dec 00:21 · **`main` → `b43f31d`** (fast-forward from `155b039`): the second Talk replay test-host fix
+  (`143ce94`) and this file. macOS build gate run 48437314640 green on `b43f31d` (all three builds). No harness file
+  changed (the fix is a DEBUG-only view; its store behaviour was checked in the harness). Simulator run 48438869030
+  on `main` is queued; result to follow.
+- 10 Dec 00:53 · **Simulator tests on `main` at `b43f31d`** (run 48438869030): **speech group green**, so the Talk
+  replay language-switch test passes with `143ce94`. home-and-playback: one failure,
+  `NativeHomeUITests.testGuestSlowDragAndSwipe` (session F3; its test change `3d30f1c` is on `claude/p24-native-ui`,
+  not handed over). The guest live watch-catalogue test passed again, so the 23:20–23:40 UTC failure was a window in
+  which the live video service did not answer a guest; still worth the deploy session's look at the logs for that time.
+- Reader phrase-drag test (3 failures in 6 runs; passed on `b43f31d`). From the failed run's screen recording
+  (run 48428310444): the tap opened the word sheet ("nouveau", "Looking it up…"); about 1.5 s later a system
+  popover covered it and the sheet left the accessibility tree (`PopoverDismissRegion` in the hierarchy). Likely
+  cause, not proven: when the word lookup is unavailable the sheet falls back to on-device translation
+  (`.translationTask`, `ContentScreens.swift`), and on a simulator without the French/English packs Apple's download
+  popover comes up over the sheet. Lookups fail in production while OpenRouter is unfunded. Not a landing regression;
+  no code changed. For the reader's owner (session 9 touched this path in `8c67ad0`): the test should stub the lookup
+  or the fallback, and a real phone without the language packs will show Apple's download prompt on a word tap.
+- 10 Dec 01:26 · **`main` → `c27fe2b`** (fast-forward from `b43f31d`): session F3's handover
+  `claude/p24-native-ui` @ `dfe4ff8`, the native kit's second round (captions on the picture, transcript sheet,
+  in-feed Talk and Speak, Search, the full player, word sheet, reader, Learn and lesson stages on the kit).
+  - macOS build gate run 48447169153 green on `c27fe2b` (all three builds). Linux harness on the same tree:
+    **1943 tests in 168 suites passed** (7 known issues, EngineEval). Lints, fixtures, registries clean; every Swift
+    file parses.
+  - Merge: one textual conflict (`WatchPlayerView`, the word card; the kit's card taken). **One silent loss
+    repaired:** the kit's own lookup-failure cards in the reader's gloss sheet (`ContentScreens.swift`) and the
+    player's word card replaced `LookupUnavailableView`, which carried store phase B's guest sign-in prompt. Both
+    now show `GuestSignInCard` for a guest whose lookup was never sent and the kit's card otherwise.
+  - **Not checked (sessions F3 and 9, and a device):** whether the kit's in-feed Talk call and Speak round keep
+    store phase B's guest gating; they host `ConverseCallView` and `SpeakView` inline in the post.
+  - Known failing UI test, as F3's handover says: `NativeHomeUITests.testGuestSlowDragAndSwipe`.
+  - Session F3: your branch merged `main` at `1dfa50d`; `main` now has the resolution above for the two failure
+    cards. Take it when you next merge.
+- 10 Dec 01:53 · Simulator tests on `main` at `c27fe2b` (run 48448294789): speech group green (12 passed).
+  home-and-playback, two failures: `NativeHomeUITests.testGuestSlowDragAndSwipe` (line 76: after a short drag the
+  starting post had moved a full page, from y 781 to y −93, so the feed did go on one post; F3 reports it passing on
+  its last three branch runs with the cause not established) and
+  `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` (Play/Pause label; 3 failures in 7 runs).
+- 10 Dec 01:54 · **`main` → `6c9aa4c`** (fast-forward from `c27fe2b`): session F3's handover
+  `claude/p24-native-ui` @ `1dfa50d` (captions follow-up; the guest rule in the kit's word sheet on video, the
+  in-feed call's notices and the in-feed Speak result, which answers the "not checked" line above).
+  - macOS build gate run 48450593984 green on `6c9aa4c` (all three builds). Lints and registries clean.
+  - The Linux harness was **not** re-run by session 1: no file it compiles differs from F3's `1dfa50d`, for which
+    F3 reports harness 1943 passed, gate green and simulator 13 of 13 (session 1 has not reproduced those). The only
+    difference from F3's tree is the `GuestSignInCard` in the reader's gloss sheet (`ContentScreens.swift`), which
+    the gate compiled on `c27fe2b`.
+  - In `WatchPlayerView` the word card uses F3's own guest note; session 1's interim wrapper is removed there.
+- 10 Dec 02:24 · **Simulator tests on `main` at `6c9aa4c`** (run 48451977917): **both groups green** (speech and
+  home-and-playback). First fully green simulator run on `main` since the hub landed. The slow-drag and clip-player
+  tests passed in this run; both have failed intermittently before (see above), so one green run does not close them.
+- 10 Dec 04:01 · **`main` → `f7af77e`** (fast-forward from `6c9aa4c`). Three handovers found at the 03:09 poll:
+  - **Codex integration session (F8, F8b), `claude/p24-codex-integration` @ `26ea4da`.** Codex packages C1–C4 and
+    C6–C8 as that session vetted and wired them: lexicon builders, foundation content for nine languages, the
+    content-library tooling, rhymes and tales, Spanish B1, the Russian and Greek script primers (data only), and the
+    French and Indonesian graded readers. App wiring: a per-language Foundation curriculum behind the gate
+    (`AppStore.swift` under its own MARK plus 30 one-line substitutions, `TargetLanguageConfig.swift`, new
+    `LanguageCurriculum.swift`), the bundled Spanish pack (1.4 MB), and the readers in the Read library.
+    **Only French is live.** A French learner now sees 16 more readers; no other language can be selected.
+    No `codex/p24-*` branch was merged directly.
+  - **Codex QA, `claude/p24-codex-qa` @ `bb3ec5e`:** the Q3 and Q4 reports and correction lists. Docs only.
+  - **Engine v3 study, `claude/p24-engine-v3-study` @ `53f0d9c`:** the design document, the explainer and evaluation
+    tooling (test files and `ios/tools/engine-eval`). Nothing the app builds.
+  - Checks on `f7af77e`: macOS build gate run 48467614987 green (all three builds; this is the Xcode check of the
+    one-expression changes in `DeckView`, `RetentionView`, `ReadView` and `ContentScreens`). Linux harness
+    **1962 tests in 171 suites passed, 8 known issues**: the seven EngineEval ones and the study's "Launch goldens
+    on the real feed model". deno test 923/0, Node shim 922/0, `deno task check` clean, 35 pg-checks, lints, Kids
+    139/139, web 12/12, HQ smoke; content suites: foundation 11 tests, content-library, lexicon builders,
+    `content/rhymes/validate.py` 684, readers and the Spanish pack in step, acceptance suite 12, marketing 50/50.
+    Acceptance report regenerated: curriculum 44 of 44, runtime 1 of 44.
+  - **The full Linux harness now takes about 37 minutes** (it was about 17): the study's launch suite is slow.
+    Sessions that run the whole harness should expect it; `--filter` still works for focused runs.
+  - **Owner:** session 1's brief said `codex/p24-*` branches are not landed unless you ask. This landing came
+    through the Codex integration session's branch with HANDOVER lines, so session 1 treated it as the agreed
+    route. If it was not, say so: the three merges are `e1c06e4`, `a7ee368` and `69c03a1`. The Codex-written
+    language content was checked by AI reviewers only (Q3, Q4); Spanish B1 failed Q4's sample gate, was read in
+    full and corrected.
+- 10 Dec 04:32 · Simulator tests on `main` at `f7af77e` (run 48468706157): speech group green. home-and-playback: one
+  failure, `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` (no gloss header; this time
+  after 55 s, in a later selection step, not at the first tap). It is the intermittent one described above (4 failures
+  in 9 runs); nothing in this landing touches the gloss lookup. The slow-drag and clip-player tests passed.
+- 10 Dec 05:20 · **`main` → `1c39211`** (fast-forward from `f7af77e`): session 5's handover `claude/p24-engine` @
+  `08f0805`, **engine phase B batches 2 and 3** (the device engine: ability rule and level belief, placement belief,
+  guess-corrected mastery, same-sitting reviews, order-free taste, exploration targets, "Too hard" to the flow
+  controller, a locked card kept under a profiling ask, "Show again later" consumed, the context tilt's learning
+  share; backend: `events` accepts official, discover and reverse).
+  - macOS build gate run 48477720018 green on `1c39211` (all three builds); backend CI green.
+  - Linux harness on the same tree: **2013 tests in 173 suites passed, 3 known issues**: the engine's two declared
+    open goldens ("A true B1 learner who declared beginner is promoted", "Feed surfacing scored against the viewer's
+    truth") and the study's "Launch goldens on the real feed model". Five of the seven earlier EngineEval known
+    issues are gone. deno test 924/0, Node shim 923/0, `deno task check` clean, 35 pg-checks, lints, fixtures,
+    registries, Kids 139/139, web 12/12.
+  - Clean merge apart from this file. The Codex integration's per-language curriculum call sites in `AppStore.swift`
+    are unchanged by it (same count of direct `ConceptTaxonomy` / `FoundationContentLoader` uses before and after).
+  - **Deploy session:** `events` changed (three sources added to its catalogue). Deploy it before an iOS build of
+    this `main` ships. No new migration.
+  - Open, from session 5's handover: G17 in the three-day suite (an A1 learner's first days), the level check
+    (owner decision D1), the A1 comfort window (feed line and owner).
+- `claude/p24-deploy` carries a deploy record for `b43f31d` (0069, 0070, 33 functions) but no HANDOVER line; not landed.
+- 10 Dec 05:46 · Simulator tests on `main` at `1c39211` (run 48478685485): speech group green. home-and-playback:
+  the two intermittent tests failed, nothing new: `ReaderSelectionUITests` phrase drag (5 failures in 10 runs) and
+  `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` (4 in 10). The engine landing touches neither path.
+  Both need an owner: the Reader one is described above (on-device translation fallback); the clip-player one has
+  not been investigated (Play/Pause label read at lines 57 and 59).
+- 10 Dec 07:45 · Landed the deploy steward's record from `claude/p24-deploy` @ `2d94527` (docs only:
+  `docs/deploy-2026-12-08.md`, "P24 deploy from main b43f31d"). It had no HANDOVER line; taken because it is the
+  record of what production runs. Per that record: migrations 0069 and 0070 applied; 33 functions redeployed at
+  `b43f31d` and read back; health smoke 200 with two known warnings; the OpenRouter key check passes again; guest
+  video search checked live and healthy. **Production is therefore at `b43f31d`'s backend:** engine phase B batches
+  2 and 3 (`events`: official, discover and reverse sources) are on `main` and not deployed. The earlier record of
+  the R6 deploy from `14d5604` is still only on `claude/p24-backend` (with the bounced typed-search commit).
+- 10 Dec 07:45 · Poll: no new HANDOVER lines since 05:20; `main` not moved by anyone else.

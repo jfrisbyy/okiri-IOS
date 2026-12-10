@@ -70,6 +70,7 @@ final class YouTubePlayerController {
     let autoplay: Bool
     /// Seconds into the video the embed opens at (nil = the start).
     private(set) var startAt: Double?
+    private(set) var watchWindow: ClipWindow?
     private(set) var webView: WKWebView!
 
     /// Every refusal, for the pool (the feed drops the card). Called once per load.
@@ -94,14 +95,38 @@ final class YouTubePlayerController {
 
     private static let log = Logger(subsystem: "app.okiri", category: "player")
 
-    init(videoId: String, autoplay: Bool = true, startAt: Double? = nil, vars: YouTubePlayerVars? = nil) {
+    init(videoId: String, autoplay: Bool = true, startAt: Double? = nil,
+         watchWindow: ClipWindow? = nil, vars: YouTubePlayerVars? = nil) {
         self.videoId = videoId
         self.autoplay = autoplay
-        self.startAt = startAt
+        let validWindow: ClipWindow? = watchWindow.flatMap { window in
+            guard window.start.isFinite, window.end.isFinite, window.start >= 0, window.end > window.start else {
+                return nil
+            }
+            return window
+        }
+        self.watchWindow = validWindow
+        self.startAt = validWindow.map { window in
+            guard let startAt, startAt.isFinite, startAt >= window.start, startAt < window.end else {
+                return window.start
+            }
+            return startAt
+        } ?? startAt
         self.vars = vars ?? YouTubePlayerPool.shared.vars
         setupWebView()
-        if !videoId.isEmpty { load(videoId: videoId, startAt: startAt, style: autoplay ? .play : .cue) }
+        if !videoId.isEmpty { load(videoId: videoId, startAt: self.startAt, style: autoplay ? .play : .cue) }
     }
+
+#if DEBUG
+    /// Records the Watch request for the injected source fixture without starting WebKit.
+    init(dormantVideoId: String, startAt: Double?) {
+        self.videoId = dormantVideoId
+        self.autoplay = true
+        self.startAt = startAt
+        self.vars = YouTubePlayerVars.make(config: RemoteConfigState.current,
+                                           bundleIdentifier: Bundle.main.bundleIdentifier, captionLanguage: nil)
+    }
+#endif
 
     /// A warm player with no video (the pool's spares): the API page loads now, so the
     /// first card does not wait for it.
@@ -113,10 +138,14 @@ final class YouTubePlayerController {
 
     func play() { command("okiriPlay()") }
 
-    func pause() { command("okiriPause()") }
+    func pause() {
+        if !apiReady, pendingStyle == .play { pendingStyle = .cue }
+        command("okiriPause()")
+    }
 
     func seek(to time: Double) {
-        let t = max(0, time.isFinite ? time : 0)
+        let value = max(0, time.isFinite ? time : 0)
+        let t = watchWindow.map { min(max(value, $0.start), max($0.start, $0.end - 0.05)) } ?? value
         currentTime = t
         command("okiriSeek(\(t))")
     }
@@ -235,7 +264,8 @@ final class YouTubePlayerController {
         let start = max(0, startAt ?? 0)
         let style = pendingStyle == .prime && !Tuning.feedPlayerPrimesNext ? LoadStyle.cue : pendingStyle
         let id = videoId.replacingOccurrences(of: "'", with: "")
-        evaluate("okiriLoad(\(generation),'\(id)',\(start.isFinite ? start : 0),'\(style.rawValue)')")
+        let end = watchWindow?.end ?? 0
+        evaluate("okiriLoad(\(generation),'\(id)',\(start.isFinite ? start : 0),'\(style.rawValue)',\(end))")
         // Commands are safe from here on: the player queues them until the video is in.
         isReady = true
     }
@@ -347,7 +377,7 @@ final class YouTubePlayerController {
 
     // MARK: Scripts
 
-    /// The IFrame API host page. Commands: okiriLoad(gen, id, start, 'play'|'prime'|'cue'),
+    /// The IFrame API host page. Commands: okiriLoad(gen, id, start, 'play'|'prime'|'cue', end),
     /// okiriPrime(gen), okiriPlay(), okiriPause(), okiriSeek(t), okiriRate(r), okiriStop().
     /// Messages: api, state, time, primed, error — each tagged with the load's `gen`.
     private static func hostHTML(_ vars: YouTubePlayerVars) -> String { """
@@ -366,7 +396,7 @@ final class YouTubePlayerController {
       P=new YT.Player('player',{width:'100%',height:'100%',playerVars:\(vars.javaScriptObject),
         events:{
           onReady:function(){apiReady=true;if(poll)clearInterval(poll);poll=setInterval(tick,\(Tuning.youTubeTimePollMilliseconds));
-            send({type:'api'});if(pending){var a=pending;pending=null;okiriLoad(a[0],a[1],a[2],a[3]);}},
+            send({type:'api'});if(pending){var a=pending;pending=null;okiriLoad(a[0],a[1],a[2],a[3],a[4]);}},
           onStateChange:function(e){var s=e.data;
             if(priming){
               if(s===1){priming=false;try{P.pauseVideo();P.seekTo(primeStart,true);}catch(x){}
@@ -376,9 +406,9 @@ final class YouTubePlayerController {
           onError:function(e){priming=false;send({type:'error',code:e.data});}
         }});
     }
-    function okiriLoad(g,id,start,how){gen=g;vid=id;priming=false;
-      if(!apiReady){pending=[g,id,start,how];return;}
-      var a={videoId:id};if(start>0)a.startSeconds=start;
+    function okiriLoad(g,id,start,how,end){gen=g;vid=id;priming=false;
+      if(!apiReady){pending=[g,id,start,how,end];return;}
+      var a={videoId:id};if(start>0)a.startSeconds=start;if(end>start)a.endSeconds=end;
       try{
         if(how==='cue'){P.cueVideoById(a);}
         else if(how==='prime'){priming=true;primeStart=start>0?start:0;P.mute();P.loadVideoById(a);}
@@ -527,6 +557,15 @@ final class YouTubePlayerPool {
         } else if wasWarm {
             warmUp()
         }
+    }
+
+    /// A new feed generation must never receive a previous iframe's callbacks.
+    func resetFeedControllers() {
+        releaseAll()
+        for player in players { player.tearDown() }
+        players = []
+        slots = []
+        warmUp()
     }
 
     /// Every card lets go (a refresh): players stay warm, empty.

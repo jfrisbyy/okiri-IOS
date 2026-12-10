@@ -1,0 +1,169 @@
+{
+ "case": "pack-b1-094",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [
+   {
+    "question": null,
+    "code": "level"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [
+    {
+     "question": null,
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "9a32977e-a473-4cb9-80e4-bf9a72119e9c",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "tour",
+   "ainsi",
+   "sérieux",
+   "peine",
+   "détester"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Turns, Feelings and Hating",
+  "intro": null,
+  "entries": [
+   {
+    "form": "tour",
+    "meaning": "turn (in a game)",
+    "example": "C'est mon tour.",
+    "exampleMeaning": "It is my turn."
+   },
+   {
+    "form": "ainsi",
+    "meaning": "like this, thus",
+    "example": "C'est ainsi.",
+    "exampleMeaning": "That is how it is."
+   },
+   {
+    "form": "sérieux",
+    "meaning": "serious",
+    "example": "Il est très sérieux.",
+    "exampleMeaning": "He is very serious."
+   },
+   {
+    "form": "peine",
+    "meaning": "sadness, sorrow",
+    "example": "J'ai de la peine.",
+    "exampleMeaning": "I feel sad."
+   },
+   {
+    "form": "détester",
+    "meaning": "to hate",
+    "example": "Je déteste le froid.",
+    "exampleMeaning": "I hate the cold."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"détester\" mean?",
+    "statement": null,
+    "options": [
+     "to love",
+     "to wait",
+     "to hate"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "détester",
+    "meaning": "to hate",
+    "hint": null,
+    "explanation": "\"Détester\" means to hate, like the English word \"detest\".",
+    "conceptId": null,
+    "targets": [
+     "détester"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Sérieux\" means \"funny\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sérieux",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Sérieux\" means serious, not funny.",
+    "conceptId": null,
+    "targets": [
+     "sérieux"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "It is my turn.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "C'est mon tour.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tour",
+    "meaning": "turn (in a game)",
+    "hint": "Think of waiting for your go in a game.",
+    "explanation": "\"C'est mon tour\" is the usual way to say it is my turn.",
+    "conceptId": null,
+    "targets": [
+     "tour"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:471.472.473.474.475"
+ }
+}

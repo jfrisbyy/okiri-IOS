@@ -1,0 +1,89 @@
+{
+  "id": "id:A1:kancil-di-kebun",
+  "language": "id",
+  "level": "A1",
+  "title": "Siapa di bawah keranjang?",
+  "source": {
+    "work": "Serat kantjil episode in notes to the Djonaha tale, Java",
+    "author": "Traditional tale; recorded by C. M. Pleyte",
+    "edition": "Bataksche vertellingen, Amsterdam, 1894 · printed p. 305",
+    "year": 1894,
+    "url": "https://archive.org/details/batakschevertel00tuukgoog/page/n323/mode/1up",
+    "rights": "The digitization metadata says “NOT_IN_COPYRIGHT”. The digitized 1894 edition identifies compiler Cornelis Marinus Pleyte (1863–1917). Original Indonesian retelling of the indicated episode. US text evidence only.",
+    "rights_url": "https://archive.org/metadata/batakschevertel00tuukgoog"
+  },
+  "paragraphs": [
+    "Petani melihat kebunnya. Ada banyak tanaman rusak. Pagi berikutnya ia memasang orang-orangan di kebun. Ada lem pada badannya. Malam itu Kancil datang lagi untuk makan. Ia melihat orang-orangan itu dan tidak mau pergi. Ia menyentuhnya. Kakinya tidak bisa lepas.",
+    "Pagi hari petani datang membawa keranjang. Kancil tidak bisa lari. Petani membawanya pulang dan menutupnya dengan keranjang. Besok ada pesta untuk anak petani. Kancil mendengar suara anjing dari luar. “Kamu mau masuk?” tanya Kancil. “Mereka ingin aku menikah dengan anak petani. Aku tidak mau. Kamu mau menggantikan aku?”",
+    "Anjing mengangkat keranjang. Ia sangat senang karena mengira akan ikut pesta sebagai pengantin. Ia masuk ke bawah keranjang. Kancil lewat di sampingnya lalu lari ke kebun. Petani kembali dan mengangkat keranjang. Di sana hanya ada anjing yang masih menunggu pesta."
+  ],
+  "glossary": [
+    {
+      "term": "petani",
+      "meaning_en": "farmer"
+    },
+    {
+      "term": "kebun",
+      "meaning_en": "vegetable garden"
+    },
+    {
+      "term": "orang-orangan",
+      "meaning_en": "human-shaped figure"
+    },
+    {
+      "term": "lem",
+      "meaning_en": "glue"
+    },
+    {
+      "term": "keranjang",
+      "meaning_en": "basket"
+    },
+    {
+      "term": "pengantin",
+      "meaning_en": "person getting married"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Untuk apa petani memasang orang-orangan?",
+      "options": [
+        "Untuk memberi tanda jalan",
+        "Untuk menghias rumah",
+        "Untuk menangkap hewan yang merusak tanaman",
+        "Untuk memanggil anjing"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Apa yang membuat Kancil sulit pergi?",
+      "options": [
+        "Air di dalam keranjang",
+        "Pintu rumah yang berat",
+        "Anjing yang tidur dekat kebun",
+        "Lem pada orang-orangan"
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Menurut cerita Kancil kepada Anjing, siapa yang akan menikah?",
+      "options": [
+        "Kancil dan anak petani",
+        "Dua orang petani",
+        "Anak petani dan seorang guru",
+        "Anak petani dan seorang teman lama"
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Setelah petani mengangkat keranjang, hewan apa yang ia temukan?",
+      "options": [
+        "Kancil",
+        "Anjing",
+        "Kucing",
+        "Burung"
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Apa yang sebaiknya ditanyakan Anjing sebelum percaya kepada Kancil?"
+}

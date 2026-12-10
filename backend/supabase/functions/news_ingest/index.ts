@@ -24,6 +24,7 @@ import { runNewsIngest } from "../_shared/news_ingest.ts";
 import { SupabaseOriginals } from "../_shared/originals_store.ts";
 import { meteredLlm, stockProviders } from "../_shared/originals_runtime.ts";
 import { blockedNewsDomains } from "../_shared/news_quality_store.ts";
+import { closingRun } from "../_shared/run_log.ts";
 
 Deno.serve((req) =>
   runScheduled(req, "news_ingest", async () => {
@@ -32,20 +33,22 @@ Deno.serve((req) =>
     const now = () => new Date();
     const store = new SupabaseOriginals(db);
     const runId = dry ? null : await startRun(db, "news_ingest");
-    const { llm, caps } = meteredLlm(db, now);
-    const stats = await runNewsIngest({
-      store,
-      llm,
-      stock: stockProviders(store, now),
-      caps,
-      now,
-      timeLeft: deadline(CONFIG.newsIngest.runBudgetMs),
-      dry,
-      // Wave 5 (task #39): never store a non-article page or a blocked outlet's story; images come from the news_quality job.
-      blockedDomains: () => blockedNewsDomains(db),
-      deferStock: true,
-    });
-    await finishRun(db, runId, stats.stopped === "budget" && stats.inserted === 0 ? "partial" : "ok", { ...stats });
+    // R3: a run that throws still closes its row (status 'error', the message in stats).
+    const stats = await closingRun((status, s) => finishRun(db, runId, status, s), () => {
+      const { llm, caps } = meteredLlm(db, now);
+      return runNewsIngest({
+        store,
+        llm,
+        stock: stockProviders(store, now),
+        caps,
+        now,
+        timeLeft: deadline(CONFIG.newsIngest.runBudgetMs),
+        dry,
+        // Wave 5 (task #39): never store a non-article page or a blocked outlet's story; images come from the news_quality job.
+        blockedDomains: () => blockedNewsDomains(db),
+        deferStock: true,
+      });
+    }, (s) => s.stopped === "budget" && s.inserted === 0 ? "partial" : "ok");
     return { ...stats, dry };
   })
 );

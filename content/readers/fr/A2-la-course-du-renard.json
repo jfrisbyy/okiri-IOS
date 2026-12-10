@@ -1,0 +1,86 @@
+{
+  "id": "fr:A2:la-course-du-renard",
+  "language": "fr",
+  "level": "A2",
+  "title": "La course que le renard organise",
+  "source": {
+    "work": "The Hare and the Tortoise",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Hare%20and%20the%20Tortoise.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rights_url": "https://www.gutenberg.org/ebooks/18732"
+  },
+  "paragraphs": [
+    "Un lièvre rencontre une tortue sur le chemin et ralentit pour marcher à côté d’elle. Même comme ça, il doit s’arrêter tous les trois pas pour l’attendre. « Comment fais-tu pour arriver quelque part avec des jambes aussi courtes ? » lui demande-t-il en riant. La tortue ne lui répond pas tout de suite. Quand elle arrive enfin à sa hauteur, elle lui propose de faire la course.",
+    "Le renard choisit le chemin et leur montre un arbre au bout du champ. Le premier qui y arrive a gagné. Au signal, le lièvre part si vite qu’en quelques secondes la tortue ne voit plus que ses oreilles au loin. Elle continue pourtant à la même vitesse. Elle ne coupe pas à travers le champ et ne quitte pas le chemin.",
+    "Le lièvre se retourne. Personne derrière lui ! Si la tortue passe près de lui, il aura bien le temps de repartir. Il trouve un endroit agréable au bord du chemin. Il s’allonge, ferme les yeux et s’endort.",
+    "Quand il se réveille, la lumière a changé. Il se met à courir aussi vite que possible. L’arbre est juste devant lui. Pourtant, quelque chose se trouve déjà au pied de l’arbre. C’est la tortue. Elle a fini sa course et commence à s’endormir à son tour. Pour la première fois de la journée, c’est le lièvre qui doit la réveiller."
+  ],
+  "glossary": [
+    {
+      "term": "lièvre",
+      "meaning_en": "hare"
+    },
+    {
+      "term": "tortue",
+      "meaning_en": "tortoise"
+    },
+    {
+      "term": "à sa hauteur",
+      "meaning_en": "level with him"
+    },
+    {
+      "term": "au signal",
+      "meaning_en": "at the starting signal"
+    },
+    {
+      "term": "s’allonge",
+      "meaning_en": "lies down"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Qui choisit le chemin de la course ?",
+      "options": [
+        "Le lièvre.",
+        "La tortue.",
+        "Le renard.",
+        "Un oiseau."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Où se termine la course ?",
+      "options": [
+        "Devant une maison.",
+        "Au bord de la rivière.",
+        "À l’entrée du village.",
+        "Près d’un arbre."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Pourquoi le lièvre s’arrête-t-il ?",
+      "options": [
+        "Il pense avoir assez de temps pour se reposer.",
+        "Le renard lui demande d’attendre.",
+        "La tortue lui barre le chemin.",
+        "Il cherche un chemin plus court."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Que fait la tortue quand le lièvre arrive enfin ?",
+      "options": [
+        "Elle attend le signal du départ.",
+        "Elle se repose après avoir terminé.",
+        "Elle cherche encore le bon arbre.",
+        "Elle revient demander de l’aide."
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Dans quelle activité préfères-tu avancer lentement et régulièrement ?"
+}

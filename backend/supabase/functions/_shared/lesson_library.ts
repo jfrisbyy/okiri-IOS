@@ -16,7 +16,7 @@
 
 import { CEFR_BANDS, CONFIG } from "./config.ts";
 import type { CefrBand } from "./config.ts";
-import { extractJson } from "./llm.ts";
+import { extractJson, LlmError } from "./llm.ts";
 import type { LlmClient } from "./llm.ts";
 import { BudgetExceeded } from "./metered_llm.ts";
 import type { CapStore } from "./originals_ports.ts";
@@ -32,6 +32,7 @@ import type { ItemStats } from "./lesson_quality.ts";
 import { generationPrompt, lessonJudgePrompt } from "./lesson_prompts.ts";
 import { utcDayOf } from "./text_utils.ts";
 import { corePackProblems, isItemForPack, packLemmaMap, resolveCorePack } from "./core_packs.ts";
+import { conceptBrief, hasConceptMap } from "./concept_briefs.ts";
 import type { CorePackLemma, CorePackSource } from "./core_packs.ts";
 
 type LibCfg = typeof CONFIG.lessonLibrary;
@@ -108,7 +109,10 @@ export interface LibraryDeps {
 
 export type GetOutcome =
   | { ok: true; item: LibraryItem; reused: boolean; fit: number | null; pack?: { packId: string; lemmas: CorePackLemma[] } }
-  | { ok: false; error: "no_shared_item" | "generation_failed" | "budget" | "global_cap" | "user_cap" | "source_unavailable" | "pack_not_found" };
+  | {
+    ok: false;
+    error: "no_shared_item" | "generation_failed" | "budget" | "global_cap" | "user_cap" | "source_unavailable" | "pack_not_found" | "unknown_concept";
+  };
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -149,13 +153,24 @@ export function generationNeed(need: LessonNeed, personal: boolean): LessonNeed 
   }
 }
 
+/**
+ * Whether a concept id can be taught in a language: it is in the language's course map (the writer
+ * is told what the concept is from there). A language with no map at all (the synthetic test
+ * language) is not checked. Session 6, 9 December 2026: before this a mistyped or foreign id made
+ * the writer guess a lesson from the slug.
+ */
+export function conceptKnown(language: string, conceptId: string | null): boolean {
+  if (conceptId === null || !hasConceptMap(language)) return true;
+  return conceptBrief(language, conceptId) !== null;
+}
+
 /** The native language an item for this need is written for (null: target-only). */
 export function itemNativeLanguage(need: LessonNeed, cfg: LibCfg = CONFIG.lessonLibrary): string | null {
   if (need.type === "comprehension_check" && !comprehensionInNative(need.level, cfg.comprehensionTargetLanguageFrom)) return null;
   return need.nativeLanguage;
 }
 
-function parseJudge(text: string, model: string, cfg: LibCfg): { judge: JudgeOutcome; alternatives: Record<string, unknown> } {
+export function parseJudge(text: string, model: string, cfg: LibCfg = CONFIG.lessonLibrary): { judge: JudgeOutcome; alternatives: Record<string, unknown> } {
   const j = extractJson(text);
   if (!j) return { judge: { ok: false, score: 0, issues: [{ question: null, code: "unreadable" }], model }, alternatives: {} };
   const issues: { question: string | null; code: string }[] = [];
@@ -185,7 +200,23 @@ function clip(s: string, max: number): string {
 
 export type GenerateOutcome =
   | { ok: true; item: LibraryItem; judge: JudgeOutcome }
-  | { ok: false; error: "generation_failed" | "budget" };
+  /** `reason`: why the last attempt failed (e.g. `llm_error:402`, `unreadable_reply`, `rules`, `judge`), for run stats. */
+  | { ok: false; error: "generation_failed" | "budget"; reason: string };
+
+/**
+ * R3: a failed model call as a countable reason: `<prefix>:<HTTP status>`, `<prefix>:network` when the call
+ * got no HTTP answer, `budget` for the day's LLM budget. (`lesson_rejections.stage` only allows parse, rules
+ * and judge (migration 0016), so these are logged and counted in run stats, not stored as rejection rows.)
+ */
+export function llmFailureReason(e: unknown, prefix = "llm_error"): string {
+  if (e instanceof BudgetExceeded) return "budget";
+  return `${prefix}:${e instanceof LlmError && e.status !== null ? e.status : "network"}`;
+}
+
+function logLlmFailure(reason: string, need: LessonNeed, attempt: number, e: unknown): void {
+  const msg = (e instanceof Error ? e.message : String(e)).slice(0, 200);
+  console.error(`lesson_library: ${reason} (${need.type} ${need.language} ${need.level} attempt ${attempt}): ${msg}`);
+}
 
 /**
  * Generates one item for a need: up to `generation.maxAttempts` tries, each read, rule-checked
@@ -201,15 +232,18 @@ export async function generateItem(
 ): Promise<GenerateOutcome> {
   const cfg = deps.cfg ?? CONFIG.lessonLibrary;
   let problems: string[] = [];
+  let reason = "generation_failed";
   for (let attempt = 1; attempt <= Math.max(1, cfg.generation.maxAttempts); attempt++) {
     const prompt = generationPrompt({
       need: input.need, nativeLanguage: input.nativeLanguage, recurringErrors: input.recurringErrors, sourceText: input.sourceText, attempt, problems,
     });
     let reply;
     try {
-      reply = await deps.llm.complete({ task: "piece", system: prompt.system, user: prompt.user, json: true });
+      reply = await deps.llm.complete({ task: "piece", system: prompt.system, user: prompt.user, json: true, model: cfg.generation.writerModel ?? undefined });
     } catch (e) {
-      if (e instanceof BudgetExceeded) return { ok: false, error: "budget" };
+      if (e instanceof BudgetExceeded) return { ok: false, error: "budget", reason: "budget" };
+      reason = llmFailureReason(e);
+      logLlmFailure(reason, input.need, attempt, e);
       problems = ["llm_error"];
       continue;
     }
@@ -224,20 +258,24 @@ export async function generateItem(
     const item = read && input.packId ? { ...read, packId: input.packId } : read;
     if (!item) {
       problems = ["unreadable_reply"];
+      reason = "unreadable_reply";
       await deps.store.recordRejection({ ...base, stage: "parse", problems, judgeModel: null, candidate: clip(reply.text, cfg.judge.maxStoredChars) });
       continue;
     }
     problems = [...itemProblems(item, cfg), ...(input.extraProblems?.(item) ?? [])];
     if (problems.length) {
+      reason = "rules";
       await deps.store.recordRejection({ ...base, stage: "rules", problems, judgeModel: null, candidate: clip(JSON.stringify(item), cfg.judge.maxStoredChars) });
       continue;
     }
     const jp = lessonJudgePrompt(item, input.sourceText);
     let verdict;
     try {
-      verdict = await deps.llm.complete({ task: "judge", system: jp.system, user: jp.user, json: true });
+      verdict = await deps.llm.complete({ task: "judge", system: jp.system, user: jp.user, json: true, model: cfg.generation.judgeModel ?? undefined });
     } catch (e) {
-      if (e instanceof BudgetExceeded) return { ok: false, error: "budget" };
+      if (e instanceof BudgetExceeded) return { ok: false, error: "budget", reason: "budget" };
+      reason = llmFailureReason(e, "judge_error");
+      logLlmFailure(reason, input.need, attempt, e);
       problems = ["judge_error"];
       continue;
     }
@@ -245,6 +283,7 @@ export async function generateItem(
     if (!judge.ok) {
       problems = judge.issues.map((i) => (i.question ? `${i.question}:${i.code}` : i.code));
       if (!problems.length) problems = ["judge_low_score"];
+      reason = "judge";
       await deps.store.recordRejection({ ...base, stage: "judge", problems, judgeModel: judge.model, candidate: clip(JSON.stringify(item), cfg.judge.maxStoredChars) });
       continue;
     }
@@ -254,7 +293,7 @@ export async function generateItem(
     await deps.store.insert(saved, emptyStats(judge.score), { writerModel: reply.model, judge });
     return { ok: true, item: saved, judge };
   }
-  return { ok: false, error: "generation_failed" };
+  return { ok: false, error: "generation_failed", reason };
 }
 
 // ---------------------------------------------------------------------------
@@ -316,6 +355,8 @@ export async function getItem(
 
   const genNeed = generationNeed(need, personal);
   if (genNeed === null) return { ok: false, error: "no_shared_item" };
+  // Signed-in callers only: a guest is answered no_shared_item below whatever the id (H3).
+  if (caller.userId !== null && !conceptKnown(genNeed.language, genNeed.conceptId)) return { ok: false, error: "unknown_concept" };
   const capped = await generationAllowed(deps, caller.userId, personal, cfg);
   if (capped) return capped;
   const isPersonal = personal && (genNeed.targets.length > 0 || learner.recurringErrors.length > 0);
@@ -323,7 +364,7 @@ export async function getItem(
     need: genNeed, nativeLanguage: itemNativeLanguage(genNeed, cfg), recurringErrors: personal ? learner.recurringErrors : [],
     sourceText, source, personal: isPersonal,
   });
-  if (!made.ok) return made;
+  if (!made.ok) return { ok: false, error: made.error };
   await deps.store.markServed(made.item.id);
   return { ok: true, item: made.item, reused: false, fit: null };
 }
@@ -357,7 +398,7 @@ async function getCorePackItem(deps: LibraryDeps, req: GetRequest, cfg: LibCfg, 
     need: packNeed, nativeLanguage: itemNativeLanguage(packNeed, cfg), recurringErrors: [], sourceText: null, source: null, personal: false,
     packId: pack.packId, extraProblems: (item) => corePackProblems(item, pack),
   });
-  if (!made.ok) return made;
+  if (!made.ok) return { ok: false, error: made.error };
   await deps.store.markServed(made.item.id);
   return { ok: true, item: made.item, reused: false, fit: null, pack: packLemmaMap(pack) };
 }
@@ -410,6 +451,10 @@ export interface StarterStats {
   generated: number;
   present: number;
   failed: number;
+  /** R3: failed items by the last attempt's reason (e.g. `{ "llm_error:402": 24 }`), so the run row says why. */
+  failedByReason: Record<string, number>;
+  /** Concept ids of the plan that are not in the language's course map (never generated). */
+  unknownConcepts: string[];
   stopped: "done" | "max_per_run" | "time" | "budget" | "global_cap";
 }
 
@@ -418,12 +463,22 @@ export interface StarterStats {
  * generic variants (no targets, no theme), generated through the same checks and judge as any
  * other item. Bounded by `starter.maxPerRun`, the time budget, the daily cap and the LLM budget.
  */
+/** R3: one failed item, counted overall and by its reason. */
+export function countFailure(stats: { failed: number; failedByReason: Record<string, number> }, reason: string): void {
+  stats.failed++;
+  stats.failedByReason[reason] = (stats.failedByReason[reason] ?? 0) + 1;
+}
+
 export async function runStarterSet(deps: LibraryDeps, plan: StarterPlan, timeLeft: () => number): Promise<StarterStats> {
   const cfg = deps.cfg ?? CONFIG.lessonLibrary;
   const natives = (plan.natives ?? cfg.starter.natives).filter((n) => n !== plan.language);
   const types = (plan.types ?? cfg.starter.types as LibraryItemType[]).filter((t) => t !== "comprehension_check");
-  const stats: StarterStats = { generated: 0, present: 0, failed: 0, stopped: "done" };
+  const stats: StarterStats = { generated: 0, present: 0, failed: 0, failedByReason: {}, unknownConcepts: [], stopped: "done" };
   for (const concept of plan.concepts) {
+    if (!conceptKnown(plan.language, concept.id)) {
+      stats.unknownConcepts.push(concept.id);
+      continue;
+    }
     for (const type of types) {
       for (const native of natives) {
         if (stats.generated >= cfg.starter.maxPerRun) return { ...stats, stopped: "max_per_run" };
@@ -440,7 +495,7 @@ export async function runStarterSet(deps: LibraryDeps, plan: StarterPlan, timeLe
         const made = await generateItem(deps, { need, nativeLanguage: native, recurringErrors: [], sourceText: null, source: null, personal: false });
         if (made.ok) stats.generated++;
         else if (made.error === "budget") return { ...stats, stopped: "budget" };
-        else stats.failed++;
+        else countFailure(stats, made.reason);
       }
     }
   }

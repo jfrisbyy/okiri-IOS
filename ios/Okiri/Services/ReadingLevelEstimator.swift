@@ -15,7 +15,7 @@ nonisolated enum ReadingLevelEstimator {
     /// the typical register of a news paragraph — rather than pretending to know.
     static func estimate(_ text: String) -> CEFRLevel {
         let sentences = SentenceExtractor.sentences(in: text)
-        let words = sentences.flatMap { SentenceExtractor.tokens(in: $0) }
+        let words = sentences.flatMap { readingWords(in: $0) }
         guard !sentences.isEmpty, words.count >= 6 else { return .B1 }
 
         let wordsPerSentence = Double(words.count) / Double(sentences.count)
@@ -43,6 +43,28 @@ nonisolated enum ReadingLevelEstimator {
     static func estimateArticle(summary: String, body: String) -> CEFRLevel {
         let text = body.trimmingCharacters(in: .whitespacesAndNewlines)
         return estimate(text.isEmpty ? summary : text)
+    }
+
+    /// The words of a sentence as a reader counts them. `SentenceExtractor.tokens` splits at
+    /// the apostrophe so "eau" matches inside "l'eau"; for words per sentence that counts every
+    /// French elision ("l'homme", "j'ai", "qu'il") as two, inflating the mean by 5-10% (engine
+    /// audit C14). Here an elision is ONE word, measured by the word it elides into.
+    static func readingWords(in sentence: String) -> [String] {
+        sentence
+            .replacingOccurrences(of: "’", with: "'")
+            .split(whereSeparator: { $0.isWhitespace })
+            .compactMap { chunk -> String? in
+                let parts = chunk.split(separator: "'", omittingEmptySubsequences: true)
+                    .map { SentenceExtractor.fold(String($0).trimmingCharacters(in: SentenceExtractor.edgePunctuation)) }
+                    .filter { !$0.isEmpty }
+                guard let last = parts.last else { return nil }
+                guard parts.count > 1 else { return last }
+                // "l'", "j'", "qu'", "jusqu'": the clitic is not the word. Anything longer
+                // ("aujourd'hui") is one lexical word, kept whole.
+                let clitics: Set<String> = ["qu", "jusqu", "lorsqu", "puisqu", "quoiqu"]
+                let head = parts[0]
+                return head.count <= 1 || clitics.contains(head) ? last : parts.joined()
+            }
     }
 
     private static func next(after level: CEFRLevel) -> CEFRLevel? {

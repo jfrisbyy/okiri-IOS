@@ -1,0 +1,65 @@
+{
+ "writer": "offline:claude-haiku (subagent, model alias haiku)",
+ "judge": "offline:claude-sonnet (subagent), production judge prompt only",
+ "judges": 1,
+ "cases": "golden.json",
+ "byType": {
+  "micro_lesson": {
+   "cases": 13,
+   "firstRules": 12,
+   "firstPass": 0,
+   "pass": 4,
+   "problems": {
+    "qN:ambiguous": 28,
+    "qN:off_concept": 3,
+    "qN:unsupported": 1,
+    "qN:unnatural": 5,
+    "qN:other": 1,
+    "qN:wrong_key": 1,
+    "qN:not_gradable": 3,
+    "qN:incorrect": 3,
+    "off_concept": 2,
+    "qN:typed_answer_too_long": 1
+   }
+  },
+  "lesson_set": {
+   "cases": 2,
+   "firstRules": 2,
+   "firstPass": 1,
+   "pass": 2,
+   "problems": {
+    "incorrect": 1,
+    "qN:incorrect": 1,
+    "qN:ambiguous": 1
+   }
+  },
+  "word_pack": {
+   "cases": 3,
+   "firstRules": 3,
+   "firstPass": 3,
+   "pass": 3,
+   "problems": {}
+  },
+  "phrase_pack": {
+   "cases": 2,
+   "firstRules": 2,
+   "firstPass": 2,
+   "pass": 2,
+   "problems": {}
+  },
+  "scenario_pack": {
+   "cases": 2,
+   "firstRules": 2,
+   "firstPass": 2,
+   "pass": 2,
+   "problems": {}
+  },
+  "comprehension_check": {
+   "cases": 3,
+   "firstRules": 3,
+   "firstPass": 3,
+   "pass": 3,
+   "problems": {}
+  }
+ }
+}

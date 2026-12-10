@@ -1,0 +1,164 @@
+{
+ "case": "pack-b1-044",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "c854cf1b-ba64-4441-82e0-8042d428d7ac",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "devenir",
+   "jusque",
+   "eh",
+   "changer",
+   "idée"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Ideas and Change",
+  "intro": null,
+  "entries": [
+   {
+    "form": "devenir",
+    "meaning": "to become",
+    "example": "Il veut devenir médecin.",
+    "exampleMeaning": "He wants to become a doctor."
+   },
+   {
+    "form": "jusque",
+    "meaning": "until, as far as (jusqu'à before a vowel)",
+    "example": "Je reste ici jusqu'à six heures.",
+    "exampleMeaning": "I am staying here until six o'clock."
+   },
+   {
+    "form": "eh",
+    "meaning": "hey",
+    "example": "Eh, tu viens ?",
+    "exampleMeaning": "Hey, are you coming?"
+   },
+   {
+    "form": "changer",
+    "meaning": "to change",
+    "example": "Je veux changer de place.",
+    "exampleMeaning": "I want to change seats."
+   },
+   {
+    "form": "idée",
+    "meaning": "idea",
+    "example": "C'est une bonne idée.",
+    "exampleMeaning": "That is a good idea."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"changer\" mean?",
+    "statement": null,
+    "options": [
+     "to change",
+     "to become",
+     "until",
+     "idea"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "changer",
+    "meaning": "to change",
+    "hint": null,
+    "explanation": "Changer means \"to change\"; \"devenir\" is \"to become\".",
+    "conceptId": null,
+    "targets": [
+     "changer",
+     "devenir",
+     "jusque",
+     "idée"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Eh\" means \"idea\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "eh",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Eh is a way to say \"hey\"; the word for \"idea\" is idée.",
+    "conceptId": null,
+    "targets": [
+     "eh",
+     "idée"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il veut _____ médecin.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "devenir",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "devenir",
+    "meaning": "to become",
+    "hint": "He wants to become a doctor.",
+    "explanation": "After \"il veut\", the verb stays in its dictionary form: devenir.",
+    "conceptId": null,
+    "targets": [
+     "devenir"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:221.222.223.224.225"
+ }
+}

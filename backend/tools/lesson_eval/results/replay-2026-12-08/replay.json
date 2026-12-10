@@ -1,0 +1,1397 @@
+{
+ "writer": "stored:openai/gpt-4o-mini",
+ "promptVersion": 1,
+ "rows": 366,
+ "rulesPassBefore": 0,
+ "rulesPassAfter": 316,
+ "byType": {
+  "micro_lesson": {
+   "n": 366,
+   "pass": 316
+  }
+ },
+ "byConcept": {
+  "definite-articles": {
+   "n": 140,
+   "pass": 120
+  },
+  "indefinite-articles": {
+   "n": 140,
+   "pass": 133
+  },
+  "noun-gender": {
+   "n": 86,
+   "pass": 63
+  }
+ },
+ "byNative": {
+  "en": {
+   "n": 82,
+   "pass": 76
+  },
+  "es": {
+   "n": 82,
+   "pass": 69
+  },
+  "zh": {
+   "n": 77,
+   "pass": 63
+  },
+  "hi": {
+   "n": 66,
+   "pass": 59
+  },
+  "pt": {
+   "n": 58,
+   "pass": 49
+  },
+  "unknown": {
+   "n": 1,
+   "pass": 0
+  }
+ },
+ "problems": {
+  "qN:accepted_duplicate": {
+   "before": 319,
+   "nowPass": 281,
+   "after": 0
+  },
+  "qN.statement:missing": {
+   "before": 190,
+   "nowPass": 171,
+   "after": 1
+  },
+  "qN.prompt:missing": {
+   "before": 275,
+   "nowPass": 240,
+   "after": 4
+  },
+  "qN:close_enough_duplicate": {
+   "before": 206,
+   "nowPass": 178,
+   "after": 0
+  },
+  "qN:close_enough_not_containing_answer": {
+   "before": 71,
+   "nowPass": 64,
+   "after": 0
+  },
+  "qN:answer_in_intro_example": {
+   "before": 219,
+   "nowPass": 187,
+   "after": 24
+  },
+  "qN:fill_blank_count": {
+   "before": 6,
+   "nowPass": 5,
+   "after": 0
+  },
+  "qN:hint_reveals_answer": {
+   "before": 24,
+   "nowPass": 22,
+   "after": 0
+  },
+  "questions:count": {
+   "before": 16,
+   "nowPass": 12,
+   "after": 4
+  },
+  "questions:typed_count": {
+   "before": 12,
+   "nowPass": 8,
+   "after": 4
+  },
+  "qN:translate_answer_printed": {
+   "before": 5,
+   "nowPass": 0,
+   "after": 5
+  },
+  "qN:tf_no_key": {
+   "before": 1,
+   "nowPass": 0,
+   "after": 1
+  },
+  "qN:typed_no_answer": {
+   "before": 1,
+   "nowPass": 0,
+   "after": 1
+  },
+  "qN:fill_blank_answer_repeats_next_word": {
+   "before": 0,
+   "nowPass": 0,
+   "after": 11
+  },
+  "questions:must_end_on_typed_recall": {
+   "before": 8,
+   "nowPass": 4,
+   "after": 4
+  },
+  "qN:accepted_does_not_fit_blank": {
+   "before": 18,
+   "nowPass": 12,
+   "after": 0
+  },
+  "unreadable_reply": {
+   "before": 1,
+   "nowPass": 0,
+   "after": 1
+  },
+  "qN:typed_answer_too_long": {
+   "before": 3,
+   "nowPass": 0,
+   "after": 3
+  },
+  "qN:accepted_accent_variant": {
+   "before": 1,
+   "nowPass": 1,
+   "after": 0
+  }
+ },
+ "stillFailing": [
+  {
+   "id": 6,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 10,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 20,
+   "problems": [
+    "q1.prompt:missing"
+   ]
+  },
+  {
+   "id": 23,
+   "problems": [
+    "q4:translate_answer_printed"
+   ]
+  },
+  {
+   "id": 30,
+   "problems": [
+    "q3:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 40,
+   "problems": [
+    "q2.statement:missing",
+    "q2:tf_no_key",
+    "q4:typed_no_answer"
+   ]
+  },
+  {
+   "id": 43,
+   "problems": [
+    "q3:fill_blank_answer_repeats_next_word"
+   ]
+  },
+  {
+   "id": 46,
+   "problems": [
+    "q1.prompt:missing"
+   ]
+  },
+  {
+   "id": 50,
+   "problems": [
+    "q3:fill_blank_answer_repeats_next_word"
+   ]
+  },
+  {
+   "id": 52,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 60,
+   "problems": [
+    "unreadable_reply"
+   ]
+  },
+  {
+   "id": 61,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 63,
+   "problems": [
+    "q4:typed_answer_too_long"
+   ]
+  },
+  {
+   "id": 68,
+   "problems": [
+    "q4:typed_answer_too_long"
+   ]
+  },
+  {
+   "id": 80,
+   "problems": [
+    "q3:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 95,
+   "problems": [
+    "questions:count",
+    "questions:typed_count",
+    "questions:must_end_on_typed_recall"
+   ]
+  },
+  {
+   "id": 97,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 103,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 108,
+   "problems": [
+    "q1.prompt:missing"
+   ]
+  },
+  {
+   "id": 119,
+   "problems": [
+    "q3:fill_blank_answer_repeats_next_word"
+   ]
+  },
+  {
+   "id": 120,
+   "problems": [
+    "questions:count",
+    "questions:typed_count",
+    "questions:must_end_on_typed_recall"
+   ]
+  },
+  {
+   "id": 121,
+   "problems": [
+    "q3:fill_blank_answer_repeats_next_word"
+   ]
+  },
+  {
+   "id": 124,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 130,
+   "problems": [
+    "q3:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 145,
+   "problems": [
+    "q3:fill_blank_answer_repeats_next_word"
+   ]
+  },
+  {
+   "id": 146,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 148,
+   "problems": [
+    "q1.prompt:missing"
+   ]
+  },
+  {
+   "id": 149,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 156,
+   "problems": [
+    "q4:typed_answer_too_long"
+   ]
+  },
+  {
+   "id": 159,
+   "problems": [
+    "q3:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 174,
+   "problems": [
+    "questions:count",
+    "questions:typed_count",
+    "questions:must_end_on_typed_recall"
+   ]
+  },
+  {
+   "id": 182,
+   "problems": [
+    "q4:translate_answer_printed"
+   ]
+  },
+  {
+   "id": 194,
+   "problems": [
+    "q4:translate_answer_printed",
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 210,
+   "problems": [
+    "q3:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 245,
+   "problems": [
+    "q3:fill_blank_answer_repeats_next_word"
+   ]
+  },
+  {
+   "id": 251,
+   "problems": [
+    "q3:fill_blank_answer_repeats_next_word"
+   ]
+  },
+  {
+   "id": 254,
+   "problems": [
+    "q3:fill_blank_answer_repeats_next_word"
+   ]
+  },
+  {
+   "id": 261,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 278,
+   "problems": [
+    "questions:count",
+    "questions:typed_count",
+    "questions:must_end_on_typed_recall"
+   ]
+  },
+  {
+   "id": 288,
+   "problems": [
+    "q4:translate_answer_printed"
+   ]
+  },
+  {
+   "id": 290,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 291,
+   "problems": [
+    "q3:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 329,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 331,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 332,
+   "problems": [
+    "q3:fill_blank_answer_repeats_next_word",
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 334,
+   "problems": [
+    "q3:fill_blank_answer_repeats_next_word"
+   ]
+  },
+  {
+   "id": 343,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 345,
+   "problems": [
+    "q3:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 361,
+   "problems": [
+    "q4:answer_in_intro_example"
+   ]
+  },
+  {
+   "id": 366,
+   "problems": [
+    "q3:fill_blank_answer_repeats_next_word",
+    "q4:translate_answer_printed"
+   ]
+  }
+ ],
+ "judge": {
+  "sampled": [
+   1,
+   56,
+   126,
+   205,
+   283,
+   3,
+   77,
+   128,
+   208,
+   285,
+   5,
+   79,
+   209,
+   287,
+   7,
+   62,
+   131,
+   184,
+   262,
+   9,
+   84,
+   186,
+   263,
+   11,
+   66,
+   136,
+   215,
+   293,
+   13,
+   88,
+   163,
+   218,
+   295,
+   15,
+   70,
+   140,
+   219,
+   297,
+   17,
+   91,
+   142,
+   222,
+   300,
+   19,
+   94,
+   169,
+   224,
+   301,
+   21,
+   171,
+   226,
+   303,
+   24,
+   173,
+   252,
+   25,
+   175,
+   279,
+   53,
+   282,
+   365
+  ],
+  "model": "offline:claude-sonnet",
+  "judged": 61,
+  "pass": 1,
+  "byConcept": {
+   "definite-articles": {
+    "n": 23,
+    "pass": 0
+   },
+   "indefinite-articles": {
+    "n": 25,
+    "pass": 1
+   },
+   "noun-gender": {
+    "n": 13,
+    "pass": 0
+   }
+  },
+  "byNative": {
+   "en": {
+    "n": 14,
+    "pass": 0
+   },
+   "es": {
+    "n": 13,
+    "pass": 0
+   },
+   "zh": {
+    "n": 12,
+    "pass": 1
+   },
+   "hi": {
+    "n": 12,
+    "pass": 0
+   },
+   "pt": {
+    "n": 10,
+    "pass": 0
+   }
+  },
+  "issues": {
+   "ambiguous": 56,
+   "other": 24,
+   "not_gradable": 16,
+   "wrong_key": 15,
+   "off_concept": 35,
+   "wrong_language": 15,
+   "unsupported": 2,
+   "incorrect": 22,
+   "unnatural": 8
+  },
+  "verdicts": [
+   {
+    "id": 1,
+    "conceptId": "definite-articles",
+    "native": "en",
+    "ok": false,
+    "score": 0.35,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "ambiguous",
+     "other"
+    ]
+   },
+   {
+    "id": 56,
+    "conceptId": "definite-articles",
+    "native": "en",
+    "ok": false,
+    "score": 0.1,
+    "issues": [
+     "not_gradable",
+     "wrong_key",
+     "wrong_key",
+     "ambiguous",
+     "other",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 126,
+    "conceptId": "definite-articles",
+    "native": "en",
+    "ok": false,
+    "score": 0.4,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "other"
+    ]
+   },
+   {
+    "id": 205,
+    "conceptId": "definite-articles",
+    "native": "en",
+    "ok": false,
+    "score": 0.55,
+    "issues": [
+     "other",
+     "ambiguous",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 283,
+    "conceptId": "definite-articles",
+    "native": "en",
+    "ok": false,
+    "score": 0.6,
+    "issues": [
+     "ambiguous",
+     "off_concept",
+     "other"
+    ]
+   },
+   {
+    "id": 3,
+    "conceptId": "definite-articles",
+    "native": "es",
+    "ok": false,
+    "score": 0.5,
+    "issues": [
+     "wrong_language",
+     "wrong_key",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 77,
+    "conceptId": "definite-articles",
+    "native": "es",
+    "ok": false,
+    "score": 0.4,
+    "issues": [
+     "ambiguous",
+     "unsupported",
+     "other"
+    ]
+   },
+   {
+    "id": 128,
+    "conceptId": "definite-articles",
+    "native": "es",
+    "ok": false,
+    "score": 0.4,
+    "issues": [
+     "other",
+     "ambiguous",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 208,
+    "conceptId": "definite-articles",
+    "native": "es",
+    "ok": false,
+    "score": 0.4,
+    "issues": [
+     "ambiguous",
+     "other",
+     "incorrect",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 285,
+    "conceptId": "definite-articles",
+    "native": "es",
+    "ok": false,
+    "score": 0.35,
+    "issues": [
+     "not_gradable",
+     "ambiguous",
+     "other"
+    ]
+   },
+   {
+    "id": 5,
+    "conceptId": "definite-articles",
+    "native": "zh",
+    "ok": false,
+    "score": 0.25,
+    "issues": [
+     "ambiguous",
+     "off_concept",
+     "incorrect",
+     "off_concept",
+     "incorrect"
+    ]
+   },
+   {
+    "id": 79,
+    "conceptId": "definite-articles",
+    "native": "zh",
+    "ok": false,
+    "score": 0.2,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "unnatural",
+     "incorrect",
+     "other"
+    ]
+   },
+   {
+    "id": 209,
+    "conceptId": "definite-articles",
+    "native": "zh",
+    "ok": false,
+    "score": 0.2,
+    "issues": [
+     "off_concept",
+     "wrong_key",
+     "not_gradable",
+     "off_concept",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 287,
+    "conceptId": "definite-articles",
+    "native": "zh",
+    "ok": false,
+    "score": 0.3,
+    "issues": [
+     "not_gradable",
+     "incorrect",
+     "unnatural",
+     "incorrect",
+     "ambiguous",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 7,
+    "conceptId": "definite-articles",
+    "native": "hi",
+    "ok": false,
+    "score": 0.2,
+    "issues": [
+     "ambiguous",
+     "other",
+     "wrong_language",
+     "other"
+    ]
+   },
+   {
+    "id": 62,
+    "conceptId": "definite-articles",
+    "native": "hi",
+    "ok": false,
+    "score": 0.2,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "off_concept",
+     "other",
+     "other"
+    ]
+   },
+   {
+    "id": 131,
+    "conceptId": "definite-articles",
+    "native": "hi",
+    "ok": false,
+    "score": 0.1,
+    "issues": [
+     "wrong_language",
+     "off_concept",
+     "ambiguous",
+     "wrong_language"
+    ]
+   },
+   {
+    "id": 184,
+    "conceptId": "definite-articles",
+    "native": "hi",
+    "ok": false,
+    "score": 0.15,
+    "issues": [
+     "off_concept",
+     "off_concept",
+     "wrong_language",
+     "incorrect",
+     "ambiguous",
+     "wrong_language",
+     "other",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 262,
+    "conceptId": "definite-articles",
+    "native": "hi",
+    "ok": false,
+    "score": 0.2,
+    "issues": [
+     "wrong_language",
+     "off_concept",
+     "off_concept",
+     "off_concept",
+     "ambiguous",
+     "incorrect"
+    ]
+   },
+   {
+    "id": 9,
+    "conceptId": "definite-articles",
+    "native": "pt",
+    "ok": false,
+    "score": 0.3,
+    "issues": [
+     "ambiguous",
+     "other",
+     "other"
+    ]
+   },
+   {
+    "id": 84,
+    "conceptId": "definite-articles",
+    "native": "pt",
+    "ok": false,
+    "score": 0.2,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "other"
+    ]
+   },
+   {
+    "id": 186,
+    "conceptId": "definite-articles",
+    "native": "pt",
+    "ok": false,
+    "score": 0.3,
+    "issues": [
+     "off_concept",
+     "off_concept",
+     "incorrect",
+     "ambiguous",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 263,
+    "conceptId": "definite-articles",
+    "native": "pt",
+    "ok": false,
+    "score": 0.55,
+    "issues": [
+     "ambiguous",
+     "off_concept",
+     "off_concept",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 11,
+    "conceptId": "indefinite-articles",
+    "native": "en",
+    "ok": false,
+    "score": 0.4,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 66,
+    "conceptId": "indefinite-articles",
+    "native": "en",
+    "ok": false,
+    "score": 0.4,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "other"
+    ]
+   },
+   {
+    "id": 136,
+    "conceptId": "indefinite-articles",
+    "native": "en",
+    "ok": false,
+    "score": 0.35,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 215,
+    "conceptId": "indefinite-articles",
+    "native": "en",
+    "ok": false,
+    "score": 0.5,
+    "issues": [
+     "ambiguous",
+     "other"
+    ]
+   },
+   {
+    "id": 293,
+    "conceptId": "indefinite-articles",
+    "native": "en",
+    "ok": false,
+    "score": 0.4,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "ambiguous",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 13,
+    "conceptId": "indefinite-articles",
+    "native": "es",
+    "ok": false,
+    "score": 0.3,
+    "issues": [
+     "wrong_language",
+     "wrong_language",
+     "ambiguous",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 88,
+    "conceptId": "indefinite-articles",
+    "native": "es",
+    "ok": false,
+    "score": 0.3,
+    "issues": [
+     "ambiguous",
+     "other",
+     "other"
+    ]
+   },
+   {
+    "id": 163,
+    "conceptId": "indefinite-articles",
+    "native": "es",
+    "ok": false,
+    "score": 0.35,
+    "issues": [
+     "ambiguous",
+     "wrong_language",
+     "ambiguous",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 218,
+    "conceptId": "indefinite-articles",
+    "native": "es",
+    "ok": false,
+    "score": 0.5,
+    "issues": [
+     "off_concept",
+     "off_concept",
+     "off_concept",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 295,
+    "conceptId": "indefinite-articles",
+    "native": "es",
+    "ok": false,
+    "score": 0.35,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 15,
+    "conceptId": "indefinite-articles",
+    "native": "zh",
+    "ok": false,
+    "score": 0.3,
+    "issues": [
+     "not_gradable",
+     "ambiguous",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 70,
+    "conceptId": "indefinite-articles",
+    "native": "zh",
+    "ok": false,
+    "score": 0.3,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "other"
+    ]
+   },
+   {
+    "id": 140,
+    "conceptId": "indefinite-articles",
+    "native": "zh",
+    "ok": true,
+    "score": 0.85,
+    "issues": [
+     "other"
+    ]
+   },
+   {
+    "id": 219,
+    "conceptId": "indefinite-articles",
+    "native": "zh",
+    "ok": false,
+    "score": 0.05,
+    "issues": [
+     "incorrect",
+     "off_concept",
+     "off_concept",
+     "ambiguous",
+     "wrong_key",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 297,
+    "conceptId": "indefinite-articles",
+    "native": "zh",
+    "ok": false,
+    "score": 0.3,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "ambiguous",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 17,
+    "conceptId": "indefinite-articles",
+    "native": "hi",
+    "ok": false,
+    "score": 0.3,
+    "issues": [
+     "wrong_language",
+     "ambiguous",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 91,
+    "conceptId": "indefinite-articles",
+    "native": "hi",
+    "ok": false,
+    "score": 0.2,
+    "issues": [
+     "wrong_language",
+     "ambiguous",
+     "not_gradable",
+     "incorrect",
+     "ambiguous",
+     "other"
+    ]
+   },
+   {
+    "id": 142,
+    "conceptId": "indefinite-articles",
+    "native": "hi",
+    "ok": false,
+    "score": 0.25,
+    "issues": [
+     "wrong_language",
+     "wrong_language",
+     "incorrect",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 222,
+    "conceptId": "indefinite-articles",
+    "native": "hi",
+    "ok": false,
+    "score": 0.1,
+    "issues": [
+     "wrong_language",
+     "ambiguous",
+     "ambiguous",
+     "wrong_language",
+     "unnatural"
+    ]
+   },
+   {
+    "id": 300,
+    "conceptId": "indefinite-articles",
+    "native": "hi",
+    "ok": false,
+    "score": 0.2,
+    "issues": [
+     "wrong_language",
+     "off_concept",
+     "wrong_key",
+     "ambiguous",
+     "wrong_language"
+    ]
+   },
+   {
+    "id": 19,
+    "conceptId": "indefinite-articles",
+    "native": "pt",
+    "ok": false,
+    "score": 0.2,
+    "issues": [
+     "incorrect",
+     "off_concept",
+     "off_concept",
+     "ambiguous",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 94,
+    "conceptId": "indefinite-articles",
+    "native": "pt",
+    "ok": false,
+    "score": 0.1,
+    "issues": [
+     "ambiguous",
+     "not_gradable",
+     "ambiguous",
+     "wrong_language",
+     "other"
+    ]
+   },
+   {
+    "id": 169,
+    "conceptId": "indefinite-articles",
+    "native": "pt",
+    "ok": false,
+    "score": 0.1,
+    "issues": [
+     "wrong_key",
+     "incorrect",
+     "ambiguous",
+     "unsupported"
+    ]
+   },
+   {
+    "id": 224,
+    "conceptId": "indefinite-articles",
+    "native": "pt",
+    "ok": false,
+    "score": 0.15,
+    "issues": [
+     "off_concept",
+     "ambiguous",
+     "wrong_key",
+     "incorrect",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 301,
+    "conceptId": "indefinite-articles",
+    "native": "pt",
+    "ok": false,
+    "score": 0.3,
+    "issues": [
+     "ambiguous",
+     "ambiguous",
+     "ambiguous",
+     "incorrect",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 21,
+    "conceptId": "noun-gender",
+    "native": "en",
+    "ok": false,
+    "score": 0.2,
+    "issues": [
+     "off_concept",
+     "ambiguous",
+     "wrong_key",
+     "not_gradable",
+     "ambiguous",
+     "wrong_key"
+    ]
+   },
+   {
+    "id": 171,
+    "conceptId": "noun-gender",
+    "native": "en",
+    "ok": false,
+    "score": 0.25,
+    "issues": [
+     "wrong_language",
+     "off_concept",
+     "ambiguous",
+     "unnatural",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 226,
+    "conceptId": "noun-gender",
+    "native": "en",
+    "ok": false,
+    "score": 0.15,
+    "issues": [
+     "ambiguous",
+     "not_gradable",
+     "wrong_key",
+     "unnatural",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 303,
+    "conceptId": "noun-gender",
+    "native": "en",
+    "ok": false,
+    "score": 0.3,
+    "issues": [
+     "ambiguous",
+     "unnatural",
+     "off_concept",
+     "ambiguous",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 24,
+    "conceptId": "noun-gender",
+    "native": "es",
+    "ok": false,
+    "score": 0.3,
+    "issues": [
+     "incorrect",
+     "not_gradable",
+     "ambiguous",
+     "off_concept",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 173,
+    "conceptId": "noun-gender",
+    "native": "es",
+    "ok": false,
+    "score": 0.1,
+    "issues": [
+     "not_gradable",
+     "incorrect",
+     "off_concept",
+     "wrong_key",
+     "incorrect",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 252,
+    "conceptId": "noun-gender",
+    "native": "es",
+    "ok": false,
+    "score": 0.15,
+    "issues": [
+     "other",
+     "ambiguous",
+     "wrong_key",
+     "not_gradable",
+     "ambiguous"
+    ]
+   },
+   {
+    "id": 25,
+    "conceptId": "noun-gender",
+    "native": "zh",
+    "ok": false,
+    "score": 0.15,
+    "issues": [
+     "ambiguous",
+     "not_gradable",
+     "incorrect",
+     "ambiguous",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 175,
+    "conceptId": "noun-gender",
+    "native": "zh",
+    "ok": false,
+    "score": 0.1,
+    "issues": [
+     "not_gradable",
+     "not_gradable",
+     "off_concept",
+     "incorrect",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 279,
+    "conceptId": "noun-gender",
+    "native": "zh",
+    "ok": false,
+    "score": 0.15,
+    "issues": [
+     "off_concept",
+     "off_concept",
+     "incorrect",
+     "wrong_key",
+     "not_gradable",
+     "unnatural",
+     "wrong_key"
+    ]
+   },
+   {
+    "id": 53,
+    "conceptId": "noun-gender",
+    "native": "hi",
+    "ok": false,
+    "score": 0.1,
+    "issues": [
+     "wrong_key",
+     "incorrect",
+     "ambiguous",
+     "ambiguous",
+     "other"
+    ]
+   },
+   {
+    "id": 282,
+    "conceptId": "noun-gender",
+    "native": "hi",
+    "ok": false,
+    "score": 0.15,
+    "issues": [
+     "wrong_language",
+     "wrong_key",
+     "ambiguous",
+     "not_gradable",
+     "incorrect",
+     "wrong_key",
+     "off_concept"
+    ]
+   },
+   {
+    "id": 365,
+    "conceptId": "noun-gender",
+    "native": "pt",
+    "ok": false,
+    "score": 0.1,
+    "issues": [
+     "off_concept",
+     "incorrect",
+     "off_concept",
+     "wrong_key",
+     "unnatural"
+    ]
+   }
+  ]
+ }
+}

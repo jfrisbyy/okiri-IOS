@@ -1,0 +1,155 @@
+{
+ "case": "ml-relaying-simple-information",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [
+   {
+    "question": "q2",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [
+    {
+     "question": "q2",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "74e20dcf-9108-4539-8de6-d997659b3819",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "relaying-simple-information",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Passing on simple information",
+  "intro": {
+   "rule": "To pass on a name, time, price or place from a sign or another person, keep it short. Start with a phrase like 'Sur la porte, c'est écrit' for a sign or 'Il dit' for a person, then give the information.",
+   "example": "Sur la porte, c'est écrit : « Ouvert à neuf heures ».",
+   "exampleMeaning": "On the door, it says: \"Open at nine o'clock\".",
+   "commonMistake": "Giving the wrong detail, such as saying a number is a time when the sign shows a price."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "A sign says 'Fermé le dimanche'. Your friend asks if the shop is open on Sunday. What do you answer?",
+    "statement": null,
+    "options": [
+     "Non, c'est fermé le dimanche.",
+     "Oui, c'est ouvert le dimanche.",
+     "Non, c'est gratuit le dimanche."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Non, c'est fermé le dimanche.",
+    "meaning": "No, it is closed on Sundays.",
+    "hint": null,
+    "explanation": "Fermé means closed, so you pass on that the shop is closed on Sunday.",
+    "conceptId": "relaying-simple-information",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "'Ça coûte cinq euros' tells your friend the price of something.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Ça coûte cinq euros",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Coûte means costs, so this passes on a price: it costs five euros.",
+    "conceptId": "relaying-simple-information",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "A notice shows 'Entrée : 8 euros'. How do you tell your friend the price?",
+    "statement": null,
+    "options": [
+     "C'est huit euros.",
+     "C'est huit heures.",
+     "Il a huit ans."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "C'est huit euros.",
+    "meaning": "It is eight euros.",
+    "hint": null,
+    "explanation": "Euros are money, so C'est huit euros gives the price. Heures is hours and ans is years.",
+    "conceptId": "relaying-simple-information",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Mon frère dit _____ le train part à midi.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "que",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "que",
+    "meaning": "that",
+    "hint": "My brother says the train leaves at noon.",
+    "explanation": "After dit, que links what the person says: Mon frère dit que le train part à midi.",
+    "conceptId": "relaying-simple-information",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

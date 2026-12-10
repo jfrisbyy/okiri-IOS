@@ -1,0 +1,159 @@
+{
+ "case": "pack-b2-018",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "03f31d1e-9ffc-47ab-8790-7ad6f3a69096",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "six",
+   "réfléchir",
+   "gamin",
+   "partout",
+   "bras"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Kids, Arms and Everywhere",
+  "intro": null,
+  "entries": [
+   {
+    "form": "six",
+    "meaning": "six",
+    "example": "Il a six ans.",
+    "exampleMeaning": "He is six years old."
+   },
+   {
+    "form": "réfléchir",
+    "meaning": "to think, to reflect",
+    "example": "Je dois réfléchir.",
+    "exampleMeaning": "I have to think."
+   },
+   {
+    "form": "gamin",
+    "meaning": "kid (informal)",
+    "example": "Le gamin joue.",
+    "exampleMeaning": "The kid is playing."
+   },
+   {
+    "form": "partout",
+    "meaning": "everywhere",
+    "example": "Il y a des fleurs partout.",
+    "exampleMeaning": "There are flowers everywhere."
+   },
+   {
+    "form": "bras",
+    "meaning": "arm",
+    "example": "Il a mal au bras.",
+    "exampleMeaning": "His arm hurts."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does the French word « bras » mean?",
+    "statement": null,
+    "options": [
+     "leg",
+     "arm",
+     "head"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bras",
+    "meaning": "arm",
+    "hint": null,
+    "explanation": "Bras means arm.",
+    "conceptId": null,
+    "targets": [
+     "bras"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word « partout » means « nowhere ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "partout",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Partout means everywhere, the opposite of nowhere.",
+    "conceptId": null,
+    "targets": [
+     "partout"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je dois _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "réfléchir",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "réfléchir",
+    "meaning": "to think, to reflect",
+    "hint": "I have to think.",
+    "explanation": "After \"je dois\", the verb stays in its infinitive form: réfléchir means to think or to reflect.",
+    "conceptId": null,
+    "targets": [
+     "réfléchir"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:592.593.594.595.596"
+ }
+}

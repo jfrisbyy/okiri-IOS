@@ -166,8 +166,11 @@ nonisolated enum Tuning {
     static let errorHistoryCap: Int = 500
     /// Days of per-day activity / lesson minute history kept (lifetime totals are kept separately).
     static let activityHistoryDays: Int = 90
-    /// Starting IRT ability before placement (θ ≈ A2 band; Home shows "Not placed" until placement).
-    static let defaultAbilityTheta: Double = 0.2
+    /// Starting IRT ability before placement: the centre of A1 (Home shows "Not placed"
+    /// until placement). It was 0.2, so an unplaced learner read as A2 everywhere the
+    /// engine reads the level: the first-session starter band, pool requests, level fit
+    /// (engine audit C6; the spec starts an unknown level at the beginner band).
+    static let defaultAbilityTheta: Double = -0.8
     /// Quiet period after the last local change before the cloud snapshot is uploaded.
     /// Well above the gap between two answers, so a lesson uploads once at the end
     /// (`AppStore.flushToCloud`) instead of re-sending the whole record per answer (store-2-2).
@@ -1032,6 +1035,27 @@ nonisolated extension Tuning {
     /// Seconds on a content card under which leaving it counts as a fast skip.
     static let feedFastSkipSeconds: TimeInterval = 2
 
+    // Scoped feed signals
+    /// Longest identifier (UTF-8 bytes) a feed item or a scoped taste signal may carry.
+    static let feedMaxIdentifierBytes: Int = 128
+    /// A scoped taste signal older than this (since it happened) is refused, in seconds.
+    static let feedTasteSignalMaxLifetime: TimeInterval = 86_400
+    /// How long a source-page open stays valid as a taste signal, in seconds.
+    static let feedSourceOpenSignalLifetime: TimeInterval = 60
+
+    // Adaptive material (prepared editorial renditions; dormant until a resolver is wired)
+    /// A learner need counts for choosing a prepared rendition at this concept gap weight or more.
+    static let adaptiveMaterialNeedMinGapWeight: Double = 0.5
+    /// Largest prepared article body accepted, in UTF-8 bytes.
+    static let adaptiveMaterialMaxArticleBytes: Int = 32_000
+    /// Editorial quality scale a rendition must sit on.
+    static let adaptiveMaterialQualityRange: ClosedRange<Int> = 0...100
+    /// Renditions within this many quality points of the strongest are comparable: one that
+    /// addresses more evidenced gaps may be chosen over the strongest.
+    static let adaptiveMaterialComparableQualityMargin: Int = 10
+    /// Questions a prepared comprehension check must carry.
+    static let adaptiveMaterialCheckQuestions: ClosedRange<Int> = 2...3
+
     // Clip finder
     /// Shortest clip window, in seconds.
     static let feedClipMinSeconds: Double = 20
@@ -1139,6 +1163,8 @@ nonisolated extension Tuning {
     static let feedProgressSlippingDays: Int = 7
     /// Most inserted cards (checks, prompts, micro lessons, progress) per content card: the feed stays mostly media.
     static let feedMaxInsertShare: Double = 0.4
+    /// Content clips between two script-teaching cards (Korean/Russian reading and writing practice).
+    static let feedScriptTeachingEvery: Int = 3
     /// Most content cards the on-device cache keeps from the last ranked page.
     static let feedCacheMaxCards: Int = 16
     /// Hours a cached page stays usable at launch; older caches are ignored.
@@ -1617,6 +1643,8 @@ nonisolated extension Tuning {
     // the chunked tier; docs/speaking-engine-design.md §11). The server's caps are backend CONFIG.speak.transcribe.
     /// The Edge Function the phone uploads chunks to.
     static let speakTranscribeFunction: String = "speak-transcribe"
+    /// The consent-gated Edge Function that receives contextual text for bridge and segment requests.
+    static let speakAssistFunction: String = "speak-assist"
     /// Audio level frames the chunk planner reads (seconds per frame).
     static let speakTranscribeFrameSeconds: Double = 0.1
     /// A chunk is cut at the first pause once it holds this many seconds of audio…
@@ -2017,6 +2045,8 @@ nonisolated extension Tuning {
     static let packFunction: String = "lessons"
     /// A track or pack request that has not answered by now is dropped (no pack this time).
     static let packRequestTimeoutSeconds: Double = 8
+    /// Seconds a reviewed source-analysis request (`lessons` `op: "reviewedScript"`) may take before the cue shows no reviewed analysis.
+    static let reviewedScriptRequestTimeout: TimeInterval = 8
     /// The track is asked again at most this often per language (the shelf refills from what it has).
     static let packRefreshMinIntervalSeconds: Double = 600
     /// Graded checks on pack words (recall or recognition) offered to the planner per compose.
@@ -2839,4 +2869,280 @@ nonisolated extension Tuning {
     static let ttsRemoteFeatureSharedCache: String = "tts_shared_cache"
     /// The premium voice (premium Kiri).
     static let ttsRemoteFeaturePremium: String = "tts_premium"
+}
+
+// MARK: - Continuous placement (`ContinuousPlacementEstimate`, `ContinuousPlacementStore`). The working estimate learned
+// from everyday graded activity and the starting point it commits. Edit only inside this block.
+
+nonisolated extension Tuning {
+    // The estimator's prior and drift (`ContinuousPlacementEstimate`).
+    /// The band whose placement θ is every skill's prior mean before any evidence.
+    static let continuousPlacementPriorLevel: CEFRLevel = .A1
+    /// Prior standard deviation of each skill's ability, θ units.
+    static let continuousPlacementPriorSD: Double = 1.5
+    /// Prior correlation between any two skills' abilities.
+    static let continuousPlacementPriorCorrelation: Double = 0.6
+    /// Variance each skill's ability gains per elapsed UTC day without evidence.
+    static let continuousPlacementVariancePerDay: Double = 0.004
+    /// Smallest posterior variance one answer can leave (keeps the update numerically stable).
+    static let continuousPlacementVarianceMinimum: Double = 1e-9
+    /// Days after which the starting point is committed whatever the evidence.
+    static let continuousPlacementCalibrationDays: Double = 7
+    /// Survival probability grammar and vocabulary must both reach at a band's cut for the conservative band.
+    static let continuousPlacementFloorProbability: Double = 0.7
+    /// Probability of the modal band needed to commit the starting point before the deadline.
+    static let continuousPlacementCommitProbability: Double = 0.75
+    /// Simpson slices integrating the bivariate normal over correlation (Plackett's identity); must be even.
+    static let continuousPlacementJointSurvivalSlices: Int = 24
+    /// Largest absolute correlation the joint survival integrates to (keeps the density finite).
+    static let continuousPlacementCorrelationClamp: Double = 0.999
+
+    // Items and the evidence each outcome is worth (`ContinuousPlacementItem`, `ContinuousPlacementOutcome`).
+    /// IRT discrimination an item has when its pack names none.
+    static let continuousPlacementDefaultDiscrimination: Double = 1
+    /// IRT guessing floor an item has when its pack names none.
+    static let continuousPlacementDefaultGuess: Double = 0
+    /// Highest IRT discrimination a usable item may carry.
+    static let continuousPlacementMaxDiscrimination: Double = 4
+    /// Weight of an unassisted graded answer on a calibrated practice or probe item.
+    static let continuousPlacementCalibratedWeight: Double = 1
+    /// Weight of an unassisted graded answer on an uncalibrated practice or probe item.
+    static let continuousPlacementUncalibratedWeight: Double = 0.5
+    /// Weight of an unassisted graded answer in a scene.
+    static let continuousPlacementSceneWeight: Double = 0.5
+    /// Weight of a graded speaking sample.
+    static let continuousPlacementSpeakingSampleWeight: Double = 0.3
+    /// Weight of a "too hard" / "fine" tap on a reading or listening item.
+    static let continuousPlacementDifficultyFeedbackWeight: Double = 0.2
+    /// Weight of a word tap on a vocabulary item (read as a miss).
+    static let continuousPlacementWordTapWeight: Double = 0.1
+    /// Weight of a fast comfort-mode skip of a reading or listening item (read as a miss).
+    static let continuousPlacementFastSkipWeight: Double = 0.05
+    /// A skip counts as fast below this many seconds on the card.
+    static let continuousPlacementFastSkipMaxSeconds: Double = 3
+    /// Fast skips count only in the learner's sessions 1 through this.
+    static let continuousPlacementFastSkipMaxSession: Int = 3
+    /// Most word taps per stimulus that count as evidence.
+    static let continuousPlacementWordTapsPerStimulus: Int = 3
+    /// Most graded answers per skill and stimulus that count as evidence.
+    static let continuousPlacementGradedPerStimulus: Int = 2
+    /// Weight multiplier on a repeat graded answer for the same skill and stimulus.
+    static let continuousPlacementRepeatGradedFactor: Double = 0.7
+    /// Seconds after presentation within which an outcome is still accepted.
+    static let continuousPlacementRecordWindowSeconds: Double = 1_800
+
+    // Probe pacing and choice (`ContinuousPlacementPace`, `ContinuousPlacementStore.nextProbe`).
+    /// Cards since the last probe before another may appear while the starting point is calibrating.
+    static let continuousPlacementProbeSpacingCalibrating: Int = 4
+    /// Cards since the last probe before another may appear once the starting point is committed.
+    static let continuousPlacementProbeSpacingCommitted: Int = 12
+    /// Highest share of learning slots that may be probes while calibrating.
+    static let continuousPlacementProbeShareCalibrating: Double = 0.5
+    /// Highest share of learning slots that may be probes once committed.
+    static let continuousPlacementProbeShareCommitted: Double = 0.2
+    /// Lowest share of cards that must stay media cards when a probe is added.
+    static let continuousPlacementMinMediaShare: Double = 0.7
+    /// Once committed, a skill is probed only while its standard error exceeds this.
+    static let continuousPlacementProbeMinStandardError: Double = 0.65
+    /// Predicted success range a probe must fall in (neither a giveaway nor a wall).
+    static let continuousPlacementProbeSuccessRange: ClosedRange<Double> = 0.65...0.85
+    /// Information-gain boost for grammar and vocabulary probes while calibrating (they set the starting floor).
+    static let continuousPlacementFloorSkillProbeBoost: Double = 1.25
+
+    // Retention anchors (`ContinuousPlacementRetention`).
+    /// Days after proof at which a retention check may be scheduled.
+    static let continuousPlacementRetentionDays: Set<Int> = [7, 30, 90]
+    /// Earliest a retention check is due, as a fraction of its scheduled delay.
+    static let continuousPlacementRetentionEarlyFactor: Double = 0.8
+    /// Latest a retention check is due, as a fraction of its scheduled delay.
+    static let continuousPlacementRetentionLateFactor: Double = 1.2
+}
+
+// MARK: - Script teaching (non-Latin reading and writing course; ScriptTeachingEngine, ScriptTeachingAudioPlayer)
+nonisolated extension Tuning {
+    /// Independent recognitions (distinct letter/confusable items) a unit needs before its production items and the next group open.
+    static let scriptTeachingUnitRecognitionsToUnlock: Int = 2
+    /// Words in one timed reading check.
+    static let scriptTeachingGateWordCount: Int = 10
+    /// Words read correctly in time for a reading check to pass.
+    static let scriptTeachingGateMinCorrect: Int = 9
+    /// Different days with a passed unaided reading check that complete the timed-reading milestone.
+    static let scriptTeachingGatePassDays: Int = 2
+    /// Most optional trace/build exercises Learn lists beside the next practice item.
+    static let scriptTeachingOptionalPracticeMax: Int = 2
+    /// Longest a script cue may take to play before it counts as failed, in seconds.
+    static let scriptTeachingCueTimeoutSeconds: Int = 15
+    /// Seconds before a cue's end at which playback counts as heard (capped at a quarter of the cue).
+    static let scriptTeachingCueEndToleranceSeconds: Double = 0.03
+    /// Milliseconds between two playback-position checks while a script cue plays.
+    static let scriptTeachingCuePollMilliseconds: Int = 60
+}
+
+// MARK: - Native kit (session F3: the feed's post chrome, menus and profiles; Views/FeedPostChrome.swift)
+nonisolated extension Tuning {
+    /// Most "Show again later" requests kept per learner and target; the oldest go first.
+    static let feedShowAgainMaxPending: Int = 50
+    /// Lines a post's caption may take under its picture before it is cut.
+    static let feedPostCaptionMaxLines: Int = 3
+    /// Caption lengths (characters) up to which a post's caption is set large, then medium; longer ones are small.
+    static let feedPostCaptionLargeMaxCharacters: Int = 34
+    static let feedPostCaptionMediumMaxCharacters: Int = 64
+    /// Whether the English line shows under a video's caption before the learner has chosen. Each line
+    /// is one translation request (cached on the device and in the shared cache), so it starts off.
+    static let feedCaptionTranslationDefaultOn: Bool = false
+    /// Lines a wide post lists under its caption as "next lines".
+    static let feedCaptionNextLines: Int = 2
+    /// Words a "words to catch" post offers from the line on screen.
+    static let feedCaptionWordChips: Int = 3
+}
+
+// MARK: - Store readiness (guest feed fallback; PoolFeedService, GuestFeedFallback)
+nonisolated extension Tuning {
+    /// Extra asks a guest's feed request makes after a passing pool failure (timeout, network, 5xx) before the bundled starter set answers.
+    static let feedPoolGuestRetries: Int = 1
+    /// Seconds the pool rests after failing a guest; shorter than `feedPoolRetryAfterSeconds` because a guest has no direct path.
+    static let feedPoolGuestRetryAfterSeconds: Double = 30
+}
+
+// MARK: - Engine accuracy, phase B (session F2: level, placement, mastery, review, taste; docs/engine-accuracy-audit.md). Edit only inside this block.
+nonisolated extension Tuning {
+    // MARK: Ability from one answer (audit C4–C5; Services/AbilityEstimate.swift)
+    /// The success rate that MEANS "at this band": what a learner at the centre of a
+    /// band is expected to score on that band's items. It sits just above the midpoint
+    /// between a learner who holds the band (about 85 % on four-option items) and one a
+    /// band below it (about 40 %), where one answer separates the two best; at 0.75 a
+    /// learner who held their band at 75–80 % drifted down a band.
+    static let abilityTargetSuccess: Double = 0.65
+    /// The lowest rate expected of anyone (four-option guessing).
+    static let abilityGuessFloor: Double = 0.25
+    /// The span above the guess floor: slips keep even a far stronger learner under 95 %.
+    static let abilitySuccessSpan: Double = 0.70
+    /// How sharply the expected rate changes with θ (per θ unit; a band is 0.8 wide).
+    static let abilityDiscrimination: Double = 2.2
+    /// The most one spaced answer can move θ.
+    static let abilityStep: Double = 0.08
+    /// An answer asked cold (a check-in, a probe) is the cleanest read of the level; a
+    /// right answer moments after the lesson taught the item, or repeated in the same
+    /// sitting, is mostly the lesson's doing.
+    static let abilityColdWeight: Double = 2
+    static let abilityJustTaughtWeight: Double = 0.5
+    static let abilitySameSittingWeight: Double = 0.25
+
+    // MARK: The level belief (audit C4–C5, second pass; Services/LevelBelief.swift)
+    /// The prior over levels when a belief begins: on the level read, one band away,
+    /// two bands away, and further (normalised). A placement is one noisy read: about
+    /// a quarter of A2 learners are placed a band off, hence the open neighbours.
+    static let levelBeliefPriorAtLevel: Double = 0.45
+    static let levelBeliefPriorNextBand: Double = 0.30
+    static let levelBeliefPriorTwoBands: Double = 0.10
+    static let levelBeliefPriorFar: Double = 0.05
+    /// The belief the read level needs before it moves: P(level ≥ b) to move up to b,
+    /// P(level ≤ b) to move down to b.
+    static let levelBeliefSwitch: Double = 0.8
+    /// Skills whose answers must agree before the read level moves.
+    static let levelBeliefMinFacts: Int = 2
+    /// Days a cold miss stays a skill's fact whatever is answered on it next.
+    static let levelBeliefMissHoldDays: Double = 7
+    /// A fact's weight after each day (half after about 46 days).
+    static let levelBeliefForgetPerDay: Double = 0.985
+    /// A fact older than this is dropped (its weight is under 7 %).
+    static let levelBeliefFactDays: Double = 180
+    /// Skills remembered at most.
+    static let levelBeliefMaxFacts: Int = 120
+    /// The highest guess rate an answer is read with (a true/false item).
+    static let levelBeliefMaxGuess: Double = 0.5
+    /// How far inside its band's edges held ability stops (rounding at an edge must not flip the level).
+    static let levelBeliefEdgeMargin: Double = 1e-6
+
+    // MARK: Placement (audit C1–C3; Services/AssessmentService.swift)
+    /// P(knows) an item at or below the learner's level, one band above, and further up:
+    /// the answer model `PlacementEngine.levelBelief` scores a placement with.
+    static let placementKnownRate: Double = 0.85
+    static let placementNextBandRate: Double = 0.20
+    static let placementFarBandRate: Double = 0.05
+    /// P(level ≥ b) the answers must give before the learner is PLACED at band b.
+    static let placementLevelConfidence: Double = 0.6
+    /// The same for one category's cleared band (seeding, true beginner).
+    static let placementCategoryConfidence: Double = 0.6
+    /// The share of belief one level must hold before the test stops early.
+    static let placementStopConfidence: Double = 0.9
+
+    // MARK: Mastery evidence (audit B2, B3, B9; Models/Concept.swift)
+    /// Answered observation weight a concept needs before it can EARN mastery under the
+    /// rule (`Concept.meetsEarnLine`). The engine's own belief still needs only
+    /// `minObservations`. At 4, an unbroken run of six answers inside a concept's first
+    /// two sittings met the earn line, and a learner who truly knew half the concept was
+    /// certified in 5 % of simulated runs (golden ≤ 2 %; `EvalMasteryTests`). At 8, with
+    /// the guess correction, a 6,000-run simulation of that eval gives 1.3 % false
+    /// certification at ability 0.5 and 93 % proven within a week at 0.95; at 10 the
+    /// first falls to 0.5 % but the second to 90 %, on the golden's edge.
+    static let masteryEarnMinObservations: Double = 8
+    /// The guess rate assumed for an answer picked among options when the caller does
+    /// not pass the real one (four options).
+    static let masteryRecognitionGuessRate: Double = 0.25
+    /// The most a guess rate may be (true/false).
+    static let masteryMaxGuessRate: Double = 0.5
+    /// Graded answers a held mastery may spend below the engine's belief line
+    /// (`masteryThreshold`) before it slips.
+    static let masteryHoldPatienceAnswers: Int = 10
+    /// Proof on "another day" must be at least this long after the last proof of an
+    /// earlier day (12 hours: a night apart, not two sides of midnight).
+    static let masteryProofMinSpacing: TimeInterval = 12 * 3_600
+
+    /// The guess rate of one answer in `format` shown with `options` choices; nil for
+    /// formats that are produced, not picked.
+    static func masteryGuessRate(format: AnswerFormat, options: Int) -> Double? {
+        switch format {
+        case .trueFalse: return 0.5
+        case .multipleChoice, .probe: return 1 / Double(max(2, options))
+        case .match: return 1 / Double(max(2, matchGuessChoices))
+        case .fillBlank, .translation, .arrange, .speaking, .converse: return nil
+        }
+    }
+    /// The choices a match row is picked among, on average (the forced last pairing books nothing).
+    static let matchGuessChoices: Int = 3
+    /// The spacing credit (`FSRS.spacingCredit`) the answer that completes a gap's
+    /// mastery streak must have: the badge is not earned inside one sitting (audit B11).
+    static let gapMasterySpacingCredit: Double = 0.5
+
+    /// The guess rate of one answer: the caller's, or read off the evidence it shows.
+    static func masteryGuessRate(_ stated: Double?, evidence: Set<MasteryEvidenceKind>) -> Double {
+        let rate = stated ?? (evidence == [.recognition] ? masteryRecognitionGuessRate : 0)
+        guard rate.isFinite else { return 0 }
+        return min(masteryMaxGuessRate, max(0, rate))
+    }
+
+    // MARK: Review scheduling (audit B1; Models/FSRS.swift)
+    /// How much later than a miss a fully spaced success is scheduled at the least.
+    static let fsrsSuccessOverMissMargin: Double = 0.25
+
+    // MARK: Taste (audit A1, A3, A6; Models/FeedTaste.swift)
+    /// Pseudo-impressions at delta 0 that the learner's usual delta per kind is shrunk by.
+    static let tasteKindMeanShrink: Double = 3
+    /// The watched (or read) fraction whose RAW topic delta is 0. The learner's own
+    /// usual dwell is taken off at read time, so this only sets what a first card says:
+    /// design §7.1 reads a 30–80 % watch as a small plus, never a minus.
+    static let tasteTopicNeutralFraction: Double = 0.3
+    /// What a fast skip's topic delta (`feedTasteSkipDelta`, × the above-window factor) is
+    /// multiplied by when it is written to the topic nodes.
+    static let tasteSkipTopicScale: Double = 2.5
+    /// A card left below this watched fraction is one bandit failure for its domain.
+    static let tasteBanditLeftEarlyFraction: Double = 0.15
+    /// Different sub-topics of one domain turned down (inside `tasteNearBlockedDays`)
+    /// before the whole domain is muted.
+    static let tasteDomainMuteNodes: Int = 3
+
+    // MARK: Attention (audit A2; Models/FeedItem.swift)
+    /// Seconds of watching that count as full attention to a card, however long its window.
+    static let tasteAttentionFullSeconds: Double = 30
+
+    // MARK: Exploration targets (audit A5; Services/TasteSnapshot.swift)
+    /// A domain whose long-term affinity is above this is liked already: not an exploration target.
+    static let tasteExploreLikedAbove: Double = 0.15
+    /// A domain whose long-term affinity is below this has been turned down: not one either.
+    static let tasteExploreDislikedBelow: Double = -0.05
+
+    // MARK: Show again later (the post leads a later tail; Services/FeedModel.swift)
+    /// Hours a "Show again later" request waits before the post may lead a tail of the feed again.
+    static let feedShowAgainAfterHours: Double = 6
 }

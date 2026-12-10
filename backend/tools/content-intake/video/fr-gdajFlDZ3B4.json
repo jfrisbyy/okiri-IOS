@@ -1,0 +1,77 @@
+{
+  "candidate": "fr/youtube/gdajFlDZ3B4",
+  "stage": "public_reference_only",
+  "titleFromIndex": "Du blé au pain",
+  "format": "video",
+  "series": "C'est pas sorcier",
+  "watch": "https://www.youtube.com/watch?v=gdajFlDZ3B4",
+  "inspection": {
+    "locator": "https://www.youtube.com/watch?v=gdajFlDZ3B4&t=30s",
+    "suggestedStartMs": 30000,
+    "suggestedEndMs": 45000,
+    "status": "editor viewing interval only; content and alignment unobserved",
+    "durationMinutesFromIndex": 26,
+    "exactDurationMs": null
+  },
+  "discoveryEvidence": [
+    {
+      "source": "https://github.com/jfrisbyy/okiri-IOS/blob/0d19055578be35a8f4bad5be8c12d103cec221ca/backend/seed/content_seeds/channels.json#L96-L106",
+      "scope": "French channel seed @Cestpassorcierofficiel. The channel-level discovery and level hints do not establish the speaker, learner band or audience for this episode."
+    },
+    {
+      "source": "https://github.com/w3cdotorg/c-est-pas-sorcier-tube/blob/716d404a3154af80205e606f8c4ea121dfa5b526/episodes.json#L1119-L1126",
+      "scope": "Public third-party episode index, exact ID, title and rounded minutes. Its README attributes discovery to the official channel. Its age labels have no authority in Okiri.",
+      "gitBlob": "a81c6ec52cf64f0905e25cb672108b2b2f323bc8",
+      "fileSha256": "3d9b495fd8b5aa458ded4c190ac6577d6c6d3d4f9338dfd76503fac836877943"
+    },
+    {
+      "source": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=gdajFlDZ3B4&format=json",
+      "scope": "Official metadata endpoint. Both the watch page and oEmbed request encountered HTTP CONNECT 403 at the runner proxy on 2026-12-09. Upstream availability remains unknown."
+    }
+  ],
+  "creditAndTerms": {
+    "channelAsListed": "C'est pas sorcier",
+    "verifiedUploader": null,
+    "creator": null,
+    "narrator": null,
+    "translator": null,
+    "perAssetLicence": null,
+    "captionSourceAndLicence": null,
+    "storefronts": null,
+    "madeForKids": null,
+    "audioLanguageConfirmed": false
+  },
+  "media": {
+    "evidence": {
+      "itemId": "fr-youtube-gdajfldz3b4",
+      "targetLanguage": "fr",
+      "source": {
+        "kind": "video",
+        "id": "youtube-gdajfldz3b4",
+        "canonicalUrl": "https://www.youtube.com/watch?v=gdajFlDZ3B4"
+      },
+      "asset": {
+        "provider": "youtube",
+        "providerId": "gdajFlDZ3B4",
+        "canonicalUrl": "https://www.youtube.com/watch?v=gdajFlDZ3B4"
+      },
+      "review": { "status": "pending", "evidence": "" },
+      "rights": {
+        "status": "uncleared",
+        "uses": [],
+        "audiences": [],
+        "audienceGrants": {}
+      },
+      "playback": { "status": "unverified" }
+    },
+    "cues": []
+  },
+  "firstOutstandingInput": {
+    "embed": "Official video identity and live per-video availability including embeddable, actual audio language, madeForKids and region columns; no Personal review decision.",
+    "caption_overlay": "A caption track with per-use permission and reviewed French timing against the exact edition.",
+    "annotation": "An annotation grant for Personal and a reviewed span/sense and examples on that cue.",
+    "return": "A separately permitted return to a revision-bound asset digest, reviewed window and cue."
+  },
+  "reviewAction": "Open the official watch page at 00:30. Verify the episode and uploader against the seed and credits. Inspect 00:30–00:45 for intelligible French and beginner suitability. Record the actual useful boundaries or reject the interval. Before any proposed Personal use, obtain the per-video audience/region metadata and evidence for each requested right. If the made-for-kids flag is true, exclude it from the Personal video pool.",
+  "importDisposition": "Incomplete. The source index digest identifies metadata only. Exact media revision, asset bytes, editorial decision and use grants are absent. No pack dry-run."
+}

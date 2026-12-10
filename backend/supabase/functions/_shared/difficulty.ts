@@ -51,6 +51,18 @@ export function letterCount(token: string): number {
   return token.match(LETTER)?.length ?? 0;
 }
 
+const APOSTROPHE = /['\u2019\u02BC]/u;
+
+/**
+ * Letters of a token's longest apostrophe-separated piece: the length the long-word proxy
+ * judges. An elided clitic glued on by an apostrophe is not part of the word's length, or a
+ * common eight-letter noun after an elided article counted as a nine-letter "rare" word
+ * (audit, 9 December 2026: about 5% of the long-word share on stored captions).
+ */
+export function wordLetters(token: string): number {
+  return Math.max(0, ...token.split(APOSTROPHE).map(letterCount));
+}
+
 /**
  * Mean words per sentence over the lines, or null when the text carries too
  * little sentence punctuation to split (auto-generated captions).
@@ -73,14 +85,48 @@ export function meanSentenceWords(lines: string[]): number | null {
   return sentences.reduce((a, b) => a + b, 0) / sentences.length;
 }
 
-/** Words per second over the span the lines cover (first start to last end), or null for an empty span. */
-export function speechRate(segments: TranscriptSegment[], words: number): number | null {
+/** Seconds the lines themselves cover: the union of their intervals (overlapping lines count once). */
+export function speakingSeconds(segments: TranscriptSegment[]): number {
+  const spans = segments
+    .map((s) => [s.start, s.start + Math.max(0, s.duration)] as const)
+    .filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b) && b > a)
+    .sort((x, y) => x[0] - y[0]);
+  let total = 0;
+  let curStart = Number.NaN;
+  let curEnd = Number.NaN;
+  for (const [a, b] of spans) {
+    if (Number.isNaN(curEnd) || a > curEnd) {
+      if (!Number.isNaN(curEnd)) total += curEnd - curStart;
+      curStart = a;
+      curEnd = b;
+    } else {
+      curEnd = Math.max(curEnd, b);
+    }
+  }
+  if (!Number.isNaN(curEnd)) total += curEnd - curStart;
+  return total;
+}
+
+/**
+ * Words per second over the span the lines cover (first start to last end), or null for an
+ * empty span. When the lines cover less than `sparseSpeechShare` of that span (long silences,
+ * music, a whole-video fallback over a cooking video), the rate is taken over the time the
+ * lines cover instead: silence between lines does not make the speech itself slower, and the
+ * span rate rated such videos A1 at under half a word a second (audit, 9 December 2026).
+ */
+export function speechRate(
+  segments: TranscriptSegment[],
+  words: number,
+  sparseSpeechShare: number = CONFIG.difficulty.sparseSpeechShare,
+): number | null {
   if (segments.length === 0) return null;
   const start = Math.min(...segments.map((s) => s.start));
   const end = Math.max(...segments.map((s) => s.start + Math.max(0, s.duration)));
   const span = end - start;
   if (!(span > 0)) return null;
-  return words / span;
+  const speaking = speakingSeconds(segments);
+  const seconds = speaking > 0 && speaking < span * sparseSpeechShare ? speaking : span;
+  return words / seconds;
 }
 
 /** Linear 0…1 position of `value` inside [low, high], clamped. */
@@ -125,7 +171,7 @@ export function estimateDifficulty(
   };
   if (words < cfg.minWords) return empty;
 
-  const rate = speechRate(lines, words);
+  const rate = speechRate(lines, words, cfg.sparseSpeechShare);
   const sentenceWords = meanSentenceWords(lines.map((l) => l.text));
 
   let rareShare: number;
@@ -145,7 +191,7 @@ export function estimateDifficulty(
     rarityProxy = "frequency_list";
     rarityNorm = normalise(rareShare, cfg.rareShareRange);
   } else {
-    const long = allTokens.filter((t) => letterCount(t) >= cfg.longWordLetters).length;
+    const long = allTokens.filter((t) => wordLetters(t) >= cfg.longWordLetters).length;
     rareShare = long / words;
     rarityProxy = "long_words";
     rarityNorm = normalise(rareShare, cfg.longShareRange);

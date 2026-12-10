@@ -1,0 +1,162 @@
+{
+ "case": "pack-b1-023",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "cb0ee9fc-28b1-46c6-806c-9eac949b5c81",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "vie",
+   "sûr",
+   "arrêter",
+   "personne",
+   "accord"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Life, People and Agreeing",
+  "intro": null,
+  "entries": [
+   {
+    "form": "vie",
+    "meaning": "life",
+    "example": "La vie est belle.",
+    "exampleMeaning": "Life is beautiful."
+   },
+   {
+    "form": "sûr",
+    "meaning": "sure, certain",
+    "example": "Je suis sûr.",
+    "exampleMeaning": "I am sure."
+   },
+   {
+    "form": "arrêter",
+    "meaning": "to stop",
+    "example": "Tu peux arrêter la musique ?",
+    "exampleMeaning": "Can you stop the music?"
+   },
+   {
+    "form": "personne",
+    "meaning": "person",
+    "example": "Il y a une personne ici.",
+    "exampleMeaning": "There is one person here."
+   },
+   {
+    "form": "accord",
+    "meaning": "agreement (d'accord = okay, I agree)",
+    "example": "Je suis d'accord.",
+    "exampleMeaning": "I agree."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"life\"?",
+    "statement": null,
+    "options": [
+     "accord",
+     "personne",
+     "vie",
+     "sûr"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "vie",
+    "meaning": "life",
+    "hint": null,
+    "explanation": "\"Vie\" means life, as in \"La vie est belle.\"",
+    "conceptId": null,
+    "targets": [
+     "vie"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Je suis d'accord » means \"I agree\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "accord",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"D'accord\" is the everyday way to say you agree or that something is okay.",
+    "conceptId": null,
+    "targets": [
+     "accord"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Tu es _____ ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "sûr",
+    "accepted": [
+     "sûre"
+    ],
+    "closeEnough": [],
+    "form": "sûr",
+    "meaning": "sure, certain",
+    "hint": "Are you sure?",
+    "explanation": "\"Sûr\" means sure; it takes an extra e (\"sûre\") when you are speaking to a woman.",
+    "conceptId": null,
+    "targets": [
+     "sûr"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:116.117.118.119.120"
+ }
+}

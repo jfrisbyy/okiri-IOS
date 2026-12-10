@@ -1,0 +1,863 @@
+skill	authored_example_surface	example_ids	machine_flag	disposition	reason
+de-vs-het	is	de-vs-het.1,de-vs-het.teaching.examples.1,de-vs-het.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+de-vs-het	fiets	de-vs-het.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): fiets -> auto (item de-vs-het.7); auto NOUN, still a de-word, same blank De
+indefinite-article-een	is	indefinite-article-een.3,indefinite-article-een.8,indefinite-article-een.teaching.contrast.1	mixed	B	is = zijn (AUX), rank withheld
+indefinite-article-een	staan	indefinite-article-een.4	mixed	B	staan (VERB), rank withheld [I]: er staan stoelen
+indefinite-article-een	kaart	indefinite-article-een.7,indefinite-article-een.p2	mixed	B	kaart (NOUN, ticket), rank withheld [I]
+indefinite-article-een	bram	indefinite-article-een.8	above	N	personal name
+indefinite-article-een	bakker	indefinite-article-een.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): bakker -> advocaat (item indefinite-article-een.8, blank updated); advocaat NOUN, still a bare profession label
+personal-pronouns-full-and-reduced	utrecht	personal-pronouns-full-and-reduced.4	above	N	place name
+personal-pronouns-full-and-reduced	beurt	personal-pronouns-full-and-reduced.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): beurt (rank withheld) -> sentence now "U bent laat, mevrouw." (laat ADJ), blank U unchanged
+personal-pronouns-full-and-reduced	is	personal-pronouns-full-and-reduced.10,personal-pronouns-full-and-reduced.6	mixed	B	is = zijn (AUX), rank withheld
+personal-pronouns-full-and-reduced	koken	personal-pronouns-full-and-reduced.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): koken -> wachten in probe p2 (wachten VERB); wij/zij contrast kept
+present-tense-endings	delft	present-tense-endings.4	above	N	place name
+present-tense-endings	kook	present-tense-endings.5	unmatched	T	blank of item 5: the ik = bare stem form is what the skill practises (lemma koken rank withheld) [I]
+present-tense-endings	soep	present-tense-endings.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): soep -> koffie (koffie NOUN), blank maken unchanged
+present-tense-endings	fietst	present-tense-endings.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): fietst -> belt (bellen VERB), item 9 blank updated, -t ending still tested
+present-tense-endings	bas	present-tense-endings.p3	above	N	personal name
+present-tense-endings	klok	present-tense-endings.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): klok -> foto (foto NOUN) in probe p3, blank kijkt unchanged
+verb-stem-spelling	pen	verb-stem-spelling.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): pen -> boek (boek NOUN), blank geef unchanged
+verb-stem-spelling	slaap	verb-stem-spelling.9	mixed	B	stem of slapen (VERB), rank withheld [I]
+verb-stem-spelling	beter	verb-stem-spelling.9	mixed	B	comparative of goed (ADJ), rank withheld [I]
+zijn-and-hebben	achttien	zijn-and-hebben.1,zijn-and-hebben.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): achttien -> tien (NUM), blank ben unchanged
+zijn-and-hebben	fiets	zijn-and-hebben.2,zijn-and-hebben.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): fiets -> hond (hond NOUN), blank hebt unchanged
+zijn-and-hebben	boeken	zijn-and-hebben.4,zijn-and-hebben.p1	mixed	B	plural of boek (NOUN), rank withheld
+zijn-and-hebben	onze	zijn-and-hebben.5	mixed	B	onze = inflected possessive of ons (PRON), rank withheld [I]
+zijn-and-hebben	mia	zijn-and-hebben.6,zijn-and-hebben.p2	above	N	personal name
+zijn-and-hebben	is	zijn-and-hebben.8	mixed	B	is = zijn (AUX), rank withheld
+zijn-and-hebben	belgië	zijn-and-hebben.8	above	N	country name
+zijn-and-hebben	leraar	zijn-and-hebben.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): leraar -> dokter (dokter NOUN), blank jij unchanged
+verb-second	noor	verb-second.1,verb-second.teaching.examples.1,verb-second.teaching.examples.2	above	N	personal name
+verb-second	maandag	verb-second.3,verb-second.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Op maandag begint de les vroeg -> Om negen uur begint de les (negen NUM), blank begint unchanged, contrast note updated
+verb-second	soep	verb-second.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Vandaag eten we soep -> Vandaag eten we thuis (thuis ADV), blank eten unchanged
+verb-second	sluit	verb-second.7,verb-second.p2	unmatched	B	sluit = form of sluiten (VERB), rank withheld [I]; lexicon lacks this form
+verb-second	tuin	verb-second.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): tuin -> kamer (kamer NOUN), blank speelt unchanged
+verb-second	fietsen	verb-second.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): fietsen -> lopen (lopen VERB), blank updated; verb-second position still tested
+verb-second	onze	verb-second.10	mixed	B	onze = inflected possessive of ons (PRON), rank withheld [I]
+questions-and-question-words	is	questions-and-question-words.1,questions-and-question-words.4,questions-and-question-words.teaching.examples.1	mixed	B	is = zijn (AUX), rank withheld
+questions-and-question-words	station	questions-and-question-words.4,questions-and-question-words.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): station -> huis (huis NOUN) in item 4 and probe p1; blank Waar unchanged
+questions-and-question-words	kost	questions-and-question-words.5	mixed	B	kost = kosten (VERB), rank withheld [I]: hoeveel kost de tas
+questions-and-question-words	heet	questions-and-question-words.6	mixed	B	heet = heten (VERB), rank withheld [I]: hoe heet je
+niet-vs-geen	pen	niet-vs-geen.1,niet-vs-geen.teaching.examples.1,niet-vs-geen.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): pen -> jas (jas NOUN) in items 1-2, teaching examples; de-word kept, blanks unchanged
+niet-vs-geen	is	niet-vs-geen.2,niet-vs-geen.5,niet-vs-geen.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+niet-vs-geen	melk	niet-vs-geen.3,niet-vs-geen.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): melk -> thee (thee NOUN); blank geen unchanged
+niet-vs-geen	meer	niet-vs-geen.7	mixed	B	meer = comparative/adverb of veel (ADV), rank withheld [I]: geen geld meer
+plurals-en-and-s	staan	plurals-en-and-s.1,plurals-en-and-s.teaching.contrast.1,plurals-en-and-s.teaching.examples.1	mixed	B	staan (VERB), rank withheld [I]: er staan ramen open
+plurals-en-and-s	ramen	plurals-en-and-s.1,plurals-en-and-s.teaching.examples.1	mixed	B	plural of raam (NOUN), rank withheld [I]
+plurals-en-and-s	auto's	plurals-en-and-s.3,plurals-en-and-s.p1,plurals-en-and-s.teaching.contrast.1	unmatched	B	plural of auto (NOUN), rank withheld [I]; unmatched only because of the apostrophe plural
+plurals-en-and-s	boeken	plurals-en-and-s.4	mixed	B	plural of boek (NOUN), rank withheld [I]
+plurals-en-and-s	zussen	plurals-en-and-s.8,plurals-en-and-s.p2	unmatched	B	plural of zus (NOUN), rank withheld [I]
+plurals-en-and-s	appels	plurals-en-and-s.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): appels -> kamers (kamer NOUN, plural in -s kept), item 10 blank updated
+plurals-en-and-s	groen	plurals-en-and-s.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): groen -> blauw (ADJ) in the same sentence
+plurals-en-and-s	onze	plurals-en-and-s.p3	mixed	B	onze = inflected possessive of ons (PRON), rank withheld [I]
+plurals-en-and-s	buren	plurals-en-and-s.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): buren -> vrienden (vriend NOUN) in probe p3, distractors rewritten (vriends, vriendens, vriendden)
+diminutive-je	huisje	diminutive-je.1,diminutive-je.teaching.examples.1	unmatched	T	blank of item 1: the diminutive form is what the skill teaches; base huis NOUN [I]
+diminutive-je	is	diminutive-je.2,diminutive-je.5,diminutive-je.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+diminutive-je	koninkje	diminutive-je.6	unmatched	T	blank of item 6: diminutive of koning (NOUN) with the ng -> nk change, the skill's topic [I]
+diminutive-je	tekening	diminutive-je.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): sentence rewritten: Het koninkje op de foto lacht (foto NOUN, lachen VERB); blank koninkje unchanged
+diminutive-je	kroon	diminutive-je.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): removed with the same rewrite (de foto lacht)
+diminutive-je	minuutje	diminutive-je.7,diminutive-je.p2	unmatched	T	blank of item 7: diminutive of minuut (NOUN), skill topic [I]
+diminutive-je	stoeltje	diminutive-je.8	unmatched	T	blank of item 8: diminutive of stoel (NOUN), skill topic [I]
+diminutive-je	belletje	diminutive-je.p3	unmatched	T	probe p3: diminutive of bel (NOUN), the form tested with het [I]
+possessives-and-reduced-forms	is	possessives-and-reduced-forms.1,possessives-and-reduced-forms.teaching.examples.1,possessives-and-reduced-forms.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+possessives-and-reduced-forms	onze	possessives-and-reduced-forms.2,possessives-and-reduced-forms.teaching.contrast.1,possessives-and-reduced-forms.teaching.examples.2	mixed	B	onze = the de-word/plural form of the possessive ons (PRON), rank withheld; the skill itself teaches ons vs onze [I]
+possessives-and-reduced-forms	bril	possessives-and-reduced-forms.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): bril -> telefoon (telefoon NOUN), blank zijn unchanged
+possessives-and-reduced-forms	sara	possessives-and-reduced-forms.7	unmatched	N	personal name
+possessives-and-reduced-forms	pakt	possessives-and-reduced-forms.7	unmatched	B	pakt = pakken (VERB), rank withheld [I]
+possessives-and-reduced-forms	buren	possessives-and-reduced-forms.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De buren wassen hun auto -> De vrienden nemen hun auto (vriend NOUN, nemen VERB); blank hun unchanged
+possessives-and-reduced-forms	wassen	possessives-and-reduced-forms.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): replaced by nemen in the same rewrite
+possessives-and-reduced-forms	pen	possessives-and-reduced-forms.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): pen -> boek (boek NOUN), blank mijn unchanged
+possessives-and-reduced-forms	fiets	possessives-and-reduced-forms.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): fiets -> stoel (stoel NOUN), blank je unchanged
+possessives-and-reduced-forms	kijk	possessives-and-reduced-forms.p2	mixed	B	imperative of kijken (VERB), rank withheld [I]
+separable-verbs	sta	separable-verbs.1,separable-verbs.teaching.examples.1	mixed	B	sta = ik-form of staan (VERB), rank withheld; opstaan [I]
+separable-verbs	lamp	separable-verbs.2,separable-verbs.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): lamp -> licht (We doen het licht aan; licht NOUN), blank aan unchanged
+separable-verbs	anna	separable-verbs.3,separable-verbs.p1,separable-verbs.teaching.contrast.1	above	N	personal name
+separable-verbs	schoenen	separable-verbs.4	mixed	B	plural of schoen (NOUN), rank withheld [I]
+separable-verbs	uit	separable-verbs.4,separable-verbs.p3	mixed	B	uit (ADP/particle), rank withheld; the particle uit is the answer pattern of the item [I]
+separable-verbs	ruimen	separable-verbs.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): We ruimen de keuken op -> We schrijven het adres op (schrijven VERB, adres NOUN); blank op unchanged
+separable-verbs	keuken	separable-verbs.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): removed with the same rewrite
+separable-verbs	stappen	separable-verbs.10	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De kinderen stappen in -> De kinderen komen binnen (komen VERB; separable binnenkomen), blank in -> binnen
+separable-verbs	radio	separable-verbs.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): radio -> tv (tv NOUN) in probe p3, blank uit unchanged
+modal-verbs-final-infinitive	kan	modal-verbs-final-infinitive.1,modal-verbs-final-infinitive.teaching.examples.1	mixed	B	kan = kunnen (AUX), rank withheld [I]
+modal-verbs-final-infinitive	zwemmen	modal-verbs-final-infinitive.1,modal-verbs-final-infinitive.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Ik kan goed zwemmen -> Ik kan goed lopen (lopen VERB), blank updated; final infinitive still tested
+modal-verbs-final-infinitive	kun	modal-verbs-final-infinitive.5	mixed	B	kun = kunnen (AUX), rank withheld [I]
+modal-verbs-final-infinitive	fietsen	modal-verbs-final-infinitive.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De kinderen kunnen fietsen -> De kinderen kunnen goed schrijven (schrijven VERB), blank updated
+modal-verbs-final-infinitive	bas	modal-verbs-final-infinitive.p3	above	N	personal name
+gaan-future	koken	gaan-future.1,gaan-future.p1,gaan-future.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): koken -> lezen (lezen VERB) in item 1 and probe p1 (options rewritten: lees, leest, gelezen)
+gaan-future	verhuizen	gaan-future.2,gaan-future.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): verhuizen -> bellen (bellen VERB), blank updated
+gaan-future	kaart	gaan-future.8,gaan-future.p2	mixed	B	kaart (NOUN), rank withheld [I]
+gaan-future	mila	gaan-future.p3	unmatched	N	personal name
+graag-and-houden-van	koken	graag-and-houden-van.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Hij vindt koken leuk -> Hij vindt werken leuk (werken VERB); blank leuk unchanged
+graag-and-houden-van	kaas	graag-and-houden-van.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): kaas -> koffie (koffie NOUN), blank updated
+graag-and-houden-van	liefst	graag-and-houden-van.9,graag-and-houden-van.p2	mixed	T	blank of item 9: het liefst, the superlative of graag, is what the skill contrasts with graag and liever [I]
+graag-and-houden-van	melk	graag-and-houden-van.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): melk -> thee (thee NOUN) in probe p3 text and options
+imperative	kijk	imperative.10	mixed	B	imperative of kijken (VERB), rank withheld [I]
+imperative	bord	imperative.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): bord -> foto (foto NOUN), blank Kijk unchanged
+basic-prepositions	is	basic-prepositions.2,basic-prepositions.8,basic-prepositions.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+basic-prepositions	maandag	basic-prepositions.2,basic-prepositions.p1,basic-prepositions.teaching.examples.2	above	T	weekday after op: the skill teaches "op with a weekday", so the weekday is part of the target pattern (all weekdays are above rank withheld) [I]
+basic-prepositions	station	basic-prepositions.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): station -> stad (stad NOUN): We lopen naar de stad; blank naar unchanged
+basic-prepositions	uit	basic-prepositions.5,basic-prepositions.p2	mixed	B	uit (ADP), rank withheld: komt uit Spanje
+basic-prepositions	spanje	basic-prepositions.5,basic-prepositions.p2	above	N	country name
+basic-prepositions	fietst	basic-prepositions.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Hij fietst met zijn zoon -> Hij loopt met zijn zoon (lopen VERB); blank met unchanged
+basic-prepositions	keuken	basic-prepositions.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): keuken -> kamer (kamer NOUN); blank in unchanged
+basic-prepositions	acht	basic-prepositions.p3	mixed	B	acht (NUM), rank withheld: half acht
+er-is-er-zijn	is	er-is-er-zijn.1,er-is-er-zijn.teaching.contrast.1,er-is-er-zijn.teaching.examples.1	mixed	B	is = zijn (AUX), rank withheld
+er-is-er-zijn	ramen	er-is-er-zijn.9	mixed	B	plural of raam (NOUN), rank withheld [I]
+er-is-er-zijn	broodjes	er-is-er-zijn.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): vier broodjes -> vier boeken (boek NOUN) in probe p3; blank zijn unchanged
+coordinating-conjunctions	noor	coordinating-conjunctions.1,coordinating-conjunctions.p1,coordinating-conjunctions.teaching.examples.1	above	N	personal name
+coordinating-conjunctions	kookt	coordinating-conjunctions.1,coordinating-conjunctions.p1,coordinating-conjunctions.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Noor kookt en Ben leest -> Noor werkt en Ben leest (werken VERB); blank en unchanged
+coordinating-conjunctions	leest	coordinating-conjunctions.1,coordinating-conjunctions.p1,coordinating-conjunctions.teaching.examples.1	mixed	B	leest = lezen (VERB), rank withheld [I]
+coordinating-conjunctions	is	coordinating-conjunctions.2,coordinating-conjunctions.6,coordinating-conjunctions.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+coordinating-conjunctions	melk	coordinating-conjunctions.3,coordinating-conjunctions.p2,coordinating-conjunctions.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): melk -> koffie (koffie NOUN) in item 3 and probe p2; blank of unchanged
+coordinating-conjunctions	danst	coordinating-conjunctions.5	unmatched	B	danst = dansen (VERB), rank withheld [I]
+perfect-tense-hebben-zijn	soep	perfect-tense-hebben-zijn.1,perfect-tense-hebben-zijn.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Ik heb soep gekookt -> Ik heb koffie gemaakt (koffie NOUN, maken VERB); blank heb unchanged
+perfect-tense-hebben-zijn	gekookt	perfect-tense-hebben-zijn.1,perfect-tense-hebben-zijn.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): replaced by gemaakt in the same rewrite
+perfect-tense-hebben-zijn	brussel	perfect-tense-hebben-zijn.2,perfect-tense-hebben-zijn.teaching.examples.2	above	N	city name
+perfect-tense-hebben-zijn	is	perfect-tense-hebben-zijn.6,perfect-tense-hebben-zijn.p2	mixed	B	is = zijn (AUX), rank withheld
+perfect-tense-hebben-zijn	aangekomen	perfect-tense-hebben-zijn.9	unmatched	T	blank of item 9: participle of the arrival verb aankomen (aan + komen, komen VERB) taking zijn is exactly what the skill teaches [I]
+perfect-tense-hebben-zijn	bas	perfect-tense-hebben-zijn.p3	above	N	personal name
+was-and-had	kleine	was-and-had.2,was-and-had.teaching.examples.2	mixed	B	inflected form of klein (ADJ), rank withheld [I]
+was-and-had	waren	was-and-had.3,was-and-had.5,was-and-had.teaching.contrast.1	mixed	B	waren = past plural of zijn (AUX), rank withheld; the skill teaches it
+was-and-had	buren	was-and-had.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): buren -> vrienden (vriend NOUN); blank hadden unchanged
+was-and-had	mila	was-and-had.p3	unmatched	N	personal name
+was-and-had	twaalf	was-and-had.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): twaalf -> tien (NUM) in probe p3; blank was unchanged
+compound-nouns	voordeur	compound-nouns.1,compound-nouns.teaching.examples.1	unmatched	T	blank: compound voor + deur (both in band), the compound is the skill topic [I]
+compound-nouns	is	compound-nouns.1,compound-nouns.teaching.contrast.1,compound-nouns.teaching.examples.1	mixed	B	is = zijn (AUX), rank withheld
+compound-nouns	groen	compound-nouns.1,compound-nouns.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): groen -> blauw (ADJ)
+compound-nouns	kinderboek	compound-nouns.2,compound-nouns.p1,compound-nouns.teaching.examples.2	unmatched	T	blank: compound kind + boek (both in band), skill topic [I]
+compound-nouns	fietssleutel	compound-nouns.3,compound-nouns.teaching.contrast.1	unmatched	T	blank: compound fiets + sleutel, skill topic (the compound structure with linking s is taught) [I]
+compound-nouns	schooltas	compound-nouns.4	unmatched	T	blank: compound school + tas (both in band), skill topic [I]
+compound-nouns	treinkaartje	compound-nouns.5	unmatched	T	blank: compound trein + kaartje (kaart … + diminutive), skill topic [I]
+compound-nouns	duur	compound-nouns.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): duur -> nieuw (ADJ)
+compound-nouns	keukentafel	compound-nouns.6,compound-nouns.p2	unmatched	T	blank: compound keuken + tafel, skill topic [I]
+compound-nouns	woordenboek	compound-nouns.7	unmatched	T	blank: compound woord + boek (linking en), skill topic [I]
+compound-nouns	tandarts	compound-nouns.8	unmatched	T	blank: compound tand + arts, skill topic [I]
+compound-nouns	appelsap	compound-nouns.9	unmatched	T	blank: compound appel + sap, skill topic [I]
+compound-nouns	slaapkamer	compound-nouns.10	unmatched	T	blank: compound slaap + kamer, skill topic [I]
+compound-nouns	huissleutel	compound-nouns.p3	unmatched	T	probe p3 target compound huis + sleutel (both in band), skill topic [I]
+everyday-vocab	pen	everyday-vocab.2,everyday-vocab.teaching.examples.2	above	T	vocabulary topic word and blank of item 2 (the skill teaches pen)
+everyday-vocab	delft	everyday-vocab.3,everyday-vocab.teaching.contrast.1	above	N	place name
+everyday-vocab	uit	everyday-vocab.4	mixed	B	uit (ADP/ADV), rank withheld: telefoon staat uit [I]
+everyday-vocab	is	everyday-vocab.7,everyday-vocab.p3	mixed	B	is = zijn (AUX), rank withheld
+everyday-vocab	paspoort	everyday-vocab.7	above	T	vocabulary topic word, blank of item 7
+everyday-vocab	leest	everyday-vocab.9	mixed	B	leest = lezen (VERB), rank withheld [I]
+everyday-vocab	bon	everyday-vocab.10,everyday-vocab.p2	above	T	vocabulary topic word, blank of item 10 and probe p2
+everyday-vocab	noor	everyday-vocab.p3	above	N	personal name
+numbers-time	acht	numbers-time.1,numbers-time.teaching.examples.1	mixed	B	acht (NUM), rank withheld: half acht
+numbers-time	kost	numbers-time.2,numbers-time.6,numbers-time.teaching.examples.2	mixed	B	kost = kosten (VERB), rank withheld [I]
+numbers-time	eenentwintig	numbers-time.2,numbers-time.p1,numbers-time.teaching.examples.2	unmatched	T	number word taught by the skill (units before tens), blank of item 2 [I]
+numbers-time	euro	numbers-time.2,numbers-time.6,numbers-time.teaching.examples.2	above	T	price word inside the blank "twee euro vijftig" / prices are part of the skill topic [I]
+numbers-time	is	numbers-time.3,numbers-time.teaching.contrast.1	mixed	B	is = zijn (AUX), rank withheld
+numbers-time	kwart	numbers-time.3,numbers-time.4,numbers-time.teaching.contrast.1	above	T	clock-time word, part of the blank "kwart over drie" (skill topic)
+numbers-time	twaalf	numbers-time.5	above	T	number word, blank of item 5 (skill topic)
+numbers-time	brood	numbers-time.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Het brood kost twee euro vijftig -> De koffie kost twee euro vijftig (koffie NOUN); blank unchanged
+numbers-time	vijftig	numbers-time.6	above	T	number word inside the blank "twee euro vijftig" (skill topic)
+numbers-time	eindigt	numbers-time.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Het nummer eindigt op nul zes -> Het nummer begint met nul zes (beginnen VERB); blank nul zes unchanged
+numbers-time	nul	numbers-time.8	above	T	number word inside the blank "nul zes" (skill topic)
+numbers-time	staan	numbers-time.9	mixed	B	staan (VERB), rank withheld [I]
+numbers-time	veertig	numbers-time.9	above	T	number word, blank of item 9 (skill topic)
+numbers-time	fietsen	numbers-time.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): veertig fietsen -> veertig stoelen (stoel NOUN); blank veertig unchanged
+family-vocab	kookt	family-vocab.2,family-vocab.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Zijn vader kookt vaak -> Zijn vader werkt vaak (werken VERB); blank vader unchanged
+family-vocab	is	family-vocab.4,family-vocab.6	mixed	B	is = zijn (AUX), rank withheld
+family-vocab	heet	family-vocab.5	mixed	B	heet = heten (VERB), rank withheld [I]
+family-vocab	evi	family-vocab.5	unmatched	N	personal name
+family-vocab	onze	family-vocab.6	mixed	B	onze = inflected possessive of ons (PRON), rank withheld [I]
+family-vocab	studeert	family-vocab.7,family-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Hun dochter studeert -> Hun dochter werkt (werken VERB); blank dochter unchanged, English gloss updated
+family-vocab	opa	family-vocab.9	above	T	family vocabulary topic word, blank of item 9 (rank withheld)
+family-vocab	leest	family-vocab.9	mixed	B	leest = lezen (VERB), rank withheld [I]
+food-drink-vocab	drink	food-drink-vocab.1,food-drink-vocab.teaching.examples.1	unmatched	B	drink = ik-form of drinken (VERB), rank withheld [I]
+food-drink-vocab	ei	food-drink-vocab.3,food-drink-vocab.p1,food-drink-vocab.teaching.contrast.1	above	T	food vocabulary topic word, blank of item 3 and probe p1
+food-drink-vocab	vers	food-drink-vocab.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): vers dropped: Wij kopen brood; blank brood unchanged
+food-drink-vocab	brood	food-drink-vocab.4,food-drink-vocab.p3	above	T	food vocabulary topic word, blank of item 4
+food-drink-vocab	melk	food-drink-vocab.5	above	T	food vocabulary topic word, blank of item 5
+food-drink-vocab	koelkast	food-drink-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): koelkast -> tafel (op tafel; tafel NOUN); blank melk unchanged
+food-drink-vocab	kookt	food-drink-vocab.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Hij kookt rijst -> Hij eet rijst (eten VERB); blank rijst unchanged
+food-drink-vocab	rijst	food-drink-vocab.6	above	T	food vocabulary topic word, blank of item 6
+food-drink-vocab	kaas	food-drink-vocab.7,food-drink-vocab.p2	above	T	food vocabulary topic word, blank of item 7 and probe p2
+food-drink-vocab	soep	food-drink-vocab.8	unmatched	T	food vocabulary topic word, blank of item 8
+food-drink-vocab	is	food-drink-vocab.8	mixed	B	is = zijn (AUX), rank withheld
+food-drink-vocab	snijdt	food-drink-vocab.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Ze snijdt een appel -> Ze neemt een appel (nemen VERB); blank appel unchanged
+food-drink-vocab	appel	food-drink-vocab.9	above	T	food vocabulary topic word, blank of item 9
+food-drink-vocab	boterham	food-drink-vocab.10	above	T	food vocabulary topic word, blank of item 10
+food-drink-vocab	boter	food-drink-vocab.p3	above	T	food vocabulary topic word, answer of probe p3
+home-vocab	onze	home-vocab.1,home-vocab.teaching.examples.1	mixed	B	onze = inflected possessive of ons (PRON), rank withheld [I]
+home-vocab	keuken	home-vocab.1,home-vocab.teaching.examples.1	above	T	room vocabulary, blank of item 1 (skill topic)
+home-vocab	is	home-vocab.1,home-vocab.teaching.contrast.1,home-vocab.teaching.examples.1	mixed	B	is = zijn (AUX), rank withheld
+home-vocab	woonkamer	home-vocab.2,home-vocab.teaching.examples.2	unmatched	T	room vocabulary, blank of item 2 (skill topic)
+home-vocab	slaapkamer	home-vocab.3,home-vocab.teaching.contrast.1	unmatched	T	room vocabulary, blank of item 3 (skill topic)
+home-vocab	badkamer	home-vocab.4,home-vocab.p1	unmatched	T	room vocabulary, blank of item 4 and probe p1 (skill topic)
+home-vocab	staan	home-vocab.8	mixed	B	staan (VERB), rank withheld [I]
+home-vocab	kast	home-vocab.8	above	T	furniture vocabulary, blank of item 8 (skill topic)
+home-vocab	balkon	home-vocab.10	unmatched	T	room/home vocabulary, blank of item 10 (skill topic)
+home-vocab	voordeur	home-vocab.p3	unmatched	T	home vocabulary, answer of probe p3 (skill topic)
+colors-vocab	koffer	colors-vocab.1,colors-vocab.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): koffer -> stoel (stoel NOUN), blank rood unchanged
+colors-vocab	is	colors-vocab.1,colors-vocab.teaching.contrast.1,colors-vocab.teaching.examples.1	mixed	B	is = zijn (AUX), rank withheld
+colors-vocab	groen	colors-vocab.3,colors-vocab.teaching.contrast.1	above	T	colour word, blank of item 3 (skill topic)
+colors-vocab	geel	colors-vocab.4,colors-vocab.p1	above	T	colour word, blank of item 4 and probe p1 (skill topic)
+colors-vocab	wolk	colors-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): wolk -> kat (kat NOUN): Een kat is wit; blank wit unchanged
+colors-vocab	schoenen	colors-vocab.7	mixed	B	plural of schoen (NOUN), rank withheld [I]
+colors-vocab	bruin	colors-vocab.7	above	T	colour word, blank of item 7 (skill topic)
+colors-vocab	grijs	colors-vocab.8,colors-vocab.p2	above	T	colour word, blank of item 8 and probe p2 (skill topic)
+colors-vocab	oranje	colors-vocab.9	above	T	colour word, blank of item 9 (skill topic)
+colors-vocab	bloemen	colors-vocab.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): bloemen (bloem NOUN, rank withheld) -> huizen (huis NOUN); blank roze unchanged
+colors-vocab	roze	colors-vocab.10	above	T	colour word, blank of item 10 (skill topic)
+colors-vocab	muts	colors-vocab.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): muts -> tas (tas NOUN) in probe p3; answer blauw unchanged
+body-vocab	sluit	body-vocab.4,body-vocab.p1	unmatched	B	sluit = sluiten (VERB), rank withheld [I]
+body-vocab	ogen	body-vocab.4,body-vocab.p1	mixed	T	body vocabulary, blank of item 4 and probe p1 (plural of oog, rank withheld) [I]
+body-vocab	knie	body-vocab.8,body-vocab.p2	above	T	body vocabulary, blank of item 8 and probe p2
+body-vocab	is	body-vocab.8,body-vocab.p2	mixed	B	is = zijn (AUX), rank withheld
+body-vocab	schouder	body-vocab.9	above	T	body vocabulary, blank of item 9
+body-vocab	buik	body-vocab.p3	above	T	body vocabulary, answer of probe p3 (named in the skill rule)
+clothing-vocab	is	clothing-vocab.2,clothing-vocab.teaching.contrast.1,clothing-vocab.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+clothing-vocab	rok	clothing-vocab.4	above	T	clothing vocabulary, blank of item 4 (named in the rule)
+clothing-vocab	trui	clothing-vocab.5	unmatched	T	clothing vocabulary, blank of item 5 (named in the rule)
+clothing-vocab	schoenen	clothing-vocab.6	mixed	T	clothing vocabulary, blank of item 6 (plural of schoen, rank withheld)
+clothing-vocab	schone	clothing-vocab.7,clothing-vocab.p2	mixed	B	inflected form of schoon (ADJ), rank withheld [I]
+clothing-vocab	sokken	clothing-vocab.7,clothing-vocab.p2	unmatched	T	clothing vocabulary, blank of item 7 and probe p2
+clothing-vocab	overhemd	clothing-vocab.8	above	T	clothing vocabulary, blank of item 8
+clothing-vocab	sjaal	clothing-vocab.9	unmatched	T	clothing vocabulary, blank of item 9
+clothing-vocab	muts	clothing-vocab.10	above	T	clothing vocabulary, blank of item 10
+clothing-vocab	handschoenen	clothing-vocab.p3	unmatched	T	clothing vocabulary, answer of probe p3
+weather-vocab	regent	weather-vocab.1,weather-vocab.p1,weather-vocab.teaching.examples.1	above	T	weather verb, blank of item 1 (named in the skill rule)
+weather-vocab	sneeuwt	weather-vocab.2,weather-vocab.teaching.examples.2	above	T	weather verb, blank of item 2 (named in the skill rule)
+weather-vocab	noorden	weather-vocab.2,weather-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): in het noorden -> in de stad (stad NOUN); blank sneeuwt unchanged
+weather-vocab	schijnt	weather-vocab.3,weather-vocab.teaching.contrast.1	above	T	weather expression De zon schijnt: the skill's contrast example (sun as subject) [I]
+weather-vocab	is	weather-vocab.4,weather-vocab.5	mixed	B	is = zijn (AUX), rank withheld
+weather-vocab	wind	weather-vocab.6	above	T	weather noun, blank of item 6 (named in the rule)
+weather-vocab	bewolkt	weather-vocab.7	above	T	weather adjective, blank of item 7 (cloud/weather topic)
+weather-vocab	mist	weather-vocab.8,weather-vocab.p2	mixed	T	weather noun fog, blank of item 8 and answer of probe p2 (noun reading, not missen) [I]
+weather-vocab	vriest	weather-vocab.9	above	T	weather verb, blank of item 9
+weather-vocab	vannacht	weather-vocab.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): vannacht -> morgen (ADV): Het vriest morgen; blank vriest unchanged
+weather-vocab	regen	weather-vocab.10	above	T	weather noun, blank of item 10
+weather-vocab	zonnig	weather-vocab.p3	above	T	weather adjective, answer of probe p3
+places-town-vocab	halte	places-town-vocab.1,places-town-vocab.teaching.examples.1	above	T	town vocabulary, blank of item 1
+places-town-vocab	station	places-town-vocab.2,places-town-vocab.teaching.examples.2	above	T	town vocabulary, blank of item 2
+places-town-vocab	is	places-town-vocab.2,places-town-vocab.5,places-town-vocab.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+places-town-vocab	vlakbij	places-town-vocab.2,places-town-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): vlakbij -> dichtbij (ADJ): Het station is dichtbij; blank station unchanged
+places-town-vocab	apotheek	places-town-vocab.3,places-town-vocab.teaching.contrast.1	above	T	town vocabulary, blank of item 3 (named in the rule)
+places-town-vocab	leen	places-town-vocab.4,places-town-vocab.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Ik leen een boek -> Ik lees een boek (lezen VERB) in item 4 and probe p1; blank bibliotheek unchanged
+places-town-vocab	bibliotheek	places-town-vocab.4,places-town-vocab.p1	above	T	town vocabulary, blank of item 4 and answer of probe p1 (named in the rule)
+places-town-vocab	boekwinkel	places-town-vocab.5	unmatched	T	town vocabulary, blank of item 5 (named in the rule)
+places-town-vocab	markt	places-town-vocab.6	above	T	town vocabulary, blank of item 6
+places-town-vocab	stadhuis	places-town-vocab.7,places-town-vocab.p2	above	T	town vocabulary, blank of item 7 and probe p2
+places-town-vocab	plein	places-town-vocab.7,places-town-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): aan het plein -> bij het park (park NOUN) in item 7 and probe p2; blank stadhuis unchanged
+places-town-vocab	grote	places-town-vocab.8	mixed	B	inflected form of groot (ADJ), rank withheld [I]
+places-town-vocab	ingang	places-town-vocab.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): grote ingang -> grote deur (deur NOUN); blank ziekenhuis unchanged
+places-town-vocab	overkant	places-town-vocab.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): aan de overkant -> naast de bibliotheek (naast ADP); blank school unchanged
+places-town-vocab	bakker	places-town-vocab.p3	above	T	answer of probe p3 (shop/baker place, same word as the jobs topic)
+places-town-vocab	brood	places-town-vocab.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): probe p3 rewritten: Mijn zus werkt bij de bakker (zus NOUN, werken VERB); answer unchanged
+directions-vocab	links	directions-vocab.1,directions-vocab.teaching.examples.1	mixed	T	direction word, blank of item 1 (named in the rule) [I] reading links ADJ/ADV, not link NOUN
+directions-vocab	brug	directions-vocab.2,directions-vocab.teaching.examples.2	above	T	landmark noun of the skill (Listen for the direction and the landmark), item 2 context [I]
+directions-vocab	rechts	directions-vocab.2,directions-vocab.teaching.examples.2	above	T	direction word, blank of item 2 (named in the rule)
+directions-vocab	rechtdoor	directions-vocab.3,directions-vocab.p1,directions-vocab.teaching.contrast.1	unmatched	T	direction word, blank of item 3 (named in the rule)
+directions-vocab	stoplicht	directions-vocab.5	unmatched	T	landmark vocabulary, blank of item 5
+directions-vocab	fietspad	directions-vocab.6	unmatched	T	landmark vocabulary, blank of item 6 (named in the rule)
+directions-vocab	is	directions-vocab.7,directions-vocab.8	mixed	B	is = zijn (AUX), rank withheld
+directions-vocab	café	directions-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): naast het café -> naast de school (school NOUN); blank naast unchanged
+directions-vocab	tegenover	directions-vocab.8,directions-vocab.p2	above	T	direction/position word, blank of item 8 and probe p2
+directions-vocab	linksaf	directions-vocab.p3	unmatched	T	direction word, answer of probe p3
+jobs-vocab	is	jobs-vocab.1,jobs-vocab.teaching.examples.1,jobs-vocab.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+jobs-vocab	leraar	jobs-vocab.2,jobs-vocab.teaching.examples.2	above	T	job word, blank of item 2 (skill topic)
+jobs-vocab	bakker	jobs-vocab.3,jobs-vocab.p1,jobs-vocab.teaching.contrast.1	above	T	job word, blank of item 3 and answer of probe p1
+jobs-vocab	brood	jobs-vocab.3,jobs-vocab.p1,jobs-vocab.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De bakker maakt het brood -> De bakker werkt vroeg (werken VERB, vroeg ADJ); blank bakker unchanged
+jobs-vocab	onze	jobs-vocab.4	mixed	B	onze = inflected possessive of ons (PRON), rank withheld [I]
+jobs-vocab	buurvrouw	jobs-vocab.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Onze buurvrouw is kok -> Mijn moeder is kok (moeder NOUN); blank kok unchanged
+jobs-vocab	kok	jobs-vocab.4	above	T	job word, blank of item 4
+jobs-vocab	chauffeur	jobs-vocab.5	above	T	job word, blank of item 5
+jobs-vocab	kapper	jobs-vocab.6	above	T	job word, blank of item 6
+jobs-vocab	verpleegkundige	jobs-vocab.7,jobs-vocab.p2	above	T	job word, blank of item 7 and answer of probe p2
+jobs-vocab	vannacht	jobs-vocab.7,jobs-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): vannacht -> vandaag (ADV): De verpleegkundige werkt vandaag; blank unchanged
+jobs-vocab	monteur	jobs-vocab.8	unmatched	T	job word, blank of item 8
+jobs-vocab	verkoopster	jobs-vocab.9	unmatched	T	job word, blank of item 9
+jobs-vocab	tandarts	jobs-vocab.10	unmatched	T	job word, blank of item 10
+jobs-vocab	docent	jobs-vocab.p3	above	T	job word, answer of probe p3
+jobs-vocab	nederlands	jobs-vocab.p3	above	N	language name written with a capital (Nederlands, the language); named referent [I]
+days-months-seasons	dinsdag	days-months-seasons.1,days-months-seasons.teaching.examples.1	above	T	weekday name, blank of item 1 (skill topic)
+days-months-seasons	cursus	days-months-seasons.2,days-months-seasons.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): cursus -> les (les NOUN): De les begint in april; blank april unchanged
+days-months-seasons	april	days-months-seasons.2,days-months-seasons.teaching.examples.2	above	T	month name, blank of item 2 (skill topic)
+days-months-seasons	maandag	days-months-seasons.4	above	T	weekday name, blank of item 4 (skill topic)
+days-months-seasons	zomer	days-months-seasons.5	above	T	season name, blank of item 5 (skill topic)
+days-months-seasons	zwemmen	days-months-seasons.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): In de zomer zwemmen we buiten -> In de zomer eten we buiten (eten VERB); blank zomer unchanged
+days-months-seasons	winter	days-months-seasons.6	above	T	season name, blank of item 6 (skill topic)
+days-months-seasons	dagen	days-months-seasons.6	mixed	B	plural of dag (NOUN), rank withheld [I]
+days-months-seasons	bloeien	days-months-seasons.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): sentence rewritten: In de lente is het mooi (mooi ADJ); blank lente unchanged
+days-months-seasons	lente	days-months-seasons.7	above	T	season name, blank of item 7 (skill topic)
+days-months-seasons	herfst	days-months-seasons.8,days-months-seasons.p2	above	T	season name, blank of item 8 and answer of probe p2 (skill topic)
+days-months-seasons	regen	days-months-seasons.8,days-months-seasons.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): In de herfst valt veel regen -> In de herfst is het koud (koud ADJ); blank herfst unchanged
+days-months-seasons	ochtends	days-months-seasons.9	unmatched	T	part-of-day expression 's ochtends, blank of item 9 (skill rule names these expressions)
+days-months-seasons	middags	days-months-seasons.10	above	T	part-of-day expression 's middags, blank of item 10 (skill rule names these expressions)
+days-months-seasons	is	days-months-seasons.p3	mixed	B	is = zijn (AUX), rank withheld
+days-months-seasons	donderdag	days-months-seasons.p3	above	T	weekday name, answer of probe p3 (skill topic)
+common-adjectives	is	common-adjectives.1,common-adjectives.teaching.contrast.1,common-adjectives.teaching.examples.1,common-adjectives.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+common-adjectives	pad	common-adjectives.3,common-adjectives.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Dit pad is kort -> Dit boek is kort (boek NOUN); blank kort unchanged
+common-adjectives	soep	common-adjectives.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De soep is nog heet -> Het water is nog heet (water NOUN); blank heet unchanged
+common-adjectives	heet	common-adjectives.6	mixed	T	adjective heet (hot), blank of item 6; adjective reading ADJ, rank withheld is the vocabulary target [I]
+common-adjectives	shirt	common-adjectives.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Het shirt is droog -> Het huis is droog (huis NOUN); blank droog unchanged
+common-adjectives	droog	common-adjectives.7	above	T	adjective, blank of item 7 (skill topic: dry/wet pair)
+common-adjectives	toets	common-adjectives.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De toets is moeilijk -> De les is moeilijk (les NOUN); blank moeilijk unchanged
+common-adjectives	brood	common-adjectives.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Het brood is nog vers -> De koffie is nog vers (koffie NOUN) in probe p3; answer unchanged
+common-adjectives	vers	common-adjectives.p3	above	T	adjective, answer of probe p3 (vocabulary target)
+common-verbs	brood	common-verbs.1,common-verbs.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Ik haal brood -> Ik haal koffie (koffie NOUN); blank haal unchanged
+common-verbs	fles	common-verbs.2,common-verbs.p1,common-verbs.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Wij brengen de fles -> Wij brengen de tas (tas NOUN) in item 2 and probe p1; blank brengen unchanged
+common-verbs	bril	common-verbs.5,common-verbs.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Hij vindt zijn bril -> Hij vindt zijn jas (jas NOUN) in item 5 and probe p2; blank vindt unchanged
+common-verbs	leest	common-verbs.8	mixed	B	leest = lezen (VERB), rank withheld [I]
+common-verbs	bram	common-verbs.9	above	N	personal name
+common-verbs	sluit	common-verbs.10	unmatched	B	sluit = sluiten (VERB), rank withheld [I]
+common-verbs	ella	common-verbs.p3	unmatched	N	personal name
+vowel-length-and-spelling	maan	vowel-length-and-spelling.2,vowel-length-and-spelling.teaching.examples.2	above	T	spelling contrast word man/maan, blank of item 2 (named in the skill rule)
+vowel-length-and-spelling	schijnt	vowel-length-and-spelling.2,vowel-length-and-spelling.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De maan schijnt -> De maan is mooi (mooi ADJ); blank maan unchanged
+vowel-length-and-spelling	manen	vowel-length-and-spelling.3,vowel-length-and-spelling.teaching.contrast.1	unmatched	T	spelling pattern word (open syllable, one letter), blank of item 3 and the rule's contrast
+vowel-length-and-spelling	tuin	vowel-length-and-spelling.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): tuin -> kamer (kamer NOUN); blank zitten unchanged
+vowel-length-and-spelling	bot	vowel-length-and-spelling.6	above	T	spelling contrast bot/boot, blank of item 6 and probe p1
+vowel-length-and-spelling	is	vowel-length-and-spelling.10,vowel-length-and-spelling.6	mixed	B	is = zijn (AUX), rank withheld
+vowel-length-and-spelling	vaart	vowel-length-and-spelling.7,vowel-length-and-spelling.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De boot vaart weg -> De boot is groot (groot ADJ); blank boot and the bot/boot contrast unchanged
+vowel-length-and-spelling	ramen	vowel-length-and-spelling.9,vowel-length-and-spelling.p2	mixed	T	spelling pattern raam/ramen, blank of item 9 and probe p2 (plural of raam, rank withheld)
+vowel-length-and-spelling	vies	vowel-length-and-spelling.9,vowel-length-and-spelling.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): vies not in lexicon: De ramen zijn vies -> De ramen zijn open (open ADJ); blank ramen unchanged
+g-and-ch-sounds	is	g-and-ch-sounds.1,g-and-ch-sounds.teaching.contrast.1,g-and-ch-sounds.teaching.examples.1,g-and-ch-sounds.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+g-and-ch-sounds	lach	g-and-ch-sounds.6	unmatched	T	sound-exemplar word with ch, blank of item 6 (skill topic: g and ch sounds) [I]
+g-and-ch-sounds	regen	g-and-ch-sounds.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Ik hoor de regen -> Ik hoor de auto (auto NOUN); blank hoor unchanged
+g-and-ch-sounds	groen	g-and-ch-sounds.10	above	T	sound-exemplar word with g, blank of item 10 (skill topic)
+diphthongs-ui-eu-ij	is	diphthongs-ui-eu-ij.1,diphthongs-ui-eu-ij.teaching.contrast.1,diphthongs-ui-eu-ij.teaching.examples.1,diphthongs-ui-eu-ij.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+diphthongs-ui-eu-ij	ei	diphthongs-ui-eu-ij.3,diphthongs-ui-eu-ij.teaching.contrast.1	above	T	spelling/sound word ei, blank of item 3 and probe p1 (skill topic)
+diphthongs-ui-eu-ij	vers	diphthongs-ui-eu-ij.3,diphthongs-ui-eu-ij.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Het ei is vers -> Het ei is klein (klein ADJ); blank ei unchanged
+diphthongs-ui-eu-ij	smelt	diphthongs-ui-eu-ij.4,diphthongs-ui-eu-ij.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Het ijs smelt -> Het ijs is koud (koud ADJ); blank ijs unchanged
+diphthongs-ui-eu-ij	koop	diphthongs-ui-eu-ij.5	above	B	koop = ik-form of kopen (VERB), rank withheld [I]; the NOUN koop reading is not used
+diphthongs-ui-eu-ij	fiets	diphthongs-ui-eu-ij.6,diphthongs-ui-eu-ij.p2	above	T	spelling word with ie, blank of item 6 and answer of probe p2 (skill topic)
+diphthongs-ui-eu-ij	hout	diphthongs-ui-eu-ij.8	above	T	sound word with ou, blank of item 8 (skill topic: ou and au)
+diphthongs-ui-eu-ij	droog	diphthongs-ui-eu-ij.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Het hout is droog -> Het hout is oud (oud ADJ); blank hout unchanged
+diphthongs-ui-eu-ij	tuig	diphthongs-ui-eu-ij.9	above	T	sound word with ui, blank of item 9 (skill topic)
+schwa-and-final-n	koop	schwa-and-final-n.2,schwa-and-final-n.teaching.examples.2	above	B	koop = ik-form of kopen (VERB), rank withheld [I]
+schwa-and-final-n	appel	schwa-and-final-n.2,schwa-and-final-n.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Ik koop een appel -> Ik koop een jas (jas NOUN); blank een unchanged
+schwa-and-final-n	kaart	schwa-and-final-n.3,schwa-and-final-n.p1,schwa-and-final-n.teaching.contrast.1	mixed	B	kaart (NOUN), rank withheld [I]
+schwa-and-final-n	is	schwa-and-final-n.3,schwa-and-final-n.4,schwa-and-final-n.teaching.contrast.1	mixed	B	is = zijn (AUX), rank withheld
+r-variants	peer	r-variants.2,r-variants.p1,r-variants.teaching.examples.2	above	T	r-position exemplar (r after the vowel), blank of item 2 and answer of probe p1
+r-variants	is	r-variants.2,r-variants.teaching.contrast.1,r-variants.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+r-variants	rijp	r-variants.2,r-variants.p1,r-variants.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Deze peer is rijp -> Deze peer is groot (groot ADJ); blank peer unchanged
+r-variants	vies	r-variants.3,r-variants.p2,r-variants.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): vies not in lexicon: Het raam is vies -> Het raam is open (open ADJ); blank raam unchanged
+r-variants	roer	r-variants.4	above	T	r-variant exemplar (initial r), blank of item 4
+r-variants	roze	r-variants.5	above	T	r-variant exemplar (initial r), blank of item 5
+r-variants	ruik	r-variants.7	unmatched	T	r-variant exemplar (initial r), blank of item 7 (ik-form of ruiken, rank withheld) [I]
+r-variants	brood	r-variants.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Ik ruik brood -> Ik ruik koffie (koffie NOUN); blank ruik unchanged
+w-v-f-z-s-sounds	vis	w-v-f-z-s-sounds.1,w-v-f-z-s-sounds.teaching.examples.1	above	T	sound/spelling exemplar word (written v), blank of item 1 (skill topic)
+w-v-f-z-s-sounds	zwemt	w-v-f-z-s-sounds.1,w-v-f-z-s-sounds.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De vis zwemt weg -> De vis is klein (klein ADJ); blank vis unchanged
+w-v-f-z-s-sounds	fles	w-v-f-z-s-sounds.2,w-v-f-z-s-sounds.teaching.examples.2	above	T	sound/spelling exemplar word (written f), blank of item 2
+w-v-f-z-s-sounds	is	w-v-f-z-s-sounds.2,w-v-f-z-s-sounds.teaching.contrast.1,w-v-f-z-s-sounds.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+w-v-f-z-s-sounds	fel	w-v-f-z-s-sounds.3,w-v-f-z-s-sounds.p1,w-v-f-z-s-sounds.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De zon is fel -> De zon is warm (warm ADJ); blank zon unchanged
+w-v-f-z-s-sounds	soep	w-v-f-z-s-sounds.5	unmatched	T	sound exemplar word (initial s), blank of item 5
+w-v-f-z-s-sounds	kookt	w-v-f-z-s-sounds.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De soep kookt -> De soep is koud (koud ADJ); blank soep unchanged
+w-v-f-z-s-sounds	stroomt	w-v-f-z-s-sounds.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Het water stroomt -> Het water is blauw (blauw ADJ); blank water unchanged
+w-v-f-z-s-sounds	zand	w-v-f-z-s-sounds.8	above	T	sound exemplar word (initial z), blank of item 8
+w-v-f-z-s-sounds	heet	w-v-f-z-s-sounds.8	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Het zand is heet -> Het zand is warm (warm ADJ); blank zand unchanged
+w-v-f-z-s-sounds	vos	w-v-f-z-s-sounds.p3	above	T	sound exemplar word (written v vs f), answer of probe p3 [I]
+sch-and-clusters	is	sch-and-clusters.1,sch-and-clusters.teaching.contrast.1,sch-and-clusters.teaching.examples.1	mixed	B	is = zijn (AUX), rank withheld
+sch-and-clusters	praktisch	sch-and-clusters.3,sch-and-clusters.p2,sch-and-clusters.teaching.contrast.1	above	T	-isch ending exemplar, blank of item 3 (skill rule names praktisch)
+sch-and-clusters	smal	sch-and-clusters.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De straat is smal -> De straat is lang (lang ADJ); blank straat unchanged
+sch-and-clusters	nat	sch-and-clusters.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Mijn schoen is nat -> Mijn schoen is oud (oud ADJ); blank schoen unchanged
+sch-and-clusters	strand	sch-and-clusters.6	above	T	cluster exemplar (str), blank of item 6
+sch-and-clusters	logisch	sch-and-clusters.7	above	T	-isch ending exemplar, blank of item 7
+sch-and-clusters	schaar	sch-and-clusters.8	unmatched	T	sch exemplar, blank of item 8
+sch-and-clusters	schrift	sch-and-clusters.9	above	T	sch exemplar, blank of item 9
+sch-and-clusters	dun	sch-and-clusters.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Het schrift is dun -> Het schrift is klein (klein ADJ); blank schrift unchanged
+sch-and-clusters	strak	sch-and-clusters.10	above	T	cluster exemplar (str), blank of item 10
+sch-and-clusters	schuur	sch-and-clusters.p3	above	T	sch exemplar, subject of probe p3 (schuur vs straat)
+final-devoicing	blaffen	final-devoicing.2,final-devoicing.p1,final-devoicing.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De honden blaffen -> De honden lopen (lopen VERB); blank honden unchanged
+final-devoicing	is	final-devoicing.4,final-devoicing.9	mixed	B	is = zijn (AUX), rank withheld
+final-devoicing	staan	final-devoicing.6	mixed	B	staan (VERB), rank withheld [I]
+final-devoicing	krab	final-devoicing.7,final-devoicing.p2	above	T	final -b exemplar, blank of item 7 and probe p2
+final-devoicing	krabben	final-devoicing.8	above	T	plural exemplar showing the b again, blank of item 8
+final-devoicing	zand	final-devoicing.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): in het zand -> in het water (water NOUN); blank krabben unchanged
+final-devoicing	zacht	final-devoicing.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Het bed is zacht -> Het bed is groot (groot ADJ) in probe p3; answer t unchanged
+alphabet-and-spelling-aloud	bee	alphabet-and-spelling-aloud.1,alphabet-and-spelling-aloud.teaching.examples.1	unmatched	T	Dutch letter name b, blank of item 1 (skill topic)
+alphabet-and-spelling-aloud	straatnaam	alphabet-and-spelling-aloud.2,alphabet-and-spelling-aloud.teaching.examples.2	unmatched	B	transparent compound straat (NOUN) + naam (NOUN), both in band [I]
+alphabet-and-spelling-aloud	bevat	alphabet-and-spelling-aloud.2,alphabet-and-spelling-aloud.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): bevat -> heeft (hebben AUX 7): De straatnaam heeft een zet; blank zet unchanged
+alphabet-and-spelling-aloud	lange	alphabet-and-spelling-aloud.3,alphabet-and-spelling-aloud.teaching.contrast.1	mixed	B	inflected form of lang (ADJ), rank withheld [I]
+alphabet-and-spelling-aloud	ij	alphabet-and-spelling-aloud.3,alphabet-and-spelling-aloud.teaching.contrast.1	unmatched	T	letter ij, blank of item 3 (skill topic)
+alphabet-and-spelling-aloud	schrijf	alphabet-and-spelling-aloud.5,alphabet-and-spelling-aloud.7	unmatched	B	schrijf = imperative of schrijven (VERB), rank withheld [I]
+alphabet-and-spelling-aloud	streepje	alphabet-and-spelling-aloud.5	above	T	hyphen word taught in the skill rule (streepje), blank of item 5
+alphabet-and-spelling-aloud	apenstaartje	alphabet-and-spelling-aloud.6	unmatched	T	at-sign word for spelling addresses, blank of item 6
+alphabet-and-spelling-aloud	trema	alphabet-and-spelling-aloud.7,alphabet-and-spelling-aloud.p2	unmatched	T	diaeresis, blank of item 7 and probe p2 (skill topic)
+alphabet-and-spelling-aloud	spellen	alphabet-and-spelling-aloud.8	above	T	verb to spell, blank of item 8: the skill is about spelling aloud
+alphabet-and-spelling-aloud	letters	alphabet-and-spelling-aloud.9	above	T	letter names are the skill topic (Zegt u de letters langzaam?)
+alphabet-and-spelling-aloud	langzaam	alphabet-and-spelling-aloud.9	above	T	blank of item 9: asking someone to spell slowly is the taught phrase [I]
+alphabet-and-spelling-aloud	staan	alphabet-and-spelling-aloud.10	mixed	B	staan (VERB), rank withheld [I]
+alphabet-and-spelling-aloud	essen	alphabet-and-spelling-aloud.10	above	T	letter name plural (s letters), blank of item 10 (skill topic)
+alphabet-and-spelling-aloud	ei	alphabet-and-spelling-aloud.p3	above	T	letter pair ei, answer of probe p3 (korte ei) (skill topic)
+question-intonation	melk	question-intonation.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): melk -> koffie (koffie NOUN); blank Heb unchanged
+question-intonation	sara	question-intonation.5	unmatched	N	personal name
+question-intonation	is	question-intonation.6,question-intonation.7	mixed	B	is = zijn (AUX), rank withheld
+question-intonation	fiets	question-intonation.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): fiets -> auto (auto NOUN), blank updated
+introducing-yourself	heet	introducing-yourself.1,introducing-yourself.4,introducing-yourself.teaching.examples.1	mixed	B	heet = heten (VERB), rank withheld [I]
+introducing-yourself	evi	introducing-yourself.1,introducing-yourself.teaching.examples.1	unmatched	N	personal name
+introducing-yourself	uit	introducing-yourself.2,introducing-yourself.p1,introducing-yourself.teaching.examples.2	mixed	B	uit (ADP), rank withheld: komen uit
+introducing-yourself	gent	introducing-yourself.2,introducing-yourself.p1,introducing-yourself.teaching.examples.2	above	N	city name
+introducing-yourself	is	introducing-yourself.5,introducing-yourself.8	mixed	B	is = zijn (AUX), rank withheld
+introducing-yourself	bas	introducing-yourself.5	above	N	personal name
+introducing-yourself	twintig	introducing-yourself.6,introducing-yourself.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): twintig -> negen (NUM) in item 6 and probe p2, blank updated
+introducing-yourself	nederlands	introducing-yourself.7	above	N	language name written with a capital (Nederlands) [I]
+introducing-yourself	frans	introducing-yourself.7	above	N	language name written with a capital (Frans) [I]
+introducing-yourself	joost	introducing-yourself.8	above	N	personal name
+introducing-yourself	kok	introducing-yourself.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): kok -> dokter (dokter NOUN), blank updated
+introducing-yourself	aangenaam	introducing-yourself.10	above	T	greeting formula taught in the skill, blank of item 10 [I]
+introducing-yourself	noor	introducing-yourself.10	above	N	personal name
+likes-and-dislikes	fiets	likes-and-dislikes.1,likes-and-dislikes.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Ik fiets graag langs de rivier -> Ik loop graag langs het water (lopen VERB, water NOUN); blank graag unchanged
+likes-and-dislikes	rivier	likes-and-dislikes.1,likes-and-dislikes.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): replaced by water in the same rewrite
+likes-and-dislikes	regen	likes-and-dislikes.2,likes-and-dislikes.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): regen -> bier (bier NOUN); blank van unchanged
+likes-and-dislikes	leest	likes-and-dislikes.4	mixed	B	leest = lezen (VERB), rank withheld [I]
+likes-and-dislikes	liefst	likes-and-dislikes.6,likes-and-dislikes.p2	mixed	T	het liefst is named in the skill rule, blank of item 6 [I]
+likes-and-dislikes	soep	likes-and-dislikes.6,likes-and-dislikes.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): We eten het liefst soep -> We drinken het liefst koffie (drinken VERB, koffie NOUN) in item 6 and probe p2 with options; blank liefst unchanged
+likes-and-dislikes	taart	likes-and-dislikes.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): taart -> koffie (koffie NOUN); blank lekker unchanged
+likes-and-dislikes	voetbal	likes-and-dislikes.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): voetbal -> muziek (muziek NOUN); blank Houd unchanged
+likes-and-dislikes	zwemmen	likes-and-dislikes.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): zwemmen -> lezen (lezen VERB); blank leuk unchanged
+likes-and-dislikes	jazz	likes-and-dislikes.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): jazz -> muziek (muziek NOUN); blank liever unchanged
+everyday-transactions	broodje	everyday-transactions.1,everyday-transactions.teaching.examples.1	unmatched	T	food item ordered in a shop, blank of item 1 and the skill's model order (broodje = brood + je, brood rank withheld) [I]
+everyday-transactions	kaas	everyday-transactions.1,everyday-transactions.teaching.examples.1	above	T	part of the taught model order Mag ik een broodje kaas? (skill teaches ordering food in a shop) [I]
+everyday-transactions	kost	everyday-transactions.3,everyday-transactions.teaching.contrast.1	mixed	B	kost = kosten (VERB), rank withheld [I]
+everyday-transactions	sjaal	everyday-transactions.3,everyday-transactions.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): sjaal -> tas (tas NOUN); blank kost unchanged
+everyday-transactions	kan	everyday-transactions.4,everyday-transactions.p1	mixed	B	kan = kunnen (AUX), rank withheld [I]
+everyday-transactions	pinnen	everyday-transactions.4,everyday-transactions.p1	unmatched	T	payment verb named in the skill rule (pinnen), blank of item 4
+everyday-transactions	betaal	everyday-transactions.5,everyday-transactions.p2	unmatched	B	betaal = ik-form of betalen (VERB), rank withheld [I]
+everyday-transactions	contant	everyday-transactions.5,everyday-transactions.p2	above	T	payment word (cash), blank of item 5 and probe p2 (skill topic: paying)
+everyday-transactions	bon	everyday-transactions.6	above	T	receipt, blank of item 6 (shop transaction vocabulary)
+everyday-transactions	is	everyday-transactions.10	mixed	B	is = zijn (AUX), rank withheld
+simple-online-posts	voornaam	simple-online-posts.1,simple-online-posts.teaching.examples.1	above	T	form field named in the skill rule, blank of item 1
+simple-online-posts	is	simple-online-posts.1,simple-online-posts.teaching.contrast.1,simple-online-posts.teaching.examples.1,simple-online-posts.teaching.examples.2	mixed	B	is = zijn (AUX), rank withheld
+simple-online-posts	sara	simple-online-posts.1,simple-online-posts.teaching.examples.1	unmatched	N	personal name
+simple-online-posts	achternaam	simple-online-posts.2,simple-online-posts.teaching.examples.2	unmatched	T	form field named in the skill rule, blank of item 2
+simple-online-posts	postcode	simple-online-posts.3,simple-online-posts.p1,simple-online-posts.teaching.contrast.1	unmatched	T	form field, blank of item 3 and probe p1 (skill topic)
+simple-online-posts	geboortedatum	simple-online-posts.4,simple-online-posts.p2	unmatched	T	form field named in the skill rule, blank of item 4 and probe p2
+simple-online-posts	chat	simple-online-posts.10	unmatched	T	online-post word, blank of item 10
+simple-online-posts	vul	simple-online-posts.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Vul je woonplaats in -> Schrijf je woonplaats op (schrijven VERB) in probe p3, options rewritten
+simple-online-posts	woonplaats	simple-online-posts.p3	unmatched	T	form field (town of residence), the answer of probe p3 [I]
+relaying-simple-information	bord	relaying-simple-information.1,relaying-simple-information.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Op het bord staat -> Op de deur staat (deur NOUN); blank dicht unchanged
+relaying-simple-information	lina	relaying-simple-information.2,relaying-simple-information.teaching.examples.2	unmatched	N	personal name
+relaying-simple-information	acht	relaying-simple-information.2,relaying-simple-information.teaching.examples.2	mixed	B	acht (NUM), rank withheld
+relaying-simple-information	kaart	relaying-simple-information.3,relaying-simple-information.p1,relaying-simple-information.teaching.contrast.1	mixed	B	kaart (NOUN, ticket), rank withheld [I]
+relaying-simple-information	kost	relaying-simple-information.3,relaying-simple-information.p1,relaying-simple-information.teaching.contrast.1	mixed	B	kost = kosten (VERB), rank withheld [I]
+relaying-simple-information	euro	relaying-simple-information.3,relaying-simple-information.p1,relaying-simple-information.teaching.contrast.1	above	T	price unit in the relayed price (skill: relay time, place or price) [I]
+relaying-simple-information	twaalf	relaying-simple-information.4	above	T	number being relayed, blank of item 4 (skill: check the number and what it counts)
+relaying-simple-information	halte	relaying-simple-information.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): De bus gaat vanaf halte drie -> De bus gaat om drie uur; blank drie unchanged
+relaying-simple-information	vrijdag	relaying-simple-information.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Hij komt op vrijdag -> Hij komt morgen (morgen ADV), blank vrijdag -> morgen
+relaying-simple-information	noor	relaying-simple-information.6	above	N	personal name
+relaying-simple-information	is	relaying-simple-information.10,relaying-simple-information.8	mixed	B	is = zijn (AUX), rank withheld
+relaying-simple-information	markt	relaying-simple-information.8	above	N	street name in an address (Markt tien), written with a capital
+relaying-simple-information	ingang	relaying-simple-information.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Er staat: ingang aan de zijkant -> Er staat: de deur is links (deur NOUN, links ADJ), blank zijkant -> links
+relaying-simple-information	zijkant	relaying-simple-information.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): replaced by links in the same rewrite
+relaying-simple-information	zaal	relaying-simple-information.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): zaal -> kamer (kamer NOUN) in probe p3 with options (room three/twelve/ten)
+greetings-politeness	bakker	greetings-politeness.1,greetings-politeness.teaching.examples.1	above	N	family name in mevrouw Bakker, written with a capital
+greetings-politeness	hoi	greetings-politeness.2,greetings-politeness.teaching.examples.2	unmatched	T	greeting named in the skill rule, blank of item 2
+greetings-politeness	welterusten	greetings-politeness.3,greetings-politeness.p1,greetings-politeness.teaching.contrast.1	unmatched	T	greeting taught in the skill (night greeting), blank of item 3 and probe p1
+greetings-politeness	slaap	greetings-politeness.3,greetings-politeness.p1,greetings-politeness.teaching.contrast.1	mixed	B	slaap = imperative of slapen (VERB), rank withheld [I]
+greetings-politeness	goedenavond	greetings-politeness.4	unmatched	T	greeting named in the skill rule, blank of item 4
+greetings-politeness	is	greetings-politeness.6	mixed	B	is = zijn (AUX), rank withheld
+greetings-politeness	sorry	greetings-politeness.7	unmatched	T	politeness word, blank of item 7
+greetings-politeness	doei	greetings-politeness.8,greetings-politeness.p2	unmatched	T	farewell word, blank of item 8 and probe p2
+greetings-politeness	goeiendag	greetings-politeness.9	unmatched	T	Belgian-Dutch greeting form taught in item 9
+u-vs-jij	heet	u-vs-jij.1,u-vs-jij.teaching.examples.1,u-vs-jij.teaching.examples.2	mixed	B	heet = heten (VERB), rank withheld [I]
+u-vs-jij	is	u-vs-jij.3,u-vs-jij.8,u-vs-jij.teaching.contrast.1	mixed	B	is = zijn (AUX), rank withheld
+u-vs-jij	noor	u-vs-jij.4	above	N	personal name
+u-vs-jij	sara	u-vs-jij.6	unmatched	N	personal name
+u-vs-jij	vos	u-vs-jij.7	above	N	family name in mevrouw Vos, written with a capital
+u-vs-jij	fiets	u-vs-jij.8,u-vs-jij.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): fiets -> auto (auto NOUN) in item 8 and probe p2; blank jouw unchanged
+u-vs-jij	tim	u-vs-jij.10	above	N	personal name
+u-vs-jij	kaart	u-vs-jij.p3	mixed	B	kaart (NOUN), rank withheld [I]
+verb-final-subordinate-clauses	is	verb-final-subordinate-clauses.2,verb-final-subordinate-clauses.teaching.examples.2	mixed	B	zijn (AUX) rank withheld; finite is, verb-final in the clause [I]
+verb-final-subordinate-clauses	regent	verb-final-subordinate-clauses.3,verb-final-subordinate-clauses.p1,verb-final-subordinate-clauses.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: regenen (VERB), rank withheld; the noun reading is not used
+verb-final-subordinate-clauses	bas	verb-final-subordinate-clauses.5,verb-final-subordinate-clauses.p2	above	N	Bas, a first name
+verb-final-subordinate-clauses	ophaalt	verb-final-subordinate-clauses.5,verb-final-subordinate-clauses.p2	unmatched	T	Item blank: verb-final separable verb ophalen (op+halen), finite form ophaalt with the particle attached; the skill teaches the verb at the end [I]
+imperfect-weak-verbs	fietsten	imperfect-weak-verbs.4,imperfect-weak-verbs.p1	above	T	Blank of the item: weak past plural -ten of fietsen
+imperfect-weak-verbs	mia	imperfect-weak-verbs.5	above	N	Mia, a first name
+imperfect-weak-verbs	wachtte	imperfect-weak-verbs.6	unmatched	T	Blank of the item: weak past -te of wachten (wachten rank withheld)
+imperfect-weak-verbs	soep	imperfect-weak-verbs.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word, not in lexicon: soep -> thee (rank withheld) in De jongen maakte thee.; blank maakte unchanged
+imperfect-weak-verbs	pakten	imperfect-weak-verbs.10	unmatched	T	Blank of the item: weak past plural -ten of pakken (rank withheld)
+imperfect-weak-verbs	woonden	imperfect-weak-verbs.p3	unmatched	B	Contextual lemma and use [I]: wonen (VERB), rank withheld; past plural
+imperfect-weak-verbs	assen	imperfect-weak-verbs.p3	above	N	Assen, a city in the Netherlands (the noun reading assen "axles" is not meant)
+imperfect-strong-verbs	noor	imperfect-strong-verbs.3,imperfect-strong-verbs.p1,imperfect-strong-verbs.teaching.contrast.1	above	N	Noor, a first name
+imperfect-strong-verbs	nam	imperfect-strong-verbs.5,imperfect-strong-verbs.p2	mixed	T	Blank: strong past singular of nemen (nemen rank withheld); the skill teaches strong past stems
+imperfect-strong-verbs	kon	imperfect-strong-verbs.7	mixed	T	Blank: irregular past of kunnen (AUX rank withheld); noun reading not used
+imperfect-strong-verbs	mia	imperfect-strong-verbs.8	above	N	Mia, a first name
+participle-types	opgebeld	participle-types.1,participle-types.teaching.examples.1	unmatched	T	Blank: participle of separable opbellen (op+bellen, bellen rank withheld); skill teaches ge- inside separable verbs
+participle-types	is	participle-types.4,participle-types.p1	mixed	B	zijn (AUX) rank withheld; auxiliary is
+participle-types	meegenomen	participle-types.5	unmatched	T	Blank: participle of separable meenemen (mee+nemen); skill teaches the participle shape
+participle-types	aangekomen	participle-types.6,participle-types.p2	unmatched	T	Blank: participle of aankomen (aan+komen); skill teaches the participle shape
+participle-types	betaald	participle-types.9	mixed	T	Blank: participle of betalen (rank withheld) without the extra ge- (be- prefix); skill target
+adjective-ending-e	kleine	adjective-ending-e.2,adjective-ending-e.teaching.examples.2	mixed	T	Blank: adjective with -e (klein ADJ rank withheld), the skill target
+adjective-ending-e	is	adjective-ending-e.2,adjective-ending-e.9,adjective-ending-e.teaching.examples.2	mixed	B	zijn (AUX) rank withheld
+adjective-ending-e	lange	adjective-ending-e.3,adjective-ending-e.teaching.contrast.1	mixed	T	Blank: adjective with -e (lang ADJ rank withheld)
+adjective-ending-e	grote	adjective-ending-e.5	mixed	T	Blank: adjective with -e (groot ADJ rank withheld)
+adjective-ending-e	ramen	adjective-ending-e.5	mixed	B	Contextual lemma [I]: raam (NOUN), rank withheld plural; the verb reading is not used
+adjective-ending-e	staan	adjective-ending-e.5	mixed	B	staan (VERB), rank withheld
+adjective-ending-e	hemd	adjective-ending-e.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word, not in lexicon: hemd -> brood (rank withheld also a het-word, keeps the short adjective wit) in Hij koopt een wit brood.
+adjective-ending-e	witte	adjective-ending-e.7,adjective-ending-e.p2	mixed	T	Blank: adjective with -e (wit ADJ rank withheld)
+adjective-ending-e	handdoeken	adjective-ending-e.7,adjective-ending-e.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word, not in lexicon (handdoek rank withheld): handdoeken -> tassen (tas rank withheld) in Waar liggen de witte tassen?; blank witte unchanged
+adjective-ending-e	drink	adjective-ending-e.8	unmatched	B	Contextual lemma and use [I]: drinken (VERB), rank withheld first person present
+comparative-superlative	fiets	comparative-superlative.1,comparative-superlative.teaching.examples.1	mixed	B	Contextual lemma [I]: fiets (NOUN), rank withheld
+comparative-superlative	is	comparative-superlative.1,comparative-superlative.teaching.examples.1,comparative-superlative.teaching.examples.2	mixed	B	zijn (AUX) rank withheld
+comparative-superlative	fruit	comparative-superlative.3,comparative-superlative.p1,comparative-superlative.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): fruit -> kaas (rank withheld) in Ik eet liever kaas dan koek.; blank liever unchanged
+comparative-superlative	harder	comparative-superlative.4	mixed	T	Blank: comparative -er of hard (ADJ rank withheld); skill target
+comparative-superlative	duurst	comparative-superlative.5	unmatched	T	Blank: superlative of duur (ADJ rank withheld); skill target
+comparative-superlative	beter	comparative-superlative.6,comparative-superlative.p2	mixed	T	Blank: irregular comparative of goed (ADJ rank withheld); skill target
+comparative-superlative	dagen	comparative-superlative.10	mixed	B	Contextual lemma [I]: dag (NOUN), rank withheld plural; the verb reading is not used
+comparative-superlative	liefst	comparative-superlative.10	mixed	T	Blank: irregular superlative of graag (graag/lief); skill target (liefst ADV rank withheld is the teaching form)
+comparative-superlative	warmer	comparative-superlative.p3	unmatched	B	Regular comparative of warm (ADJ rank withheld) with -er, exactly the pattern the skill teaches [I]
+object-pronouns	buurvrouw	object-pronouns.1,object-pronouns.teaching.examples.1	unmatched	B	Transparent compound buur (NOUN) + vrouw (NOUN), both in band [I]
+object-pronouns	is	object-pronouns.3,object-pronouns.teaching.contrast.1	mixed	B	zijn (AUX) rank withheld
+object-pronouns	ingang	object-pronouns.4,object-pronouns.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): bij de ingang -> bij het station (station rank withheld); blank ons unchanged
+object-pronouns	ophalen	object-pronouns.4,object-pronouns.p2	unmatched	B	Separable verb op+halen, transparent; halen VERB rank withheld op is a basic particle [I]
+object-pronouns	bushalte	object-pronouns.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental compound with halte (rank withheld): bij de bushalte -> bij het station (rank withheld); blank hem unchanged
+object-pronouns	beter	object-pronouns.8	mixed	B	Contextual lemma [I]: goed (ADJ), rank withheld comparative beter
+object-pronouns	volg	object-pronouns.9	unmatched	B	Contextual lemma and use [I]: volgen (VERB), rank withheld first person present
+reflexive-verbs	sporten	reflexive-verbs.1,reflexive-verbs.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Na het sporten -> Na het eten (eten rank withheld); blank me unchanged
+reflexive-verbs	kleedt	reflexive-verbs.2,reflexive-verbs.teaching.examples.2	unmatched	T	Reflexive verb zich omkleden: the item teaches that this verb takes zich (blank zich); topic verb of the skill [I]
+reflexive-verbs	balie	reflexive-verbs.3,reflexive-verbs.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): bij de balie -> bij de leraar (leraar rank withheld); blank je unchanged
+reflexive-verbs	haasten	reflexive-verbs.4,reflexive-verbs.p1,reflexive-verbs.p3	above	T	Reflexive verb zich haasten, the skill target (verb requires the pronoun); blank ons
+reflexive-verbs	perron	reflexive-verbs.4,reflexive-verbs.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): naar het perron -> naar het station (rank withheld); blank ons unchanged
+reflexive-verbs	beter	reflexive-verbs.6	mixed	B	Contextual lemma [I]: goed (ADJ), rank withheld comparative beter
+reflexive-verbs	verheugen	reflexive-verbs.7	above	T	Reflexive verb zich verheugen (op), the skill target: verb that requires zich
+reflexive-verbs	rommel	reflexive-verbs.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): voor de rommel -> voor de fout (fout rank withheld); blank ons unchanged
+reflexive-verbs	krabt	reflexive-verbs.10	unmatched	T	Reflexive verb zich krabben, the skill target; blank zich
+demonstratives-deze-die-dit-dat	daarboven	demonstratives-deze-die-dit-dat.2,demonstratives-deze-die-dit-dat.teaching.examples.2	unmatched	B	Transparent compound daar (ADV) + boven (ADP), both in band [I]
+demonstratives-deze-die-dit-dat	schoenen	demonstratives-deze-die-dit-dat.3,demonstratives-deze-die-dit-dat.teaching.contrast.1	mixed	B	Contextual lemma [I]: schoen (NOUN), rank withheld plural
+demonstratives-deze-die-dit-dat	hemd	demonstratives-deze-die-dit-dat.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: dit hemd -> dit boek (boek rank withheld het-word, keeps dit); blank dit unchanged
+demonstratives-deze-die-dit-dat	fruit	demonstratives-deze-die-dit-dat.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): fruit -> kaas (rank withheld); blank Die unchanged
+demonstratives-deze-die-dit-dat	zo'n	demonstratives-deze-die-dit-dat.6	unmatched	T	Blank: zo'n (= zo een), the demonstrative form the skill teaches
+demonstratives-deze-die-dit-dat	vakken	demonstratives-deze-die-dit-dat.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (vak rank withheld): twee vakken -> twee kleuren (kleur rank withheld); blank zo'n unchanged
+demonstratives-deze-die-dit-dat	overkant	demonstratives-deze-die-dit-dat.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): aan de overkant -> in de straat (straat rank withheld); blank Die unchanged
+demonstratives-deze-die-dit-dat	kleine	demonstratives-deze-die-dit-dat.p3	mixed	B	Contextual lemma [I]: klein (ADJ), rank withheld inflected -e
+pronoun-reference-by-gender	lamp	pronoun-reference-by-gender.1,pronoun-reference-by-gender.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): De lamp -> De stoel (stoel rank withheld also a de-word); blank Die unchanged
+pronoun-reference-by-gender	staan	pronoun-reference-by-gender.3,pronoun-reference-by-gender.teaching.contrast.1	mixed	B	staan (VERB), rank withheld
+pronoun-reference-by-gender	is	pronoun-reference-by-gender.4,pronoun-reference-by-gender.5	mixed	B	zijn (AUX) rank withheld
+pronoun-reference-by-gender	afgewassen	pronoun-reference-by-gender.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental participle of afwassen (wassen rank withheld above): Dat heb ik net afgewassen -> Dat heb ik net gekocht (kopen rank withheld); blank Dat unchanged
+pronoun-reference-by-gender	uit	pronoun-reference-by-gender.10	mixed	B	Contextual lemma [I]: uit (ADP), rank withheld
+pronoun-reference-by-gender	put	pronoun-reference-by-gender.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: uit de put -> uit de bron (bron rank withheld); blank Het unchanged
+pronoun-reference-by-gender	plank	pronoun-reference-by-gender.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): op de plank -> op de tafel (tafel rank withheld), option de plank -> de tafel; the answer het horloge is unchanged
+om-te-infinitive	noor	om-te-infinitive.3,om-te-infinitive.p1,om-te-infinitive.teaching.contrast.1	above	N	Noor, a first name
+om-te-infinitive	sparen	om-te-infinitive.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): We sparen om -> We werken om (werken rank withheld); blank te kopen unchanged
+om-te-infinitive	fiets	om-te-infinitive.6	mixed	B	Contextual lemma [I]: fiets (NOUN), rank withheld
+om-te-infinitive	kaart	om-te-infinitive.8	mixed	B	Contextual lemma [I]: kaart (NOUN, map), rank withheld
+aan-het-progressive	balkon	aan-het-progressive.3,aan-het-progressive.p2,aan-het-progressive.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: op het balkon -> in de tuin (tuin rank withheld); blank te unchanged
+aan-het-progressive	tram	aan-het-progressive.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): op de tram -> op de bus (bus rank withheld); blank wachten unchanged
+aan-het-progressive	is	aan-het-progressive.6,aan-het-progressive.p3	mixed	B	zijn (AUX) rank withheld
+aan-het-progressive	inpakken	aan-het-progressive.7	unmatched	T	Blank: infinitive of separable inpakken (in+pakken) after aan het; the skill teaches aan het + infinitive
+aan-het-progressive	naaien	aan-het-progressive.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental/tested verb not in lexicon: item rewritten with koken (rank withheld): Oma is aan het koken., options kookt/gekookt/kook; the tested aan het + infinitive pattern is kept
+er-basic-uses	gent	er-basic-uses.1,er-basic-uses.teaching.examples.1	above	N	Gent, a city in Belgium
+er-basic-uses	appels	er-basic-uses.2,er-basic-uses.p1,er-basic-uses.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (appel rank withheld): Wil je boeken? (boek rank withheld); blank er unchanged
+er-basic-uses	stoep	er-basic-uses.3,er-basic-uses.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): op de stoep -> op de tafel (rank withheld); blank Er unchanged
+er-basic-uses	pennen	er-basic-uses.5	unmatched	B	Plural of pen (NOUN), rank withheld [I]
+er-basic-uses	zaal	er-basic-uses.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): De zaal -> De kamer (kamer rank withheld); blank er unchanged
+er-basic-uses	is	er-basic-uses.10,er-basic-uses.6	mixed	B	zijn (AUX) rank withheld
+er-basic-uses	meer	er-basic-uses.7,er-basic-uses.p3	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Reading "lake" (NOUN rank withheld above cutoff) is used: dat meer -> dat strand (strand rank withheld); blank er unchanged
+er-basic-uses	kaarten	er-basic-uses.8	mixed	B	Contextual lemma [I]: kaart (NOUN), rank withheld plural
+zullen-offers-and-future	fietsen	zullen-offers-and-future.2,zullen-offers-and-future.teaching.examples.2	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Verb reading fietsen (rank withheld above): naar huis fietsen -> naar huis lopen (lopen rank withheld); blank Zullen unchanged
+zullen-offers-and-future	vriezen	zullen-offers-and-future.4,zullen-offers-and-future.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Het zal vannacht wel regenen (regenen rank withheld); blank zal unchanged; probe option updated
+zullen-offers-and-future	vasthouden	zullen-offers-and-future.5	unmatched	B	Transparent separable verb vast (ADJ/ADV) + houden (VERB) [I]
+zullen-offers-and-future	terugbrengen	zullen-offers-and-future.9	unmatched	B	Transparent separable verb terug (ADV) + brengen (VERB) [I]
+time-prepositions-geleden-sinds	dagen	time-prepositions-geleden-sinds.1,time-prepositions-geleden-sinds.p1,time-prepositions-geleden-sinds.teaching.examples.1	mixed	B	Contextual lemma [I]: dag (NOUN), rank withheld plural
+time-prepositions-geleden-sinds	eerste	time-prepositions-geleden-sinds.8	mixed	B	Ordinal of een (één NUM rank withheld) [I], not the noun reading
+time-prepositions-geleden-sinds	schooldag	time-prepositions-geleden-sinds.8	unmatched	B	Transparent compound school (NOUN) + dag (NOUN) [I]
+time-prepositions-geleden-sinds	is	time-prepositions-geleden-sinds.9,time-prepositions-geleden-sinds.p3	mixed	B	zijn (AUX) rank withheld
+time-prepositions-geleden-sinds	jarig	time-prepositions-geleden-sinds.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Over een week is mijn zus weer thuis. (thuis rank withheld); blank Over unchanged
+toen-and-als	thuiskwam	toen-and-als.1,toen-and-als.teaching.examples.1	unmatched	B	Transparent separable verb thuis (ADV) + komen (VERB), finite past in a subordinate clause [I]
+toen-and-als	pakket	toen-and-als.1,toen-and-als.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): het pakket -> het boek (boek rank withheld); blank Toen unchanged
+toen-and-als	kookt	toen-and-als.2,toen-and-als.p1,toen-and-als.teaching.examples.2	unmatched	B	Contextual lemma [I]: koken (VERB), rank withheld third person present
+toen-and-als	aten	toen-and-als.3,toen-and-als.p2,toen-and-als.teaching.contrast.1	unmatched	B	Contextual lemma [I]: eten (VERB), rank withheld past plural
+toen-and-als	binnenkwam	toen-and-als.6	unmatched	B	Transparent separable verb binnen (ADP) + komen (VERB), past in a subordinate clause [I]
+toen-and-als	fiets	toen-and-als.8	mixed	B	Contextual lemma [I]: fiets (NOUN), rank withheld
+hoeven-niet	staan	hoeven-niet.8,hoeven-niet.p2	mixed	B	Contextual lemma [I]: opstaan = op + staan (VERB)
+hoeven-niet	helm	hoeven-niet.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): een helm -> een jas (jas rank withheld); blank moeten unchanged
+zou-politeness-forms	reserveren	zou-politeness-forms.2,zou-politeness-forms.teaching.examples.2	above	T	Blank: infinitive at the end of Ik zou graag ... willen reserveren, the zou graag ... willen frame the skill teaches [I]
+zou-politeness-forms	opschrijven	zou-politeness-forms.3,zou-politeness-forms.teaching.contrast.1	unmatched	B	Transparent separable verb op + schrijven (VERB) [I]
+zou-politeness-forms	zachter	zou-politeness-forms.4	unmatched	B	Comparative of zacht (ADJ rank withheld) [I]
+zou-politeness-forms	kaart	zou-politeness-forms.5	mixed	B	Contextual lemma [I]: kaart (NOUN, map), rank withheld
+zou-politeness-forms	bon	zou-politeness-forms.6,zou-politeness-forms.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): de bon -> de foto (foto rank withheld); blank mailen unchanged, probe options updated
+zou-politeness-forms	mailen	zou-politeness-forms.6,zou-politeness-forms.p2	unmatched	T	Blank: the infinitive mailen at the end of Zou u ... willen mailen (frame of the skill)
+zou-politeness-forms	lift	zou-politeness-forms.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: waar de lift is -> waar de winkel is (winkel rank withheld); blank waar unchanged
+zou-politeness-forms	is	zou-politeness-forms.8	mixed	B	zijn (AUX) rank withheld
+zou-politeness-forms	fiets	zou-politeness-forms.9	mixed	B	Contextual lemma [I]: fiets (NOUN), rank withheld
+shopping-money-vocab	kassabon	shopping-money-vocab.1,shopping-money-vocab.teaching.examples.1	unmatched	T	Blank/headword: kassabon (receipt), named in the skill description
+shopping-money-vocab	is	shopping-money-vocab.2,shopping-money-vocab.p1,shopping-money-vocab.teaching.examples.2	mixed	B	zijn (AUX) rank withheld
+shopping-money-vocab	aanbieding	shopping-money-vocab.2,shopping-money-vocab.p1,shopping-money-vocab.teaching.examples.2	above	T	Blank/headword: aanbieding (special offer), shopping vocabulary the skill teaches
+shopping-money-vocab	wisselgeld	shopping-money-vocab.3,shopping-money-vocab.p2,shopping-money-vocab.teaching.contrast.1	unmatched	T	Blank/headword: wisselgeld (change), named in the skill description
+shopping-money-vocab	appels	shopping-money-vocab.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (appel rank withheld): een halve kilo kaas (kaas rank withheld); blank halve kilo unchanged
+shopping-money-vocab	kan	shopping-money-vocab.5	mixed	B	Contextual lemma [I]: kunnen (AUX), rank withheld; the noun reading is not used
+shopping-money-vocab	bedrag	shopping-money-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Kan ik dit pinnen?; blank pinnen unchanged
+shopping-money-vocab	pinnen	shopping-money-vocab.5	unmatched	T	Blank/headword: pinnen (pay by debit card), shopping vocabulary the skill teaches
+shopping-money-vocab	bakker	shopping-money-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): In de winkel koop ik een heel brood. (winkel rank withheld kopen rank withheld); blank heel brood unchanged
+shopping-money-vocab	bestel	shopping-money-vocab.7	mixed	B	Contextual lemma [I]: bestellen (VERB), rank withheld (sentence also rewritten for bakker, now with kopen)
+shopping-money-vocab	kaart	shopping-money-vocab.8	mixed	B	Contextual lemma [I]: kaart (NOUN, card), rank withheld
+shopping-money-vocab	korting	shopping-money-vocab.8	above	T	Blank/headword: korting (discount), named in the skill description
+shopping-money-vocab	sorry	shopping-money-vocab.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental interjection not in lexicon: Sorry -> Nee, (nee rank withheld); blank contant geld unchanged
+shopping-money-vocab	contant	shopping-money-vocab.9	above	T	Part of the blank contant geld (cash), shopping vocabulary the skill teaches
+shopping-money-vocab	paskamers	shopping-money-vocab.10	unmatched	T	Blank/headword: paskamers (fitting rooms), shop vocabulary the skill teaches
+shopping-money-vocab	ruilen	shopping-money-vocab.p3	above	T	Probe target word ruilen (exchange), shop vocabulary the skill teaches
+travel-transport-vocab	utrecht	travel-transport-vocab.2,travel-transport-vocab.p1,travel-transport-vocab.teaching.examples.2	above	N	Utrecht, a city in the Netherlands
+travel-transport-vocab	overstappen	travel-transport-vocab.2,travel-transport-vocab.p1,travel-transport-vocab.teaching.examples.2	unmatched	T	Blank/headword: overstappen (change trains), travel vocabulary the skill teaches
+travel-transport-vocab	halte	travel-transport-vocab.3,travel-transport-vocab.8,travel-transport-vocab.teaching.contrast.1	above	T	Blank: halte (stop), travel vocabulary the skill teaches
+travel-transport-vocab	uitstappen	travel-transport-vocab.3,travel-transport-vocab.teaching.contrast.1	unmatched	T	Blank/headword: uitstappen (get off), travel vocabulary the skill teaches
+travel-transport-vocab	tram	travel-transport-vocab.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): De trein heeft tien minuten vertraging. (trein rank withheld); blank vertraging unchanged
+travel-transport-vocab	vertraging	travel-transport-vocab.4	above	T	Blank/headword: vertraging (delay), named in the skill description
+travel-transport-vocab	checken	travel-transport-vocab.5	above	T	Part of the blank in te checken (inchecken), named in the skill description
+travel-transport-vocab	rit	travel-transport-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Na de reis moet je uitchecken. (reis rank withheld); blank uitchecken unchanged
+travel-transport-vocab	uitchecken	travel-transport-vocab.6	unmatched	T	Blank/headword: uitchecken, named in the skill description
+travel-transport-vocab	fietsenstalling	travel-transport-vocab.7,travel-transport-vocab.p2	unmatched	T	Blank/headword: fietsenstalling (bike parking), station vocabulary the skill teaches
+travel-transport-vocab	is	travel-transport-vocab.7,travel-transport-vocab.p2	mixed	B	zijn (AUX) rank withheld
+travel-transport-vocab	perron	travel-transport-vocab.9	above	T	Blank/headword: perron (platform), named in the skill description
+travel-transport-vocab	grote	travel-transport-vocab.9	mixed	B	Contextual lemma [I]: groot (ADJ), rank withheld inflected -e
+travel-transport-vocab	retour	travel-transport-vocab.10	above	T	Blank/headword: retour (return ticket), travel vocabulary the skill teaches
+travel-transport-vocab	dienstregeling	travel-transport-vocab.p3	unmatched	T	Probe target word dienstregeling (timetable), travel vocabulary the skill teaches
+travel-transport-vocab	kaart	travel-transport-vocab.p3	mixed	B	Contextual lemma [I]: kaart (NOUN, map), rank withheld
+health-vocab	huisarts	health-vocab.1,health-vocab.teaching.examples.1	unmatched	T	Blank/headword: huisarts (GP), named in the skill description
+health-vocab	recept	health-vocab.2,health-vocab.p1,health-vocab.teaching.examples.2	above	T	Blank/headword: recept (prescription), named in the skill description
+health-vocab	apotheek	health-vocab.3,health-vocab.teaching.contrast.1	above	T	Blank/headword: apotheek, named in the skill description
+health-vocab	sluit	health-vocab.3,health-vocab.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: sluiten (VERB), rank withheld third person present
+health-vocab	koorts	health-vocab.4	above	T	Blank/headword: koorts (fever), health vocabulary the skill teaches
+health-vocab	keelpijn	health-vocab.5,health-vocab.p2	unmatched	T	Blank/headword: keelpijn (sore throat), health vocabulary the skill teaches
+health-vocab	is	health-vocab.10,health-vocab.6	mixed	B	zijn (AUX) rank withheld
+health-vocab	hoesten	health-vocab.7	above	T	Blank/headword: hoesten (cough), health vocabulary the skill teaches
+health-vocab	duizelig	health-vocab.8	unmatched	T	Blank/headword: duizelig (dizzy), health vocabulary the skill teaches
+health-vocab	wachtkamer	health-vocab.10	unmatched	T	Blank/headword: wachtkamer (waiting room), health vocabulary the skill teaches
+health-vocab	eerste	health-vocab.10	mixed	B	Ordinal of een (één NUM rank withheld) [I]
+health-vocab	pleister	health-vocab.p3	above	T	Probe target word pleister (plaster), health vocabulary the skill teaches
+daily-routine-vocab	wekker	daily-routine-vocab.1,daily-routine-vocab.p1,daily-routine-vocab.teaching.examples.1	above	T	Subject of the taught expression wekker gaat af (the probe tests gaat af); wekker is the routine vocabulary item of the skill [I]
+daily-routine-vocab	kwart	daily-routine-vocab.1,daily-routine-vocab.p1,daily-routine-vocab.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): om kwart over zes -> om zes uur (uur rank withheld); blank gaat af unchanged
+daily-routine-vocab	douchen	daily-routine-vocab.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Na het zwemmen droog ik me af. (zwemmen rank withheld); blank droog unchanged
+daily-routine-vocab	kleed	daily-routine-vocab.5	unmatched	T	Blank: kleed (zich aankleden), the reflexive routine verb the skill teaches
+daily-routine-vocab	poetst	daily-routine-vocab.6,daily-routine-vocab.p2	unmatched	T	Blank/headword: poetst (poetsen, brush), daily routine vocabulary the skill teaches
+daily-routine-vocab	smeren	daily-routine-vocab.7	above	T	Blank: smeren (spread), daily routine vocabulary the skill teaches
+daily-routine-vocab	dek	daily-routine-vocab.9	unmatched	T	Blank: dek (de tafel dekken, lay the table), daily routine vocabulary the skill teaches
+leisure-sports-vocab	woensdag	leisure-sports-vocab.1,leisure-sports-vocab.p1,leisure-sports-vocab.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Op zaterdag heeft mijn team training. (zaterdag rank withheld); blank training unchanged
+leisure-sports-vocab	is	leisure-sports-vocab.3,leisure-sports-vocab.teaching.contrast.1	mixed	B	zijn (AUX) rank withheld
+leisure-sports-vocab	vereniging	leisure-sports-vocab.3,leisure-sports-vocab.teaching.contrast.1	above	T	Blank: vereniging (club), named in the skill description
+leisure-sports-vocab	vrije	leisure-sports-vocab.4	mixed	B	Contextual lemma [I]: vrij (ADJ), rank withheld inflected -e (vrije tijd)
+leisure-sports-vocab	wielrennen	leisure-sports-vocab.4	above	T	Blank/headword: wielrennen (cycling as a sport), leisure vocabulary the skill teaches
+leisure-sports-vocab	uit	leisure-sports-vocab.5	mixed	B	Contextual lemma [I]: uit (ADP/particle), rank withheld (uit eten gaan)
+leisure-sports-vocab	schaatst	leisure-sports-vocab.6	above	T	Blank/headword: schaatst (schaatsen, skate), leisure vocabulary the skill teaches
+leisure-sports-vocab	ijsbaan	leisure-sports-vocab.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): op het ijs (ijs rank withheld); blank schaatst unchanged
+leisure-sports-vocab	leen	leisure-sports-vocab.7,leisure-sports-vocab.p2	above	B	Contextual lemma and use [I]: lenen (VERB), rank withheld first person present; the noun leen is not meant
+leisure-sports-vocab	teamgenoot	leisure-sports-vocab.7,leisure-sports-vocab.p2	unmatched	T	Blank/headword: teamgenoot (teammate), leisure vocabulary the skill teaches
+leisure-sports-vocab	schooltijd	leisure-sports-vocab.8	unmatched	B	Transparent compound school (NOUN) + tijd (NOUN) [I]
+leisure-sports-vocab	noor	leisure-sports-vocab.8	above	N	Noor, a first name
+leisure-sports-vocab	concert	leisure-sports-vocab.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Voor de wedstrijd koop ik twee kaartjes. (wedstrijd rank withheld); blank kaartjes unchanged
+leisure-sports-vocab	kaartjes	leisure-sports-vocab.9	unmatched	T	Blank: kaartjes (tickets), leisure vocabulary the skill teaches
+leisure-sports-vocab	dansles	leisure-sports-vocab.10	unmatched	T	Blank/headword: dansles (dance class), leisure vocabulary the skill teaches
+leisure-sports-vocab	scheidsrechter	leisure-sports-vocab.p3	above	T	Probe target word scheidsrechter (referee), leisure vocabulary the skill teaches
+leisure-sports-vocab	fluit	leisure-sports-vocab.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental verb above the cutoff (fluit rank withheld): De scheidsrechter geeft de speler een gele kaart. (speler rank withheld geel …, kaart …); the probe target scheidsrechter unchanged
+describing-people	buurman	describing-people.1,describing-people.teaching.examples.1	unmatched	B	Transparent compound buur (NOUN) + man (NOUN) [I]
+describing-people	baard	describing-people.1,describing-people.teaching.examples.1	unmatched	T	Blank/headword: baard (beard), named in the skill description
+describing-people	trainer	describing-people.2,describing-people.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): De nieuwe leraar (leraar rank withheld); blank geduldig unchanged
+describing-people	is	describing-people.2,describing-people.6,describing-people.teaching.examples.2	mixed	B	zijn (AUX) rank withheld
+describing-people	geduldig	describing-people.2,describing-people.teaching.examples.2	unmatched	T	Blank/headword: geduldig (patient), character trait the skill teaches
+describing-people	krullend	describing-people.3,describing-people.p1,describing-people.teaching.contrast.1	unmatched	T	Probe target word krullend (curly), physical feature the skill teaches
+describing-people	verlegen	describing-people.6,describing-people.p2	above	T	Blank/headword: verlegen (shy), character trait the skill teaches
+describing-people	herken	describing-people.7	unmatched	B	Contextual lemma and use [I]: herkennen (VERB), rank withheld first person present
+describing-people	brede	describing-people.7	above	T	Physical-feature adjective (breed, inflected -e) in the item whose blank is schouders; body-description vocabulary the skill teaches [I]
+describing-people	schouders	describing-people.7	unmatched	T	Blank/headword: schouders (shoulders), physical feature the skill teaches
+describing-people	dun	describing-people.8	above	T	Physical-feature adjective (dun, rank withheld) of the description set; the item blank is lang; body-description vocabulary the skill teaches [I]
+describing-people	sproeten	describing-people.10	unmatched	T	Blank/headword: sproeten (freckles), physical feature the skill teaches
+describing-people	vooraan	describing-people.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: zit naast mij; blank sproeten unchanged
+describing-people	buurvrouw	describing-people.p3	unmatched	B	Transparent compound buur (NOUN) + vrouw (NOUN) [I]
+describing-people	behulpzaam	describing-people.p3	unmatched	T	Probe target word behulpzaam (helpful), character trait the skill teaches
+feelings-vocab	wandeling	feelings-vocab.1,feelings-vocab.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: na het werk (werk rank withheld); blank rustig unchanged
+feelings-vocab	is	feelings-vocab.2,feelings-vocab.4,feelings-vocab.teaching.examples.2	mixed	B	zijn (AUX) rank withheld
+feelings-vocab	teleurgesteld	feelings-vocab.4	unmatched	T	Blank/headword: teleurgesteld (disappointed), feeling vocabulary the skill teaches
+feelings-vocab	waren	feelings-vocab.5,feelings-vocab.p2	mixed	B	Contextual lemma [I]: zijn (AUX), rank withheld past plural
+feelings-vocab	opgelucht	feelings-vocab.5,feelings-vocab.p2	unmatched	T	Probe target word opgelucht (relieved), feeling vocabulary the skill teaches
+feelings-vocab	zenuwachtig	feelings-vocab.6	unmatched	T	Blank/headword: zenuwachtig (nervous), feeling vocabulary the skill teaches
+feelings-vocab	benieuwd	feelings-vocab.8	above	T	Blank/headword: benieuwd (curious), feeling vocabulary the skill teaches
+feelings-vocab	enthousiast	feelings-vocab.9	above	T	Blank/headword: enthousiast (enthusiastic), feeling vocabulary the skill teaches
+feelings-vocab	verdrietig	feelings-vocab.10	unmatched	T	Blank/headword: verdrietig (sad), feeling vocabulary the skill teaches
+feelings-vocab	verhuist	feelings-vocab.10	unmatched	B	Contextual lemma and use [I]: verhuizen (VERB), rank withheld third person present
+feelings-vocab	goede	feelings-vocab.p3	mixed	B	Contextual lemma [I]: goed (ADJ), rank withheld inflected -e
+nature-and-animals-vocab	duinen	nature-and-animals-vocab.1,nature-and-animals-vocab.teaching.examples.1	above	T	Blank/headword: duinen (dunes), named in the skill description
+nature-and-animals-vocab	dijk	nature-and-animals-vocab.2,nature-and-animals-vocab.p1,nature-and-animals-vocab.teaching.examples.2	above	T	Blank/probe target: dijk (dyke), named in the skill description
+nature-and-animals-vocab	sloot	nature-and-animals-vocab.3,nature-and-animals-vocab.teaching.contrast.1	mixed	T	Blank/headword: sloot (ditch), named in the skill description
+nature-and-animals-vocab	eenden	nature-and-animals-vocab.3,nature-and-animals-vocab.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: zwemmen vissen (vissen = plural of vis, rank withheld); blank sloot unchanged
+nature-and-animals-vocab	koe	nature-and-animals-vocab.4,nature-and-animals-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Het paard staat in de wei. (paard rank withheld); blank/probe target wei unchanged
+nature-and-animals-vocab	wei	nature-and-animals-vocab.4,nature-and-animals-vocab.p2	unmatched	T	Blank/probe target: wei (meadow), landscape vocabulary the skill teaches
+nature-and-animals-vocab	rietstengel	nature-and-animals-vocab.5	unmatched	T	Blank/headword: rietstengel (reed stem), landscape vocabulary the skill teaches
+nature-and-animals-vocab	buigt	nature-and-animals-vocab.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental verb above the cutoff (buigen rank withheld): Een rietstengel beweegt in de wind. (bewegen rank withheld); blank rietstengel unchanged
+nature-and-animals-vocab	polder	nature-and-animals-vocab.6	above	T	Blank/headword: polder, named in the skill description
+nature-and-animals-vocab	eromheen	nature-and-animals-vocab.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: lager dan de zee (zee rank withheld); blank polder unchanged
+nature-and-animals-vocab	ruikt	nature-and-animals-vocab.7	unmatched	B	Contextual lemma and use [I]: ruiken (VERB), rank withheld third person present
+nature-and-animals-vocab	schaap	nature-and-animals-vocab.8	above	T	Blank/headword: schaap (sheep), animal vocabulary the skill teaches
+nature-and-animals-vocab	hek	nature-and-animals-vocab.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): achter het huis (huis rank withheld); blank schaap unchanged
+nature-and-animals-vocab	tak	nature-and-animals-vocab.9	above	T	Blank/headword: tak (branch), nature vocabulary the skill teaches
+nature-and-animals-vocab	is	nature-and-animals-vocab.9	mixed	B	zijn (AUX) rank withheld
+nature-and-animals-vocab	kikker	nature-and-animals-vocab.10	unmatched	T	Blank/headword: kikker (frog), animal vocabulary the skill teaches
+nature-and-animals-vocab	fietspad	nature-and-animals-vocab.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: We volgen de weg langs de rivier. (weg rank withheld); the probe target rivier unchanged
+word-stress	opbellen	word-stress.1,word-stress.teaching.examples.1	unmatched	T	Blank/headword: separable verb opbellen, particle stress is the skill target
+word-stress	is	word-stress.3,word-stress.p2,word-stress.teaching.contrast.1	mixed	B	zijn (AUX) rank withheld
+word-stress	inpakken	word-stress.4	unmatched	T	Blank/headword: separable verb inpakken, particle stress is the skill target
+word-stress	kan	word-stress.10,word-stress.5	mixed	B	Contextual lemma [I]: kunnen (AUX), rank withheld; the noun reading is not used
+word-stress	meedoen	word-stress.6	unmatched	T	Blank/headword: separable verb meedoen, particle stress is the skill target
+word-stress	ophalen	word-stress.9	unmatched	T	Blank/headword: separable verb ophalen, particle stress is the skill target
+word-stress	docent	word-stress.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Onze leraar (leraar rank withheld); probe target uitleggen unchanged
+word-stress	uitleggen	word-stress.p3	unmatched	T	Probe target: separable verb uitleggen (stress on the particle), the skill target
+weak-forms	m'n	weak-forms.1,weak-forms.9,weak-forms.teaching.examples.1	unmatched	T	Blank/headword: reduced form m'n (= mijn), the skill target
+weak-forms	z'n	weak-forms.10,weak-forms.2,weak-forms.teaching.examples.2	unmatched	T	Blank/headword: reduced form z'n (= zijn), the skill target
+weak-forms	d'r	weak-forms.3,weak-forms.p3,weak-forms.teaching.contrast.1	unmatched	T	Blank/headword: reduced form d'r (= haar), the skill target
+weak-forms	n	weak-forms.4	unmatched	T	Reduced article 'n (= een), named in the skill description
+weak-forms	regent	weak-forms.5,weak-forms.p2	mixed	B	Contextual lemma [I]: regenen (VERB), rank withheld; verb in 't regent
+weak-forms	is	weak-forms.9	mixed	B	zijn (AUX) rank withheld
+weak-forms	fiets	weak-forms.10	mixed	B	Contextual lemma [I]: fiets (NOUN), rank withheld
+weak-forms	staan	weak-forms.10	mixed	B	staan (VERB), rank withheld
+weak-forms	handschoenen	weak-forms.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: d'r handschoenen -> d'r sleutels (sleutel rank withheld); probe answer hers unchanged
+voicing-assimilation	zakdoek	voicing-assimilation.2,voicing-assimilation.teaching.examples.2	unmatched	T	Blank/headword: zakdoek, compound whose k+d boundary is the voicing example
+voicing-assimilation	stoep	voicing-assimilation.3,voicing-assimilation.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): op de weg (weg rank withheld); blank op de unchanged
+voicing-assimilation	voetbalclub	voicing-assimilation.4,voicing-assimilation.p2	unmatched	T	Blank/probe target: voetbalclub, compound whose t+c boundary is the example
+voicing-assimilation	postbode	voicing-assimilation.5	above	T	Blank/headword: postbode, compound whose t+b boundary is the voicing example
+voicing-assimilation	klapdeur	voicing-assimilation.6	unmatched	T	Blank/headword: klapdeur, compound whose p+d boundary is the voicing example
+voicing-assimilation	hoofddoek	voicing-assimilation.8	unmatched	T	Blank/headword: hoofddoek, compound whose d+d boundary is the voicing example
+voicing-assimilation	is	voicing-assimilation.8,voicing-assimilation.9	mixed	B	zijn (AUX) rank withheld
+voicing-assimilation	plak	voicing-assimilation.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental verb (noun reading rank withheld above cutoff): Ik zie het briefje op dit raam. (zien in band); the tested phrase op dit unchanged
+vowel-minimal-pairs	melkt	vowel-minimal-pairs.4,vowel-minimal-pairs.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental verb not in lexicon: De boer ziet het paard. (zien, paard rank withheld); blank boer unchanged
+vowel-minimal-pairs	koe	vowel-minimal-pairs.4,vowel-minimal-pairs.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): het paard (rank withheld); blank boer unchanged
+vowel-minimal-pairs	soep	vowel-minimal-pairs.5	unmatched	T	Blank/headword: soep (oe vowel contrasted with eu in neus), the skill target
+vowel-minimal-pairs	fietsen	vowel-minimal-pairs.6	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Verb reading above the cutoff (fietsen rank withheld): Na het lopen (lopen rank withheld); blank neus unchanged
+vowel-minimal-pairs	is	vowel-minimal-pairs.10,vowel-minimal-pairs.6	mixed	B	zijn (AUX) rank withheld
+vowel-minimal-pairs	haard	vowel-minimal-pairs.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: bij de deur (deur rank withheld); blank hout unchanged
+vowel-minimal-pairs	mus	vowel-minimal-pairs.9	unmatched	T	Blank/headword: mus (vowel contrast), the skill target
+vowel-minimal-pairs	tak	vowel-minimal-pairs.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): De mus zit in de boom. (boom rank withheld); blank mus unchanged
+vowel-minimal-pairs	geverfd	vowel-minimal-pairs.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental participle not in lexicon (verven rank withheld): De muur is pas gebouwd. (bouwen rank withheld); blank muur unchanged
+vowel-minimal-pairs	maart	vowel-minimal-pairs.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): voor zaterdag (zaterdag rank withheld); probe target huur unchanged
+vowel-minimal-pairs	betaald	vowel-minimal-pairs.p3	mixed	B	Participle of betalen (VERB), rank withheld; noun reading not used
+everyday-connectors	soep	everyday-connectors.1,everyday-connectors.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: Ik neem thee en een ei. (thee rank withheld ei rank withheld); blank en unchanged
+everyday-connectors	broodje	everyday-connectors.1,everyday-connectors.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: replaced together with soep (thee en een ei); blank en unchanged
+everyday-connectors	is	everyday-connectors.2,everyday-connectors.teaching.examples.2	mixed	B	zijn (AUX) rank withheld
+everyday-connectors	kan	everyday-connectors.7	mixed	B	Contextual lemma [I]: kunnen (AUX), rank withheld
+everyday-connectors	fiets	everyday-connectors.9	mixed	B	Contextual lemma [I]: fiets (NOUN), rank withheld
+invitations-and-arrangements	kwart	invitations-and-arrangements.2,invitations-and-arrangements.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Vier uur past me goed. (uur rank withheld); blank past unchanged
+invitations-and-arrangements	kan	invitations-and-arrangements.3,invitations-and-arrangements.7,invitations-and-arrangements.teaching.contrast.1	mixed	B	Contextual lemma [I]: kunnen (AUX), rank withheld
+invitations-and-arrangements	ingang	invitations-and-arrangements.4,invitations-and-arrangements.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): bij het station (rank withheld); blank afspreken unchanged, probe options updated
+invitations-and-arrangements	afspreken	invitations-and-arrangements.4,invitations-and-arrangements.p2	unmatched	T	Blank/headword: afspreken (arrange to meet), the skill target
+invitations-and-arrangements	schikt	invitations-and-arrangements.6	unmatched	T	Blank/headword: Schikt (does it suit), named in the skill description
+invitations-and-arrangements	donderdagmiddag	invitations-and-arrangements.6	unmatched	B	Transparent compound donderdag (NOUN) + middag (NOUN), both in band [I]
+invitations-and-arrangements	meekomen	invitations-and-arrangements.8	unmatched	T	Blank/headword: meekomen (come along), the skill target
+invitations-and-arrangements	verzetten	invitations-and-arrangements.9	above	T	Blank/headword: verzetten (reschedule), the skill target
+invitations-and-arrangements	agenda	invitations-and-arrangements.10	above	T	Blank/headword: agenda (diary), the skill target
+online-transactions	vul	online-transactions.1,online-transactions.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: vullen (invullen, enter), rank withheld imperative
+online-transactions	afleveradres	online-transactions.1,online-transactions.teaching.examples.1	unmatched	T	Blank/headword: afleveradres (delivery address), the skill target
+online-transactions	bevestiging	online-transactions.2,online-transactions.p1,online-transactions.teaching.examples.2	above	T	Blank/probe target: bevestiging (confirmation), named in the skill description
+online-transactions	mail	online-transactions.2,online-transactions.p1,online-transactions.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Ik heb een bevestiging gekregen.; blank bevestiging unchanged
+online-transactions	bestelling	online-transactions.3,online-transactions.teaching.contrast.1	above	T	Blank/headword: bestelling (order), the skill target
+online-transactions	is	online-transactions.3,online-transactions.p3,online-transactions.teaching.contrast.1	mixed	B	zijn (AUX) rank withheld
+online-transactions	klik	online-transactions.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental verb not in lexicon: Druk op betalen (drukken rank withheld); blank betalen unchanged
+online-transactions	kan	online-transactions.5	mixed	B	Contextual lemma [I]: kunnen (AUX), rank withheld
+online-transactions	boeking	online-transactions.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: Kan ik mijn afspraak nog wijzigen? (afspraak rank withheld); blank wijzigen unchanged
+online-transactions	wijzigen	online-transactions.5	above	T	Blank/headword: wijzigen (change), named in the skill description
+online-transactions	online	online-transactions.6,online-transactions.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental loanword not in lexicon: Ik wil de afspraak graag annuleren.; probe target annuleren unchanged
+online-transactions	annuleren	online-transactions.6,online-transactions.p2	above	T	Blank/probe target: annuleren (cancel), named in the skill description
+online-transactions	tijdvak	online-transactions.7	unmatched	T	Blank/headword: tijdvak (time slot), the skill target
+online-transactions	bezorging	online-transactions.7	unmatched	T	Delivery word of the skill topic (choose delivery or collection); a safe in-band rewrite (levering rank withheld bezorgen … as noun phrase) was not certain enough, kept as topic vocabulary of the skill [I]
+online-transactions	pakket	online-transactions.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Je kunt het boek morgen afhalen. (boek rank withheld); blank afhalen unchanged
+online-transactions	afhalen	online-transactions.8	unmatched	T	Blank/headword: afhalen (collect), named in the skill description
+online-transactions	typ	online-transactions.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental verb above the cutoff (typen rank withheld): Ik vul het bestelnummer in. (vullen rank withheld); blank bestelnummer unchanged
+online-transactions	bestelnummer	online-transactions.9	unmatched	T	Blank/headword: bestelnummer (order number), the skill target
+online-transactions	vak	online-transactions.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): removed with typ (Ik vul het bestelnummer in.); blank bestelnummer unchanged
+online-transactions	verzendkosten	online-transactions.10	unmatched	T	Blank/headword: verzendkosten (shipping costs), the skill target
+online-transactions	staan	online-transactions.10	mixed	B	staan (VERB), rank withheld
+online-transactions	bedrag	online-transactions.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): onder de prijs (prijs rank withheld); blank verzendkosten unchanged
+online-transactions	inschrijving	online-transactions.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Het werk is voltooid. (werk rank withheld); probe target voltooid unchanged
+online-transactions	voltooid	online-transactions.p3	above	T	Probe target: voltooid (complete), the skill target
+relaying-the-main-point	lift	relaying-the-main-point.1,relaying-the-main-point.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: de deur (deur rank withheld); blank dat unchanged
+relaying-the-main-point	is	relaying-the-main-point.1,relaying-the-main-point.6,relaying-the-main-point.teaching.examples.1	mixed	B	zijn (AUX) rank withheld
+relaying-the-main-point	zijdeur	relaying-the-main-point.3,relaying-the-main-point.p1,relaying-the-main-point.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental compound not in lexicon: de andere deur / voordeur (deur rank withheld); blank nemen and probe logic unchanged
+relaying-the-main-point	mail	relaying-the-main-point.4,relaying-the-main-point.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): In de brief (brief rank withheld); blank begint unchanged
+relaying-the-main-point	omroep	relaying-the-main-point.6	above	T	Named in the skill description (de omroep zegt dat), the frame the skill teaches
+relaying-the-main-point	gewijzigd	relaying-the-main-point.6	above	T	Blank: participle gewijzigd in the frame De omroep zegt dat ... is gewijzigd
+relaying-the-main-point	meenemen	relaying-the-main-point.7	unmatched	T	Blank/headword: separable verb meenemen, the item target
+relaying-the-main-point	balie	relaying-the-main-point.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): de winkel (rank withheld); blank sluit unchanged
+relaying-the-main-point	woensdag	relaying-the-main-point.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): zaterdag (rank withheld); blank sluit unchanged
+relaying-the-main-point	sluit	relaying-the-main-point.8	unmatched	B	Contextual lemma and use [I]: sluiten (VERB), rank withheld third person present
+relaying-the-main-point	online	relaying-the-main-point.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental loanword not in lexicon: de vergadering vanavond is; blank is unchanged
+relaying-the-main-point	kaart	relaying-the-main-point.10	mixed	B	Contextual lemma [I]: kaart (NOUN, map), rank withheld
+relaying-the-main-point	fietspad	relaying-the-main-point.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: de weg (weg rank withheld); blank eindigt unchanged
+relaying-the-main-point	eindigt	relaying-the-main-point.10	unmatched	B	Contextual lemma and use [I]: eindigen (VERB), rank withheld third person present
+group-task-language	schrijf	group-task-language.3,group-task-language.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: schrijven (VERB), rank withheld first person present (opschrijven)
+group-task-language	foto's	group-task-language.6	unmatched	B	Plural of foto (NOUN), rank withheld spelled with apostrophe [I]
+group-task-language	uit	group-task-language.6	mixed	B	Contextual lemma [I]: uit (particle of uitzoeken), ADP rank withheld
+group-task-language	kan	group-task-language.7	mixed	B	Contextual lemma [I]: kunnen (AUX), rank withheld
+group-task-language	presenteren	group-task-language.7	above	T	Blank/headword: presenteren (present), group-task vocabulary the skill teaches
+group-task-language	verdelen	group-task-language.8	above	T	Blank/headword: verdelen (divide the tasks), named in the skill (share out jobs)
+group-task-language	eerste	group-task-language.10	mixed	B	Ordinal of een (één NUM rank withheld) [I]
+group-task-language	noteren	group-task-language.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Wie wil de namen opschrijven? (schrijven rank withheld); the probe reply Ik schrijf ze wel op stays correct
+telling-what-you-did	aardbeien	telling-what-you-did.2,telling-what-you-did.p1,telling-what-you-did.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: kaas (rank withheld); blank heb unchanged
+telling-what-you-did	ingang	telling-what-you-did.3,telling-what-you-did.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): bij het station (rank withheld); blank was unchanged
+telling-what-you-did	geluncht	telling-what-you-did.8	unmatched	T	Blank/headword: participle geluncht in the conversational perfect the skill teaches
+telling-what-you-did	nam	telling-what-you-did.9	mixed	T	Blank: simple past nam (nemen rank withheld) the skill teaches (was, had, ging, nam)
+telling-what-you-did	thuiskwam	telling-what-you-did.10	unmatched	B	Transparent separable verb thuis (ADV) + komen (VERB), past in a subordinate clause [I]
+telling-what-you-did	rit	telling-what-you-did.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): de hele reis (reis rank withheld); blank unchanged
+telling-what-you-did	noor	telling-what-you-did.p3	above	N	Noor, a first name
+polite-requests	dichtdoen	polite-requests.2,polite-requests.teaching.examples.2	unmatched	B	Transparent separable verb dicht (ADJ) + doen (VERB, very high rank) [I]
+polite-requests	schaal	polite-requests.5,polite-requests.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): dat bord (bord rank withheld); blank doorgeven unchanged
+polite-requests	doorgeven	polite-requests.5,polite-requests.p2	unmatched	T	Blank/headword: separable verb doorgeven (pass along), the item target
+polite-requests	handtekening	polite-requests.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Wilt u de tas hier zetten? (tas rank withheld); blank zetten unchanged
+polite-requests	lamp	polite-requests.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): het licht aandoen (licht rank withheld); blank aandoen unchanged
+polite-requests	aandoen	polite-requests.8	unmatched	T	Blank/headword: separable verb aandoen (switch on), the item target
+polite-requests	is	polite-requests.9	mixed	B	zijn (AUX) rank withheld
+polite-requests	uitleg	polite-requests.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Zou u dat kort willen herhalen?; blank herhalen unchanged
+polite-requests	herhalen	polite-requests.10	above	T	Blank/headword: herhalen (repeat), the item target in the zou u ... willen frame
+informal-messages	hé	informal-messages.1,informal-messages.teaching.examples.1	unmatched	T	Blank/headword: Hé, an informal opening named in the skill description
+informal-messages	noor	informal-messages.1,informal-messages.teaching.examples.1	above	N	Noor, a first name
+informal-messages	ff	informal-messages.2,informal-messages.p1,informal-messages.teaching.examples.2	unmatched	T	Blank/headword: ff (= even), named in the skill description
+informal-messages	mss	informal-messages.3,informal-messages.p3,informal-messages.teaching.contrast.1	unmatched	T	Blank/headword: mss (= misschien), named in the skill description
+informal-messages	groetjes	informal-messages.4	unmatched	T	Blank/headword: groetjes, named in the skill description
+informal-messages	app	informal-messages.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: Ik stuur je straks het adres. (sturen rank withheld); blank straks unchanged
+informal-messages	dankjewel	informal-messages.7	unmatched	T	Blank/headword: Dankjewel, informal thanks the skill teaches
+informal-messages	berichtje	informal-messages.7	unmatched	B	Diminutive of bericht (NOUN rank withheld) with -je [I]
+informal-messages	ingang	informal-messages.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): bij het station (rank withheld); blank jij unchanged
+informal-messages	doei	informal-messages.10	unmatched	T	Blank/headword: Doei, an informal closing the skill teaches
+softening-even-maar-eens	meekijken	softening-even-maar-eens.1,softening-even-maar-eens.teaching.examples.1	unmatched	B	Transparent separable verb mee (ADP) + kijken (VERB) [I]
+softening-even-maar-eens	is	softening-even-maar-eens.2,softening-even-maar-eens.p1,softening-even-maar-eens.teaching.examples.2	mixed	B	zijn (AUX) rank withheld
+softening-even-maar-eens	soep	softening-even-maar-eens.3,softening-even-maar-eens.p2,softening-even-maar-eens.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: Proef eens van de koffie. (koffie rank withheld); blank eens unchanged, probe options updated
+softening-even-maar-eens	hardop	softening-even-maar-eens.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Lees deze zin eens voor. (voor, standard separable particle of voorlezen); blank eens unchanged
+flemish-everyday-recognition	goesting	flemish-everyday-recognition.1,flemish-everyday-recognition.p1,flemish-everyday-recognition.teaching.examples.1	unmatched	T	Blank/probe target: Flemish goesting, named in the skill description
+flemish-everyday-recognition	voetpad	flemish-everyday-recognition.2,flemish-everyday-recognition.teaching.examples.2	unmatched	T	Blank/headword: Flemish voetpad (pavement), the skill target
+flemish-everyday-recognition	frigo	flemish-everyday-recognition.3,flemish-everyday-recognition.p3,flemish-everyday-recognition.teaching.contrast.1	unmatched	T	Blank/probe target: Flemish frigo (fridge), named in the skill description
+flemish-everyday-recognition	gsm	flemish-everyday-recognition.4	unmatched	T	Blank/headword: Belgian gsm (mobile phone), the skill target
+flemish-everyday-recognition	nonkel	flemish-everyday-recognition.6	unmatched	T	Blank/headword: Flemish nonkel (uncle), the skill target
+flemish-everyday-recognition	gent	flemish-everyday-recognition.6	above	N	Gent, a city in Belgium
+flemish-everyday-recognition	zetel	flemish-everyday-recognition.7	above	T	Blank/headword: Flemish zetel (sofa), the skill target
+flemish-everyday-recognition	is	flemish-everyday-recognition.8	mixed	B	zijn (AUX) rank withheld
+flemish-everyday-recognition	frituur	flemish-everyday-recognition.8	unmatched	T	Blank/headword: Belgian frituur (chip shop), the skill target
+flemish-everyday-recognition	biljet	flemish-everyday-recognition.10	above	T	Blank/headword: Belgian biljet (ticket), the skill target
+flemish-everyday-recognition	sap	flemish-everyday-recognition.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: De melk staat koud in de frigo. (melk rank withheld); probe target frigo unchanged
+posture-verbs-staan-liggen-zitten	fles	posture-verbs-staan-liggen-zitten.1,posture-verbs-staan-liggen-zitten.p1,posture-verbs-staan-liggen-zitten.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): Het glas (glas rank withheld); blank staat unchanged
+posture-verbs-staan-liggen-zitten	rechtop	posture-verbs-staan-liggen-zitten.1,posture-verbs-staan-liggen-zitten.9,posture-verbs-staan-liggen-zitten.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: removed (Het glas staat naast het bord. / De boeken staan in de kamer.); blanks staat/staan unchanged
+posture-verbs-staan-liggen-zitten	plat	posture-verbs-staan-liggen-zitten.10,posture-verbs-staan-liggen-zitten.2,posture-verbs-staan-liggen-zitten.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): removed (De brief ligt op de tafel. / De tas ligt op de grond.); blank ligt unchanged
+posture-verbs-staan-liggen-zitten	mat	posture-verbs-staan-liggen-zitten.2,posture-verbs-staan-liggen-zitten.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): op de tafel (tafel rank withheld); blank ligt unchanged
+posture-verbs-staan-liggen-zitten	suikerpot	posture-verbs-staan-liggen-zitten.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: De pot (pot rank withheld); blank staat unchanged
+posture-verbs-staan-liggen-zitten	kleed	posture-verbs-staan-liggen-zitten.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: De jas ligt op de vloer. (jas rank withheld); blank ligt unchanged
+posture-verbs-staan-liggen-zitten	kapstok	posture-verbs-staan-liggen-zitten.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: aan de muur (muur rank withheld); blank hangen unchanged
+posture-verbs-staan-liggen-zitten	boeken	posture-verbs-staan-liggen-zitten.9	mixed	B	Contextual lemma [I]: boek (NOUN), rank withheld plural
+posture-verbs-staan-liggen-zitten	staan	posture-verbs-staan-liggen-zitten.9	mixed	B	staan (VERB), rank withheld
+posture-verbs-staan-liggen-zitten	plank	posture-verbs-staan-liggen-zitten.10,posture-verbs-staan-liggen-zitten.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): De boeken staan in de kamer. / De tas ligt op de grond.; blanks unchanged
+posture-verbs-staan-liggen-zitten	spijker	posture-verbs-staan-liggen-zitten.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): De foto hangt aan de muur.; probe target hangt unchanged
+adverbs-and-degree-words	praat	adverbs-and-degree-words.1,adverbs-and-degree-words.teaching.examples.1	mixed	B	Contextual lemma and use [I]: praten (VERB), rank withheld third person present
+adverbs-and-degree-words	is	adverbs-and-degree-words.2,adverbs-and-degree-words.4,adverbs-and-degree-words.teaching.examples.2	mixed	B	zijn (AUX) rank withheld
+adverbs-and-degree-words	heet	adverbs-and-degree-words.2,adverbs-and-degree-words.p1,adverbs-and-degree-words.teaching.examples.2	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Adjective reading heet (rank withheld above) is used: te warm (warm rank withheld); blank te unchanged
+adverbs-and-degree-words	waait	adverbs-and-degree-words.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental verb above the cutoff (waaien rank withheld): Het regent nogal hard. (regenen rank withheld); blank nogal unchanged
+quantifiers-and-measure-phrases	appels	quantifiers-and-measure-phrases.1,quantifiers-and-measure-phrases.teaching.contrast.1,quantifiers-and-measure-phrases.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (appel rank withheld): twee kilo vis (vis rank withheld) and twee van de boeken (rank withheld); blanks kilo/van unchanged
+quantifiers-and-measure-phrases	is	quantifiers-and-measure-phrases.2,quantifiers-and-measure-phrases.teaching.examples.2	mixed	B	zijn (AUX) rank withheld
+quantifiers-and-measure-phrases	liter	quantifiers-and-measure-phrases.2,quantifiers-and-measure-phrases.p3,quantifiers-and-measure-phrases.teaching.examples.2	above	T	Unit named in the skill description (kilo and liter); blank/probe target of the measure-phrase items
+quantifiers-and-measure-phrases	boeken	quantifiers-and-measure-phrases.5	mixed	B	Contextual lemma [I]: boek (NOUN), rank withheld plural
+quantifiers-and-measure-phrases	kaart	quantifiers-and-measure-phrases.6	mixed	B	Contextual lemma [I]: kaart (NOUN, card), rank withheld
+quantifiers-and-measure-phrases	soep	quantifiers-and-measure-phrases.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: Voor het eten heb ik drie liter water nodig. (eten rank withheld); probe answer unchanged
+nog-al-pas-and-negative-words	is	nog-al-pas-and-negative-words.1,nog-al-pas-and-negative-words.9,nog-al-pas-and-negative-words.teaching.examples.1	mixed	B	zijn (AUX) rank withheld
+nog-al-pas-and-negative-words	drink	nog-al-pas-and-negative-words.3,nog-al-pas-and-negative-words.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: drinken (VERB), rank withheld first person present
+nog-al-pas-and-negative-words	meer	nog-al-pas-and-negative-words.3,nog-al-pas-and-negative-words.p3,nog-al-pas-and-negative-words.teaching.contrast.1	mixed	B	Contextual lemma [I]: veel (ADV, comparative meer, niet meer = no longer), rank withheld
+nog-al-pas-and-negative-words	kan	nog-al-pas-and-negative-words.7	mixed	B	Contextual lemma [I]: kunnen (AUX), rank withheld
+verb-spelling-d-and-t	achttien	verb-spelling-d-and-t.1,verb-spelling-d-and-t.p1,verb-spelling-d-and-t.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental numeral above the cutoff (rank withheld): wordt morgen tien (tien rank withheld); blank wordt unchanged
+verb-spelling-d-and-t	lawaai	verb-spelling-d-and-t.2,verb-spelling-d-and-t.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: van het werk (werk rank withheld); blank Word unchanged
+verb-spelling-d-and-t	is	verb-spelling-d-and-t.10,verb-spelling-d-and-t.3,verb-spelling-d-and-t.teaching.contrast.1	mixed	B	zijn (AUX) rank withheld
+verb-spelling-d-and-t	grappig	verb-spelling-d-and-t.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word not in lexicon: Ik vind de film leuk. (leuk rank withheld); blank vind unchanged
+verb-spelling-d-and-t	betaald	verb-spelling-d-and-t.7	mixed	T	Blank: weak participle betaald (betalen rank withheld), the -d/-t spelling target
+verb-spelling-d-and-t	kaart	verb-spelling-d-and-t.8	mixed	B	Contextual lemma [I]: kaart (NOUN, card), rank withheld
+confusable-verbs	is	confusable-verbs.2,confusable-verbs.teaching.examples.2	mixed	B	zijn (AUX) rank withheld
+confusable-verbs	vaas	confusable-verbs.5,confusable-verbs.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): het glas (glas rank withheld); blanks zet/staat unchanged
+confusable-verbs	paraplu	confusable-verbs.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): een jas (jas rank withheld); probe answer unchanged
+relative-clauses-die-dat	is	relative-clauses-die-dat.1,relative-clauses-die-dat.teaching.examples.1,relative-clauses-die-dat.teaching.examples.2	mixed	B	zijn (AUX) rank withheld
+relative-clauses-die-dat	verpleegkundige	relative-clauses-die-dat.1,relative-clauses-die-dat.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental word above the cutoff (rank withheld): is dokter (dokter rank withheld); blank die unchanged
+relative-clauses-die-dat	liedjes	relative-clauses-die-dat.3,relative-clauses-die-dat.teaching.contrast.1	unmatched	B	Diminutive plural of lied (NOUN rank withheld) with -jes [I]
+relative-clauses-die-dat	neefje	relative-clauses-die-dat.6	unmatched	B	Diminutive of neef (NOUN rank withheld) with -je [I]
+relative-clauses-die-dat	klemt	relative-clauses-die-dat.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental verb above the cutoff (klemmen rank withheld): Het raam dat open staat, moet dicht. (staan rank withheld); blank dat unchanged
+relative-clauses-die-dat	aanhebt	relative-clauses-die-dat.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see nl-proposed-rewrites.jsonl): Incidental verb not in lexicon: De jas die je draagt, is mooi. (dragen rank withheld); blank die unchanged

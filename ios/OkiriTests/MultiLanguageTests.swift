@@ -29,7 +29,7 @@ struct MultiLanguageTests {
             scratch.defaults.set(try JSONEncoder().encode(LearnerLanguages(active: first.code)),
                                  forKey: AppStore.learnerLanguagesKey)
         }
-        let s = AppStore(persistence: scratch.defaults, languageRegistry: Self.registry)
+        let s = AppStore(persistence: scratch.defaults, languageRegistry: Self.registry, allowsSyntheticLanguages: true)
         s.probeContent = EngineFixtures.syntheticProbes
         return s
     }
@@ -87,7 +87,7 @@ struct MultiLanguageTests {
         scratch.defaults.set(["2027-01-14", "2027-01-15"], forKey: "ff.masteryDays.v1")
         scratch.defaults.set(77, forKey: "ff.xp.v1")
 
-        let s = AppStore(persistence: scratch.defaults, languageRegistry: Self.registry)
+        let s = AppStore(persistence: scratch.defaults, languageRegistry: Self.registry, allowsSyntheticLanguages: true)
         let legacy = TargetLanguageConfig.legacySaveLanguageCode
         #expect(s.learnerLanguages.codes == [legacy] && s.activeLanguageCode == legacy)
         #expect(s.gaps.map(\.id) == ["old-1"] && s.abilityTheta == 1.1 && s.hasCompletedAssessment)
@@ -98,7 +98,7 @@ struct MultiLanguageTests {
         s.flush()
         #expect(s.gaps.first?.language == nil, "an old card is the authored-content language's, never rewritten")
         #expect(GraderLanguageRules.rules(forGap: s.gaps[0]) == GraderLanguageRules.rules(for: legacy))
-        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: Self.registry)
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: Self.registry, allowsSyntheticLanguages: true)
         #expect(relaunched.learnerLanguages.codes == [legacy])
         #expect(relaunched.gaps.map(\.id) == ["old-1"] && relaunched.abilityTheta == 1.1 && relaunched.xp == 77)
         #expect(scratch.defaults.data(forKey: AppStore.languageRecordsKey) == nil)
@@ -121,6 +121,97 @@ struct MultiLanguageTests {
     }
 
     // MARK: Switching and isolation
+
+    @Test func feedActivationChangesForEachLearnerAndTargetVisit() throws {
+        let scratch = ScratchDefaults()
+        let first = TargetLanguageConfig.default
+        let second = other(than: first)
+        let s = try store(scratch, first: first)
+        let initial = s.feedActivationID
+        try #require(s.switchTargetLanguage(to: first.code, now: now))
+        #expect(s.feedActivationID == initial)
+
+        try #require(s.switchTargetLanguage(to: second.code, now: now))
+        let secondVisit = s.feedActivationID
+        try #require(s.switchTargetLanguage(to: first.code, now: now))
+        #expect(Set([initial, secondVisit, s.feedActivationID]).count == 3)
+
+        let guestVisit = s.feedActivationID
+        s.beginSession(userId: "test-learner")
+        let signedInVisit = s.feedActivationID
+        #expect(signedInVisit != guestVisit)
+        s.beginSession(userId: "test-learner")
+        #expect(s.feedActivationID == signedInVisit)
+
+        s.beginSession(userId: "other-test-learner")
+        let otherLearnerVisit = s.feedActivationID
+        #expect(otherLearnerVisit != signedInVisit)
+        s.clearForSignOut()
+        let signedOutVisit = s.feedActivationID
+        #expect(signedOutVisit != otherLearnerVisit)
+        s.resetProgress()
+        #expect(s.feedActivationID != signedOutVisit)
+    }
+
+    @Test func comprehensionReadsOnlyTheCurrentTargetEvidenceAndTheParkedTargetsLevel() throws {
+        let spanish = TargetLanguageConfig.synthetic("es", capabilities: [.lexicon])
+        let s = AppStore(persistence: nil, languageRegistry: [.french, spanish], allowsSyntheticLanguages: true)
+        let lemma = 4_242
+        let band = 6
+        let frenchFeed = FeedModel(store: s, language: .french)
+        let spanishFeed = FeedModel(store: s, language: spanish)
+        let profile = FeedLexProfile(lemmaIds: [lemma], counts: [12], bands: [band], forms: [:], wps: nil, sps: nil)
+        let card = FeedItem(id: "shared-id", kind: .short, topic: .science, level: .B1,
+                            title: "Synthetic clip", source: FeedSource(creator: "fixture", platform: .youtube, url: nil),
+                            video: FeedVideo(videoId: "fixture0001", durationSeconds: 12, isShort: true, thumbnailUrl: "",
+                                             isTargetLanguageAudio: true, requiresTargetTranscript: false),
+                            lex: profile)
+
+        func recordProof() {
+            s.recordVocabularyAnswer(lemmaId: lemma, band: band, correct: true, format: .multipleChoice,
+                                     now: now.addingTimeInterval(-day))
+            s.recordVocabularyAnswer(lemmaId: lemma, band: band, correct: true, format: .translation, now: now)
+        }
+
+        s.hasCompletedAssessment = true
+        s.abilityTheta = 1.4
+        recordProof()
+        let french = try #require(frenchFeed.scoringInputs(now: now).vocabulary)
+        #expect(french.languageCode == "fr" && french.level == .B2 && french.isProven(lemma))
+        frenchFeed.lexProfiles[card.id] = profile
+        #expect(frenchFeed.flowZone(for: card) == .comfort)
+        let unopenedSpanish = spanishFeed.scoringInputs(now: now)
+        #expect(unopenedSpanish.comprehension?.level == nil && unopenedSpanish.comprehension?.tolerance == 0)
+        #expect(unopenedSpanish.vocabulary?.trackedKnown[lemma] == nil)
+        #expect(spanishFeed.flowZone(for: card) == .hard)
+        let initialTaste = s.feedTaste
+        spanishFeed.record(.liked, for: card, now: now)
+        spanishFeed.setStretch(true)
+        #expect(s.feedTaste == initialTaste)
+
+        #expect(s.switchTargetLanguage(to: spanish.code, now: now))
+        #expect(frenchFeed.flowZone(for: card) == .hard, "the old activation's memoized French evidence is stale")
+        let freshSpanish = spanishFeed.scoringInputs(now: now)
+        let fresh = try #require(freshSpanish.vocabulary)
+        let context = try #require(freshSpanish.comprehension)
+        #expect(fresh.languageCode == "es" && fresh.trackedKnown[lemma] == nil && !fresh.isProven(lemma))
+        #expect(Comprehensibility.assess(lex: profile, itemLevel: card.level, snapshot: french, context: context).coverage == nil)
+        spanishFeed.playbackUnavailable(card, code: 150, preloaded: true, now: now)
+        #expect(spanishFeed.scoringInputs(now: now).vocabulary == fresh)
+
+        s.recordWordTap(lemmaId: lemma, band: band, now: now)
+        #expect(spanishFeed.scoringInputs(now: now).vocabulary?.isProven(lemma) == false)
+        recordProof()
+        let qualifiedSpanish = try #require(spanishFeed.scoringInputs(now: now).vocabulary)
+        #expect(qualifiedSpanish.isProven(lemma))
+        #expect(qualifiedSpanish.knownProbability(lemmaId: lemma, band: band) == 1)
+
+        let parkedFrench = frenchFeed.scoringInputs(now: now)
+        #expect(parkedFrench.comprehension?.level == .B2)
+        #expect(parkedFrench.vocabulary?.languageCode == "fr" && parkedFrench.vocabulary?.trackedKnown[lemma] == nil)
+        #expect(s.switchTargetLanguage(to: "fr", now: now))
+        #expect(frenchFeed.scoringInputs(now: now).vocabulary?.isProven(lemma) == true)
+    }
 
     @Test(arguments: TargetLanguageConfig.testRuns)
     func aSwitchChangesEverythingAndLeaksNothing(_ first: TargetLanguageConfig) throws {

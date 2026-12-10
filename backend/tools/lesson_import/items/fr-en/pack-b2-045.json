@@ -1,0 +1,170 @@
+{
+ "case": "pack-b2-045",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.84,
+  "issues": [
+   {
+    "question": null,
+    "code": "level"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [
+    {
+     "question": null,
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "e761787a-fba3-48ec-8ea7-0f34b0d2a54d",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "impression",
+   "personnel",
+   "censé",
+   "tueur",
+   "autour"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Around, Supposed To and Killers",
+  "intro": null,
+  "entries": [
+   {
+    "form": "impression",
+    "meaning": "impression, feeling",
+    "example": "J'ai une bonne impression.",
+    "exampleMeaning": "I have a good impression."
+   },
+   {
+    "form": "personnel",
+    "meaning": "personal",
+    "example": "C'est personnel.",
+    "exampleMeaning": "It's personal."
+   },
+   {
+    "form": "censé",
+    "meaning": "supposed to",
+    "example": "Il est censé être ici.",
+    "exampleMeaning": "He is supposed to be here."
+   },
+   {
+    "form": "tueur",
+    "meaning": "killer",
+    "example": "Le tueur est dans le film.",
+    "exampleMeaning": "The killer is in the film."
+   },
+   {
+    "form": "autour",
+    "meaning": "around (used as autour de)",
+    "example": "Il y a des arbres autour de la maison.",
+    "exampleMeaning": "There are trees around the house."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"killer\"?",
+    "statement": null,
+    "options": [
+     "autour",
+     "impression",
+     "tueur"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tueur",
+    "meaning": "killer",
+    "hint": null,
+    "explanation": "Un tueur is a killer: \"Le tueur est dans le film.\"",
+    "conceptId": null,
+    "targets": [
+     "tueur"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word censé means \"killer\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "censé",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Censé means \"supposed to\". The word for a killer is tueur.",
+    "conceptId": null,
+    "targets": [
+     "censé",
+     "tueur"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il y a des arbres _____ de la maison.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "autour",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "autour",
+    "meaning": "around",
+    "hint": "There are trees around the house.",
+    "explanation": "Autour de means \"around\". It is always followed by de before the place.",
+    "conceptId": null,
+    "targets": [
+     "autour"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:727.728.729.730.731"
+ }
+}

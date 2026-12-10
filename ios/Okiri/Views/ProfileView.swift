@@ -448,7 +448,7 @@ struct ProfileView: View {
             SectionHeader(title: "Settings")
             VStack(spacing: 0) {
                 settingsRow(icon: "books.vertical.fill", tint: Theme.secondary,
-                            title: "Library", subtitle: "Your words, phrases and saved clips",
+                            title: "Library", subtitle: "Your words, phrases, review sets and saved clips",
                             hint: "Opens your Library") {
                     showLibrary = true
                 }
@@ -531,7 +531,7 @@ struct ProfileView: View {
     private var accountSection: some View {
         VStack(alignment: .leading, spacing: Space.md) {
             SectionHeader(title: "Account")
-            PlanStatusRow()   // MZ-7: the plan ("Okiri Beta" in the beta build)
+            PlanStatusRow()   // MZ-7: the plan ("Okiri" in the all-open launch build)
             if store.isGuest {
                 guestAccountButton
             } else {
@@ -1017,5 +1017,139 @@ struct ErrorPatternCard: View {
         }
         .cardStyle(padding: 14, cornerRadius: 20)
         .accessibilityElement(children: .combine)
+    }
+}
+
+
+/// Personal Library collections. Set settings are separate from the card's review history.
+struct LibraryReviewSetsView: View {
+    @Environment(AppStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @State private var creating = false
+    @State private var name = ""
+    let scope: LibraryReviewScope
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if store.libraryReviewScope == scope {
+                    ForEach(store.libraryReviewSets) { set in
+                        NavigationLink {
+                            LibraryReviewSetView(setID: set.id)
+                        } label: {
+                            Text(set.name)
+                        }
+                    }
+                    Button {
+                        name = ""
+                        creating = true
+                    } label: {
+                        Label("New set", systemImage: "plus")
+                    }
+                }
+            }
+            .navigationTitle("Review sets")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+            .alert("New review set", isPresented: $creating) {
+                TextField("Set name", text: $name)
+                Button("Cancel", role: .cancel) {}
+                Button("Create") {
+                    store.createLibraryReviewSet(named: name, scope: scope)
+                }
+                .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+        }
+        .onChange(of: store.libraryReviewScope) { _, newScope in
+            if newScope != scope { dismiss() }
+        }
+    }
+}
+
+private struct LibraryReviewSetView: View {
+    @Environment(AppStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @State private var renaming = false
+    @State private var deleting = false
+    @State private var editingCards = false
+    @State private var name = ""
+    @State private var reviewQueue: SwipeReviewQueue?
+    let setID: UUID
+
+    var body: some View {
+        if let set = store.libraryReviewSet(setID) {
+            let queue = store.swipeReviewQueue(setID: setID)
+            let cards = store.libraryReviewCandidates
+            List {
+                Button {
+                    reviewQueue = store.swipeReviewQueue(setID: setID)
+                } label: {
+                    Label(queue.isDue ? "Review due cards" : "Review ahead", systemImage: "play.fill")
+                }
+                .disabled(queue.isEmpty)
+                Section {
+                    Button(editingCards ? "Done editing cards" : "Edit cards") {
+                        editingCards.toggle()
+                    }
+                    ForEach(cards.filter { editingCards || set.cardIDs.contains($0.id) }) { card in
+                        if editingCards {
+                            Toggle(isOn: Binding(
+                                get: { store.libraryReviewSet(setID)?.cardIDs.contains(card.id) == true },
+                                set: { store.setLibraryReviewMembership(cardID: card.id, in: setID, included: $0) }
+                            )) {
+                                cardLabel(card)
+                            }
+                        } else {
+                            cardLabel(card)
+                        }
+                    }
+                } header: {
+                    Text("Cards")
+                }
+                Section {
+                    Button("Rename set") {
+                        name = set.name
+                        renaming = true
+                    }
+                    Button("Delete set", role: .destructive) { deleting = true }
+                }
+            }
+            .navigationTitle(set.name)
+            .alert("Rename review set", isPresented: $renaming) {
+                TextField("Set name", text: $name)
+                Button("Cancel", role: .cancel) {}
+                Button("Save") { store.renameLibraryReviewSet(setID, to: name) }
+                    .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+            .confirmationDialog("Delete this review set?", isPresented: $deleting, titleVisibility: .visible) {
+                Button("Delete set", role: .destructive) {
+                    store.deleteLibraryReviewSet(setID)
+                    dismiss()
+                }
+            } message: {
+                Text("Your cards and their review history will stay in your Library.")
+            }
+            .fullScreenCover(isPresented: Binding(
+                get: { reviewQueue != nil },
+                set: { if !$0 { reviewQueue = nil } }
+            )) {
+                if let reviewQueue {
+                    SwipeReviewView(queue: reviewQueue).environment(store)
+                }
+            }
+        }
+    }
+
+    private func cardLabel(_ card: GapItem) -> some View {
+        VStack(alignment: .leading) {
+            Text(card.frenchWord)
+            if !card.englishTranslation.isEmpty {
+                Text(card.englishTranslation)
+                    .foregroundStyle(.secondary)
+            }
+        }
     }
 }

@@ -1,0 +1,508 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "ru",
+ "items": [
+  {
+   "id": "a-craft-feeds-its-maker",
+   "kind": "proverb",
+   "title": "Ремесло пить, ѣсть не проситъ, а само кормитъ",
+   "title_en": "A Craft Feeds Its Maker",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n158.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 151, volume IV, scan leaf n158, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/a-craft-feeds-its-maker.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "books-in-your-hands",
+   "kind": "proverb",
+   "title": "Кто больше знаетъ, тому и книги въ руки",
+   "title_en": "Books in Your Hands",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n158.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 151, volume IV, scan leaf n158, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/books-in-your-hands.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "feathers-and-learning",
+   "kind": "proverb",
+   "title": "Красна птица перьемъ, а человѣкъ ученьемъ",
+   "title_en": "Feathers and Learning",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n157.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 150, volume IV, scan leaf n157, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/feathers-and-learning.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "learn-what-is-good",
+   "kind": "proverb",
+   "title": "Учись доброму, такъ худое на умъ не пойдетъ",
+   "title_en": "Learn What Is Good",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n158.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 151, volume IV, scan leaf n158, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/learn-what-is-good.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "learning-is-light",
+   "kind": "proverb",
+   "title": "Ученье свѣтъ, а неученье тьма",
+   "title_en": "Learning Is Light",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n157.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 150, volume IV, scan leaf n157, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/learning-is-light.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "making-an-oar",
+   "kind": "proverb",
+   "title": "Не худое ремесло, кто умѣетъ сдѣлать и весло",
+   "title_en": "Making an Oar",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n158.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 151, volume IV, scan leaf n158, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/making-an-oar.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "one-tree",
+   "kind": "proverb",
+   "title": "Изъ одного дерева икона и лопата",
+   "title_en": "One Tree",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n159.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 152, volume IV, scan leaf n159, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery",
+    "religious imagery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/one-tree.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "putting-a-slip-right",
+   "kind": "proverb",
+   "title": "Не штука промашка, штука поправка",
+   "title_en": "Putting a Slip Right",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n162.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 155, volume IV, scan leaf n162, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/putting-a-slip-right.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "singing-and-dancing",
+   "kind": "proverb",
+   "title": "Учился читать да писать, а выучился пѣть да плясать",
+   "title_en": "Singing and Dancing",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n155.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 148, volume IV, scan leaf n155, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/singing-and-dancing.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "teaching-a-fish",
+   "kind": "proverb",
+   "title": "Не учи рыбу плавать! Поучи щуку плавать",
+   "title_en": "Teaching a Fish",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n157.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 150, volume IV, scan leaf n157, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/teaching-a-fish.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-bird-teaches-its-chick",
+   "kind": "proverb",
+   "title": "И птица, высидѣвъ да выкормивъ птенца, его летать учитъ",
+   "title_en": "The Bird Teaches Its Chick",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n158.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 151, volume IV, scan leaf n158, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/the-bird-teaches-its-chick.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-builder-and-the-building",
+   "kind": "proverb",
+   "title": "Каковъ строитель, такова и обитель",
+   "title_en": "The Builder and the Building",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n161.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 154, volume IV, scan leaf n161, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/the-builder-and-the-building.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-experienced-mare",
+   "kind": "proverb",
+   "title": "Старая кобыла борозды не портитъ",
+   "title_en": "The Experienced Mare",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n159.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 152, volume IV, scan leaf n159, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/the-experienced-mare.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-flat-seed",
+   "kind": "riddle",
+   "title": "Сѣмя плоско, поле гладко, кто умѣетъ, тотъ и сѣетъ; сѣмя не всходитъ, а плодъ приноситъ (Письмо)",
+   "title_en": "The Flat Seed",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n154.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 147, volume IV, scan leaf n154, section Грамота. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/ru/the-flat-seed.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-nimble-goat",
+   "kind": "proverb",
+   "title": "Жердочка тонка, да козочка прытка (и перебѣжитъ)",
+   "title_en": "The Nimble Goat",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n160.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 153, volume IV, scan leaf n160, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/the-nimble-goat.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-tailor-leaves-room",
+   "kind": "proverb",
+   "title": "Добрый портной съ запасомъ шьетъ",
+   "title_en": "The Tailor Leaves Room",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n159.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 152, volume IV, scan leaf n159, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/the-tailor-leaves-room.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "thinking-it-up",
+   "kind": "proverb",
+   "title": "Не трудно сдѣлать, да трудно задумать",
+   "title_en": "Thinking It Up",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n158.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 151, volume IV, scan leaf n158, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/thinking-it-up.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "weaving-a-bast-shoe",
+   "kind": "proverb",
+   "title": "Не учась (не умѣючи) и лаптя не сплетешь",
+   "title_en": "Weaving a Bast Shoe",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n158.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 151, volume IV, scan leaf n158, section Ученье — Наука. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/weaving-a-bast-shoe.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "what-makes-a-book-beautiful",
+   "kind": "proverb",
+   "title": "Не красна книга письмомъ, красна умомъ",
+   "title_en": "What Makes a Book Beautiful",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n154.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 147, volume IV, scan leaf n154, section Грамота. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery",
+    "period use of письмо for lettering or penmanship"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/what-makes-a-book-beautiful.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "writing-with-the-mind",
+   "kind": "proverb",
+   "title": "Не перомъ пишутъ, умомъ",
+   "title_en": "Writing with the Mind",
+   "author": "Traditional; collected by Vladimir Dahl",
+   "source": {
+    "url": "https://archive.org/download/poslovitsyrusskogonarodat3434/page/n154.jpg",
+    "edition": "Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed p. 147, volume IV, scan leaf n154, section Грамота. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Russian orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ru/writing-with-the-mind.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

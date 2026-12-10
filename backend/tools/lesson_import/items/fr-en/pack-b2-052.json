@@ -1,0 +1,163 @@
+{
+ "case": "pack-b2-052",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "3483f5b1-d334-417c-8ff9-a1695799501d",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "club",
+   "prince",
+   "dedans",
+   "jambe",
+   "boîte"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Club, Prince and Box",
+  "intro": null,
+  "entries": [
+   {
+    "form": "club",
+    "meaning": "club",
+    "example": "Nous allons au club.",
+    "exampleMeaning": "We are going to the club."
+   },
+   {
+    "form": "prince",
+    "meaning": "prince",
+    "example": "Le prince est jeune.",
+    "exampleMeaning": "The prince is young."
+   },
+   {
+    "form": "dedans",
+    "meaning": "inside",
+    "example": "Il y a un livre dedans.",
+    "exampleMeaning": "There is a book inside."
+   },
+   {
+    "form": "jambe",
+    "meaning": "leg",
+    "example": "J'ai mal à la jambe.",
+    "exampleMeaning": "My leg hurts."
+   },
+   {
+    "form": "boîte",
+    "meaning": "box",
+    "example": "La boîte est petite.",
+    "exampleMeaning": "The box is small."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does jambe mean?",
+    "statement": null,
+    "options": [
+     "box",
+     "club",
+     "leg",
+     "inside"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "jambe",
+    "meaning": "leg",
+    "hint": null,
+    "explanation": "Jambe means leg. A box is une boîte.",
+    "conceptId": null,
+    "targets": [
+     "jambe"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word boîte means \"leg\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "boîte",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Boîte means box. Leg is jambe.",
+    "conceptId": null,
+    "targets": [
+     "boîte",
+     "jambe"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Voici la boîte : le prince est _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "dedans",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "dedans",
+    "meaning": "inside",
+    "hint": "Here is the box: the prince is inside.",
+    "explanation": "Dedans means inside and comes at the end of the sentence.",
+    "conceptId": null,
+    "targets": [
+     "dedans",
+     "prince",
+     "boîte"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:764.765.766.767.768"
+ }
+}

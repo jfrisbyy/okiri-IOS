@@ -38,7 +38,7 @@ struct PaywallPolicyTests {
 
     @Test func thePlanLine() {
         let beta = EntitlementResolver.betaState(allowances: .plus)
-        #expect(PaywallPolicy.planLine(beta, now: at(10), calendar: calendar).title == "Okiri Beta")
+        #expect(PaywallPolicy.planLine(beta, now: at(10), calendar: calendar).title == "Okiri")
         #expect(PaywallPolicy.planLine(.guest, now: at(10)).title == "Free")
         var week = EntitlementState.free()
         week.plan = .openWeek

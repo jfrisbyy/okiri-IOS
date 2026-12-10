@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-090",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "be86f5f6-61ba-4138-89a0-31b1e0a79eb2",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "moyen",
+   "apporter",
+   "ordre",
+   "lieu",
+   "pied"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Ways, Places and Feet",
+  "intro": null,
+  "entries": [
+   {
+    "form": "moyen",
+    "meaning": "way, means",
+    "example": "C'est un bon moyen.",
+    "exampleMeaning": "It is a good way."
+   },
+   {
+    "form": "apporter",
+    "meaning": "to bring",
+    "example": "Il apporte du pain.",
+    "exampleMeaning": "He brings some bread."
+   },
+   {
+    "form": "ordre",
+    "meaning": "order",
+    "example": "Les chiffres sont dans l'ordre.",
+    "exampleMeaning": "The numbers are in order."
+   },
+   {
+    "form": "lieu",
+    "meaning": "place",
+    "example": "Ce lieu est très beau.",
+    "exampleMeaning": "This place is very beautiful."
+   },
+   {
+    "form": "pied",
+    "meaning": "foot",
+    "example": "J'ai mal au pied.",
+    "exampleMeaning": "My foot hurts."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"foot\"?",
+    "statement": null,
+    "options": [
+     "lieu",
+     "pied",
+     "ordre"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "pied",
+    "meaning": "foot",
+    "hint": null,
+    "explanation": "\"Pied\" is the foot. \"Lieu\" is a place and \"ordre\" is order.",
+    "conceptId": null,
+    "targets": [
+     "pied",
+     "lieu",
+     "ordre"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Apporter\" means \"to bring\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "apporter",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Yes, \"apporter\" means to bring something to someone.",
+    "conceptId": null,
+    "targets": [
+     "apporter"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'_____ du pain.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "apporte",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "apporte",
+    "meaning": "to bring",
+    "hint": "I bring some bread.",
+    "explanation": "With \"je\", the verb \"apporter\" becomes \"apporte\", and \"je\" shortens to \"j'\" before it.",
+    "conceptId": null,
+    "targets": [
+     "apporter"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:451.452.453.454.455"
+ }
+}

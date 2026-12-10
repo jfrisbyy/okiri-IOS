@@ -1,0 +1,1325 @@
+{"id": "imperfect-weak-verbs.9", "field": "fr", "old": "De jongen maakte soep.", "new": "De jongen maakte thee."}
+{"id": "imperfect-weak-verbs.9", "field": "en", "old": "The boy made soup.", "new": "The boy made tea."}
+{"id": "imperfect-weak-verbs.9", "field": "ex", "old": "De jongen maakte soep.", "new": "De jongen maakte thee."}
+{"id": "imperfect-weak-verbs.9", "field": "exEn", "old": "The boy made soup.", "new": "The boy made tea."}
+{"id": "adjective-ending-e.6", "field": "fr", "old": "Hij koopt een wit hemd.", "new": "Hij koopt een wit brood."}
+{"id": "adjective-ending-e.6", "field": "en", "old": "He buys a white shirt.", "new": "He buys a white loaf of bread."}
+{"id": "adjective-ending-e.6", "field": "ex", "old": "Hij koopt een wit hemd.", "new": "Hij koopt een wit brood."}
+{"id": "adjective-ending-e.6", "field": "exEn", "old": "He buys a white shirt.", "new": "He buys a white loaf of bread."}
+{"id": "adjective-ending-e.7", "field": "fr", "old": "Waar liggen de witte handdoeken?", "new": "Waar liggen de witte tassen?"}
+{"id": "adjective-ending-e.7", "field": "en", "old": "Where are the white towels?", "new": "Where are the white bags?"}
+{"id": "adjective-ending-e.7", "field": "ex", "old": "Waar liggen de witte handdoeken?", "new": "Waar liggen de witte tassen?"}
+{"id": "adjective-ending-e.7", "field": "exEn", "old": "Where are the white towels?", "new": "Where are the white bags?"}
+{"id": "adjective-ending-e.p2", "field": "ex", "old": "Waar liggen de witte handdoeken?", "new": "Waar liggen de witte tassen?"}
+{"id": "adjective-ending-e.p2", "field": "exEn", "old": "Where are the white towels?", "new": "Where are the white bags?"}
+{"id": "adjective-ending-e.p2", "field": "ask", "old": "Complete the Dutch sentence for “Where are the white towels?”: Waar liggen de ___ handdoeken?", "new": "Complete the Dutch sentence for “Where are the white bags?”: Waar liggen de ___ handdoeken?"}
+{"id": "adjective-ending-e.p2", "field": "fr", "old": "Waar liggen de ___ handdoeken?", "new": "Waar liggen de ___ tassen?"}
+{"id": "adjective-ending-e.p2", "field": "ask", "old": "Complete the Dutch sentence for “Where are the white bags?”: Waar liggen de ___ handdoeken?", "new": "Complete the Dutch sentence for “Where are the white bags?”: Waar liggen de ___ tassen?"}
+{"id": "de-vs-het.7", "field": "fr", "old": "De fiets is rood.", "new": "De auto is rood."}
+{"id": "de-vs-het.7", "field": "en", "old": "The bike is red.", "new": "The car is red."}
+{"id": "de-vs-het.7", "field": "ex", "old": "De fiets is rood.", "new": "De auto is rood."}
+{"id": "de-vs-het.7", "field": "exEn", "old": "The bike is red.", "new": "The car is red."}
+{"id": "indefinite-article-een.8", "field": "fr", "old": "Bram is bakker.", "new": "Bram is advocaat."}
+{"id": "indefinite-article-een.8", "field": "en", "old": "Bram is a baker.", "new": "Bram is a lawyer."}
+{"id": "indefinite-article-een.8", "field": "ex", "old": "Bram is bakker.", "new": "Bram is advocaat."}
+{"id": "indefinite-article-een.8", "field": "exEn", "old": "Bram is a baker.", "new": "Bram is a lawyer."}
+{"id": "indefinite-article-een.8", "field": "blank", "old": "bakker", "new": "advocaat"}
+{"id": "personal-pronouns-full-and-reduced.5", "field": "fr", "old": "U bent aan de beurt, mevrouw.", "new": "U bent laat, mevrouw."}
+{"id": "personal-pronouns-full-and-reduced.5", "field": "en", "old": "It is your turn, ma'am.", "new": "You are late, ma'am."}
+{"id": "personal-pronouns-full-and-reduced.5", "field": "ex", "old": "U bent aan de beurt, mevrouw.", "new": "U bent laat, mevrouw."}
+{"id": "personal-pronouns-full-and-reduced.5", "field": "exEn", "old": "It is your turn, ma'am.", "new": "You are late, ma'am."}
+{"id": "personal-pronouns-full-and-reduced.p2", "field": "fr", "old": "Wij koken, maar zij halen het eten op.", "new": "Wij wachten, maar zij halen het eten op."}
+{"id": "personal-pronouns-full-and-reduced.p2", "field": "ex", "old": "Wij koken, maar zij halen het eten op.", "new": "Wij wachten, maar zij halen het eten op."}
+{"id": "personal-pronouns-full-and-reduced.p2", "field": "ask", "old": "Wij koken, maar zij halen het eten op. — Why do the stressed forms wij and zij fit this sentence?", "new": "Wij wachten, maar zij halen het eten op. — Why do the stressed forms wij and zij fit this sentence?"}
+{"id": "present-tense-endings.7", "field": "fr", "old": "Jullie maken soep.", "new": "Jullie maken koffie."}
+{"id": "present-tense-endings.7", "field": "en", "old": "You all make soup.", "new": "You all make coffee."}
+{"id": "present-tense-endings.7", "field": "ex", "old": "Jullie maken soep.", "new": "Jullie maken koffie."}
+{"id": "present-tense-endings.7", "field": "exEn", "old": "You all make soup.", "new": "You all make coffee."}
+{"id": "present-tense-endings.p3", "field": "fr", "old": "Bas ___ naar de klok.", "new": "Bas ___ naar de foto."}
+{"id": "present-tense-endings.p3", "field": "ex", "old": "Bas kijkt naar de klok.", "new": "Bas kijkt naar de foto."}
+{"id": "present-tense-endings.p3", "field": "exEn", "old": "Bas looks at the clock.", "new": "Bas looks at the photo."}
+{"id": "present-tense-endings.p3", "field": "ask", "old": "Complete the Dutch sentence for “Bas looks at the clock.”: Bas ___ naar de klok.", "new": "Complete the Dutch sentence for “Bas looks at the photo.”: Bas ___ naar de foto."}
+{"id": "verb-stem-spelling.7", "field": "fr", "old": "Ik geef hem een pen.", "new": "Ik geef hem een boek."}
+{"id": "verb-stem-spelling.7", "field": "en", "old": "I give him a pen.", "new": "I give him a book."}
+{"id": "verb-stem-spelling.7", "field": "ex", "old": "Ik geef hem een pen.", "new": "Ik geef hem een boek."}
+{"id": "verb-stem-spelling.7", "field": "exEn", "old": "I give him a pen.", "new": "I give him a book."}
+{"id": "zijn-and-hebben", "field": "teaching.examples.1.fr", "old": "Ik ben achttien jaar.", "new": "Ik ben tien jaar."}
+{"id": "zijn-and-hebben", "field": "teaching.examples.1.en", "old": "I am eighteen years old.", "new": "I am ten years old."}
+{"id": "zijn-and-hebben", "field": "teaching.examples.2.fr", "old": "Jij hebt een fiets.", "new": "Jij hebt een hond."}
+{"id": "zijn-and-hebben", "field": "teaching.examples.2.en", "old": "You have a bicycle.", "new": "You have a dog."}
+{"id": "zijn-and-hebben.1", "field": "fr", "old": "Ik ben achttien jaar.", "new": "Ik ben tien jaar."}
+{"id": "zijn-and-hebben.1", "field": "en", "old": "I am eighteen years old.", "new": "I am ten years old."}
+{"id": "zijn-and-hebben.1", "field": "ex", "old": "Ik ben achttien jaar.", "new": "Ik ben tien jaar."}
+{"id": "zijn-and-hebben.1", "field": "exEn", "old": "I am eighteen years old.", "new": "I am ten years old."}
+{"id": "zijn-and-hebben.2", "field": "fr", "old": "Jij hebt een fiets.", "new": "Jij hebt een hond."}
+{"id": "zijn-and-hebben.2", "field": "en", "old": "You have a bicycle.", "new": "You have a dog."}
+{"id": "zijn-and-hebben.2", "field": "ex", "old": "Jij hebt een fiets.", "new": "Jij hebt een hond."}
+{"id": "zijn-and-hebben.2", "field": "exEn", "old": "You have a bicycle.", "new": "You have a dog."}
+{"id": "zijn-and-hebben.10", "field": "fr", "old": "Ben jij de leraar?", "new": "Ben jij de dokter?"}
+{"id": "zijn-and-hebben.10", "field": "en", "old": "Are you the teacher?", "new": "Are you the doctor?"}
+{"id": "zijn-and-hebben.10", "field": "ex", "old": "Ben jij de leraar?", "new": "Ben jij de dokter?"}
+{"id": "zijn-and-hebben.10", "field": "exEn", "old": "Are you the teacher?", "new": "Are you the doctor?"}
+{"id": "verb-second", "field": "teaching.contrast.1.fr", "old": "Op maandag begint de les vroeg.", "new": "Om negen uur begint de les."}
+{"id": "verb-second", "field": "teaching.contrast.1.en", "old": "On Mondays class starts early.", "new": "At nine o'clock class starts."}
+{"id": "verb-second", "field": "teaching.contrast.1.note", "old": "Op maandag fills one position.", "new": "Om negen uur fills one position."}
+{"id": "verb-second.3", "field": "fr", "old": "Op maandag begint de les vroeg.", "new": "Om negen uur begint de les."}
+{"id": "verb-second.3", "field": "en", "old": "On Mondays class starts early.", "new": "At nine o'clock class starts."}
+{"id": "verb-second.3", "field": "note", "old": "Op maandag fills one position.", "new": "Om negen uur fills one position."}
+{"id": "verb-second.3", "field": "ex", "old": "Op maandag begint de les vroeg.", "new": "Om negen uur begint de les."}
+{"id": "verb-second.3", "field": "exEn", "old": "On Mondays class starts early.", "new": "At nine o'clock class starts."}
+{"id": "verb-second.5", "field": "fr", "old": "Vandaag eten we soep.", "new": "Vandaag eten we thuis."}
+{"id": "verb-second.5", "field": "en", "old": "Today we are having soup.", "new": "Today we are eating at home."}
+{"id": "verb-second.5", "field": "ex", "old": "Vandaag eten we soep.", "new": "Vandaag eten we thuis."}
+{"id": "verb-second.5", "field": "exEn", "old": "Today we are having soup.", "new": "Today we are eating at home."}
+{"id": "verb-second.8", "field": "fr", "old": "In de tuin speelt een kind.", "new": "In de kamer speelt een kind."}
+{"id": "verb-second.8", "field": "en", "old": "A child is playing in the yard.", "new": "A child is playing in the room."}
+{"id": "verb-second.8", "field": "ex", "old": "In de tuin speelt een kind.", "new": "In de kamer speelt een kind."}
+{"id": "verb-second.8", "field": "exEn", "old": "A child is playing in the yard.", "new": "A child is playing in the room."}
+{"id": "verb-second.9", "field": "fr", "old": "Na school fietsen we samen.", "new": "Na school lopen we samen."}
+{"id": "verb-second.9", "field": "en", "old": "After school we cycle together.", "new": "After school we walk together."}
+{"id": "verb-second.9", "field": "ex", "old": "Na school fietsen we samen.", "new": "Na school lopen we samen."}
+{"id": "verb-second.9", "field": "exEn", "old": "After school we cycle together.", "new": "After school we walk together."}
+{"id": "verb-second.9", "field": "blank", "old": "fietsen", "new": "lopen"}
+{"id": "present-tense-endings.9", "field": "fr", "old": "Mijn zus fietst elke dag.", "new": "Mijn zus belt elke dag."}
+{"id": "present-tense-endings.9", "field": "en", "old": "My sister cycles every day.", "new": "My sister calls every day."}
+{"id": "present-tense-endings.9", "field": "ex", "old": "Mijn zus fietst elke dag.", "new": "Mijn zus belt elke dag."}
+{"id": "present-tense-endings.9", "field": "exEn", "old": "My sister cycles every day.", "new": "My sister calls every day."}
+{"id": "present-tense-endings.9", "field": "blank", "old": "fietst", "new": "belt"}
+{"id": "comparative-superlative", "field": "teaching.contrast.1.fr", "old": "Ik eet liever fruit dan koek.", "new": "Ik eet liever kaas dan koek."}
+{"id": "comparative-superlative", "field": "teaching.contrast.1.en", "old": "I prefer eating fruit to eating biscuits.", "new": "I prefer eating cheese to eating biscuits."}
+{"id": "comparative-superlative.3", "field": "fr", "old": "Ik eet liever fruit dan koek.", "new": "Ik eet liever kaas dan koek."}
+{"id": "comparative-superlative.3", "field": "en", "old": "I prefer eating fruit to eating biscuits.", "new": "I prefer eating cheese to eating biscuits."}
+{"id": "comparative-superlative.3", "field": "ex", "old": "Ik eet liever fruit dan koek.", "new": "Ik eet liever kaas dan koek."}
+{"id": "comparative-superlative.3", "field": "exEn", "old": "I prefer eating fruit to eating biscuits.", "new": "I prefer eating cheese to eating biscuits."}
+{"id": "comparative-superlative.p1", "field": "fr", "old": "Ik eet ___ fruit dan koek.", "new": "Ik eet ___ kaas dan koek."}
+{"id": "comparative-superlative.p1", "field": "ex", "old": "Ik eet liever fruit dan koek.", "new": "Ik eet liever kaas dan koek."}
+{"id": "comparative-superlative.p1", "field": "exEn", "old": "I prefer eating fruit to eating biscuits.", "new": "I prefer eating cheese to eating biscuits."}
+{"id": "comparative-superlative.p1", "field": "ask", "old": "Complete the Dutch sentence for “I prefer eating fruit to eating biscuits.”: Ik eet ___ fruit dan koek.", "new": "Complete the Dutch sentence for “I prefer eating cheese to eating biscuits.”: Ik eet ___ kaas dan koek."}
+{"id": "object-pronouns.4", "field": "fr", "old": "Kun je ons bij de ingang ophalen?", "new": "Kun je ons bij het station ophalen?"}
+{"id": "object-pronouns.4", "field": "en", "old": "Can you pick us up at the entrance?", "new": "Can you pick us up at the station?"}
+{"id": "object-pronouns.4", "field": "ex", "old": "Kun je ons bij de ingang ophalen?", "new": "Kun je ons bij het station ophalen?"}
+{"id": "object-pronouns.4", "field": "exEn", "old": "Can you pick us up at the entrance?", "new": "Can you pick us up at the station?"}
+{"id": "object-pronouns.6", "field": "fr", "old": "We hebben hem bij de bushalte gezien.", "new": "We hebben hem bij het station gezien."}
+{"id": "object-pronouns.6", "field": "en", "old": "We saw him at the bus stop.", "new": "We saw him at the station."}
+{"id": "object-pronouns.6", "field": "ex", "old": "We hebben hem bij de bushalte gezien.", "new": "We hebben hem bij het station gezien."}
+{"id": "object-pronouns.6", "field": "exEn", "old": "We saw him at the bus stop.", "new": "We saw him at the station."}
+{"id": "object-pronouns.p2", "field": "fr", "old": "Kun je ___ bij de ingang ophalen?", "new": "Kun je ___ bij het station ophalen?"}
+{"id": "object-pronouns.p2", "field": "ex", "old": "Kun je ons bij de ingang ophalen?", "new": "Kun je ons bij het station ophalen?"}
+{"id": "object-pronouns.p2", "field": "exEn", "old": "Can you pick us up at the entrance?", "new": "Can you pick us up at the station?"}
+{"id": "object-pronouns.p2", "field": "ask", "old": "Complete the Dutch sentence for “Can you pick us up at the entrance?”: Kun je ___ bij de ingang ophalen?", "new": "Complete the Dutch sentence for “Can you pick us up at the station?”: Kun je ___ bij het station ophalen?"}
+{"id": "reflexive-verbs", "field": "teaching.examples.1.fr", "old": "Na het sporten was ik me.", "new": "Na het eten was ik me."}
+{"id": "reflexive-verbs", "field": "teaching.examples.1.en", "old": "I wash myself after exercising.", "new": "I wash myself after eating."}
+{"id": "reflexive-verbs", "field": "teaching.contrast.1.fr", "old": "Jullie moeten je bij de balie melden.", "new": "Jullie moeten je bij de leraar melden."}
+{"id": "reflexive-verbs", "field": "teaching.contrast.1.en", "old": "You all need to report to the desk.", "new": "You all need to report to the teacher."}
+{"id": "reflexive-verbs.1", "field": "fr", "old": "Na het sporten was ik me.", "new": "Na het eten was ik me."}
+{"id": "reflexive-verbs.1", "field": "en", "old": "I wash myself after exercising.", "new": "I wash myself after eating."}
+{"id": "reflexive-verbs.1", "field": "ex", "old": "Na het sporten was ik me.", "new": "Na het eten was ik me."}
+{"id": "reflexive-verbs.1", "field": "exEn", "old": "I wash myself after exercising.", "new": "I wash myself after eating."}
+{"id": "reflexive-verbs.3", "field": "fr", "old": "Jullie moeten je bij de balie melden.", "new": "Jullie moeten je bij de leraar melden."}
+{"id": "reflexive-verbs.3", "field": "en", "old": "You all need to report to the desk.", "new": "You all need to report to the teacher."}
+{"id": "reflexive-verbs.3", "field": "ex", "old": "Jullie moeten je bij de balie melden.", "new": "Jullie moeten je bij de leraar melden."}
+{"id": "reflexive-verbs.3", "field": "exEn", "old": "You all need to report to the desk.", "new": "You all need to report to the teacher."}
+{"id": "reflexive-verbs.4", "field": "fr", "old": "Wij haasten ons naar het perron.", "new": "Wij haasten ons naar het station."}
+{"id": "reflexive-verbs.4", "field": "en", "old": "We hurry to the platform.", "new": "We hurry to the station."}
+{"id": "reflexive-verbs.4", "field": "ex", "old": "Wij haasten ons naar het perron.", "new": "Wij haasten ons naar het station."}
+{"id": "reflexive-verbs.4", "field": "exEn", "old": "We hurry to the platform.", "new": "We hurry to the station."}
+{"id": "reflexive-verbs.9", "field": "fr", "old": "We schamen ons voor de rommel.", "new": "We schamen ons voor de fout."}
+{"id": "reflexive-verbs.9", "field": "en", "old": "We are embarrassed by the mess.", "new": "We are embarrassed by the mistake."}
+{"id": "reflexive-verbs.9", "field": "ex", "old": "We schamen ons voor de rommel.", "new": "We schamen ons voor de fout."}
+{"id": "reflexive-verbs.9", "field": "exEn", "old": "We are embarrassed by the mess.", "new": "We are embarrassed by the mistake."}
+{"id": "reflexive-verbs.p1", "field": "fr", "old": "Wij haasten ___ naar het perron.", "new": "Wij haasten ___ naar het station."}
+{"id": "reflexive-verbs.p1", "field": "ex", "old": "Wij haasten ons naar het perron.", "new": "Wij haasten ons naar het station."}
+{"id": "reflexive-verbs.p1", "field": "exEn", "old": "We hurry to the platform.", "new": "We hurry to the station."}
+{"id": "reflexive-verbs.p1", "field": "ask", "old": "Complete the Dutch sentence for “We hurry to the platform.”: Wij haasten ___ naar het perron.", "new": "Complete the Dutch sentence for “We hurry to the station.”: Wij haasten ___ naar het station."}
+{"id": "questions-and-question-words.4", "field": "fr", "old": "Waar is het station?", "new": "Waar is het huis?"}
+{"id": "questions-and-question-words.4", "field": "en", "old": "Where is the station?", "new": "Where is the house?"}
+{"id": "questions-and-question-words.4", "field": "ex", "old": "Waar is het station?", "new": "Waar is het huis?"}
+{"id": "questions-and-question-words.4", "field": "exEn", "old": "Where is the station?", "new": "Where is the house?"}
+{"id": "questions-and-question-words.p1", "field": "fr", "old": "___ is het station?", "new": "___ is het huis?"}
+{"id": "questions-and-question-words.p1", "field": "ex", "old": "Waar is het station?", "new": "Waar is het huis?"}
+{"id": "questions-and-question-words.p1", "field": "exEn", "old": "Where is the station?", "new": "Where is the house?"}
+{"id": "questions-and-question-words.p1", "field": "ask", "old": "Complete the Dutch sentence for “Where is the station?”: ___ is het station?", "new": "Complete the Dutch sentence for “Where is the house?”: ___ is het huis?"}
+{"id": "niet-vs-geen", "field": "teaching.examples.1.fr", "old": "Ik heb geen pen.", "new": "Ik heb geen jas."}
+{"id": "niet-vs-geen", "field": "teaching.examples.1.en", "old": "I don't have a pen.", "new": "I don't have a coat."}
+{"id": "niet-vs-geen", "field": "teaching.examples.2.fr", "old": "De pen is niet blauw.", "new": "De jas is niet blauw."}
+{"id": "niet-vs-geen", "field": "teaching.examples.2.en", "old": "The pen isn't blue.", "new": "The coat isn't blue."}
+{"id": "niet-vs-geen", "field": "teaching.contrast.1.fr", "old": "Wij drinken geen melk.", "new": "Wij drinken geen thee."}
+{"id": "niet-vs-geen", "field": "teaching.contrast.1.en", "old": "We don't drink milk.", "new": "We don't drink tea."}
+{"id": "niet-vs-geen.1", "field": "fr", "old": "Ik heb geen pen.", "new": "Ik heb geen jas."}
+{"id": "niet-vs-geen.1", "field": "en", "old": "I don't have a pen.", "new": "I don't have a coat."}
+{"id": "niet-vs-geen.1", "field": "ex", "old": "Ik heb geen pen.", "new": "Ik heb geen jas."}
+{"id": "niet-vs-geen.1", "field": "exEn", "old": "I don't have a pen.", "new": "I don't have a coat."}
+{"id": "niet-vs-geen.2", "field": "fr", "old": "De pen is niet blauw.", "new": "De jas is niet blauw."}
+{"id": "niet-vs-geen.2", "field": "en", "old": "The pen isn't blue.", "new": "The coat isn't blue."}
+{"id": "niet-vs-geen.2", "field": "ex", "old": "De pen is niet blauw.", "new": "De jas is niet blauw."}
+{"id": "niet-vs-geen.2", "field": "exEn", "old": "The pen isn't blue.", "new": "The coat isn't blue."}
+{"id": "niet-vs-geen.3", "field": "fr", "old": "Wij drinken geen melk.", "new": "Wij drinken geen thee."}
+{"id": "niet-vs-geen.3", "field": "en", "old": "We don't drink milk.", "new": "We don't drink tea."}
+{"id": "niet-vs-geen.3", "field": "ex", "old": "Wij drinken geen melk.", "new": "Wij drinken geen thee."}
+{"id": "niet-vs-geen.3", "field": "exEn", "old": "We don't drink milk.", "new": "We don't drink tea."}
+{"id": "plurals-en-and-s.10", "field": "fr", "old": "De appels zijn groen.", "new": "De kamers zijn blauw."}
+{"id": "plurals-en-and-s.10", "field": "en", "old": "The apples are green.", "new": "The rooms are blue."}
+{"id": "plurals-en-and-s.10", "field": "ex", "old": "De appels zijn groen.", "new": "De kamers zijn blauw."}
+{"id": "plurals-en-and-s.10", "field": "exEn", "old": "The apples are green.", "new": "The rooms are blue."}
+{"id": "plurals-en-and-s.10", "field": "blank", "old": "appels", "new": "kamers"}
+{"id": "plurals-en-and-s.p3", "field": "en", "old": "buren", "new": "vrienden"}
+{"id": "plurals-en-and-s.p3", "field": "ex", "old": "Onze buren zijn thuis.", "new": "Onze vrienden zijn thuis."}
+{"id": "plurals-en-and-s.p3", "field": "exEn", "old": "Our neighbors are home.", "new": "Our friends are home."}
+{"id": "plurals-en-and-s.p3", "field": "options", "old": "buuren", "new": "vriends"}
+{"id": "plurals-en-and-s.p3", "field": "options", "old": "buursen", "new": "vriendens"}
+{"id": "plurals-en-and-s.p3", "field": "options", "old": "buurens", "new": "vriendss"}
+{"id": "plurals-en-and-s.p3", "field": "ask", "old": "Complete the Dutch sentence for “Our neighbors are home.”: Onze ___ zijn thuis.", "new": "Complete the Dutch sentence for “Our friends are home.”: Onze ___ zijn thuis."}
+{"id": "diminutive-je.6", "field": "fr", "old": "Het koninkje op de tekening draagt een kroon.", "new": "Het koninkje op de foto lacht."}
+{"id": "diminutive-je.6", "field": "en", "old": "The little king in the drawing is wearing a crown.", "new": "The little king in the photo is laughing."}
+{"id": "diminutive-je.6", "field": "ex", "old": "Het koninkje op de tekening draagt een kroon.", "new": "Het koninkje op de foto lacht."}
+{"id": "diminutive-je.6", "field": "exEn", "old": "The little king in the drawing is wearing a crown.", "new": "The little king in the photo is laughing."}
+{"id": "plurals-en-and-s.p3", "field": "options", "old": "vriendss", "new": "vriendden"}
+{"id": "aan-het-progressive", "field": "teaching.contrast.1.fr", "old": "Hij zit te lezen op het balkon.", "new": "Hij zit te lezen in de tuin."}
+{"id": "aan-het-progressive", "field": "teaching.contrast.1.en", "old": "He is sitting and reading on the balcony.", "new": "He is sitting and reading in the garden."}
+{"id": "aan-het-progressive.3", "field": "fr", "old": "Hij zit te lezen op het balkon.", "new": "Hij zit te lezen in de tuin."}
+{"id": "aan-het-progressive.3", "field": "en", "old": "He is sitting and reading on the balcony.", "new": "He is sitting and reading in the garden."}
+{"id": "aan-het-progressive.3", "field": "ex", "old": "Hij zit te lezen op het balkon.", "new": "Hij zit te lezen in de tuin."}
+{"id": "aan-het-progressive.3", "field": "exEn", "old": "He is sitting and reading on the balcony.", "new": "He is sitting and reading in the garden."}
+{"id": "aan-het-progressive.5", "field": "fr", "old": "Ik sta te wachten op de tram.", "new": "Ik sta te wachten op de bus."}
+{"id": "aan-het-progressive.5", "field": "en", "old": "I am standing waiting for the tram.", "new": "I am standing waiting for the bus."}
+{"id": "aan-het-progressive.5", "field": "ex", "old": "Ik sta te wachten op de tram.", "new": "Ik sta te wachten op de bus."}
+{"id": "aan-het-progressive.5", "field": "exEn", "old": "I am standing waiting for the tram.", "new": "I am standing waiting for the bus."}
+{"id": "aan-het-progressive.p2", "field": "fr", "old": "Hij zit ___ lezen op het balkon.", "new": "Hij zit ___ lezen in de tuin."}
+{"id": "aan-het-progressive.p2", "field": "ex", "old": "Hij zit te lezen op het balkon.", "new": "Hij zit te lezen in de tuin."}
+{"id": "aan-het-progressive.p2", "field": "exEn", "old": "He is sitting and reading on the balcony.", "new": "He is sitting and reading in the garden."}
+{"id": "aan-het-progressive.p2", "field": "ask", "old": "Complete the Dutch sentence for “He is sitting and reading on the balcony.”: Hij zit ___ lezen op het balkon.", "new": "Complete the Dutch sentence for “He is sitting and reading in the garden.”: Hij zit ___ lezen in de tuin."}
+{"id": "aan-het-progressive.p3", "field": "en", "old": "naaien", "new": "koken"}
+{"id": "aan-het-progressive.p3", "field": "ex", "old": "Oma is aan het naaien.", "new": "Oma is aan het koken."}
+{"id": "aan-het-progressive.p3", "field": "exEn", "old": "Grandma is sewing.", "new": "Grandma is cooking."}
+{"id": "aan-het-progressive.p3", "field": "options", "old": "naait", "new": "kookt"}
+{"id": "aan-het-progressive.p3", "field": "options", "old": "genaaid", "new": "gekookt"}
+{"id": "aan-het-progressive.p3", "field": "options", "old": "naai", "new": "kook"}
+{"id": "aan-het-progressive.p3", "field": "ask", "old": "Complete the Dutch sentence for “Grandma is sewing.”: Oma is aan het ___.", "new": "Complete the Dutch sentence for “Grandma is cooking.”: Oma is aan het ___."}
+{"id": "possessives-and-reduced-forms.6", "field": "fr", "old": "Sam zoekt zijn bril.", "new": "Sam zoekt zijn telefoon."}
+{"id": "possessives-and-reduced-forms.6", "field": "en", "old": "Sam is looking for his glasses.", "new": "Sam is looking for his phone."}
+{"id": "possessives-and-reduced-forms.6", "field": "ex", "old": "Sam zoekt zijn bril.", "new": "Sam zoekt zijn telefoon."}
+{"id": "possessives-and-reduced-forms.6", "field": "exEn", "old": "Sam is looking for his glasses.", "new": "Sam is looking for his phone."}
+{"id": "possessives-and-reduced-forms.8", "field": "fr", "old": "De buren wassen hun auto.", "new": "De vrienden nemen hun auto."}
+{"id": "possessives-and-reduced-forms.8", "field": "en", "old": "The neighbors wash their car.", "new": "The friends take their car."}
+{"id": "possessives-and-reduced-forms.8", "field": "ex", "old": "De buren wassen hun auto.", "new": "De vrienden nemen hun auto."}
+{"id": "possessives-and-reduced-forms.8", "field": "exEn", "old": "The neighbors wash their car.", "new": "The friends take their car."}
+{"id": "possessives-and-reduced-forms.9", "field": "fr", "old": "Ik zoek mijn pen.", "new": "Ik zoek mijn boek."}
+{"id": "possessives-and-reduced-forms.9", "field": "en", "old": "I am looking for my pen.", "new": "I am looking for my book."}
+{"id": "possessives-and-reduced-forms.9", "field": "ex", "old": "Ik zoek mijn pen.", "new": "Ik zoek mijn boek."}
+{"id": "possessives-and-reduced-forms.9", "field": "exEn", "old": "I am looking for my pen.", "new": "I am looking for my book."}
+{"id": "possessives-and-reduced-forms.10", "field": "fr", "old": "Pak je fiets maar.", "new": "Pak je stoel maar."}
+{"id": "possessives-and-reduced-forms.10", "field": "en", "old": "Go ahead and get your bike.", "new": "Go ahead and get your chair."}
+{"id": "possessives-and-reduced-forms.10", "field": "ex", "old": "Pak je fiets maar.", "new": "Pak je stoel maar."}
+{"id": "possessives-and-reduced-forms.10", "field": "exEn", "old": "Go ahead and get your bike.", "new": "Go ahead and get your chair."}
+{"id": "time-prepositions-geleden-sinds.9", "field": "fr", "old": "Over een week is mijn zus jarig.", "new": "Over een week is mijn zus weer thuis."}
+{"id": "time-prepositions-geleden-sinds.9", "field": "en", "old": "My sister's birthday is in a week.", "new": "My sister is back home in a week."}
+{"id": "time-prepositions-geleden-sinds.9", "field": "ex", "old": "Over een week is mijn zus jarig.", "new": "Over een week is mijn zus weer thuis."}
+{"id": "time-prepositions-geleden-sinds.9", "field": "exEn", "old": "My sister's birthday is in a week.", "new": "My sister is back home in a week."}
+{"id": "zullen-offers-and-future.4", "field": "fr", "old": "Het zal vannacht wel vriezen.", "new": "Het zal vannacht wel regenen."}
+{"id": "zullen-offers-and-future.4", "field": "en", "old": "It will probably freeze tonight.", "new": "It will probably rain tonight."}
+{"id": "zullen-offers-and-future.4", "field": "ex", "old": "Het zal vannacht wel vriezen.", "new": "Het zal vannacht wel regenen."}
+{"id": "zullen-offers-and-future.4", "field": "exEn", "old": "It will probably freeze tonight.", "new": "It will probably rain tonight."}
+{"id": "zullen-offers-and-future.p2", "field": "fr", "old": "Het zal vannacht wel vriezen.", "new": "Het zal vannacht wel regenen."}
+{"id": "zullen-offers-and-future.p2", "field": "ex", "old": "Het zal vannacht wel vriezen.", "new": "Het zal vannacht wel regenen."}
+{"id": "zullen-offers-and-future.p2", "field": "exEn", "old": "It will probably freeze tonight.", "new": "It will probably rain tonight."}
+{"id": "zullen-offers-and-future.p2", "field": "options", "old": "a promise to make ice", "new": "a promise to bring an umbrella"}
+{"id": "zullen-offers-and-future.p2", "field": "ask", "old": "Het zal vannacht wel vriezen. — What is being expressed?", "new": "Het zal vannacht wel regenen. — What is being expressed?"}
+{"id": "zou-politeness-forms.6", "field": "fr", "old": "Zou u de bon willen mailen?", "new": "Zou u de foto willen mailen?"}
+{"id": "zou-politeness-forms.6", "field": "en", "old": "Would you email the receipt?", "new": "Would you email the photo?"}
+{"id": "zou-politeness-forms.6", "field": "ex", "old": "Zou u de bon willen mailen?", "new": "Zou u de foto willen mailen?"}
+{"id": "zou-politeness-forms.6", "field": "exEn", "old": "Would you email the receipt?", "new": "Would you email the photo?"}
+{"id": "zou-politeness-forms.8", "field": "fr", "old": "Kunt u me vertellen waar de lift is?", "new": "Kunt u me vertellen waar de winkel is?"}
+{"id": "zou-politeness-forms.8", "field": "en", "old": "Could you tell me where the lift is?", "new": "Could you tell me where the shop is?"}
+{"id": "zou-politeness-forms.8", "field": "ex", "old": "Kunt u me vertellen waar de lift is?", "new": "Kunt u me vertellen waar de winkel is?"}
+{"id": "zou-politeness-forms.8", "field": "exEn", "old": "Could you tell me where the lift is?", "new": "Could you tell me where the shop is?"}
+{"id": "zou-politeness-forms.p2", "field": "fr", "old": "Zou u de bon willen mailen?", "new": "Zou u de foto willen mailen?"}
+{"id": "zou-politeness-forms.p2", "field": "en", "old": "Would you email the receipt?", "new": "Would you email the photo?"}
+{"id": "zou-politeness-forms.p2", "field": "ex", "old": "Zou u de bon willen mailen?", "new": "Zou u de foto willen mailen?"}
+{"id": "zou-politeness-forms.p2", "field": "exEn", "old": "Would you email the receipt?", "new": "Would you email the photo?"}
+{"id": "zou-politeness-forms.p2", "field": "options", "old": "Would you print the receipt?", "new": "Would you print the photo?"}
+{"id": "zou-politeness-forms.p2", "field": "options", "old": "Did you lose the receipt?", "new": "Did you lose the photo?"}
+{"id": "pronoun-reference-by-gender", "field": "teaching.examples.1.fr", "old": "De lamp? Die staat naast je bed.", "new": "De stoel? Die staat naast je bed."}
+{"id": "pronoun-reference-by-gender", "field": "teaching.examples.1.en", "old": "The lamp? It is next to your bed.", "new": "The chair? It is next to your bed."}
+{"id": "pronoun-reference-by-gender.1", "field": "fr", "old": "De lamp? Die staat naast je bed.", "new": "De stoel? Die staat naast je bed."}
+{"id": "pronoun-reference-by-gender.1", "field": "en", "old": "The lamp? It is next to your bed.", "new": "The chair? It is next to your bed."}
+{"id": "pronoun-reference-by-gender.1", "field": "ex", "old": "De lamp? Die staat naast je bed.", "new": "De stoel? Die staat naast je bed."}
+{"id": "pronoun-reference-by-gender.1", "field": "exEn", "old": "The lamp? It is next to your bed.", "new": "The chair? It is next to your bed."}
+{"id": "pronoun-reference-by-gender.6", "field": "fr", "old": "Het mes? Dat heb ik net afgewassen.", "new": "Het mes? Dat heb ik net gekocht."}
+{"id": "pronoun-reference-by-gender.6", "field": "en", "old": "The knife? I just washed it.", "new": "The knife? I just bought it."}
+{"id": "pronoun-reference-by-gender.6", "field": "ex", "old": "Het mes? Dat heb ik net afgewassen.", "new": "Het mes? Dat heb ik net gekocht."}
+{"id": "pronoun-reference-by-gender.6", "field": "exEn", "old": "The knife? I just washed it.", "new": "The knife? I just bought it."}
+{"id": "pronoun-reference-by-gender.10", "field": "fr", "old": "Ons water is koud. Het komt uit de put.", "new": "Ons water is koud. Het komt uit de bron."}
+{"id": "pronoun-reference-by-gender.10", "field": "en", "old": "Our water is cold. It comes from the well.", "new": "Our water is cold. It comes from the spring."}
+{"id": "pronoun-reference-by-gender.10", "field": "ex", "old": "Ons water is koud. Het komt uit de put.", "new": "Ons water is koud. Het komt uit de bron."}
+{"id": "pronoun-reference-by-gender.10", "field": "exEn", "old": "Our water is cold. It comes from the well.", "new": "Our water is cold. It comes from the spring."}
+{"id": "pronoun-reference-by-gender.p3", "field": "fr", "old": "Mijn horloge? Dat ligt op de plank.", "new": "Mijn horloge? Dat ligt op de tafel."}
+{"id": "pronoun-reference-by-gender.p3", "field": "ex", "old": "Mijn horloge? Dat ligt op de plank.", "new": "Mijn horloge? Dat ligt op de tafel."}
+{"id": "pronoun-reference-by-gender.p3", "field": "exEn", "old": "My watch? It is on the shelf.", "new": "My watch? It is on the table."}
+{"id": "pronoun-reference-by-gender.p3", "field": "options", "old": "de plank", "new": "de tafel"}
+{"id": "pronoun-reference-by-gender.p3", "field": "ask", "old": "Mijn horloge? Dat ligt op de plank. — Which noun does Dat refer back to?", "new": "Mijn horloge? Dat ligt op de tafel. — Which noun does Dat refer back to?"}
+{"id": "demonstratives-deze-die-dit-dat.4", "field": "fr", "old": "Hoeveel kost dit hemd hier?", "new": "Hoeveel kost dit boek hier?"}
+{"id": "demonstratives-deze-die-dit-dat.4", "field": "en", "old": "How much is this shirt here?", "new": "How much is this book here?"}
+{"id": "demonstratives-deze-die-dit-dat.4", "field": "ex", "old": "Hoeveel kost dit hemd hier?", "new": "Hoeveel kost dit boek hier?"}
+{"id": "demonstratives-deze-die-dit-dat.4", "field": "exEn", "old": "How much is this shirt here?", "new": "How much is this book here?"}
+{"id": "demonstratives-deze-die-dit-dat.5", "field": "fr", "old": "Die winkel daar verkoopt fruit.", "new": "Die winkel daar verkoopt kaas."}
+{"id": "demonstratives-deze-die-dit-dat.5", "field": "en", "old": "That shop over there sells fruit.", "new": "That shop over there sells cheese."}
+{"id": "demonstratives-deze-die-dit-dat.5", "field": "ex", "old": "Die winkel daar verkoopt fruit.", "new": "Die winkel daar verkoopt kaas."}
+{"id": "demonstratives-deze-die-dit-dat.5", "field": "exEn", "old": "That shop over there sells fruit.", "new": "That shop over there sells cheese."}
+{"id": "demonstratives-deze-die-dit-dat.6", "field": "fr", "old": "Ik zoek zo'n tas met twee vakken.", "new": "Ik zoek zo'n tas met twee kleuren."}
+{"id": "demonstratives-deze-die-dit-dat.6", "field": "en", "old": "I am looking for a bag like that with two compartments.", "new": "I am looking for a bag like that with two colours."}
+{"id": "demonstratives-deze-die-dit-dat.6", "field": "ex", "old": "Ik zoek zo'n tas met twee vakken.", "new": "Ik zoek zo'n tas met twee kleuren."}
+{"id": "demonstratives-deze-die-dit-dat.6", "field": "exEn", "old": "I am looking for a bag like that with two compartments.", "new": "I am looking for a bag like that with two colours."}
+{"id": "demonstratives-deze-die-dit-dat.9", "field": "fr", "old": "Die huizen aan de overkant zijn nieuw.", "new": "Die huizen in de straat zijn nieuw."}
+{"id": "demonstratives-deze-die-dit-dat.9", "field": "en", "old": "Those houses across the road are new.", "new": "Those houses in the street are new."}
+{"id": "demonstratives-deze-die-dit-dat.9", "field": "ex", "old": "Die huizen aan de overkant zijn nieuw.", "new": "Die huizen in de straat zijn nieuw."}
+{"id": "demonstratives-deze-die-dit-dat.9", "field": "exEn", "old": "Those houses across the road are new.", "new": "Those houses in the street are new."}
+{"id": "er-basic-uses", "field": "teaching.examples.2.fr", "old": "Wil je appels? Ik heb er vier.", "new": "Wil je boeken? Ik heb er vier."}
+{"id": "er-basic-uses", "field": "teaching.examples.2.en", "old": "Would you like apples? I have four of them.", "new": "Would you like books? I have four of them."}
+{"id": "er-basic-uses", "field": "teaching.contrast.1.fr", "old": "Er ligt een sleutel op de stoep.", "new": "Er ligt een sleutel op de tafel."}
+{"id": "er-basic-uses", "field": "teaching.contrast.1.en", "old": "There is a key lying on the pavement.", "new": "There is a key lying on the table."}
+{"id": "er-basic-uses.2", "field": "fr", "old": "Wil je appels? Ik heb er vier.", "new": "Wil je boeken? Ik heb er vier."}
+{"id": "er-basic-uses.2", "field": "en", "old": "Would you like apples? I have four of them.", "new": "Would you like books? I have four of them."}
+{"id": "er-basic-uses.2", "field": "ex", "old": "Wil je appels? Ik heb er vier.", "new": "Wil je boeken? Ik heb er vier."}
+{"id": "er-basic-uses.2", "field": "exEn", "old": "Would you like apples? I have four of them.", "new": "Would you like books? I have four of them."}
+{"id": "er-basic-uses.3", "field": "fr", "old": "Er ligt een sleutel op de stoep.", "new": "Er ligt een sleutel op de tafel."}
+{"id": "er-basic-uses.3", "field": "en", "old": "There is a key lying on the pavement.", "new": "There is a key lying on the table."}
+{"id": "er-basic-uses.3", "field": "ex", "old": "Er ligt een sleutel op de stoep.", "new": "Er ligt een sleutel op de tafel."}
+{"id": "er-basic-uses.3", "field": "exEn", "old": "There is a key lying on the pavement.", "new": "There is a key lying on the table."}
+{"id": "er-basic-uses.6", "field": "fr", "old": "De zaal is open; er zijn nog stoelen vrij.", "new": "De kamer is open; er zijn nog stoelen vrij."}
+{"id": "er-basic-uses.6", "field": "en", "old": "The hall is open; there are still seats available.", "new": "The room is open; there are still seats available."}
+{"id": "er-basic-uses.6", "field": "ex", "old": "De zaal is open; er zijn nog stoelen vrij.", "new": "De kamer is open; er zijn nog stoelen vrij."}
+{"id": "er-basic-uses.6", "field": "exEn", "old": "The hall is open; there are still seats available.", "new": "The room is open; there are still seats available."}
+{"id": "er-basic-uses.7", "field": "fr", "old": "Wij gaan naar dat meer. Kun je er zwemmen?", "new": "Wij gaan naar dat strand. Kun je er zwemmen?"}
+{"id": "er-basic-uses.7", "field": "en", "old": "We are going to that lake. Can you swim there?", "new": "We are going to that beach. Can you swim there?"}
+{"id": "er-basic-uses.7", "field": "ex", "old": "Wij gaan naar dat meer. Kun je er zwemmen?", "new": "Wij gaan naar dat strand. Kun je er zwemmen?"}
+{"id": "er-basic-uses.7", "field": "exEn", "old": "We are going to that lake. Can you swim there?", "new": "We are going to that beach. Can you swim there?"}
+{"id": "er-basic-uses.p1", "field": "fr", "old": "Wil je appels? Ik heb er vier.", "new": "Wil je boeken? Ik heb er vier."}
+{"id": "er-basic-uses.p1", "field": "ex", "old": "Wil je appels? Ik heb er vier.", "new": "Wil je boeken? Ik heb er vier."}
+{"id": "er-basic-uses.p1", "field": "exEn", "old": "Would you like apples? I have four of them.", "new": "Would you like books? I have four of them."}
+{"id": "er-basic-uses.p1", "field": "ask", "old": "Wil je appels? Ik heb er vier. — What does er stand for in the reply?", "new": "Wil je boeken? Ik heb er vier. — What does er stand for in the reply?"}
+{"id": "om-te-infinitive.6", "field": "fr", "old": "We sparen om een fiets te kopen.", "new": "We werken om een fiets te kopen."}
+{"id": "om-te-infinitive.6", "field": "en", "old": "We are saving to buy a bike.", "new": "We are working to buy a bike."}
+{"id": "om-te-infinitive.6", "field": "ex", "old": "We sparen om een fiets te kopen.", "new": "We werken om een fiets te kopen."}
+{"id": "om-te-infinitive.6", "field": "exEn", "old": "We are saving to buy a bike.", "new": "We are working to buy a bike."}
+{"id": "hoeven-niet.10", "field": "fr", "old": "Ze moeten een helm dragen.", "new": "Ze moeten een jas dragen."}
+{"id": "hoeven-niet.10", "field": "en", "old": "They have to wear a helmet.", "new": "They have to wear a coat."}
+{"id": "hoeven-niet.10", "field": "ex", "old": "Ze moeten een helm dragen.", "new": "Ze moeten een jas dragen."}
+{"id": "hoeven-niet.10", "field": "exEn", "old": "They have to wear a helmet.", "new": "They have to wear a coat."}
+{"id": "toen-and-als", "field": "teaching.examples.1.fr", "old": "Toen ik gisteren thuiskwam, lag het pakket bij de deur.", "new": "Toen ik gisteren thuiskwam, lag het boek bij de deur."}
+{"id": "toen-and-als", "field": "teaching.examples.1.en", "old": "When I got home yesterday, the parcel was by the door.", "new": "When I got home yesterday, the book was by the door."}
+{"id": "toen-and-als.1", "field": "fr", "old": "Toen ik gisteren thuiskwam, lag het pakket bij de deur.", "new": "Toen ik gisteren thuiskwam, lag het boek bij de deur."}
+{"id": "toen-and-als.1", "field": "en", "old": "When I got home yesterday, the parcel was by the door.", "new": "When I got home yesterday, the book was by the door."}
+{"id": "toen-and-als.1", "field": "ex", "old": "Toen ik gisteren thuiskwam, lag het pakket bij de deur.", "new": "Toen ik gisteren thuiskwam, lag het boek bij de deur."}
+{"id": "toen-and-als.1", "field": "exEn", "old": "When I got home yesterday, the parcel was by the door.", "new": "When I got home yesterday, the book was by the door."}
+{"id": "separable-verbs", "field": "teaching.examples.2.fr", "old": "We doen de lamp aan.", "new": "We doen het licht aan."}
+{"id": "separable-verbs.2", "field": "fr", "old": "We doen de lamp aan.", "new": "We doen het licht aan."}
+{"id": "separable-verbs.2", "field": "ex", "old": "We doen de lamp aan.", "new": "We doen het licht aan."}
+{"id": "separable-verbs.9", "field": "fr", "old": "We ruimen de keuken op.", "new": "We schrijven het adres op."}
+{"id": "separable-verbs.9", "field": "en", "old": "We tidy the kitchen.", "new": "We write down the address."}
+{"id": "separable-verbs.9", "field": "ex", "old": "We ruimen de keuken op.", "new": "We schrijven het adres op."}
+{"id": "separable-verbs.9", "field": "exEn", "old": "We tidy the kitchen.", "new": "We write down the address."}
+{"id": "separable-verbs.10", "field": "fr", "old": "De kinderen stappen in.", "new": "De kinderen komen binnen."}
+{"id": "separable-verbs.10", "field": "en", "old": "The children get in.", "new": "The children come in."}
+{"id": "separable-verbs.10", "field": "ex", "old": "De kinderen stappen in.", "new": "De kinderen komen binnen."}
+{"id": "separable-verbs.10", "field": "exEn", "old": "The children get in.", "new": "The children come in."}
+{"id": "separable-verbs.p3", "field": "fr", "old": "Hij zet de radio ___.", "new": "Hij zet de tv ___."}
+{"id": "separable-verbs.p3", "field": "ex", "old": "Hij zet de radio uit.", "new": "Hij zet de tv uit."}
+{"id": "separable-verbs.p3", "field": "exEn", "old": "He switches off the radio.", "new": "He switches off the TV."}
+{"id": "separable-verbs.p3", "field": "ask", "old": "Complete the Dutch sentence for “He switches off the radio.”: Hij zet de radio ___.", "new": "Complete the Dutch sentence for “He switches off the TV.”: Hij zet de tv ___."}
+{"id": "separable-verbs.10", "field": "blank", "old": "in", "new": "binnen"}
+{"id": "er-basic-uses.p1", "field": "en", "old": "apples", "new": "books"}
+{"id": "modal-verbs-final-infinitive", "field": "teaching.examples.1.fr", "old": "Ik kan goed zwemmen.", "new": "Ik kan goed lopen."}
+{"id": "modal-verbs-final-infinitive", "field": "teaching.examples.1.en", "old": "I can swim well.", "new": "I can walk well."}
+{"id": "modal-verbs-final-infinitive.1", "field": "fr", "old": "Ik kan goed zwemmen.", "new": "Ik kan goed lopen."}
+{"id": "modal-verbs-final-infinitive.1", "field": "en", "old": "I can swim well.", "new": "I can walk well."}
+{"id": "modal-verbs-final-infinitive.1", "field": "ex", "old": "Ik kan goed zwemmen.", "new": "Ik kan goed lopen."}
+{"id": "modal-verbs-final-infinitive.1", "field": "exEn", "old": "I can swim well.", "new": "I can walk well."}
+{"id": "modal-verbs-final-infinitive.10", "field": "fr", "old": "De kinderen kunnen fietsen.", "new": "De kinderen kunnen goed schrijven."}
+{"id": "modal-verbs-final-infinitive.10", "field": "en", "old": "The children can ride bikes.", "new": "The children can write well."}
+{"id": "modal-verbs-final-infinitive.10", "field": "ex", "old": "De kinderen kunnen fietsen.", "new": "De kinderen kunnen goed schrijven."}
+{"id": "modal-verbs-final-infinitive.10", "field": "exEn", "old": "The children can ride bikes.", "new": "The children can write well."}
+{"id": "modal-verbs-final-infinitive.1", "field": "blank", "old": "zwemmen", "new": "lopen"}
+{"id": "modal-verbs-final-infinitive.10", "field": "blank", "old": "fietsen", "new": "schrijven"}
+{"id": "gaan-future", "field": "teaching.examples.1.fr", "old": "Ik ga straks koken.", "new": "Ik ga straks lezen."}
+{"id": "gaan-future", "field": "teaching.examples.1.en", "old": "I'm going to cook in a little while.", "new": "I'm going to read in a little while."}
+{"id": "gaan-future", "field": "teaching.examples.2.fr", "old": "We gaan morgen verhuizen.", "new": "We gaan morgen bellen."}
+{"id": "gaan-future", "field": "teaching.examples.2.en", "old": "We're going to move tomorrow.", "new": "We're going to call tomorrow."}
+{"id": "gaan-future.1", "field": "fr", "old": "Ik ga straks koken.", "new": "Ik ga straks lezen."}
+{"id": "gaan-future.1", "field": "en", "old": "I'm going to cook in a little while.", "new": "I'm going to read in a little while."}
+{"id": "gaan-future.1", "field": "ex", "old": "Ik ga straks koken.", "new": "Ik ga straks lezen."}
+{"id": "gaan-future.1", "field": "exEn", "old": "I'm going to cook in a little while.", "new": "I'm going to read in a little while."}
+{"id": "gaan-future.2", "field": "fr", "old": "We gaan morgen verhuizen.", "new": "We gaan morgen bellen."}
+{"id": "gaan-future.2", "field": "en", "old": "We're going to move tomorrow.", "new": "We're going to call tomorrow."}
+{"id": "gaan-future.2", "field": "ex", "old": "We gaan morgen verhuizen.", "new": "We gaan morgen bellen."}
+{"id": "gaan-future.2", "field": "exEn", "old": "We're going to move tomorrow.", "new": "We're going to call tomorrow."}
+{"id": "gaan-future.p1", "field": "ex", "old": "Ik ga straks koken.", "new": "Ik ga straks lezen."}
+{"id": "gaan-future.p1", "field": "exEn", "old": "I'm going to cook in a little while.", "new": "I'm going to read in a little while."}
+{"id": "gaan-future.p1", "field": "options", "old": "kook", "new": "lees"}
+{"id": "gaan-future.p1", "field": "options", "old": "kookt", "new": "leest"}
+{"id": "gaan-future.p1", "field": "options", "old": "gekookt", "new": "geleest"}
+{"id": "gaan-future.p1", "field": "ask", "old": "Complete the Dutch sentence for “I'm going to cook in a little while.”: Ik ga straks ___.", "new": "Complete the Dutch sentence for “I'm going to read in a little while.”: Ik ga straks ___."}
+{"id": "gaan-future.1", "field": "blank", "old": "koken", "new": "lezen"}
+{"id": "gaan-future.p1", "field": "en", "old": "koken", "new": "lezen"}
+{"id": "gaan-future.2", "field": "blank", "old": "verhuizen", "new": "bellen"}
+{"id": "gaan-future.p1", "field": "options", "old": "geleest", "new": "gelezen"}
+{"id": "graag-and-houden-van.4", "field": "fr", "old": "Hij vindt koken leuk.", "new": "Hij vindt werken leuk."}
+{"id": "graag-and-houden-van.4", "field": "en", "old": "He enjoys cooking.", "new": "He enjoys working."}
+{"id": "graag-and-houden-van.4", "field": "ex", "old": "Hij vindt koken leuk.", "new": "Hij vindt werken leuk."}
+{"id": "graag-and-houden-van.4", "field": "exEn", "old": "He enjoys cooking.", "new": "He enjoys working."}
+{"id": "graag-and-houden-van.6", "field": "fr", "old": "Houd je van kaas?", "new": "Houd je van koffie?"}
+{"id": "graag-and-houden-van.6", "field": "en", "old": "Do you like cheese?", "new": "Do you like coffee?"}
+{"id": "graag-and-houden-van.6", "field": "ex", "old": "Houd je van kaas?", "new": "Houd je van koffie?"}
+{"id": "graag-and-houden-van.6", "field": "exEn", "old": "Do you like cheese?", "new": "Do you like coffee?"}
+{"id": "graag-and-houden-van.p3", "field": "fr", "old": "Sam drinkt graag melk.", "new": "Sam drinkt graag thee."}
+{"id": "graag-and-houden-van.p3", "field": "en", "old": "Sam likes drinking milk.", "new": "Sam likes drinking tea."}
+{"id": "graag-and-houden-van.p3", "field": "ex", "old": "Sam drinkt graag melk.", "new": "Sam drinkt graag thee."}
+{"id": "graag-and-houden-van.p3", "field": "exEn", "old": "Sam likes drinking milk.", "new": "Sam likes drinking tea."}
+{"id": "graag-and-houden-van.p3", "field": "options", "old": "Sam is ordering milk now.", "new": "Sam is ordering tea now."}
+{"id": "graag-and-houden-van.p3", "field": "options", "old": "Sam needs to buy milk.", "new": "Sam needs to buy tea."}
+{"id": "graag-and-houden-van.p3", "field": "options", "old": "Sam never drinks milk.", "new": "Sam never drinks tea."}
+{"id": "graag-and-houden-van.6", "field": "blank", "old": "kaas", "new": "koffie"}
+{"id": "imperative.10", "field": "fr", "old": "Kijk naar het bord.", "new": "Kijk naar de foto."}
+{"id": "imperative.10", "field": "en", "old": "Look at the board.", "new": "Look at the photo."}
+{"id": "imperative.10", "field": "ex", "old": "Kijk naar het bord.", "new": "Kijk naar de foto."}
+{"id": "imperative.10", "field": "exEn", "old": "Look at the board.", "new": "Look at the photo."}
+{"id": "basic-prepositions.4", "field": "fr", "old": "We lopen naar het station.", "new": "We lopen naar de stad."}
+{"id": "basic-prepositions.4", "field": "en", "old": "We walk to the station.", "new": "We walk to town."}
+{"id": "basic-prepositions.4", "field": "ex", "old": "We lopen naar het station.", "new": "We lopen naar de stad."}
+{"id": "basic-prepositions.4", "field": "exEn", "old": "We walk to the station.", "new": "We walk to town."}
+{"id": "basic-prepositions.6", "field": "fr", "old": "Hij fietst met zijn zoon.", "new": "Hij loopt met zijn zoon."}
+{"id": "basic-prepositions.6", "field": "en", "old": "He cycles with his son.", "new": "He walks with his son."}
+{"id": "basic-prepositions.6", "field": "ex", "old": "Hij fietst met zijn zoon.", "new": "Hij loopt met zijn zoon."}
+{"id": "basic-prepositions.6", "field": "exEn", "old": "He cycles with his son.", "new": "He walks with his son."}
+{"id": "basic-prepositions.7", "field": "fr", "old": "De tas staat in de keuken.", "new": "De tas staat in de kamer."}
+{"id": "basic-prepositions.7", "field": "en", "old": "The bag is in the kitchen.", "new": "The bag is in the room."}
+{"id": "basic-prepositions.7", "field": "ex", "old": "De tas staat in de keuken.", "new": "De tas staat in de kamer."}
+{"id": "basic-prepositions.7", "field": "exEn", "old": "The bag is in the kitchen.", "new": "The bag is in the room."}
+{"id": "er-is-er-zijn.p3", "field": "fr", "old": "Er ___ nog vier broodjes.", "new": "Er ___ nog vier boeken."}
+{"id": "er-is-er-zijn.p3", "field": "ex", "old": "Er zijn nog vier broodjes.", "new": "Er zijn nog vier boeken."}
+{"id": "er-is-er-zijn.p3", "field": "exEn", "old": "There are four rolls left.", "new": "There are four books left."}
+{"id": "er-is-er-zijn.p3", "field": "ask", "old": "Complete the Dutch sentence for “There are four rolls left.”: Er ___ nog vier broodjes.", "new": "Complete the Dutch sentence for “There are four books left.”: Er ___ nog vier boeken."}
+{"id": "coordinating-conjunctions", "field": "teaching.examples.1.fr", "old": "Noor kookt en Ben leest.", "new": "Noor werkt en Ben leest."}
+{"id": "coordinating-conjunctions", "field": "teaching.examples.1.en", "old": "Noor cooks and Ben reads.", "new": "Noor works and Ben reads."}
+{"id": "coordinating-conjunctions", "field": "teaching.contrast.1.fr", "old": "Wil je water of melk?", "new": "Wil je water of koffie?"}
+{"id": "coordinating-conjunctions", "field": "teaching.contrast.1.en", "old": "Do you want water or milk?", "new": "Do you want water or coffee?"}
+{"id": "coordinating-conjunctions.1", "field": "fr", "old": "Noor kookt en Ben leest.", "new": "Noor werkt en Ben leest."}
+{"id": "coordinating-conjunctions.1", "field": "en", "old": "Noor cooks and Ben reads.", "new": "Noor works and Ben reads."}
+{"id": "coordinating-conjunctions.1", "field": "ex", "old": "Noor kookt en Ben leest.", "new": "Noor werkt en Ben leest."}
+{"id": "coordinating-conjunctions.1", "field": "exEn", "old": "Noor cooks and Ben reads.", "new": "Noor works and Ben reads."}
+{"id": "coordinating-conjunctions.3", "field": "fr", "old": "Wil je water of melk?", "new": "Wil je water of koffie?"}
+{"id": "coordinating-conjunctions.3", "field": "en", "old": "Do you want water or milk?", "new": "Do you want water or coffee?"}
+{"id": "coordinating-conjunctions.3", "field": "ex", "old": "Wil je water of melk?", "new": "Wil je water of koffie?"}
+{"id": "coordinating-conjunctions.3", "field": "exEn", "old": "Do you want water or milk?", "new": "Do you want water or coffee?"}
+{"id": "coordinating-conjunctions.p1", "field": "fr", "old": "Noor kookt ___ Ben leest.", "new": "Noor werkt ___ Ben leest."}
+{"id": "coordinating-conjunctions.p1", "field": "ex", "old": "Noor kookt en Ben leest.", "new": "Noor werkt en Ben leest."}
+{"id": "coordinating-conjunctions.p1", "field": "exEn", "old": "Noor cooks and Ben reads.", "new": "Noor works and Ben reads."}
+{"id": "coordinating-conjunctions.p1", "field": "ask", "old": "Complete the Dutch sentence for “Noor cooks and Ben reads.”: Noor kookt ___ Ben leest.", "new": "Complete the Dutch sentence for “Noor works and Ben reads.”: Noor werkt ___ Ben leest."}
+{"id": "coordinating-conjunctions.p2", "field": "ex", "old": "Wil je water of melk?", "new": "Wil je water of koffie?"}
+{"id": "coordinating-conjunctions.p2", "field": "exEn", "old": "Do you want water or milk?", "new": "Do you want water or coffee?"}
+{"id": "coordinating-conjunctions.p2", "field": "ask", "old": "Complete the Dutch sentence for “Do you want water or milk?”: Wil je water ___ melk?", "new": "Complete the Dutch sentence for “Do you want water or coffee?”: Wil je water ___ melk?"}
+{"id": "perfect-tense-hebben-zijn", "field": "teaching.examples.1.fr", "old": "Ik heb soep gekookt.", "new": "Ik heb koffie gemaakt."}
+{"id": "perfect-tense-hebben-zijn", "field": "teaching.examples.1.en", "old": "I cooked soup.", "new": "I made coffee."}
+{"id": "perfect-tense-hebben-zijn.1", "field": "fr", "old": "Ik heb soep gekookt.", "new": "Ik heb koffie gemaakt."}
+{"id": "perfect-tense-hebben-zijn.1", "field": "en", "old": "I cooked soup.", "new": "I made coffee."}
+{"id": "perfect-tense-hebben-zijn.1", "field": "ex", "old": "Ik heb soep gekookt.", "new": "Ik heb koffie gemaakt."}
+{"id": "perfect-tense-hebben-zijn.1", "field": "exEn", "old": "I cooked soup.", "new": "I made coffee."}
+{"id": "was-and-had.8", "field": "fr", "old": "Mijn buren hadden geen auto.", "new": "Mijn vrienden hadden geen auto."}
+{"id": "was-and-had.8", "field": "en", "old": "My neighbors didn't have a car.", "new": "My friends didn't have a car."}
+{"id": "was-and-had.8", "field": "ex", "old": "Mijn buren hadden geen auto.", "new": "Mijn vrienden hadden geen auto."}
+{"id": "was-and-had.8", "field": "exEn", "old": "My neighbors didn't have a car.", "new": "My friends didn't have a car."}
+{"id": "was-and-had.p3", "field": "fr", "old": "Mila ___ toen twaalf jaar.", "new": "Mila ___ toen tien jaar."}
+{"id": "was-and-had.p3", "field": "ex", "old": "Mila was toen twaalf jaar.", "new": "Mila was toen tien jaar."}
+{"id": "was-and-had.p3", "field": "exEn", "old": "Mila was twelve years old then.", "new": "Mila was ten years old then."}
+{"id": "was-and-had.p3", "field": "ask", "old": "Complete the Dutch sentence for “Mila was twelve years old then.”: Mila ___ toen twaalf jaar.", "new": "Complete the Dutch sentence for “Mila was ten years old then.”: Mila ___ toen tien jaar."}
+{"id": "compound-nouns", "field": "teaching.examples.1.fr", "old": "De voordeur is groen.", "new": "De voordeur is blauw."}
+{"id": "compound-nouns", "field": "teaching.examples.1.en", "old": "The front door is green.", "new": "The front door is blue."}
+{"id": "compound-nouns.1", "field": "fr", "old": "De voordeur is groen.", "new": "De voordeur is blauw."}
+{"id": "compound-nouns.1", "field": "en", "old": "The front door is green.", "new": "The front door is blue."}
+{"id": "compound-nouns.1", "field": "ex", "old": "De voordeur is groen.", "new": "De voordeur is blauw."}
+{"id": "compound-nouns.1", "field": "exEn", "old": "The front door is green.", "new": "The front door is blue."}
+{"id": "compound-nouns.5", "field": "fr", "old": "Het treinkaartje is duur.", "new": "Het treinkaartje is nieuw."}
+{"id": "compound-nouns.5", "field": "en", "old": "The train ticket is expensive.", "new": "The train ticket is new."}
+{"id": "compound-nouns.5", "field": "ex", "old": "Het treinkaartje is duur.", "new": "Het treinkaartje is nieuw."}
+{"id": "compound-nouns.5", "field": "exEn", "old": "The train ticket is expensive.", "new": "The train ticket is new."}
+{"id": "numbers-time.6", "field": "fr", "old": "Het brood kost twee euro vijftig.", "new": "De koffie kost twee euro vijftig."}
+{"id": "numbers-time.6", "field": "en", "old": "The bread costs two euros fifty.", "new": "The coffee costs two euros fifty."}
+{"id": "numbers-time.6", "field": "ex", "old": "Het brood kost twee euro vijftig.", "new": "De koffie kost twee euro vijftig."}
+{"id": "numbers-time.6", "field": "exEn", "old": "The bread costs two euros fifty.", "new": "The coffee costs two euros fifty."}
+{"id": "numbers-time.8", "field": "fr", "old": "Het nummer eindigt op nul zes.", "new": "Het nummer begint met nul zes."}
+{"id": "numbers-time.8", "field": "en", "old": "The number ends in zero six.", "new": "The number starts with zero six."}
+{"id": "numbers-time.8", "field": "ex", "old": "Het nummer eindigt op nul zes.", "new": "Het nummer begint met nul zes."}
+{"id": "numbers-time.8", "field": "exEn", "old": "The number ends in zero six.", "new": "The number starts with zero six."}
+{"id": "numbers-time.9", "field": "fr", "old": "Er staan veertig fietsen.", "new": "Er staan veertig stoelen."}
+{"id": "numbers-time.9", "field": "en", "old": "There are forty bikes.", "new": "There are forty chairs."}
+{"id": "numbers-time.9", "field": "ex", "old": "Er staan veertig fietsen.", "new": "Er staan veertig stoelen."}
+{"id": "numbers-time.9", "field": "exEn", "old": "There are forty bikes.", "new": "There are forty chairs."}
+{"id": "family-vocab", "field": "teaching.examples.2.fr", "old": "Zijn vader kookt vaak.", "new": "Zijn vader werkt vaak."}
+{"id": "family-vocab", "field": "teaching.examples.2.en", "old": "His father cooks often.", "new": "His father works often."}
+{"id": "family-vocab.2", "field": "fr", "old": "Zijn vader kookt vaak.", "new": "Zijn vader werkt vaak."}
+{"id": "family-vocab.2", "field": "en", "old": "His father cooks often.", "new": "His father works often."}
+{"id": "family-vocab.2", "field": "ex", "old": "Zijn vader kookt vaak.", "new": "Zijn vader werkt vaak."}
+{"id": "family-vocab.2", "field": "exEn", "old": "His father cooks often.", "new": "His father works often."}
+{"id": "family-vocab.7", "field": "fr", "old": "Hun dochter studeert.", "new": "Hun dochter werkt."}
+{"id": "family-vocab.7", "field": "en", "old": "Their daughter is at university.", "new": "Their daughter is working."}
+{"id": "family-vocab.7", "field": "ex", "old": "Hun dochter studeert.", "new": "Hun dochter werkt."}
+{"id": "family-vocab.7", "field": "exEn", "old": "Their daughter is at university.", "new": "Their daughter is working."}
+{"id": "family-vocab.p2", "field": "fr", "old": "Hun dochter studeert.", "new": "Hun dochter werkt."}
+{"id": "family-vocab.p2", "field": "ex", "old": "Hun dochter studeert.", "new": "Hun dochter werkt."}
+{"id": "family-vocab.p2", "field": "exEn", "old": "Their daughter is at university.", "new": "Their daughter is working."}
+{"id": "family-vocab.p2", "field": "ask", "old": "Hun dochter studeert. — In this sentence, what does “dochter” mean?", "new": "Hun dochter werkt. — In this sentence, what does “dochter” mean?"}
+{"id": "food-drink-vocab.4", "field": "fr", "old": "Wij kopen vers brood.", "new": "Wij kopen brood."}
+{"id": "food-drink-vocab.4", "field": "en", "old": "We buy fresh bread.", "new": "We buy bread."}
+{"id": "food-drink-vocab.4", "field": "ex", "old": "Wij kopen vers brood.", "new": "Wij kopen brood."}
+{"id": "food-drink-vocab.4", "field": "exEn", "old": "We buy fresh bread.", "new": "We buy bread."}
+{"id": "food-drink-vocab.5", "field": "fr", "old": "Er staat melk in de koelkast.", "new": "Er staat melk op tafel."}
+{"id": "food-drink-vocab.5", "field": "en", "old": "There is milk in the fridge.", "new": "There is milk on the table."}
+{"id": "food-drink-vocab.5", "field": "ex", "old": "Er staat melk in de koelkast.", "new": "Er staat melk op tafel."}
+{"id": "food-drink-vocab.5", "field": "exEn", "old": "There is milk in the fridge.", "new": "There is milk on the table."}
+{"id": "food-drink-vocab.6", "field": "fr", "old": "Hij kookt rijst.", "new": "Hij eet rijst."}
+{"id": "food-drink-vocab.6", "field": "en", "old": "He cooks rice.", "new": "He eats rice."}
+{"id": "food-drink-vocab.6", "field": "ex", "old": "Hij kookt rijst.", "new": "Hij eet rijst."}
+{"id": "food-drink-vocab.6", "field": "exEn", "old": "He cooks rice.", "new": "He eats rice."}
+{"id": "food-drink-vocab.9", "field": "fr", "old": "Ze snijdt een appel.", "new": "Ze neemt een appel."}
+{"id": "food-drink-vocab.9", "field": "en", "old": "She cuts an apple.", "new": "She takes an apple."}
+{"id": "food-drink-vocab.9", "field": "ex", "old": "Ze snijdt een appel.", "new": "Ze neemt een appel."}
+{"id": "food-drink-vocab.9", "field": "exEn", "old": "She cuts an apple.", "new": "She takes an apple."}
+{"id": "shopping-money-vocab.4", "field": "fr", "old": "Ik wil een halve kilo appels.", "new": "Ik wil een halve kilo kaas."}
+{"id": "shopping-money-vocab.4", "field": "en", "old": "I would like half a kilo of apples.", "new": "I would like half a kilo of cheese."}
+{"id": "shopping-money-vocab.4", "field": "ex", "old": "Ik wil een halve kilo appels.", "new": "Ik wil een halve kilo kaas."}
+{"id": "shopping-money-vocab.4", "field": "exEn", "old": "I would like half a kilo of apples.", "new": "I would like half a kilo of cheese."}
+{"id": "shopping-money-vocab.5", "field": "fr", "old": "Kan ik dit bedrag pinnen?", "new": "Kan ik dit pinnen?"}
+{"id": "shopping-money-vocab.5", "field": "en", "old": "Can I pay this amount by debit card?", "new": "Can I pay for this by debit card?"}
+{"id": "shopping-money-vocab.5", "field": "ex", "old": "Kan ik dit bedrag pinnen?", "new": "Kan ik dit pinnen?"}
+{"id": "shopping-money-vocab.5", "field": "exEn", "old": "Can I pay this amount by debit card?", "new": "Can I pay for this by debit card?"}
+{"id": "shopping-money-vocab.7", "field": "fr", "old": "Bij de bakker bestel ik een heel brood.", "new": "In de winkel koop ik een heel brood."}
+{"id": "shopping-money-vocab.7", "field": "en", "old": "I order a whole loaf at the bakery.", "new": "I buy a whole loaf in the shop."}
+{"id": "shopping-money-vocab.7", "field": "ex", "old": "Bij de bakker bestel ik een heel brood.", "new": "In de winkel koop ik een heel brood."}
+{"id": "shopping-money-vocab.7", "field": "exEn", "old": "I order a whole loaf at the bakery.", "new": "I buy a whole loaf in the shop."}
+{"id": "travel-transport-vocab.4", "field": "fr", "old": "De tram heeft tien minuten vertraging.", "new": "De trein heeft tien minuten vertraging."}
+{"id": "travel-transport-vocab.4", "field": "en", "old": "The tram is ten minutes late.", "new": "The train is ten minutes late."}
+{"id": "travel-transport-vocab.4", "field": "ex", "old": "De tram heeft tien minuten vertraging.", "new": "De trein heeft tien minuten vertraging."}
+{"id": "travel-transport-vocab.4", "field": "exEn", "old": "The tram is ten minutes late.", "new": "The train is ten minutes late."}
+{"id": "travel-transport-vocab.6", "field": "fr", "old": "Na de rit moet je uitchecken.", "new": "Na de reis moet je uitchecken."}
+{"id": "travel-transport-vocab.6", "field": "ex", "old": "Na de rit moet je uitchecken.", "new": "Na de reis moet je uitchecken."}
+{"id": "daily-routine-vocab", "field": "teaching.examples.1.fr", "old": "Mijn wekker gaat af om kwart over zes.", "new": "Mijn wekker gaat af om zes uur."}
+{"id": "daily-routine-vocab", "field": "teaching.examples.1.en", "old": "My alarm goes off at a quarter past six.", "new": "My alarm goes off at six o'clock."}
+{"id": "daily-routine-vocab.1", "field": "fr", "old": "Mijn wekker gaat af om kwart over zes.", "new": "Mijn wekker gaat af om zes uur."}
+{"id": "daily-routine-vocab.1", "field": "en", "old": "My alarm goes off at a quarter past six.", "new": "My alarm goes off at six o'clock."}
+{"id": "daily-routine-vocab.1", "field": "ex", "old": "Mijn wekker gaat af om kwart over zes.", "new": "Mijn wekker gaat af om zes uur."}
+{"id": "daily-routine-vocab.1", "field": "exEn", "old": "My alarm goes off at a quarter past six.", "new": "My alarm goes off at six o'clock."}
+{"id": "daily-routine-vocab.4", "field": "fr", "old": "Na het douchen droog ik me af.", "new": "Na het zwemmen droog ik me af."}
+{"id": "daily-routine-vocab.4", "field": "en", "old": "After showering I dry myself.", "new": "After swimming I dry myself."}
+{"id": "daily-routine-vocab.4", "field": "ex", "old": "Na het douchen droog ik me af.", "new": "Na het zwemmen droog ik me af."}
+{"id": "daily-routine-vocab.4", "field": "exEn", "old": "After showering I dry myself.", "new": "After swimming I dry myself."}
+{"id": "daily-routine-vocab.p1", "field": "fr", "old": "Mijn wekker gaat af om kwart over zes.", "new": "Mijn wekker gaat af om zes uur."}
+{"id": "daily-routine-vocab.p1", "field": "ex", "old": "Mijn wekker gaat af om kwart over zes.", "new": "Mijn wekker gaat af om zes uur."}
+{"id": "daily-routine-vocab.p1", "field": "exEn", "old": "My alarm goes off at a quarter past six.", "new": "My alarm goes off at six o'clock."}
+{"id": "daily-routine-vocab.p1", "field": "ask", "old": "Mijn wekker gaat af om kwart over zes. — In this sentence, what does “gaat af” mean?", "new": "Mijn wekker gaat af om zes uur. — In this sentence, what does “gaat af” mean?"}
+{"id": "leisure-sports-vocab", "field": "teaching.examples.1.fr", "old": "Op woensdag heeft mijn team training.", "new": "Op zaterdag heeft mijn team training."}
+{"id": "leisure-sports-vocab", "field": "teaching.examples.1.en", "old": "My team has practice on Wednesdays.", "new": "My team has practice on Saturdays."}
+{"id": "leisure-sports-vocab.1", "field": "fr", "old": "Op woensdag heeft mijn team training.", "new": "Op zaterdag heeft mijn team training."}
+{"id": "leisure-sports-vocab.1", "field": "en", "old": "My team has practice on Wednesdays.", "new": "My team has practice on Saturdays."}
+{"id": "leisure-sports-vocab.1", "field": "ex", "old": "Op woensdag heeft mijn team training.", "new": "Op zaterdag heeft mijn team training."}
+{"id": "leisure-sports-vocab.1", "field": "exEn", "old": "My team has practice on Wednesdays.", "new": "My team has practice on Saturdays."}
+{"id": "leisure-sports-vocab.6", "field": "fr", "old": "Hij schaatst op de ijsbaan.", "new": "Hij schaatst op het ijs."}
+{"id": "leisure-sports-vocab.6", "field": "en", "old": "He skates at the ice rink.", "new": "He skates on the ice."}
+{"id": "leisure-sports-vocab.6", "field": "ex", "old": "Hij schaatst op de ijsbaan.", "new": "Hij schaatst op het ijs."}
+{"id": "leisure-sports-vocab.6", "field": "exEn", "old": "He skates at the ice rink.", "new": "He skates on the ice."}
+{"id": "leisure-sports-vocab.9", "field": "fr", "old": "Voor het concert koop ik twee kaartjes.", "new": "Voor de wedstrijd koop ik twee kaartjes."}
+{"id": "leisure-sports-vocab.9", "field": "en", "old": "I am buying two tickets for the concert.", "new": "I am buying two tickets for the match."}
+{"id": "leisure-sports-vocab.9", "field": "ex", "old": "Voor het concert koop ik twee kaartjes.", "new": "Voor de wedstrijd koop ik twee kaartjes."}
+{"id": "leisure-sports-vocab.9", "field": "exEn", "old": "I am buying two tickets for the concert.", "new": "I am buying two tickets for the match."}
+{"id": "leisure-sports-vocab.p1", "field": "fr", "old": "Op woensdag heeft mijn team training.", "new": "Op zaterdag heeft mijn team training."}
+{"id": "leisure-sports-vocab.p1", "field": "ex", "old": "Op woensdag heeft mijn team training.", "new": "Op zaterdag heeft mijn team training."}
+{"id": "leisure-sports-vocab.p1", "field": "exEn", "old": "My team has practice on Wednesdays.", "new": "My team has practice on Saturdays."}
+{"id": "leisure-sports-vocab.p1", "field": "ask", "old": "Op woensdag heeft mijn team training. — In this sentence, what does “training” mean?", "new": "Op zaterdag heeft mijn team training. — In this sentence, what does “training” mean?"}
+{"id": "leisure-sports-vocab.p3", "field": "fr", "old": "De scheidsrechter fluit aan het einde van de wedstrijd.", "new": "De scheidsrechter geeft de speler een gele kaart."}
+{"id": "leisure-sports-vocab.p3", "field": "ex", "old": "De scheidsrechter fluit aan het einde van de wedstrijd.", "new": "De scheidsrechter geeft de speler een gele kaart."}
+{"id": "leisure-sports-vocab.p3", "field": "exEn", "old": "The referee blows the whistle at the end of the match.", "new": "The referee gives the player a yellow card."}
+{"id": "leisure-sports-vocab.p3", "field": "ask", "old": "De scheidsrechter fluit aan het einde van de wedstrijd. — In this sentence, what does “scheidsrechter” mean?", "new": "De scheidsrechter geeft de speler een gele kaart. — In this sentence, what does “scheidsrechter” mean?"}
+{"id": "describing-people", "field": "teaching.examples.2.fr", "old": "De nieuwe trainer is erg geduldig.", "new": "De nieuwe leraar is erg geduldig."}
+{"id": "describing-people", "field": "teaching.examples.2.en", "old": "The new coach is very patient.", "new": "The new teacher is very patient."}
+{"id": "describing-people.2", "field": "fr", "old": "De nieuwe trainer is erg geduldig.", "new": "De nieuwe leraar is erg geduldig."}
+{"id": "describing-people.2", "field": "en", "old": "The new coach is very patient.", "new": "The new teacher is very patient."}
+{"id": "describing-people.2", "field": "ex", "old": "De nieuwe trainer is erg geduldig.", "new": "De nieuwe leraar is erg geduldig."}
+{"id": "describing-people.2", "field": "exEn", "old": "The new coach is very patient.", "new": "The new teacher is very patient."}
+{"id": "describing-people.10", "field": "fr", "old": "De jongen met sproeten zit vooraan.", "new": "De jongen met sproeten zit naast mij."}
+{"id": "describing-people.10", "field": "en", "old": "The boy with freckles sits at the front.", "new": "The boy with freckles sits next to me."}
+{"id": "describing-people.10", "field": "ex", "old": "De jongen met sproeten zit vooraan.", "new": "De jongen met sproeten zit naast mij."}
+{"id": "describing-people.10", "field": "exEn", "old": "The boy with freckles sits at the front.", "new": "The boy with freckles sits next to me."}
+{"id": "feelings-vocab", "field": "teaching.examples.1.fr", "old": "Ik voel me rustig na de wandeling.", "new": "Ik voel me rustig na het werk."}
+{"id": "feelings-vocab", "field": "teaching.examples.1.en", "old": "I feel calm after the walk.", "new": "I feel calm after work."}
+{"id": "feelings-vocab.1", "field": "fr", "old": "Ik voel me rustig na de wandeling.", "new": "Ik voel me rustig na het werk."}
+{"id": "feelings-vocab.1", "field": "en", "old": "I feel calm after the walk.", "new": "I feel calm after work."}
+{"id": "feelings-vocab.1", "field": "ex", "old": "Ik voel me rustig na de wandeling.", "new": "Ik voel me rustig na het werk."}
+{"id": "feelings-vocab.1", "field": "exEn", "old": "I feel calm after the walk.", "new": "I feel calm after work."}
+{"id": "nature-and-animals-vocab", "field": "teaching.contrast.1.fr", "old": "In de sloot naast de weg zwemmen eenden.", "new": "In de sloot naast de weg zwemmen vissen."}
+{"id": "nature-and-animals-vocab", "field": "teaching.contrast.1.en", "old": "Ducks swim in the ditch beside the road.", "new": "Fish swim in the ditch beside the road."}
+{"id": "nature-and-animals-vocab.3", "field": "fr", "old": "In de sloot naast de weg zwemmen eenden.", "new": "In de sloot naast de weg zwemmen vissen."}
+{"id": "nature-and-animals-vocab.3", "field": "en", "old": "Ducks swim in the ditch beside the road.", "new": "Fish swim in the ditch beside the road."}
+{"id": "nature-and-animals-vocab.3", "field": "ex", "old": "In de sloot naast de weg zwemmen eenden.", "new": "In de sloot naast de weg zwemmen vissen."}
+{"id": "nature-and-animals-vocab.3", "field": "exEn", "old": "Ducks swim in the ditch beside the road.", "new": "Fish swim in the ditch beside the road."}
+{"id": "nature-and-animals-vocab.4", "field": "fr", "old": "De koe staat in de wei.", "new": "Het paard staat in de wei."}
+{"id": "nature-and-animals-vocab.4", "field": "en", "old": "The cow is standing in the meadow.", "new": "The horse is standing in the meadow."}
+{"id": "nature-and-animals-vocab.4", "field": "ex", "old": "De koe staat in de wei.", "new": "Het paard staat in de wei."}
+{"id": "nature-and-animals-vocab.4", "field": "exEn", "old": "The cow is standing in the meadow.", "new": "The horse is standing in the meadow."}
+{"id": "nature-and-animals-vocab.5", "field": "fr", "old": "Een rietstengel buigt in de wind.", "new": "Een rietstengel beweegt in de wind."}
+{"id": "nature-and-animals-vocab.5", "field": "en", "old": "A reed stem bends in the wind.", "new": "A reed stem moves in the wind."}
+{"id": "nature-and-animals-vocab.5", "field": "ex", "old": "Een rietstengel buigt in de wind.", "new": "Een rietstengel beweegt in de wind."}
+{"id": "nature-and-animals-vocab.5", "field": "exEn", "old": "A reed stem bends in the wind.", "new": "A reed stem moves in the wind."}
+{"id": "nature-and-animals-vocab.6", "field": "fr", "old": "De polder ligt lager dan het water eromheen.", "new": "De polder ligt lager dan de zee."}
+{"id": "nature-and-animals-vocab.6", "field": "en", "old": "The polder lies lower than the water around it.", "new": "The polder lies lower than the sea."}
+{"id": "nature-and-animals-vocab.6", "field": "ex", "old": "De polder ligt lager dan het water eromheen.", "new": "De polder ligt lager dan de zee."}
+{"id": "nature-and-animals-vocab.6", "field": "exEn", "old": "The polder lies lower than the water around it.", "new": "The polder lies lower than the sea."}
+{"id": "nature-and-animals-vocab.8", "field": "fr", "old": "Een schaap loopt achter het hek.", "new": "Een schaap loopt achter het huis."}
+{"id": "nature-and-animals-vocab.8", "field": "en", "old": "A sheep walks behind the fence.", "new": "A sheep walks behind the house."}
+{"id": "nature-and-animals-vocab.8", "field": "ex", "old": "Een schaap loopt achter het hek.", "new": "Een schaap loopt achter het huis."}
+{"id": "nature-and-animals-vocab.8", "field": "exEn", "old": "A sheep walks behind the fence.", "new": "A sheep walks behind the house."}
+{"id": "nature-and-animals-vocab.p2", "field": "fr", "old": "De koe staat in de wei.", "new": "Het paard staat in de wei."}
+{"id": "nature-and-animals-vocab.p2", "field": "ex", "old": "De koe staat in de wei.", "new": "Het paard staat in de wei."}
+{"id": "nature-and-animals-vocab.p2", "field": "exEn", "old": "The cow is standing in the meadow.", "new": "The horse is standing in the meadow."}
+{"id": "nature-and-animals-vocab.p2", "field": "ask", "old": "De koe staat in de wei. — In this sentence, what does “wei” mean?", "new": "Het paard staat in de wei. — In this sentence, what does “wei” mean?"}
+{"id": "nature-and-animals-vocab.p3", "field": "fr", "old": "We volgen het fietspad langs de rivier.", "new": "We volgen de weg langs de rivier."}
+{"id": "nature-and-animals-vocab.p3", "field": "ex", "old": "We volgen het fietspad langs de rivier.", "new": "We volgen de weg langs de rivier."}
+{"id": "nature-and-animals-vocab.p3", "field": "exEn", "old": "We follow the cycle path along the river.", "new": "We follow the road along the river."}
+{"id": "nature-and-animals-vocab.p3", "field": "ask", "old": "We volgen het fietspad langs de rivier. — In this sentence, what does “rivier” mean?", "new": "We volgen de weg langs de rivier. — In this sentence, what does “rivier” mean?"}
+{"id": "colors-vocab", "field": "teaching.examples.1.fr", "old": "De koffer is rood.", "new": "De stoel is rood."}
+{"id": "colors-vocab", "field": "teaching.examples.1.en", "old": "The suitcase is red.", "new": "The chair is red."}
+{"id": "colors-vocab.1", "field": "fr", "old": "De koffer is rood.", "new": "De stoel is rood."}
+{"id": "colors-vocab.1", "field": "en", "old": "The suitcase is red.", "new": "The chair is red."}
+{"id": "colors-vocab.1", "field": "ex", "old": "De koffer is rood.", "new": "De stoel is rood."}
+{"id": "colors-vocab.1", "field": "exEn", "old": "The suitcase is red.", "new": "The chair is red."}
+{"id": "colors-vocab.6", "field": "fr", "old": "Een wolk is wit.", "new": "Een kat is wit."}
+{"id": "colors-vocab.6", "field": "en", "old": "A cloud is white.", "new": "A cat is white."}
+{"id": "colors-vocab.6", "field": "ex", "old": "Een wolk is wit.", "new": "Een kat is wit."}
+{"id": "colors-vocab.6", "field": "exEn", "old": "A cloud is white.", "new": "A cat is white."}
+{"id": "colors-vocab.10", "field": "fr", "old": "De bloemen zijn roze.", "new": "De huizen zijn roze."}
+{"id": "colors-vocab.10", "field": "en", "old": "The flowers are pink.", "new": "The houses are pink."}
+{"id": "colors-vocab.10", "field": "ex", "old": "De bloemen zijn roze.", "new": "De huizen zijn roze."}
+{"id": "colors-vocab.10", "field": "exEn", "old": "The flowers are pink.", "new": "The houses are pink."}
+{"id": "colors-vocab.p3", "field": "fr", "old": "Haar muts is blauw.", "new": "Haar tas is blauw."}
+{"id": "colors-vocab.p3", "field": "ex", "old": "Haar muts is blauw.", "new": "Haar tas is blauw."}
+{"id": "colors-vocab.p3", "field": "exEn", "old": "Her cap is blue.", "new": "Her bag is blue."}
+{"id": "colors-vocab.p3", "field": "ask", "old": "Haar muts is blauw. — In this sentence, what does “blauw” mean?", "new": "Haar tas is blauw. — In this sentence, what does “blauw” mean?"}
+{"id": "shopping-money-vocab.9", "field": "fr", "old": "Sorry, ik heb geen contant geld bij me.", "new": "Nee, ik heb geen contant geld bij me."}
+{"id": "shopping-money-vocab.9", "field": "en", "old": "Sorry, I have no cash with me.", "new": "No, I have no cash with me."}
+{"id": "shopping-money-vocab.9", "field": "ex", "old": "Sorry, ik heb geen contant geld bij me.", "new": "Nee, ik heb geen contant geld bij me."}
+{"id": "shopping-money-vocab.9", "field": "exEn", "old": "Sorry, I have no cash with me.", "new": "No, I have no cash with me."}
+{"id": "weather-vocab", "field": "teaching.examples.2.fr", "old": "Het sneeuwt in het noorden.", "new": "Het sneeuwt in de stad."}
+{"id": "weather-vocab", "field": "teaching.examples.2.en", "old": "It is snowing in the north.", "new": "It is snowing in the city."}
+{"id": "weather-vocab.2", "field": "fr", "old": "Het sneeuwt in het noorden.", "new": "Het sneeuwt in de stad."}
+{"id": "weather-vocab.2", "field": "en", "old": "It is snowing in the north.", "new": "It is snowing in the city."}
+{"id": "weather-vocab.2", "field": "ex", "old": "Het sneeuwt in het noorden.", "new": "Het sneeuwt in de stad."}
+{"id": "weather-vocab.2", "field": "exEn", "old": "It is snowing in the north.", "new": "It is snowing in the city."}
+{"id": "weather-vocab.9", "field": "fr", "old": "Het vriest vannacht.", "new": "Het vriest morgen."}
+{"id": "weather-vocab.9", "field": "en", "old": "It will freeze tonight.", "new": "It will freeze tomorrow."}
+{"id": "weather-vocab.9", "field": "ex", "old": "Het vriest vannacht.", "new": "Het vriest morgen."}
+{"id": "weather-vocab.9", "field": "exEn", "old": "It will freeze tonight.", "new": "It will freeze tomorrow."}
+{"id": "places-town-vocab", "field": "teaching.examples.2.fr", "old": "Het station is vlakbij.", "new": "Het station is dichtbij."}
+{"id": "places-town-vocab.2", "field": "fr", "old": "Het station is vlakbij.", "new": "Het station is dichtbij."}
+{"id": "places-town-vocab.2", "field": "ex", "old": "Het station is vlakbij.", "new": "Het station is dichtbij."}
+{"id": "places-town-vocab.4", "field": "fr", "old": "Ik leen een boek bij de bibliotheek.", "new": "Ik lees een boek bij de bibliotheek."}
+{"id": "places-town-vocab.4", "field": "en", "old": "I borrow a book from the library.", "new": "I read a book at the library."}
+{"id": "places-town-vocab.4", "field": "ex", "old": "Ik leen een boek bij de bibliotheek.", "new": "Ik lees een boek bij de bibliotheek."}
+{"id": "places-town-vocab.4", "field": "exEn", "old": "I borrow a book from the library.", "new": "I read a book at the library."}
+{"id": "places-town-vocab.7", "field": "fr", "old": "Het stadhuis staat aan het plein.", "new": "Het stadhuis staat bij het park."}
+{"id": "places-town-vocab.7", "field": "en", "old": "The town hall is on the square.", "new": "The town hall is by the park."}
+{"id": "places-town-vocab.7", "field": "ex", "old": "Het stadhuis staat aan het plein.", "new": "Het stadhuis staat bij het park."}
+{"id": "places-town-vocab.7", "field": "exEn", "old": "The town hall is on the square.", "new": "The town hall is by the park."}
+{"id": "places-town-vocab.8", "field": "fr", "old": "Het ziekenhuis heeft een grote ingang.", "new": "Het ziekenhuis heeft een grote deur."}
+{"id": "places-town-vocab.8", "field": "en", "old": "The hospital has a large entrance.", "new": "The hospital has a large door."}
+{"id": "places-town-vocab.8", "field": "ex", "old": "Het ziekenhuis heeft een grote ingang.", "new": "Het ziekenhuis heeft een grote deur."}
+{"id": "places-town-vocab.8", "field": "exEn", "old": "The hospital has a large entrance.", "new": "The hospital has a large door."}
+{"id": "places-town-vocab.9", "field": "fr", "old": "De school is aan de overkant.", "new": "De school is naast de bibliotheek."}
+{"id": "places-town-vocab.9", "field": "en", "old": "The school is across the street.", "new": "The school is next to the library."}
+{"id": "places-town-vocab.9", "field": "ex", "old": "De school is aan de overkant.", "new": "De school is naast de bibliotheek."}
+{"id": "places-town-vocab.9", "field": "exEn", "old": "The school is across the street.", "new": "The school is next to the library."}
+{"id": "places-town-vocab.p1", "field": "fr", "old": "Ik leen een boek bij de bibliotheek.", "new": "Ik lees een boek bij de bibliotheek."}
+{"id": "places-town-vocab.p1", "field": "ex", "old": "Ik leen een boek bij de bibliotheek.", "new": "Ik lees een boek bij de bibliotheek."}
+{"id": "places-town-vocab.p1", "field": "exEn", "old": "I borrow a book from the library.", "new": "I read a book at the library."}
+{"id": "places-town-vocab.p1", "field": "ask", "old": "Ik leen een boek bij de bibliotheek. — In this sentence, what does “bibliotheek” mean?", "new": "Ik lees een boek bij de bibliotheek. — In this sentence, what does “bibliotheek” mean?"}
+{"id": "places-town-vocab.p2", "field": "fr", "old": "Het stadhuis staat aan het plein.", "new": "Het stadhuis staat bij het park."}
+{"id": "places-town-vocab.p2", "field": "ex", "old": "Het stadhuis staat aan het plein.", "new": "Het stadhuis staat bij het park."}
+{"id": "places-town-vocab.p2", "field": "exEn", "old": "The town hall is on the square.", "new": "The town hall is by the park."}
+{"id": "places-town-vocab.p2", "field": "ask", "old": "Het stadhuis staat aan het plein. — In this sentence, what does “stadhuis” mean?", "new": "Het stadhuis staat bij het park. — In this sentence, what does “stadhuis” mean?"}
+{"id": "places-town-vocab.p3", "field": "fr", "old": "Bij de bakker kopen we brood.", "new": "Mijn zus werkt bij de bakker."}
+{"id": "places-town-vocab.p3", "field": "ex", "old": "Bij de bakker kopen we brood.", "new": "Mijn zus werkt bij de bakker."}
+{"id": "places-town-vocab.p3", "field": "exEn", "old": "We buy bread at the baker's.", "new": "My sister works at the baker's."}
+{"id": "places-town-vocab.p3", "field": "ask", "old": "Bij de bakker kopen we brood. — In this sentence, what does “Bij de bakker” mean?", "new": "Mijn zus werkt bij de bakker. — In this sentence, what does “Bij de bakker” mean?"}
+{"id": "directions-vocab.7", "field": "fr", "old": "De bank is naast het café.", "new": "De bank is naast de school."}
+{"id": "directions-vocab.7", "field": "en", "old": "The bank is next to the café.", "new": "The bank is next to the school."}
+{"id": "directions-vocab.7", "field": "ex", "old": "De bank is naast het café.", "new": "De bank is naast de school."}
+{"id": "directions-vocab.7", "field": "exEn", "old": "The bank is next to the café.", "new": "The bank is next to the school."}
+{"id": "jobs-vocab", "field": "teaching.contrast.1.fr", "old": "De bakker maakt het brood.", "new": "De bakker werkt vroeg."}
+{"id": "jobs-vocab", "field": "teaching.contrast.1.en", "old": "The baker makes the bread.", "new": "The baker works early."}
+{"id": "jobs-vocab.3", "field": "fr", "old": "De bakker maakt het brood.", "new": "De bakker werkt vroeg."}
+{"id": "jobs-vocab.3", "field": "en", "old": "The baker makes the bread.", "new": "The baker works early."}
+{"id": "jobs-vocab.3", "field": "ex", "old": "De bakker maakt het brood.", "new": "De bakker werkt vroeg."}
+{"id": "jobs-vocab.3", "field": "exEn", "old": "The baker makes the bread.", "new": "The baker works early."}
+{"id": "jobs-vocab.4", "field": "fr", "old": "Onze buurvrouw is kok.", "new": "Mijn moeder is kok."}
+{"id": "jobs-vocab.4", "field": "en", "old": "Our neighbor is a cook.", "new": "My mother is a cook."}
+{"id": "jobs-vocab.4", "field": "ex", "old": "Onze buurvrouw is kok.", "new": "Mijn moeder is kok."}
+{"id": "jobs-vocab.4", "field": "exEn", "old": "Our neighbor is a cook.", "new": "My mother is a cook."}
+{"id": "jobs-vocab.7", "field": "fr", "old": "De verpleegkundige werkt vannacht.", "new": "De verpleegkundige werkt vandaag."}
+{"id": "jobs-vocab.7", "field": "en", "old": "The nurse works tonight.", "new": "The nurse works today."}
+{"id": "jobs-vocab.7", "field": "ex", "old": "De verpleegkundige werkt vannacht.", "new": "De verpleegkundige werkt vandaag."}
+{"id": "jobs-vocab.7", "field": "exEn", "old": "The nurse works tonight.", "new": "The nurse works today."}
+{"id": "jobs-vocab.p1", "field": "fr", "old": "De bakker maakt het brood.", "new": "De bakker werkt vroeg."}
+{"id": "jobs-vocab.p1", "field": "ex", "old": "De bakker maakt het brood.", "new": "De bakker werkt vroeg."}
+{"id": "jobs-vocab.p1", "field": "exEn", "old": "The baker makes the bread.", "new": "The baker works early."}
+{"id": "jobs-vocab.p1", "field": "ask", "old": "De bakker maakt het brood. — In this sentence, what does “bakker” mean?", "new": "De bakker werkt vroeg. — In this sentence, what does “bakker” mean?"}
+{"id": "jobs-vocab.p2", "field": "fr", "old": "De verpleegkundige werkt vannacht.", "new": "De verpleegkundige werkt vandaag."}
+{"id": "jobs-vocab.p2", "field": "ex", "old": "De verpleegkundige werkt vannacht.", "new": "De verpleegkundige werkt vandaag."}
+{"id": "jobs-vocab.p2", "field": "exEn", "old": "The nurse works tonight.", "new": "The nurse works today."}
+{"id": "jobs-vocab.p2", "field": "ask", "old": "De verpleegkundige werkt vannacht. — In this sentence, what does “verpleegkundige” mean?", "new": "De verpleegkundige werkt vandaag. — In this sentence, what does “verpleegkundige” mean?"}
+{"id": "days-months-seasons", "field": "teaching.examples.2.fr", "old": "De cursus begint in april.", "new": "De les begint in april."}
+{"id": "days-months-seasons", "field": "teaching.examples.2.en", "old": "The course begins in April.", "new": "The lesson begins in April."}
+{"id": "days-months-seasons.2", "field": "fr", "old": "De cursus begint in april.", "new": "De les begint in april."}
+{"id": "days-months-seasons.2", "field": "en", "old": "The course begins in April.", "new": "The lesson begins in April."}
+{"id": "days-months-seasons.2", "field": "ex", "old": "De cursus begint in april.", "new": "De les begint in april."}
+{"id": "days-months-seasons.2", "field": "exEn", "old": "The course begins in April.", "new": "The lesson begins in April."}
+{"id": "days-months-seasons.5", "field": "fr", "old": "In de zomer zwemmen we buiten.", "new": "In de zomer eten we buiten."}
+{"id": "days-months-seasons.5", "field": "en", "old": "In summer we swim outside.", "new": "In summer we eat outside."}
+{"id": "days-months-seasons.5", "field": "ex", "old": "In de zomer zwemmen we buiten.", "new": "In de zomer eten we buiten."}
+{"id": "days-months-seasons.5", "field": "exEn", "old": "In summer we swim outside.", "new": "In summer we eat outside."}
+{"id": "days-months-seasons.7", "field": "fr", "old": "De bomen bloeien in de lente.", "new": "In de lente is het mooi."}
+{"id": "days-months-seasons.7", "field": "en", "old": "The trees bloom in spring.", "new": "It is beautiful in spring."}
+{"id": "days-months-seasons.7", "field": "ex", "old": "De bomen bloeien in de lente.", "new": "In de lente is het mooi."}
+{"id": "days-months-seasons.7", "field": "exEn", "old": "The trees bloom in spring.", "new": "It is beautiful in spring."}
+{"id": "days-months-seasons.8", "field": "fr", "old": "In de herfst valt veel regen.", "new": "In de herfst is het koud."}
+{"id": "days-months-seasons.8", "field": "en", "old": "There is a lot of rain in autumn.", "new": "It is cold in autumn."}
+{"id": "days-months-seasons.8", "field": "ex", "old": "In de herfst valt veel regen.", "new": "In de herfst is het koud."}
+{"id": "days-months-seasons.8", "field": "exEn", "old": "There is a lot of rain in autumn.", "new": "It is cold in autumn."}
+{"id": "days-months-seasons.p2", "field": "fr", "old": "In de herfst valt veel regen.", "new": "In de herfst is het koud."}
+{"id": "days-months-seasons.p2", "field": "ex", "old": "In de herfst valt veel regen.", "new": "In de herfst is het koud."}
+{"id": "days-months-seasons.p2", "field": "exEn", "old": "There is a lot of rain in autumn.", "new": "It is cold in autumn."}
+{"id": "days-months-seasons.p2", "field": "ask", "old": "In de herfst valt veel regen. — In this sentence, what does “herfst” mean?", "new": "In de herfst is het koud. — In this sentence, what does “herfst” mean?"}
+{"id": "common-adjectives", "field": "teaching.contrast.1.fr", "old": "Dit pad is kort.", "new": "Dit boek is kort."}
+{"id": "common-adjectives", "field": "teaching.contrast.1.en", "old": "This path is short.", "new": "This book is short."}
+{"id": "common-adjectives.3", "field": "fr", "old": "Dit pad is kort.", "new": "Dit boek is kort."}
+{"id": "common-adjectives.3", "field": "en", "old": "This path is short.", "new": "This book is short."}
+{"id": "common-adjectives.3", "field": "ex", "old": "Dit pad is kort.", "new": "Dit boek is kort."}
+{"id": "common-adjectives.3", "field": "exEn", "old": "This path is short.", "new": "This book is short."}
+{"id": "common-adjectives.6", "field": "fr", "old": "De soep is nog heet.", "new": "Het water is nog heet."}
+{"id": "common-adjectives.6", "field": "en", "old": "The soup is still hot.", "new": "The water is still hot."}
+{"id": "common-adjectives.6", "field": "ex", "old": "De soep is nog heet.", "new": "Het water is nog heet."}
+{"id": "common-adjectives.6", "field": "exEn", "old": "The soup is still hot.", "new": "The water is still hot."}
+{"id": "common-adjectives.7", "field": "fr", "old": "Het shirt is droog.", "new": "Het huis is droog."}
+{"id": "common-adjectives.7", "field": "en", "old": "The shirt is dry.", "new": "The house is dry."}
+{"id": "common-adjectives.7", "field": "ex", "old": "Het shirt is droog.", "new": "Het huis is droog."}
+{"id": "common-adjectives.7", "field": "exEn", "old": "The shirt is dry.", "new": "The house is dry."}
+{"id": "common-adjectives.10", "field": "fr", "old": "De toets is moeilijk.", "new": "De les is moeilijk."}
+{"id": "common-adjectives.10", "field": "en", "old": "The test is difficult.", "new": "The lesson is difficult."}
+{"id": "common-adjectives.10", "field": "ex", "old": "De toets is moeilijk.", "new": "De les is moeilijk."}
+{"id": "common-adjectives.10", "field": "exEn", "old": "The test is difficult.", "new": "The lesson is difficult."}
+{"id": "common-adjectives.p3", "field": "fr", "old": "Het brood is nog vers.", "new": "De koffie is nog vers."}
+{"id": "common-adjectives.p3", "field": "ex", "old": "Het brood is nog vers.", "new": "De koffie is nog vers."}
+{"id": "common-adjectives.p3", "field": "exEn", "old": "The bread is still fresh.", "new": "The coffee is still fresh."}
+{"id": "common-adjectives.p3", "field": "ask", "old": "Het brood is nog vers. — In this sentence, what does “vers” mean?", "new": "De koffie is nog vers. — In this sentence, what does “vers” mean?"}
+{"id": "common-verbs", "field": "teaching.examples.1.fr", "old": "Ik haal brood.", "new": "Ik haal koffie."}
+{"id": "common-verbs", "field": "teaching.examples.1.en", "old": "I go and get bread.", "new": "I go and get coffee."}
+{"id": "common-verbs", "field": "teaching.examples.2.fr", "old": "Wij brengen de fles.", "new": "Wij brengen de tas."}
+{"id": "common-verbs", "field": "teaching.examples.2.en", "old": "We bring the bottle.", "new": "We bring the bag."}
+{"id": "common-verbs.1", "field": "fr", "old": "Ik haal brood.", "new": "Ik haal koffie."}
+{"id": "common-verbs.1", "field": "en", "old": "I go and get bread.", "new": "I go and get coffee."}
+{"id": "common-verbs.1", "field": "ex", "old": "Ik haal brood.", "new": "Ik haal koffie."}
+{"id": "common-verbs.1", "field": "exEn", "old": "I go and get bread.", "new": "I go and get coffee."}
+{"id": "common-verbs.2", "field": "fr", "old": "Wij brengen de fles.", "new": "Wij brengen de tas."}
+{"id": "common-verbs.2", "field": "en", "old": "We bring the bottle.", "new": "We bring the bag."}
+{"id": "common-verbs.2", "field": "ex", "old": "Wij brengen de fles.", "new": "Wij brengen de tas."}
+{"id": "common-verbs.2", "field": "exEn", "old": "We bring the bottle.", "new": "We bring the bag."}
+{"id": "common-verbs.5", "field": "fr", "old": "Hij vindt zijn bril.", "new": "Hij vindt zijn jas."}
+{"id": "common-verbs.5", "field": "en", "old": "He finds his glasses.", "new": "He finds his coat."}
+{"id": "common-verbs.5", "field": "ex", "old": "Hij vindt zijn bril.", "new": "Hij vindt zijn jas."}
+{"id": "common-verbs.5", "field": "exEn", "old": "He finds his glasses.", "new": "He finds his coat."}
+{"id": "common-verbs.p1", "field": "fr", "old": "Wij brengen de fles.", "new": "Wij brengen de tas."}
+{"id": "common-verbs.p1", "field": "ex", "old": "Wij brengen de fles.", "new": "Wij brengen de tas."}
+{"id": "common-verbs.p1", "field": "exEn", "old": "We bring the bottle.", "new": "We bring the bag."}
+{"id": "common-verbs.p1", "field": "ask", "old": "Wij brengen de fles. — In this sentence, what does “brengen” mean?", "new": "Wij brengen de tas. — In this sentence, what does “brengen” mean?"}
+{"id": "common-verbs.p2", "field": "fr", "old": "Hij vindt zijn bril.", "new": "Hij vindt zijn jas."}
+{"id": "common-verbs.p2", "field": "ex", "old": "Hij vindt zijn bril.", "new": "Hij vindt zijn jas."}
+{"id": "common-verbs.p2", "field": "exEn", "old": "He finds his glasses.", "new": "He finds his coat."}
+{"id": "common-verbs.p2", "field": "ask", "old": "Hij vindt zijn bril. — In this sentence, what does “vindt” mean?", "new": "Hij vindt zijn jas. — In this sentence, what does “vindt” mean?"}
+{"id": "vowel-length-and-spelling", "field": "teaching.examples.2.fr", "old": "De maan schijnt.", "new": "De maan is mooi."}
+{"id": "vowel-length-and-spelling", "field": "teaching.examples.2.en", "old": "The moon shines.", "new": "The moon is beautiful."}
+{"id": "vowel-length-and-spelling.2", "field": "fr", "old": "De maan schijnt.", "new": "De maan is mooi."}
+{"id": "vowel-length-and-spelling.2", "field": "en", "old": "The moon shines.", "new": "The moon is beautiful."}
+{"id": "vowel-length-and-spelling.2", "field": "ex", "old": "De maan schijnt.", "new": "De maan is mooi."}
+{"id": "vowel-length-and-spelling.2", "field": "exEn", "old": "The moon shines.", "new": "The moon is beautiful."}
+{"id": "vowel-length-and-spelling.5", "field": "fr", "old": "We zitten in de tuin.", "new": "We zitten in de kamer."}
+{"id": "vowel-length-and-spelling.5", "field": "en", "old": "We are sitting in the garden.", "new": "We are sitting in the room."}
+{"id": "vowel-length-and-spelling.5", "field": "ex", "old": "We zitten in de tuin.", "new": "We zitten in de kamer."}
+{"id": "vowel-length-and-spelling.5", "field": "exEn", "old": "We are sitting in the garden.", "new": "We are sitting in the room."}
+{"id": "vowel-length-and-spelling.7", "field": "fr", "old": "De boot vaart weg.", "new": "De boot is groot."}
+{"id": "vowel-length-and-spelling.7", "field": "en", "old": "The boat sails away.", "new": "The boat is big."}
+{"id": "vowel-length-and-spelling.7", "field": "ex", "old": "De boot vaart weg.", "new": "De boot is groot."}
+{"id": "vowel-length-and-spelling.7", "field": "exEn", "old": "The boat sails away.", "new": "The boat is big."}
+{"id": "vowel-length-and-spelling.9", "field": "fr", "old": "De ramen zijn vies.", "new": "De ramen zijn open."}
+{"id": "vowel-length-and-spelling.9", "field": "en", "old": "The windows are dirty.", "new": "The windows are open."}
+{"id": "vowel-length-and-spelling.9", "field": "ex", "old": "De ramen zijn vies.", "new": "De ramen zijn open."}
+{"id": "vowel-length-and-spelling.9", "field": "exEn", "old": "The windows are dirty.", "new": "The windows are open."}
+{"id": "vowel-length-and-spelling.p1", "field": "ex", "old": "De boot vaart weg.", "new": "De boot is groot."}
+{"id": "vowel-length-and-spelling.p1", "field": "exEn", "old": "The boat sails away.", "new": "The boat is big."}
+{"id": "vowel-length-and-spelling.p2", "field": "ex", "old": "De ramen zijn vies.", "new": "De ramen zijn open."}
+{"id": "vowel-length-and-spelling.p2", "field": "exEn", "old": "The windows are dirty.", "new": "The windows are open."}
+{"id": "g-and-ch-sounds.9", "field": "fr", "old": "Ik hoor de regen.", "new": "Ik hoor de auto."}
+{"id": "g-and-ch-sounds.9", "field": "en", "old": "I hear the rain.", "new": "I hear the car."}
+{"id": "g-and-ch-sounds.9", "field": "ex", "old": "Ik hoor de regen.", "new": "Ik hoor de auto."}
+{"id": "g-and-ch-sounds.9", "field": "exEn", "old": "I hear the rain.", "new": "I hear the car."}
+{"id": "diphthongs-ui-eu-ij", "field": "teaching.contrast.1.fr", "old": "Het ei is vers.", "new": "Het ei is klein."}
+{"id": "diphthongs-ui-eu-ij", "field": "teaching.contrast.1.en", "old": "The egg is fresh.", "new": "The egg is small."}
+{"id": "diphthongs-ui-eu-ij.3", "field": "fr", "old": "Het ei is vers.", "new": "Het ei is klein."}
+{"id": "diphthongs-ui-eu-ij.3", "field": "en", "old": "The egg is fresh.", "new": "The egg is small."}
+{"id": "diphthongs-ui-eu-ij.3", "field": "ex", "old": "Het ei is vers.", "new": "Het ei is klein."}
+{"id": "diphthongs-ui-eu-ij.3", "field": "exEn", "old": "The egg is fresh.", "new": "The egg is small."}
+{"id": "diphthongs-ui-eu-ij.4", "field": "fr", "old": "Het ijs smelt.", "new": "Het ijs is koud."}
+{"id": "diphthongs-ui-eu-ij.4", "field": "en", "old": "The ice is melting.", "new": "The ice is cold."}
+{"id": "diphthongs-ui-eu-ij.4", "field": "ex", "old": "Het ijs smelt.", "new": "Het ijs is koud."}
+{"id": "diphthongs-ui-eu-ij.4", "field": "exEn", "old": "The ice is melting.", "new": "The ice is cold."}
+{"id": "diphthongs-ui-eu-ij.8", "field": "fr", "old": "Het hout is droog.", "new": "Het hout is oud."}
+{"id": "diphthongs-ui-eu-ij.8", "field": "en", "old": "The wood is dry.", "new": "The wood is old."}
+{"id": "diphthongs-ui-eu-ij.8", "field": "ex", "old": "Het hout is droog.", "new": "Het hout is oud."}
+{"id": "diphthongs-ui-eu-ij.8", "field": "exEn", "old": "The wood is dry.", "new": "The wood is old."}
+{"id": "diphthongs-ui-eu-ij.p1", "field": "ex", "old": "Het ijs smelt.", "new": "Het ijs is koud."}
+{"id": "diphthongs-ui-eu-ij.p1", "field": "exEn", "old": "The ice is melting.", "new": "The ice is cold."}
+{"id": "schwa-and-final-n", "field": "teaching.examples.2.fr", "old": "Ik koop een appel.", "new": "Ik koop een jas."}
+{"id": "schwa-and-final-n", "field": "teaching.examples.2.en", "old": "I buy an apple.", "new": "I buy a coat."}
+{"id": "schwa-and-final-n.2", "field": "fr", "old": "Ik koop een appel.", "new": "Ik koop een jas."}
+{"id": "schwa-and-final-n.2", "field": "en", "old": "I buy an apple.", "new": "I buy a coat."}
+{"id": "schwa-and-final-n.2", "field": "ex", "old": "Ik koop een appel.", "new": "Ik koop een jas."}
+{"id": "schwa-and-final-n.2", "field": "exEn", "old": "I buy an apple.", "new": "I buy a coat."}
+{"id": "r-variants", "field": "teaching.examples.2.fr", "old": "Deze peer is rijp.", "new": "Deze peer is groot."}
+{"id": "r-variants", "field": "teaching.examples.2.en", "old": "This pear is ripe.", "new": "This pear is big."}
+{"id": "r-variants", "field": "teaching.contrast.1.fr", "old": "Het raam is vies.", "new": "Het raam is open."}
+{"id": "r-variants", "field": "teaching.contrast.1.en", "old": "The window is dirty.", "new": "The window is open."}
+{"id": "r-variants.2", "field": "fr", "old": "Deze peer is rijp.", "new": "Deze peer is groot."}
+{"id": "r-variants.2", "field": "en", "old": "This pear is ripe.", "new": "This pear is big."}
+{"id": "r-variants.2", "field": "ex", "old": "Deze peer is rijp.", "new": "Deze peer is groot."}
+{"id": "r-variants.2", "field": "exEn", "old": "This pear is ripe.", "new": "This pear is big."}
+{"id": "r-variants.3", "field": "fr", "old": "Het raam is vies.", "new": "Het raam is open."}
+{"id": "r-variants.3", "field": "en", "old": "The window is dirty.", "new": "The window is open."}
+{"id": "r-variants.3", "field": "ex", "old": "Het raam is vies.", "new": "Het raam is open."}
+{"id": "r-variants.3", "field": "exEn", "old": "The window is dirty.", "new": "The window is open."}
+{"id": "r-variants.7", "field": "fr", "old": "Ik ruik brood.", "new": "Ik ruik koffie."}
+{"id": "r-variants.7", "field": "en", "old": "I smell bread.", "new": "I smell coffee."}
+{"id": "r-variants.7", "field": "ex", "old": "Ik ruik brood.", "new": "Ik ruik koffie."}
+{"id": "r-variants.7", "field": "exEn", "old": "I smell bread.", "new": "I smell coffee."}
+{"id": "r-variants.p1", "field": "ex", "old": "Deze peer is rijp.", "new": "Deze peer is groot."}
+{"id": "r-variants.p1", "field": "exEn", "old": "This pear is ripe.", "new": "This pear is big."}
+{"id": "r-variants.p2", "field": "ex", "old": "Het raam is vies.", "new": "Het raam is open."}
+{"id": "r-variants.p2", "field": "exEn", "old": "The window is dirty.", "new": "The window is open."}
+{"id": "w-v-f-z-s-sounds", "field": "teaching.examples.1.fr", "old": "De vis zwemt weg.", "new": "De vis is klein."}
+{"id": "w-v-f-z-s-sounds", "field": "teaching.examples.1.en", "old": "The fish swims away.", "new": "The fish is small."}
+{"id": "w-v-f-z-s-sounds", "field": "teaching.contrast.1.fr", "old": "De zon is fel.", "new": "De zon is warm."}
+{"id": "w-v-f-z-s-sounds", "field": "teaching.contrast.1.en", "old": "The sun is bright.", "new": "The sun is warm."}
+{"id": "w-v-f-z-s-sounds.1", "field": "fr", "old": "De vis zwemt weg.", "new": "De vis is klein."}
+{"id": "w-v-f-z-s-sounds.1", "field": "en", "old": "The fish swims away.", "new": "The fish is small."}
+{"id": "w-v-f-z-s-sounds.1", "field": "ex", "old": "De vis zwemt weg.", "new": "De vis is klein."}
+{"id": "w-v-f-z-s-sounds.1", "field": "exEn", "old": "The fish swims away.", "new": "The fish is small."}
+{"id": "w-v-f-z-s-sounds.3", "field": "fr", "old": "De zon is fel.", "new": "De zon is warm."}
+{"id": "w-v-f-z-s-sounds.3", "field": "en", "old": "The sun is bright.", "new": "The sun is warm."}
+{"id": "w-v-f-z-s-sounds.3", "field": "ex", "old": "De zon is fel.", "new": "De zon is warm."}
+{"id": "w-v-f-z-s-sounds.3", "field": "exEn", "old": "The sun is bright.", "new": "The sun is warm."}
+{"id": "w-v-f-z-s-sounds.5", "field": "fr", "old": "De soep kookt.", "new": "De soep is koud."}
+{"id": "w-v-f-z-s-sounds.5", "field": "en", "old": "The soup is boiling.", "new": "The soup is cold."}
+{"id": "w-v-f-z-s-sounds.5", "field": "ex", "old": "De soep kookt.", "new": "De soep is koud."}
+{"id": "w-v-f-z-s-sounds.5", "field": "exEn", "old": "The soup is boiling.", "new": "The soup is cold."}
+{"id": "w-v-f-z-s-sounds.6", "field": "fr", "old": "Het water stroomt.", "new": "Het water is blauw."}
+{"id": "w-v-f-z-s-sounds.6", "field": "en", "old": "The water flows.", "new": "The water is blue."}
+{"id": "w-v-f-z-s-sounds.6", "field": "ex", "old": "Het water stroomt.", "new": "Het water is blauw."}
+{"id": "w-v-f-z-s-sounds.6", "field": "exEn", "old": "The water flows.", "new": "The water is blue."}
+{"id": "w-v-f-z-s-sounds.8", "field": "fr", "old": "Het zand is heet.", "new": "Het zand is warm."}
+{"id": "w-v-f-z-s-sounds.8", "field": "en", "old": "The sand is hot.", "new": "The sand is warm."}
+{"id": "w-v-f-z-s-sounds.8", "field": "ex", "old": "Het zand is heet.", "new": "Het zand is warm."}
+{"id": "w-v-f-z-s-sounds.8", "field": "exEn", "old": "The sand is hot.", "new": "The sand is warm."}
+{"id": "w-v-f-z-s-sounds.p1", "field": "ex", "old": "De zon is fel.", "new": "De zon is warm."}
+{"id": "w-v-f-z-s-sounds.p1", "field": "exEn", "old": "The sun is bright.", "new": "The sun is warm."}
+{"id": "sch-and-clusters.4", "field": "fr", "old": "De straat is smal.", "new": "De straat is lang."}
+{"id": "sch-and-clusters.4", "field": "en", "old": "The street is narrow.", "new": "The street is long."}
+{"id": "sch-and-clusters.4", "field": "ex", "old": "De straat is smal.", "new": "De straat is lang."}
+{"id": "sch-and-clusters.4", "field": "exEn", "old": "The street is narrow.", "new": "The street is long."}
+{"id": "sch-and-clusters.5", "field": "fr", "old": "Mijn schoen is nat.", "new": "Mijn schoen is oud."}
+{"id": "sch-and-clusters.5", "field": "en", "old": "My shoe is wet.", "new": "My shoe is old."}
+{"id": "sch-and-clusters.5", "field": "ex", "old": "Mijn schoen is nat.", "new": "Mijn schoen is oud."}
+{"id": "sch-and-clusters.5", "field": "exEn", "old": "My shoe is wet.", "new": "My shoe is old."}
+{"id": "sch-and-clusters.9", "field": "fr", "old": "Het schrift is dun.", "new": "Het schrift is klein."}
+{"id": "sch-and-clusters.9", "field": "en", "old": "The notebook is thin.", "new": "The notebook is small."}
+{"id": "sch-and-clusters.9", "field": "ex", "old": "Het schrift is dun.", "new": "Het schrift is klein."}
+{"id": "sch-and-clusters.9", "field": "exEn", "old": "The notebook is thin.", "new": "The notebook is small."}
+{"id": "final-devoicing", "field": "teaching.examples.2.fr", "old": "De honden blaffen.", "new": "De honden lopen."}
+{"id": "final-devoicing", "field": "teaching.examples.2.en", "old": "The dogs bark.", "new": "The dogs are walking."}
+{"id": "final-devoicing.2", "field": "fr", "old": "De honden blaffen.", "new": "De honden lopen."}
+{"id": "final-devoicing.2", "field": "en", "old": "The dogs bark.", "new": "The dogs are walking."}
+{"id": "final-devoicing.2", "field": "ex", "old": "De honden blaffen.", "new": "De honden lopen."}
+{"id": "final-devoicing.2", "field": "exEn", "old": "The dogs bark.", "new": "The dogs are walking."}
+{"id": "final-devoicing.8", "field": "fr", "old": "De krabben zitten in het zand.", "new": "De krabben zitten in het water."}
+{"id": "final-devoicing.8", "field": "en", "old": "The crabs are in the sand.", "new": "The crabs are in the water."}
+{"id": "final-devoicing.8", "field": "ex", "old": "De krabben zitten in het zand.", "new": "De krabben zitten in het water."}
+{"id": "final-devoicing.8", "field": "exEn", "old": "The crabs are in the sand.", "new": "The crabs are in the water."}
+{"id": "final-devoicing.p1", "field": "ex", "old": "De honden blaffen.", "new": "De honden lopen."}
+{"id": "final-devoicing.p1", "field": "exEn", "old": "The dogs bark.", "new": "The dogs are walking."}
+{"id": "final-devoicing.p3", "field": "ex", "old": "Het bed is zacht.", "new": "Het bed is groot."}
+{"id": "final-devoicing.p3", "field": "exEn", "old": "The bed is soft.", "new": "The bed is big."}
+{"id": "alphabet-and-spelling-aloud", "field": "teaching.examples.2.fr", "old": "De straatnaam bevat een zet.", "new": "De straatnaam heeft een zet."}
+{"id": "alphabet-and-spelling-aloud", "field": "teaching.examples.2.en", "old": "The street name contains a Z.", "new": "The street name has a Z."}
+{"id": "alphabet-and-spelling-aloud.2", "field": "fr", "old": "De straatnaam bevat een zet.", "new": "De straatnaam heeft een zet."}
+{"id": "alphabet-and-spelling-aloud.2", "field": "en", "old": "The street name contains a Z.", "new": "The street name has a Z."}
+{"id": "alphabet-and-spelling-aloud.2", "field": "ex", "old": "De straatnaam bevat een zet.", "new": "De straatnaam heeft een zet."}
+{"id": "alphabet-and-spelling-aloud.2", "field": "exEn", "old": "The street name contains a Z.", "new": "The street name has a Z."}
+{"id": "word-stress.p3", "field": "ex", "old": "Onze docent wil het nog eens uitleggen.", "new": "Onze leraar wil het nog eens uitleggen."}
+{"id": "weak-forms.p3", "field": "fr", "old": "Ik heb d'r handschoenen gevonden.", "new": "Ik heb d'r sleutels gevonden."}
+{"id": "weak-forms.p3", "field": "ex", "old": "Ik heb d'r handschoenen gevonden.", "new": "Ik heb d'r sleutels gevonden."}
+{"id": "weak-forms.p3", "field": "exEn", "old": "I have found her gloves.", "new": "I have found her keys."}
+{"id": "weak-forms.p3", "field": "ask", "old": "Ik heb d'r handschoenen gevonden. — Whose gloves are these according to the sentence?", "new": "Ik heb d'r sleutels gevonden. — Whose gloves are these according to the sentence?"}
+{"id": "voicing-assimilation", "field": "teaching.contrast.1.fr", "old": "Er ligt sneeuw op de stoep.", "new": "Er ligt sneeuw op de weg."}
+{"id": "voicing-assimilation", "field": "teaching.contrast.1.en", "old": "There is snow on the pavement.", "new": "There is snow on the road."}
+{"id": "voicing-assimilation.3", "field": "fr", "old": "Er ligt sneeuw op de stoep.", "new": "Er ligt sneeuw op de weg."}
+{"id": "voicing-assimilation.3", "field": "en", "old": "There is snow on the pavement.", "new": "There is snow on the road."}
+{"id": "voicing-assimilation.3", "field": "ex", "old": "Er ligt sneeuw op de stoep.", "new": "Er ligt sneeuw op de weg."}
+{"id": "voicing-assimilation.3", "field": "exEn", "old": "There is snow on the pavement.", "new": "There is snow on the road."}
+{"id": "voicing-assimilation.p3", "field": "ex", "old": "Ik plak het briefje op dit raam.", "new": "Ik zie het briefje op dit raam."}
+{"id": "voicing-assimilation.p3", "field": "exEn", "old": "I stick the note on this window.", "new": "I see the note on this window."}
+{"id": "vowel-minimal-pairs.4", "field": "fr", "old": "De boer melkt de koe.", "new": "De boer ziet het paard."}
+{"id": "vowel-minimal-pairs.4", "field": "en", "old": "The farmer milks the cow.", "new": "The farmer sees the horse."}
+{"id": "vowel-minimal-pairs.4", "field": "ex", "old": "De boer melkt de koe.", "new": "De boer ziet het paard."}
+{"id": "vowel-minimal-pairs.4", "field": "exEn", "old": "The farmer milks the cow.", "new": "The farmer sees the horse."}
+{"id": "vowel-minimal-pairs.6", "field": "fr", "old": "Na het fietsen is mijn neus rood.", "new": "Na het lopen is mijn neus rood."}
+{"id": "vowel-minimal-pairs.6", "field": "en", "old": "After cycling my nose is red.", "new": "After walking my nose is red."}
+{"id": "vowel-minimal-pairs.6", "field": "ex", "old": "Na het fietsen is mijn neus rood.", "new": "Na het lopen is mijn neus rood."}
+{"id": "vowel-minimal-pairs.6", "field": "exEn", "old": "After cycling my nose is red.", "new": "After walking my nose is red."}
+{"id": "vowel-minimal-pairs.7", "field": "fr", "old": "Het hout ligt bij de haard.", "new": "Het hout ligt bij de deur."}
+{"id": "vowel-minimal-pairs.7", "field": "en", "old": "The wood is by the fireplace.", "new": "The wood is by the door."}
+{"id": "vowel-minimal-pairs.7", "field": "ex", "old": "Het hout ligt bij de haard.", "new": "Het hout ligt bij de deur."}
+{"id": "vowel-minimal-pairs.7", "field": "exEn", "old": "The wood is by the fireplace.", "new": "The wood is by the door."}
+{"id": "vowel-minimal-pairs.9", "field": "fr", "old": "De mus zit op de tak.", "new": "De mus zit in de boom."}
+{"id": "vowel-minimal-pairs.9", "field": "en", "old": "The sparrow is on the branch.", "new": "The sparrow is in the tree."}
+{"id": "vowel-minimal-pairs.9", "field": "ex", "old": "De mus zit op de tak.", "new": "De mus zit in de boom."}
+{"id": "vowel-minimal-pairs.9", "field": "exEn", "old": "The sparrow is on the branch.", "new": "The sparrow is in the tree."}
+{"id": "vowel-minimal-pairs.10", "field": "fr", "old": "De muur is pas geverfd.", "new": "De muur is pas gebouwd."}
+{"id": "vowel-minimal-pairs.10", "field": "en", "old": "The wall has just been painted.", "new": "The wall has just been built."}
+{"id": "vowel-minimal-pairs.10", "field": "ex", "old": "De muur is pas geverfd.", "new": "De muur is pas gebouwd."}
+{"id": "vowel-minimal-pairs.10", "field": "exEn", "old": "The wall has just been painted.", "new": "The wall has just been built."}
+{"id": "vowel-minimal-pairs.p2", "field": "fr", "old": "De ___ melkt de koe.", "new": "De ___ ziet het paard."}
+{"id": "vowel-minimal-pairs.p2", "field": "ex", "old": "De boer melkt de koe.", "new": "De boer ziet het paard."}
+{"id": "vowel-minimal-pairs.p2", "field": "exEn", "old": "The farmer milks the cow.", "new": "The farmer sees the horse."}
+{"id": "vowel-minimal-pairs.p2", "field": "ask", "old": "De ___ melkt de koe. — Which word describes the farmer here?", "new": "De ___ ziet het paard. — Which word describes the farmer here?"}
+{"id": "vowel-minimal-pairs.p3", "field": "fr", "old": "De ___ moet voor maart betaald zijn.", "new": "De ___ moet voor zaterdag betaald zijn."}
+{"id": "vowel-minimal-pairs.p3", "field": "ex", "old": "De huur moet voor maart betaald zijn.", "new": "De huur moet voor zaterdag betaald zijn."}
+{"id": "vowel-minimal-pairs.p3", "field": "exEn", "old": "The rent must be paid before March.", "new": "The rent must be paid before Saturday."}
+{"id": "vowel-minimal-pairs.p3", "field": "ask", "old": "De ___ moet voor maart betaald zijn. — Which spelling means “the rent”?", "new": "De ___ moet voor zaterdag betaald zijn. — Which spelling means “the rent”?"}
+{"id": "everyday-connectors", "field": "teaching.examples.1.fr", "old": "Ik neem soep en een broodje.", "new": "Ik neem thee en een ei."}
+{"id": "everyday-connectors", "field": "teaching.examples.1.en", "old": "I will have soup and a roll.", "new": "I will have tea and an egg."}
+{"id": "everyday-connectors.1", "field": "fr", "old": "Ik neem soep en een broodje.", "new": "Ik neem thee en een ei."}
+{"id": "everyday-connectors.1", "field": "en", "old": "I will have soup and a roll.", "new": "I will have tea and an egg."}
+{"id": "everyday-connectors.1", "field": "ex", "old": "Ik neem soep en een broodje.", "new": "Ik neem thee en een ei."}
+{"id": "everyday-connectors.1", "field": "exEn", "old": "I will have soup and a roll.", "new": "I will have tea and an egg."}
+{"id": "invitations-and-arrangements", "field": "teaching.examples.2.fr", "old": "Kwart over vier past me goed.", "new": "Vier uur past me goed."}
+{"id": "invitations-and-arrangements", "field": "teaching.examples.2.en", "old": "A quarter past four suits me.", "new": "Four o'clock suits me."}
+{"id": "invitations-and-arrangements.2", "field": "fr", "old": "Kwart over vier past me goed.", "new": "Vier uur past me goed."}
+{"id": "invitations-and-arrangements.2", "field": "en", "old": "A quarter past four suits me.", "new": "Four o'clock suits me."}
+{"id": "invitations-and-arrangements.2", "field": "ex", "old": "Kwart over vier past me goed.", "new": "Vier uur past me goed."}
+{"id": "invitations-and-arrangements.2", "field": "exEn", "old": "A quarter past four suits me.", "new": "Four o'clock suits me."}
+{"id": "invitations-and-arrangements.4", "field": "fr", "old": "Zullen we bij de ingang afspreken?", "new": "Zullen we bij het station afspreken?"}
+{"id": "invitations-and-arrangements.4", "field": "en", "old": "Shall we meet at the entrance?", "new": "Shall we meet at the station?"}
+{"id": "invitations-and-arrangements.4", "field": "ex", "old": "Zullen we bij de ingang afspreken?", "new": "Zullen we bij het station afspreken?"}
+{"id": "invitations-and-arrangements.4", "field": "exEn", "old": "Shall we meet at the entrance?", "new": "Shall we meet at the station?"}
+{"id": "invitations-and-arrangements.p2", "field": "fr", "old": "Zullen we bij de ingang afspreken?", "new": "Zullen we bij het station afspreken?"}
+{"id": "invitations-and-arrangements.p2", "field": "en", "old": "Shall we meet at the entrance?", "new": "Shall we meet at the station?"}
+{"id": "invitations-and-arrangements.p2", "field": "ex", "old": "Zullen we bij de ingang afspreken?", "new": "Zullen we bij het station afspreken?"}
+{"id": "invitations-and-arrangements.p2", "field": "exEn", "old": "Shall we meet at the entrance?", "new": "Shall we meet at the station?"}
+{"id": "invitations-and-arrangements.p2", "field": "options", "old": "Shall we stay behind the entrance?", "new": "Shall we stay behind the station?"}
+{"id": "invitations-and-arrangements.p2", "field": "options", "old": "Must we close the entrance?", "new": "Must we close the station?"}
+{"id": "online-transactions", "field": "teaching.examples.2.fr", "old": "Ik heb een bevestiging per mail gekregen.", "new": "Ik heb een bevestiging gekregen."}
+{"id": "online-transactions", "field": "teaching.examples.2.en", "old": "I have received a confirmation by email.", "new": "I have received a confirmation."}
+{"id": "online-transactions.2", "field": "fr", "old": "Ik heb een bevestiging per mail gekregen.", "new": "Ik heb een bevestiging gekregen."}
+{"id": "online-transactions.2", "field": "en", "old": "I have received a confirmation by email.", "new": "I have received a confirmation."}
+{"id": "online-transactions.2", "field": "ex", "old": "Ik heb een bevestiging per mail gekregen.", "new": "Ik heb een bevestiging gekregen."}
+{"id": "online-transactions.2", "field": "exEn", "old": "I have received a confirmation by email.", "new": "I have received a confirmation."}
+{"id": "online-transactions.4", "field": "fr", "old": "Klik op betalen als alles klopt.", "new": "Druk op betalen als alles klopt."}
+{"id": "online-transactions.4", "field": "en", "old": "Click pay if everything is correct.", "new": "Press pay if everything is correct."}
+{"id": "online-transactions.4", "field": "ex", "old": "Klik op betalen als alles klopt.", "new": "Druk op betalen als alles klopt."}
+{"id": "online-transactions.4", "field": "exEn", "old": "Click pay if everything is correct.", "new": "Press pay if everything is correct."}
+{"id": "online-transactions.5", "field": "fr", "old": "Kan ik mijn boeking nog wijzigen?", "new": "Kan ik mijn afspraak nog wijzigen?"}
+{"id": "online-transactions.5", "field": "en", "old": "Can I still change my booking?", "new": "Can I still change my appointment?"}
+{"id": "online-transactions.5", "field": "ex", "old": "Kan ik mijn boeking nog wijzigen?", "new": "Kan ik mijn afspraak nog wijzigen?"}
+{"id": "online-transactions.5", "field": "exEn", "old": "Can I still change my booking?", "new": "Can I still change my appointment?"}
+{"id": "online-transactions.6", "field": "fr", "old": "Ik wil de afspraak online annuleren.", "new": "Ik wil de afspraak graag annuleren."}
+{"id": "online-transactions.6", "field": "en", "old": "I would like to cancel the appointment online.", "new": "I would like to cancel the appointment."}
+{"id": "online-transactions.6", "field": "ex", "old": "Ik wil de afspraak online annuleren.", "new": "Ik wil de afspraak graag annuleren."}
+{"id": "online-transactions.6", "field": "exEn", "old": "I would like to cancel the appointment online.", "new": "I would like to cancel the appointment."}
+{"id": "online-transactions.8", "field": "fr", "old": "Je kunt het pakket morgen afhalen.", "new": "Je kunt het boek morgen afhalen."}
+{"id": "online-transactions.8", "field": "en", "old": "You can collect the parcel tomorrow.", "new": "You can collect the book tomorrow."}
+{"id": "online-transactions.8", "field": "ex", "old": "Je kunt het pakket morgen afhalen.", "new": "Je kunt het boek morgen afhalen."}
+{"id": "online-transactions.8", "field": "exEn", "old": "You can collect the parcel tomorrow.", "new": "You can collect the book tomorrow."}
+{"id": "online-transactions.9", "field": "fr", "old": "Ik typ het bestelnummer in het vak.", "new": "Ik vul het bestelnummer in."}
+{"id": "online-transactions.9", "field": "en", "old": "I enter the order number in the box.", "new": "I fill in the order number."}
+{"id": "online-transactions.9", "field": "ex", "old": "Ik typ het bestelnummer in het vak.", "new": "Ik vul het bestelnummer in."}
+{"id": "online-transactions.9", "field": "exEn", "old": "I enter the order number in the box.", "new": "I fill in the order number."}
+{"id": "online-transactions.10", "field": "fr", "old": "De verzendkosten staan onder het bedrag.", "new": "De verzendkosten staan onder de prijs."}
+{"id": "online-transactions.10", "field": "en", "old": "The shipping costs appear below the amount.", "new": "The shipping costs appear below the price."}
+{"id": "online-transactions.10", "field": "ex", "old": "De verzendkosten staan onder het bedrag.", "new": "De verzendkosten staan onder de prijs."}
+{"id": "online-transactions.10", "field": "exEn", "old": "The shipping costs appear below the amount.", "new": "The shipping costs appear below the price."}
+{"id": "online-transactions.p1", "field": "fr", "old": "Ik heb een bevestiging per mail gekregen.", "new": "Ik heb een bevestiging gekregen."}
+{"id": "online-transactions.p1", "field": "ex", "old": "Ik heb een bevestiging per mail gekregen.", "new": "Ik heb een bevestiging gekregen."}
+{"id": "online-transactions.p1", "field": "exEn", "old": "I have received a confirmation by email.", "new": "I have received a confirmation."}
+{"id": "online-transactions.p1", "field": "ask", "old": "Ik heb een bevestiging per mail gekregen. — In this sentence, what does “bevestiging” mean?", "new": "Ik heb een bevestiging gekregen. — In this sentence, what does “bevestiging” mean?"}
+{"id": "online-transactions.p2", "field": "fr", "old": "Ik wil de afspraak online annuleren.", "new": "Ik wil de afspraak graag annuleren."}
+{"id": "online-transactions.p2", "field": "ex", "old": "Ik wil de afspraak online annuleren.", "new": "Ik wil de afspraak graag annuleren."}
+{"id": "online-transactions.p2", "field": "exEn", "old": "I would like to cancel the appointment online.", "new": "I would like to cancel the appointment."}
+{"id": "online-transactions.p2", "field": "ask", "old": "Ik wil de afspraak online annuleren. — In this sentence, what does “annuleren” mean?", "new": "Ik wil de afspraak graag annuleren. — In this sentence, what does “annuleren” mean?"}
+{"id": "online-transactions.p3", "field": "fr", "old": "Je inschrijving is voltooid.", "new": "Het werk is voltooid."}
+{"id": "online-transactions.p3", "field": "ex", "old": "Je inschrijving is voltooid.", "new": "Het werk is voltooid."}
+{"id": "online-transactions.p3", "field": "exEn", "old": "Your registration is complete.", "new": "The work is complete."}
+{"id": "online-transactions.p3", "field": "ask", "old": "Je inschrijving is voltooid. — In this sentence, what does “voltooid” mean?", "new": "Het werk is voltooid. — In this sentence, what does “voltooid” mean?"}
+{"id": "relaying-the-main-point", "field": "teaching.examples.1.fr", "old": "Er staat dat de lift kapot is.", "new": "Er staat dat de deur kapot is."}
+{"id": "relaying-the-main-point", "field": "teaching.examples.1.en", "old": "It says that the lift is broken.", "new": "It says that the door is broken."}
+{"id": "relaying-the-main-point", "field": "teaching.contrast.1.fr", "old": "Op het bord staat dat we de zijdeur moeten nemen.", "new": "Op het bord staat dat we de andere deur moeten nemen."}
+{"id": "relaying-the-main-point", "field": "teaching.contrast.1.en", "old": "The sign says we have to use the side door.", "new": "The sign says we have to use the other door."}
+{"id": "relaying-the-main-point.1", "field": "fr", "old": "Er staat dat de lift kapot is.", "new": "Er staat dat de deur kapot is."}
+{"id": "relaying-the-main-point.1", "field": "en", "old": "It says that the lift is broken.", "new": "It says that the door is broken."}
+{"id": "relaying-the-main-point.1", "field": "ex", "old": "Er staat dat de lift kapot is.", "new": "Er staat dat de deur kapot is."}
+{"id": "relaying-the-main-point.1", "field": "exEn", "old": "It says that the lift is broken.", "new": "It says that the door is broken."}
+{"id": "relaying-the-main-point.3", "field": "fr", "old": "Op het bord staat dat we de zijdeur moeten nemen.", "new": "Op het bord staat dat we de andere deur moeten nemen."}
+{"id": "relaying-the-main-point.3", "field": "en", "old": "The sign says we have to use the side door.", "new": "The sign says we have to use the other door."}
+{"id": "relaying-the-main-point.3", "field": "ex", "old": "Op het bord staat dat we de zijdeur moeten nemen.", "new": "Op het bord staat dat we de andere deur moeten nemen."}
+{"id": "relaying-the-main-point.3", "field": "exEn", "old": "The sign says we have to use the side door.", "new": "The sign says we have to use the other door."}
+{"id": "relaying-the-main-point.4", "field": "fr", "old": "In de mail staat dat de les om tien uur begint.", "new": "In de brief staat dat de les om tien uur begint."}
+{"id": "relaying-the-main-point.4", "field": "en", "old": "The email says that the class starts at ten.", "new": "The letter says that the class starts at ten."}
+{"id": "relaying-the-main-point.4", "field": "ex", "old": "In de mail staat dat de les om tien uur begint.", "new": "In de brief staat dat de les om tien uur begint."}
+{"id": "relaying-the-main-point.4", "field": "exEn", "old": "The email says that the class starts at ten.", "new": "The letter says that the class starts at ten."}
+{"id": "relaying-the-main-point.8", "field": "fr", "old": "De brief zegt dat de balie woensdag sluit.", "new": "De brief zegt dat de winkel zaterdag sluit."}
+{"id": "relaying-the-main-point.8", "field": "en", "old": "The letter says the desk closes on Wednesday.", "new": "The letter says the shop closes on Saturday."}
+{"id": "relaying-the-main-point.8", "field": "ex", "old": "De brief zegt dat de balie woensdag sluit.", "new": "De brief zegt dat de winkel zaterdag sluit."}
+{"id": "relaying-the-main-point.8", "field": "exEn", "old": "The letter says the desk closes on Wednesday.", "new": "The letter says the shop closes on Saturday."}
+{"id": "relaying-the-main-point.9", "field": "fr", "old": "Mijn collega meldt dat de vergadering online is.", "new": "Mijn collega meldt dat de vergadering vanavond is."}
+{"id": "relaying-the-main-point.9", "field": "en", "old": "My colleague reports that the meeting is online.", "new": "My colleague reports that the meeting is this evening."}
+{"id": "relaying-the-main-point.9", "field": "ex", "old": "Mijn collega meldt dat de vergadering online is.", "new": "Mijn collega meldt dat de vergadering vanavond is."}
+{"id": "relaying-the-main-point.9", "field": "exEn", "old": "My colleague reports that the meeting is online.", "new": "My colleague reports that the meeting is this evening."}
+{"id": "relaying-the-main-point.10", "field": "fr", "old": "Op de kaart staat dat het fietspad hier eindigt.", "new": "Op de kaart staat dat de weg hier eindigt."}
+{"id": "relaying-the-main-point.10", "field": "en", "old": "The map says that the cycle path ends here.", "new": "The map says that the road ends here."}
+{"id": "relaying-the-main-point.10", "field": "ex", "old": "Op de kaart staat dat het fietspad hier eindigt.", "new": "Op de kaart staat dat de weg hier eindigt."}
+{"id": "relaying-the-main-point.10", "field": "exEn", "old": "The map says that the cycle path ends here.", "new": "The map says that the road ends here."}
+{"id": "relaying-the-main-point.p1", "field": "fr", "old": "Gebruik de zijdeur. De hoofdingang is dicht.", "new": "Gebruik de andere deur. De voordeur is dicht."}
+{"id": "relaying-the-main-point.p1", "field": "en", "old": "We moeten de zijdeur nemen.", "new": "We moeten de andere deur nemen."}
+{"id": "relaying-the-main-point.p1", "field": "ex", "old": "Op het bord staat dat we de zijdeur moeten nemen.", "new": "Op het bord staat dat we de andere deur moeten nemen."}
+{"id": "relaying-the-main-point.p1", "field": "exEn", "old": "The sign says we have to use the side door.", "new": "The sign says we have to use the other door."}
+{"id": "relaying-the-main-point.p1", "field": "options", "old": "We moeten de hoofdingang nemen.", "new": "We moeten de voordeur nemen."}
+{"id": "relaying-the-main-point.p1", "field": "ask", "old": "Gebruik de zijdeur. De hoofdingang is dicht. — Which message accurately passes on the instruction?", "new": "Gebruik de andere deur. De voordeur is dicht. — Which message accurately passes on the instruction?"}
+{"id": "relaying-the-main-point.p2", "field": "ex", "old": "In de mail staat dat de les om tien uur begint.", "new": "In de brief staat dat de les om tien uur begint."}
+{"id": "relaying-the-main-point.p2", "field": "exEn", "old": "The email says that the class starts at ten.", "new": "The letter says that the class starts at ten."}
+{"id": "telling-what-you-did", "field": "teaching.examples.2.fr", "old": "Daar heb ik aardbeien gekocht.", "new": "Daar heb ik kaas gekocht."}
+{"id": "telling-what-you-did", "field": "teaching.examples.2.en", "old": "I bought strawberries there.", "new": "I bought cheese there."}
+{"id": "telling-what-you-did", "field": "teaching.contrast.1.fr", "old": "Het was druk bij de ingang.", "new": "Het was druk bij het station."}
+{"id": "telling-what-you-did", "field": "teaching.contrast.1.en", "old": "It was busy at the entrance.", "new": "It was busy at the station."}
+{"id": "telling-what-you-did.2", "field": "fr", "old": "Daar heb ik aardbeien gekocht.", "new": "Daar heb ik kaas gekocht."}
+{"id": "telling-what-you-did.2", "field": "en", "old": "I bought strawberries there.", "new": "I bought cheese there."}
+{"id": "telling-what-you-did.2", "field": "ex", "old": "Daar heb ik aardbeien gekocht.", "new": "Daar heb ik kaas gekocht."}
+{"id": "telling-what-you-did.2", "field": "exEn", "old": "I bought strawberries there.", "new": "I bought cheese there."}
+{"id": "telling-what-you-did.3", "field": "fr", "old": "Het was druk bij de ingang.", "new": "Het was druk bij het station."}
+{"id": "telling-what-you-did.3", "field": "en", "old": "It was busy at the entrance.", "new": "It was busy at the station."}
+{"id": "telling-what-you-did.3", "field": "ex", "old": "Het was druk bij de ingang.", "new": "Het was druk bij het station."}
+{"id": "telling-what-you-did.3", "field": "exEn", "old": "It was busy at the entrance.", "new": "It was busy at the station."}
+{"id": "telling-what-you-did.p1", "field": "fr", "old": "Daar ___ ik aardbeien gekocht.", "new": "Daar ___ ik kaas gekocht."}
+{"id": "telling-what-you-did.p1", "field": "ex", "old": "Daar heb ik aardbeien gekocht.", "new": "Daar heb ik kaas gekocht."}
+{"id": "telling-what-you-did.p1", "field": "exEn", "old": "I bought strawberries there.", "new": "I bought cheese there."}
+{"id": "telling-what-you-did.p1", "field": "ask", "old": "Complete the Dutch sentence for “I bought strawberries there.”: Daar ___ ik aardbeien gekocht.", "new": "Complete the Dutch sentence for “I bought cheese there.”: Daar ___ ik kaas gekocht."}
+{"id": "telling-what-you-did.p3", "field": "fr", "old": "Gisteravond ___ ik de hele rit naast Noor gezeten.", "new": "Gisteravond ___ ik de hele reis naast Noor gezeten."}
+{"id": "telling-what-you-did.p3", "field": "ex", "old": "Gisteravond heb ik de hele rit naast Noor gezeten.", "new": "Gisteravond heb ik de hele reis naast Noor gezeten."}
+{"id": "telling-what-you-did.p3", "field": "ask", "old": "Complete the Dutch sentence for “Yesterday evening I sat next to Noor for the whole journey.”: Gisteravond ___ ik de hele rit naast Noor gezeten.", "new": "Complete the Dutch sentence for “Yesterday evening I sat next to Noor for the whole journey.”: Gisteravond ___ ik de hele reis naast Noor gezeten."}
+{"id": "group-task-language.p3", "field": "fr", "old": "Wie wil de namen noteren?", "new": "Wie wil de namen opschrijven?"}
+{"id": "group-task-language.p3", "field": "ex", "old": "Wie wil de namen noteren?", "new": "Wie wil de namen opschrijven?"}
+{"id": "group-task-language.p3", "field": "ask", "old": "Wie wil de namen noteren? — Which reply volunteers for exactly this task?", "new": "Wie wil de namen opschrijven? — Which reply volunteers for exactly this task?"}
+{"id": "polite-requests.5", "field": "fr", "old": "Zou je die schaal kunnen doorgeven?", "new": "Zou je dat bord kunnen doorgeven?"}
+{"id": "polite-requests.5", "field": "en", "old": "Could you pass that dish along?", "new": "Could you pass that plate along?"}
+{"id": "polite-requests.5", "field": "ex", "old": "Zou je die schaal kunnen doorgeven?", "new": "Zou je dat bord kunnen doorgeven?"}
+{"id": "polite-requests.5", "field": "exEn", "old": "Could you pass that dish along?", "new": "Could you pass that plate along?"}
+{"id": "polite-requests.7", "field": "fr", "old": "Wilt u hier een handtekening zetten?", "new": "Wilt u de tas hier zetten?"}
+{"id": "polite-requests.7", "field": "en", "old": "Would you sign here?", "new": "Would you put the bag here?"}
+{"id": "polite-requests.7", "field": "ex", "old": "Wilt u hier een handtekening zetten?", "new": "Wilt u de tas hier zetten?"}
+{"id": "polite-requests.7", "field": "exEn", "old": "Would you sign here?", "new": "Would you put the bag here?"}
+{"id": "polite-requests.8", "field": "fr", "old": "Kun je de lamp aandoen, alsjeblieft?", "new": "Kun je het licht aandoen, alsjeblieft?"}
+{"id": "polite-requests.8", "field": "ex", "old": "Kun je de lamp aandoen, alsjeblieft?", "new": "Kun je het licht aandoen, alsjeblieft?"}
+{"id": "polite-requests.10", "field": "fr", "old": "Zou u de uitleg kort willen herhalen?", "new": "Zou u dat kort willen herhalen?"}
+{"id": "polite-requests.10", "field": "en", "old": "Would you briefly repeat the explanation?", "new": "Would you briefly repeat that?"}
+{"id": "polite-requests.10", "field": "ex", "old": "Zou u de uitleg kort willen herhalen?", "new": "Zou u dat kort willen herhalen?"}
+{"id": "polite-requests.10", "field": "exEn", "old": "Would you briefly repeat the explanation?", "new": "Would you briefly repeat that?"}
+{"id": "polite-requests.p2", "field": "fr", "old": "Zou je die schaal kunnen doorgeven?", "new": "Zou je dat bord kunnen doorgeven?"}
+{"id": "polite-requests.p2", "field": "en", "old": "Could you pass that dish along?", "new": "Could you pass that plate along?"}
+{"id": "polite-requests.p2", "field": "ex", "old": "Zou je die schaal kunnen doorgeven?", "new": "Zou je dat bord kunnen doorgeven?"}
+{"id": "polite-requests.p2", "field": "exEn", "old": "Could you pass that dish along?", "new": "Could you pass that plate along?"}
+{"id": "polite-requests.p2", "field": "options", "old": "Could you wash that dish?", "new": "Could you wash that plate?"}
+{"id": "polite-requests.p2", "field": "options", "old": "Could you fill that dish?", "new": "Could you fill that plate?"}
+{"id": "polite-requests.p2", "field": "options", "old": "Could you buy that dish?", "new": "Could you buy that plate?"}
+{"id": "informal-messages.5", "field": "fr", "old": "Ik app je straks het adres.", "new": "Ik stuur je straks het adres."}
+{"id": "informal-messages.5", "field": "en", "old": "I will message you the address later.", "new": "I will send you the address later."}
+{"id": "informal-messages.5", "field": "ex", "old": "Ik app je straks het adres.", "new": "Ik stuur je straks het adres."}
+{"id": "informal-messages.5", "field": "exEn", "old": "I will message you the address later.", "new": "I will send you the address later."}
+{"id": "informal-messages.8", "field": "fr", "old": "Ik ben bij de ingang. Waar ben jij?", "new": "Ik ben bij het station. Waar ben jij?"}
+{"id": "informal-messages.8", "field": "en", "old": "I am at the entrance. Where are you?", "new": "I am at the station. Where are you?"}
+{"id": "informal-messages.8", "field": "ex", "old": "Ik ben bij de ingang. Waar ben jij?", "new": "Ik ben bij het station. Waar ben jij?"}
+{"id": "informal-messages.8", "field": "exEn", "old": "I am at the entrance. Where are you?", "new": "I am at the station. Where are you?"}
+{"id": "softening-even-maar-eens", "field": "teaching.contrast.1.fr", "old": "Proef eens van de soep.", "new": "Proef eens van de koffie."}
+{"id": "softening-even-maar-eens", "field": "teaching.contrast.1.en", "old": "Give the soup a try.", "new": "Give the coffee a try."}
+{"id": "softening-even-maar-eens.3", "field": "fr", "old": "Proef eens van de soep.", "new": "Proef eens van de koffie."}
+{"id": "softening-even-maar-eens.3", "field": "en", "old": "Give the soup a try.", "new": "Give the coffee a try."}
+{"id": "softening-even-maar-eens.3", "field": "ex", "old": "Proef eens van de soep.", "new": "Proef eens van de koffie."}
+{"id": "softening-even-maar-eens.3", "field": "exEn", "old": "Give the soup a try.", "new": "Give the coffee a try."}
+{"id": "softening-even-maar-eens.9", "field": "fr", "old": "Lees deze zin eens hardop.", "new": "Lees deze zin eens voor."}
+{"id": "softening-even-maar-eens.9", "field": "ex", "old": "Lees deze zin eens hardop.", "new": "Lees deze zin eens voor."}
+{"id": "softening-even-maar-eens.p2", "field": "fr", "old": "Proef eens van de soep.", "new": "Proef eens van de koffie."}
+{"id": "softening-even-maar-eens.p2", "field": "en", "old": "try the soup", "new": "try the coffee"}
+{"id": "softening-even-maar-eens.p2", "field": "ex", "old": "Proef eens van de soep.", "new": "Proef eens van de koffie."}
+{"id": "softening-even-maar-eens.p2", "field": "exEn", "old": "Give the soup a try.", "new": "Give the coffee a try."}
+{"id": "softening-even-maar-eens.p2", "field": "options", "old": "leave the soup alone", "new": "leave the coffee alone"}
+{"id": "softening-even-maar-eens.p2", "field": "options", "old": "cook a second soup", "new": "make a second pot of coffee"}
+{"id": "softening-even-maar-eens.p2", "field": "ask", "old": "Proef eens van de soep. — What is the listener being invited to do?", "new": "Proef eens van de koffie. — What is the listener being invited to do?"}
+{"id": "flemish-everyday-recognition.p3", "field": "fr", "old": "Het sap staat koud in de frigo.", "new": "De melk staat koud in de frigo."}
+{"id": "flemish-everyday-recognition.p3", "field": "ex", "old": "Het sap staat koud in de frigo.", "new": "De melk staat koud in de frigo."}
+{"id": "flemish-everyday-recognition.p3", "field": "exEn", "old": "The juice is chilling in the fridge.", "new": "The milk is chilling in the fridge."}
+{"id": "flemish-everyday-recognition.p3", "field": "ask", "old": "Het sap staat koud in de frigo. — Where is the juice?", "new": "De melk staat koud in de frigo. — Where is the milk?"}
+{"id": "posture-verbs-staan-liggen-zitten", "field": "teaching.examples.1.fr", "old": "De fles staat rechtop naast het bord.", "new": "Het glas staat naast het bord."}
+{"id": "posture-verbs-staan-liggen-zitten", "field": "teaching.examples.1.en", "old": "The bottle stands upright beside the plate.", "new": "The glass stands beside the plate."}
+{"id": "posture-verbs-staan-liggen-zitten", "field": "teaching.examples.2.fr", "old": "De brief ligt plat op de mat.", "new": "De brief ligt op de tafel."}
+{"id": "posture-verbs-staan-liggen-zitten", "field": "teaching.examples.2.en", "old": "The letter lies flat on the doormat.", "new": "The letter lies on the table."}
+{"id": "posture-verbs-staan-liggen-zitten.1", "field": "fr", "old": "De fles staat rechtop naast het bord.", "new": "Het glas staat naast het bord."}
+{"id": "posture-verbs-staan-liggen-zitten.1", "field": "en", "old": "The bottle stands upright beside the plate.", "new": "The glass stands beside the plate."}
+{"id": "posture-verbs-staan-liggen-zitten.1", "field": "ex", "old": "De fles staat rechtop naast het bord.", "new": "Het glas staat naast het bord."}
+{"id": "posture-verbs-staan-liggen-zitten.1", "field": "exEn", "old": "The bottle stands upright beside the plate.", "new": "The glass stands beside the plate."}
+{"id": "posture-verbs-staan-liggen-zitten.2", "field": "fr", "old": "De brief ligt plat op de mat.", "new": "De brief ligt op de tafel."}
+{"id": "posture-verbs-staan-liggen-zitten.2", "field": "en", "old": "The letter lies flat on the doormat.", "new": "The letter lies on the table."}
+{"id": "posture-verbs-staan-liggen-zitten.2", "field": "ex", "old": "De brief ligt plat op de mat.", "new": "De brief ligt op de tafel."}
+{"id": "posture-verbs-staan-liggen-zitten.2", "field": "exEn", "old": "The letter lies flat on the doormat.", "new": "The letter lies on the table."}
+{"id": "posture-verbs-staan-liggen-zitten.5", "field": "fr", "old": "De suikerpot staat op tafel.", "new": "De pot staat op tafel."}
+{"id": "posture-verbs-staan-liggen-zitten.5", "field": "en", "old": "The sugar bowl is on the table.", "new": "The jar is on the table."}
+{"id": "posture-verbs-staan-liggen-zitten.5", "field": "ex", "old": "De suikerpot staat op tafel.", "new": "De pot staat op tafel."}
+{"id": "posture-verbs-staan-liggen-zitten.5", "field": "exEn", "old": "The sugar bowl is on the table.", "new": "The jar is on the table."}
+{"id": "posture-verbs-staan-liggen-zitten.6", "field": "fr", "old": "Het kleed ligt op de vloer.", "new": "De jas ligt op de vloer."}
+{"id": "posture-verbs-staan-liggen-zitten.6", "field": "en", "old": "The rug lies on the floor.", "new": "The coat lies on the floor."}
+{"id": "posture-verbs-staan-liggen-zitten.6", "field": "ex", "old": "Het kleed ligt op de vloer.", "new": "De jas ligt op de vloer."}
+{"id": "posture-verbs-staan-liggen-zitten.6", "field": "exEn", "old": "The rug lies on the floor.", "new": "The coat lies on the floor."}
+{"id": "posture-verbs-staan-liggen-zitten.8", "field": "fr", "old": "De jassen hangen aan de kapstok.", "new": "De jassen hangen aan de muur."}
+{"id": "posture-verbs-staan-liggen-zitten.8", "field": "en", "old": "The coats hang on the coat rack.", "new": "The coats hang on the wall."}
+{"id": "posture-verbs-staan-liggen-zitten.8", "field": "ex", "old": "De jassen hangen aan de kapstok.", "new": "De jassen hangen aan de muur."}
+{"id": "posture-verbs-staan-liggen-zitten.8", "field": "exEn", "old": "The coats hang on the coat rack.", "new": "The coats hang on the wall."}
+{"id": "posture-verbs-staan-liggen-zitten.9", "field": "fr", "old": "De boeken staan rechtop op de plank.", "new": "De boeken staan in de kamer."}
+{"id": "posture-verbs-staan-liggen-zitten.9", "field": "en", "old": "The books stand upright on the shelf.", "new": "The books stand in the room."}
+{"id": "posture-verbs-staan-liggen-zitten.9", "field": "ex", "old": "De boeken staan rechtop op de plank.", "new": "De boeken staan in de kamer."}
+{"id": "posture-verbs-staan-liggen-zitten.9", "field": "exEn", "old": "The books stand upright on the shelf.", "new": "The books stand in the room."}
+{"id": "posture-verbs-staan-liggen-zitten.10", "field": "fr", "old": "De plank ligt plat op de grond.", "new": "De tas ligt op de grond."}
+{"id": "posture-verbs-staan-liggen-zitten.10", "field": "en", "old": "The plank lies flat on the ground.", "new": "The bag lies on the ground."}
+{"id": "posture-verbs-staan-liggen-zitten.10", "field": "ex", "old": "De plank ligt plat op de grond.", "new": "De tas ligt op de grond."}
+{"id": "posture-verbs-staan-liggen-zitten.10", "field": "exEn", "old": "The plank lies flat on the ground.", "new": "The bag lies on the ground."}
+{"id": "posture-verbs-staan-liggen-zitten.p1", "field": "fr", "old": "De fles ___ rechtop naast het bord.", "new": "Het glas ___ naast het bord."}
+{"id": "posture-verbs-staan-liggen-zitten.p1", "field": "ex", "old": "De fles staat rechtop naast het bord.", "new": "Het glas staat naast het bord."}
+{"id": "posture-verbs-staan-liggen-zitten.p1", "field": "exEn", "old": "The bottle stands upright beside the plate.", "new": "The glass stands beside the plate."}
+{"id": "posture-verbs-staan-liggen-zitten.p1", "field": "ask", "old": "Complete the Dutch sentence for “The bottle stands upright beside the plate.”: De fles ___ rechtop naast het bord.", "new": "Complete the Dutch sentence for “The glass stands beside the plate.”: Het glas ___ naast het bord."}
+{"id": "posture-verbs-staan-liggen-zitten.p3", "field": "fr", "old": "De foto ___ aan een spijker in de muur.", "new": "De foto ___ aan de muur."}
+{"id": "posture-verbs-staan-liggen-zitten.p3", "field": "ex", "old": "De foto hangt aan een spijker in de muur.", "new": "De foto hangt aan de muur."}
+{"id": "posture-verbs-staan-liggen-zitten.p3", "field": "exEn", "old": "The photo hangs from a nail in the wall.", "new": "The photo hangs on the wall."}
+{"id": "posture-verbs-staan-liggen-zitten.p3", "field": "ask", "old": "Complete the Dutch sentence for “The photo hangs from a nail in the wall.”: De foto ___ aan een spijker in de muur.", "new": "Complete the Dutch sentence for “The photo hangs on the wall.”: De foto ___ aan de muur."}
+{"id": "adverbs-and-degree-words", "field": "teaching.examples.2.fr", "old": "Deze thee is te heet voor mij.", "new": "Deze thee is te warm voor mij."}
+{"id": "adverbs-and-degree-words", "field": "teaching.examples.2.en", "old": "This tea is too hot for me.", "new": "This tea is too warm for me."}
+{"id": "adverbs-and-degree-words.2", "field": "fr", "old": "Deze thee is te heet voor mij.", "new": "Deze thee is te warm voor mij."}
+{"id": "adverbs-and-degree-words.2", "field": "en", "old": "This tea is too hot for me.", "new": "This tea is too warm for me."}
+{"id": "adverbs-and-degree-words.2", "field": "ex", "old": "Deze thee is te heet voor mij.", "new": "Deze thee is te warm voor mij."}
+{"id": "adverbs-and-degree-words.2", "field": "exEn", "old": "This tea is too hot for me.", "new": "This tea is too warm for me."}
+{"id": "adverbs-and-degree-words.9", "field": "fr", "old": "Het waait nogal hard.", "new": "Het regent nogal hard."}
+{"id": "adverbs-and-degree-words.9", "field": "en", "old": "The wind is blowing rather hard.", "new": "It is raining rather hard."}
+{"id": "adverbs-and-degree-words.9", "field": "ex", "old": "Het waait nogal hard.", "new": "Het regent nogal hard."}
+{"id": "adverbs-and-degree-words.9", "field": "exEn", "old": "The wind is blowing rather hard.", "new": "It is raining rather hard."}
+{"id": "adverbs-and-degree-words.p1", "field": "fr", "old": "Deze thee is te heet om te drinken.", "new": "Deze thee is te warm om te drinken."}
+{"id": "adverbs-and-degree-words.p1", "field": "ex", "old": "Deze thee is te heet voor mij.", "new": "Deze thee is te warm voor mij."}
+{"id": "adverbs-and-degree-words.p1", "field": "exEn", "old": "This tea is too hot for me.", "new": "This tea is too warm for me."}
+{"id": "adverbs-and-degree-words.p1", "field": "ask", "old": "Deze thee is te heet om te drinken. — What does te tell us?", "new": "Deze thee is te warm om te drinken. — What does te tell us?"}
+{"id": "quantifiers-and-measure-phrases", "field": "teaching.examples.1.fr", "old": "We kopen twee kilo appels.", "new": "We kopen twee kilo vis."}
+{"id": "quantifiers-and-measure-phrases", "field": "teaching.examples.1.en", "old": "We buy two kilos of apples.", "new": "We buy two kilos of fish."}
+{"id": "quantifiers-and-measure-phrases", "field": "teaching.contrast.1.fr", "old": "Ik neem twee van de appels mee.", "new": "Ik neem twee van de boeken mee."}
+{"id": "quantifiers-and-measure-phrases", "field": "teaching.contrast.1.en", "old": "I will take two of the apples along.", "new": "I will take two of the books along."}
+{"id": "quantifiers-and-measure-phrases", "field": "teaching.commonMistake", "old": "Twee kilo appels measures weight. Twee van de appels picks out two individual apples from a known group.", "new": "Twee kilo appels measures weight. Twee van de appels picks out two individual fish from a known group."}
+{"id": "quantifiers-and-measure-phrases.1", "field": "fr", "old": "We kopen twee kilo appels.", "new": "We kopen twee kilo vis."}
+{"id": "quantifiers-and-measure-phrases.1", "field": "en", "old": "We buy two kilos of apples.", "new": "We buy two kilos of fish."}
+{"id": "quantifiers-and-measure-phrases.1", "field": "ex", "old": "We kopen twee kilo appels.", "new": "We kopen twee kilo vis."}
+{"id": "quantifiers-and-measure-phrases.1", "field": "exEn", "old": "We buy two kilos of apples.", "new": "We buy two kilos of fish."}
+{"id": "quantifiers-and-measure-phrases.3", "field": "fr", "old": "Ik neem twee van de appels mee.", "new": "Ik neem twee van de boeken mee."}
+{"id": "quantifiers-and-measure-phrases.3", "field": "en", "old": "I will take two of the apples along.", "new": "I will take two of the books along."}
+{"id": "quantifiers-and-measure-phrases.3", "field": "ex", "old": "Ik neem twee van de appels mee.", "new": "Ik neem twee van de boeken mee."}
+{"id": "quantifiers-and-measure-phrases.3", "field": "exEn", "old": "I will take two of the apples along.", "new": "I will take two of the books along."}
+{"id": "quantifiers-and-measure-phrases.p1", "field": "fr", "old": "We kopen twee kilo appels.", "new": "We kopen twee kilo vis."}
+{"id": "quantifiers-and-measure-phrases.p1", "field": "en", "old": "the weight of the apples", "new": "the weight of the fish"}
+{"id": "quantifiers-and-measure-phrases.p1", "field": "ex", "old": "We kopen twee kilo appels.", "new": "We kopen twee kilo vis."}
+{"id": "quantifiers-and-measure-phrases.p1", "field": "exEn", "old": "We buy two kilos of apples.", "new": "We buy two kilos of fish."}
+{"id": "quantifiers-and-measure-phrases.p1", "field": "options", "old": "two individual apples", "new": "two individual fish"}
+{"id": "quantifiers-and-measure-phrases.p1", "field": "options", "old": "the price per apple", "new": "the price per fish"}
+{"id": "quantifiers-and-measure-phrases.p1", "field": "ask", "old": "We kopen twee kilo appels. — What is being measured?", "new": "We kopen twee kilo vis. — What is being measured?"}
+{"id": "quantifiers-and-measure-phrases.p2", "field": "fr", "old": "Ik neem twee ___ de appels mee.", "new": "Ik neem twee ___ de boeken mee."}
+{"id": "quantifiers-and-measure-phrases.p2", "field": "ex", "old": "Ik neem twee van de appels mee.", "new": "Ik neem twee van de boeken mee."}
+{"id": "quantifiers-and-measure-phrases.p2", "field": "exEn", "old": "I will take two of the apples along.", "new": "I will take two of the books along."}
+{"id": "quantifiers-and-measure-phrases.p2", "field": "ask", "old": "Complete the Dutch sentence for “I will take two of the apples along.”: Ik neem twee ___ de appels mee.", "new": "Complete the Dutch sentence for “I will take two of the books along.”: Ik neem twee ___ de boeken mee."}
+{"id": "quantifiers-and-measure-phrases.p3", "field": "fr", "old": "Voor de soep heb ik drie liter water nodig.", "new": "Voor het eten heb ik drie liter water nodig."}
+{"id": "quantifiers-and-measure-phrases.p3", "field": "ex", "old": "Voor de soep heb ik drie liter water nodig.", "new": "Voor het eten heb ik drie liter water nodig."}
+{"id": "quantifiers-and-measure-phrases.p3", "field": "exEn", "old": "I need three litres of water for the soup.", "new": "I need three litres of water for the meal."}
+{"id": "quantifiers-and-measure-phrases.p3", "field": "ask", "old": "Voor de soep heb ik drie liter water nodig. — Which amount is needed?", "new": "Voor het eten heb ik drie liter water nodig. — Which amount is needed?"}
+{"id": "verb-spelling-d-and-t", "field": "teaching.examples.1.fr", "old": "Mijn broer wordt morgen achttien.", "new": "Mijn broer wordt morgen tien."}
+{"id": "verb-spelling-d-and-t", "field": "teaching.examples.1.en", "old": "My brother turns eighteen tomorrow.", "new": "My brother turns ten tomorrow."}
+{"id": "verb-spelling-d-and-t", "field": "teaching.examples.2.fr", "old": "Word jij ook zo moe van lawaai?", "new": "Word jij ook zo moe van het werk?"}
+{"id": "verb-spelling-d-and-t", "field": "teaching.examples.2.en", "old": "Do you also get so tired from noise?", "new": "Do you also get so tired from work?"}
+{"id": "verb-spelling-d-and-t.1", "field": "fr", "old": "Mijn broer wordt morgen achttien.", "new": "Mijn broer wordt morgen tien."}
+{"id": "verb-spelling-d-and-t.1", "field": "en", "old": "My brother turns eighteen tomorrow.", "new": "My brother turns ten tomorrow."}
+{"id": "verb-spelling-d-and-t.1", "field": "ex", "old": "Mijn broer wordt morgen achttien.", "new": "Mijn broer wordt morgen tien."}
+{"id": "verb-spelling-d-and-t.1", "field": "exEn", "old": "My brother turns eighteen tomorrow.", "new": "My brother turns ten tomorrow."}
+{"id": "verb-spelling-d-and-t.2", "field": "fr", "old": "Word jij ook zo moe van lawaai?", "new": "Word jij ook zo moe van het werk?"}
+{"id": "verb-spelling-d-and-t.2", "field": "en", "old": "Do you also get so tired from noise?", "new": "Do you also get so tired from work?"}
+{"id": "verb-spelling-d-and-t.2", "field": "ex", "old": "Word jij ook zo moe van lawaai?", "new": "Word jij ook zo moe van het werk?"}
+{"id": "verb-spelling-d-and-t.2", "field": "exEn", "old": "Do you also get so tired from noise?", "new": "Do you also get so tired from work?"}
+{"id": "verb-spelling-d-and-t.5", "field": "fr", "old": "Ik vind de film grappig.", "new": "Ik vind de film leuk."}
+{"id": "verb-spelling-d-and-t.5", "field": "en", "old": "I find the film funny.", "new": "I find the film nice."}
+{"id": "verb-spelling-d-and-t.5", "field": "ex", "old": "Ik vind de film grappig.", "new": "Ik vind de film leuk."}
+{"id": "verb-spelling-d-and-t.5", "field": "exEn", "old": "I find the film funny.", "new": "I find the film nice."}
+{"id": "verb-spelling-d-and-t.p1", "field": "fr", "old": "Mijn broer ___ morgen achttien.", "new": "Mijn broer ___ morgen tien."}
+{"id": "verb-spelling-d-and-t.p1", "field": "ex", "old": "Mijn broer wordt morgen achttien.", "new": "Mijn broer wordt morgen tien."}
+{"id": "verb-spelling-d-and-t.p1", "field": "exEn", "old": "My brother turns eighteen tomorrow.", "new": "My brother turns ten tomorrow."}
+{"id": "verb-spelling-d-and-t.p1", "field": "ask", "old": "Complete the Dutch sentence for “My brother turns eighteen tomorrow.”: Mijn broer ___ morgen achttien.", "new": "Complete the Dutch sentence for “My brother turns ten tomorrow.”: Mijn broer ___ morgen tien."}
+{"id": "confusable-verbs.5", "field": "fr", "old": "Zij zet de vaas voorzichtig neer.", "new": "Zij zet het glas voorzichtig neer."}
+{"id": "confusable-verbs.5", "field": "en", "old": "She sets the vase down carefully.", "new": "She sets the glass down carefully."}
+{"id": "confusable-verbs.5", "field": "ex", "old": "Zij zet de vaas voorzichtig neer.", "new": "Zij zet het glas voorzichtig neer."}
+{"id": "confusable-verbs.5", "field": "exEn", "old": "She sets the vase down carefully.", "new": "She sets the glass down carefully."}
+{"id": "confusable-verbs.6", "field": "fr", "old": "De vaas staat naast het bed.", "new": "Het glas staat naast het bed."}
+{"id": "confusable-verbs.6", "field": "en", "old": "The vase stands next to the bed.", "new": "The glass stands next to the bed."}
+{"id": "confusable-verbs.6", "field": "ex", "old": "De vaas staat naast het bed.", "new": "Het glas staat naast het bed."}
+{"id": "confusable-verbs.6", "field": "exEn", "old": "The vase stands next to the bed.", "new": "The glass stands next to the bed."}
+{"id": "confusable-verbs.p3", "field": "fr", "old": "Ik neem een paraplu mee naar buiten.", "new": "Ik neem een jas mee naar buiten."}
+{"id": "confusable-verbs.p3", "field": "ex", "old": "Ik neem een paraplu mee naar buiten.", "new": "Ik neem een jas mee naar buiten."}
+{"id": "confusable-verbs.p3", "field": "exEn", "old": "I am taking an umbrella outside with me.", "new": "I am taking a coat outside with me."}
+{"id": "confusable-verbs.p3", "field": "ask", "old": "Ik neem een paraplu mee naar buiten. — What happens to the umbrella?", "new": "Ik neem een jas mee naar buiten. — What happens to the umbrella?"}
+{"id": "relative-clauses-die-dat", "field": "teaching.examples.1.fr", "old": "De vrouw die naast ons woont, is verpleegkundige.", "new": "De vrouw die naast ons woont, is dokter."}
+{"id": "relative-clauses-die-dat", "field": "teaching.examples.1.en", "old": "The woman who lives next to us is a nurse.", "new": "The woman who lives next to us is a doctor."}
+{"id": "relative-clauses-die-dat.1", "field": "fr", "old": "De vrouw die naast ons woont, is verpleegkundige.", "new": "De vrouw die naast ons woont, is dokter."}
+{"id": "relative-clauses-die-dat.1", "field": "en", "old": "The woman who lives next to us is a nurse.", "new": "The woman who lives next to us is a doctor."}
+{"id": "relative-clauses-die-dat.1", "field": "ex", "old": "De vrouw die naast ons woont, is verpleegkundige.", "new": "De vrouw die naast ons woont, is dokter."}
+{"id": "relative-clauses-die-dat.1", "field": "exEn", "old": "The woman who lives next to us is a nurse.", "new": "The woman who lives next to us is a doctor."}
+{"id": "relative-clauses-die-dat.8", "field": "fr", "old": "Het raam dat klemt, moet dicht.", "new": "Het raam dat open staat, moet dicht."}
+{"id": "relative-clauses-die-dat.8", "field": "en", "old": "The window that sticks needs to be closed.", "new": "The window that is open needs to be closed."}
+{"id": "relative-clauses-die-dat.8", "field": "ex", "old": "Het raam dat klemt, moet dicht.", "new": "Het raam dat open staat, moet dicht."}
+{"id": "relative-clauses-die-dat.8", "field": "exEn", "old": "The window that sticks needs to be closed.", "new": "The window that is open needs to be closed."}
+{"id": "relative-clauses-die-dat.p3", "field": "fr", "old": "De jas ___ je aanhebt, is mooi.", "new": "De jas ___ je draagt, is mooi."}
+{"id": "relative-clauses-die-dat.p3", "field": "ex", "old": "De jas die je aanhebt, is mooi.", "new": "De jas die je draagt, is mooi."}
+{"id": "relative-clauses-die-dat.p3", "field": "ask", "old": "Complete the Dutch sentence for “The coat you are wearing is lovely.”: De jas ___ je aanhebt, is mooi.", "new": "Complete the Dutch sentence for “The coat you are wearing is lovely.”: De jas ___ je draagt, is mooi."}
+{"id": "weak-forms.p3", "field": "ask", "old": "Ik heb d'r sleutels gevonden. — Whose gloves are these according to the sentence?", "new": "Ik heb d'r sleutels gevonden. — Whose keys are these according to the sentence?"}
+{"id": "quantifiers-and-measure-phrases", "field": "teaching.commonMistake", "old": "Twee kilo appels measures weight. Twee van de appels picks out two individual fish from a known group.", "new": "Twee kilo vis measures weight. Twee van de boeken picks out two individual books from a known group."}
+{"id": "confusable-verbs.p3", "field": "ask", "old": "Ik neem een jas mee naar buiten. — What happens to the umbrella?", "new": "Ik neem een jas mee naar buiten. — What happens to the coat?"}
+{"id": "question-intonation.4", "field": "fr", "old": "Heb je nog melk?", "new": "Heb je nog koffie?"}
+{"id": "question-intonation.4", "field": "en", "old": "Do you still have milk?", "new": "Do you still have coffee?"}
+{"id": "question-intonation.4", "field": "ex", "old": "Heb je nog melk?", "new": "Heb je nog koffie?"}
+{"id": "question-intonation.4", "field": "exEn", "old": "Do you still have milk?", "new": "Do you still have coffee?"}
+{"id": "question-intonation.9", "field": "fr", "old": "Dat is jouw fiets?", "new": "Dat is jouw auto?"}
+{"id": "question-intonation.9", "field": "en", "old": "That's your bike?", "new": "That's your car?"}
+{"id": "question-intonation.9", "field": "ex", "old": "Dat is jouw fiets?", "new": "Dat is jouw auto?"}
+{"id": "question-intonation.9", "field": "exEn", "old": "That's your bike?", "new": "That's your car?"}
+{"id": "question-intonation.9", "field": "blank", "old": "fiets", "new": "auto"}
+{"id": "introducing-yourself.6", "field": "fr", "old": "Ik ben twintig jaar.", "new": "Ik ben negen jaar."}
+{"id": "introducing-yourself.6", "field": "en", "old": "I'm twenty.", "new": "I'm nine."}
+{"id": "introducing-yourself.6", "field": "ex", "old": "Ik ben twintig jaar.", "new": "Ik ben negen jaar."}
+{"id": "introducing-yourself.6", "field": "exEn", "old": "I'm twenty.", "new": "I'm nine."}
+{"id": "introducing-yourself.6", "field": "blank", "old": "twintig", "new": "negen"}
+{"id": "introducing-yourself.9", "field": "fr", "old": "Ik werk als kok.", "new": "Ik werk als dokter."}
+{"id": "introducing-yourself.9", "field": "en", "old": "I work as a cook.", "new": "I work as a doctor."}
+{"id": "introducing-yourself.9", "field": "ex", "old": "Ik werk als kok.", "new": "Ik werk als dokter."}
+{"id": "introducing-yourself.9", "field": "exEn", "old": "I work as a cook.", "new": "I work as a doctor."}
+{"id": "introducing-yourself.9", "field": "blank", "old": "kok", "new": "dokter"}
+{"id": "introducing-yourself.p2", "field": "fr", "old": "Ik ben twintig jaar.", "new": "Ik ben negen jaar."}
+{"id": "introducing-yourself.p2", "field": "en", "old": "I'm twenty.", "new": "I'm nine."}
+{"id": "introducing-yourself.p2", "field": "ex", "old": "Ik ben twintig jaar.", "new": "Ik ben negen jaar."}
+{"id": "introducing-yourself.p2", "field": "exEn", "old": "I'm twenty.", "new": "I'm nine."}
+{"id": "likes-and-dislikes", "field": "teaching.examples.1.fr", "old": "Ik fiets graag langs de rivier.", "new": "Ik loop graag langs het water."}
+{"id": "likes-and-dislikes", "field": "teaching.examples.1.en", "old": "I like cycling along the river.", "new": "I like walking along the water."}
+{"id": "likes-and-dislikes", "field": "teaching.examples.2.fr", "old": "Ik hou niet van regen.", "new": "Ik hou niet van bier."}
+{"id": "likes-and-dislikes", "field": "teaching.examples.2.en", "old": "I don't like rain.", "new": "I don't like beer."}
+{"id": "likes-and-dislikes.1", "field": "fr", "old": "Ik fiets graag langs de rivier.", "new": "Ik loop graag langs het water."}
+{"id": "likes-and-dislikes.1", "field": "en", "old": "I like cycling along the river.", "new": "I like walking along the water."}
+{"id": "likes-and-dislikes.1", "field": "ex", "old": "Ik fiets graag langs de rivier.", "new": "Ik loop graag langs het water."}
+{"id": "likes-and-dislikes.1", "field": "exEn", "old": "I like cycling along the river.", "new": "I like walking along the water."}
+{"id": "likes-and-dislikes.2", "field": "fr", "old": "Ik hou niet van regen.", "new": "Ik hou niet van bier."}
+{"id": "likes-and-dislikes.2", "field": "en", "old": "I don't like rain.", "new": "I don't like beer."}
+{"id": "likes-and-dislikes.2", "field": "ex", "old": "Ik hou niet van regen.", "new": "Ik hou niet van bier."}
+{"id": "likes-and-dislikes.2", "field": "exEn", "old": "I don't like rain.", "new": "I don't like beer."}
+{"id": "likes-and-dislikes.6", "field": "fr", "old": "We eten het liefst soep.", "new": "We drinken het liefst koffie."}
+{"id": "likes-and-dislikes.6", "field": "en", "old": "We like soup best.", "new": "We like coffee best."}
+{"id": "likes-and-dislikes.6", "field": "ex", "old": "We eten het liefst soep.", "new": "We drinken het liefst koffie."}
+{"id": "likes-and-dislikes.6", "field": "exEn", "old": "We like soup best.", "new": "We like coffee best."}
+{"id": "likes-and-dislikes.7", "field": "fr", "old": "Ik vind de taart lekker.", "new": "Ik vind de koffie lekker."}
+{"id": "likes-and-dislikes.7", "field": "en", "old": "I think the cake tastes good.", "new": "I think the coffee tastes good."}
+{"id": "likes-and-dislikes.7", "field": "ex", "old": "Ik vind de taart lekker.", "new": "Ik vind de koffie lekker."}
+{"id": "likes-and-dislikes.7", "field": "exEn", "old": "I think the cake tastes good.", "new": "I think the coffee tastes good."}
+{"id": "likes-and-dislikes.8", "field": "fr", "old": "Houd je van voetbal?", "new": "Houd je van muziek?"}
+{"id": "likes-and-dislikes.8", "field": "en", "old": "Do you like soccer?", "new": "Do you like music?"}
+{"id": "likes-and-dislikes.8", "field": "ex", "old": "Houd je van voetbal?", "new": "Houd je van muziek?"}
+{"id": "likes-and-dislikes.8", "field": "exEn", "old": "Do you like soccer?", "new": "Do you like music?"}
+{"id": "likes-and-dislikes.9", "field": "fr", "old": "Ze vindt zwemmen niet leuk.", "new": "Ze vindt lezen niet leuk."}
+{"id": "likes-and-dislikes.9", "field": "en", "old": "She doesn't like swimming.", "new": "She doesn't like reading."}
+{"id": "likes-and-dislikes.9", "field": "ex", "old": "Ze vindt zwemmen niet leuk.", "new": "Ze vindt lezen niet leuk."}
+{"id": "likes-and-dislikes.9", "field": "exEn", "old": "She doesn't like swimming.", "new": "She doesn't like reading."}
+{"id": "likes-and-dislikes.10", "field": "fr", "old": "Ik luister liever naar jazz.", "new": "Ik luister liever naar muziek."}
+{"id": "likes-and-dislikes.10", "field": "en", "old": "I'd rather listen to jazz.", "new": "I'd rather listen to music."}
+{"id": "likes-and-dislikes.10", "field": "ex", "old": "Ik luister liever naar jazz.", "new": "Ik luister liever naar muziek."}
+{"id": "likes-and-dislikes.10", "field": "exEn", "old": "I'd rather listen to jazz.", "new": "I'd rather listen to music."}
+{"id": "likes-and-dislikes.p2", "field": "fr", "old": "We eten het liefst soep.", "new": "We drinken het liefst koffie."}
+{"id": "likes-and-dislikes.p2", "field": "en", "old": "We like soup best.", "new": "We like coffee best."}
+{"id": "likes-and-dislikes.p2", "field": "ex", "old": "We eten het liefst soep.", "new": "We drinken het liefst koffie."}
+{"id": "likes-and-dislikes.p2", "field": "exEn", "old": "We like soup best.", "new": "We like coffee best."}
+{"id": "likes-and-dislikes.p2", "field": "options", "old": "We dislike soup.", "new": "We dislike coffee."}
+{"id": "likes-and-dislikes.p2", "field": "options", "old": "We never eat soup.", "new": "We never drink coffee."}
+{"id": "likes-and-dislikes.p2", "field": "options", "old": "We have just ordered soup.", "new": "We have just ordered coffee."}
+{"id": "everyday-transactions", "field": "teaching.contrast.1.fr", "old": "Hoeveel kost deze sjaal?", "new": "Hoeveel kost deze tas?"}
+{"id": "everyday-transactions", "field": "teaching.contrast.1.en", "old": "How much does this scarf cost?", "new": "How much does this bag cost?"}
+{"id": "everyday-transactions.3", "field": "fr", "old": "Hoeveel kost deze sjaal?", "new": "Hoeveel kost deze tas?"}
+{"id": "everyday-transactions.3", "field": "en", "old": "How much does this scarf cost?", "new": "How much does this bag cost?"}
+{"id": "everyday-transactions.3", "field": "ex", "old": "Hoeveel kost deze sjaal?", "new": "Hoeveel kost deze tas?"}
+{"id": "everyday-transactions.3", "field": "exEn", "old": "How much does this scarf cost?", "new": "How much does this bag cost?"}
+{"id": "simple-online-posts.p3", "field": "fr", "old": "Vul je woonplaats in.", "new": "Schrijf je woonplaats op."}
+{"id": "simple-online-posts.p3", "field": "en", "old": "Enter your town of residence.", "new": "Write down your town of residence."}
+{"id": "simple-online-posts.p3", "field": "ex", "old": "Vul je woonplaats in.", "new": "Schrijf je woonplaats op."}
+{"id": "simple-online-posts.p3", "field": "exEn", "old": "Enter your town of residence.", "new": "Write down your town of residence."}
+{"id": "simple-online-posts.p3", "field": "options", "old": "Enter your date of birth.", "new": "Write down your date of birth."}
+{"id": "simple-online-posts.p3", "field": "options", "old": "Enter your street number.", "new": "Write down your street number."}
+{"id": "simple-online-posts.p3", "field": "options", "old": "Enter your name.", "new": "Write down your name."}
+{"id": "relaying-simple-information", "field": "teaching.examples.1.fr", "old": "Op het bord staat: dicht.", "new": "Op de deur staat: dicht."}
+{"id": "relaying-simple-information", "field": "teaching.examples.1.en", "old": "The sign says closed.", "new": "The door says closed."}
+{"id": "relaying-simple-information.1", "field": "fr", "old": "Op het bord staat: dicht.", "new": "Op de deur staat: dicht."}
+{"id": "relaying-simple-information.1", "field": "en", "old": "The sign says closed.", "new": "The door says closed."}
+{"id": "relaying-simple-information.1", "field": "ex", "old": "Op het bord staat: dicht.", "new": "Op de deur staat: dicht."}
+{"id": "relaying-simple-information.1", "field": "exEn", "old": "The sign says closed.", "new": "The door says closed."}
+{"id": "relaying-simple-information.5", "field": "fr", "old": "De bus gaat vanaf halte drie.", "new": "De bus gaat om drie uur."}
+{"id": "relaying-simple-information.5", "field": "en", "old": "The bus leaves from stop three.", "new": "The bus leaves at three o'clock."}
+{"id": "relaying-simple-information.5", "field": "ex", "old": "De bus gaat vanaf halte drie.", "new": "De bus gaat om drie uur."}
+{"id": "relaying-simple-information.5", "field": "exEn", "old": "The bus leaves from stop three.", "new": "The bus leaves at three o'clock."}
+{"id": "relaying-simple-information.6", "field": "fr", "old": "Hij komt op vrijdag, zegt Noor.", "new": "Hij komt morgen, zegt Noor."}
+{"id": "relaying-simple-information.6", "field": "en", "old": "Noor says he is coming on Friday.", "new": "Noor says he is coming tomorrow."}
+{"id": "relaying-simple-information.6", "field": "ex", "old": "Hij komt op vrijdag, zegt Noor.", "new": "Hij komt morgen, zegt Noor."}
+{"id": "relaying-simple-information.6", "field": "exEn", "old": "Noor says he is coming on Friday.", "new": "Noor says he is coming tomorrow."}
+{"id": "relaying-simple-information.9", "field": "fr", "old": "Er staat: ingang aan de zijkant.", "new": "Er staat: de deur is links."}
+{"id": "relaying-simple-information.9", "field": "en", "old": "It says the entrance is on the side.", "new": "It says the door is on the left."}
+{"id": "relaying-simple-information.9", "field": "ex", "old": "Er staat: ingang aan de zijkant.", "new": "Er staat: de deur is links."}
+{"id": "relaying-simple-information.9", "field": "exEn", "old": "It says the entrance is on the side.", "new": "It says the door is on the left."}
+{"id": "relaying-simple-information.p3", "field": "fr", "old": "Op het briefje staat: zaal twee.", "new": "Op het briefje staat: kamer twee."}
+{"id": "relaying-simple-information.p3", "field": "en", "old": "The note says hall two.", "new": "The note says room two."}
+{"id": "relaying-simple-information.p3", "field": "ex", "old": "Op het briefje staat: zaal twee.", "new": "Op het briefje staat: kamer twee."}
+{"id": "relaying-simple-information.p3", "field": "exEn", "old": "The note says hall two.", "new": "The note says room two."}
+{"id": "relaying-simple-information.p3", "field": "options", "old": "The note says hall three.", "new": "The note says room three."}
+{"id": "relaying-simple-information.p3", "field": "options", "old": "The note says hall twelve.", "new": "The note says room twelve."}
+{"id": "relaying-simple-information.p3", "field": "options", "old": "The note says hall ten.", "new": "The note says room ten."}
+{"id": "relaying-simple-information.6", "field": "blank", "old": "vrijdag", "new": "morgen"}
+{"id": "relaying-simple-information.9", "field": "blank", "old": "zijkant", "new": "links"}
+{"id": "u-vs-jij.8", "field": "fr", "old": "Is dit jouw fiets, Ben?", "new": "Is dit jouw auto, Ben?"}
+{"id": "u-vs-jij.8", "field": "en", "old": "Is this your bike, Ben?", "new": "Is this your car, Ben?"}
+{"id": "u-vs-jij.8", "field": "ex", "old": "Is dit jouw fiets, Ben?", "new": "Is dit jouw auto, Ben?"}
+{"id": "u-vs-jij.8", "field": "exEn", "old": "Is this your bike, Ben?", "new": "Is this your car, Ben?"}
+{"id": "u-vs-jij.p2", "field": "fr", "old": "Ben, is dit ___ fiets?", "new": "Ben, is dit ___ auto?"}
+{"id": "u-vs-jij.p2", "field": "ex", "old": "Is dit jouw fiets, Ben?", "new": "Is dit jouw auto, Ben?"}
+{"id": "u-vs-jij.p2", "field": "exEn", "old": "Is this your bike, Ben?", "new": "Is this your car, Ben?"}
+{"id": "u-vs-jij.p2", "field": "ask", "old": "Ben, is dit ___ fiets? — You and your close friend Ben use je with each other. Which word asks whether it is his bike?", "new": "Ben, is dit ___ auto? — You and your close friend Ben use je with each other. Which word asks whether it is his bike?"}
+{"id": "zullen-offers-and-future", "field": "teaching.examples.2.fr", "old": "Zullen we samen naar huis fietsen?", "new": "Zullen we samen naar huis lopen?"}
+{"id": "zullen-offers-and-future", "field": "teaching.examples.2.en", "old": "Shall we cycle home together?", "new": "Shall we walk home together?"}
+{"id": "zullen-offers-and-future.2", "field": "fr", "old": "Zullen we samen naar huis fietsen?", "new": "Zullen we samen naar huis lopen?"}
+{"id": "zullen-offers-and-future.2", "field": "en", "old": "Shall we cycle home together?", "new": "Shall we walk home together?"}
+{"id": "zullen-offers-and-future.2", "field": "ex", "old": "Zullen we samen naar huis fietsen?", "new": "Zullen we samen naar huis lopen?"}
+{"id": "zullen-offers-and-future.2", "field": "exEn", "old": "Shall we cycle home together?", "new": "Shall we walk home together?"}

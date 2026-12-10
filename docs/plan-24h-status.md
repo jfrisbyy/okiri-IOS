@@ -366,3 +366,7 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
     route. If it was not, say so: the three merges are `e1c06e4`, `a7ee368` and `69c03a1`. The Codex-written
     language content was checked by AI reviewers only (Q3, Q4); Spanish B1 failed Q4's sample gate, was read in
     full and corrected.
+- 10 Dec 04:32 · Simulator tests on `main` at `f7af77e` (run 48468706157): speech group green. home-and-playback: one
+  failure, `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` (no gloss header; this time
+  after 55 s, in a later selection step, not at the first tap). It is the intermittent one described above (4 failures
+  in 9 runs); nothing in this landing touches the gloss lookup. The slow-drag and clip-player tests passed.

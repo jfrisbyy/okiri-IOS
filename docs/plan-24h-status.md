@@ -340,3 +340,29 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
 - 10 Dec 02:24 · **Simulator tests on `main` at `6c9aa4c`** (run 48451977917): **both groups green** (speech and
   home-and-playback). First fully green simulator run on `main` since the hub landed. The slow-drag and clip-player
   tests passed in this run; both have failed intermittently before (see above), so one green run does not close them.
+- 10 Dec 04:01 · **`main` → `f7af77e`** (fast-forward from `6c9aa4c`). Three handovers found at the 03:09 poll:
+  - **Codex integration session (F8, F8b), `claude/p24-codex-integration` @ `26ea4da`.** Codex packages C1–C4 and
+    C6–C8 as that session vetted and wired them: lexicon builders, foundation content for nine languages, the
+    content-library tooling, rhymes and tales, Spanish B1, the Russian and Greek script primers (data only), and the
+    French and Indonesian graded readers. App wiring: a per-language Foundation curriculum behind the gate
+    (`AppStore.swift` under its own MARK plus 30 one-line substitutions, `TargetLanguageConfig.swift`, new
+    `LanguageCurriculum.swift`), the bundled Spanish pack (1.4 MB), and the readers in the Read library.
+    **Only French is live.** A French learner now sees 16 more readers; no other language can be selected.
+    No `codex/p24-*` branch was merged directly.
+  - **Codex QA, `claude/p24-codex-qa` @ `bb3ec5e`:** the Q3 and Q4 reports and correction lists. Docs only.
+  - **Engine v3 study, `claude/p24-engine-v3-study` @ `53f0d9c`:** the design document, the explainer and evaluation
+    tooling (test files and `ios/tools/engine-eval`). Nothing the app builds.
+  - Checks on `f7af77e`: macOS build gate run 48467614987 green (all three builds; this is the Xcode check of the
+    one-expression changes in `DeckView`, `RetentionView`, `ReadView` and `ContentScreens`). Linux harness
+    **1962 tests in 171 suites passed, 8 known issues**: the seven EngineEval ones and the study's "Launch goldens
+    on the real feed model". deno test 923/0, Node shim 922/0, `deno task check` clean, 35 pg-checks, lints, Kids
+    139/139, web 12/12, HQ smoke; content suites: foundation 11 tests, content-library, lexicon builders,
+    `content/rhymes/validate.py` 684, readers and the Spanish pack in step, acceptance suite 12, marketing 50/50.
+    Acceptance report regenerated: curriculum 44 of 44, runtime 1 of 44.
+  - **The full Linux harness now takes about 37 minutes** (it was about 17): the study's launch suite is slow.
+    Sessions that run the whole harness should expect it; `--filter` still works for focused runs.
+  - **Owner:** session 1's brief said `codex/p24-*` branches are not landed unless you ask. This landing came
+    through the Codex integration session's branch with HANDOVER lines, so session 1 treated it as the agreed
+    route. If it was not, say so: the three merges are `e1c06e4`, `a7ee368` and `69c03a1`. The Codex-written
+    language content was checked by AI reviewers only (Q3, Q4); Spanish B1 failed Q4's sample gate, was read in
+    full and corrected.

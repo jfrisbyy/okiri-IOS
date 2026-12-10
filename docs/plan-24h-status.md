@@ -370,3 +370,21 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   failure, `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` (no gloss header; this time
   after 55 s, in a later selection step, not at the first tap). It is the intermittent one described above (4 failures
   in 9 runs); nothing in this landing touches the gloss lookup. The slow-drag and clip-player tests passed.
+- 10 Dec 05:20 · **`main` → `1c39211`** (fast-forward from `f7af77e`): session 5's handover `claude/p24-engine` @
+  `08f0805`, **engine phase B batches 2 and 3** (the device engine: ability rule and level belief, placement belief,
+  guess-corrected mastery, same-sitting reviews, order-free taste, exploration targets, "Too hard" to the flow
+  controller, a locked card kept under a profiling ask, "Show again later" consumed, the context tilt's learning
+  share; backend: `events` accepts official, discover and reverse).
+  - macOS build gate run 48477720018 green on `1c39211` (all three builds); backend CI green.
+  - Linux harness on the same tree: **2013 tests in 173 suites passed, 3 known issues**: the engine's two declared
+    open goldens ("A true B1 learner who declared beginner is promoted", "Feed surfacing scored against the viewer's
+    truth") and the study's "Launch goldens on the real feed model". Five of the seven earlier EngineEval known
+    issues are gone. deno test 924/0, Node shim 923/0, `deno task check` clean, 35 pg-checks, lints, fixtures,
+    registries, Kids 139/139, web 12/12.
+  - Clean merge apart from this file. The Codex integration's per-language curriculum call sites in `AppStore.swift`
+    are unchanged by it (same count of direct `ConceptTaxonomy` / `FoundationContentLoader` uses before and after).
+  - **Deploy session:** `events` changed (three sources added to its catalogue). Deploy it before an iOS build of
+    this `main` ships. No new migration.
+  - Open, from session 5's handover: G17 in the three-day suite (an A1 learner's first days), the level check
+    (owner decision D1), the A1 comfort window (feed line and owner).
+- `claude/p24-deploy` carries a deploy record for `b43f31d` (0069, 0070, 33 functions) but no HANDOVER line; not landed.

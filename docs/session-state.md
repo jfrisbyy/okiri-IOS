@@ -62,3 +62,10 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
 | F9 Engine v3 study | 5.2 high | claude/p24-engine-v3-study | done |
 | F10 X posts | 5.2 high | — | **paused by the owner** pending the API decision (docs/ideas/*) |
 | Q3 / Q4 | 5.1 med | claude/p24-codex-qa | done |
+
+## Status at 02:45 UTC, 10 Dec (check-in)
+- **main = `6c9aa4c`**: F7's native-kit captions follow-up and the guest rule (word sheet, in-feed call, Speak result). Simulator tests are green on main.
+- **F2b:** running (full suite and 60-day runs in flight).
+- **F6b deploy steward: BLOCKED.** It is waiting for the owner to approve a deploy permission prompt. stt-proxy v16 is verified; feed, source and reverse are next.
+- **F7:** merged main into the native-kit branch and is continuing.
+- **F10:** still paused by the owner.

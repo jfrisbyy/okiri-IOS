@@ -26,6 +26,9 @@ nonisolated struct KidsProfileRecord: Codable, Hashable, Identifiable, Sendable 
     var completedStepIds: [String] = []     // of `todayAdventure`
     /// Days learn-together was started (a count for the parent only; optional so older saves decode).
     var togetherStarts: [String]? = nil
+    /// Per-day counts of what was newly proven / learned / finished, for the parent summary sync (counts only;
+    /// kept `KidsTuning.minutesRetentionDays` days like minutes). Optional so older saves decode.
+    var dayCounts: [String: KidsDayCounts]? = nil
 
     var id: UUID { profile.id }
 
@@ -41,6 +44,25 @@ nonisolated struct KidsProfileRecord: Codable, Hashable, Identifiable, Sendable 
     }
 
     func secondsPlayed(on day: String) -> Int { secondsByDay[day] ?? 0 }
+
+    func counts(on day: String) -> KidsDayCounts { dayCounts?[day] ?? KidsDayCounts() }
+
+    mutating func bump(_ keyPath: WritableKeyPath<KidsDayCounts, Int>, day: String) {
+        var counts = dayCounts ?? [:]
+        counts[day, default: KidsDayCounts()][keyPath: keyPath] += 1
+        dayCounts = counts
+    }
+}
+
+/// What happened for the first time on one day (never minutes: those are `secondsByDay`).
+nonisolated struct KidsDayCounts: Codable, Hashable, Sendable {
+    var wordsProven = 0
+    var songsLearned = 0
+    var storiesFinished = 0
+
+    init() {}
+
+    var isEmpty: Bool { wordsProven == 0 && songsLearned == 0 && storiesFinished == 0 }
 }
 
 nonisolated enum KidsFamilyError: Error, Hashable, Sendable {
@@ -55,6 +77,8 @@ nonisolated struct KidsFamilyState: Codable, Hashable, Sendable {
     var records: [KidsProfileRecord] = []
     var activeProfileId: UUID?
     var pinHash: KidsPinHash?
+    /// The family account link (spec §5.9), nil until a parent signs in or pairs. Tokens are never here.
+    var link: KidsFamilyLink? = nil
 
     init() {}
 
@@ -105,7 +129,10 @@ nonisolated struct KidsFamilyState: Codable, Hashable, Sendable {
         try update(id) { r in
             r.evidence.append(contentsOf: evidence)
             for wordId in Set(evidence.map(\.wordId)) where !r.provenWordIds.contains(wordId) {
-                if KidsMastery.state(for: wordId, evidence: r.evidence) == .proven { r.provenWordIds.append(wordId) }
+                if KidsMastery.state(for: wordId, evidence: r.evidence) == .proven {
+                    r.provenWordIds.append(wordId)
+                    if let day = evidence.last(where: { $0.wordId == wordId })?.day { r.bump(\.wordsProven, day: day) }
+                }
             }
             r.evidence = KidsFamilyState.capped(r.evidence)
         }
@@ -145,6 +172,7 @@ nonisolated struct KidsFamilyState: Codable, Hashable, Sendable {
     static func applyRetention(_ r: inout KidsProfileRecord, today: String, calendar: Calendar) {
         guard let cutoff = KidsDay.adding(-(KidsTuning.minutesRetentionDays - 1), to: today, calendar: calendar) else { return }
         r.secondsByDay = r.secondsByDay.filter { $0.key >= cutoff }
+        if let counts = r.dayCounts { r.dayCounts = counts.filter { $0.key >= cutoff } }
     }
 
     // MARK: Today's adventure

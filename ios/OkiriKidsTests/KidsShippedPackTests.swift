@@ -72,6 +72,9 @@ struct KidsShippedPackTests {
                         case .colouring:
                             let game = try #require(KidsColouring.game(step: step, pack: pack, band: band))
                             #expect(game.palette.count >= KidsTuning.colouringMinPalette)
+                        case .guidedTalk:
+                            let plan = KidsGuidedTalk.plan(step: step, pack: pack, band: band, seed: seed)
+                            #expect(!plan.turns.isEmpty && plan.turns.allSatisfy { $0.options.count >= 2 })
                         case .simonSays:
                             #expect(!KidsGames.simonSaysRounds(step: step, pack: pack, band: band, seed: seed).isEmpty)
                         }

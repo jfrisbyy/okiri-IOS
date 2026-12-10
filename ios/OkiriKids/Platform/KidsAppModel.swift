@@ -6,7 +6,8 @@
 //  view-free engine (Engine/) to the device: the content pack in the bundle, the family state in
 //  Application Support (on this device only), the session clock, audio and on-device speech.
 //
-//  Nothing here talks to the network. Parent sync (the `kids` function) is a later, parent-only step.
+//  Nothing here talks to the network: the parent sync lives in `KidsFamilySyncService` (parent-only,
+//  off until a parent signs in or pairs) and reaches this store through the "Family link" methods.
 //
 
 import Foundation
@@ -40,18 +41,34 @@ final class KidsAppModel {
     @ObservationIgnored var now: () -> Date = Date.init
     @ObservationIgnored private var ticker: Timer?
     @ObservationIgnored private var tickPaused = true
+    /// The parent sync (parent area only). Created with the model; it holds nothing the family file doesn't.
+    @ObservationIgnored private(set) var sync: KidsFamilySyncService!
+    /// Where cached weekly packs live (Application Support; a temp dir in tests).
+    @ObservationIgnored let packsDirectory: URL
+    /// Set when a newer pack was installed while a child was playing; the next `choose` reloads.
+    @ObservationIgnored private var packReloadPending = false
 
-    init(store: KidsStateStore = KidsAppModel.defaultStore()) {
+    init(store: KidsStateStore = KidsAppModel.defaultStore(), packsDirectory: URL = KidsAppModel.defaultPacksDirectory()) {
         self.store = store
+        self.packsDirectory = packsDirectory
         family = (try? store.load()) ?? .empty
         family.applyRetention(today: now(), calendar: calendar)
         persist()
+        sync = KidsFamilySyncService(model: self)
     }
 
     static func defaultStore() -> KidsStateStore {
+        JSONFileKidsStateStore(url: supportDirectory().appendingPathComponent("family.json"))
+    }
+
+    static func defaultPacksDirectory() -> URL {
+        supportDirectory().appendingPathComponent("packs", isDirectory: true)
+    }
+
+    private static func supportDirectory() -> URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        return JSONFileKidsStateStore(url: base.appendingPathComponent("OkiriKids/family.json"))
+        return base.appendingPathComponent("OkiriKids", isDirectory: true)
     }
 
     // MARK: Derived
@@ -75,8 +92,15 @@ final class KidsAppModel {
 
     // MARK: Content
 
+    /// The pack for a language: this week's cached pack while its lease runs, else the bundled one.
     func loadPack(language: String) {
-        guard pack?.language != language else { return }
+        guard pack?.language != language || packReloadPending else { return }
+        packReloadPending = false
+        if let cached = cachedPack(language) {
+            pack = cached
+            loadProblem = nil
+            return
+        }
         guard let url = Bundle.main.url(forResource: "KidsContent-\(language)", withExtension: "json") else {
             loadProblem = "No content for \(language) in this build."
             return
@@ -89,12 +113,21 @@ final class KidsAppModel {
         }
     }
 
+    /// The cached weekly pack when one is on the device, still leased and still valid; nil otherwise.
+    func cachedPack(_ language: String) -> KidsContentPack? {
+        guard let entry = family.link?.packs[language], KidsPackSync.isUsable(entry, now: now()) else { return nil }
+        let url = packsDirectory.appendingPathComponent(entry.fileName)
+        guard let loaded = try? KidsContentLoader.load(contentsOf: url), loaded.language == language else { return nil }
+        return loaded
+    }
+
     // MARK: Children (the profile picker never asks the child anything)
 
     func choose(_ profileId: UUID) {
         guard let record = family.record(for: profileId) else { return }
         activeProfileId = profileId
         family.activeProfileId = profileId
+        if packReloadPending { pack = nil }
         loadPack(language: record.profile.language)
         startSession()
     }
@@ -136,10 +169,12 @@ final class KidsAppModel {
             if step.kind == .singAlong, let rhymeId = step.rhymeId,
                let sticker = KidsRewards.learnSong(&r.rewards, rhymeId: rhymeId, day: day) {
                 self.newSticker = sticker
+                r.bump(\.songsLearned, day: day)
             }
             if step.kind == .story, let rhymeId = step.rhymeId,
                let sticker = KidsRewards.finishStory(&r.rewards, rhymeId: rhymeId, day: day) {
                 self.newSticker = sticker
+                r.bump(\.storiesFinished, day: day)
             }
         }
         s.completeCurrentStep(at: now(), calendar: calendar)
@@ -242,18 +277,76 @@ final class KidsAppModel {
         persist()
     }
 
-    /// Deletes one child's profile and every bit of their progress on this device.
+    /// Deletes one child's profile and every bit of their progress on this device (and, once a parent
+    /// is signed in, on the family account at the next sync).
     func deleteChild(_ id: UUID) {
         if id == activeProfileId { leaveToPicker() }
         family.removeProfile(id: id)
+        if family.link != nil {
+            updateLink { $0.pendingProfileDeletions.append(id.uuidString) }
+            sync.syncIfDue(force: true)
+        }
         persist()
     }
 
-    /// Deletes everything Okiri Kids keeps on this device.
+    /// Deletes everything Okiri Kids keeps on this device: the family file, cached packs and the
+    /// keychain items. The family account on the server is deleted separately (`sync.deleteFamilyEverywhere`).
     func deleteAllData() {
         leaveToPicker()
         family = .empty
+        dropCachedPacks()
+        sync.forgetCredentials()
         persist()
+    }
+
+    // MARK: Family link (parent sync; every call below comes from KidsFamilySyncService or the parent area)
+
+    var link: KidsFamilyLink { family.link ?? KidsFamilyLink() }
+
+    func updateLink(_ body: (inout KidsFamilyLink) -> Void) {
+        var l = family.link ?? KidsFamilyLink()
+        body(&l)
+        family.link = l
+        persist()
+    }
+
+    /// Children the parent made elsewhere, added here with their band's default controls.
+    func adopt(_ profiles: [KidProfile]) {
+        guard !profiles.isEmpty else { return }
+        for p in profiles { try? family.addProfile(p) }
+        persist()
+    }
+
+    /// The server's controls for a child (a parent changed them elsewhere) become this device's.
+    func applyServerControls(_ controls: KidsServerControls, for id: UUID) {
+        guard let current = family.record(for: id)?.controls else { return }
+        setControls(KidsControlsSync.apply(controls.settings, to: current), for: id)
+        updateLink { $0.setAppliedVersion(controls.version, for: id) }
+    }
+
+    /// Stores this week's pack after the real loader accepted it. A pack a child is playing right now
+    /// is swapped in when they next come back to the picker.
+    func installPack(_ data: Data, language: String, entry: KidsPackCacheEntry) {
+        guard let loaded = try? KidsContentLoader.load(data), loaded.language == language,
+              loaded.packVersion == entry.revision else { return }
+        do {
+            try FileManager.default.createDirectory(at: packsDirectory, withIntermediateDirectories: true)
+            try data.write(to: packsDirectory.appendingPathComponent(entry.fileName), options: .atomic)
+        } catch {
+            return
+        }
+        updateLink { $0.packs[language] = entry }
+        if activeProfileId == nil, pack?.language == language {
+            pack = loaded
+        } else if pack?.language == language {
+            packReloadPending = true
+        }
+    }
+
+    func dropCachedPacks() {
+        try? FileManager.default.removeItem(at: packsDirectory)
+        if family.link != nil { updateLink { $0.packs = [:] } }
+        if pack != nil { packReloadPending = true }
     }
 
     // MARK: Learn together (parent area only; nothing is recorded about the grown-up)
@@ -290,7 +383,8 @@ final class KidsAppModel {
 
     func summary(for id: UUID) -> ParentSummary? {
         guard let record = family.record(for: id) else { return nil }
-        let p = (pack?.language == record.profile.language) ? pack : Self.bundledPack(record.profile.language)
+        let p = (pack?.language == record.profile.language) ? pack
+            : cachedPack(record.profile.language) ?? Self.bundledPack(record.profile.language)
         return ParentSummary.make(record: record, pack: p, today: now(), calendar: calendar)
     }
 

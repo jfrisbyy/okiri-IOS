@@ -66,6 +66,8 @@ private struct ParentFlowView: View {
             if let phase = model.session?.phase, case .playing = phase {
                 model.resumeClock()
             }
+            // Settings a parent just changed reach the family account straight away (only once linked).
+            model.sync.syncIfDue(force: true)
         }
     }
 }

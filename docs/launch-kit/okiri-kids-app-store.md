@@ -8,10 +8,10 @@
 fact; confirm it. **[I]** = from our earlier research docs (`docs/okiri-kids-spec.md` §1.2 tags its Apple quotes
 [V]); re-check Apple's current pages before submitting. Not legal advice.
 
-**Two states of the app.** v1 as built today has **no network code at all**: everything stays on the device
-(`docs/plan-24h-status.md`, HANDOVER). A parallel package adds the optional parent account (Sign in with Apple in
-the grown-ups area, device pairing with a short code, daily-count sync and weekly content packs from Okiri's own
-backend). The privacy label below has an answer for each state. **Submit the one that matches the build you
+**Two states of the app.** Without a parent account (the default) the app sends nothing anywhere: everything stays
+on the device. The optional parent account (built 10 Dec, `docs/plan-24h-status.md`: sign-in with a one-time
+email code in the grown-ups area, device pairing with a short code, daily-count sync and weekly content packs from
+Okiri's own backend) is the second state. The privacy label below has an answer for each state. **Submit the one that matches the build you
 upload.** The privacy policy at https://okiri.app/kids/privacy already describes both ("if you don't connect an
 account" / "if you choose to connect an account").
 
@@ -78,7 +78,7 @@ Privacy policy: https://okiri.app/kids/privacy
 ```
 
 About 1,750 characters. Before upload, re-read it against the build: if the parent account ships, add one line
-under FOR GROWN-UPS: "• sign in with Apple, if you choose, to use the same profiles on all your family's devices."
+under FOR GROWN-UPS: "• sign in with your email, if you choose, to use the same profiles on all your family's devices."
 
 **Owner choices that change this text [A]:** the fox's name (K2: the app says "the fox" until you pick one), any
 price or subscription wording (the parent area shows "Coming soon" [code `ParentAreaView.swift`]; add Apple's
@@ -140,7 +140,7 @@ personalisation for marketing, no advertising, no developer advertising).
 
 | Category → type | Why | Source of truth |
 |---|---|---|
-| Contact Info → **Email Address** | The parent's Sign in with Apple email (can be a relay address) | Supabase Auth (the parallel package) |
+| Contact Info → **Email Address** | The parent's email address (one-time code sign-in) | Supabase Auth (`KidsBackendClient`) |
 | Contact Info → **Name** | The child's nickname. Apple's "Name" is "first or last name"; a nickname is often a first name, so tick it to be safe [A, lawyer to confirm] | `kids.child_profiles.nickname` [code 0044] |
 | Identifiers → **User ID** | The parent's account ID and each child's random profile ID | `kids.families.user_id`, `kids.child_profiles.id` [code 0044] |
 | Identifiers → **Device ID** | The random token a paired device gets (stored hashed on the server) [A: it is not a hardware ID, but it is a per-device ID, so tick it] | `kids.devices.token_hash` [code 0044] |
@@ -202,7 +202,7 @@ every Kids harness run (`bash ios/tools/kidsbuild/run.sh`) and in the Kids build
 | No camera, location, contacts, photos, tracking prompt | Lint rejects those Info.plist keys; the target has only the microphone and speech-recognition usage strings | lint `FORBIDDEN_PLIST_KEYS`; `project.pbxproj` (OkiriKids build settings) |
 | Privacy manifest | No tracking, no tracking domains; collected types per §3 | `Resources/PrivacyInfo.xcprivacy` |
 | 5.1.1(v): account deletion in the app | **Required once the parent account ships**: the parent area must offer deleting the account's Kids data from the server (the backend has `delete_family`). Today there is no account, and "Delete all Okiri Kids data on this device" exists | `ParentAreaView.swift`; `handler.ts` (`delete_family`) |
-| 4.8: Sign in with Apple | The parent account uses Sign in with Apple only, so 4.8's "equivalent option" rule is met [A: confirm no other sign-in is added] | parallel package |
+| 4.8: Sign in with Apple | The parent account signs in with a first-party one-time email code (no third-party or social login), so 4.8 does not apply [A: confirm with Apple's current text]. Adding Sign in with Apple later needs the entitlement on the Kids target and the capability on the App ID | `KidsBackendClient`, `FamilyAccountViews` |
 | 2.3.8: "Kids" in the name | Needs the Kids Category (§2) | — |
 
 ## 6. Review notes (App Review Information → Notes)
@@ -212,7 +212,7 @@ Paste this, after filling the brackets. About 2,500 characters with the brackete
 ```
 Okiri Kids is a French vocabulary app for children aged about 4 to 12, submitted to the Kids Category.
 
-NO ACCOUNT NEEDED. The app works fully without signing in. There is no child account and no demo account is needed. [If the parent account is in this build: A parent can optionally Sign in with Apple in the grown-ups area to sync profiles between the family's devices; every feature works without it.]
+NO ACCOUNT NEEDED. The app works fully without signing in. There is no child account and no demo account is needed. A parent can optionally sign in with their email (a one-time code) in the grown-ups area to sync profiles between the family's devices; every feature works without it.
 
 REACHING THE GROWN-UPS AREA (parental gate)
 1. On first launch the fox says "Hi! Ask a grown-up to set me up." Tap "For grown-ups".
@@ -225,7 +225,7 @@ DEMO
 2. Tap the child's picture to start Today's adventure (6–10 short games). At the end the fox goes to sleep. To play again the same day: grown-ups area → the child → "Allow extra play" → "Give … more minutes now".
 3. Speaking games are off by default. To try them: grown-ups area → the child → "Speaking games". This is the only place the app asks for microphone and speech recognition permission. Recognition runs on the device only (requiresOnDeviceRecognition); nothing is recorded or sent. If the device has no on-device French recogniser, the games use taps.
 4. Grown-ups area → "Your family's data" explains the privacy model; "Delete all Okiri Kids data on this device" removes everything.
-[If the parent account is in this build: 5. Grown-ups area → [account row label] → Sign in with Apple → [pairing label] shows a code to enter on a second device. Deleting from the grown-ups area also deletes the family's data on our server.]
+5. Grown-ups area → "Family account" → "Sign in with your email" (a code is emailed; this device is linked) → "Pair another device" shows a code to enter on a second device. "Delete the family account" also deletes the family's data on our server.
 
 KIDS CATEGORY
 No ads, no third-party analytics or SDKs, no web views, no chat, no user content, no purchases. Links (privacy policy, help) open okiri.app and exist only in the grown-ups area. Voices are bundled audio or the device's own text-to-speech. [If the parent account is in this build: The only server is our own backend; it receives a nickname, avatar, age group, language and daily counts, nothing else.]
@@ -283,9 +283,8 @@ the parent-account package.
 7. **Parent-account package:** before it ships, (a) show the notice and record acceptance before the first sync,
    (b) update the "Your family's data" screen, which says "Nothing… there's no account to make" today
    [code `ParentPrivacyView`], (c) make "Delete all" also call `delete_family` when signed in, (d) update the
-   privacy manifest and the label (§3.2), (e) confirm the Sign in with Apple request asks for email only, not the
-   full name (the policy says Apple gives us an identifier and an email). If it asks for the name, add it to the
-   policy, manifest and label.
+   privacy manifest and the label (§3.2), (e) the sign-in is a one-time email code (email and account id only; the policy says so). If Sign in with Apple
+   is added later, add what it provides to the policy, manifest and label.
 8. **Fox name and art (K2)**, the app icon, and the age band (§2.2).
 9. **Subscription:** if Okiri Kids gets one, it lives in the grown-ups area only, with Apple's subscription terms
    in the description, and the label gains Purchases.

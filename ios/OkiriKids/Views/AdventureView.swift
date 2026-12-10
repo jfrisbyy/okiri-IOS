@@ -132,6 +132,7 @@ struct StepHost: View {
         case .story: return .bird
         case .colouring: return .idea
         case .simonSays: return .wave
+        case .guidedTalk: return .wink
         }
     }
 
@@ -188,6 +189,7 @@ struct StepHost: View {
         case .story: StoryView(model: model, step: step)
         case .colouring: ColouringView(model: model, step: step)
         case .simonSays: SimonSaysView(model: model, step: step)
+        case .guidedTalk: GuidedTalkView(model: model, step: step)
         }
     }
 }

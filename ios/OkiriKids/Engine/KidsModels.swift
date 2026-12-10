@@ -169,7 +169,7 @@ nonisolated enum KidsAvatars {
 
 // MARK: - Activities
 
-/// The mini games and players (spec §5.5). v1 ships the first eight; colouring and Simon says follow.
+/// The mini games and players (spec §5.5) and guided talk (spec §3.1).
 nonisolated enum KidsActivityKind: String, Codable, CaseIterable, Sendable {
     case listenAndTap       // hear a word, tap its picture (2–4)
     case memoryMatch        // flip pairs: picture ↔ word / sound
@@ -181,11 +181,12 @@ nonisolated enum KidsActivityKind: String, Codable, CaseIterable, Sendable {
     case story              // a short tale read aloud with highlighted lines
     case colouring          // colour a page; each part and colour is named aloud (4–9, practice)
     case simonSays          // the fox says an action; the child does it and taps "Done!" (4–9, practice)
+    case guidedTalk         // the fox asks, the child answers with a picture (or says the word); a fixed script (spec §3.1)
 
     /// Practice-only games never count as proof (spec §5.5).
     var isProof: Bool {
         switch self {
-        case .listenAndTap, .memoryMatch, .teachTheFox, .sentenceBlocks, .listenAndRepeat: return true
+        case .listenAndTap, .memoryMatch, .teachTheFox, .sentenceBlocks, .listenAndRepeat, .guidedTalk: return true
         case .singAlong, .homeHunt, .story, .colouring, .simonSays: return false
         }
     }

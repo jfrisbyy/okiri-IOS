@@ -9,7 +9,8 @@
 //
 //  How a path is built:
 //  - Content is filtered to the child's band (`minBand <= band`).
-//  - Parent controls apply: microphone off → no listen-and-repeat (KidsTuning.micOffReplacement).
+//  - Parent controls apply: microphone off → no listen-and-repeat (KidsTuning.micOffReplacement); guided talk
+//    off → its slot is memory match again (KidsTuning.guidedTalkReplacement).
 //  - Words: KidsMastery due order (practising, seen, then new capped by band), filled from the rest
 //    of the fitting words when short. No taste ranking anywhere.
 //  - One rhyme: a sing-along step whenever the pack has a song/rhyme fitting the band.
@@ -108,6 +109,7 @@ nonisolated enum AdventureComposer {
         // 1. The recipe, with parent controls applied.
         var kinds = KidsTuning.recipe(band).map { kind -> KidsActivityKind in
             if kind == KidsTuning.practiceSlot { return todaysPractice }
+            if kind == .guidedTalk && !controls.guidedTalkAllowed { return KidsTuning.guidedTalkReplacement }
             return (kind == .listenAndRepeat && !controls.microphoneAllowed) ? KidsTuning.micOffReplacement(band) : kind
         }
         // 2. Fill each slot, falling back where the pack has nothing for it.
@@ -153,6 +155,8 @@ nonisolated enum AdventureComposer {
             case .simonSays:
                 step.commandIds = simon.commandIds.isEmpty ? nil : simon.commandIds
                 step.wordIds = simon.wordIds
+            case .guidedTalk:
+                step.wordIds = take(words, count: KidsTuning.guidedTalkTurns(band), cursor: &wordCursor)
             }
             steps.append(step)
         }
@@ -190,6 +194,7 @@ nonisolated enum AdventureComposer {
         case .homeHunt: return colourWord != nil
         case .colouring: return hasPage
         case .simonSays: return hasSimon
+        case .guidedTalk: return controls.guidedTalkAllowed && words.count >= 2
         }
     }
 

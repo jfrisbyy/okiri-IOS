@@ -81,3 +81,26 @@ It is real, casual, native text from real people, and both sides benefit (the ta
   - Show posts per X's display rules, with an official embed or author and link back.
 - **Same requirements as Bluesky:** 18+ only, never Kids, screening, moderation and a report button.
 - **Timing:** owner decision (10 Dec): **launch with it**, via the official X API, behind a remote switch. Brief: docs/briefs/x-posts.md.
+
+## Official X API vs twitterapi.io: comparison (10 Dec 2026)
+
+| | Official X API (pay-per-use) | twitterapi.io |
+|---|---|---|
+| Posts and search | Recent (7 days) and full archive; `lang:` operator; `min_likes:`, `has:media` | Advanced search, bulk search; language filter not confirmed |
+| Profiles | Yes | Yes, plus "about" data (country, username history) |
+| Replies / comments | Yes, via `conversation_id:` search (billed per post) | Yes, replies endpoint sortable by likes |
+| Quotes, reposters, timelines, lists, communities | Yes | Yes |
+| Trends by location (WOEID) | Yes, $0.010 per request | Yes, about $0.00015 per request |
+| Playable video URLs | Not confirmed from the docs read (preview image, duration and views are); check the `variants` media field | Not confirmed |
+| Price per 1,000 posts | **$5.00** ($0.005 per post) | **$0.15** |
+| Price per 1,000 profiles | $10.00 | $0.18 |
+| Limits | 3 M post reads per month; search 450 requests per 15 min × 100 results | 20 requests per second after the first top-up; no monthly cap found |
+| Deduplication | The same post on the same UTC day is billed once | — |
+| Source of data | X itself; permission under X's Developer Agreement | Undisclosed; not affiliated with X; the customer is responsible for X's terms |
+| App Store 5.2.2 (permitted to display) | Yes, within X's terms | No permission from X |
+
+- **Example volumes:**
+  - 100 posts per language per day × 44 languages is about 132 k posts per month: about **$660** official vs about **$20** twitterapi.io.
+  - 500 per language per day is about 660 k per month: about **$3,300** vs about **$99**.
+  - Deletion rechecks and replies add reads on top.
+- **Not yet read:** X's Developer Agreement and display requirements; the fetch was refused, so someone must read them in a browser.

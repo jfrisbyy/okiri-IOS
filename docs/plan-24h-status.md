@@ -267,3 +267,7 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
       More than a rare flake. Cause not found; not investigated beyond the logs.
     - `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause`: Play/Pause label timing; 2 of 5 runs.
   - No new handover lines on any branch at 00:00 UTC. `main` had not moved.
+- 10 Dec 00:21 · **`main` → `b43f31d`** (fast-forward from `155b039`): the second Talk replay test-host fix
+  (`143ce94`) and this file. macOS build gate run 48437314640 green on `b43f31d` (all three builds). No harness file
+  changed (the fix is a DEBUG-only view; its store behaviour was checked in the harness). Simulator run 48438869030
+  on `main` is queued; result to follow.

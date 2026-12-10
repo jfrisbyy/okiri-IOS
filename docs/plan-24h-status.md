@@ -404,3 +404,23 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   2 and 3 (`events`: official, discover and reverse sources) are on `main` and not deployed. The earlier record of
   the R6 deploy from `14d5604` is still only on `claude/p24-backend` (with the bounced typed-search commit).
 - 10 Dec 07:45 · Poll: no new HANDOVER lines since 05:20; `main` not moved by anyone else.
+
+- 10 Dec · **HQ v1.1 built out on `claude/p24-hq`** (F12). `origin/main` merged in (conflicts: config.ts, web/test.mjs,
+  this file — both sides kept); migration **0081** re-checked unique across main and every `claude/p24-*`/`codex/*` branch.
+  The three owner priorities:
+  1. **Store mode** was already in HQ v1 (Controls card, typed STORE word, audited `hq_set_config`) — unchanged, smoke-covered.
+  2. **Provider health**: `hq_providers()` (at-a-glance: OpenRouter spend, Supadata credits, YouTube units, ElevenLabs
+     characters, X "no server-side signal"), `hq_provider_watch()` raising/resolving `provider:openrouter:402` (critical),
+     `provider:supadata:429` and the 90 %/100 % quota alerts, called first by every `hq-alerts` cron run;
+     `supadata.ts` now reports a provider event on every 429. Providers tab gained the five glance cards.
+  3. **Pipeline**: `hq_pipeline()` (per language: ready vs waiting-on-captions, last news/discover/reverse run,
+     48 h failures with redacted stats) and the Content tab's pipeline table.
+  Also: registry disposition for `hq_notifications.subject_id`; `run_hq_v11_check.sh` collapses to "with" mode now
+  that 0037 is on main; a smoke-harness 403 step now allows its deliberate HTTP error.
+  Checks on this tree: deno task check clean, **deno test 980/0**, Node shim 979/0, functions smoke OK,
+  web tests 14/14, HQ page smoke 17/17, **pg-check 437 assertions** (0081 applied twice on the full chain, Postgres 16,
+  local — no Docker in this container). NOT run here: the Swift/iOS Linux harness and Xcode builds (no Docker/macOS);
+  the earlier iOS rollout-read commits on this branch remain Linux-harness-unverified — session 1 please run the
+  harness on the integrated tree before landing.
+
+HANDOVER claude/p24-hq @ f99b4f16: HQ v1.1 (rollouts/providers/approvals/alerts/languages + provider watch, at-a-glance cards, pipeline panel), deno+web+pg checks run

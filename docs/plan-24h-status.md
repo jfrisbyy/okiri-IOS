@@ -522,7 +522,7 @@ Migration numbers: 0071 and 0072 were free on `main` and on every `claude/p24-*`
     `item` map. `_shared/feed_decision.ts` checks what the grammar cannot: 0 < propensity ≤ 1; the chosen card's
     probability plus the alternatives' ≤ 1; at most five alternatives, on sampled slots only; each map's keys from a
     fixed list (no title, text, word or lemma id has a key); a content, explore or follow slot must carry `item`,
-    `value`, `terms` and `pred`. A full decision is about 1.4 kB against the 4 kB property limit.
+    `value`, `terms` and `pred`. A full decision is about 1.5 kB against the 4 kB property limit.
   - **Serve log.** `feed` writes one `feed_serve_log` row per v2 response in the background: hints as sent (counts,
     and topic nodes with affinities), planned and filled slots per source, the items in served order with source,
     score and propensity, config and prior versions, the arm. About 3 kB stored per 150-item page. It holds no
@@ -557,7 +557,7 @@ Migration numbers: 0071 and 0072 were free on `main` and on every `claude/p24-*`
     fields and no sampled slot's probabilities sum above 1. Replay (§6.5): from the logged fields alone, an
     inverse-propensity estimate lands within three standard errors of another policy's true completion rate, where
     the naive logged rate is off by more than three. The serve log gives back the served page in order.
-    `run_feed_log_check.sh` (new, 61 assertions, run with and without 0072): the join with outcomes, pseudonyms,
+    `run_feed_log_check.sh` (new, 123 assertions over two runs, with and without 0072): the join with outcomes, pseudonyms,
     the allow-list, a Kids build's event skipped, account deletion through the unchanged `delete_user_data`, the
     lag, the 24-month purge.
   - **A finding for whoever builds the device half (E2, F2).** With a slot policy sharp enough that the best card

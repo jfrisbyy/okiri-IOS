@@ -337,3 +337,6 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
     difference from F3's tree is the `GuestSignInCard` in the reader's gloss sheet (`ContentScreens.swift`), which
     the gate compiled on `c27fe2b`.
   - In `WatchPlayerView` the word card uses F3's own guest note; session 1's interim wrapper is removed there.
+- 10 Dec 02:24 · **Simulator tests on `main` at `6c9aa4c`** (run 48451977917): **both groups green** (speech and
+  home-and-playback). First fully green simulator run on `main` since the hub landed. The slow-drag and clip-player
+  tests passed in this run; both have failed intermittently before (see above), so one green run does not close them.

@@ -28,5 +28,10 @@ export function hqAlertsDeps(): HqAlertsDeps {
       const { error } = await client().rpc("hq_push_gone", { p_endpoint: endpoint });
       if (error) throw new Error(`hq_push_gone failed: ${error.message}`);
     },
+    async providerWatch(): Promise<unknown> {
+      const { data, error } = await client().rpc("hq_provider_watch", {});
+      if (error) throw new Error(`hq_provider_watch failed: ${error.message}`);
+      return data;
+    },
   };
 }

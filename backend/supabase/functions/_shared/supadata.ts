@@ -21,6 +21,7 @@
 // 403 = restricted, 202 = async job (not expected in native mode; retried later).
 
 import { CONFIG } from "./config.ts";
+import { reportProviderEvent } from "./reliability.ts";
 import type { TranscriptSegment } from "./types.ts";
 
 export type TranscriptOutcome =
@@ -100,7 +101,12 @@ async function request(client: SupadataClient, videoId: string, lang: string): P
     if (res.status === 404) return { ok: false, outcome: { kind: "gone", credits: 1 } };
     if (res.status === 403) return { ok: false, outcome: { kind: "restricted", credits: 1 } };
     if (res.status === 202) return { ok: false, outcome: { kind: "transient", reason: "async_job", credits: 0 } };
-    if (res.status === 429) return { ok: false, outcome: { kind: "transient", reason: "rate_limited", credits: 0 } };
+    if (res.status === 429) {
+      // Make the rate limit visible: provider_events feeds hq_provider_watch(), which raises the owner's
+      // 'provider:supadata:429' alert (a day of silent rate-limiting is what HQ v1.1 exists to end).
+      reportProviderEvent({ provider: "supadata", slot: "primary", status: 429, outcome: "failed" });
+      return { ok: false, outcome: { kind: "transient", reason: "rate_limited", credits: 0 } };
+    }
     if (res.status >= 500) return { ok: false, outcome: { kind: "transient", reason: `http_${res.status}`, credits: 0 } };
     if (!res.ok) return { ok: false, outcome: { kind: "fatal", reason: `http_${res.status}`, credits: 0 } };
     return { ok: true, reply: (await res.json()) as ProviderReply };

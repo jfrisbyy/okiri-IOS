@@ -106,6 +106,7 @@ Deno.test("hq alerts: nothing in the outbox → idle, nothing sent or marked", a
   assertEquals(await res.json(), {
     email: { status: "idle", alerts: 0, approvals: 0 },
     push: { status: "idle", sent: 0, gone: 0, failed: 0 },
+    watch: "absent",
   });
   assertEquals(w.outboxCalls, ["email", "push"]);
   assertEquals(w.fetches.length, 0);
@@ -392,4 +393,35 @@ Deno.test("hq alerts: base64url round-trips and refuses other alphabets", () => 
     threw = true;
   }
   assert(threw);
+});
+
+// ---------------------------------------------------------------------------
+// The provider watch (hq_provider_watch before the outbox)
+
+Deno.test("hq alerts: providerWatch runs before the outbox is read; its failure never stops the run", async () => {
+  const order: string[] = [];
+  const w = world({});
+  w.deps.providerWatch = () => {
+    order.push("watch");
+    return Promise.resolve({ installed: true });
+  };
+  const origOutbox = w.deps.outbox.bind(w.deps);
+  w.deps.outbox = (c) => {
+    order.push(`outbox:${c}`);
+    return origOutbox(c);
+  };
+  let body = await (await handleHqAlerts(cronReq(), w.deps)).json();
+  assertEquals(body.watch, "ok");
+  assertEquals(order[0], "watch");
+
+  const failing = world({});
+  failing.deps.providerWatch = () => Promise.reject(new Error("rpc missing"));
+  body = await (await handleHqAlerts(cronReq(), failing.deps)).json();
+  assertEquals(body.watch, "failed");
+  assertEquals(failing.logs.some((l) => l.includes("hq_provider_watch failed")), true);
+  assertEquals(failing.outboxCalls.length, 2, "both channels still read");
+
+  const absent = world({});
+  body = await (await handleHqAlerts(cronReq(), absent.deps)).json();
+  assertEquals(body.watch, "absent");
 });

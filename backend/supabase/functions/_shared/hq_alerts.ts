@@ -64,6 +64,10 @@ export interface HqAlertsDeps {
   mark(channel: Channel, items: MarkItem[], ok: boolean, error: string | null): Promise<void>;
   /** hq_push_gone(p_endpoint). Throws on failure. */
   pushGone(endpoint: string): Promise<void>;
+  /** hq_provider_watch() — raises/resolves the provider alerts (OpenRouter 402, Supadata 429, quota caps) before
+   * the outbox is read, so a new incident is in this very run's email and push. Optional: absent or failing, the
+   * run goes on with whatever ops_alerts already holds. */
+  providerWatch?(): Promise<unknown>;
   fetch(input: string, init?: RequestInit): Promise<Response>;
   now(): Date;
   /** Diagnostics (already redacted). Default console.error. */
@@ -426,7 +430,17 @@ export async function handleHqAlerts(req: Request, deps: HqAlertsDeps, cfg: HqAl
   if (!isCron(req, deps.env, cfg)) return reply({ error: "unauthorized" }, 401);
   if (req.method !== "POST") return reply({ error: "method not allowed" }, 405);
   const log = deps.log ?? ((l: string) => console.error(l));
+  let watch: "ok" | "absent" | "failed" = "absent";
+  if (deps.providerWatch) {
+    try {
+      await deps.providerWatch();
+      watch = "ok";
+    } catch (e) {
+      watch = "failed";
+      log(`hq-alerts: hq_provider_watch failed: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
   const email = await sendEmail(deps, cfg, log);
   const push = await sendPush(deps, cfg, log);
-  return reply({ email, push });
+  return reply({ email, push, watch });
 }

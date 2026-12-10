@@ -267,3 +267,12 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
       More than a rare flake. Cause not found; not investigated beyond the logs.
     - `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause`: Play/Pause label timing; 2 of 5 runs.
   - No new handover lines on any branch at 00:00 UTC. `main` had not moved.
+- 10 Dec ~03:45 UTC · **Backend deploy from `main` @ `b43f31d` (deploy steward F6b, row on `claude/p24-deploy`).**
+  Migrations `0069_official_blocks` and `0070_news_seen_any_level` applied (both additive; 0044/0080/0048–0068/
+  0036/0024 stay owner-held). All 33 deployable in-scope functions redeployed at `b43f31d` and — new this run —
+  every one read back and byte-verified against its bundle (`feed`/`source` from fully-minified rebuilds to fit
+  the deploy channel; `lessons`/`lesson_starter`/`pack_pregen` still owner-CLI, ~1.8 MB each). Health smoke 200:
+  8 checks, 6 pass, only the two known warnings (ElevenLabs quota, old crashed run rows); OpenRouter key check
+  passes again. **Guest video search checked live and healthy** (pool items return; live search works with an
+  install id; `sign_in_required` only without one) — the 00:15 simulator failure was not a deploy fault.
+  Full record: docs/deploy-2026-12-08.md, "P24 deploy from main b43f31d".

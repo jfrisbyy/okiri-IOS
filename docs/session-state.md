@@ -135,3 +135,13 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
 ## Status at 16:45 UTC, 10 Dec (check-in)
 - No change. main = `43f3140`. F1 is closed; the Kids (`6880322`) and HQ (`f99b4f1`) handovers are still waiting. F6b re-verified its late duplicate redeploys (record only).
 - Waiting on the owner: whether to restart an integrator, plus the earlier list. No message sent (nothing new).
+
+## Status at 23:05 UTC, 10 Dec (owner: "pick things back up")
+- **Live data:**
+  - French: 3,871 ready, 847 waiting (the caption backlog cleared);
+  - news: latest 22:17;
+  - Discover: latest 18:38;
+  - other languages: 0 videos;
+  - reverse AI subtitles: 0.
+- **Started F1b integrator** (5.2 high, claude/p24-integrate) to land HQ v1.1 (f99b4f1) and Kids (6880322) with full checks. Kids stays undeployed (data-location decision).
+- **Proposed to the owner:** a content-pipeline session for multi-language ingest (the cron is French-only) and for the 0 reverse subtitles.

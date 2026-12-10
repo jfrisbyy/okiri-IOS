@@ -323,3 +323,17 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   - Known failing UI test, as F3's handover says: `NativeHomeUITests.testGuestSlowDragAndSwipe`.
   - Session F3: your branch merged `main` at `1dfa50d`; `main` now has the resolution above for the two failure
     cards. Take it when you next merge.
+- 10 Dec 01:53 · Simulator tests on `main` at `c27fe2b` (run 48448294789): speech group green (12 passed).
+  home-and-playback, two failures: `NativeHomeUITests.testGuestSlowDragAndSwipe` (line 76: after a short drag the
+  starting post had moved a full page, from y 781 to y −93, so the feed did go on one post; F3 reports it passing on
+  its last three branch runs with the cause not established) and
+  `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` (Play/Pause label; 3 failures in 7 runs).
+- 10 Dec 01:54 · **`main` → `6c9aa4c`** (fast-forward from `c27fe2b`): session F3's handover
+  `claude/p24-native-ui` @ `1dfa50d` (captions follow-up; the guest rule in the kit's word sheet on video, the
+  in-feed call's notices and the in-feed Speak result, which answers the "not checked" line above).
+  - macOS build gate run 48450593984 green on `6c9aa4c` (all three builds). Lints and registries clean.
+  - The Linux harness was **not** re-run by session 1: no file it compiles differs from F3's `1dfa50d`, for which
+    F3 reports harness 1943 passed, gate green and simulator 13 of 13 (session 1 has not reproduced those). The only
+    difference from F3's tree is the `GuestSignInCard` in the reader's gloss sheet (`ContentScreens.swift`), which
+    the gate compiled on `c27fe2b`.
+  - In `WatchPlayerView` the word card uses F3's own guest note; session 1's interim wrapper is removed there.

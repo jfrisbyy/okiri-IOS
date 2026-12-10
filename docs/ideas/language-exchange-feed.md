@@ -71,3 +71,13 @@ It is real, casual, native text from real people, and both sides benefit (the ta
 - **Revised conclusion:**
   - Bluesky is a useful secondary card source for a few languages (fr, de, ja and some others), not a foundation for the 44-language exchange.
   - Investigate instead: **comments on the YouTube clips we already show.** They are real casual native text in every language, tied to the clip; but they are constrained by the YouTube API quota and terms (already our tightest limit) and need a terms check.
+
+## X / Twitter via twitterapi.io? (10 Dec 2026)
+- twitterapi.io is an unofficial third-party service, not affiliated with X. Its own terms put responsibility for complying with X's terms on the customer. X's terms prohibit scraping without consent.
+- **App Store risk:** App Review Guideline 5.2.2 requires that an app displaying content from a third-party service is specifically permitted to do so under that service's terms. An unofficial scraper does not give that permission, so this risks rejection or removal of the main app.
+- **Use instead:** the official X API, which has been pay-per-use since early 2026: prepaid credits, no subscription and no minimum. It was $200/month as the entry plan before.
+  - Rates are per post read; confirm them in the Developer Console before estimating cost.
+  - Fetch and cache server-side: a few hundred to a few thousand posts per day across languages.
+  - Show posts per X's display rules, with an official embed or author and link back.
+- **Same requirements as Bluesky:** 18+ only, never Kids, screening, moderation and a report button.
+- **Timing:** post-launch. Do not add this before the ~18 Dec submission.

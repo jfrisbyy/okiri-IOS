@@ -131,3 +131,7 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
   - F11 Kids at `6880322`: parent sign-in, pairing, family sync, weekly packs, kids judge, guided talk. Build gate green. It needs 0044/0045 plus the `kids` deploy, which wait for the owner's data-location decision.
   - F12 HQ v1.1 at `f99b4f1`: provider watch alerts, the pipeline table, migration 0081. The iOS harness has not been run.
 - **Owner decision needed:** restart an integrator to land F11 and F12, or hold.
+
+## Status at 16:45 UTC, 10 Dec (check-in)
+- No change. main = `43f3140`. F1 is closed; the Kids (`6880322`) and HQ (`f99b4f1`) handovers are still waiting. F6b re-verified its late duplicate redeploys (record only).
+- Waiting on the owner: whether to restart an integrator, plus the earlier list. No message sent (nothing new).

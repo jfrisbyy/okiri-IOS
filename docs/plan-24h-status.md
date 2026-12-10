@@ -271,3 +271,16 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   (`143ce94`) and this file. macOS build gate run 48437314640 green on `b43f31d` (all three builds). No harness file
   changed (the fix is a DEBUG-only view; its store behaviour was checked in the harness). Simulator run 48438869030
   on `main` is queued; result to follow.
+- 10 Dec 00:53 · **Simulator tests on `main` at `b43f31d`** (run 48438869030): **speech group green**, so the Talk
+  replay language-switch test passes with `143ce94`. home-and-playback: one failure,
+  `NativeHomeUITests.testGuestSlowDragAndSwipe` (session F3; its test change `3d30f1c` is on `claude/p24-native-ui`,
+  not handed over). The guest live watch-catalogue test passed again, so the 23:20–23:40 UTC failure was a window in
+  which the live video service did not answer a guest; still worth the deploy session's look at the logs for that time.
+- Reader phrase-drag test (3 failures in 6 runs; passed on `b43f31d`). From the failed run's screen recording
+  (run 48428310444): the tap opened the word sheet ("nouveau", "Looking it up…"); about 1.5 s later a system
+  popover covered it and the sheet left the accessibility tree (`PopoverDismissRegion` in the hierarchy). Likely
+  cause, not proven: when the word lookup is unavailable the sheet falls back to on-device translation
+  (`.translationTask`, `ContentScreens.swift`), and on a simulator without the French/English packs Apple's download
+  popover comes up over the sheet. Lookups fail in production while OpenRouter is unfunded. Not a landing regression;
+  no code changed. For the reader's owner (session 9 touched this path in `8c67ad0`): the test should stub the lookup
+  or the fallback, and a real phone without the language packs will show Apple's download prompt on a word tap.

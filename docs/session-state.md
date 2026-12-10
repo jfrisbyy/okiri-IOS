@@ -38,3 +38,27 @@ main = `1509803` (native kit slice 1; fast-forwarded at the owner's request). No
 | F9 Engine v3 study | 5.2 high | claude/p24-engine-v3-study | running |
 | Q3 Codex wave-1 QA | 5.1 med | claude/p24-codex-qa | done: 9/9 lesson languages stand (nl after a full read, 1 error); rhymes 43/43 |
 | Q4 Codex wave-2 QA | 5.1 med | claude/p24-codex-qa | started 22:41 |
+
+## Status at 00:45 UTC, 10 Dec (coordinator check-in)
+
+main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest feed fallback), Q1/Q2 landings, and the Talk replay test-host fixes.
+
+**F9 engine v3 study: done.**
+- Artifact: https://claude.ai/artifact/JYxRsG6FPg3wpPeHjf7kgu; document `docs/engine-v3-design.md`.
+- Goldens: A (main) 34/46; B (F2) 45/50.
+- Owner decisions D1–D4: level check, retention of de-identified rows, YouTube statistics in the prior, funding the LLM tagger.
+
+**Q4: done.**
+- Spanish B1 failed the 5% gate. A full read found 5 errors plus flattened prerequisites; it stands only after Q4-corrections are applied.
+- ru/el primers: 0 errors. fr/id readers: 0 errors.
+
+| Session | Model | Branch | State |
+|---|---|---|---|
+| F1 Integrator | 5.2 high | claude/p24-integrate | idle; F7 dfe4ff8 handover waiting |
+| F2b Engine phase B, continued | 5.2 high | claude/p24-engine | started 00:41 (F2 idle since 22:03 at a WIP checkpoint) |
+| F6b Deploy steward | 5 low | claude/p24-deploy | started 00:41 (backend changed since efee6db) |
+| F7 Native UI | 5.2 high | claude/p24-native-ui | handed over dfe4ff8 (second round); 1 UI test failing (slow drag) |
+| F8 / F8b | 5.2 med | claude/p24-codex-integration | done; only French passes the runtime gate |
+| F9 Engine v3 study | 5.2 high | claude/p24-engine-v3-study | done |
+| F10 X posts | 5.2 high | — | **paused by the owner** pending the API decision (docs/ideas/*) |
+| Q3 / Q4 | 5.1 med | claude/p24-codex-qa | done |

@@ -52,6 +52,8 @@ import type { TranscriptCacheWriter } from "../_shared/transcript_cache_seed.ts"
 import { storeEnrichCaptions } from "../_shared/captions_store.ts";
 import { storedTranscript } from "../_shared/captions_reuse.ts";
 import type { CaptionRow } from "../_shared/captions.ts";
+// Engine v3 item 2: content-derived priors (migration 0072).
+import { refreshItemPriors } from "../_shared/item_prior_store.ts";
 
 // FE-21: `?language=<code>` picks the target language (pg_cron sends none: the default);
 // an unconfigured language throws inside the job, which records the error and does nothing.
@@ -81,6 +83,12 @@ async function enrich(lang: LanguageConfig): Promise<Record<string, unknown>> {
   const topicHeads = new Map<string, string>(); // FE-4: transcript heads for the topic classifier
 
   try {
+    // Engine v3 item 2: priors for the videos that are due (content only; needs no transcript and no key).
+    const priors = await refreshItemPriors(db, lang.code, cfg, timeLeft);
+    stats.priorsDue = priors.due;
+    stats.priorsStored = priors.stored;
+    if (priors.error) stats.priorsError = priors.error.slice(0, 200);
+
     // Shorts are not transcribed when switched off: they are ready as they are.
     if (!cfg.enrich.enrichShorts) {
       const { count } = await db.from("videos")

@@ -2529,3 +2529,53 @@ export const KIDS_CONFIG = {
   /** Kids catalogue: an item's appeal for the child's audience must reach this to be offered in a feed. */
   catalogue: { appealFloor: 0.1 },
 } as const;
+
+// MARK: - Engine v3, backend half (docs/engine-v3-design.md §5 items 1, 2 and 8; owner decisions D2–D4 of
+// 10 December 2026, docs/decisions/engine-v3-2026-12-10.md). Edit only inside this block.
+
+export const ENGINE_V3_CONFIG = {
+  /**
+   * Content-derived priors (item 2, design §2.3 C2): a completion rate every item starts from before anyone
+   * has seen it, entered as pseudo-impressions so the existing smoothing hands over to real data by itself.
+   * `_shared/item_prior.ts` computes it; migration 0072 stores it and the candidate SQL orders by it.
+   */
+  itemPrior: {
+    /** Version of the formula and these numbers; a higher version recomputes every stored prior. */
+    version: 1,
+    /** Pseudo-impressions the prior counts for (design: 12, against the smoothing's k = 20). 0 switches the prior off everywhere. */
+    pseudoImpressions: 12,
+    /** Videos whose prior one `enrich` run may compute, and days after which a stored prior is recomputed anyway. */
+    maxPerRun: 400,
+    recomputeAfterDays: 7,
+    /**
+     * YouTube statistics (owner decision D3). A video is compared ONLY with its own channel's other pool videos,
+     * so a large channel gains nothing over a small one, and the whole term is capped.
+     * Popularity is age-adjusted: ln(views + 1) − ageExponent · ln(ageDays + 1). Measured on the live French pool
+     * on 10 December 2026 (3,862 videos in 72 channels of five or more): the within-channel slope of ln(views)
+     * on ln(age) is 0.67, and the residual around the channel's median has a standard deviation of 1.36.
+     */
+    youtube: {
+      ageExponent: 0.65,
+      /** A channel needs this many pool videos with the statistic before its median is a reference; below it the term is 0. */
+      minChannelVideos: 5,
+      /** Logit shift at saturation, and the residual (in ln units) at which tanh reaches 0.76 of it. */
+      viewsWeight: 0.45,
+      viewsScale: 1.4,
+      /** Likes per view against the channel's median likes per view, as a log ratio. */
+      likesWeight: 0.25,
+      likesScale: 0.6,
+      /** Views below this give no like ratio (a handful of views is noise). */
+      minViewsForLikes: 200,
+      /** The cap on views + likes together, in logit units (D3: "capped and kept within each channel"). */
+      cap: 0.6,
+    },
+    /** Curation already stored with the item (logit units): an approved channel, a learner-friendly video, the hand-picked starter set. */
+    curation: { approvedChannel: 0.1, learnerFriendly: 0.15, starter: 0.25 },
+    /** A judge's learner-appeal score (0…1, 0.5 neutral) for Okiri's own items: logit shift at 0 and at 1. */
+    judgeWeight: 0.6,
+    /** The cap on every term together (logit units), and the rates no prior leaves. */
+    totalCap: 1.0,
+    minPrior: 0.05,
+    maxPrior: 0.9,
+  },
+} as const;

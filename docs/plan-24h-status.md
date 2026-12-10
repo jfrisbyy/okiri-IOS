@@ -393,3 +393,11 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` (4 in 10). The engine landing touches neither path.
   Both need an owner: the Reader one is described above (on-device translation fallback); the clip-player one has
   not been investigated (Play/Pause label read at lines 57 and 59).
+- 10 Dec 07:45 · Landed the deploy steward's record from `claude/p24-deploy` @ `2d94527` (docs only:
+  `docs/deploy-2026-12-08.md`, "P24 deploy from main b43f31d"). It had no HANDOVER line; taken because it is the
+  record of what production runs. Per that record: migrations 0069 and 0070 applied; 33 functions redeployed at
+  `b43f31d` and read back; health smoke 200 with two known warnings; the OpenRouter key check passes again; guest
+  video search checked live and healthy. **Production is therefore at `b43f31d`'s backend:** engine phase B batches
+  2 and 3 (`events`: official, discover and reverse sources) are on `main` and not deployed. The earlier record of
+  the R6 deploy from `14d5604` is still only on `claude/p24-backend` (with the bounced typed-search commit).
+- 10 Dec 07:45 · Poll: no new HANDOVER lines since 05:20; `main` not moved by anyone else.

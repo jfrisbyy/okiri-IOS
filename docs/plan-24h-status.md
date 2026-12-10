@@ -457,3 +457,49 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
        school deletion gaps (SCH-1) before any school deploy, the `gl` and `af` speech routes.
   - **Next integrator:** HQ v1.1 and the Kids weekly packs are the two pieces of finished-looking work that are
     not on `main`. Each needs a HANDOVER line from its session, then the usual checks.
+
+## Engine v3 backend (session E1, branch `claude/p24-engine-v3-backend`, from `main` @ `43f3140`)
+
+Owner decisions D1–D4 of 10 Dec are in `docs/decisions/engine-v3-2026-12-10.md` (copied from the handoff branch).
+Migration numbers: 0071 and 0072 were free on `main` and on every `claude/p24-*` and `codex/*` branch on 10 Dec 23:10
+(highest elsewhere: 0080 on `main`, 0081 on `claude/p24-hq`, Kids 0045 on `claude/p24-kids`).
+
+- 10 Dec 23:35 · **Item 2 (content-derived priors), backend, built.**
+  - **What it does.** Every pool video gets a completion prior from its content: age-adjusted views and likes per
+    view, each against the median of the video's own channel (never across channels; a channel with fewer than five
+    pool videos gives no term; the term is capped at ±0.6 logit), plus the curation already stored (approved channel,
+    learner-friendly, starter set). The prior counts as 12 pseudo-impressions.
+  - **Where.** `_shared/item_prior.ts` (pure), `_shared/item_prior_store.ts`; `enrich` computes up to 400 due priors
+    per run; `ingest` and `refresh` store likes per view (`videos.like_ratio`) while YouTube's answer is in hand, on
+    the row's 30-day clock. The like count is never stored. `0072_item_prior.sql`: `item_prior` (service role only,
+    deleted with its video), `item_prior_queue`, `upsert_item_priors`, `record_video_like_ratios`, and
+    `feed_candidates_v2` re-created with one new column (`content_prior`). Constants: `ENGINE_V3_CONFIG` at the end of
+    `config.ts`.
+  - **Server orders.** The smoothed completion that starter, interest, adjacent, search and explore order by is now
+    `(completions + 12·prior + 20·kind default) / (impressions + 32)`. Trending ranks an item with a prior before it
+    has impressions. Fresh orders by freshness × that rate. With `pseudoImpressions: 0` (or an old `feed` function)
+    every order is exactly as before.
+  - **Wire.** `priors.complete` carries the prior with `n = 12` when there is no data, the shape the study ran on the
+    real engine (§4.3). The device's own shrinkage then gives the same rate the server orders by. An item with no
+    prior is byte-for-byte unchanged. No app change is needed.
+  - **Calibrated on the live French pool (read-only, 10 Dec).** Within-channel slope of ln(views) on ln(age): 0.67
+    (age exponent set to 0.65). Residual around the channel median: SD 1.36. A dry run of the formula over the 4,718
+    French videos, without likes (none are stored yet): 3,818 get a YouTube term; clip priors run 0.28–0.58 (default
+    0.35), Shorts 0.37–0.68 (default 0.45).
+  - **Not built.** The judge of learner appeal for Okiri's own items (the formula takes an `appeal` input; nothing
+    produces it yet, so news, discover and official items keep the kind default). The first-session hook in
+    `FirstSession.swift` is F2's (design §5 item 2): without it the study measured +0.02 on the first 20 cards.
+  - **Not measured here.** The Swift goldens (`EvalLaunchFeedTests`, `-prior` against `-nopop`) need the Linux
+    harness; this session ran no Swift. How well views and likes predict completion by learners is unknown until
+    there are impressions (the study assumed a correlation of 0.45).
+  - **For the deploy steward.** Apply 0072, then deploy `feed`, `enrich`, `refresh`, `ingest` and `search` (all five
+    import the changed shared files). Either order is safe. After the deploy the first `enrich` runs fill the priors
+    (400 per run, every 10 minutes: about two hours for the French pool). Like ratios arrive as `refresh` re-reads
+    each video (within 30 days) or at once with `refresh?backfill=regions`, which re-reads every video for about 95
+    quota units.
+  - **Checks.** `deno task test` 939 passed, 0 failed (924 before; 15 new). `deno task check` clean. Node shim 938
+    passed, 0 failed; smoke passed. Backend goldens 43 of 43 (33 before; 10 new, area `backend-prior`). Registries
+    clean. pg-checks, run on a local Postgres 16 through a stand-in for the Docker calls (no Docker daemon in this
+    container): `run_item_prior_check.sh` (new, 60 assertions, 0072 applied twice on the deployed chain without the
+    Kids, school and HQ ranges), `run_full_chain_check.sh` (0002→0080 with 0072, nothing uncovered), and the feed v2,
+    follows, availability and first-open checks with 0072 applied on top. Not run on Postgres 17.

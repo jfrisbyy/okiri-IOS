@@ -307,3 +307,35 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
       More than a rare flake. Cause not found; not investigated beyond the logs.
     - `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause`: Play/Pause label timing; 2 of 5 runs.
   - No new handover lines on any branch at 00:00 UTC. `main` had not moved.
+- 10 Dec 00:21 · **`main` → `b43f31d`** (fast-forward from `155b039`): the second Talk replay test-host fix
+  (`143ce94`) and this file. macOS build gate run 48437314640 green on `b43f31d` (all three builds). No harness file
+  changed (the fix is a DEBUG-only view; its store behaviour was checked in the harness). Simulator run 48438869030
+  on `main` is queued; result to follow.
+- 10 Dec 00:53 · **Simulator tests on `main` at `b43f31d`** (run 48438869030): **speech group green**, so the Talk
+  replay language-switch test passes with `143ce94`. home-and-playback: one failure,
+  `NativeHomeUITests.testGuestSlowDragAndSwipe` (session F3; its test change `3d30f1c` is on `claude/p24-native-ui`,
+  not handed over). The guest live watch-catalogue test passed again, so the 23:20–23:40 UTC failure was a window in
+  which the live video service did not answer a guest; still worth the deploy session's look at the logs for that time.
+- Reader phrase-drag test (3 failures in 6 runs; passed on `b43f31d`). From the failed run's screen recording
+  (run 48428310444): the tap opened the word sheet ("nouveau", "Looking it up…"); about 1.5 s later a system
+  popover covered it and the sheet left the accessibility tree (`PopoverDismissRegion` in the hierarchy). Likely
+  cause, not proven: when the word lookup is unavailable the sheet falls back to on-device translation
+  (`.translationTask`, `ContentScreens.swift`), and on a simulator without the French/English packs Apple's download
+  popover comes up over the sheet. Lookups fail in production while OpenRouter is unfunded. Not a landing regression;
+  no code changed. For the reader's owner (session 9 touched this path in `8c67ad0`): the test should stub the lookup
+  or the fallback, and a real phone without the language packs will show Apple's download prompt on a word tap.
+- 10 Dec 01:26 · **`main` → `c27fe2b`** (fast-forward from `b43f31d`): session F3's handover
+  `claude/p24-native-ui` @ `dfe4ff8`, the native kit's second round (captions on the picture, transcript sheet,
+  in-feed Talk and Speak, Search, the full player, word sheet, reader, Learn and lesson stages on the kit).
+  - macOS build gate run 48447169153 green on `c27fe2b` (all three builds). Linux harness on the same tree:
+    **1943 tests in 168 suites passed** (7 known issues, EngineEval). Lints, fixtures, registries clean; every Swift
+    file parses.
+  - Merge: one textual conflict (`WatchPlayerView`, the word card; the kit's card taken). **One silent loss
+    repaired:** the kit's own lookup-failure cards in the reader's gloss sheet (`ContentScreens.swift`) and the
+    player's word card replaced `LookupUnavailableView`, which carried store phase B's guest sign-in prompt. Both
+    now show `GuestSignInCard` for a guest whose lookup was never sent and the kit's card otherwise.
+  - **Not checked (sessions F3 and 9, and a device):** whether the kit's in-feed Talk call and Speak round keep
+    store phase B's guest gating; they host `ConverseCallView` and `SpeakView` inline in the post.
+  - Known failing UI test, as F3's handover says: `NativeHomeUITests.testGuestSlowDragAndSwipe`.
+  - Session F3: your branch merged `main` at `1dfa50d`; `main` now has the resolution above for the two failure
+    cards. Take it when you next merge.

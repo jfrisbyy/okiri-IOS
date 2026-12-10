@@ -1443,7 +1443,17 @@ struct GlossSheet: View {
     }
 
     /// What went wrong, what to do, and a retry when a retry could help (a missing key never gets one).
+    @ViewBuilder
     private func lookupFailure(_ failure: TranslationFailure) -> some View {
+        if failure == .notConfigured, store.guestAccess(on: .screen).asksToSignIn {
+            // A guest's lookup was never sent (no session): the sign-in call to action, not "not available" (store phase B).
+            GuestSignInCard(feature: .tapToLearn, surface: .screen)
+        } else {
+            lookupFailureCard(failure)
+        }
+    }
+
+    private func lookupFailureCard(_ failure: TranslationFailure) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Image(systemName: failureIcon(failure)).kitSans(14, weight: .semibold)

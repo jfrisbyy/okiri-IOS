@@ -29,11 +29,31 @@ struct SpeakView: View {
     /// title: the section's one way out, as in Read and My words.
     let onClose: () -> Void
     private let suppliedPromptIsCustom: Bool
+    /// Set only when the feed's speak post hosts Speak in place
+    /// (`init(embeddedPrompt:insets:isActive:)`): the page's chrome insets.
+    private let embeddedInsets: FeedChromeInsets?
+    /// The embedded post is the feed's settled current page and the feed is
+    /// active. Always true for the full-screen Speak.
+    private let isActive: Bool
 
-    /// `initialPrompt` opens Speak straight into that prompt in Guided mode (the
-    /// feed's speak card); without one Speak opens in Free mode as before.
+    /// `initialPrompt` opens Speak straight into that prompt in Guided mode;
+    /// without one Speak opens in Free mode as before.
     init(onClose: @escaping () -> Void, initialPrompt: SpeakingPrompt? = nil) {
+        self.init(onClose: onClose, initialPrompt: initialPrompt, embeddedInsets: nil, isActive: true)
+    }
+
+    /// The feed's open speaking prompt: the same Guided round on `embeddedPrompt`,
+    /// drawn compactly inside the post (`embeddedBody`) with no header, mode
+    /// switch, pickers or prompt stepping. Leaving the page keeps what was said.
+    init(embeddedPrompt: SpeakingPrompt, insets: FeedChromeInsets, isActive: Bool) {
+        self.init(onClose: {}, initialPrompt: embeddedPrompt, embeddedInsets: insets, isActive: isActive)
+    }
+
+    private init(onClose: @escaping () -> Void, initialPrompt: SpeakingPrompt?,
+                 embeddedInsets: FeedChromeInsets?, isActive: Bool) {
         self.onClose = onClose
+        self.embeddedInsets = embeddedInsets
+        self.isActive = isActive
         let entry = SpeakScreen.entry(for: initialPrompt)
         _mode = State(initialValue: entry.guided ? Mode.guided : Mode.free)
         _categoryIndex = State(initialValue: entry.categoryIndex)
@@ -105,6 +125,13 @@ struct SpeakView: View {
         static let scoreRing: CGFloat = 64
         static let dotSize: CGFloat = 7
         static let tipDot: CGFloat = 5
+        // The feed's embedded round.
+        static let embeddedPromptSize: CGFloat = 42
+        static let embeddedCompactPromptSize: CGFloat = 30
+        static let embeddedStopHeight: CGFloat = 64
+        static let embeddedScoreRing: CGFloat = 44
+        static let embeddedRingLine: CGFloat = 4
+        static let embeddedNotePadding: CGFloat = 12
     }
 
     private var chromeScale: CGFloat { Theme.chromeScale(chromeScaleRaw) }
@@ -154,33 +181,24 @@ struct SpeakView: View {
     private let typedAlternative = "use Write to get feedback on typed text"
 
     var body: some View {
-        NavigationStack {
-            ZStack {
-                Theme.kitCream.ignoresSafeArea()
-                VStack(spacing: 0) {
-                    topBar
-                    modePicker
-                    ScrollView {
-                        modeContent
-                            .padding(.horizontal, Layout.gutter)
-                            .padding(.top, Space.lg)
-                            .padding(.bottom, Space.xxl)
-                    }
-                    .scrollIndicators(.hidden)
-                    .scrollDismissesKeyboard(.interactively)
-                    if mode != .write { micDock }
-                }
-                .foregroundStyle(Theme.kitInk)
-            }
-            // The page is paper: text fields and system controls render for a light ground.
-            .environment(\.colorScheme, .light)
-            .toolbar(.hidden, for: .navigationBar)
-        }
+        presentation
         // Wave 4: keep the speak-route table fresh, so the mic tap reads it without waiting.
         .task { if !usesRecognitionReplay { _ = await SpeakRouteClient.shared.table() } }
         .onDisappear {
-            NaturalVoice.shared.stop()
-            clearRound()
+            if embeddedInsets == nil {
+                NaturalVoice.shared.stop()
+                clearRound()
+            } else {
+                leaveEmbeddedRound(reason: .swipe)
+            }
+        }
+        // The feed post scrolled away (or an overlay covered the feed). A scene
+        // that is merely `.inactive` (the mic permission prompt, Control Centre)
+        // is not leaving: the scene-phase handler below owns backgrounding.
+        .onChange(of: isActive) { _, active in
+            if !active, embeddedInsets != nil, scenePhase == .active {
+                leaveEmbeddedRound(reason: .swipe)
+            }
         }
         .onChange(of: recorder.stoppedAtCap) { _, stopped in
             if stopped { finishRecording(reason: .hardCap) }
@@ -196,6 +214,11 @@ struct SpeakView: View {
         // `AVAudioSession.interruptionNotification`, which the recorder observes.
         .onChange(of: scenePhase) { _, phase in
             if phase == .background {
+                if embeddedInsets != nil, recorder.isRecording {
+                    // The feed post keeps the recording, of any length, as Stop would.
+                    leaveEmbeddedRound(reason: .background)
+                    return
+                }
                 if startTask != nil, !recorder.isRecording { clearRound() }
                 recorder.noteInterrupted()
             }
@@ -203,7 +226,9 @@ struct SpeakView: View {
         .onChange(of: journalContext) { previous, current in
             guard !previous.hasSameAuthorization(as: current) else { return }
             clearRound()
-            if previous.ownerID != current.ownerID || previous.targetLanguage != current.targetLanguage {
+            // The feed post is bound to its own prompt; only full-screen Speak resets.
+            if embeddedInsets == nil,
+               previous.ownerID != current.ownerID || previous.targetLanguage != current.targetLanguage {
                 NaturalVoice.shared.stop()
                 suppliedPrompt = nil
                 categoryIndex = 0
@@ -225,6 +250,40 @@ struct SpeakView: View {
             Button("Not now", role: .cancel) {}
         } message: {
             Text(MicAvailability.permissionDenied.message(typedAlternative: typedAlternative))
+        }
+    }
+
+    @ViewBuilder
+    private var presentation: some View {
+        if let embeddedInsets {
+            embeddedBody(embeddedInsets)
+        } else {
+            fullScreenBody
+        }
+    }
+
+    private var fullScreenBody: some View {
+        NavigationStack {
+            ZStack {
+                Theme.kitCream.ignoresSafeArea()
+                VStack(spacing: 0) {
+                    topBar
+                    modePicker
+                    ScrollView {
+                        modeContent
+                            .padding(.horizontal, Layout.gutter)
+                            .padding(.top, Space.lg)
+                            .padding(.bottom, Space.xxl)
+                    }
+                    .scrollIndicators(.hidden)
+                    .scrollDismissesKeyboard(.interactively)
+                    if mode != .write { micDock }
+                }
+                .foregroundStyle(Theme.kitInk)
+            }
+            // The page is paper: text fields and system controls render for a light ground.
+            .environment(\.colorScheme, .light)
+            .toolbar(.hidden, for: .navigationBar)
         }
     }
 
@@ -1486,6 +1545,469 @@ struct SpeakView: View {
                     .accessibilityHidden(true)
             }
             Text(recording ? "Finish" : micTitle)
+        }
+    }
+}
+
+// MARK: - Embedded in the feed (prompt → recording → working → result)
+
+/// The feed's speak post runs the same round as Guided mode, from the same
+/// state and functions, in one paper page with no inner scroll: every state
+/// fits by line limits and scale factors, so a vertical swipe always pages the
+/// feed.
+extension SpeakView {
+    private enum EmbeddedStage: Equatable { case prompt, recording, working, result }
+
+    /// One compact feedback line (Corrected, More natural, Tip).
+    private struct EmbeddedFeedbackLine {
+        let label: String
+        let icon: String
+        let color: Color
+        let text: String
+        let speakable: Bool
+    }
+
+    private var embeddedStage: EmbeddedStage {
+        switch stage {
+        case .prompt: return .prompt
+        case .recording: return .recording
+        case .review:
+            if transcribeTask != nil { return .working }
+            if canShowJournalReview, spokenText.isEmpty, feedbackLoading { return .working }
+            return .result
+        }
+    }
+
+    /// The post left the screen: it scrolled away, disappeared, or the app went
+    /// to the background. A running recording is finished exactly as Stop
+    /// finishes it (`finishRecording`), so it is transcribed and written to the
+    /// journal. A transcript or feedback already on its way is left to land —
+    /// the journal entry is written only when the transcript lands
+    /// (`SpeakJournal.finish`), so cancelling it would lose what was said. Only
+    /// a microphone that is still starting is dropped: nothing was said yet.
+    private func leaveEmbeddedRound(reason: SpeakEndReason) {
+        NaturalVoice.shared.stop()
+        if recorder.isRecording {
+            finishRecording(reason: reason)
+            // No journal round owns the recorder: never leave it running off screen.
+            if recorder.isRecording, journal.scope == nil { recorder.cancel() }
+            let announcement: String = "Recording stopped and kept in your private journal"
+            AccessibilityNotification.Announcement(announcement).post()
+        } else if startTask != nil {
+            clearRound()
+        }
+    }
+
+    /// Start (or restart) the round on this post's prompt, only while it is the
+    /// feed's settled page.
+    private func startEmbeddedRound() {
+        guard isActive, !recorder.isRecording else { return }
+        toggleRecording()
+    }
+
+    private func tryAgain() {
+        guard isActive else { return }
+        // Settles the finished round (its journal entry is already written) so
+        // the new one starts clean; `toggleRecording` gives the haptic.
+        clearRound()
+        startEmbeddedRound()
+    }
+
+    private func embeddedBody(_ insets: FeedChromeInsets) -> some View {
+        embeddedStageContent
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .padding(.horizontal, Layout.gutter)
+            .padding(.top, insets.top)
+            .padding(.bottom, insets.bottom + Space.lg)
+            .foregroundStyle(Theme.kitInk)
+            .animation(Theme.motion(.easeInOut(duration: 0.25), reduceMotion: reduceMotion), value: embeddedStage)
+    }
+
+    @ViewBuilder
+    private var embeddedStageContent: some View {
+        switch embeddedStage {
+        case .prompt: embeddedPromptPage
+        case .recording: embeddedRecordingPage
+        case .working: embeddedWorkingPage
+        case .result: embeddedResultPage
+        }
+    }
+
+    // MARK: Prompt
+
+    private var embeddedPromptPage: some View {
+        ViewThatFits(in: .vertical) {
+            embeddedPromptLayout(compact: false)
+                .frame(maxHeight: .infinity, alignment: .top)
+            embeddedPromptLayout(compact: true)
+                .frame(maxHeight: .infinity, alignment: .top)
+        }
+    }
+
+    private func embeddedPromptLayout(compact: Bool) -> some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            embeddedKicker
+            embeddedPromptText(compact: compact)
+            if !prompt.challenge.isEmpty {
+                Text(prompt.challenge)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitSoft)
+                    .lineLimit(compact ? 2 : 6)
+                    .minimumScaleFactor(0.85)
+            }
+            if !prompt.vocabularyFocus.isEmpty {
+                Text(prompt.vocabularyFocus.joined(separator: " · "))
+                    .kitSans(14)
+                    .foregroundStyle(Theme.kitInk)
+                    .lineLimit(compact ? 1 : 3)
+                    .minimumScaleFactor(0.8)
+                    .accessibilityLabel("Suggested words: \(prompt.vocabularyFocus.joined(separator: ", "))")
+            }
+            micNoticeCard
+            Spacer(minLength: Space.lg)
+            embeddedStartButton
+            // The same disclosure the full Speak screen shows before a recording: it must not be shortened.
+            Text("The microphone starts only when you tap. Audio may be sent for speech recognition. Your transcript may be sent for hints and a recap. Journals are saved on this device.")
+                .kitSans(11)
+                .foregroundStyle(Theme.kitSoft)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("speak-journal-disclosure")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func embeddedPromptText(compact: Bool) -> some View {
+        Text(prompt.text)
+            .kitDisplay(compact ? Layout.embeddedCompactPromptSize : Layout.embeddedPromptSize)
+            .foregroundStyle(Theme.kitForest)
+            .lineLimit(compact ? 4 : 8)
+            .minimumScaleFactor(0.6)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var embeddedKicker: some View {
+        Label("Speak · Free expression", systemImage: "waveform")
+            .kitSans(12, weight: .semibold)
+            .foregroundStyle(Theme.kitMoss)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Private Speak, free expression")
+    }
+
+    /// Starts the recording right here (the post's old "open Speak" control).
+    private var embeddedStartButton: some View {
+        let state = micState
+        let usable = state.isReady || state == .permissionDenied
+        let busy = startTask != nil
+        return Button {
+            startEmbeddedRound()
+        } label: {
+            embeddedStartLabel(busy: busy, usable: usable)
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitCream)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .padding(.horizontal, Space.lg)
+                .frame(maxWidth: .infinity, minHeight: Layout.buttonHeight)
+                .background(Theme.kitForest.opacity(usable ? 1 : 0.45),
+                            in: RoundedRectangle(cornerRadius: Layout.buttonRadius, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: Layout.buttonRadius, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .disabled(!usable || busy)
+        .pressable()
+        .accessibilityLabel("Start speaking")
+        .accessibilityHint(embeddedStartHint(state: state, usable: usable))
+        .accessibilityIdentifier("feed-open-speak")
+    }
+
+    @ViewBuilder
+    private func embeddedStartLabel(busy: Bool, usable: Bool) -> some View {
+        HStack(spacing: Space.sm) {
+            if busy {
+                ProgressView().tint(Theme.kitCream)
+            } else {
+                Image(systemName: usable ? "mic" : "mic.slash")
+                    .accessibilityHidden(true)
+            }
+            Text(busy ? "Preparing microphone…" : "Start speaking")
+        }
+    }
+
+    /// The microphone can be asked for (ready, or denied with the Settings way out).
+    private var embeddedMicUsable: Bool {
+        let state = micState
+        return state.isReady || state == .permissionDenied
+    }
+
+    private func embeddedStartHint(state: MicAvailability, usable: Bool) -> String {
+        if usable { return "Records your answer here and keeps the recording in your private journal" }
+        return state.message(typedAlternative: typedAlternative)
+    }
+
+    // MARK: Recording
+
+    private var embeddedRecordingPage: some View {
+        VStack(alignment: .leading, spacing: Space.lg) {
+            embeddedPromptLine
+            embeddedTimerRow
+            if let scope = journal.scope, let hint = journal.liveHint,
+               scope.context.hasSameAuthorization(as: journalContext) {
+                hintNote(hint, scope: scope)
+            }
+            Spacer(minLength: Space.md)
+            SpeakWaveform(color: Theme.kitMoss)
+            Spacer(minLength: Space.md)
+            embeddedStopButton
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The prompt as a small line at the top of the recording, working and result states.
+    private var embeddedPromptLine: some View {
+        Text(journal.scope?.prompt?.text ?? prompt.text)
+            .kitDisplay(Layout.recordingPromptSize)
+            .foregroundStyle(Theme.kitInk.opacity(0.8))
+            .lineLimit(2)
+            .minimumScaleFactor(0.7)
+    }
+
+    /// The elapsed time, and the time the round still has.
+    private var embeddedTimerRow: some View {
+        let elapsed = SpeakRecordingCap.countdown(secondsLeft: max(0, recorder.capSeconds - recorder.secondsLeft))
+        let left = SpeakRecordingCap.countdown(secondsLeft: recorder.secondsLeft)
+        return HStack(spacing: Space.sm) {
+            Circle()
+                .fill(Theme.kitMoss)
+                .frame(width: Layout.dotSize, height: Layout.dotSize)
+                .accessibilityHidden(true)
+            Text(elapsed)
+                .kitSans(15, weight: .semibold)
+                .monospacedDigit()
+                .foregroundStyle(Theme.kitForest)
+                .accessibilityLabel("Listening, \(elapsed) recorded")
+                .accessibilityIdentifier("feed-speak-recording")
+            Spacer(minLength: Space.sm)
+            Text("\(left) left")
+                .kitSans(12, weight: .semibold)
+                .monospacedDigit()
+                .foregroundStyle(Theme.kitSoft)
+                .lineLimit(1)
+        }
+    }
+
+    private var embeddedStopButton: some View {
+        Button {
+            toggleRecording()
+        } label: {
+            HStack(spacing: Space.sm) {
+                Image(systemName: "stop.fill")
+                    .accessibilityHidden(true)
+                Text("Stop")
+            }
+            .kitSans(17, weight: .semibold)
+            .foregroundStyle(Theme.kitCream)
+            .frame(maxWidth: .infinity, minHeight: Layout.embeddedStopHeight)
+            .background(Theme.kitForest,
+                        in: RoundedRectangle(cornerRadius: Layout.buttonRadius, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: Layout.buttonRadius, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .pressable()
+        .accessibilityLabel("Stop recording")
+        .accessibilityHint("Keeps what you said in your private journal")
+        .accessibilityIdentifier("feed-speak-stop")
+    }
+
+    // MARK: Working
+
+    private var embeddedWorkingPage: some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            embeddedPromptLine
+            if transcribeTask != nil { progressRow("Transcribing your speech…") }
+            if feedbackLoading { progressRow("Getting feedback…") }
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    // MARK: Result
+
+    private var embeddedResultPage: some View {
+        ViewThatFits(in: .vertical) {
+            embeddedResult(rows: 2, transcriptLines: 4)
+            embeddedResult(rows: 1, transcriptLines: 3)
+            embeddedResult(rows: 0, transcriptLines: 2)
+        }
+    }
+
+    private func embeddedResult(rows: Int, transcriptLines: Int) -> some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            embeddedPromptLine
+            micNoticeCard
+            if archiveSaveFailed {
+                Text("This journal couldn’t be saved.")
+                    .kitSans(15, weight: .semibold)
+                    .foregroundStyle(Theme.kitAmberText)
+            }
+            if canShowJournalReview, !spokenText.isEmpty {
+                embeddedHeard(lines: transcriptLines)
+            }
+            embeddedFeedback(rows: rows)
+            Spacer(minLength: 0)
+            embeddedTryAgain
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func embeddedHeard(lines: Int) -> some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            Label("What we heard", systemImage: "ear")
+                .kitSans(12, weight: .semibold)
+                .foregroundStyle(Theme.kitSoft)
+            Text(spokenText)
+                .kitDisplay(Layout.transcriptSize)
+                .foregroundStyle(Theme.kitInk)
+                .lineLimit(lines)
+                .minimumScaleFactor(0.7)
+                .accessibilityIdentifier("feed-speak-result")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func embeddedFeedback(rows: Int) -> some View {
+        if let recap = journalRecap {
+            embeddedRecap(recap, rows: rows)
+        } else if canShowJournalReview {
+            if feedbackLoading { progressRow("Getting feedback…") }
+            if let failure = feedbackFailure { failureCard(failure) }
+            if let feedback { embeddedFeedbackSummary(feedback, rows: rows) }
+        }
+    }
+
+    private func embeddedRecap(_ recap: SpeakRecap, rows: Int) -> some View {
+        let selected = recap.items.filter { $0.said != nil || $0.better != nil }
+        return VStack(alignment: .leading, spacing: Space.sm) {
+            Text(embeddedRecapLine(recap.state))
+                .kitSans(13, weight: .semibold)
+                .foregroundStyle(Theme.kitSoft)
+                .lineLimit(1)
+            ForEach(Array(selected.prefix(rows).enumerated()), id: \.offset) { _, item in
+                recapItem(item)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func embeddedRecapLine(_ state: SpeakRecapState) -> String {
+        switch state {
+        case .shell: return "Analyzing your journal…"
+        case .analysisFailed: return "Analysis is incomplete."
+        case .lowQuality: return "Some of this recording was hard to hear."
+        case .full: return "Journal recap"
+        }
+    }
+
+    private func embeddedFeedbackSummary(_ f: SpeakFeedback, rows: Int) -> some View {
+        let lines = Array(embeddedFeedbackLines(f).prefix(rows))
+        return VStack(alignment: .leading, spacing: Space.sm) {
+            embeddedScoreLine(f.score)
+            ForEach(lines, id: \.label) { line in
+                embeddedFeedbackRow(line)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func embeddedFeedbackLines(_ f: SpeakFeedback) -> [EmbeddedFeedbackLine] {
+        var lines = [EmbeddedFeedbackLine(label: "Corrected", icon: "checkmark.circle.fill", color: Theme.kitForest,
+                                          text: f.corrected, speakable: true)]
+        if !f.natural.isEmpty {
+            lines.append(EmbeddedFeedbackLine(label: "More natural", icon: "sparkles", color: Theme.kitMoss,
+                                              text: f.natural, speakable: true))
+        }
+        if !f.note.isEmpty {
+            lines.append(EmbeddedFeedbackLine(label: "Tip", icon: "lightbulb.fill", color: Theme.kitAmberText,
+                                              text: f.note, speakable: false))
+        }
+        return lines
+    }
+
+    /// The score ring beside the round's headline: what it saved, or the fluency.
+    private func embeddedScoreLine(_ score: Int) -> some View {
+        HStack(spacing: Space.md) {
+            PaperScoreRing(fraction: Double(score) / 100, lineWidth: Layout.embeddedRingLine, color: scoreColor(score)) {
+                Text("\(score)").kitDisplay(17).foregroundStyle(Theme.kitInk)
+            }
+            .frame(width: Layout.embeddedScoreRing * chromeScale, height: Layout.embeddedScoreRing * chromeScale)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Fluency")
+            .accessibilityValue("\(score) out of 100")
+            Text(embeddedHeadline)
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitInk)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+            Spacer(minLength: 0)
+        }
+    }
+
+    private var embeddedHeadline: String {
+        if let outcome = feedbackOutcome { return outcomeHeadline(outcome) }
+        return "Fluency, out of 100"
+    }
+
+    private func embeddedFeedbackRow(_ line: EmbeddedFeedbackLine) -> some View {
+        HStack(alignment: .center, spacing: Space.sm) {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 6) {
+                    Image(systemName: line.icon).kitSans(12).foregroundStyle(line.color).accessibilityHidden(true)
+                    Text(line.label).kitSans(12, weight: .semibold).foregroundStyle(Theme.kitSoft)
+                }
+                Text(line.text)
+                    .kitSans(16, weight: .bold)
+                    .foregroundStyle(Theme.kitForest)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            if line.speakable { embeddedHearButton(line) }
+        }
+        .mintNote(radius: Layout.noteRadius, padding: Layout.embeddedNotePadding)
+    }
+
+    private func embeddedHearButton(_ line: EmbeddedFeedbackLine) -> some View {
+        Button {
+            Haptics.tap()
+            NaturalVoice.shared.speak(line.text)
+        } label: {
+            Image(systemName: "speaker.wave.2.fill")
+                .kitSans(13)
+                .foregroundStyle(Theme.kitForest)
+                .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Hear \(line.label.lowercased()) phrasing")
+    }
+
+    /// A new round on the same prompt, once nothing is still on its way.
+    @ViewBuilder
+    private var embeddedTryAgain: some View {
+        if transcribeTask == nil, !feedbackLoading {
+            Button {
+                tryAgain()
+            } label: {
+                Label("Try again", systemImage: "arrow.counterclockwise")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(KitOutlineButtonStyle())
+            .disabled(startTask != nil || !embeddedMicUsable)
+            .accessibilityHint("Records a new answer to the same prompt")
+            .accessibilityIdentifier("feed-speak-try-again")
         }
     }
 }

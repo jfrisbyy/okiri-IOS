@@ -54,7 +54,6 @@ struct SpeakJournalReplayLaunchView: View {
     let entry: Entry
     @State private var store: AppStore
     @State private var replay = SpeakJournalReplayConfiguration()
-    @State private var prompt: SpeakingPrompt?
 
     init(entry: Entry) {
         self.entry = entry
@@ -70,11 +69,10 @@ struct SpeakJournalReplayLaunchView: View {
                 LearnView(onClose: {})
             case .feed:
                 if let item = feedItem {
-                    FeedSpeakPromptCard(item: item, targetName: store.currentTargetLanguage.displayName, insets: FeedChromeInsets(top: 32, bottom: 32, safeBottom: 0),
-                                        onDoubleTap: {}) { prompt = item.speakPrompt }
-                        .fullScreenCover(item: $prompt) { selected in
-                            SpeakView(onClose: { prompt = nil }, initialPrompt: selected)
-                        }
+                    // The round runs inside the card, as it does in the feed.
+                    FeedSpeakPromptCard(item: item, targetName: store.currentTargetLanguage.displayName,
+                                        insets: FeedChromeInsets(top: 32, bottom: 32, safeBottom: 0),
+                                        onDoubleTap: {}, isActive: true)
                 }
             }
         }

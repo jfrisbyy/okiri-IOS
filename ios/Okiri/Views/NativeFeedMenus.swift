@@ -510,6 +510,7 @@ struct NativeFeedPicker: View {
             FeedFormatButton(title: "All formats", symbol: "square.grid.2x2", selected: draft.formats.isEmpty) {
                 draft.formats.removeAll()
             }
+            .accessibilityIdentifier("home.feedPicker.allFormats")
             ForEach(FeedFormat.available(for: draft.stream).filter(formats.contains)) { format in
                 FeedFormatButton(title: format.title, symbol: format.symbol,
                                  selected: draft.formats.contains(format)) {

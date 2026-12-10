@@ -4,11 +4,12 @@
 //
 //  The Talk and Text cards of For you (docs/redesign-pass3-notes.md, "Talk and
 //  Text cards in For you"):
-//   • Talk: a short situation, the character's opening line, and "Answer out
-//     loud". The learner's spoken reply is transcribed and sent; the
-//     character's lines are spoken.
+//   • Talk: an incoming call. Picked up, the call runs inside the post
+//     (`FeedInlineTalkCall`, ConverseView.swift); scrolling away ends it the
+//     way the full-screen call's leave does, and the post shows what it saved.
 //   • Text: an incoming message thread. The learner replies with a suggested
-//     reply or by typing, and the thread continues.
+//     reply or by typing, and the thread continues. Some posts open on a
+//     scenario quote card (`FeedTextSceneOpening`) until the scene starts.
 //
 //  Cards only draw `FeedSceneState` and call `FeedSceneController`
 //  (`Services/FeedScenes.swift`), which judges every reply, books the evidence
@@ -49,30 +50,69 @@ private enum Layout {
     static let choiceRing: CGFloat = 18
     static let fieldRadius: CGFloat = 22
     static let sendSize: CGFloat = 44
-    /// Speak prompt: the prompt line and the action.
-    static let promptSize: CGFloat = 42
+    /// Talk: the saved page's "Call again".
     static let actionHeight: CGFloat = 48
-    static let actionRadius: CGFloat = 11
+    /// Text, opening look (the scenario quote card): the scrims over the artwork, the card and its line.
+    static let pageMargin: CGFloat = 19
+    static let topScrimHeight: CGFloat = 170
+    static let bottomScrimHeight: CGFloat = 470
+    static let topScrimOpacity: Double = 0.62
+    static let bottomScrimOpacity: Double = 0.82
+    static let quoteCardPadding: CGFloat = 20
+    static let quoteCardRadius: CGFloat = 20
+    static let quoteCardNotch: CGFloat = 4
+    static let quoteLineSize: CGFloat = 36
+    static let tryReplyHeight: CGFloat = 46
+    static let chipRadius: CGFloat = 18
+    static let chipFillOpacity: Double = 0.16
+    static let chipStrokeOpacity: Double = 0.38
+    static let openingChips = 2
+    /// The scrim's warm near-black (the mockup's rgb(30, 22, 16)); a candidate for the shared theme.
+    static let scrim = Color(red: 30 / 255, green: 22 / 255, blue: 16 / 255)
 }
 
 // MARK: - Talk
 
-/// An authored practice invitation. Audio is owned by the presented call.
+/// An authored practice call. Picked up, the call happens in the post itself
+/// (`FeedInlineTalkCall`, which owns the audio); scrolling away ends it and keeps what it saved.
 struct FeedTalkSceneCard: View {
     let item: FeedItem
     let scene: FeedScene
     let insets: FeedChromeInsets
     let onDoubleTap: () -> Void
-    let onPickUp: () -> Void
+    /// The post is the feed's settled current page and the feed is active.
+    let isActive: Bool
     @Environment(AppStore.self) private var store
     @Environment(\.talkCallAudio) private var audio
-    @State private var declined = false
+    @State private var phase: TalkCardPhase = .invitation
+
+    /// What the post shows: the incoming call, the declined note, the live call, or what a call saved.
+    private enum TalkCardPhase {
+        case invitation
+        case declined
+        case live
+        case saved(FeedTalkCallSummary)
+    }
 
     var body: some View {
         ZStack {
             FeedCallGround()
                 .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
                 .accessibilityHidden(true)
+            phaseContent
+        }
+    }
+
+    /// The live call fits the page on its own and never scrolls (a swipe pages the feed); the
+    /// quieter pages fall back to scrolling only when the text is too large to fit.
+    @ViewBuilder
+    private var phaseContent: some View {
+        switch phase {
+        case .live:
+            FeedInlineTalkCall(item: item, insets: insets, isActive: isActive) { outcome in
+                callEnded(outcome)
+            }
+        case .invitation, .declined, .saved:
             ViewThatFits(in: .vertical) {
                 page
                     .frame(maxHeight: .infinity, alignment: .bottom)
@@ -87,10 +127,13 @@ struct FeedTalkSceneCard: View {
 
     @ViewBuilder
     private var page: some View {
-        if declined {
-            declinedPage
-        } else {
+        switch phase {
+        case .invitation, .live:
             invitation
+        case .declined:
+            declinedPage
+        case .saved(let summary):
+            savedPage(summary)
         }
     }
 
@@ -172,7 +215,7 @@ struct FeedTalkSceneCard: View {
     private var declineButton: some View {
         Button {
             Haptics.tap()
-            declined = true
+            phase = .declined
         } label: {
             FeedCallControl(title: "Decline", systemImage: "phone.down.fill", glyphSize: 18,
                             diameter: Layout.declineSize, fill: .white.opacity(0.16), glyph: .white,
@@ -184,7 +227,7 @@ struct FeedTalkSceneCard: View {
     }
 
     private var pickUpButton: some View {
-        Button(action: onPickUp) {
+        Button(action: pickUp) {
             FeedCallControl(title: "Pick up", systemImage: "phone.fill", glyphSize: 20,
                             diameter: Layout.pickUpSize, fill: Theme.kitLime, glyph: Theme.kitForest,
                             stroke: nil, ring: Theme.kitLime.opacity(0.35))
@@ -210,6 +253,83 @@ struct FeedTalkSceneCard: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// After a call with at least one reply: what it saved, and the way to call again.
+    private func savedPage(_ summary: FeedTalkCallSummary) -> some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            Text("Call saved")
+                .kitDisplay(Layout.declinedSize)
+                .foregroundStyle(Theme.kitCream)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("feed-talk-saved")
+            VStack(alignment: .leading, spacing: Space.xs) {
+                ForEach(Self.savedLines(summary), id: \.self) { line in
+                    Text(line)
+                        .kitSans(16)
+                        .foregroundStyle(.white.opacity(0.92))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Text(scene.title)
+                .kitSans(14, weight: .semibold)
+                .foregroundStyle(.white.opacity(0.75))
+            KitRule(color: .white.opacity(0.25))
+                .padding(.top, Space.xs)
+            callAgainButton
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var callAgainButton: some View {
+        Button(action: callAgain) {
+            Label("Call again", systemImage: "phone.fill")
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitForest)
+                .frame(maxWidth: .infinity, minHeight: Layout.actionHeight)
+                .background(Theme.kitLime, in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Call again")
+        .accessibilityHint("Shows \(caller)'s call again")
+    }
+
+    /// The learner's replies, then what the call's recap put in My words (the call's own counts).
+    private static func savedLines(_ summary: FeedTalkCallSummary) -> [String] {
+        let replies = summary.replies == 1 ? "You replied once." : "You replied \(summary.replies) times."
+        let words = HomeCopy.myWordsTitle
+        if summary.correctionsSaved > 0 {
+            let noun = summary.correctionsSaved == 1 ? "correction" : "corrections"
+            return [replies, "\(summary.correctionsSaved) \(noun) saved to \(words)."]
+        }
+        if summary.correctionsAlreadySaved > 0 {
+            let noun = summary.correctionsAlreadySaved == 1 ? "correction was" : "corrections were"
+            return [replies, "\(summary.correctionsAlreadySaved) \(noun) already in \(words)."]
+        }
+        return [replies, "Nothing new to save to \(words)."]
+    }
+
+    private func pickUp() {
+        guard isActive, FeedTalkCallView.unavailability(for: item, store: store, audio: audio) == nil else { return }
+        Haptics.select()
+        phase = .live
+    }
+
+    /// The call ended: a call with replies shows what it saved; one with none rings again.
+    private func callEnded(_ outcome: ConverseInlineOutcome) {
+        switch outcome {
+        case .closed:
+            phase = .invitation
+        case .saved(let summary):
+            phase = .saved(summary)
+        }
+    }
+
+    private func callAgain() {
+        guard isActive else { return }
+        Haptics.tap()
+        phase = .invitation
     }
 }
 
@@ -287,10 +407,40 @@ struct FeedTextSceneCard: View {
 
     @State private var draft = ""
     @FocusState private var fieldFocused: Bool
+    /// "Try a reply" on the opening look: carry on in the thread.
+    @State private var continuedToThread = false
 
     private var state: FeedSceneState? { scenes.state(for: item) }
 
     var body: some View {
+        content
+            .disabled(!canInteract)
+            .onChange(of: canInteract) { _, active in
+                if !active { fieldFocused = false }
+            }
+    }
+
+    /// The scenario quote card while the scene is still at its opening (for the posts that wear
+    /// that look); the thread as soon as anything has happened.
+    @ViewBuilder
+    private var content: some View {
+        if showsOpeningLook {
+            FeedTextSceneOpening(scene: scene, suggestions: Array(suggestions.prefix(Layout.openingChips)),
+                                 canReply: canReply, insets: insets, onDoubleTap: onDoubleTap,
+                                 onTryReply: tryReply, onSuggestion: { suggestion in send(suggestion) })
+        } else {
+            threadPage
+        }
+    }
+
+    private var showsOpeningLook: Bool {
+        guard !continuedToThread,
+              FeedLooks.stableIndex(item.id, count: 2, salt: "scene") == 1 else { return false }
+        guard let state else { return true }
+        return state.learnerTurns == 0 && state.turns.count <= 1 && state.status == .waiting
+    }
+
+    private var threadPage: some View {
         ZStack(alignment: .top) {
             Theme.kitPine
                 .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
@@ -308,10 +458,14 @@ struct FeedTextSceneCard: View {
             .padding(.top, insets.top)
             .padding(.bottom, insets.bottom)
         }
-        .disabled(!canInteract)
-        .onChange(of: canInteract) { _, active in
-            if !active { fieldFocused = false }
-        }
+    }
+
+    /// "Try a reply": open the scene and carry on in the thread (its suggestions and field).
+    private func tryReply() {
+        guard canReply else { return }
+        Haptics.tap()
+        scenes.start(item)
+        continuedToThread = true
     }
 
     private var canReply: Bool {
@@ -431,6 +585,143 @@ private struct FeedSceneChoiceRow: View {
         }
         .frame(minHeight: Layout.choiceHeight)
         .contentShape(Rectangle())
+    }
+}
+
+/// The Text scene's opening as a scenario quote card: the bundled artwork under a dark scrim
+/// (scenes have no photos), "Scenario · title", the character's opening line on a paper card
+/// with "Try a reply", and the first suggested replies as chips. Text scenes are silent, so
+/// there is no speaker.
+private struct FeedTextSceneOpening: View {
+    let scene: FeedScene
+    let suggestions: [String]
+    let canReply: Bool
+    let insets: FeedChromeInsets
+    let onDoubleTap: () -> Void
+    let onTryReply: () -> Void
+    let onSuggestion: (String) -> Void
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            artwork
+            VStack(alignment: .leading, spacing: Space.md) {
+                Spacer(minLength: 0)
+                Text("Scenario · \(scene.title)")
+                    .kitSans(12, weight: .semibold)
+                    .foregroundStyle(Theme.kitPeach)
+                    .lineLimit(2)
+                    .accessibilityAddTraits(.isHeader)
+                quoteCard
+                chips
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+            .padding(.horizontal, Layout.pageMargin)
+            .padding(.top, insets.top)
+            .padding(.bottom, insets.bottom)
+        }
+    }
+
+    private var artwork: some View {
+        ZStack {
+            Theme.kitPine
+            EditorialCoverArt()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .clipped()
+            VStack(spacing: 0) {
+                LinearGradient(colors: [Layout.scrim.opacity(Layout.topScrimOpacity), .clear],
+                               startPoint: .top, endPoint: .bottom)
+                    .frame(height: Layout.topScrimHeight)
+                Spacer(minLength: 0)
+                LinearGradient(stops: [.init(color: Layout.scrim.opacity(Layout.bottomScrimOpacity), location: 0.12),
+                                       .init(color: .clear, location: 1)],
+                               startPoint: .bottom, endPoint: .top)
+                    .frame(height: Layout.bottomScrimHeight)
+            }
+        }
+        .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
+        .accessibilityHidden(true)
+    }
+
+    private var quoteCard: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text(scene.opening)
+                .kitDisplay(Layout.quoteLineSize)
+                .foregroundStyle(Theme.kitInk)
+                .lineLimit(4)
+                .minimumScaleFactor(0.6)
+            if !scene.openingEnglish.isEmpty {
+                Text(scene.openingEnglish)
+                    .kitSans(14)
+                    .foregroundStyle(Theme.kitSoft)
+                    .lineLimit(3)
+            }
+            tryReplyButton
+                .padding(.top, Space.sm)
+        }
+        .padding(Layout.quoteCardPadding)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.kitMenuPaper, in: quoteCardShape)
+        .environment(\.colorScheme, .light)
+    }
+
+    private var quoteCardShape: UnevenRoundedRectangle {
+        UnevenRoundedRectangle(topLeadingRadius: Layout.quoteCardNotch, bottomLeadingRadius: Layout.quoteCardRadius,
+                               bottomTrailingRadius: Layout.quoteCardRadius, topTrailingRadius: Layout.quoteCardRadius,
+                               style: .continuous)
+    }
+
+    private var tryReplyButton: some View {
+        Button(action: onTryReply) {
+            Label("Try a reply", systemImage: "keyboard")
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitMenuPaper)
+                .frame(maxWidth: .infinity, minHeight: Layout.tryReplyHeight)
+                .background(Theme.kitTeal, in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .disabled(!canReply)
+        .opacity(canReply ? 1 : 0.5)
+        .accessibilityLabel("Try a reply")
+        .accessibilityHint("Opens the conversation with suggested replies and a field to type in")
+    }
+
+    /// The first suggested replies; side by side when they fit, stacked when they do not.
+    private var chips: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Space.sm) { chipButtons }
+            VStack(alignment: .leading, spacing: Space.sm) { chipButtons }
+        }
+    }
+
+    private var chipButtons: some View {
+        ForEach(Array(suggestions.enumerated()), id: \.offset) { _, suggestion in
+            chip(suggestion)
+        }
+    }
+
+    private func chip(_ suggestion: String) -> some View {
+        Button {
+            onSuggestion(suggestion)
+        } label: {
+            Text(suggestion)
+                .kitSans(14)
+                .foregroundStyle(.white)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+                .padding(.horizontal, 14)
+                .frame(minHeight: Theme.minimumHitTarget)
+                .background(Color.white.opacity(Layout.chipFillOpacity),
+                            in: RoundedRectangle(cornerRadius: Layout.chipRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: Layout.chipRadius, style: .continuous)
+                    .strokeBorder(Color.white.opacity(Layout.chipStrokeOpacity), lineWidth: 1))
+                .contentShape(RoundedRectangle(cornerRadius: Layout.chipRadius, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .disabled(!canReply)
+        .opacity(canReply ? 1 : 0.5)
+        .accessibilityLabel(suggestion)
+        .accessibilityHint("Sends this suggested reply")
     }
 }
 
@@ -622,100 +913,5 @@ private struct FeedSceneStatusLine: View {
         case .waiting?, nil:
             EmptyView()
         }
-    }
-}
-
-// MARK: - Speak prompt
-
-/// A bundled speaking prompt: the French large, the challenge in English, the
-/// words to use, and a mic that opens Speak with it.
-struct FeedSpeakPromptCard: View {
-    let item: FeedItem
-    let targetName: String
-    let insets: FeedChromeInsets
-    let onDoubleTap: () -> Void
-    let onSpeak: () -> Void
-
-    var body: some View {
-        ZStack(alignment: .top) {
-            Theme.kitForest
-                .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
-                .accessibilityHidden(true)
-            Theme.kitCream
-                .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
-                .padding(.bottom, insets.bottom)
-                .accessibilityHidden(true)
-            if let prompt = item.speakPrompt {
-                ViewThatFits(in: .vertical) {
-                    content(prompt)
-                        .frame(maxHeight: .infinity, alignment: .top)
-                    ScrollView { content(prompt) }
-                        .scrollIndicators(.hidden)
-                }
-                .padding(.horizontal, Layout.margin)
-                .padding(.top, insets.top)
-                .padding(.bottom, insets.bottom + Space.lg)
-                .environment(\.colorScheme, .light)
-            }
-        }
-    }
-
-    private func content(_ prompt: SpeakingPrompt) -> some View {
-        VStack(alignment: .leading, spacing: Space.md) {
-            kicker
-            Text(prompt.text)
-                .kitDisplay(Layout.promptSize)
-                .foregroundStyle(Theme.kitForest)
-                .minimumScaleFactor(0.6)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-            if !prompt.challenge.isEmpty {
-                Text(prompt.challenge)
-                    .kitSans(15)
-                    .foregroundStyle(Theme.kitSoft)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            if !prompt.vocabularyFocus.isEmpty {
-                Text(prompt.vocabularyFocus.joined(separator: " · "))
-                    .kitSans(14)
-                    .foregroundStyle(Theme.kitInk)
-                    .accessibilityLabel("Suggested words: \(prompt.vocabularyFocus.joined(separator: ", "))")
-            }
-            Spacer(minLength: Space.lg)
-            speakButton
-            Text("Opens your private journal. The microphone starts only when you tap record.")
-                .kitSans(11)
-                .foregroundStyle(Theme.kitSoft)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private var kicker: some View {
-        Label("Speak · Free expression", systemImage: "waveform")
-            .kitSans(12, weight: .semibold)
-            .foregroundStyle(Theme.kitMoss)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Private Speak, free expression")
-    }
-
-    private var speakButton: some View {
-        Button(action: onSpeak) {
-            HStack(spacing: Space.sm) {
-                Image(systemName: "mic")
-                    .accessibilityHidden(true)
-                Text("Start speaking")
-            }
-            .kitSans(15, weight: .semibold)
-            .foregroundStyle(Theme.kitCream)
-            .frame(maxWidth: .infinity, minHeight: Layout.actionHeight)
-            .background(Theme.kitForest,
-                        in: RoundedRectangle(cornerRadius: Layout.actionRadius, style: .continuous))
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Open Speak")
-        .accessibilityHint("Opens this \(targetName) prompt in your private journal")
-        .accessibilityIdentifier("feed-open-speak")
     }
 }

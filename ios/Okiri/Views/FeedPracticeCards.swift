@@ -74,6 +74,28 @@ private enum Layout {
     static let ringLine: CGFloat = 6
     static let glyphSize: CGFloat = 26
     static let appearScale: CGFloat = 0.85
+    /// The listen look: the play button and its glyph, the waveform's bars, the revealed line, the note.
+    static let playSize: CGFloat = 52
+    static let playGlyph: CGFloat = 18
+    static let waveBar: CGFloat = 3
+    static let waveSpacing: CGFloat = 5
+    static let waveHeight: CGFloat = 34
+    static let waveBars: [CGFloat] = [8, 18, 12, 26, 14, 22, 10, 18, 28, 12, 20, 10, 16, 24, 12, 18, 8]
+    static let listenLineSize: CGFloat = 22
+    static let noteRadius: CGFloat = 12
+    static let noteHorizontal: CGFloat = 16
+    static let noteVertical: CGFloat = 13
+    /// The match look: its title and the two columns of tiles.
+    static let matchTitleSize: CGFloat = 40
+    static let tileHeight: CGFloat = 62
+    static let tileRadius: CGFloat = 14
+    static let tileInset: CGFloat = 16
+    static let tileWordSize: CGFloat = 22
+    static let tileMeaningSize: CGFloat = 17
+    static let tileSelectedLine: CGFloat = 2
+    static let tileRowSpacing: CGFloat = 10
+    static let tileColumnSpacing: CGFloat = 12
+    static let tileMarkSize: CGFloat = 15
 
     /// The serif display size for a word, cloze or sentence of this length.
     static func displaySize(for text: String) -> CGFloat {
@@ -97,6 +119,8 @@ private enum Layout {
 private struct FeedPaperSheet<Content: View>: View {
     let insets: FeedChromeInsets
     let onDoubleTap: () -> Void
+    /// The sheet's paper: sand for every practice card, the kit's paper for the match look.
+    var paper: Color = Theme.kitSand
     @ViewBuilder var content: () -> Content
 
     var body: some View {
@@ -115,7 +139,7 @@ private struct FeedPaperSheet<Content: View>: View {
 
     private var ground: some View {
         VStack(spacing: 0) {
-            Theme.kitSand
+            paper
             Theme.kitForest
                 .frame(height: insets.bottom)
         }
@@ -141,6 +165,8 @@ private struct FeedPracticeHead: View {
     var stepCount = 0
     /// How much of the rule is filled (answered steps over all steps; 1 for a card without steps).
     var fraction: Double = 1
+    /// A counter in words in place of "01 / 02" ("2 of 4 matched"), for the match look.
+    var trailing: String? = nil
 
     private var shownTopic: String? {
         guard let topic else { return nil }
@@ -195,7 +221,14 @@ private struct FeedPracticeHead: View {
 
     @ViewBuilder
     private var counter: some View {
-        if let step, stepCount > 1 {
+        if let trailing {
+            Text(trailing)
+                .kitSans(12, weight: .semibold)
+                .monospacedDigit()
+                .foregroundStyle(Theme.kitSoft)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        } else if let step, stepCount > 1 {
             Text(String(format: "%02d / %02d", step, stepCount))
                 .kitSans(11, weight: .semibold)
                 .monospacedDigit()
@@ -271,16 +304,23 @@ private struct FeedPracticeOptions: View {
     let chosen: Int?
     let correctIndex: Int
     let onAnswer: (Int) -> Void
+    /// Always ruled rows under a hairline (the listen look), whatever the options' length.
+    var rowsOnly = false
 
     private var usesBoxes: Bool {
-        options.count <= Layout.boxMaxCount && options.allSatisfy { $0.count <= Layout.boxMaxCharacters }
+        !rowsOnly && options.count <= Layout.boxMaxCount && options.allSatisfy { $0.count <= Layout.boxMaxCharacters }
     }
 
     var body: some View {
         if usesBoxes {
             HStack(spacing: Space.sm) { buttons(boxed: true) }
         } else {
-            VStack(spacing: 0) { buttons(boxed: false) }
+            VStack(spacing: 0) {
+                if rowsOnly {
+                    KitRule()
+                }
+                buttons(boxed: false)
+            }
         }
     }
 
@@ -467,6 +507,11 @@ struct FeedMicroLessonCard: View {
     @AppStorage("okiri.feed.microAutoAdvance") private var savedPreferences = Data()
     @State private var progression = FeedMicroProgression()
     @State private var revealedReading: FeedReadingReveal?
+    /// The listen look: this card's own utterances, and the items whose French the learner showed.
+    @State private var listenOwner = UUID()
+    @State private var listenRevealed: Set<String> = []
+    /// The match look: the word or meaning tile waiting for its partner.
+    @State private var matchPick = FeedMatchPick()
 
     private var preferenceOwner: String {
         store.lastSignedInUserId.map { "account:\($0)" } ?? "guest:\(store.guestRecordId)"
@@ -491,18 +536,18 @@ struct FeedMicroLessonCard: View {
     private var lesson: FeedMicroLesson? { (model.item(id: item.id) ?? item).microLesson }
 
     var body: some View {
-        FeedPaperSheet(insets: insets, onDoubleTap: onDoubleTap) {
-            if let lesson {
-                content(lesson)
-            }
-        }
+        sheet
         .onChange(of: lesson?.exampleReadingAid) { _, _ in revealedReading = nil }
         .onChange(of: canAutoAdvance) { _, allowed in
             if !allowed { progression.hold() }
         }
+        .onChange(of: canProgress) { _, current in
+            if !current { leavePage() }
+        }
         .onChange(of: preferenceOwner) { _, _ in
             progression = FeedMicroProgression()
         }
+        .onDisappear(perform: leavePage)
         .task(id: progression.ticket) {
             guard let ticket = progression.ticket, let lesson, canAutoAdvance else { return }
             do {
@@ -512,6 +557,30 @@ struct FeedMicroLessonCard: View {
             }
             guard !Task.isCancelled else { return }
             finishAnswer(ticket.index, lesson: lesson, automatic: ticket)
+        }
+    }
+
+    /// The match look when this lesson can wear it honestly, else the lesson as it always was.
+    @ViewBuilder
+    private var sheet: some View {
+        if let lesson, let board = matchBoard(lesson) {
+            FeedPaperSheet(insets: insets, onDoubleTap: onDoubleTap, paper: Theme.kitPaper) {
+                matchContent(lesson, board: board)
+            }
+        } else {
+            FeedPaperSheet(insets: insets, onDoubleTap: onDoubleTap) {
+                if let lesson {
+                    content(lesson)
+                }
+            }
+        }
+    }
+
+    /// The page stopped being current: silence this card's French and drop a half-made pair.
+    private func leavePage() {
+        matchPick = FeedMatchPick()
+        if NaturalVoice.shared.owner == listenOwner {
+            NaturalVoice.shared.stop()
         }
     }
 
@@ -536,7 +605,9 @@ struct FeedMicroLessonCard: View {
         let answered = model.microLessonScore(for: item).answered
         let step: Int? = count > 1 ? (phase.itemIndex.map { $0 + 1 } ?? count) : nil
         let fraction = count > 0 ? Double(answered) / Double(count) : 1
-        return FeedPracticeHead(kind: FeedCardFamily.kicker(for: item), topic: lesson.conceptName,
+        let listens = listenLine(at: phase.itemIndex, in: lesson) != nil
+        let kind = listens ? FeedPracticeLooks.listenKicker : FeedCardFamily.kicker(for: item)
+        return FeedPracticeHead(kind: kind, topic: lesson.conceptName,
                                 step: step, stepCount: count, fraction: fraction)
     }
 
@@ -550,6 +621,11 @@ struct FeedMicroLessonCard: View {
                                         onSubmit: { text in
                                             commitAnswer(index) { onAnswerTyped(index, text) }
                                         })
+                } else if let line = listenLine(at: index, in: lesson) {
+                    listenQuestion(lesson.items[index], line: line, chosen: nil,
+                                   onAnswer: { option in
+                                       commitAnswer(index) { onAnswer(index, option) }
+                                   })
                 } else {
                     FeedMicroQuestionView(question: lesson.items[index], chosen: nil,
                                           onAnswer: { option in
@@ -576,6 +652,11 @@ struct FeedMicroLessonCard: View {
             if let prompt = question.typed {
                 FeedTypedRecallView(prompt: prompt, answer: model.microLessonTypedAnswer(for: item, itemIndex: index),
                                     onSubmit: { _ in })
+            } else if let line = listenLine(at: index, in: lesson) {
+                listenQuestion(question, line: line, chosen: chosen, onAnswer: { _ in })
+                if let chosen {
+                    listenNote(question, line: line, chosen: chosen)
+                }
             } else {
                 FeedMicroQuestionView(question: question, chosen: chosen, onAnswer: { _ in })
                 if let chosen {
@@ -609,6 +690,157 @@ struct FeedMicroLessonCard: View {
         if automatic == nil { Haptics.tap() }
         if automatic != nil && currentPhase(lesson) == .finished {
             advanceFeed()
+        }
+    }
+
+    // MARK: Listen look
+
+    /// The French an item asks about when it wears the listen look (its gap's own headword), else nil.
+    private func listenLine(at index: Int?, in lesson: FeedMicroLesson) -> String? {
+        guard let index, lesson.items.indices.contains(index) else { return nil }
+        let question = lesson.items[index]
+        guard FeedPracticeLooks.wearsListen(question.id) else { return nil }
+        return FeedPracticeLooks.headword(of: question, gaps: store.gaps)
+    }
+
+    private func listenQuestion(_ question: FeedMicroItem, line: String, chosen: Int?,
+                                onAnswer: @escaping (Int) -> Void) -> some View {
+        FeedListenQuestionView(line: line, options: question.options, chosen: chosen,
+                               correctIndex: question.correctIndex, owner: listenOwner,
+                               revealed: listenRevealBinding(question.id), onAnswer: onAnswer)
+    }
+
+    private func listenNote(_ question: FeedMicroItem, line: String, chosen: Int) -> some View {
+        let verdict = FeedMicroLessonFlow.verdict(for: question, chosen: chosen)
+        return FeedListenNote(label: verdict.title, isCorrect: verdict.isCorrect, line: line, detail: verdict.detail)
+    }
+
+    private func listenRevealBinding(_ id: String) -> Binding<Bool> {
+        Binding {
+            listenRevealed.contains(id)
+        } set: { shown in
+            if shown {
+                listenRevealed.insert(id)
+            } else {
+                listenRevealed.remove(id)
+            }
+        }
+    }
+
+    // MARK: Match look
+
+    /// The board when this lesson wears the match look and every pair can be reported honestly, else nil.
+    private func matchBoard(_ lesson: FeedMicroLesson) -> FeedMatchBoard? {
+        guard FeedPracticeLooks.wearsMatch(item.id) else { return nil }
+        return FeedMatchBoard.make(lesson, key: item.id, gaps: store.gaps)
+    }
+
+    private func matchContent(_ lesson: FeedMicroLesson, board: FeedMatchBoard) -> some View {
+        let phase = currentPhase(lesson)
+        return VStack(alignment: .leading, spacing: Space.lg) {
+            matchHead(lesson, board: board)
+            matchIntro
+            FeedMatchGrid(board: board, states: matchStates(lesson), pick: matchPick,
+                          onWord: { tapWord($0, board: board) },
+                          onMeaning: { tapMeaning($0, board: board) })
+            matchFooter(phase, lesson: lesson)
+            if !voiceOver && !reduceMotion {
+                Toggle("Auto-advance", isOn: autoAdvance)
+                    .toggleStyle(FeedAutoAdvanceToggleStyle())
+                    .accessibilityHint("Continue after showing each answer")
+            }
+        }
+        .disabled(!canProgress)
+    }
+
+    private func matchHead(_ lesson: FeedMicroLesson, board: FeedMatchBoard) -> some View {
+        let answered = model.microLessonScore(for: item).answered
+        let fraction = board.count > 0 ? Double(answered) / Double(board.count) : 1
+        return FeedPracticeHead(kind: FeedPracticeLooks.matchKicker, topic: lesson.conceptName,
+                                fraction: fraction, trailing: "\(answered) of \(board.count) matched")
+    }
+
+    private var matchIntro: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text(FeedPracticeLooks.matchTitle)
+                .kitDisplay(Layout.matchTitleSize)
+                .foregroundStyle(Theme.kitInk)
+                .lineLimit(3)
+                .minimumScaleFactor(0.6)
+                .accessibilityAddTraits(.isHeader)
+            Text(FeedPracticeLooks.matchInstruction)
+                .kitSans(14)
+                .foregroundStyle(Theme.kitSoft)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+        }
+    }
+
+    /// Under the board: "Finish" once every pair is settled, then the lesson's own sign-off.
+    @ViewBuilder
+    private func matchFooter(_ phase: FeedMicroLessonPhase, lesson: FeedMicroLesson) -> some View {
+        switch phase {
+        case .asking:
+            EmptyView()
+        case .answered(let index):
+            if model.microLessonScore(for: item).isFinished {
+                Button(FeedMicroLessonFlow.continueLabel(after: index, itemCount: lesson.items.count)) {
+                    finishAnswer(index, lesson: lesson)
+                }
+                .buttonStyle(KitFilledButtonStyle(fullWidth: true))
+            }
+        case .finished:
+            FeedMicroSummaryView(summary: FeedMicroLessonFlow.summary(model.microLessonScore(for: item),
+                                                                      conceptName: lesson.conceptName))
+            Button("Continue", action: advanceFeed)
+                .buttonStyle(KitFilledButtonStyle(fullWidth: true))
+        }
+    }
+
+    /// Each pair as the model has it: open, matched (answered right) or missed (answered wrong).
+    private func matchStates(_ lesson: FeedMicroLesson) -> [FeedMatchState] {
+        lesson.items.indices.map { index -> FeedMatchState in
+            guard let choice = model.microLessonChoice(for: item, itemIndex: index) else { return .open }
+            return lesson.items[index].isCorrect(choice) ? .matched : .missed
+        }
+    }
+
+    private func isSettled(_ index: Int) -> Bool {
+        model.isMicroLessonItemAnswered(item, itemIndex: index)
+    }
+
+    private func tapWord(_ word: Int, board: FeedMatchBoard) {
+        guard canProgress, !isSettled(word) else { return }
+        if let meaning = matchPick.meaning {
+            pair(word: word, meaning: meaning, board: board)
+        } else if matchPick.word == word {
+            matchPick.word = nil
+        } else {
+            matchPick.word = word
+        }
+    }
+
+    private func tapMeaning(_ meaning: Int, board: FeedMatchBoard) {
+        guard canProgress, !isSettled(meaning) else { return }
+        if let word = matchPick.word {
+            pair(word: word, meaning: meaning, board: board)
+        } else if matchPick.meaning == meaning {
+            matchPick.meaning = nil
+        } else {
+            matchPick.meaning = meaning
+        }
+    }
+
+    /// Word `word` paired with item `meaning`'s meaning: exactly one answer for item `word`, through the
+    /// lesson's own answer call, with the option of its own that carries that meaning.
+    private func pair(word: Int, meaning: Int, board: FeedMatchBoard) {
+        matchPick = FeedMatchPick()
+        guard canProgress, let lesson, !isSettled(word), !isSettled(meaning),
+              let option = board.option(item: word, meaning: meaning) else { return }
+        onAnswer(word, option)
+        let last = lesson.items.count - 1
+        if canAutoAdvance && model.microLessonScore(for: item).isFinished {
+            progression.schedule(index: last, phase: currentPhase(lesson))
         }
     }
 
@@ -1086,11 +1318,58 @@ struct FeedQuickCheckCard: View {
     let onDoubleTap: () -> Void
     let onAnswer: (Int) -> Void
 
+    /// The listen look: this card's own utterances, and whether the learner showed the French.
+    @State private var listenOwner = UUID()
+    @State private var listenRevealed = false
+
     var body: some View {
         FeedPaperSheet(insets: insets, onDoubleTap: onDoubleTap) {
             if let check = item.quickCheck {
-                content(check)
+                if let line = listenLine(check) {
+                    listenContent(check, line: line)
+                } else {
+                    content(check)
+                }
             }
+        }
+        .onDisappear(perform: stopListening)
+    }
+
+    // MARK: Listen look
+
+    /// The word the check asks about (its own `french`) when the card wears the listen look, else nil.
+    private func listenLine(_ check: FeedQuickCheck) -> String? {
+        guard FeedPracticeLooks.wearsListen(item.id) else { return nil }
+        return FeedPracticeLooks.listenLine(for: check)
+    }
+
+    private func listenContent(_ check: FeedQuickCheck, line: String) -> some View {
+        VStack(alignment: .leading, spacing: Space.lg) {
+            FeedPracticeHead(kind: FeedPracticeLooks.listenKicker, topic: item.topic.label)
+            Spacer(minLength: Space.md)
+            FeedListenQuestionView(line: line, options: check.options, chosen: chosen,
+                                   correctIndex: check.correctIndex, owner: listenOwner,
+                                   revealed: $listenRevealed, onAnswer: onAnswer, note: item.why)
+            listenResult(check, line: line)
+        }
+    }
+
+    @ViewBuilder
+    private func listenResult(_ check: FeedQuickCheck, line: String) -> some View {
+        if let chosen, check.options.indices.contains(check.correctIndex) {
+            if check.isCorrect(chosen) {
+                FeedListenNote(label: "That's it. Nicely remembered.", isCorrect: true, line: line)
+            } else {
+                FeedListenNote(label: "Not quite.", isCorrect: false, line: line,
+                               answer: "It means “\(check.options[check.correctIndex])”.")
+            }
+        }
+    }
+
+    /// The card left the screen: silence its French (never another card's).
+    private func stopListening() {
+        if NaturalVoice.shared.owner == listenOwner {
+            NaturalVoice.shared.stop()
         }
     }
 
@@ -1132,6 +1411,492 @@ struct FeedQuickCheckCard: View {
                 FeedPracticeFeedback(label: "It means", isCorrect: false,
                                      answer: check.options[check.correctIndex])
             }
+        }
+    }
+}
+
+// MARK: - Looks (listen and respond, match the pairs)
+
+/// Which practice look an item wears and the real fields that drive it. A look only changes how an
+/// item is drawn: its options, its right answer and the answer call a tap makes stay the item's own.
+private enum FeedPracticeLooks {
+    static let listenKicker = "Listening"
+    static let listenQuestion = "What does it mean?"
+    static let matchKicker = "Match"
+    static let matchTitle = "Pair each word with its meaning."
+    static let matchInstruction = "Tap a word, then its meaning."
+
+    /// About half of the eligible items, the same on every launch.
+    static func wearsListen(_ key: String) -> Bool {
+        FeedLooks.stableIndex(key, count: 2, salt: "listen") == 1
+    }
+
+    static func wearsMatch(_ key: String) -> Bool {
+        FeedLooks.stableIndex(key, count: 2, salt: "match") == 1
+    }
+
+    /// A meaning pick's own word (`FeedQuickCheck.french`), when it can be spoken; nil for a recall check.
+    static func listenLine(for check: FeedQuickCheck) -> String? {
+        guard !check.isRecall, check.options.count >= 2,
+              check.options.indices.contains(check.correctIndex) else { return nil }
+        return speakable(check.french)
+    }
+
+    /// The headword a micro-lesson item asks the meaning of: its gap's `frenchWord`, found by the item's
+    /// `gapId`, and only when the item is that gap's forward meaning question — the prompt is exactly the
+    /// one `LessonScheduler.question(for:kind:…)` and `PackReview.card` build from that headword, and the
+    /// item's right option is the gap's own meaning. Nil for anything else (true/false, typed, reversed,
+    /// authored library prompts, a gap that is gone).
+    static func headword(of question: FeedMicroItem, gaps: [GapItem]) -> String? {
+        guard question.kind == .multipleChoice, !question.isTyped, question.statement.isEmpty,
+              question.options.count >= 2, question.options.indices.contains(question.correctIndex),
+              let gap = gaps.first(where: { $0.id == question.gapId }),
+              question.prompt == "What does “\(gap.frenchWord)” mean?",
+              AnswerGrader.optionMatches(question.options[question.correctIndex], gap.englishTranslation)
+        else { return nil }
+        return speakable(gap.frenchWord)
+    }
+
+    /// A word worth speaking: not empty and not a cloze with a hole in it.
+    private static func speakable(_ text: String) -> String? {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !AnswerGrader.isCloze(trimmed) else { return nil }
+        return trimmed
+    }
+}
+
+// MARK: - Listen and respond
+
+/// A meaning question asked by ear: the French plays on a tap (never by itself) and shows only on
+/// "Show text"; VoiceOver always reads it in the question. The options and their call are the item's own.
+private struct FeedListenQuestionView: View {
+    let line: String
+    let options: [String]
+    /// The learner's pick, nil while unanswered.
+    let chosen: Int?
+    let correctIndex: Int
+    let owner: UUID
+    @Binding var revealed: Bool
+    let onAnswer: (Int) -> Void
+    /// A quiet line under the question (a quick check's reason), nil for none.
+    var note: String? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.lg) {
+            FeedListenPlayer(line: line, owner: owner, revealed: $revealed)
+            question
+            FeedPracticeOptions(options: options, chosen: chosen, correctIndex: correctIndex,
+                                onAnswer: onAnswer, rowsOnly: true)
+        }
+    }
+
+    private var question: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text(FeedPracticeLooks.listenQuestion)
+                .kitDisplay(Layout.titleSize)
+                .foregroundStyle(Theme.kitInk)
+                .lineLimit(3)
+                .minimumScaleFactor(0.7)
+                .accessibilityLabel("What does “\(line)” mean?")
+            if let note, !note.isEmpty {
+                Text(note)
+                    .kitSans(14)
+                    .foregroundStyle(Theme.kitSoft)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+            }
+        }
+    }
+}
+
+/// The round teal play button, a waveform, "Show text", and the French once shown.
+private struct FeedListenPlayer: View {
+    let line: String
+    let owner: UUID
+    @Binding var revealed: Bool
+
+    private var isPlaying: Bool { NaturalVoice.shared.owner == owner && NaturalVoice.shared.isBusy }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            ViewThatFits(in: .horizontal) {
+                controls(showsWave: true)
+                controls(showsWave: false)
+            }
+            if revealed {
+                Text(line)
+                    .kitDisplay(Layout.listenLineSize)
+                    .foregroundStyle(Theme.kitForest)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.7)
+            }
+        }
+    }
+
+    private func controls(showsWave: Bool) -> some View {
+        HStack(spacing: Space.md) {
+            playButton
+            if showsWave {
+                FeedListenWave()
+            }
+            Spacer(minLength: Space.sm)
+            revealButton
+        }
+    }
+
+    private var playButton: some View {
+        Button(action: togglePlay) {
+            Image(systemName: isPlaying ? "stop.fill" : "play.fill")
+                .font(.system(size: Layout.playGlyph, weight: .semibold))
+                .foregroundStyle(Theme.kitMenuPaper)
+                .frame(width: Layout.playSize, height: Layout.playSize)
+                .background(Theme.kitTeal, in: Circle())
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isPlaying ? "Stop" : "Play the French")
+        .accessibilityHint(isPlaying ? "Stops the audio" : "Reads the French aloud")
+    }
+
+    private var revealButton: some View {
+        Button(action: toggleText) {
+            Text(revealed ? "Hide text" : "Show text")
+                .underline()
+                .kitSans(13, weight: .semibold)
+                .foregroundStyle(Theme.kitInk)
+                .lineLimit(1)
+                .frame(minHeight: Theme.minimumHitTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func togglePlay() {
+        Haptics.tap()
+        if isPlaying {
+            NaturalVoice.shared.stop()
+        } else {
+            NaturalVoice.shared.speak(line, surface: .learningCard, owner: owner)
+        }
+    }
+
+    private func toggleText() {
+        revealed.toggle()
+    }
+}
+
+/// The waveform beside the play button: decoration only.
+private struct FeedListenWave: View {
+    var body: some View {
+        HStack(spacing: Layout.waveSpacing) {
+            ForEach(Array(Layout.waveBars.enumerated()), id: \.offset) { _, height in
+                Capsule()
+                    .fill(Theme.kitAmber)
+                    .frame(width: Layout.waveBar, height: height)
+            }
+        }
+        .frame(height: Layout.waveHeight)
+        .accessibilityHidden(true)
+    }
+}
+
+/// The note under an answered listen item: the verdict, the French that played, and the item's own note.
+private struct FeedListenNote: View {
+    let label: String
+    let isCorrect: Bool
+    let line: String
+    var answer: String? = nil
+    var detail: String? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Layout.feedbackSpacing) {
+            Text(label)
+                .kitSans(12, weight: .semibold)
+                .foregroundStyle(isCorrect ? Theme.kitMoss : Theme.kitAmberText)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(line)
+                .kitDisplay(Layout.listenLineSize)
+                .foregroundStyle(Theme.kitForest)
+                .fixedSize(horizontal: false, vertical: true)
+            if let answer, !answer.isEmpty {
+                Text(answer)
+                    .kitSans(15, weight: .semibold)
+                    .foregroundStyle(Theme.kitTeal)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let detail, !detail.isEmpty {
+                Text(detail)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitInk)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.horizontal, Layout.noteHorizontal)
+        .padding(.vertical, Layout.noteVertical)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.kitMint, in: RoundedRectangle(cornerRadius: Layout.noteRadius, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - Match the pairs
+
+/// A micro lesson as a board of pairs, built only when every tap it offers maps to one honest answer:
+/// word i with meaning j answers item i with item i's own option carrying meaning j.
+private struct FeedMatchBoard {
+    /// Item i's headword (its gap's `frenchWord`).
+    let words: [String]
+    /// Item i's right option.
+    let meanings: [String]
+    /// `options[i][j]`: item i's option index whose text is meaning j (item i's `correctIndex` when i == j).
+    let options: [[Int]]
+    /// The meanings' display order down the right column (stable, never the words' order).
+    let order: [Int]
+
+    var count: Int { words.count }
+
+    func option(item: Int, meaning: Int) -> Int? {
+        guard options.indices.contains(item), options[item].indices.contains(meaning) else { return nil }
+        return options[item][meaning]
+    }
+
+    /// The board for a lesson whose items are all forward meaning questions with a known headword (at least
+    /// three, distinct words and distinct right meanings), where every other item's meaning is, word for
+    /// word, one of each item's own options. Nil otherwise: the lesson keeps its usual look.
+    static func make(_ lesson: FeedMicroLesson, key: String, gaps: [GapItem]) -> FeedMatchBoard? {
+        let items = lesson.items
+        guard items.count >= 3 else { return nil }
+        var words: [String] = []
+        var meanings: [String] = []
+        for question in items {
+            guard let word = FeedPracticeLooks.headword(of: question, gaps: gaps) else { return nil }
+            let meaning = question.options[question.correctIndex]
+            guard !meaning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+            words.append(word)
+            meanings.append(meaning)
+        }
+        guard isDistinct(words), isDistinct(meanings),
+              let table = optionTable(items, meanings: meanings) else { return nil }
+        return FeedMatchBoard(words: words, meanings: meanings, options: table, order: order(items.count, key: key))
+    }
+
+    private static func optionTable(_ items: [FeedMicroItem], meanings: [String]) -> [[Int]]? {
+        var table: [[Int]] = []
+        for (i, question) in items.enumerated() {
+            var row: [Int] = []
+            for (j, meaning) in meanings.enumerated() {
+                if i == j {
+                    row.append(question.correctIndex)
+                } else if let index = question.options.firstIndex(of: meaning), index != question.correctIndex {
+                    row.append(index)
+                } else {
+                    return nil
+                }
+            }
+            table.append(row)
+        }
+        return table
+    }
+
+    private static func isDistinct(_ texts: [String]) -> Bool {
+        for i in texts.indices {
+            for j in texts.indices where j > i {
+                if AnswerGrader.optionMatches(texts[i], texts[j]) { return false }
+            }
+        }
+        return true
+    }
+
+    /// A stable shuffle of the meanings (`FeedLooks.stableIndex`), never left in the words' own order.
+    private static func order(_ count: Int, key: String) -> [Int] {
+        let rank = (0..<count).map { FeedLooks.stableIndex("\(key)#\($0)", count: 1_000_003, salt: "match-order") }
+        let ranked = (0..<count).sorted { a, b in
+            if rank[a] != rank[b] { return rank[a] < rank[b] }
+            return a < b
+        }
+        guard count > 1, ranked == Array(0..<count) else { return ranked }
+        return Array(ranked.dropFirst()) + [ranked[0]]
+    }
+}
+
+/// The tile waiting for its partner: a word, a meaning, or neither.
+private struct FeedMatchPick: Equatable {
+    var word: Int? = nil
+    var meaning: Int? = nil
+}
+
+/// One pair as the model has it.
+private enum FeedMatchState {
+    case open
+    /// Answered with its right meaning.
+    case matched
+    /// Answered with another meaning: settled, its right meaning shown.
+    case missed
+}
+
+/// Two columns of tiles: the words in serif on the left, the meanings on the right in their stable order.
+private struct FeedMatchGrid: View {
+    let board: FeedMatchBoard
+    let states: [FeedMatchState]
+    let pick: FeedMatchPick
+    let onWord: (Int) -> Void
+    let onMeaning: (Int) -> Void
+
+    var body: some View {
+        VStack(spacing: Layout.tileRowSpacing) {
+            ForEach(0..<board.count, id: \.self) { row in
+                HStack(spacing: Layout.tileColumnSpacing) {
+                    wordTile(row)
+                    meaningTile(board.order[row])
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func state(_ index: Int) -> FeedMatchState {
+        states.indices.contains(index) ? states[index] : .open
+    }
+
+    private func wordTile(_ index: Int) -> some View {
+        FeedMatchTile(text: board.words[index], isWord: true, state: state(index),
+                      isSelected: pick.word == index, note: missedNote(index),
+                      action: { onWord(index) })
+    }
+
+    private func meaningTile(_ index: Int) -> some View {
+        FeedMatchTile(text: board.meanings[index], isWord: false, state: state(index),
+                      isSelected: pick.meaning == index,
+                      action: { onMeaning(index) })
+    }
+
+    /// A missed word names its right meaning under it.
+    private func missedNote(_ index: Int) -> String? {
+        switch state(index) {
+        case .missed: return "means “\(board.meanings[index])”"
+        case .open, .matched: return nil
+        }
+    }
+}
+
+/// One 62 pt tile: open on paper, teal-bordered while picked, mint once matched, amber once missed.
+private struct FeedMatchTile: View {
+    let text: String
+    let isWord: Bool
+    let state: FeedMatchState
+    let isSelected: Bool
+    var note: String? = nil
+    let action: () -> Void
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: Layout.tileRadius, style: .continuous)
+    }
+
+    var body: some View {
+        Button(action: action) { label }
+            .buttonStyle(.plain)
+            .disabled(state != .open)
+            .accessibilityLabel(accessibilityText)
+            .accessibilityValue(accessibilityValue)
+            .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private var label: some View {
+        HStack(spacing: Space.sm) {
+            VStack(alignment: .leading, spacing: 2) {
+                title
+                if let note {
+                    Text(note)
+                        .kitSans(12, weight: .semibold)
+                        .foregroundStyle(Theme.kitAmberText)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.7)
+                }
+            }
+            Spacer(minLength: 0)
+            mark
+        }
+        .padding(.horizontal, Layout.tileInset)
+        .padding(.vertical, Space.sm)
+        .frame(maxWidth: .infinity, minHeight: Layout.tileHeight, maxHeight: .infinity, alignment: .leading)
+        .background(fill, in: shape)
+        .overlay(shape.strokeBorder(stroke, lineWidth: strokeWidth))
+        .contentShape(shape)
+    }
+
+    @ViewBuilder
+    private var title: some View {
+        if isWord {
+            Text(text)
+                .kitDisplay(Layout.tileWordSize)
+                .foregroundStyle(textColor)
+                .lineLimit(2)
+                .minimumScaleFactor(0.6)
+        } else {
+            Text(text)
+                .kitSans(Layout.tileMeaningSize, weight: state == .open ? .regular : .semibold)
+                .foregroundStyle(textColor)
+                .lineLimit(2)
+                .minimumScaleFactor(0.6)
+        }
+    }
+
+    @ViewBuilder
+    private var mark: some View {
+        if isWord, let symbol {
+            Image(systemName: symbol)
+                .font(.system(size: Layout.tileMarkSize, weight: .semibold))
+                .foregroundStyle(textColor)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var symbol: String? {
+        switch state {
+        case .matched: return "checkmark"
+        case .missed: return "xmark"
+        case .open: return nil
+        }
+    }
+
+    private var textColor: Color {
+        switch state {
+        case .matched: return Theme.kitTeal
+        case .missed: return Theme.kitAmberText
+        case .open: return Theme.kitInk
+        }
+    }
+
+    private var fill: Color {
+        switch state {
+        case .matched: return Theme.kitSelectedFill
+        case .missed: return Theme.kitBlush
+        case .open: return Theme.kitMenuPaper
+        }
+    }
+
+    private var stroke: Color {
+        switch state {
+        case .matched: return Color.clear
+        case .missed: return Theme.kitAmberText.opacity(Layout.strokeOpacity)
+        case .open: return isSelected ? Theme.kitTeal : Theme.kitBorder
+        }
+    }
+
+    private var strokeWidth: CGFloat {
+        isSelected && state == .open ? Layout.tileSelectedLine : 1
+    }
+
+    private var accessibilityText: String {
+        guard let note else { return text }
+        return "\(text), \(note)"
+    }
+
+    private var accessibilityValue: String {
+        switch state {
+        case .matched: return "Matched"
+        case .missed: return "Missed"
+        case .open: return isSelected ? "Selected" : ""
         }
     }
 }

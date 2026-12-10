@@ -12,11 +12,37 @@
 //
 //  Every size is a token in Theme/Magazine.swift; every rule of the page (where a
 //  photo or the pull quote goes, the reading time) is `ArticleLayout`, with its
-//  numbers in `Tuning`.
+//  numbers in `Tuning`. The page wears the native kit (Theme/NativeKitTheme.swift):
+//  warm paper, ink text, the editorial serif, hairline rules, teal actions and amber
+//  kickers, the continuation of the feed's editorial posts (FeedEditorialCards.swift).
 //
 
 import Foundation
 import SwiftUI
+
+/// Drawing values of the kit pieces on this page (points at the default text size).
+private enum KitArticleLayout {
+    /// The paper circles of the top bar (back, share, save) and their glyph.
+    static let circle: CGFloat = 44
+    static let circleGlyph: CGFloat = 17
+    static let circleShadowOpacity: Double = 0.14
+    static let circleShadowRadius: CGFloat = 6
+    /// The outlet's name in the masthead (serif) and the small tracked labels beside it.
+    static let mastheadSize: CGFloat = 20
+    static let labelSize: CGFloat = 11
+    static let labelTracking: CGFloat = 1.2
+    /// The kicker above the headline (amber sans).
+    static let kickerSize: CGFloat = 12
+    static let kickerTracking: CGFloat = 0.8
+    /// The headline (serif display): under a photo, and larger on a text-first page.
+    static let headline: CGFloat = 34
+    static let headlineTextFirst: CGFloat = 38
+    /// The level pill's hairline and the speed pill's.
+    static let pillStrokeOpacity: Double = 0.4
+    static let pillStroke: CGFloat = 1
+    /// The follow block's dark editorial ground.
+    static let followRadius: CGFloat = 18
+}
 
 // MARK: - What the page prints around the text
 
@@ -123,7 +149,7 @@ struct EditorialCoverArt: View {
 struct ArticlePhoto: View {
     let image: ArticleImage
     var contentMode: ContentMode = .fill
-    var tint: Color = Theme.primary
+    var tint: Color = Theme.kitTeal
     var onDisplay: (String?) -> Void = { _ in }
     @State private var attempt = 0
 
@@ -202,14 +228,13 @@ struct ArticleHeroView: View {
             }
     }
 
-    /// Dark at the top (the back button reads on any photo), clear in the middle, the
-    /// page's own ground at the bottom so the headline below grows out of the photo.
+    /// Dark at the top (the status bar reads on any photo), clear below: the photo ends
+    /// on a clean edge above the paper, as the feed's editorial posts do.
     private var scrim: some View {
         LinearGradient(stops: [
             .init(color: MagazineColor.heroScrimTop, location: 0),
             .init(color: .clear, location: 0.28),
-            .init(color: .clear, location: 0.7),
-            .init(color: Theme.background.opacity(0.85), location: 1),
+            .init(color: .clear, location: 1),
         ], startPoint: .top, endPoint: .bottom)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
@@ -218,40 +243,41 @@ struct ArticleHeroView: View {
 
 // MARK: - Masthead (no photo)
 
-/// The text-first opening for a piece with no photo: a heavy rule in the story's tint,
-/// the outlet's name set like a newspaper's masthead, whose words these are, and a hairline.
+/// The text-first opening for a piece with no photo, as the feed's paper posts set it: the
+/// outlet's name in the kit serif over a hairline (ink for news), whose words these are in
+/// small tracked capitals, and the region as plain soft text.
 struct ArticleMastheadView: View {
     let masthead: String
     let creditLabel: String?
     let regionLabel: String?
     let regionEmoji: String?
     let tint: Color
+    /// The hairline under the outlet's name: ink for news, the paper's own rule otherwise.
+    var rule: Color = Theme.kitInk
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            Rectangle().fill(tint).frame(height: MagazineSpace.heavyRuleWeight)
-                .accessibilityHidden(true)
-            Text(masthead.uppercased())
-                .scaledSerifDisplay(MagazineType.masthead, weight: .heavy)
-                .tracking(MagazineType.tracking)
-                .foregroundStyle(Theme.text)
-                .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: Space.sm) {
+            HStack(alignment: .firstTextBaseline, spacing: Space.sm) {
+                Text(masthead)
+                    .kitDisplay(KitArticleLayout.mastheadSize, weight: .semibold)
+                    .foregroundStyle(Theme.kitInk)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: Space.sm)
                 if let creditLabel {
                     Text(creditLabel.uppercased())
-                        .scaledFont(MagazineType.footerHeading, weight: .bold)
-                        .tracking(MagazineType.tracking)
-                        .foregroundStyle(Theme.textMuted)
-                }
-                Spacer(minLength: 0)
-                if let regionLabel {
-                    Text([regionEmoji, regionLabel].compactMap { $0 }.joined(separator: " "))
-                        .scaledFont(MagazineType.footerHeading, weight: .semibold)
-                        .foregroundStyle(Theme.textMuted)
+                        .kitSans(KitArticleLayout.labelSize, weight: .semibold)
+                        .tracking(KitArticleLayout.labelTracking)
+                        .foregroundStyle(Theme.kitSoft)
+                        .multilineTextAlignment(.trailing)
                 }
             }
-            Rectangle().fill(MagazineColor.rule).frame(height: MagazineSpace.ruleWeight)
-                .accessibilityHidden(true)
+            .padding(.bottom, Space.sm)
+            .kitRuleBelow(rule)
+            if let regionLabel {
+                Text([regionEmoji, regionLabel].compactMap { $0 }.joined(separator: " "))
+                    .kitSans(MagazineType.byline)
+                    .foregroundStyle(Theme.kitSoft)
+            }
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel([masthead, creditLabel, regionLabel].compactMap { $0 }.joined(separator: ", "))
@@ -268,25 +294,27 @@ struct ArticleTitleBlock: View {
     let tint: Color
     /// Larger headline when no photo sits above it.
     let textFirst: Bool
+    /// Ink for news; forest for discover pieces and stories, as their feed posts set them.
+    var headlineColor: Color = Theme.kitInk
 
     var body: some View {
         VStack(alignment: .leading, spacing: MagazineSpace.header) {
             if let kicker, !kicker.isEmpty {
                 Text(kicker.uppercased())
-                    .scaledFont(MagazineType.kicker, weight: .heavy)
-                    .tracking(MagazineType.tracking)
-                    .foregroundStyle(Theme.readableOnTint(tint))
+                    .kitSans(KitArticleLayout.kickerSize, weight: .semibold)
+                    .tracking(KitArticleLayout.kickerTracking)
+                    .foregroundStyle(Theme.kitAmberText)
             }
             Text(title)
                 .accessibilityIdentifier("reader-headline")
-                .scaledSerifDisplay(textFirst ? MagazineType.headlineTextFirst : MagazineType.headline, weight: .bold)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(textFirst ? KitArticleLayout.headlineTextFirst : KitArticleLayout.headline)
+                .foregroundStyle(headlineColor)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             if let standfirst, !standfirst.isEmpty {
                 Text(standfirst)
                     .scaledFont(MagazineType.standfirst, design: .serif)
-                    .foregroundStyle(Theme.textSecondary)
+                    .foregroundStyle(Theme.kitSoft)
                     .lineSpacing(MagazineSpace.lineSpacing / 2)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -311,14 +339,14 @@ struct ArticleBylineRow: View {
         // the chip share one centre line when the flow wraps them.
         FlowLayout(spacing: Space.sm, lineSpacing: 0) {
             if let masthead, !masthead.isEmpty {
-                fact(masthead, weight: .bold, color: Theme.text)
+                fact(masthead, weight: .semibold, color: Theme.kitInk)
                 separator
             }
             if let publishedLabel {
-                fact(publishedLabel, weight: .regular, color: Theme.textSecondary)
+                fact(publishedLabel, weight: .regular, color: Theme.kitSoft)
                 separator
             }
-            fact("\(minutes) min read", weight: .regular, color: Theme.textSecondary)
+            fact("\(minutes) min read", weight: .regular, color: Theme.kitSoft)
             ArticleLevelChip(levelLabel: levelLabel, tint: tint, levelSwitch: levelSwitch)
                 .frame(minHeight: Theme.minimumHitTarget)
         }
@@ -326,15 +354,15 @@ struct ArticleBylineRow: View {
 
     private func fact(_ text: String, weight: Font.Weight, color: Color) -> some View {
         Text(text)
-            .scaledFont(MagazineType.byline, weight: weight)
+            .kitSans(MagazineType.byline, weight: weight)
             .foregroundStyle(color)
             .frame(minHeight: Theme.minimumHitTarget)
     }
 
     private var separator: some View {
         Text("·")
-            .scaledFont(MagazineType.byline, weight: .bold)
-            .foregroundStyle(Theme.textMuted)
+            .kitSans(MagazineType.byline, weight: .semibold)
+            .foregroundStyle(Theme.kitSoft)
             .frame(minHeight: Theme.minimumHitTarget)
             .accessibilityHidden(true)
     }
@@ -371,23 +399,25 @@ struct ArticleLevelChip: View {
                 set: { levelSwitch.onSelect($0) })
     }
 
+    /// A small outlined kit pill: ink on paper inside a hairline, no fill.
     private func chip(pending: CEFRLevel?, menu: Bool) -> some View {
         HStack(spacing: Space.xs) {
             if pending != nil {
-                ProgressView().controlSize(.mini).tint(.white)
+                ProgressView().controlSize(.mini).tint(Theme.kitTeal)
             }
             Text(pending?.rawValue ?? levelLabel)
-                .scaledFont(MagazineType.credit, weight: .heavy)
+                .kitSans(MagazineType.credit + 1, weight: .semibold)
             if menu {
                 Image(systemName: "chevron.down")
                     .scaledFont(9, weight: .bold)
                     .accessibilityHidden(true)
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(Theme.kitInk)
         .padding(.horizontal, Space.sm + 2)
         .padding(.vertical, Space.xs + 1)
-        .background(tint, in: Capsule())
+        .overlay(Capsule().strokeBorder(Theme.kitInk.opacity(KitArticleLayout.pillStrokeOpacity),
+                                        lineWidth: KitArticleLayout.pillStroke))
         .frame(minHeight: menu ? Theme.minimumHitTarget : nil)
         .contentShape(Capsule())
     }
@@ -415,14 +445,8 @@ struct ArticleListenControl: View {
         HStack(spacing: Space.sm) {
             Button(action: toggle) {
                 Label(isPlaying ? "Stop" : "Listen", systemImage: isPlaying ? "stop.fill" : "headphones")
-                    .scaledFont(MagazineType.byline + 1, weight: .bold)
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, Space.lg)
-                    .frame(minHeight: Theme.minimumHitTarget)
-                    .glassSurface(in: Capsule(), tint: tint, interactive: true)
-                    .contentShape(Capsule())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(KitFilledButtonStyle(fill: Theme.kitTeal, text: Theme.kitCream))
             .accessibilityLabel(isPlaying ? "Stop reading aloud" : "Listen to the article")
             .accessibilityHint(isPlaying ? "Stops the narration" : "Reads the whole article aloud")
             speedMenu
@@ -438,11 +462,11 @@ struct ArticleListenControl: View {
             }
         } label: {
             Text(speed.label)
-                .scaledFont(MagazineType.byline, weight: .bold)
-                .foregroundStyle(.white)
+                .kitSans(14, weight: .semibold)
+                .foregroundStyle(Theme.kitInk)
                 .padding(.horizontal, Space.md)
                 .frame(minWidth: Theme.minimumHitTarget, minHeight: Theme.minimumHitTarget)
-                .glassSurface(in: Capsule(), interactive: true)
+                .overlay(Capsule().strokeBorder(Theme.kitInk.opacity(0.55), lineWidth: KitArticleLayout.pillStroke))
                 .contentShape(Capsule())
         }
         .onChange(of: speedIndex) { _, _ in restartIfPlaying() }
@@ -505,7 +529,8 @@ struct ArticleFigureView: View {
 struct ArticleCreditLine: View {
     let image: ArticleImage
     var alignment: TextAlignment = .leading
-    var color: Color = Theme.textMuted
+    /// Soft ink on the paper page; the photo viewer passes its own colour over black.
+    var color: Color = Theme.kitSoft
 
     var body: some View {
         if let line = image.creditLine {
@@ -530,7 +555,7 @@ struct ArticleCreditLine: View {
 
     private func label(_ line: String) -> some View {
         Text(line)
-            .scaledFont(MagazineType.credit, weight: .medium)
+            .kitSans(MagazineType.credit, weight: .medium)
             .foregroundStyle(color)
             .multilineTextAlignment(alignment)
             .fixedSize(horizontal: false, vertical: true)
@@ -547,11 +572,10 @@ struct ArticlePullQuoteView: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: Space.lg) {
-            Rectangle().fill(tint).frame(width: MagazineSpace.quoteBarWidth)
+            Rectangle().fill(Theme.kitAmber).frame(width: MagazineSpace.quoteBarWidth)
             Text(text)
-                .scaledFont(MagazineType.pullQuote, weight: .semibold, design: .serif)
-                .italic()
-                .foregroundStyle(Theme.text)
+                .kitDisplay(MagazineType.pullQuote, italic: true)
+                .foregroundStyle(Theme.kitInk)
                 .lineSpacing(MagazineSpace.lineSpacing / 2)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -567,7 +591,7 @@ struct ArticleSectionBreak: View {
     var body: some View {
         HStack(spacing: MagazineSpace.ornamentSpacing) {
             ForEach(0..<3, id: \.self) { _ in
-                Circle().fill(tint.opacity(0.8))
+                Circle().fill(Theme.kitAmber)
                     .frame(width: MagazineSpace.ornamentDot, height: MagazineSpace.ornamentDot)
             }
         }
@@ -579,7 +603,25 @@ struct ArticleSectionBreak: View {
 
 // MARK: - Top bar
 
-/// Back on the left; share and save on the right, as glass circles over the page.
+/// A paper-coloured circle with an ink glyph: the top bar's back, share and save, which
+/// read over the hero photo and over the paper alike.
+struct ArticlePaperCircle: View {
+    let systemImage: String
+
+    var body: some View {
+        Image(systemName: systemImage)
+            .font(.system(size: KitArticleLayout.circleGlyph, weight: .semibold))
+            .foregroundStyle(Theme.kitInk)
+            .frame(width: KitArticleLayout.circle, height: KitArticleLayout.circle)
+            .background(Theme.kitPaper, in: Circle())
+            .overlay(Circle().strokeBorder(Theme.kitBorder, lineWidth: KitMetrics.rule))
+            .shadow(color: .black.opacity(KitArticleLayout.circleShadowOpacity),
+                    radius: KitArticleLayout.circleShadowRadius, y: 2)
+            .contentShape(Circle())
+    }
+}
+
+/// Back on the left; share and save on the right, as paper circles over the page.
 struct ArticleTopBar: View {
     let title: String
     let shareURL: URL?
@@ -588,8 +630,12 @@ struct ArticleTopBar: View {
 
     var body: some View {
         HStack(spacing: Space.sm) {
-            GlassCircleButton(systemImage: "chevron.left", accessibilityLabel: "Back", action: onBack)
-                .accessibilityHint("Returns to the previous screen")
+            Button(action: onBack) {
+                ArticlePaperCircle(systemImage: "chevron.left")
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Back")
+            .accessibilityHint("Returns to the previous screen")
             Spacer()
             if let shareURL { shareButton(shareURL) }
             if let feed { ArticleSaveButton(feed: feed) }
@@ -600,12 +646,7 @@ struct ArticleTopBar: View {
 
     private func shareButton(_ url: URL) -> some View {
         ShareLink(item: url, subject: Text(title)) {
-            Image(systemName: "square.and.arrow.up")
-                .font(.system(size: 18, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
-                .glassSurface(in: Circle(), interactive: true)
-                .contentShape(Circle())
+            ArticlePaperCircle(systemImage: "square.and.arrow.up")
         }
         .simultaneousGesture(TapGesture().onEnded { recordShare() })
         .accessibilityLabel("Share")
@@ -625,11 +666,14 @@ struct ArticleSaveButton: View {
 
     var body: some View {
         let saved = feed.model.isSaved(feed.item)
-        GlassCircleButton(systemImage: saved ? "bookmark.fill" : "bookmark",
-                          accessibilityLabel: saved ? "Saved" : "Save") {
+        Button {
             Haptics.tap()
             feed.model.toggleSave(feed.item)
+        } label: {
+            ArticlePaperCircle(systemImage: saved ? "bookmark.fill" : "bookmark")
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(saved ? "Saved" : "Save")
         .accessibilityHint(saved ? "Removes the story from your saved list" : "Keeps the story in your saved list")
     }
 }
@@ -647,27 +691,37 @@ struct ArticleFooterView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.xl) {
-            Rectangle().fill(MagazineColor.rule).frame(height: MagazineSpace.ruleWeight)
-                .accessibilityHidden(true)
+            KitRule()
             aboutSection
             if !meta.sources.isEmpty { sourcesSection }
             if !photos.isEmpty { photosSection }
-            if let feed { FeedFollowSection(model: feed.model, item: feed.item) }
+            if let feed { followBlock(feed) }
         }
+    }
+
+    /// The shared follow rows are drawn for a dark ground (FollowViews.swift), so on paper they sit
+    /// in the kit's dark editorial block (forest), in the dark scheme they were made for.
+    private func followBlock(_ feed: ArticleFeedContext) -> some View {
+        FeedFollowSection(model: feed.model, item: feed.item)
+            .padding(Space.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.kitForest, in: RoundedRectangle(cornerRadius: KitArticleLayout.followRadius,
+                                                              style: .continuous))
+            .environment(\.colorScheme, .dark)
     }
 
     private func heading(_ text: String) -> some View {
         Text(text.uppercased())
-            .scaledFont(MagazineType.footerHeading, weight: .heavy)
-            .tracking(MagazineType.tracking)
-            .foregroundStyle(Theme.textMuted)
+            .kitSans(MagazineType.footerHeading, weight: .semibold)
+            .tracking(KitArticleLayout.labelTracking)
+            .foregroundStyle(Theme.kitSoft)
             .accessibilityAddTraits(.isHeader)
     }
 
     private func note(_ text: String) -> some View {
         Text(text)
-            .scaledFont(MagazineType.footerText)
-            .foregroundStyle(Theme.textSecondary)
+            .kitSans(MagazineType.footerText)
+            .foregroundStyle(Theme.kitSoft)
             .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -688,12 +742,12 @@ struct ArticleFooterView: View {
         Link(destination: url) {
             HStack(spacing: Space.xs) {
                 Text(meta.sourceName.map { "Read the original at \($0)" } ?? "Read the original")
-                    .scaledFont(MagazineType.footerText, weight: .semibold)
+                    .kitSans(MagazineType.footerText, weight: .semibold)
                 Image(systemName: "arrow.up.right")
                     .scaledFont(MagazineType.credit, weight: .bold)
                     .accessibilityHidden(true)
             }
-            .foregroundStyle(Theme.readableOnTint(tint))
+            .foregroundStyle(Theme.kitTeal)
             .frame(minHeight: Theme.minimumHitTarget)
         }
         .accessibilityHint("Opens the original article outside the app")
@@ -714,9 +768,9 @@ struct ArticleFooterView: View {
         if let link = source.link {
             Link(destination: link) {
                 Text(label)
-                    .scaledFont(MagazineType.footerText)
+                    .kitSans(MagazineType.footerText)
                     .underline()
-                    .foregroundStyle(Theme.textSecondary)
+                    .foregroundStyle(Theme.kitSoft)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(minHeight: Theme.minimumHitTarget * 0.75, alignment: .leading)
@@ -731,7 +785,7 @@ struct ArticleFooterView: View {
         VStack(alignment: .leading, spacing: Space.xs) {
             heading(photos.count == 1 ? "Photo" : "Photos")
             ForEach(photos) { image in
-                ArticleCreditLine(image: image, color: Theme.textSecondary)
+                ArticleCreditLine(image: image, color: Theme.kitSoft)
             }
         }
     }

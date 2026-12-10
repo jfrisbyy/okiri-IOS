@@ -6,10 +6,12 @@
 //  probes), the typed field with keyboard focus and submit (C22), the
 //  arrange-the-words bank, and the match round keyed by gap id (C4).
 //
-//  Redesign: every answer is glass — rounded glass rows for options and match
-//  pairs, glass capsules for the arrange chips, a glass field for typing — and
-//  each state reads at a glance: orange for picked, green for right, red for
-//  wrong, teal for the answer a stepped-down retry shows first.
+//  On the kit's paper, in the feed practice cards' style: bordered paper rows
+//  with letters and rings for options and match pairs, outlined pills for the
+//  arrange chips, a cream field with a hairline border for typing — and each
+//  state reads at a glance: a teal border for picked, mint with a check for
+//  right, blush and amber for wrong, sage for the answer a stepped-down retry
+//  shows first.
 //
 
 import Foundation
@@ -23,9 +25,10 @@ struct LessonQuestionBody: View {
     var body: some View {
         switch question.kind {
         case .multipleChoice:
-            VStack(spacing: Space.md) {
-                ForEach(Array(question.options.enumerated()), id: \.offset) { _, option in
-                    LessonOptionRow(option: option, state: state(for: option), speaksFrench: question.isReversed) {
+            VStack(spacing: Space.sm) {
+                ForEach(Array(question.options.enumerated()), id: \.offset) { index, option in
+                    LessonOptionRow(option: option, state: state(for: option), speaksFrench: question.isReversed,
+                                    letter: LessonAnswerStyle.letter(index)) {
                         model.select(option)
                     }
                 }
@@ -63,32 +66,55 @@ struct LessonQuestionBody: View {
 
 enum LessonOptionState { case idle, selected, hinted, correct, wrong }
 
-/// How an answer surface is drawn in each state: the glass tint and the edge.
+/// How an answer surface is drawn on paper in each state: its ground, its edge
+/// and the edge's weight.
 enum LessonAnswerStyle {
-    /// Glass tint per state; nil is plain glass.
-    static func tint(_ state: LessonOptionState) -> Color? {
+    /// The paper under an answer per state.
+    static func fill(_ state: LessonOptionState) -> Color {
         switch state {
-        case .idle: return nil
-        case .selected: return Theme.primary.opacity(0.55)
-        case .hinted: return Theme.secondary.opacity(0.55)
-        case .correct: return Theme.success.opacity(0.55)
-        case .wrong: return Theme.error.opacity(0.55)
+        case .idle, .selected: return Theme.kitMenuPaper
+        case .hinted: return Theme.kitSage
+        case .correct: return Theme.kitSelectedFill
+        case .wrong: return Theme.kitBlush
         }
     }
 
-    /// The edge per state, so the state never rests on the tint alone.
+    /// The edge per state, so the state never rests on the ground alone.
     static func stroke(_ state: LessonOptionState) -> Color {
         switch state {
-        case .idle: return Color.clear
-        case .selected: return Theme.primary
-        case .hinted: return Theme.secondary
-        case .correct: return Theme.success
-        case .wrong: return Theme.error
+        case .idle: return Theme.kitBorder
+        case .selected: return Theme.kitTeal
+        case .hinted: return Theme.kitSelectedStroke
+        case .correct: return Theme.kitSelectedStroke
+        case .wrong: return Theme.kitAmberText.opacity(0.45)
+        }
+    }
+
+    /// A hairline at rest, a firmer teal line when picked.
+    static func lineWidth(_ state: LessonOptionState) -> CGFloat {
+        switch state {
+        case .selected: return 2
+        case .idle, .hinted, .correct, .wrong: return KitMetrics.rule
+        }
+    }
+
+    /// The text colour per state.
+    static func text(_ state: LessonOptionState) -> Color {
+        switch state {
+        case .correct: return Theme.kitTeal
+        case .wrong: return Theme.kitAmberText
+        case .idle, .selected, .hinted: return Theme.kitInk
         }
     }
 
     static var rowShape: RoundedRectangle {
         RoundedRectangle(cornerRadius: LessonLayout.rowRadius, style: .continuous)
+    }
+
+    /// The letter beside an option ("A", "B", "C" …).
+    static func letter(_ index: Int) -> String {
+        let letters = ["A", "B", "C", "D", "E", "F"]
+        return letters.indices.contains(index) ? letters[index] : String(index + 1)
     }
 }
 
@@ -101,10 +127,15 @@ struct LessonOptionRow: View {
     var speaksFrench: Bool = false
     /// True / false sit side by side, their labels centred.
     var centered: Bool = false
+    /// The option's letter ("A", "B" …) for a multiple-choice row.
+    var letter: String? = nil
     let action: () -> Void
 
     private enum Layout {
-        static let minHeight: CGFloat = 60
+        static let minHeight: CGFloat = 56
+        static let letterWidth: CGFloat = 20
+        static let ring: CGFloat = 18
+        static let selectedRingLine: CGFloat = 5
     }
 
     var body: some View {
@@ -118,25 +149,33 @@ struct LessonOptionRow: View {
             .accessibilityValue(accessibilityValue)
             .accessibilityAddTraits(state == .selected ? .isSelected : [])
             if speaksFrench {
-                SpeakButton(text: option, size: 30)
+                LessonSpeakButton(text: option, size: 30)
             }
         }
     }
 
     private var label: some View {
         HStack(spacing: Space.sm) {
+            if let letter {
+                Text(letter)
+                    .kitSans(11, weight: .semibold)
+                    .foregroundStyle(Theme.kitSoft)
+                    .frame(width: Layout.letterWidth, alignment: .leading)
+                    .accessibilityHidden(true)
+            }
             Text(option)
-                .scaledFont(18, weight: .semibold)
-                .foregroundStyle(Theme.text)
+                .kitSans(17, weight: .medium)
+                .foregroundStyle(LessonAnswerStyle.text(state))
                 .multilineTextAlignment(centered ? .center : .leading)
                 .frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
             badge
         }
-        .padding(.horizontal, Space.lg)
+        .padding(.horizontal, Space.md)
         .padding(.vertical, Space.md)
         .frame(maxWidth: .infinity, minHeight: Layout.minHeight)
-        .glassSurface(in: LessonAnswerStyle.rowShape, tint: LessonAnswerStyle.tint(state), interactive: true)
-        .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(state), lineWidth: 2))
+        .background(LessonAnswerStyle.fill(state), in: LessonAnswerStyle.rowShape)
+        .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(state),
+                                                         lineWidth: LessonAnswerStyle.lineWidth(state)))
         .contentShape(LessonAnswerStyle.rowShape)
     }
 
@@ -145,20 +184,32 @@ struct LessonOptionRow: View {
         switch state {
         case .correct:
             Image(systemName: "checkmark.circle.fill")
-                .scaledFont(20, weight: .bold)
-                .foregroundStyle(Theme.successText)
+                .kitSans(19, weight: .semibold)
+                .foregroundStyle(Theme.kitTeal)
                 .accessibilityHidden(true)
         case .wrong:
             Image(systemName: "xmark.circle.fill")
-                .scaledFont(20, weight: .bold)
-                .foregroundStyle(Theme.errorText)
+                .kitSans(19, weight: .semibold)
+                .foregroundStyle(Theme.kitAmberText)
                 .accessibilityHidden(true)
         case .hinted:
             Text("This one")
-                .scaledFont(13, weight: .bold)
-                .foregroundStyle(.white)
-        case .idle, .selected:
-            EmptyView()
+                .kitSans(13, weight: .semibold)
+                .foregroundStyle(Theme.kitTeal)
+        case .selected:
+            if !centered {
+                Circle()
+                    .strokeBorder(Theme.kitTeal, lineWidth: Layout.selectedRingLine)
+                    .frame(width: Layout.ring, height: Layout.ring)
+                    .accessibilityHidden(true)
+            }
+        case .idle:
+            if !centered {
+                Circle()
+                    .strokeBorder(Theme.kitSoft, lineWidth: KitMetrics.rule)
+                    .frame(width: Layout.ring, height: Layout.ring)
+                    .accessibilityHidden(true)
+            }
         }
     }
 
@@ -207,10 +258,12 @@ struct LessonTypedAnswer: View {
                 if !model.hasMarkedAnswerText,
                    let native = GraderLanguageRules.transliteratedAnswer(model.textAnswer, for: question, target: target) {
                     Text(native)
-                        .foregroundStyle(Theme.text)
+                        .kitSans(17)
+                        .foregroundStyle(Theme.kitInk)
                     if question.conceptId?.hasPrefix("script-") == true {
                         Text("Enter the answer in \(target.displayName) script to check spelling.")
-                            .foregroundStyle(Theme.textSecondary)
+                            .kitSans(15)
+                            .foregroundStyle(Theme.kitSoft)
                     }
                 }
             }
@@ -226,9 +279,9 @@ struct LessonTypedAnswer: View {
                        onFocus: { typing = $0 }, onSubmit: { model.check(store: store) })
             .padding(.horizontal, Space.lg)
             .padding(.vertical, Space.lg)
-            .glassSurface(in: LessonAnswerStyle.rowShape,
-                          tint: model.revealed ? LessonAnswerStyle.tint(fieldState) : nil)
-            .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(fieldState), lineWidth: 2))
+            .background(LessonAnswerStyle.fill(fieldState), in: LessonAnswerStyle.rowShape)
+            .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(fieldState),
+                                                             lineWidth: LessonAnswerStyle.lineWidth(fieldState)))
     }
 
     @ViewBuilder
@@ -245,6 +298,9 @@ struct LessonTypedAnswer: View {
                 DisclosureGroup("\(target.displayName) letters") {
                     keyRow(rules.supplementalKeys, label: "Letters")
                 }
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitInk)
+                .tint(Theme.kitTeal)
             }
         }
     }
@@ -256,12 +312,12 @@ struct LessonTypedAnswer: View {
                     model.insertAnswerText(key, for: question.id)
                 } label: {
                     Text(key)
-                        .scaledFont(20, weight: .medium)
-                        .foregroundStyle(Theme.text)
+                        .kitSans(20, weight: .medium)
+                        .foregroundStyle(Theme.kitInk)
                         .padding(.horizontal, Space.sm)
                         .frame(minWidth: Theme.minimumHitTarget, minHeight: Theme.minimumHitTarget)
-                        .background(LessonLayout.panelFill, in: Capsule())
-                        .overlay(Capsule().strokeBorder(Theme.border, lineWidth: 1))
+                        .background(Theme.kitMenuPaper, in: Capsule())
+                        .overlay(Capsule().strokeBorder(Theme.kitBorder, lineWidth: KitMetrics.rule))
                         .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
@@ -304,8 +360,8 @@ private struct LessonIMEField: UIViewRepresentable {
         context.coordinator.parent = self
         field.placeholder = placeholder
         field.accessibilityLabel = label
-        field.textColor = UIColor(Theme.text)
-        field.tintColor = UIColor(Theme.primary)
+        field.textColor = UIColor(Theme.kitInk)
+        field.tintColor = UIColor(Theme.kitTeal)
         field.isEnabled = enabled
         if !enabled && field.isFirstResponder {
             Task { @MainActor in
@@ -405,8 +461,9 @@ struct LessonArrangeArea: View {
         }
         .frame(maxWidth: .infinity, minHeight: Layout.trayMinHeight, alignment: .topLeading)
         .padding(Space.md)
-        .glassSurface(in: LessonAnswerStyle.rowShape, tint: LessonAnswerStyle.tint(trayState))
-        .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(trayState), lineWidth: 2))
+        .background(LessonAnswerStyle.fill(trayState), in: LessonAnswerStyle.rowShape)
+        .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(trayState),
+                                                         lineWidth: LessonAnswerStyle.lineWidth(trayState)))
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Your sentence")
         .accessibilityValue(model.arranged.isEmpty ? "empty" : model.arranged.joined(separator: " "))
@@ -430,19 +487,22 @@ struct LessonArrangeArea: View {
     }
 }
 
-/// A word in the arrange round: a glass capsule, orange-tinted once placed.
+/// A word in the arrange round: an outlined paper pill, mint with a green edge
+/// once placed.
 struct LessonWordChip: View {
     let word: String
     let filled: Bool
 
     var body: some View {
         Text(word)
-            .scaledFont(18, weight: .semibold)
-            .foregroundStyle(.white)
+            .kitSans(18, weight: .medium)
+            .foregroundStyle(Theme.kitInk)
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
             .frame(minHeight: Theme.minimumHitTarget)
-            .glassSurface(in: Capsule(), tint: filled ? Theme.primary.opacity(0.7) : nil, interactive: true)
+            .background(filled ? Theme.kitSelectedFill : Theme.kitMenuPaper, in: Capsule())
+            .overlay(Capsule().strokeBorder(filled ? Theme.kitSelectedStroke : Theme.kitBorder,
+                                            lineWidth: KitMetrics.rule))
             .contentShape(Capsule())
     }
 }
@@ -470,8 +530,8 @@ struct LessonMatchArea: View {
             }
             if model.matchNeedsLeft {
                 Text("Pick a French word on the left first.")
-                    .scaledFont(14, weight: .semibold)
-                    .foregroundStyle(Theme.primaryText)
+                    .kitSans(14, weight: .semibold)
+                    .foregroundStyle(Theme.kitAmberText)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -532,14 +592,15 @@ struct LessonMatchArea: View {
 
     private func matchLabel(_ text: String, weight: Font.Weight, state: LessonOptionState) -> some View {
         Text(text)
-            .scaledFont(16, weight: weight)
-            .foregroundStyle(Theme.text)
+            .kitSans(16, weight: weight)
+            .foregroundStyle(LessonAnswerStyle.text(state))
             .multilineTextAlignment(.center)
             .padding(.horizontal, Space.sm)
             .padding(.vertical, Space.sm)
             .frame(maxWidth: .infinity, minHeight: Layout.rowMinHeight)
-            .glassSurface(in: LessonAnswerStyle.rowShape, tint: LessonAnswerStyle.tint(state), interactive: true)
-            .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(state), lineWidth: 2))
+            .background(LessonAnswerStyle.fill(state), in: LessonAnswerStyle.rowShape)
+            .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(state),
+                                                             lineWidth: LessonAnswerStyle.lineWidth(state)))
             .contentShape(LessonAnswerStyle.rowShape)
     }
 }

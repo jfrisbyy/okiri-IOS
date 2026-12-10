@@ -2977,6 +2977,13 @@ nonisolated extension Tuning {
     /// Caption lengths (characters) up to which a post's caption is set large, then medium; longer ones are small.
     static let feedPostCaptionLargeMaxCharacters: Int = 34
     static let feedPostCaptionMediumMaxCharacters: Int = 64
+    /// Whether the English line shows under a video's caption before the learner has chosen. Each line
+    /// is one translation request (cached on the device and in the shared cache), so it starts off.
+    static let feedCaptionTranslationDefaultOn: Bool = false
+    /// Lines a wide post lists under its caption as "next lines".
+    static let feedCaptionNextLines: Int = 2
+    /// Words a "words to catch" post offers from the line on screen.
+    static let feedCaptionWordChips: Int = 3
 }
 
 // MARK: - Store readiness (guest feed fallback; PoolFeedService, GuestFeedFallback)

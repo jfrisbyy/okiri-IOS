@@ -73,6 +73,13 @@ private struct FeedWordSelection: Identifiable {
     var itemId: String? = nil
 }
 
+/// A word tapped in a post's transcript, waiting for the transcript sheet to close.
+private struct FeedTranscriptWord {
+    let item: FeedItem
+    let word: String
+    let line: String
+}
+
 /// The Watch player opened from a card.
 private struct FeedWatchRequest: Identifiable {
     let id = UUID()
@@ -86,6 +93,12 @@ private struct FeedWatchRequest: Identifiable {
 private struct FeedDragStart {
     let itemID: String
     let offset: CGFloat
+}
+
+/// A short drag's way back to the post it started on, asked of the scroll view itself (each request is new).
+private struct FeedSnapBack: Equatable {
+    let itemID: String
+    let token = UUID()
 }
 
 private struct ImpressionActivation: Equatable {
@@ -196,6 +209,8 @@ private struct FeedScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// A phone on its side: a wide post takes the whole page (its captions sit on the picture).
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.openURL) private var openURL
 
     @State private var model: FeedModel
@@ -210,6 +225,9 @@ private struct FeedScreen: View {
     @State private var scrollIsIdle = true
     @State private var dragStart: FeedDragStart?
     @State private var dragReturnID: String?
+    /// A short drag is being taken back to its post: the request, and the post until the scroll settles.
+    @State private var snapBack: FeedSnapBack?
+    @State private var returningTo: String?
     @State private var restoredPosition: FeedSelectionPosition?
     @State private var pendingSeek: FeedResumePlayback?
     @State private var refreshTask: Task<Void, Never>?
@@ -233,8 +251,9 @@ private struct FeedScreen: View {
     @State private var latestReadingRequest: UUID?
     /// FE-8: opens a summary as the shared level version, or a paid learner's own.
     @State private var rewrites = NewsRewriteClient()
-    @State private var speakPrompt: SpeakingPrompt?
-    @State private var talkItem: FeedItem?
+    /// Native kit: the post whose transcript is open, and a word tapped in it (looked up once it has closed).
+    @State private var transcriptItem: FeedItem?
+    @State private var transcriptWord: FeedTranscriptWord?
     /// The subtitle line handed to "Say it" (copy the subtitle).
     @State private var shadowingRequest: FeedShadowingRequest?
     /// The Today card as last re-read from the store (the feed builds it once per
@@ -284,8 +303,8 @@ private struct FeedScreen: View {
 
     private var isOverlayPresented: Bool {
         detailsItem != nil || showSettings || wordSelection != nil || watchRequest != nil
-            || articleToRead != nil || speakPrompt != nil || shadowingRequest != nil || searchOpen
-            || sourcePage != nil || talkItem != nil
+            || articleToRead != nil || transcriptItem != nil || shadowingRequest != nil || searchOpen
+            || sourcePage != nil
     }
 
     /// The card on screen may play: the feed is visible, the app is active and
@@ -329,10 +348,6 @@ private struct FeedScreen: View {
     // ("unable to type-check this expression in reasonable time", macOS build gate, 9 Dec).
     var body: some View {
         observingHome
-            .fullScreenCover(item: $talkItem) { item in
-                FeedTalkCallView(item: item, onClose: { talkItem = nil })
-                    .environment(store)
-            }
             .modifier(sheets)
             .modifier(SourcePagePresentation(request: $sourcePage, model: model, store: store))   // wave 5: source pages
     }
@@ -492,13 +507,27 @@ private struct FeedScreen: View {
                                       bottom: safe.bottom + Layout.pillRow,
                                       safeBottom: safe.bottom)
         let keys = savedKeys
-        return ScrollView(.vertical) {
+        return ScrollViewReader { proxy in
+            pagerScroll(insets: insets, savedKeys: keys)
+                .onChange(of: snapBack) { _, request in
+                    guard let request else { return }
+                    // The scroll view is asked directly: the position binding can still hold the starting
+                    // post when a short drag settles a page on, and setting it again would move nothing.
+                    withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) {
+                        proxy.scrollTo(request.itemID, anchor: .top)
+                    }
+                }
+        }
+    }
+
+    private func pagerScroll(insets: FeedChromeInsets, savedKeys keys: Set<String>) -> some View {
+        ScrollView(.vertical) {
             LazyVStack(spacing: 0) {
                 ForEach(model.items) { item in
                     page(item, insets: insets, savedKeys: keys)
                         .containerRelativeFrame(.horizontal)
                         .containerRelativeFrame(.vertical) { height, _ in
-                            height * (item.kind == .clip && !typeSize.isAccessibilitySize ? KitMetrics.widePageShare : 1)
+                            height * pageShare(item)
                         }
                         .accessibilityHidden(item.id != currentId)
                         .id(item.id)
@@ -514,7 +543,7 @@ private struct FeedScreen: View {
         .scrollTargetBehavior(.viewAligned(limitBehavior: .alwaysByOne))
         .scrollPosition(id: $scrollId, anchor: .top)
         .onChange(of: scrollId) { _, id in
-            if scrollIsIdle, dragReturnID == nil { currentId = id }
+            if scrollIsIdle, dragReturnID == nil, returningTo == nil { currentId = id }
         }
         .onScrollPhaseChange { oldPhase, phase, context in
             updateScrollPhase(from: oldPhase, to: phase, geometry: context.geometry)
@@ -523,10 +552,18 @@ private struct FeedScreen: View {
         .ignoresSafeArea()
     }
 
+    /// A wide post's page is a little shorter than the screen so the next post shows beneath it; a
+    /// phone on its side and the largest text sizes give it the whole page.
+    private func pageShare(_ item: FeedItem) -> CGFloat {
+        let peeks = item.kind == .clip && !typeSize.isAccessibilitySize && verticalSizeClass != .compact
+        return peeks ? KitMetrics.widePageShare : 1
+    }
+
     private func updateScrollPhase(from oldPhase: ScrollPhase, to phase: ScrollPhase, geometry: ScrollGeometry) {
         if phase == .tracking || (phase == .interacting && dragStart == nil) {
             dragStart = currentId.map { FeedDragStart(itemID: $0, offset: geometry.contentOffset.y) }
             dragReturnID = nil
+            returningTo = nil
         }
         if oldPhase == .interacting, let start = dragStart {
             let distance = abs(geometry.contentOffset.y - start.offset)
@@ -537,11 +574,17 @@ private struct FeedScreen: View {
         scrollIsIdle = phase == .idle
         guard scrollIsIdle else { return }
         if let returnID = dragReturnID, model.item(id: returnID) != nil {
+            // A short drag goes back to its post. The page it drifted to never becomes current.
             currentId = returnID
-            if scrollId != returnID {
-                withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) { scrollId = returnID }
-            }
+            returningTo = returnID
+            snapBack = FeedSnapBack(itemID: returnID)
+        } else if let returnID = returningTo, model.item(id: returnID) != nil {
+            // The way back has settled: the binding follows the post, whatever it held meanwhile.
+            currentId = returnID
+            if scrollId != returnID { scrollId = returnID }
+            returningTo = nil
         } else {
+            returningTo = nil
             currentId = scrollId
         }
         dragStart = nil
@@ -576,7 +619,10 @@ private struct FeedScreen: View {
             savedKeys: savedKeys,
             insets: insets,
             actions: cardActions(for: item, controller: players.controller(for: item)),
-            canProgress: isCurrent && cardIsActive
+            canProgress: isCurrent && cardIsActive,
+            // A call or a recording in the post survives a drag that snaps back: it ends only when
+            // another post settles, the feed is covered, or the app leaves the foreground.
+            staysLive: item.id == currentId && screenActive && !isOverlayPresented
         )
     }
 
@@ -705,8 +751,15 @@ private struct FeedScreen: View {
             wordSelection: $wordSelection,
             watchRequest: $watchRequest,
             articleToRead: $articleToRead,
-            speakPrompt: $speakPrompt,
+            transcriptItem: $transcriptItem,
             shadowingRequest: $shadowingRequest,
+            savedKeys: savedKeys,
+            transcriptController: { item in players.controller(for: item) },
+            onTranscriptWord: { item, word, line in
+                transcriptWord = FeedTranscriptWord(item: item, word: word, line: line)
+                transcriptItem = nil
+            },
+            onTranscriptDismissed: lookUpTranscriptWord,
             onDetailsDismissed: runPendingAction,
             onWatchFull: { item in
                 pendingAction = .watchFull(item.id)
@@ -762,11 +815,6 @@ private struct FeedScreen: View {
             },
             readArticle: { item in
                 if isActionable(item) { readArticle(item) }
-            },
-            speak: { item in
-                guard isActionable(item), let prompt = item.speakPrompt else { return }
-                Haptics.tap()
-                speakPrompt = prompt
             },
             answer: { item, index in
                 guard isActionable(item), let correct = model.answerQuickCheck(item, optionIndex: index) else { return }
@@ -831,10 +879,10 @@ private struct FeedScreen: View {
                 if isActionable(item) { model.revealSayIt(item) }
             },
             onOpenSource: { ref in openSource(ref) },
-            openTalk: { item in
-                guard isActionable(item), FeedTalkCallView.scenario(for: item) != nil else { return }
-                stopWatching()
-                talkItem = item
+            showTranscript: { item in
+                guard isActionable(item) else { return }
+                Haptics.tap()
+                transcriptItem = model.item(id: item.id) ?? item
             },
             advanceAfterPractice: { item in advanceAfterPractice(item) },
             showAgain: { item in
@@ -957,6 +1005,7 @@ private struct FeedScreen: View {
     }
 
     private func setPage(_ id: String?) {
+        returningTo = nil
         scrollId = id
         if scrollIsIdle { currentId = id }
     }
@@ -1207,6 +1256,13 @@ private struct FeedScreen: View {
                                           origin: FeedWordLookup.origin(for: current.video), itemId: current.id)
     }
 
+    /// The transcript sheet has closed: look up the word that closed it, if one did.
+    private func lookUpTranscriptWord() {
+        guard let request = transcriptWord else { return }
+        transcriptWord = nil
+        lookUp(request.word, line: request.line, on: request.item)
+    }
+
     private func openFullVideo(_ item: FeedItem) {
         guard model.acceptsResults, currentId == item.id,
               let current = model.item(id: item.id), let video = current.fullVideo else { return }
@@ -1296,8 +1352,13 @@ private struct FeedSheetsModifier: ViewModifier {
     @Binding var wordSelection: FeedWordSelection?
     @Binding var watchRequest: FeedWatchRequest?
     @Binding var articleToRead: FeedReadingRequest?
-    @Binding var speakPrompt: SpeakingPrompt?
+    @Binding var transcriptItem: FeedItem?
     @Binding var shadowingRequest: FeedShadowingRequest?
+    let savedKeys: Set<String>
+    let transcriptController: (FeedItem) -> YouTubePlayerController?
+    /// (post, headword, the line it was tapped in)
+    let onTranscriptWord: (FeedItem, String, String) -> Void
+    let onTranscriptDismissed: () -> Void
     let onDetailsDismissed: () -> Void
     let onWatchFull: (FeedItem) -> Void
     let onReadArticle: (FeedItem) -> Void
@@ -1333,9 +1394,8 @@ private struct FeedSheetsModifier: ViewModifier {
                 }
                 .environment(store)
             }
-            .fullScreenCover(item: $speakPrompt) { prompt in
-                SpeakView(onClose: { speakPrompt = nil }, initialPrompt: prompt)
-                    .environment(store)
+            .sheet(item: $transcriptItem, onDismiss: onTranscriptDismissed) { item in
+                transcript(item)
             }
             .sheet(item: $shadowingRequest) { request in
                 FeedShadowingSheet(request: request)
@@ -1343,6 +1403,17 @@ private struct FeedSheetsModifier: ViewModifier {
                     .presentationDetents([.medium, .large])
             }
             .modifier(FeedUnfollowAskModifier(model: model))   // FE-22: "Unfollow?" before "Not interested"
+    }
+
+    /// The post's whole transcript; a word tapped in it closes the sheet and opens the word sheet.
+    @ViewBuilder
+    private func transcript(_ item: FeedItem) -> some View {
+        if let controller = transcriptController(item) {
+            FeedTranscriptSheet(item: item, model: model, controller: controller, savedKeys: savedKeys,
+                                onWord: { word, line in onTranscriptWord(item, word, line) })
+                .environment(store)
+                .presentationDetents([.medium, .large])
+        }
     }
 
     private func details(_ item: FeedItem) -> some View {

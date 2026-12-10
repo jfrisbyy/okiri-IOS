@@ -242,7 +242,7 @@ struct SmartSearchOriginalView: View {
 
 // MARK: - Shared pieces
 
-/// "Opening…" with the row's title, and a way out.
+/// "Opening…" with the row's title, and a way out (on paper, as the search page is).
 struct SmartSearchOpeningView: View {
     let title: String
     let detail: String?
@@ -252,26 +252,45 @@ struct SmartSearchOpeningView: View {
         VStack(spacing: Space.lg) {
             HStack {
                 Spacer(minLength: 0)
-                GlassCircleButton(systemImage: "xmark", accessibilityLabel: "Close") { dismiss() }
+                SmartSearchCloseButton { dismiss() }
             }
             Spacer(minLength: 0)
             ProgressView()
-                .tint(Theme.text)
+                .tint(Theme.kitTeal)
             Text(title)
-                .scaledFont(18, weight: .semibold)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(24)
+                .foregroundStyle(Theme.kitInk)
                 .multilineTextAlignment(.center)
             if let detail {
                 Text(detail)
-                    .scaledFont(14)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(14)
+                    .foregroundStyle(Theme.kitSoft)
             }
             Spacer(minLength: 0)
         }
-        .padding(Space.xl)
-        .background(AuraBackground())
+        .padding(.horizontal, KitMetrics.pageMargin)
+        .padding(.vertical, Space.lg)
+        .background { Theme.kitPaper.ignoresSafeArea() }
+        .environment(\.colorScheme, .light)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Opening \(title)")
+    }
+}
+
+/// A plain ink close glyph on paper with a 44 pt hit target.
+struct SmartSearchCloseButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "xmark")
+                .kitSans(17, weight: .semibold)
+                .foregroundStyle(Theme.kitInk)
+                .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Close")
     }
 }
 
@@ -283,19 +302,21 @@ struct SmartSearchOpenFailedView: View {
     var body: some View {
         VStack(spacing: Space.lg) {
             Image(systemName: "exclamationmark.triangle")
-                .scaledFont(36, weight: .semibold)
-                .foregroundStyle(Theme.warningText)
+                .kitSans(32, weight: .regular)
+                .foregroundStyle(Theme.kitAmberText)
                 .accessibilityHidden(true)
             Text(message)
-                .scaledFont(17, weight: .semibold)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(22)
+                .foregroundStyle(Theme.kitInk)
                 .multilineTextAlignment(.center)
             Button("Close") { dismiss() }
-                .buttonStyle(.okiriGlass)
+                .buttonStyle(SmartSearchKitButtonStyle())
         }
-        .padding(Space.xl)
+        .padding(.horizontal, KitMetrics.pageMargin)
+        .padding(.vertical, Space.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(AuraBackground())
+        .background { Theme.kitPaper.ignoresSafeArea() }
+        .environment(\.colorScheme, .light)
     }
 }
 

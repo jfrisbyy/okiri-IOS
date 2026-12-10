@@ -15,25 +15,40 @@
 //  No hearts, no daily goals, no locks: every module opens. Decisions live in
 //  `LearnHome.swift`; this file only draws them and presents.
 //
+//  Drawn on the native kit's paper (Theme/NativeKitTheme.swift): the serif
+//  title, a hairline level block with a teal ring, the forest "Full lesson" and
+//  sand "Mix it up" tiles, the practice modules on tinted paper, outlined tools,
+//  and the path's units as hairline paper blocks. The paper navigation bar holds
+//  the close glyph and keeps the status bar dark on paper.
+//
 
 import Foundation
 import SwiftUI
 
 private enum Layout {
-    static let gutter: CGFloat = 20
+    static let gutter: CGFloat = KitMetrics.pageMargin
     static let sectionSpacing: CGFloat = 26
-    static let titleSize: CGFloat = 34
-    static let titleTracking: CGFloat = -0.8
-    static let cardRadius: CGFloat = 26
-    static let heroRadius: CGFloat = 28
-    static let ring: CGFloat = 84
-    static let ringLine: CGFloat = 8
-    static let coverHeight: CGFloat = 150
+    static let titleSize: CGFloat = 40
+    static let sectionTitleSize: CGFloat = 24
+    static let cardRadius: CGFloat = 16
+    static let heroRadius: CGFloat = 16
+    static let ring: CGFloat = 76
+    static let ringLine: CGFloat = 6
+    static let moduleMinHeight: CGFloat = 150
+    static let moduleTitleSize: CGFloat = 22
+    static let moduleMark: CGFloat = 34
+    static let moduleGlyph: CGFloat = 14
+    static let lockedOpacity: Double = 0.55
     static let gridSpacing: CGFloat = 12
     static let rowIcon: CGFloat = 40
+    static let rowMinHeight: CGFloat = 51
     static let stepIcon: CGFloat = 30
     static let toastBottom: CGFloat = 28
     static let startTileMinHeight: CGFloat = 150
+    static let startTitleSize: CGFloat = 24
+    static let chipRadius: CGFloat = 12
+    /// The practice grid's tinted paper, picked by position so the grid is stable.
+    static let moduleTints: [Color] = [Theme.kitSage, Theme.kitSand, Theme.kitBlush, Theme.kitMint]
 }
 
 /// A transient toast: a capture summary, or the selector's headline when a start
@@ -71,6 +86,32 @@ struct LearnView: View {
     }
 
     var body: some View {
+        NavigationStack {
+            page
+                .background { Theme.kitPaper.ignoresSafeArea() }
+                .foregroundStyle(Theme.kitInk)
+                .tint(Theme.kitTeal)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbarBackground(Theme.kitPaper, for: .navigationBar)
+                .toolbarBackground(.visible, for: .navigationBar)
+                .toolbarColorScheme(.light, for: .navigationBar)
+                .toolbar { toolbarContent }
+                // Learn is paper: system controls draw for a light ground. Kept inside the
+                // stack so the sections and tools Learn presents keep their own look.
+                .environment(\.colorScheme, .light)
+        }
+        .overlay(alignment: .bottom) { toastView }
+        .modifier(presentations)
+        .onChange(of: activeSection) { _, newValue in
+            if let section = newValue { beginActivityTracking(section) } else { finalizeActivity() }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            let now = Date()
+            if phase == .active { activitySession?.resume(at: now) } else { activitySession?.pause(at: now) }
+        }
+    }
+
+    private var page: some View {
         let ring = store.levelRingBadge
         let next = DailyPlanEngine(store: store).whatsNext()
         let path = store.learnPath()
@@ -87,19 +128,23 @@ struct LearnView: View {
                 pathSection(path)
             }
             .padding(.horizontal, Layout.gutter)
-            .padding(.top, Space.sm)
+            .padding(.top, Space.xs)
             .padding(.bottom, Space.xxl * 2)
         }
         .scrollIndicators(.hidden)
-        .background(AuraBackground())
-        .overlay(alignment: .bottom) { toastView }
-        .modifier(presentations)
-        .onChange(of: activeSection) { _, newValue in
-            if let section = newValue { beginActivityTracking(section) } else { finalizeActivity() }
-        }
-        .onChange(of: scenePhase) { _, phase in
-            let now = Date()
-            if phase == .active { activitySession?.resume(at: now) } else { activitySession?.pause(at: now) }
+    }
+
+    /// The way back to the feed: a plain ink glyph in the paper bar.
+    @ToolbarContentBuilder
+    private var toolbarContent: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            Button("Close", systemImage: "xmark") {
+                Haptics.tap()
+                onClose()
+            }
+            .labelStyle(.iconOnly)
+            .tint(Theme.kitInk)
+            .accessibilityHint("Returns to your feed")
         }
     }
 
@@ -114,21 +159,15 @@ struct LearnView: View {
         HStack(alignment: .center, spacing: Space.md) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Learn")
-                    .tracking(Layout.titleTracking)
-                    .scaledFont(Layout.titleSize, weight: .bold)
-                    .foregroundStyle(Theme.text)
+                    .kitDisplay(Layout.titleSize)
+                    .foregroundStyle(Theme.kitInk)
                     .accessibilityAddTraits(.isHeader)
                 Text("French · \(ring.badge) \(LearnPath.bandName(ring.level))")
-                    .scaledFont(15, weight: .medium)
-                    .foregroundStyle(Theme.primaryText)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitSoft)
             }
             Spacer(minLength: 0)
             streakPill
-            GlassCircleButton(systemImage: "xmark", accessibilityLabel: "Close") {
-                Haptics.tap()
-                onClose()
-            }
-            .accessibilityHint("Returns to your feed")
         }
     }
 
@@ -136,10 +175,17 @@ struct LearnView: View {
     private var streakPill: some View {
         let streak = store.currentStreak
         if streak > 0 {
-            GlassPill(tint: Theme.primary) {
+            HStack(spacing: 5) {
                 Image(systemName: "flame.fill")
+                    .foregroundStyle(Theme.kitAmber)
                 Text("\(streak)")
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.kitInk)
             }
+            .kitSans(14, weight: .semibold)
+            .padding(.horizontal, Space.md)
+            .padding(.vertical, 6)
+            .overlay(Capsule().strokeBorder(Theme.kitBorder, lineWidth: KitMetrics.rule))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(streak) day streak")
         }
@@ -152,33 +198,35 @@ struct LearnView: View {
             showLevels = true
         } label: {
             HStack(spacing: Space.lg) {
-                ProgressRing(fraction: ring.fraction, lineWidth: Layout.ringLine, color: Theme.primary) {
+                LessonPaperRing(fraction: ring.fraction, lineWidth: Layout.ringLine, color: Theme.kitTeal) {
                     Text(ring.badge)
-                        .scaledFont(22, weight: .heavy)
-                        .foregroundStyle(Theme.text)
+                        .kitDisplay(22)
+                        .foregroundStyle(Theme.kitInk)
                 }
                 .frame(width: Layout.ring, height: Layout.ring)
                 .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Space.xs) {
                     Text(ring.line)
-                        .scaledFont(18, weight: .bold)
-                        .foregroundStyle(Theme.text)
+                        .kitDisplay(21)
+                        .foregroundStyle(Theme.kitInk)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(ring.goalLine)
-                        .scaledFont(14, weight: .medium)
-                        .foregroundStyle(Theme.primaryText)
+                        .kitSans(14, weight: .medium)
+                        .foregroundStyle(Theme.kitAmberText)
                         .fixedSize(horizontal: false, vertical: true)
                     statsLine
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
-                    .scaledFont(14, weight: .semibold)
-                    .foregroundStyle(Theme.textMuted)
+                    .kitSans(13, weight: .semibold)
+                    .foregroundStyle(Theme.kitSoft)
                     .accessibilityHidden(true)
             }
-            .padding(18)
+            .padding(Space.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+            .background(Theme.kitMenuPaper, in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
+                .strokeBorder(Theme.kitRule, lineWidth: KitMetrics.rule))
             .contentShape(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -193,12 +241,12 @@ struct LearnView: View {
     /// over data that does not exist, D19).
     private var statsLine: some View {
         HStack(spacing: Space.md) {
-            Label("\(store.masteredThisWeek) \(HomeCopy.masteredThisWeekUnit)", systemImage: "checkmark.seal.fill")
+            Label("\(store.masteredThisWeek) \(HomeCopy.masteredThisWeekUnit)", systemImage: "checkmark.seal")
             Label(store.hasRetentionEvidence ? "\(store.overallRetention)% retention" : "Retention —",
                   systemImage: "brain.head.profile")
         }
-        .scaledFont(12, weight: .semibold)
-        .foregroundStyle(Theme.textSecondary)
+        .kitSans(12)
+        .foregroundStyle(Theme.kitSoft)
         .lineLimit(1)
         .minimumScaleFactor(0.8)
     }
@@ -206,6 +254,15 @@ struct LearnView: View {
     private var statsSpoken: String {
         let retention = store.hasRetentionEvidence ? "\(store.overallRetention) percent retention" : "No reviews yet"
         return "\(store.masteredThisWeek) mastered this week. \(retention)"
+    }
+
+    /// A section's serif heading.
+    private func sectionTitle(_ title: String) -> some View {
+        Text(title)
+            .kitDisplay(Layout.sectionTitleSize)
+            .foregroundStyle(Theme.kitInk)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
     }
 
     // MARK: Continue + Mix it up
@@ -223,23 +280,23 @@ struct LearnView: View {
             start(.continueLesson)
         } label: {
             VStack(alignment: .leading, spacing: Space.sm) {
-                Image(systemName: "graduationcap.fill")
-                    .scaledFont(20, weight: .semibold)
-                    .foregroundStyle(.white)
+                Image(systemName: "graduationcap")
+                    .kitSans(20, weight: .semibold)
+                    .foregroundStyle(Theme.kitCream)
                     .accessibilityHidden(true)
                 Spacer(minLength: 0)
                 Text(next.hasLesson ? "Full lesson" : "Lessons")
-                    .scaledFont(13, weight: .semibold)
-                    .foregroundStyle(.white.opacity(0.85))
+                    .kitSans(13, weight: .medium)
+                    .foregroundStyle(Theme.kitCream.opacity(0.85))
                 Text(title)
-                    .scaledFont(18, weight: .bold)
-                    .foregroundStyle(.white)
+                    .kitDisplay(Layout.startTitleSize)
+                    .foregroundStyle(Theme.kitCream)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(Space.lg)
             .frame(maxWidth: .infinity, minHeight: Layout.startTileMinHeight, alignment: .topLeading)
-            .background(Theme.primaryGradient)
-            .clipShape(RoundedRectangle(cornerRadius: Layout.heroRadius, style: .continuous))
+            .background(Theme.kitForest, in: RoundedRectangle(cornerRadius: Layout.heroRadius, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: Layout.heroRadius, style: .continuous))
         }
         .buttonStyle(.plain)
         .pressable()
@@ -255,24 +312,24 @@ struct LearnView: View {
         } label: {
             VStack(alignment: .leading, spacing: Space.sm) {
                 Image(systemName: "shuffle")
-                    .scaledFont(20, weight: .semibold)
-                    .foregroundStyle(.white)
+                    .kitSans(20, weight: .semibold)
+                    .foregroundStyle(Theme.kitTeal)
                     .accessibilityHidden(true)
                 Spacer(minLength: 0)
                 Text("Practice")
-                    .scaledFont(13, weight: .semibold)
-                    .foregroundStyle(.white.opacity(0.85))
+                    .kitSans(13, weight: .medium)
+                    .foregroundStyle(Theme.kitSoft)
                 Text("Mix it up")
-                    .scaledFont(18, weight: .bold)
-                    .foregroundStyle(.white)
+                    .kitDisplay(Layout.startTitleSize)
+                    .foregroundStyle(Theme.kitInk)
             }
             .padding(Space.lg)
             .frame(maxWidth: .infinity, minHeight: Layout.startTileMinHeight, alignment: .topLeading)
-            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.heroRadius, style: .continuous),
-                          tint: Theme.secondary, interactive: true)
+            .background(Theme.kitSand, in: RoundedRectangle(cornerRadius: Layout.heroRadius, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: Layout.heroRadius, style: .continuous))
         }
         .buttonStyle(.plain)
+        .pressable()
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Mix it up")
         .accessibilityHint("Starts a mixed session over everything you're learning")
@@ -285,23 +342,20 @@ struct LearnView: View {
             start(.capstone)
         } label: {
             HStack(spacing: Space.md) {
-                Image(systemName: "flag.checkered")
-                    .scaledFont(17, weight: .semibold)
-                    .foregroundStyle(.white)
-                    .frame(width: Layout.rowIcon, height: Layout.rowIcon)
-                    .glassSurface(in: Circle())
-                    .accessibilityHidden(true)
+                LessonOutlineMark(systemImage: "flag.checkered", size: Layout.rowIcon, glyph: 16)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Capstone challenge").scaledFont(16, weight: .bold).foregroundStyle(.white)
-                    Text("A mixed quiz to test what's stuck").scaledFont(13).foregroundStyle(.white.opacity(0.85))
+                    Text("Capstone challenge").kitDisplay(20).foregroundStyle(Theme.kitInk)
+                    Text("A mixed quiz to test what's stuck").kitSans(13).foregroundStyle(Theme.kitSoft)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "arrow.right").scaledFont(15, weight: .bold).foregroundStyle(.white)
+                Image(systemName: "arrow.right").kitSans(15, weight: .semibold).foregroundStyle(Theme.kitTeal)
                     .accessibilityHidden(true)
             }
             .padding(Space.lg)
-            .background(Theme.indigoGradient)
-            .clipShape(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+            .background(Theme.kitMenuPaper, in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
+                .strokeBorder(Theme.kitRule, lineWidth: KitMetrics.rule))
+            .contentShape(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
         }
         .buttonStyle(.plain)
         .pressable()
@@ -313,25 +367,34 @@ struct LearnView: View {
 
     private func practiceSection(_ next: WhatsNext) -> some View {
         VStack(alignment: .leading, spacing: Space.md) {
-            SectionHeader(title: "Practice")
+            sectionTitle("Practice")
             LazyVGrid(columns: [GridItem(.flexible(), spacing: Layout.gridSpacing),
                                 GridItem(.flexible(), spacing: Layout.gridSpacing)],
                       spacing: Layout.gridSpacing) {
-                ForEach(LearnModule.allCases) { module in
-                    moduleTile(module, next: next)
+                ForEach(Array(LearnModule.allCases.enumerated()), id: \.element.id) { index, module in
+                    moduleTile(module, next: next, tint: moduleTint(index))
                 }
             }
         }
     }
 
-    private func moduleTile(_ module: LearnModule, next: WhatsNext) -> some View {
+    private func moduleTint(_ index: Int) -> Color {
+        Layout.moduleTints[index % Layout.moduleTints.count]
+    }
+
+    /// Whether the store's gate closes this module now (its tap then explains why).
+    private func isLocked(_ module: LearnModule) -> Bool {
+        guard let modality = module.modality else { return false }
+        return !store.canOpen(modality)
+    }
+
+    private func moduleTile(_ module: LearnModule, next: WhatsNext, tint: Color) -> some View {
         let subtitle = moduleSubtitle(module, next: next)
+        let locked = isLocked(module)
         return Button {
             open(module)
         } label: {
-            CoverCard(title: module.title, subtitle: subtitle, systemImage: module.systemImage,
-                      colors: moduleColors(module))
-                .frame(height: Layout.coverHeight)
+            moduleFace(module, subtitle: subtitle, tint: tint, locked: locked)
         }
         .buttonStyle(.plain)
         .pressable()
@@ -340,9 +403,44 @@ struct LearnView: View {
         .accessibilityAddTraits(.isButton)
     }
 
+    private func moduleFace(_ module: LearnModule, subtitle: String, tint: Color, locked: Bool) -> some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            HStack(alignment: .top) {
+                LessonOutlineMark(systemImage: module.systemImage, size: Layout.moduleMark, glyph: Layout.moduleGlyph)
+                Spacer(minLength: 0)
+                if locked {
+                    Image(systemName: "lock.fill")
+                        .kitSans(13, weight: .semibold)
+                        .foregroundStyle(Theme.kitSoft)
+                        .accessibilityHidden(true)
+                }
+            }
+            Spacer(minLength: Space.sm)
+            Text(module.title)
+                .kitDisplay(Layout.moduleTitleSize)
+                .foregroundStyle(Theme.kitInk)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Text(subtitle)
+                .kitSans(13)
+                .foregroundStyle(Theme.kitSoft)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(Space.md)
+        .frame(maxWidth: .infinity, minHeight: Layout.moduleMinHeight, alignment: .topLeading)
+        .background(tint, in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+        .opacity(locked ? Layout.lockedOpacity : 1)
+        .contentShape(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+    }
+
     /// Review shows its live count (UX-15: "due" only once anything was reviewed);
     /// Read below its coverage bar says it holds short pieces (the bridge, D5).
+    /// A module the store's gate closes shows the store's own reason.
     private func moduleSubtitle(_ module: LearnModule, next: WhatsNext) -> String {
+        if let modality = module.modality, !store.canOpen(modality) {
+            return store.unlockCondition(for: modality) ?? ReadinessCopy.lockedLabel
+        }
         switch module {
         case .review:
             return HomeCopy.deckCardStat(due: next.reviewsDue, showsDueCount: next.showsDueCount)
@@ -350,17 +448,6 @@ struct LearnView: View {
             return ReadinessCopy.bridgeStat
         default:
             return module.subtitle
-        }
-    }
-
-    private func moduleColors(_ module: LearnModule) -> [Color] {
-        switch module {
-        case .speak: return [Theme.primaryGradientStart, Theme.primaryDark]
-        case .talk: return [Color(hex: "E11D48"), Color(hex: "9F1239")]
-        case .read: return [Theme.secondary, Color(hex: "115E59")]
-        case .review: return [Theme.purple, Theme.indigo]
-        case .listen: return [Color(hex: "7C3AED"), Color(hex: "4C1D95")]
-        case .watch: return [Theme.indigo, Color(hex: "1E1B4B")]
         }
     }
 
@@ -394,7 +481,7 @@ struct LearnView: View {
         let areas = showsDueCount ? focusAreas : []
         if !areas.isEmpty {
             VStack(alignment: .leading, spacing: Space.md) {
-                SectionHeader(title: "Focus")
+                sectionTitle("Focus")
                 HStack(spacing: Space.sm) {
                     ForEach(areas) { area in
                         focusChip(area)
@@ -411,15 +498,22 @@ struct LearnView: View {
             startScoped(.dueInCategory(area.category))
         } label: {
             VStack(alignment: .leading, spacing: 2) {
-                Text(area.category.label).scaledFont(14, weight: .bold).foregroundStyle(Theme.text)
-                Text(detail).scaledFont(12).foregroundStyle(Theme.textSecondary)
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(area.category.lessonKitTone)
+                        .frame(width: 6, height: 6)
+                        .accessibilityHidden(true)
+                    Text(area.category.label).kitSans(14, weight: .semibold).foregroundStyle(Theme.kitInk)
+                }
+                Text(detail).kitSans(12).foregroundStyle(Theme.kitSoft)
             }
             .padding(.horizontal, Space.md)
             .padding(.vertical, Space.sm)
             .frame(minHeight: Theme.minimumHitTarget)
-            .glassSurface(in: RoundedRectangle(cornerRadius: 18, style: .continuous),
-                          tint: area.category.color, interactive: true)
-            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .background(Theme.kitMenuPaper, in: RoundedRectangle(cornerRadius: Layout.chipRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Layout.chipRadius, style: .continuous)
+                .strokeBorder(Theme.kitBorder, lineWidth: KitMetrics.rule))
+            .contentShape(RoundedRectangle(cornerRadius: Layout.chipRadius, style: .continuous))
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
@@ -432,7 +526,7 @@ struct LearnView: View {
 
     private var toolsSection: some View {
         VStack(alignment: .leading, spacing: Space.md) {
-            SectionHeader(title: "Tools")
+            sectionTitle("Tools")
             ScrollView(.horizontal) {
                 HStack(spacing: Space.sm) {
                     ForEach([HomeResource.translator, .tenses, .accent, .idioms, .scenarios, .gaps]) { resource in
@@ -441,7 +535,7 @@ struct LearnView: View {
                         } label: {
                             Label(resource.label, systemImage: resource.icon)
                         }
-                        .buttonStyle(.okiriGlass)
+                        .buttonStyle(KitOutlineButtonStyle())
                     }
                 }
                 .padding(.vertical, 2)
@@ -453,42 +547,45 @@ struct LearnView: View {
     private var libraryRow: some View {
         let words = store.visibleGaps.count + store.masteredGaps.count
         let clips = store.savedFeedItems.count
-        return Button {
-            open(HomeSection.deck)
-        } label: {
-            HStack(spacing: Space.md) {
-                Image(systemName: "books.vertical.fill")
-                    .scaledFont(17, weight: .semibold)
-                    .foregroundStyle(.white)
-                    .frame(width: Layout.rowIcon, height: Layout.rowIcon)
-                    .background(Circle().fill(Theme.secondary))
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Library").scaledFont(17, weight: .bold).foregroundStyle(Theme.text)
-                    Text("\(HomeCopy.wordCount(words)) · \(clips) saved clip\(clips == 1 ? "" : "s")")
-                        .scaledFont(13).foregroundStyle(Theme.textSecondary)
+        return VStack(spacing: 0) {
+            KitRule()
+            Button {
+                open(HomeSection.deck)
+            } label: {
+                HStack(spacing: Space.md) {
+                    Image(systemName: "books.vertical")
+                        .kitSans(17, weight: .semibold)
+                        .foregroundStyle(Theme.kitMoss)
+                        .frame(width: Layout.stepIcon)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Library").kitDisplay(20).foregroundStyle(Theme.kitInk)
+                        Text("\(HomeCopy.wordCount(words)) · \(clips) saved clip\(clips == 1 ? "" : "s")")
+                            .kitSans(13).foregroundStyle(Theme.kitSoft)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").kitSans(12, weight: .semibold).foregroundStyle(Theme.kitSoft)
+                        .accessibilityHidden(true)
                 }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").scaledFont(14, weight: .semibold).foregroundStyle(Theme.textMuted)
-                    .accessibilityHidden(true)
+                .padding(.vertical, Space.sm)
+                .frame(maxWidth: .infinity, minHeight: Layout.rowMinHeight, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .padding(Space.lg)
-            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityHint("Opens your words, phrases and saved clips")
+            KitRule()
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityHint("Opens your words, phrases and saved clips")
     }
 
     // MARK: Path
 
     private func pathSection(_ units: [LearnUnit]) -> some View {
         VStack(alignment: .leading, spacing: Space.md) {
-            SectionHeader(title: "Your path")
+            sectionTitle("Your path")
             Text("Pass every full lesson of your level to move up. Lessons pick what you need next.")
-                .scaledFont(14)
-                .foregroundStyle(Theme.textSecondary)
+                .kitSans(14)
+                .foregroundStyle(Theme.kitSoft)
                 .fixedSize(horizontal: false, vertical: true)
             ForEach(units) { unit in
                 LearnUnitCard(unit: unit, isExpanded: isExpanded(unit),
@@ -528,7 +625,7 @@ struct LearnView: View {
         case .lesson(let lesson):
             activeLesson = lesson
         case .empty(let headline):
-            showToast(headline, icon: "checkmark.circle", tint: Theme.success)
+            showToast(headline, icon: "checkmark.circle", tint: Theme.kitTeal)
         }
     }
 
@@ -550,7 +647,7 @@ struct LearnView: View {
     private func open(_ section: HomeSection) {
         if let modality = section.modality, !store.canOpen(modality) {
             showToast(store.unlockCondition(for: modality) ?? ReadinessCopy.lockedLabel,
-                      icon: "info.circle", tint: Theme.textMuted)
+                      icon: "info.circle", tint: Theme.kitSoft)
             return
         }
         Haptics.select()
@@ -560,7 +657,7 @@ struct LearnView: View {
     private func open(_ resource: HomeResource) {
         if let modality = resource.modality, !store.canOpen(modality) {
             showToast(store.unlockCondition(for: modality) ?? ReadinessCopy.lockedLabel,
-                      icon: "info.circle", tint: Theme.textMuted)
+                      icon: "info.circle", tint: Theme.kitSoft)
             return
         }
         Haptics.select()
@@ -590,7 +687,7 @@ struct LearnView: View {
         let newGaps = store.capturedGapCount - sectionBaselineCaptures
         if newGaps > 0 {
             Haptics.success()
-            showToast(HomeCopy.captured(newGaps), icon: "checkmark.seal.fill", tint: Theme.success)
+            showToast(HomeCopy.captured(newGaps), icon: "checkmark.seal.fill", tint: Theme.kitTeal)
         }
     }
 
@@ -611,14 +708,16 @@ struct LearnView: View {
     @ViewBuilder private var toastView: some View {
         if let toast {
             HStack(spacing: Space.sm) {
-                Image(systemName: toast.icon).scaledFont(16).foregroundStyle(toast.tint)
+                Image(systemName: toast.icon).kitSans(16).foregroundStyle(toast.tint)
                     .accessibilityHidden(true)
-                Text(toast.text).scaledFont(15, weight: .semibold).foregroundStyle(Theme.text)
+                Text(toast.text).kitSans(15, weight: .semibold).foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, Space.lg)
             .padding(.vertical, Space.md)
-            .glassSurface(in: Capsule())
+            .background(Theme.kitMenuPaper, in: Capsule())
+            .overlay(Capsule().strokeBorder(Theme.kitBorder, lineWidth: KitMetrics.rule))
+            .shadow(color: Theme.kitInk.opacity(0.08), radius: 10, y: 3)
             .padding(.horizontal, Space.xxl)
             .padding(.bottom, Layout.toastBottom)
             .transition(reduceMotion ? AnyTransition.opacity
@@ -711,18 +810,19 @@ private struct LearnUnitCard: View {
                 .padding(.bottom, Space.md)
             }
         }
-        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous),
-                      tint: unit.isCurrent ? Theme.primary.opacity(0.35) : nil)
+        .background(Theme.kitMenuPaper, in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
+            .strokeBorder(unit.isCurrent ? Theme.kitSelectedStroke : Theme.kitRule, lineWidth: KitMetrics.rule))
     }
 
     private var headerButton: some View {
         Button(action: onToggle) {
             HStack(spacing: Space.md) {
-                ProgressRing(fraction: unit.total > 0 ? Double(unit.passed) / Double(unit.total) : 0,
-                             lineWidth: 4, color: Theme.primary) {
+                LessonPaperRing(fraction: unit.total > 0 ? Double(unit.passed) / Double(unit.total) : 0,
+                                lineWidth: 3, color: Theme.kitTeal) {
                     Text(unit.level.rawValue)
-                        .scaledFont(12, weight: .heavy)
-                        .foregroundStyle(Theme.text)
+                        .kitSans(12, weight: .semibold)
+                        .foregroundStyle(Theme.kitInk)
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
                 }
@@ -730,17 +830,17 @@ private struct LearnUnitCard: View {
                 .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(unit.title)
-                        .scaledFont(17, weight: .bold)
-                        .foregroundStyle(Theme.text)
+                        .kitDisplay(20)
+                        .foregroundStyle(Theme.kitInk)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(unit.isCurrent ? "Your level · \(unit.progressLine)" : unit.progressLine)
-                        .scaledFont(13)
-                        .foregroundStyle(unit.isCurrent ? Theme.primaryText : Theme.textSecondary)
+                        .kitSans(13)
+                        .foregroundStyle(unit.isCurrent ? Theme.kitAmberText : Theme.kitSoft)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                    .scaledFont(14, weight: .semibold)
-                    .foregroundStyle(Theme.textMuted)
+                    .kitSans(13, weight: .semibold)
+                    .foregroundStyle(Theme.kitSoft)
                     .accessibilityHidden(true)
             }
             .padding(Space.lg)
@@ -762,24 +862,24 @@ private struct LearnStepRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: Space.md) {
             Image(systemName: symbol)
-                .scaledFont(18, weight: .semibold)
+                .kitSans(17, weight: .semibold)
                 .foregroundStyle(tint)
                 .frame(width: Layout.stepIcon)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(step.name)
-                    .scaledFont(15, weight: step.state == .next ? .bold : .semibold)
-                    .foregroundStyle(Theme.text)
+                    .kitSans(15, weight: step.state == .next ? .semibold : .regular)
+                    .foregroundStyle(Theme.kitInk)
                     .fixedSize(horizontal: false, vertical: true)
                 if !step.summary.isEmpty {
                     Text(step.summary)
-                        .scaledFont(13)
-                        .foregroundStyle(Theme.textSecondary)
+                        .kitSans(13)
+                        .foregroundStyle(Theme.kitSoft)
                         .lineLimit(2)
                 }
                 if let label = step.state.label {
                     Text(label)
-                        .scaledFont(12, weight: .semibold)
+                        .kitSans(12, weight: .semibold)
                         .foregroundStyle(tint)
                 }
             }
@@ -787,7 +887,7 @@ private struct LearnStepRow: View {
             Spacer(minLength: 0)
             if step.state == .next {
                 Button("Start", action: onStart)
-                    .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
+                    .buttonStyle(KitFilledButtonStyle())
                     .accessibilityLabel("Start \(step.name)")
                     .accessibilityHint("Starts this full lesson")
             }
@@ -806,10 +906,10 @@ private struct LearnStepRow: View {
 
     private var tint: Color {
         switch step.state {
-        case .passed: return Theme.successText
-        case .next: return Theme.primaryText
-        case .started: return Theme.accent
-        case .upcoming: return Theme.textMuted
+        case .passed: return Theme.kitTeal
+        case .next: return Theme.kitAmberText
+        case .started: return Theme.kitMoss
+        case .upcoming: return Theme.kitSoft
         }
     }
 }

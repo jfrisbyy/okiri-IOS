@@ -11,6 +11,8 @@
 //  phrase; read-aloud, the level switch, save, share and follow sit around the text.
 //  Shared by curated library pieces and news summaries, discover pieces and stories.
 //  The page pieces live in ArticleMagazineViews.swift; the page plan in ArticleLayout.
+//  It wears the native kit (Theme/NativeKitTheme.swift): warm paper, ink, the editorial
+//  serif, hairlines, a teal action and amber kickers, like the feed's editorial posts.
 //
 
 import Foundation
@@ -102,9 +104,16 @@ struct ArticleReaderView: View {
     var body: some View {
         if startsPrepared, version == nil, feedModel?.preparedArticleIsCurrent(article) != true {
             ContentUnavailableView("Article unavailable", systemImage: "doc.text")
+                .foregroundStyle(Theme.kitInk)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Theme.kitPaper.ignoresSafeArea())
+                .environment(\.colorScheme, .light)
+                .toolbarBackground(Theme.kitPaper, for: .navigationBar)
+                .toolbarColorScheme(.light, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button("Close") { dismiss() }
+                            .tint(Theme.kitTeal)
                     }
                 }
         } else {
@@ -117,7 +126,7 @@ struct ArticleReaderView: View {
             title: current.title,
             level: current.level,
             levelLabel: current.levelLabel,
-            tint: current.category.map { Color(hex: $0.hex) } ?? Theme.primary,
+            tint: current.category.map { Color(hex: $0.hex) } ?? Theme.kitTeal,
             text: current.body,
             sourceTab: "read",
             meta: ArticleMeta(article: current),
@@ -202,10 +211,37 @@ private struct GlossTarget: Identifiable {
     var captureAccess: LibraryAccess? = nil
 }
 
-/// Drawing values for the reader's cards and the word sheet (design tokens; the
+/// Drawing values for the reader's notes and the word sheet (design tokens; the
 /// page's own type and spacing are in Theme/Magazine.swift).
 private enum ReaderLayout {
-    static let cardRadius: CGFloat = 22
+    /// A kit note on paper (sand or mint) and its inner padding.
+    static let noteRadius: CGFloat = 14
+    static let notePadding: CGFloat = 14
+    /// The word sheet's note field and its square listen controls.
+    static let fieldRadius: CGFloat = 14
+    static let sheetSquare: CGFloat = 44
+    static let sheetSquareRadius: CGFloat = 12
+    /// A saved word's wash and honey underline in the body.
+    static let savedWashOpacity: Double = 0.6
+    static let savedUnderline: CGFloat = 1.5
+    /// The headword on the word sheet (serif): a short word, and a long phrase.
+    static let headword: CGFloat = 34
+    static let headwordLong: CGFloat = 24
+}
+
+/// The kit's quiet notes on paper: sand for a notice or a failure, mint for good news.
+private extension View {
+    func readerSandNote() -> some View {
+        self.padding(ReaderLayout.notePadding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.kitSand, in: RoundedRectangle(cornerRadius: ReaderLayout.noteRadius, style: .continuous))
+    }
+
+    func readerMintNote() -> some View {
+        self.padding(ReaderLayout.notePadding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.kitMint, in: RoundedRectangle(cornerRadius: ReaderLayout.noteRadius, style: .continuous))
+    }
 }
 
 // MARK: - Word-tappable reader core
@@ -325,9 +361,15 @@ struct WordReader: View {
     /// one tap from a deck card, so it has to be a headword (read-4-1).
     private var keyVocab: [String] { KeyVocabulary.words(in: text) }
 
-    /// The story's tint as TEXT on the dark ground: a deep category colour is
-    /// walked toward white until it reads (labels, chips, the source link).
-    private var tintText: Color { Theme.readableOnTint(tint) }
+    /// The headline's ink: forest for discover pieces and stories (as their feed posts set
+    /// them), ink for news and curated pieces.
+    private var headlineInk: Color {
+        guard let kind = meta.kind else { return Theme.kitInk }
+        switch kind {
+        case .news: return Theme.kitInk
+        case .discover, .story: return Theme.kitForest
+        }
+    }
 
     /// The page plan: the lead photo and the body's paragraphs, photos, pull quote and breaks.
     private var plan: ArticlePlan {
@@ -340,7 +382,7 @@ struct WordReader: View {
         let page = plan
         let pageBlocks = blocks
         return ZStack(alignment: .top) {
-            Theme.background.ignoresSafeArea()
+            Theme.kitPaper.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     opening(page.lead)
@@ -354,6 +396,11 @@ struct WordReader: View {
             if selectionMode { selectionHint }
             ArticleTopBar(title: title, shareURL: meta.sourceLink, feed: feed, onBack: close)
         }
+        .foregroundStyle(Theme.kitInk)
+        // The reader's own controls draw for paper; the sheets it presents (below) keep theirs.
+        .environment(\.colorScheme, .light)
+        // Dark status-bar content on paper; over a hero photo the photo's dark top keeps it light.
+        .preferredColorScheme(page.lead == nil ? ColorScheme.light : nil)
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         // The story is read aloud from inside this screen; leaving it must not
@@ -419,7 +466,7 @@ struct WordReader: View {
             ArticleHeroView(image: lead, tint: tint, onDisplay: { loadedHeroURL = $0 }) { zoomed = lead }
                 .frame(maxWidth: .infinity)
             if loadedHeroURL == lead.url {
-                ArticleCreditLine(image: lead)
+                ArticleCreditLine(image: lead, color: Theme.kitSoft)
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .articleColumn()
                 .padding(.top, Space.xs)
@@ -433,7 +480,7 @@ struct WordReader: View {
             }
             ArticleMastheadView(masthead: meta.masthead ?? meta.sourceName ?? ReaderCopy.libraryMasthead,
                                 creditLabel: meta.creditLabel, regionLabel: meta.regionLabel,
-                                regionEmoji: meta.regionEmoji, tint: tint)
+                                regionEmoji: meta.regionEmoji, tint: tint, rule: mastheadRule)
                 .articleColumn()
                 .padding(.top, meta.kind == nil ? MagazineSpace.topBarClearance : Space.md)
             titleBlock(textFirst: true)
@@ -441,16 +488,24 @@ struct WordReader: View {
         }
     }
 
+    /// The masthead's hairline: ink for news (as the feed's news post sets it), the paper rule otherwise.
+    private var mastheadRule: Color {
+        guard let kind = meta.kind else { return Theme.kitRule }
+        switch kind {
+        case .news: return Theme.kitInk
+        case .discover, .story: return Theme.kitRule
+        }
+    }
+
     private func titleBlock(textFirst: Bool) -> some View {
         VStack(alignment: .leading, spacing: MagazineSpace.header) {
             ArticleTitleBlock(title: title, kicker: meta.kicker, standfirst: meta.standfirst,
-                              tint: tint, textFirst: textFirst)
+                              tint: tint, textFirst: textFirst, headlineColor: headlineInk)
             ArticleBylineRow(masthead: meta.masthead, publishedLabel: meta.publishedLabel, minutes: minutes,
                              levelLabel: levelLabel ?? level.rawValue, tint: tint, levelSwitch: levelSwitch)
             if let failed = levelSwitch?.failed { levelFailure(failed) }
             if !blocks.isEmpty { ArticleListenControl(text: text, tint: tint) }
-            Rectangle().fill(MagazineColor.rule).frame(height: MagazineSpace.ruleWeight)
-                .accessibilityHidden(true)
+            KitRule()
         }
         .articleColumn()
     }
@@ -458,9 +513,10 @@ struct WordReader: View {
     private func levelFailure(_ failed: CEFRLevel) -> some View {
         Label("The \(failed.rawValue) version isn't ready yet. Try again in a moment.",
               systemImage: "exclamationmark.circle")
-            .scaledFont(MagazineType.byline, weight: .medium)
-            .foregroundStyle(Theme.warningText)
+            .kitSans(MagazineType.byline, weight: .medium)
+            .foregroundStyle(Theme.kitInk)
             .fixedSize(horizontal: false, vertical: true)
+            .readerSandNote()
     }
 
     // MARK: Page body
@@ -474,7 +530,7 @@ struct WordReader: View {
                 ContextualCaptureText(
                     source: source,
                     font: bodyFont(MagazineType.body, weight: .regular),
-                    foreground: Theme.text,
+                    foreground: Theme.kitInk,
                     onSelection: openSelection
                 )
                 .articleColumn()
@@ -485,7 +541,7 @@ struct WordReader: View {
             } else {
                 Text(text)
                     .font(bodyFont(MagazineType.body, weight: .regular))
-                    .foregroundStyle(Theme.text)
+                    .foregroundStyle(Theme.kitInk)
                     .articleColumn()
                     .padding(.vertical, Space.xl)
             }
@@ -501,10 +557,10 @@ struct WordReader: View {
 
     private var hintRow: some View {
         HStack(spacing: 6) {
-            Image(systemName: "hand.tap.fill").scaledFont(11).foregroundStyle(tintText)
+            Image(systemName: "hand.tap.fill").scaledFont(11).foregroundStyle(Theme.kitTeal)
                 .accessibilityHidden(true)
             Text("Tap any word to translate · Hold and drag across up to \(Tuning.maxCaptureWords) words for a phrase")
-                .scaledFont(12, weight: .medium).foregroundStyle(Theme.textSecondary)
+                .kitSans(12, weight: .medium).foregroundStyle(Theme.kitSoft)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
@@ -518,15 +574,17 @@ struct WordReader: View {
     private var sourceLink: some View {
         if let url = meta.sourceLink {
             Link(destination: url) {
+                // The kit's filled action, drawn by hand: a Link takes no button style here.
                 HStack(spacing: 6) {
-                    Text("Read the full story").scaledFont(14, weight: .semibold)
+                    Text("Read the full story").kitSans(15, weight: .semibold)
                     Image(systemName: "arrow.up.right").scaledFont(11, weight: .bold)
                         .accessibilityHidden(true)
                 }
-                .foregroundStyle(.white)
-                .padding(.horizontal, Space.lg)
+                .foregroundStyle(Theme.kitCream)
+                .padding(.horizontal, Space.xl)
                 .frame(minHeight: Theme.minimumHitTarget)
-                .glassSurface(in: Capsule(), tint: tint, interactive: true)
+                .background(Theme.kitTeal, in: RoundedRectangle(cornerRadius: ReaderLayout.noteRadius, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: ReaderLayout.noteRadius, style: .continuous))
             }
             .accessibilityLabel(meta.sourceName.map { "Read the full story at \($0)" } ?? "Read the full story")
             .accessibilityHint("Opens the original article outside the app")
@@ -541,15 +599,11 @@ struct WordReader: View {
                 "This is the opening excerpt \(meta.sourceName ?? "the news service") shares — the story continues on their site.",
                 systemImage: "text.append"
             )
-            .scaledFont(13, weight: .medium).foregroundStyle(Theme.textSecondary)
+            .kitSans(13, weight: .medium).foregroundStyle(Theme.kitInk)
             .fixedSize(horizontal: false, vertical: true)
             sourceLink
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Space.lg)
-        .background(Theme.card)
-        .clipShape(.rect(cornerRadius: ReaderLayout.cardRadius))
-        .overlay(RoundedRectangle(cornerRadius: ReaderLayout.cardRadius).stroke(Theme.border, lineWidth: 0.5))
+        .readerSandNote()
     }
 
     /// A story whose text never arrived. Rare — the feed drops textless
@@ -557,18 +611,14 @@ struct WordReader: View {
     private var emptyBody: some View {
         VStack(alignment: .leading, spacing: Space.md) {
             Label("No text available for this story", systemImage: "doc.text.magnifyingglass")
-                .scaledFont(15, weight: .bold).foregroundStyle(Theme.text)
+                .kitSans(15, weight: .semibold).foregroundStyle(Theme.kitInk)
                 .fixedSize(horizontal: false, vertical: true)
             Text("The news service didn't send anything to read here, so there are no words to tap.")
-                .scaledFont(14).foregroundStyle(Theme.textSecondary)
+                .kitSans(14).foregroundStyle(Theme.kitSoft)
                 .fixedSize(horizontal: false, vertical: true)
             sourceLink
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Space.lg)
-        .background(Theme.card)
-        .clipShape(.rect(cornerRadius: ReaderLayout.cardRadius))
-        .overlay(RoundedRectangle(cornerRadius: ReaderLayout.cardRadius).stroke(Theme.border, lineWidth: 0.5))
+        .readerSandNote()
     }
 
     // MARK: Body
@@ -640,27 +690,27 @@ struct WordReader: View {
     private func blockView(_ block: ContentBlock, endMark: Bool, savedKeys: Set<String>) -> some View {
         switch block.kind {
         case .heading:
-            tokenFlow(block, size: MagazineType.heading, weight: .bold, color: Theme.text, endMark: false, savedKeys: savedKeys)
+            tokenFlow(block, size: MagazineType.heading, weight: .bold, color: Theme.kitInk, endMark: false, savedKeys: savedKeys)
                 .padding(.top, Space.sm)
                 .accessibilityAddTraits(.isHeader)
         case .bullet:
             HStack(alignment: .top, spacing: 10) {
-                Circle().fill(tint).frame(width: 6, height: 6).padding(.top, 11)
+                Circle().fill(Theme.kitAmber).frame(width: 6, height: 6).padding(.top, 11)
                     .accessibilityHidden(true)
-                tokenFlow(block, size: MagazineType.body, weight: .regular, color: Theme.text, endMark: endMark, savedKeys: savedKeys)
+                tokenFlow(block, size: MagazineType.body, weight: .regular, color: Theme.kitInk, endMark: endMark, savedKeys: savedKeys)
             }
         case .numbered:
             HStack(alignment: .top, spacing: 10) {
                 Text("\(block.number ?? 1)")
-                    .scaledFont(13, weight: .bold).foregroundStyle(.white)
-                    .frame(width: 22 * Theme.chromeScale(typeScale), height: 22 * Theme.chromeScale(typeScale)).background(tint).clipShape(.circle)
-                tokenFlow(block, size: MagazineType.body, weight: .regular, color: Theme.text, endMark: endMark, savedKeys: savedKeys)
+                    .kitSans(13, weight: .semibold).foregroundStyle(Theme.kitCream)
+                    .frame(width: 22 * Theme.chromeScale(typeScale), height: 22 * Theme.chromeScale(typeScale)).background(Theme.kitForest).clipShape(.circle)
+                tokenFlow(block, size: MagazineType.body, weight: .regular, color: Theme.kitInk, endMark: endMark, savedKeys: savedKeys)
             }
         case .paragraph:
             if let cap = dropCap(for: block) {
                 dropCapFlow(block, cap: cap, endMark: endMark, savedKeys: savedKeys)
             } else {
-                tokenFlow(block, size: MagazineType.body, weight: .regular, color: Theme.text, endMark: endMark, savedKeys: savedKeys)
+                tokenFlow(block, size: MagazineType.body, weight: .regular, color: Theme.kitInk, endMark: endMark, savedKeys: savedKeys)
             }
         }
     }
@@ -695,9 +745,9 @@ struct WordReader: View {
         return DropCapFlowLayout(spacing: MagazineSpace.wordSpacing, lineSpacing: MagazineSpace.lineSpacing,
                                  gap: MagazineSpace.dropCapGap) {
             dropCapLetter(cap.cap, token: first)
-            tokenView(first, shown: cap.rest, size: MagazineType.body, weight: .regular, color: Theme.text, savedKeys: savedKeys)
+            tokenView(first, shown: cap.rest, size: MagazineType.body, weight: .regular, color: Theme.kitInk, savedKeys: savedKeys)
             ForEach(block.tokens.dropFirst()) { token in
-                tokenView(token, shown: token.text, size: MagazineType.body, weight: .regular, color: Theme.text, savedKeys: savedKeys)
+                tokenView(token, shown: token.text, size: MagazineType.body, weight: .regular, color: Theme.kitInk, savedKeys: savedKeys)
             }
             if endMark { endMarkView(size: MagazineType.body) }
         }
@@ -707,7 +757,7 @@ struct WordReader: View {
         Text(letter)
             .font(Theme.scaledFontValue(MagazineType.body * MagazineType.dropCapScale, weight: .bold, design: .serif,
                                         for: sizeCategory, relativeTo: Theme.textStyle(forSize: MagazineType.body)))
-            .foregroundStyle(isHighlighted(token.id) ? Theme.text : tintText)
+            .foregroundStyle(isHighlighted(token.id) ? Theme.kitInk : Theme.kitForest)
             .lineLimit(1)
             .fixedSize()
             .padding(.top, -MagazineType.body * 0.35)
@@ -720,7 +770,7 @@ struct WordReader: View {
     private func endMarkView(size: CGFloat) -> some View {
         Text("■")
             .font(bodyFont(size * 0.6, weight: .regular))
-            .foregroundStyle(tint)
+            .foregroundStyle(Theme.kitAmber)
             .padding(.top, size * 0.3)
             .accessibilityHidden(true)
     }
@@ -743,16 +793,17 @@ struct WordReader: View {
         // the word sheet (read-11-5).
         let saved = lookupable && (savedTerms.contains(headword.lowercased())
                                    || KeyVocabulary.isSaved(headword, in: savedKeys))
-        let bg: Color = highlighted ? tint.opacity(0.3) : (saved ? Theme.primaryLight : .clear)
+        let bg: Color = highlighted ? Theme.kitSelectedFill
+            : (saved ? Theme.kitHighlight.opacity(ReaderLayout.savedWashOpacity) : .clear)
         let wordView = Text(shown)
             .font(bodyFont(size, weight: weight))
-            .foregroundStyle(highlighted ? Theme.text : color)
+            .foregroundStyle(highlighted ? Theme.kitInk : color)
             .padding(.horizontal, 2.5).padding(.vertical, 1)
             .background(bg)
             .clipShape(.rect(cornerRadius: 5))
             .overlay(alignment: .bottom) {
                 if saved && !highlighted {
-                    Rectangle().fill(Theme.primary.opacity(0.5)).frame(height: 1.5)
+                    Rectangle().fill(Theme.kitHoney).frame(height: ReaderLayout.savedUnderline)
                 }
             }
             .contentShape(.rect)
@@ -802,7 +853,7 @@ struct WordReader: View {
         if !keyVocab.isEmpty {
             let savedKeys = store.savedHeadwordKeys()
             VStack(alignment: .leading, spacing: Space.md) {
-                SectionHeader(title: "Key Vocabulary", trailing: "\(keyVocab.count) words")
+                keyVocabHeader
                 FlowLayout(spacing: 8, lineSpacing: 8) {
                     ForEach(keyVocab, id: \.self) { word in
                         keyVocabChip(word, saved: savedTerms.contains(word.lowercased())
@@ -814,6 +865,22 @@ struct WordReader: View {
         }
     }
 
+    /// "Key Vocabulary" in the kit serif over a hairline, with the count in soft sans.
+    private var keyVocabHeader: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text("Key Vocabulary")
+                .kitDisplay(22)
+                .foregroundStyle(Theme.kitInk)
+                .accessibilityAddTraits(.isHeader)
+            Spacer()
+            Text("\(keyVocab.count) words")
+                .kitSans(13, weight: .medium)
+                .foregroundStyle(Theme.kitSoft)
+        }
+        .padding(.bottom, Space.sm)
+        .kitRuleBelow()
+    }
+
     private func keyVocabChip(_ word: String, saved: Bool) -> some View {
         Button {
             Haptics.tap()
@@ -823,13 +890,14 @@ struct WordReader: View {
                 Text(word).scaledFont(14, weight: .semibold)
                 Image(systemName: saved ? "checkmark.circle.fill" : "plus.circle")
                     .scaledFont(12)
+                    .foregroundStyle(Theme.kitTeal)
                     .accessibilityHidden(true)
             }
-            .foregroundStyle(saved ? Theme.successText : tintText)
+            .foregroundStyle(saved ? Theme.kitTeal : Theme.kitInk)
             .padding(.horizontal, 12).padding(.vertical, 8)
-            .background(saved ? Theme.successLight : tint.opacity(0.14))
+            .background(saved ? Theme.kitMint : Color.clear)
             .clipShape(.capsule)
-            .overlay(Capsule().stroke(saved ? Theme.success.opacity(0.3) : tint.opacity(0.3), lineWidth: 0.5))
+            .overlay(Capsule().strokeBorder(saved ? Theme.kitSelectedStroke : Theme.kitBorder, lineWidth: KitMetrics.rule))
             .frame(minHeight: Theme.minimumHitTarget)
         }
         .buttonStyle(.plain)
@@ -841,10 +909,10 @@ struct WordReader: View {
     private var savedFooter: some View {
         Label("\(savedTerms.count) word\(savedTerms.count == 1 ? "" : "s") added to \(HomeCopy.myWordsTitle)",
               systemImage: "checkmark.seal.fill")
-            .scaledFont(13, weight: .semibold).foregroundStyle(Theme.successText)
+            .kitSans(13, weight: .semibold).foregroundStyle(Theme.kitTeal)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 12)
-            .background(Theme.successLight).clipShape(.capsule)
+            .background(Theme.kitMint).clipShape(.capsule)
     }
 
     // MARK: Selection hint
@@ -859,9 +927,9 @@ struct WordReader: View {
                     .scaledFont(13, weight: .semibold)
                     .multilineTextAlignment(.center)
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(Theme.kitCream)
             .padding(.horizontal, 16).padding(.vertical, 11)
-            .glassSurface(in: Capsule(), tint: Theme.primary)
+            .background(Theme.kitForest, in: Capsule())
             .softLift(radius: 12, y: 4, strength: 2)
             .padding(.bottom, 36)
             // Reduce Motion: the hint fades in instead of sliding up.
@@ -1277,26 +1345,31 @@ struct GlossSheet: View {
         }
     }
 
+    /// The kit word card, as the Watch word sheet (`WordCaptureSheet`) draws it: on menu paper
+    /// in the light scheme, the headword in serif, the meaning on a mint note, then Save. Pushed
+    /// word pages (`TranslationCardView`) keep their own look.
     private var rootCard: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.lg) {
                 header
                 switch lookup {
                 case .loading:
-                    LookupLoadingView(accent: Theme.primary)
+                    lookupLoading
                 case .loaded(let gloss):
                     glossContent(gloss)
                 case .failed(let failure):
-                    LookupUnavailableView(failure: failure, accent: Theme.primary, onRetry: { attempt += 1 })
+                    lookupFailure(failure)
                     if !context.isEmpty { contextBlock }
                 }
                 noteField
                 Color.clear.frame(height: 8)
             }
-            .padding(Space.xl)
-            .padding(.top, 8)
+            .padding(.horizontal, KitMetrics.pageMargin)
+            .padding(.top, Space.xl)
         }
-        .background(Theme.background)
+        .background(Theme.kitMenuPaper)
+        .foregroundStyle(Theme.kitInk)
+        .environment(\.colorScheme, .light)
         .toolbar(.hidden, for: .navigationBar)
         .safeAreaInset(edge: .bottom) { saveBar }
         .task(id: attempt) { await loadGloss() }
@@ -1316,71 +1389,164 @@ struct GlossSheet: View {
     private var header: some View {
         HStack(alignment: .top, spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
+                if let grammarLine {
+                    Text(grammarLine).kitSans(12, weight: .semibold).foregroundStyle(Theme.kitAmberText)
+                }
                 Text(term)
                     .accessibilityIdentifier("reader-gloss-term")
-                    .scaledSerifDisplay(term.count > 22 ? 22 : 28, weight: .bold)
-                    .foregroundStyle(Theme.primaryText)
+                    .kitDisplay(term.count > 22 ? ReaderLayout.headwordLong : ReaderLayout.headword)
+                    .foregroundStyle(Theme.kitForest)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 if let selection, let reading = store.reviewedScriptReading(for: selection) {
-                    Text(reading).font(.subheadline).foregroundStyle(Theme.textSecondary)
+                    Text(reading).kitSans(15).foregroundStyle(Theme.kitSoft)
                 }
                 if let g = lookup.gloss, !g.pronunciation.isEmpty {
-                    PhoneticLine(text: g.pronunciation)
+                    Text(g.pronunciation)
+                        .kitSans(14).foregroundStyle(Theme.kitSoft)
+                        .tracking(0.3)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel("Pronounced \(g.pronunciation)")
                 }
             }
-            if selection == nil { SpeakButton(text: term, size: 38) }
-            Spacer()
+            Spacer(minLength: 0)
+            if selection == nil { GlossSpeakButton(text: term, systemImage: "speaker.wave.2.fill") }
+        }
+    }
+
+    /// Part of speech, gender, article and register from the gloss, when it has any
+    /// (the grammar chips the dark card showed, as one amber line).
+    private var grammarLine: String? {
+        guard let g = lookup.gloss else { return nil }
+        let parts = [g.partOfSpeech, g.gender, g.article, g.register].filter { !$0.isEmpty }
+        if parts.isEmpty { return nil }
+        return parts.joined(separator: " · ")
+    }
+
+    // MARK: Lookup states
+
+    /// Bounded by `Tuning.glossTimeoutSeconds` in the service, so this never runs forever.
+    private var lookupLoading: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            RoundedRectangle(cornerRadius: ReaderLayout.noteRadius, style: .continuous)
+                .fill(Theme.kitMint)
+                .frame(height: 58)
+                .accessibilityHidden(true)
+            HStack(spacing: 8) {
+                ProgressView().controlSize(.small).tint(Theme.kitTeal)
+                Text("Looking it up…").kitSans(13).foregroundStyle(Theme.kitSoft)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Looking it up")
+    }
+
+    /// What went wrong, what to do, and a retry when a retry could help (a missing key never gets one).
+    @ViewBuilder
+    private func lookupFailure(_ failure: TranslationFailure) -> some View {
+        if failure == .notConfigured, store.guestAccess(on: .screen).asksToSignIn {
+            // A guest's lookup was never sent (no session): the sign-in call to action, not "not available" (store phase B).
+            GuestSignInCard(feature: .tapToLearn, surface: .screen)
+        } else {
+            lookupFailureCard(failure)
+        }
+    }
+
+    private func lookupFailureCard(_ failure: TranslationFailure) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: failureIcon(failure)).kitSans(14, weight: .semibold)
+                    .foregroundStyle(Theme.kitAmberText)
+                    .accessibilityHidden(true)
+                Text(failure.title).kitSans(15, weight: .semibold).foregroundStyle(Theme.kitInk)
+            }
+            Text(failure.message).kitSans(13).foregroundStyle(Theme.kitSoft)
+                .fixedSize(horizontal: false, vertical: true)
+            if failure.isRetryable {
+                Button { Haptics.tap(); attempt += 1 } label: {
+                    Label("Try again", systemImage: "arrow.clockwise")
+                        .kitSans(14, weight: .semibold).foregroundStyle(Theme.kitTeal)
+                        .minimumHitTarget()
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Try again")
+                .accessibilityHint("Looks the word up again")
+            }
+        }
+        .readerSandNote()
+    }
+
+    private func failureIcon(_ failure: TranslationFailure) -> String {
+        switch failure {
+        case .notConfigured: return "key.slash"
+        case .offline: return "wifi.slash"
+        case .serviceError: return "exclamationmark.triangle.fill"
         }
     }
 
     private func glossContent(_ g: WordGloss) -> some View {
         VStack(alignment: .leading, spacing: Space.lg) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("MEANING").font(.caption.weight(.bold)).foregroundStyle(Theme.textSecondary)
-                Text(g.translation).font(.headline).foregroundStyle(Theme.text)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            GlossRichDetail(gloss: g, accent: Theme.primary, onTermTap: termTapAction)
-            if let reviewedGloss = currentReviewedGloss,
-               !reviewedGloss.sense.examples.isEmpty {
-                DisclosureGroup("Reviewed examples") {
-                    ForEach(reviewedGloss.sense.examples, id: \.id) { example in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(example.text).font(.body)
-                            Text(example.translation).font(.subheadline).foregroundStyle(Theme.textSecondary)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.vertical, Space.sm)
-                    }
-                }
-            } else if selection == nil, !g.example.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 8) {
-                        Text("Example").font(.caption.weight(.bold)).foregroundStyle(Theme.secondary)
-                        SpeakButton(text: g.example, size: 28)
-                    }
-                    Text(g.example).font(.body.weight(.medium)).italic().foregroundStyle(Theme.text)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if !g.exampleTranslation.isEmpty {
-                        Text(g.exampleTranslation).font(.subheadline).foregroundStyle(Theme.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(Space.lg)
-                .background(Theme.secondaryLight)
-                .clipShape(.rect(cornerRadius: ReaderLayout.cardRadius))
-            }
+            meaningNote(g.translation)
+            GlossKitDetail(gloss: g, onTermTap: termTapAction)
+            examples(g)
             if !context.isEmpty, g.example != context { contextBlock }
         }
+    }
+
+    /// "MEANING": the gloss looked up with the sentence the word was met in, on a mint note.
+    private func meaningNote(_ translation: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            sheetLabel("MEANING")
+            Text(translation).kitSans(19, weight: .semibold).foregroundStyle(Theme.kitForest)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .readerMintNote()
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private func examples(_ g: WordGloss) -> some View {
+        if let reviewedGloss = currentReviewedGloss,
+           !reviewedGloss.sense.examples.isEmpty {
+            DisclosureGroup("Reviewed examples") {
+                ForEach(reviewedGloss.sense.examples, id: \.id) { example in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(example.text).kitDisplay(18).foregroundStyle(Theme.kitInk)
+                        Text(example.translation).kitSans(13).foregroundStyle(Theme.kitSoft)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, Space.sm)
+                }
+            }
+            .tint(Theme.kitTeal)
+        } else if selection == nil, !g.example.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 8) {
+                    sheetLabel("Example")
+                    GlossSpeakButton(text: g.example, systemImage: "speaker.wave.2")
+                }
+                Text(g.example).kitDisplay(18, italic: true).foregroundStyle(Theme.kitInk)
+                    .fixedSize(horizontal: false, vertical: true)
+                if !g.exampleTranslation.isEmpty {
+                    Text(g.exampleTranslation).kitSans(13).foregroundStyle(Theme.kitSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .readerSandNote()
+        }
+    }
+
+    /// A small label on the sheet, in soft sans.
+    private func sheetLabel(_ text: String) -> some View {
+        Text(text).kitSans(11, weight: .semibold).foregroundStyle(Theme.kitSoft)
     }
 
     /// The sentence the word was met in — what gets saved as context.
     private var contextBlock: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("WHERE YOU MET IT").font(.caption.weight(.bold)).foregroundStyle(Theme.textSecondary)
-            Text(context).font(.subheadline).foregroundStyle(Theme.textSecondary)
+            sheetLabel("WHERE YOU MET IT")
+            Text(context).kitSans(14).foregroundStyle(Theme.kitSoft)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1388,27 +1554,30 @@ struct GlossSheet: View {
 
     private var noteField: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("PERSONAL NOTE").font(.caption.weight(.bold)).foregroundStyle(Theme.textSecondary)
+            sheetLabel("PERSONAL NOTE")
             TextField("Add a memory hook (optional)", text: $note, axis: .vertical)
-                .font(.body)
+                .kitSans(16)
+                .foregroundStyle(Theme.kitInk)
                 .lineLimit(1...3)
                 .padding(12)
-                .background(Theme.backgroundTertiary)
-                .clipShape(.rect(cornerRadius: 16))
-                .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.border, lineWidth: 1))
+                .background(Theme.kitPaper)
+                .clipShape(.rect(cornerRadius: ReaderLayout.fieldRadius))
+                .overlay(RoundedRectangle(cornerRadius: ReaderLayout.fieldRadius).strokeBorder(Theme.kitBorder, lineWidth: KitMetrics.rule))
         }
     }
 
     private var saveBar: some View {
-        SaveToDeckButton(draft: draft, accent: Theme.primary, alreadySaved: isAlreadySaved, isBusy: lookup == .loading) { outcome in
+        SaveToDeckButton(draft: draft, accent: Theme.kitTeal, alreadySaved: isAlreadySaved, isBusy: lookup == .loading) { outcome in
             if case .saved = outcome {
                 onSave()
                 DispatchQueue.main.asyncAfter(deadline: .now() + Tuning.glossSavedDismissDelaySeconds) { dismiss() }
             }
         }
-        .padding(.horizontal, Space.xl)
+        .padding(.horizontal, KitMetrics.pageMargin)
         .padding(.vertical, 12)
-        .background(.ultraThinMaterial)
+        .background(Theme.kitMenuPaper)
+        .overlay(alignment: .top) { KitRule() }
+        .environment(\.colorScheme, .light)
     }
 
     /// Saved under the word's own key, or under an article form the deck holds
@@ -1457,20 +1626,138 @@ struct GlossSheet: View {
 
 // MARK: - On-device notice
 
+/// A quiet kit note on paper: a soft glyph and ink text on sand.
 struct CameraNotice: View {
     let text: String
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "info.circle.fill").foregroundStyle(Theme.textSecondary)
+            Image(systemName: "info.circle.fill").foregroundStyle(Theme.kitSoft)
                 .accessibilityHidden(true)
-            Text(text).scaledFont(12).foregroundStyle(Theme.textSecondary)
+            Text(text).kitSans(12).foregroundStyle(Theme.kitInk)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card)
-        .clipShape(.rect(cornerRadius: 16))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.border, lineWidth: 0.5))
+        .readerSandNote()
         .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - Word sheet pieces (kit)
+
+/// The word sheet's speaker: a hairline square with a forest glyph that reads the text aloud
+/// and, tapped again while its own audio plays, stops it (`SpeakButton`'s behaviour, kit look).
+private struct GlossSpeakButton: View {
+    let text: String
+    let systemImage: String
+    /// Identifies this button's own utterance among the speak buttons on screen.
+    @State private var identity = UUID()
+
+    private var isPlaying: Bool { NaturalVoice.shared.owner == identity && NaturalVoice.shared.isBusy }
+
+    var body: some View {
+        Button {
+            if isPlaying {
+                NaturalVoice.shared.stop()
+            } else {
+                NaturalVoice.shared.speak(text, surface: .learningCard, owner: identity)
+            }
+        } label: {
+            Image(systemName: isPlaying ? "stop.fill" : systemImage)
+                .scaledFont(17, weight: .semibold)
+                .foregroundStyle(Theme.kitForest)
+                .frame(width: ReaderLayout.sheetSquare, height: ReaderLayout.sheetSquare)
+                .overlay(RoundedRectangle(cornerRadius: ReaderLayout.sheetSquareRadius, style: .continuous)
+                    .strokeBorder(Theme.kitBorder, lineWidth: KitMetrics.rule))
+                .contentShape(RoundedRectangle(cornerRadius: ReaderLayout.sheetSquareRadius, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isPlaying ? "Stop" : "Listen")
+        .accessibilityHint(isPlaying ? "Stops the audio" : "Reads the French aloud")
+    }
+}
+
+/// The gloss's detail on paper (what `GlossRichDetail` shows on the dark card): the plain-English
+/// explanation, the base form, other meanings, and the related words or similar phrases, which
+/// open their own card when `onTermTap` is given. The grammar tags are the header's amber line.
+private struct GlossKitDetail: View {
+    let gloss: WordGloss
+    var onTermTap: ((String) -> Void)? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if !gloss.explanation.isEmpty {
+                Text(gloss.explanation).kitSans(14).foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if !gloss.baseForm.isEmpty { baseFormLine }
+            if !gloss.otherMeanings.isEmpty {
+                section("OTHER MEANINGS") {
+                    Text(gloss.otherMeanings.joined(separator: ", ")).kitSans(14).foregroundStyle(Theme.kitInk)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            if !gloss.similarPhrases.isEmpty {
+                section("PHRASES WITH SIMILAR MEANING") { termChips(gloss.similarPhrases) }
+            } else if !gloss.relatedWords.isEmpty {
+                section("RELATED WORDS") { termChips(gloss.relatedWords) }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var baseFormLine: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            Text("Base form:").kitSans(13, weight: .semibold).foregroundStyle(Theme.kitSoft)
+            Text(gloss.baseForm).kitSans(13, weight: .bold).foregroundStyle(Theme.kitInk)
+            if !gloss.baseFormNote.isEmpty {
+                Text("· \(gloss.baseFormNote)").kitSans(13).foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func termChips(_ terms: [String]) -> some View {
+        FlowLayout(spacing: 6, lineSpacing: 6) {
+            ForEach(terms, id: \.self) { term in
+                termChip(term)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func termChip(_ term: String) -> some View {
+        if let onTermTap {
+            Button { Haptics.tap(); onTermTap(term) } label: {
+                chipLabel(term, tappable: true)
+                    .minimumHitTarget()
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(term)
+            .accessibilityHint("Opens a card for this word")
+        } else {
+            chipLabel(term, tappable: false)
+        }
+    }
+
+    private func chipLabel(_ term: String, tappable: Bool) -> some View {
+        HStack(spacing: 4) {
+            Text(term).kitSans(13, weight: .medium).foregroundStyle(Theme.kitTeal)
+            if tappable {
+                Image(systemName: "arrow.up.right").scaledFont(9, weight: .bold)
+                    .foregroundStyle(Theme.kitTeal)
+                    .accessibilityHidden(true)
+            }
+        }
+        .padding(.horizontal, 10).padding(.vertical, 5)
+        .background(Theme.kitMint, in: Capsule())
+    }
+
+    private func section<Content: View>(_ label: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(label).kitSans(11, weight: .semibold).foregroundStyle(Theme.kitSoft)
+                .accessibilityAddTraits(.isHeader)
+            content()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

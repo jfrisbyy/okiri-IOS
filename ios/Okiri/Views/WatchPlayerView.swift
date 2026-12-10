@@ -28,7 +28,51 @@ private enum PlayerLayout {
     static let rowRadius: CGFloat = 16
     static let noteRadius: CGFloat = 14
     static let portraitPlaySize: CGFloat = 60
-    static let fullscreenPlaySize: CGFloat = 56
+    static let fullscreenPlaySize: CGFloat = 44
+    /// The player's side margin under the frame (kit mockup PlayerWide: 20).
+    static let margin: CGFloat = 20
+    /// A kit control's corner (the outlined Transcript button, the word sheet's squares).
+    static let controlRadius: CGFloat = 14
+    /// The speed pill's corner and visible height.
+    static let pillRadius: CGFloat = 10
+    static let pillHeight: CGFloat = 32
+    /// The spoken line, large, in portrait and in landscape.
+    static let spokenLineSize: CGFloat = 28
+    static let landscapeLineSize: CGFloat = 30
+    /// The landscape subtitle's distance from the bottom with and without the controls.
+    static let landscapeLineLift: CGFloat = 96
+    static let landscapeLineRest: CGFloat = 28
+    /// Landscape chrome's side margin inside the safe area.
+    static let landscapeMargin: CGFloat = 28
+    /// The word sheet's note corner and its square secondary buttons.
+    static let sheetNoteRadius: CGFloat = 12
+    static let sheetSquare: CGFloat = 46
+}
+
+/// The player's own colours on its dark forest ground (white on translucent, as the kit mockups draw them).
+/// Candidates for NativeKitTheme if another player needs them.
+private enum PlayerPalette {
+    /// The near-black green of the landscape scrim (kit mockup rgba(12,20,18)).
+    static let scrim = Color(red: 12 / 255, green: 20 / 255, blue: 18 / 255)
+    /// A quiet note's wash and an active transcript row on the dark ground.
+    static let noteFill = Color.white.opacity(0.08)
+    /// The hairline between the controls and the transcript.
+    static let hairline = Color.white.opacity(0.2)
+    /// The border of an outlined control on the dark ground.
+    static let outline = Color.white.opacity(0.32)
+    /// Upcoming lines and secondary text on the dark ground.
+    static let dimText = Color.white.opacity(0.72)
+}
+
+/// A quiet note on the player's dark ground: white text on a translucent wash (the dark
+/// counterpart of the kit's sand and mint notes on paper).
+private extension View {
+    func playerNote() -> some View {
+        self.padding(.horizontal, 12).padding(.vertical, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(PlayerPalette.noteFill,
+                        in: RoundedRectangle(cornerRadius: PlayerLayout.noteRadius, style: .continuous))
+    }
 }
 
 struct WatchPlayerView: View {
@@ -284,7 +328,7 @@ struct WatchPlayerView: View {
                 Spacer(minLength: 0)
             }
         }
-        .background { Theme.background.ignoresSafeArea() }
+        .background { playerGround }
         .ignoresSafeArea(edges: .bottom)
         .task(id: transcriptLoadKey) { await loadTranscript() }
         .task(id: scriptSurface?.id) {
@@ -317,6 +361,7 @@ struct WatchPlayerView: View {
             FullscreenPlayerView(
                 controller: controller,
                 title: video.title,
+                channel: video.channel,
                 activeSegment: showsCaptions ? activeSegment : nil,
                 lookupEnabled: allowsLegacyTranscriptLookup,
                 origin: transcript.origin,
@@ -346,64 +391,89 @@ struct WatchPlayerView: View {
 
     // MARK: - Top bar
 
+    /// The player's dark forest ground (kit mockup PlayerWide), under the status bar too.
+    private var playerGround: some View {
+        LinearGradient(colors: [Theme.kitForest, Theme.kitPine], startPoint: .top, endPoint: .bottom)
+            .ignoresSafeArea()
+    }
+
     private var topBar: some View {
         HStack(spacing: 12) {
             GlassCircleButton(systemImage: "chevron.left", accessibilityLabel: "Back") {
                 Haptics.tap(); dismiss()
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(video.title).scaledFont(15, weight: .semibold).foregroundStyle(.white).lineLimit(2)
-                Text(video.channel).font(.caption).foregroundStyle(Theme.textSecondary).lineLimit(1)
+                Text(video.title).kitSans(15, weight: .semibold).foregroundStyle(.white).lineLimit(2)
+                Text(video.channel).kitSans(13).foregroundStyle(Theme.kitMenuPaper.opacity(0.85)).lineLimit(1)
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
         .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 10)
     }
 
     // MARK: - Video + controls
 
+    /// Edge to edge 16:9 frame, the time and fullscreen bar under it, the spoken line large,
+    /// the transport, and the Transcript toggle (kit mockup PlayerWide).
     private var videoArea: some View {
         VStack(spacing: 0) {
-            ZStack(alignment: .bottom) {
-                YouTubeEmbedView(controller: controller, attachmentToken: isFullscreen)
-                    .opacity(controller.failure == nil ? 1 : 0)
-                    .aspectRatio(16.0 / 9.0, contentMode: .fit)
-                    .frame(maxWidth: .infinity)
-                    .background(Color.black)
-                    // Wave 4: scrub sideways for speed (the embed's own chrome is hidden, so the layer takes nothing from it).
-                    .overlay(Color.clear.contentShape(Rectangle()).videoSpeedScrub(controller))
-                    .accessibilityElement()
-                    .accessibilityLabel("Video: \(video.title)")
-                    .overlay {
-                        if controller.failure != nil {
-                            PlaybackUnavailableView(hasNext: onNextVideo != nil, onNext: nextVideo)
-                        }
-                    }
-            }
-            .overlay(alignment: .topTrailing) {
-                GlassCircleButton(systemImage: "arrow.up.left.and.arrow.down.right",
-                                  accessibilityLabel: "Enter fullscreen", size: 40) {
-                    enterFullscreen()
-                }
-                .padding(8)
-            }
-            if showsCaptions, let segment = activeSegment {
-                captionLine(segment)
-                    .padding(.horizontal, Space.lg)
-                    .padding(.top, Space.md)
-            }
+            videoFrame
+            frameBar
+            spokenLine
             transportControls
-            Button {
-                transcriptExpanded.toggle()
-            } label: {
-                Label(transcriptExpanded ? "Hide transcript" : "Transcript",
-                      systemImage: transcriptExpanded ? "chevron.up" : "text.alignleft")
+            transcriptToggle
+        }
+    }
+
+    private var videoFrame: some View {
+        ZStack(alignment: .bottom) {
+            YouTubeEmbedView(controller: controller, attachmentToken: isFullscreen)
+                .opacity(controller.failure == nil ? 1 : 0)
+                .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                .frame(maxWidth: .infinity)
+                .background(Color.black)
+                // Wave 4: scrub sideways for speed (the embed's own chrome is hidden, so the layer takes nothing from it).
+                .overlay(Color.clear.contentShape(Rectangle()).videoSpeedScrub(controller))
+                .accessibilityElement()
+                .accessibilityLabel("Video: \(video.title)")
+                .overlay {
+                    if controller.failure != nil {
+                        PlaybackUnavailableView(hasNext: onNextVideo != nil, onNext: nextVideo)
+                    }
+                }
+        }
+    }
+
+    /// Under the frame: elapsed / total, the hairline scrubber, and the expand control.
+    private var frameBar: some View {
+        HStack(spacing: 10) {
+            Text(verbatim: "\(timeLabel(controller.currentTime)) / \(timeLabel(controller.duration))")
+                .monospacedDigit()
+                .kitSans(12, weight: .semibold)
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .accessibilityLabel("\(timeLabel(controller.currentTime)) of \(timeLabel(controller.duration))")
+            PlayerScrubber(controller: controller, tint: .white)
+            Button { enterFullscreen() } label: {
+                Image(systemName: "arrow.up.left.and.arrow.down.right")
+                    .scaledFont(17, weight: .medium)
+                    .foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
-            .buttonStyle(.okiriGlass)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, Space.lg)
-            .padding(.bottom, Space.sm)
-            .accessibilityIdentifier("watch-transcript-toggle")
+            .buttonStyle(.plain)
+            .accessibilityLabel("Enter fullscreen")
+        }
+        .padding(.leading, 14).padding(.trailing, 4)
+    }
+
+    /// The line being spoken, large, with tappable words.
+    @ViewBuilder
+    private var spokenLine: some View {
+        if showsCaptions, let segment = activeSegment {
+            captionLine(segment)
+                .padding(.horizontal, PlayerLayout.margin)
+                .padding(.top, Space.md)
         }
     }
 
@@ -414,35 +484,46 @@ struct WatchPlayerView: View {
                                              itemID: source.itemID, attributionID: source.attributionID,
                                              cues: [cue], allowsCrossCueSelection: false,
                                              sourcePageRef: source.sourcePageRef) {
-            ContextualCaptureText(source: line, font: .headline, foreground: .white,
+            ContextualCaptureText(source: line, font: .title.weight(.semibold), foreground: .white,
                                   onHold: { controller.pause() }, includesInstructions: false, onSelection: openSelection)
         } else if allowsLegacyTranscriptLookup && segment.allowsWordLookup {
-            FloatingSubtitle(text: segment.text, savedKeys: savedKeys,
-                             onWordTap: { word in openWord(word, context: segment.text) })
+            FlowWords(text: segment.text, isActive: true, savedKeys: savedKeys,
+                      fontSize: PlayerLayout.spokenLineSize, baseColor: .white, activeColor: .white,
+                      onWordTap: { word in openWord(word, context: segment.text) })
         } else {
             Text(segment.text)
-                .font(.headline)
+                .kitSans(PlayerLayout.spokenLineSize, weight: .semibold, tight: true)
+                .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
     private var transportControls: some View {
-        VStack(spacing: 8) {
-            PlayerScrubber(controller: controller, tint: Theme.primary)
-            HStack {
-                Text(timeLabel(controller.currentTime)).font(.caption2.weight(.semibold).monospacedDigit()).foregroundStyle(.white.opacity(0.7))
-                Spacer()
-                Text(timeLabel(controller.duration)).font(.caption2.weight(.semibold).monospacedDigit()).foregroundStyle(.white.opacity(0.7))
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("\(timeLabel(controller.currentTime)) of \(timeLabel(controller.duration))")
-            PlayerButtons(controller: controller, speedIndex: $speedIndex, speeds: speeds, tint: Theme.primary,
-                          playSize: PlayerLayout.portraitPlaySize)
-                .padding(.top, 2)
+        PlayerButtons(controller: controller, speedIndex: $speedIndex, speeds: speeds, tint: Theme.kitMenuPaper,
+                      playSize: PlayerLayout.portraitPlaySize)
+            .padding(.horizontal, PlayerLayout.margin).padding(.top, Space.lg)
+    }
+
+    /// The kit's outlined Transcript control on the dark ground.
+    private var transcriptToggle: some View {
+        Button {
+            transcriptExpanded.toggle()
+        } label: {
+            Label(transcriptExpanded ? "Hide transcript" : "Transcript",
+                  systemImage: transcriptExpanded ? "chevron.up" : "text.alignleft")
+                .kitSans(13, weight: .semibold)
+                .foregroundStyle(.white)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 44)
+                .overlay(RoundedRectangle(cornerRadius: PlayerLayout.controlRadius, style: .continuous)
+                    .strokeBorder(PlayerPalette.outline, lineWidth: 1))
+                .contentShape(RoundedRectangle(cornerRadius: PlayerLayout.controlRadius, style: .continuous))
         }
-        .padding(.horizontal, 22).padding(.vertical, 12)
-        .background(Theme.background)
-        .padding(.top, 2)
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, PlayerLayout.margin)
+        .padding(.top, Space.md).padding(.bottom, Space.md)
+        .accessibilityIdentifier("watch-transcript-toggle")
     }
 
     // MARK: - Transcript
@@ -483,29 +564,38 @@ struct WatchPlayerView: View {
                 }
             }
             if showFollowPill {
-                Button { followAlong() } label: {
-                    Label("Follow along", systemImage: "arrow.down.to.line")
-                        .font(.footnote.weight(.semibold)).foregroundStyle(.white)
-                        .padding(.horizontal, 16).frame(minHeight: 44)
-                        .glassSurface(in: Capsule(), tint: Theme.primary, interactive: true)
-                        .contentShape(Capsule())
-                        .shadow(color: .black.opacity(0.3), radius: 8, y: 3)
-                }
-                .buttonStyle(.plain)
-                .padding(.bottom, 20)
-                .transition(reduceMotion
-                            ? AnyTransition.opacity
-                            : AnyTransition.move(edge: .bottom).combined(with: .opacity))
+                followPill
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // The hairline between the controls and the lines (kit mockup PlayerWide).
+        .overlay(alignment: .top) {
+            KitRule(color: PlayerPalette.hairline).padding(.horizontal, PlayerLayout.margin)
+        }
+    }
+
+    /// Back to the spoken line: a paper pill on the dark ground.
+    private var followPill: some View {
+        Button { followAlong() } label: {
+            Label("Follow along", systemImage: "arrow.down.to.line")
+                .kitSans(13, weight: .semibold).foregroundStyle(Theme.kitForest)
+                .padding(.horizontal, 16).frame(minHeight: 44)
+                .background(Theme.kitMenuPaper, in: Capsule())
+                .contentShape(Capsule())
+                .shadow(color: PlayerPalette.scrim.opacity(0.3), radius: 8, y: 3)
+        }
+        .buttonStyle(.plain)
+        .padding(.bottom, 20)
+        .transition(reduceMotion
+                    ? AnyTransition.opacity
+                    : AnyTransition.move(edge: .bottom).combined(with: .opacity))
     }
 
     private var transcriptList: some View {
         let keys = savedKeys
         return ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 6) {
+                LazyVStack(alignment: .leading, spacing: 2) {
                     transcriptHeader
                     if let source = selectableTranscript {
                         ContextualCaptureText(
@@ -530,7 +620,7 @@ struct WatchPlayerView: View {
                         }
                     }
                 }
-                .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 60)
+                .padding(.horizontal, PlayerLayout.margin - 12).padding(.top, 14).padding(.bottom, 60)
             }
             .scrollIndicators(.hidden)
             .simultaneousGesture(
@@ -558,21 +648,21 @@ struct WatchPlayerView: View {
         }
     }
 
+    /// The kit's small label row ("Transcript" and the tap hint), then the quiet notes.
     private var transcriptHeader: some View {
         let coverage = transcript.coverage
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 9) {
-                Image(systemName: "text.alignleft").font(.footnote.weight(.semibold)).foregroundStyle(Theme.primary).accessibilityHidden(true)
-                Text("Transcript").scaledFont(20, weight: .semibold).foregroundStyle(.white)
+                Text("Transcript").kitSans(12, weight: .semibold).foregroundStyle(Theme.kitMenuPaper.opacity(0.9))
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 if allowsLegacyTranscriptLookup {
                     HStack(spacing: 4) {
-                        Image(systemName: "hand.tap.fill").font(.caption2).accessibilityHidden(true)
-                        Text(coverage.isFrench ? TranscriptCopy.tapHint : TranscriptCopy.frenchOnlyTapHint).font(.caption2.weight(.medium))
+                        Image(systemName: "hand.tap.fill").accessibilityHidden(true)
+                        Text(coverage.isFrench ? TranscriptCopy.tapHint : TranscriptCopy.frenchOnlyTapHint)
                     }
-                    .foregroundStyle(.white.opacity(0.75))
-                    .padding(.horizontal, 10).padding(.vertical, 6)
-                    .glassSurface(in: Capsule())
+                    .kitSans(12, weight: .medium)
+                    .foregroundStyle(PlayerPalette.dimText)
                 }
             }
             if let footnote = TranscriptCopy.coverageFootnote(coverage, signedOut: store.guestAccess(on: .video).asksToSignIn) {
@@ -582,6 +672,7 @@ struct WatchPlayerView: View {
                 originFootnote(provenance)
             }
         }
+        .padding(.horizontal, 12)
         .padding(.bottom, 6)
     }
 
@@ -590,27 +681,25 @@ struct WatchPlayerView: View {
     private func coverageFootnote(_ text: String, coverage: TranscriptCoverage) -> some View {
         HStack(alignment: .top, spacing: 8) {
             if coverage.isTranslating {
-                ProgressView().controlSize(.small).tint(Theme.primary).accessibilityHidden(true)
+                ProgressView().controlSize(.small).tint(Theme.kitPeach).accessibilityHidden(true)
             } else {
-                Image(systemName: "character.bubble").font(.caption).foregroundStyle(Theme.primary).accessibilityHidden(true)
+                Image(systemName: "character.bubble").kitSans(13).foregroundStyle(Theme.kitPeach).accessibilityHidden(true)
             }
-            Text(text).font(.caption).foregroundStyle(.white.opacity(0.7))
+            Text(text).kitSans(13).foregroundStyle(PlayerPalette.dimText)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             if coverage.isRetryable {
                 Button { retryTranslation() } label: {
-                    // Bright orange on purpose (UX-08 re-check): this row sits on the
-                    // player's near-black, where Theme.primary measures 6.2:1 and the
-                    // light-surface token Theme.primaryText only 3.4:1.
-                    Text(TranscriptCopy.retryTranslation).font(.caption.weight(.semibold)).foregroundStyle(Theme.primary)
+                    // Peach on purpose: this row sits on the player's dark forest ground,
+                    // where the kit's peach reads well above 4.5:1.
+                    Text(TranscriptCopy.retryTranslation).kitSans(13, weight: .semibold).foregroundStyle(Theme.kitPeach)
                         .padding(.horizontal, 8).frame(minWidth: 44, minHeight: 44)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Try translating again")
             }
         }
-        .padding(.horizontal, 12).padding(.vertical, 8)
-        .background(.white.opacity(0.06), in: .rect(cornerRadius: PlayerLayout.noteRadius))
+        .playerNote()
     }
 
     /// Where the French came from, for anything but the video's own French
@@ -619,44 +708,47 @@ struct WatchPlayerView: View {
     /// (talkmedia-3-2).
     private func originFootnote(_ text: String) -> some View {
         HStack(alignment: .top, spacing: 8) {
-            Image(systemName: "info.circle").font(.caption).foregroundStyle(.white.opacity(0.6)).accessibilityHidden(true)
-            Text(text).font(.caption).foregroundStyle(.white.opacity(0.7))
+            Image(systemName: "info.circle").kitSans(13).foregroundStyle(PlayerPalette.dimText).accessibilityHidden(true)
+            Text(text).kitSans(13).foregroundStyle(PlayerPalette.dimText)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 12).padding(.vertical, 8)
-        .background(.white.opacity(0.06), in: .rect(cornerRadius: PlayerLayout.noteRadius))
+        .playerNote()
         .accessibilityElement(children: .combine)
     }
 
+    /// A "next lines" row (kit mockup PlayerWide): the time, then the line; the spoken one is
+    /// bright with a peach rule, the others dimmed. Tapping a row plays from it.
     private func segmentRow(_ seg: TranscriptSegment, index: Int, savedKeys: Set<String>) -> some View {
         let isActive = index == activeIndex
-        return HStack(alignment: .top, spacing: 10) {
-            VStack(spacing: 4) {
+        return HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(timeLabel(seg.start))
-                    .font(.caption2.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(isActive ? Theme.primary : .white.opacity(0.7))
+                    .monospacedDigit()
+                    .kitSans(12, weight: .semibold)
+                    .foregroundStyle(isActive ? Theme.kitPeach : PlayerPalette.dimText)
                 if isActive {
-                    Image(systemName: "speaker.wave.2.fill").font(.caption2).foregroundStyle(Theme.primary)
+                    Image(systemName: "speaker.wave.2.fill").kitSans(11).foregroundStyle(Theme.kitPeach)
                         .accessibilityHidden(true)
                 }
             }
             .frame(width: timeColumnWidth, alignment: .leading)
-            .padding(.top, 1)
+            .padding(.top, 3)
 
             FlowWords(
                 text: seg.text,
                 isActive: isActive,
                 savedKeys: savedKeys,
+                fontSize: 17,
                 lookupEnabled: allowsLegacyTranscriptLookup && seg.allowsWordLookup,
                 onWordTap: { word in openWord(word, context: seg.text) }
             )
         }
-        .padding(.vertical, 12).padding(.horizontal, 12)
-        .background(isActive ? Theme.primary.opacity(0.16) : Color.clear)
+        .padding(.vertical, 10).padding(.horizontal, 12)
+        .background(isActive ? PlayerPalette.noteFill : Color.clear)
         .overlay(alignment: .leading) {
             if isActive {
-                Capsule().fill(Theme.primary).frame(width: 3).padding(.vertical, 8)
+                Capsule().fill(Theme.kitPeach).frame(width: 3).padding(.vertical, 8)
             }
         }
         .clipShape(.rect(cornerRadius: PlayerLayout.rowRadius, style: .continuous))
@@ -670,9 +762,9 @@ struct WatchPlayerView: View {
     private var transcriptLoading: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
-                Image(systemName: "text.bubble.fill").font(.footnote).foregroundStyle(Theme.primary.opacity(0.7)).accessibilityHidden(true)
+                ProgressView().controlSize(.small).tint(Theme.kitPeach).accessibilityHidden(true)
                 Text("Loading the transcript…")
-                    .font(.footnote.weight(.medium)).foregroundStyle(.white.opacity(0.55))
+                    .kitSans(13, weight: .medium).foregroundStyle(PlayerPalette.dimText)
                 Spacer()
             }
             .padding(.bottom, 2)
@@ -689,7 +781,7 @@ struct WatchPlayerView: View {
             .accessibilityHidden(true)
             Spacer()
         }
-        .padding(.horizontal, 18).padding(.top, 16)
+        .padding(.horizontal, PlayerLayout.margin).padding(.top, 16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
@@ -701,16 +793,16 @@ struct WatchPlayerView: View {
     /// One explicit, learner-facing transcript state: what happened, what to do,
     /// and a retry only when a retry could help.
     private func transcriptNotice(title: String, message: String, icon: String, retry: (() -> Void)?) -> some View {
-        VStack(spacing: 16) {
-            Image(systemName: icon).font(.title.weight(.medium)).foregroundStyle(Theme.primaryText)
-                .frame(width: 76, height: 76)
-                .glassSurface(in: Circle(), tint: Theme.primary)
-            .accessibilityHidden(true)
+        VStack(spacing: 14) {
+            Image(systemName: icon).scaledFont(26, weight: .medium).foregroundStyle(Theme.kitPeach)
+                .frame(width: 68, height: 68)
+                .background(PlayerPalette.noteFill, in: Circle())
+                .accessibilityHidden(true)
             VStack(spacing: 6) {
-                Text(title).scaledFont(20, weight: .semibold).foregroundStyle(.white)
+                Text(title).kitDisplay(22).foregroundStyle(.white)
                     .multilineTextAlignment(.center)
                 Text(message)
-                    .font(.footnote).foregroundStyle(.white.opacity(0.75))
+                    .kitSans(14).foregroundStyle(PlayerPalette.dimText)
                     .multilineTextAlignment(.center).lineSpacing(2).padding(.horizontal, 44)
             }
             if let retry {
@@ -720,7 +812,7 @@ struct WatchPlayerView: View {
                 } label: {
                     Label("Try again", systemImage: "arrow.clockwise")
                 }
-                .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
+                .buttonStyle(KitFilledButtonStyle(fill: Theme.kitMenuPaper, text: Theme.kitForest))
                 .padding(.top, 4)
             }
         }
@@ -963,6 +1055,8 @@ struct WatchPlayerView: View {
 private struct FullscreenPlayerView: View {
     let controller: YouTubePlayerController
     let title: String
+    /// The video's channel, shown before the title in the slim top row.
+    let channel: String
     let activeSegmentValue: TranscriptSegment?
     let lookupEnabled: Bool
     /// Provenance of the transcript on screen, carried into every capture made
@@ -983,6 +1077,7 @@ private struct FullscreenPlayerView: View {
     init(
         controller: YouTubePlayerController,
         title: String,
+        channel: String,
         activeSegment: TranscriptSegment?,
         lookupEnabled: Bool,
         origin: TranscriptOrigin,
@@ -994,6 +1089,7 @@ private struct FullscreenPlayerView: View {
     ) {
         self.controller = controller
         self.title = title
+        self.channel = channel
         self.activeSegmentValue = activeSegment
         self.lookupEnabled = lookupEnabled
         self.origin = origin
@@ -1025,43 +1121,13 @@ private struct FullscreenPlayerView: View {
                 .accessibilityAddTraits(.isButton)
 
             // Subtitle sits above the tap layer so its words stay interactive.
-            VStack {
-                Spacer()
-                if let seg = activeSegmentValue {
-                    FloatingSubtitle(
-                        text: seg.text,
-                        savedKeys: savedKeys,
-                        fontSize: 20,
-                        lookupEnabled: lookupEnabled && seg.allowsWordLookup,
-                        onWordTap: { word in openWord(word, context: seg.text) }
-                    )
-                    .padding(.horizontal, 40)
-                    .padding(.bottom, controlsVisible ? 86 : 28)
-                    .reducedMotionAnimation(.easeInOut(duration: 0.25), value: controlsVisible)
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            subtitleLayer
 
             if controlsVisible {
                 controlsOverlay
                     .transition(.opacity)
             } else {
-                // Slim progress line pinned to the bottom when controls hidden
-                VStack {
-                    Spacer()
-                    GeometryReader { geo in
-                        let ratio = controller.duration > 0 ? controller.currentTime / controller.duration : 0
-                        ZStack(alignment: .leading) {
-                            Rectangle().fill(Color.white.opacity(0.18)).frame(height: 3)
-                            Rectangle().fill(Theme.primary).frame(width: geo.size.width * min(1, max(0, ratio)), height: 3)
-                        }
-                    }
-                    .frame(height: 3)
-                }
-                .ignoresSafeArea()
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
-                .transition(.opacity)
+                hiddenProgressLine
             }
         }
         .statusBarHidden(true)
@@ -1090,43 +1156,100 @@ private struct FullscreenPlayerView: View {
         selectedWord = WatchPlayerView.SelectedWord(word: clean, context: context, origin: origin)
     }
 
-    private var controlsOverlay: some View {
-        VStack(spacing: 0) {
-            // Top bar
-            HStack(spacing: 12) {
-                GlassCircleButton(systemImage: "arrow.down.right.and.arrow.up.left",
-                                  accessibilityLabel: "Exit fullscreen") {
-                    onExit()
-                }
-                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
-                    .accessibilityAddTraits(.isHeader)
-                Spacer()
-            }
-            .padding(.horizontal, 28).padding(.top, 14)
-
+    /// The spoken line, large, over the lower part of the picture; it rises above the controls.
+    private var subtitleLayer: some View {
+        VStack {
             Spacer()
-
-            // Bottom controls
-            VStack(spacing: 12) {
-                PlayerScrubber(controller: controller, tint: Theme.primary)
-                HStack {
-                    Text(timeLabel(controller.currentTime)).font(.caption.weight(.medium).monospacedDigit()).foregroundStyle(.white.opacity(0.7))
-                    Spacer()
-                    Text(timeLabel(controller.duration)).font(.caption.weight(.medium).monospacedDigit()).foregroundStyle(.white.opacity(0.7))
-                }
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("\(timeLabel(controller.currentTime)) of \(timeLabel(controller.duration))")
-                PlayerButtons(controller: controller, speedIndex: $speedIndex, speeds: speeds, tint: Theme.primary,
-                              playSize: PlayerLayout.fullscreenPlaySize)
+            if let seg = activeSegmentValue {
+                FloatingSubtitle(
+                    text: seg.text,
+                    savedKeys: savedKeys,
+                    fontSize: PlayerLayout.landscapeLineSize,
+                    lookupEnabled: lookupEnabled && seg.allowsWordLookup,
+                    onWordTap: { word in openWord(word, context: seg.text) }
+                )
+                .padding(.horizontal, 80)
+                .padding(.bottom, controlsVisible ? PlayerLayout.landscapeLineLift : PlayerLayout.landscapeLineRest)
+                .reducedMotionAnimation(.easeInOut(duration: 0.25), value: controlsVisible)
             }
-            .padding(.horizontal, 40).padding(.bottom, 18)
-            .background(
-                LinearGradient(colors: [.clear, .black.opacity(0.65)], startPoint: .top, endPoint: .bottom)
-                    .allowsHitTesting(false)
-            )
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    /// Slim progress line pinned to the bottom while the controls are hidden.
+    private var hiddenProgressLine: some View {
+        VStack {
+            Spacer()
+            GeometryReader { geo in
+                let ratio = controller.duration > 0 ? controller.currentTime / controller.duration : 0
+                ZStack(alignment: .leading) {
+                    Rectangle().fill(Color.white.opacity(0.18)).frame(height: 3)
+                    Rectangle().fill(Color.white).frame(width: geo.size.width * min(1, max(0, ratio)), height: 3)
+                }
+            }
+            .frame(height: 3)
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .transition(.opacity)
+    }
+
+    /// The kit's landscape scrim: dark at the top for the slim row, clear across the middle,
+    /// deep at the bottom for the line and the controls (kit mockup PlayerLandscape).
+    private var controlsScrim: some View {
+        LinearGradient(
+            stops: [.init(color: PlayerPalette.scrim.opacity(0.45), location: 0),
+                    .init(color: PlayerPalette.scrim.opacity(0), location: 0.24),
+                    .init(color: PlayerPalette.scrim.opacity(0), location: 0.48),
+                    .init(color: PlayerPalette.scrim.opacity(0.78), location: 1)],
+            startPoint: .top, endPoint: .bottom)
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+
+    private var controlsOverlay: some View {
+        VStack(spacing: 0) {
+            topRow
+            Spacer()
+            bottomControls
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background { controlsScrim }
         .onTapGesture { scheduleHide() }
+    }
+
+    /// Back (leaves fullscreen), the channel, and the title.
+    private var topRow: some View {
+        HStack(spacing: 10) {
+            Button { onExit() } label: {
+                Image(systemName: "chevron.left")
+                    .scaledFont(18, weight: .semibold)
+                    .foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Exit fullscreen")
+            if !channel.isEmpty {
+                Text(channel).kitSans(14, weight: .semibold).foregroundStyle(.white).lineLimit(1)
+            }
+            Text(title).kitSans(13).foregroundStyle(Theme.kitMenuPaper.opacity(0.85)).lineLimit(1)
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, PlayerLayout.landscapeMargin).padding(.top, 10)
+    }
+
+    /// The hairline scrubber, then play, time and speed in one row.
+    private var bottomControls: some View {
+        VStack(spacing: 4) {
+            PlayerScrubber(controller: controller, tint: .white)
+            PlayerButtons(controller: controller, speedIndex: $speedIndex, speeds: speeds, tint: Theme.kitMenuPaper,
+                          playSize: PlayerLayout.fullscreenPlaySize, showsTime: true)
+        }
+        .padding(.horizontal, PlayerLayout.landscapeMargin).padding(.bottom, 8)
     }
 
     private func toggleControls() {
@@ -1181,13 +1304,13 @@ private struct PlayerScrubber: View {
     var body: some View {
         GeometryReader { geo in
             let ratio = fraction
+            // The kit's hairline progress: a light fill on a translucent track, with a small thumb.
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.white.opacity(0.16)).frame(height: 4)
-                Capsule().fill(tint).frame(width: geo.size.width * min(1, max(0, ratio)), height: 4)
-                Circle().fill(.white).frame(width: 11, height: 11)
-                    .overlay(Circle().stroke(tint.opacity(0.5), lineWidth: 1))
+                Capsule().fill(Color.white.opacity(0.36)).frame(height: 3)
+                Capsule().fill(tint).frame(width: geo.size.width * min(1, max(0, ratio)), height: 3)
+                Circle().fill(tint).frame(width: 11, height: 11)
                     .offset(x: geo.size.width * min(1, max(0, ratio)) - 5.5)
-                    .shadow(color: .black.opacity(0.35), radius: 2.5, y: 1)
+                    .shadow(color: PlayerPalette.scrim.opacity(0.35), radius: 2.5, y: 1)
             }
             .frame(height: 14)
             .contentShape(Rectangle())
@@ -1221,14 +1344,20 @@ private struct PlayerScrubber: View {
     }
 }
 
-/// Skip-back / play-pause / skip-forward row with a playback-speed pill.
+/// Skip-back / play-pause / skip-forward with a playback-speed pill, in the kit's look on the
+/// dark ground: bare white glyphs, a paper play disc, an outlined speed pill. Portrait spreads
+/// them across the row; the landscape bar (`showsTime`) packs them left with the time beside
+/// them and the speed at the trailing end (kit mockup PlayerLandscape).
 private struct PlayerButtons: View {
     @Environment(AppStore.self) private var store
     let controller: YouTubePlayerController
     @Binding var speedIndex: Int
     let speeds: [Double]
+    /// The play disc's fill.
     let tint: Color
     var playSize: CGFloat = 60
+    /// The landscape bar: the elapsed and total time sit beside the transport buttons.
+    var showsTime: Bool = false
     /// The play circle is chrome around a glyph that scales with Dynamic Type,
     /// so the circle grows with it and the glyph never spills out.
     @ScaledMetric(relativeTo: .title2) private var controlScale: CGFloat = 1
@@ -1238,40 +1367,94 @@ private struct PlayerButtons: View {
     private var stepLabel: String { "\(Int(step)) seconds" }
 
     var body: some View {
-        HStack(spacing: 4) {
-            Button { Haptics.tap(); controller.seek(to: max(0, controller.currentTime - step)) } label: {
-                Image(systemName: "gobackward.\(Int(step))").font(.title2).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity).frame(minHeight: 44)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Back \(stepLabel)")
-            Button { Haptics.select(); controller.togglePlay() } label: {
-                Image(systemName: controller.isPlaying ? "pause.fill" : "play.fill")
-                    .scaledFont(playSize * 0.4).foregroundStyle(.white)
-                    .frame(width: scaledPlaySize, height: scaledPlaySize)
-                    .glassSurface(in: Circle(), tint: tint.opacity(0.45), interactive: true)
-            }
-            .buttonStyle(.plain)
-            .frame(maxWidth: .infinity)
-            .accessibilityLabel(controller.isPlaying ? "Pause" : "Play")
-            Button { Haptics.tap(); controller.seek(to: controller.currentTime + step) } label: {
-                Image(systemName: "goforward.\(Int(step))").font(.title2).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity).frame(minHeight: 44)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Forward \(stepLabel)")
-            Button { cycleSpeed() } label: {
-                Text(speedLabel).font(.footnote.weight(.bold)).foregroundStyle(.white)
-                    .minimumScaleFactor(0.7)
-                    .frame(width: 50, height: 32)
-                    .frame(minWidth: 44, minHeight: 44)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Playback speed \(speedLabel)")
-            .accessibilityHint("Cycles to the next speed")
+        if showsTime {
+            barRow
+        } else {
+            spreadRow
         }
-        .padding(.horizontal, 10).padding(.vertical, 4)
-        .glassSurface(in: Capsule())
+    }
+
+    private var spreadRow: some View {
+        HStack(spacing: 4) {
+            backButton.frame(maxWidth: .infinity)
+            playButton.frame(maxWidth: .infinity)
+            forwardButton.frame(maxWidth: .infinity)
+            speedButton
+        }
+    }
+
+    private var barRow: some View {
+        HStack(spacing: 4) {
+            backButton
+            playButton
+            forwardButton
+            timeText.padding(.leading, 8)
+            Spacer(minLength: 8)
+            speedButton
+        }
+    }
+
+    private var backButton: some View {
+        Button { Haptics.tap(); controller.seek(to: max(0, controller.currentTime - step)) } label: {
+            Image(systemName: "gobackward.\(Int(step))").font(.title2).foregroundStyle(.white)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Back \(stepLabel)")
+    }
+
+    private var playButton: some View {
+        Button { Haptics.select(); controller.togglePlay() } label: {
+            Image(systemName: controller.isPlaying ? "pause.fill" : "play.fill")
+                .scaledFont(playSize * 0.4).foregroundStyle(Theme.kitForest)
+                .frame(width: scaledPlaySize, height: scaledPlaySize)
+                .background(tint, in: Circle())
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(controller.isPlaying ? "Pause" : "Play")
+    }
+
+    private var forwardButton: some View {
+        Button { Haptics.tap(); controller.seek(to: controller.currentTime + step) } label: {
+            Image(systemName: "goforward.\(Int(step))").font(.title2).foregroundStyle(.white)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Forward \(stepLabel)")
+    }
+
+    private var speedButton: some View {
+        Button { cycleSpeed() } label: {
+            Text(speedLabel).kitSans(13, weight: .semibold).foregroundStyle(.white)
+                .minimumScaleFactor(0.7)
+                .padding(.horizontal, 10)
+                .frame(minWidth: 44, minHeight: PlayerLayout.pillHeight)
+                .overlay(RoundedRectangle(cornerRadius: PlayerLayout.pillRadius, style: .continuous)
+                    .strokeBorder(PlayerPalette.outline, lineWidth: 1))
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Playback speed \(speedLabel)")
+        .accessibilityHint("Cycles to the next speed")
+    }
+
+    private var timeText: some View {
+        Text(verbatim: "\(timeLabel(controller.currentTime)) / \(timeLabel(controller.duration))")
+            .monospacedDigit()
+            .kitSans(12, weight: .semibold)
+            .foregroundStyle(.white)
+            .lineLimit(1)
+            .accessibilityLabel("\(timeLabel(controller.currentTime)) of \(timeLabel(controller.duration))")
+    }
+
+    private func timeLabel(_ seconds: Double) -> String {
+        guard seconds.isFinite, seconds >= 0 else { return "0:00" }
+        let total = Int(seconds)
+        return String(format: "%d:%02d", total / 60, total % 60)
     }
 
     private func cycleSpeed() {
@@ -1288,12 +1471,13 @@ private struct PlayerButtons: View {
 
 // MARK: - Floating subtitle
 
-/// A soft-scrim subtitle whose individual words remain tappable for lookup
-/// (French lines only — an English line is shown but not looked up).
+/// The spoken line set large over the lower part of the picture (kit mockup PlayerLandscape):
+/// white words with a soft shadow, no panel. Words stay tappable for lookup (French lines
+/// only — an English line is shown but not looked up).
 private struct FloatingSubtitle: View {
     let text: String
     let savedKeys: Set<String>
-    var fontSize: CGFloat = 18
+    var fontSize: CGFloat = 30
     var lookupEnabled: Bool = true
     let onWordTap: (String) -> Void
 
@@ -1303,15 +1487,13 @@ private struct FloatingSubtitle: View {
             isActive: true,
             savedKeys: savedKeys,
             fontSize: fontSize,
-            baseColor: .white.opacity(0.95),
+            baseColor: .white,
             activeColor: .white,
             alignment: .center,
             lookupEnabled: lookupEnabled,
             onWordTap: onWordTap
         )
-        .shadow(color: .black.opacity(0.85), radius: 6, y: 1)
-        .padding(.horizontal, 18).padding(.vertical, 11)
-        .glassSurface(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .shadow(color: PlayerPalette.scrim.opacity(0.7), radius: 6, y: 1)
         .frame(maxWidth: 660)
     }
 }
@@ -1350,11 +1532,11 @@ private struct FlowWords: View {
                 // to look up, and the save button could only refuse it (talkmedia-11-6).
                 let lookupable = lookupEnabled && TranscriptCapture.isLookupable(headword)
                 let saved = lookupable && TranscriptCapture.isHighlighted(headword, savedKeys: savedKeys)
+                // A saved word carries the kit's peach underline (mockups PlayerWide / PlayerLandscape).
                 Text(token)
-                    .scaledFont(fontSize, weight: isActive ? .semibold : .regular)
-                    .foregroundStyle(saved ? Theme.primary : (isActive ? activeColor : baseColor))
-                    .padding(.horizontal, saved ? 5 : 0).padding(.vertical, saved ? 1 : 0)
-                    .background(saved ? Theme.primary.opacity(0.16) : Color.clear, in: RoundedRectangle(cornerRadius: 5))
+                    .underline(saved, color: Theme.kitPeach)
+                    .kitSans(fontSize, weight: isActive ? .semibold : .regular, tight: fontSize >= 24)
+                    .foregroundStyle(isActive ? activeColor : baseColor)
                     .contentShape(Rectangle())
                     .onTapGesture { if lookupable { onWordTap(headword) } }
                     .accessibilityAddTraits(lookupable ? .isButton : [])
@@ -1456,79 +1638,21 @@ struct WordCaptureSheet: View {
         }
     }
 
+    /// The kit word card (mockup PlayerWord): on menu paper in the light scheme, the grammar line,
+    /// the headword in serif with its speaker, "Here it means", "Also", an example, then Save.
+    /// Pushed word pages (`TranslationCardView`) keep their own look.
     private var rootCard: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                HStack(alignment: .center, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(displayedWord).scaledSerifDisplay(26, weight: .bold).foregroundStyle(Theme.text)
-                        if case .loaded(let g) = lookup {
-                            if !g.pronunciation.isEmpty { PhoneticLine(text: g.pronunciation) }
-                            Text(g.translation).font(.subheadline.weight(.medium)).foregroundStyle(Theme.readableOnTint(accent))
-                        }
-                    }
-                    Spacer()
-                    if let selection, let reading = store.reviewedScriptReading(for: selection) {
-                        Text(reading).font(.subheadline).foregroundStyle(Theme.textSecondary)
-                    }
-                    if selection == nil {
-                        HStack(spacing: 8) {
-                            GlassCircleButton(systemImage: "tortoise.fill", accessibilityLabel: "Listen slowly") {
-                                Haptics.tap(); NaturalVoice.shared.speak(word, rate: Tuning.slowVoiceRate, surface: .wordTap)
-                            }
-                            GlassCircleButton(systemImage: "speaker.wave.2.fill", accessibilityLabel: "Listen", size: 48,
-                                              tint: accent) {
-                                Haptics.tap(); NaturalVoice.shared.speak(word, surface: .wordTap)
-                            }
-                        }
-                    }
-                }
-
-                if !displayedContext.isEmpty {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(displayedContext).font(.footnote).foregroundStyle(Theme.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityLabel("In the transcript: \(displayedContext)")
-                        // The line is machine-translated French: say so here too,
-                        // because the card will not quote it (talkmedia-7-1).
-                        if let provenance = TranscriptCopy.originFootnote(origin) {
-                            Text(provenance).font(.caption2).foregroundStyle(Theme.textMuted)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                }
-
-                switch lookup {
-                case .loading:
-                    LookupLoadingView(accent: accent)
-                case .loaded(let g):
-                    GlossRichDetail(gloss: g, accent: accent, onTermTap: termTapAction)
-                    if let reviewedGloss = currentReviewedGloss {
-                        if !reviewedGloss.sense.examples.isEmpty {
-                            DisclosureGroup("Reviewed examples") {
-                                ForEach(reviewedGloss.sense.examples, id: \.id) { example in
-                                    exampleBlock(example.text, translation: example.translation)
-                                }
-                            }
-                        }
-                    } else if selection == nil, !g.example.isEmpty {
-                        exampleBlock(g.example, translation: g.exampleTranslation)
-                    }
-                case .failed(let failure):
-                    if selection != nil {
-                        Text("A reviewed meaning is unavailable.").font(.footnote).foregroundStyle(Theme.textSecondary)
-                    } else {
-                        // Opened from a video: a guest gets the quiet sign-in line (the YouTube rule).
-                        LookupUnavailableView(failure: failure, accent: accent, onRetry: { attempt += 1 }, surface: .video)
-                    }
-                }
-
-                SaveToDeckButton(draft: draft, accent: accent, alreadySaved: alreadySaved, isBusy: lookup == .loading,
-                                 onSaved: onSaved)
+            VStack(alignment: .leading, spacing: 14) {
+                sheetHeader
+                lookupSection
+                contextNote
+                actionRow
             }
-            .padding(.horizontal, 22).padding(.top, 22).padding(.bottom, 28)
+            .padding(.horizontal, KitMetrics.pageMargin).padding(.top, 22).padding(.bottom, 28)
         }
-        .background(Theme.background)
+        .background(Theme.kitMenuPaper)
+        .environment(\.colorScheme, .light)
         .toolbar(.hidden, for: .navigationBar)
         // Closing the sheet silences whatever it was speaking (talkmedia-3-4).
         .onDisappear { NaturalVoice.shared.stop() }
@@ -1544,36 +1668,327 @@ struct WordCaptureSheet: View {
         }
     }
 
-    private func exampleBlock(_ text: String, translation: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if selection == nil {
-                HStack(spacing: 8) {
-                    Text("Example").font(.caption2.weight(.bold)).foregroundStyle(Theme.textSecondary)
-                    Button { Haptics.tap(); NaturalVoice.shared.speak(text, surface: .learningCard) } label: {
-                        Image(systemName: "speaker.wave.2").font(.footnote).foregroundStyle(accent)
-                            .frame(minWidth: 44, minHeight: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Listen to the example")
-                    Button { Haptics.tap(); NaturalVoice.shared.speak(text, rate: Tuning.slowVoiceRate, surface: .learningCard) } label: {
-                        Image(systemName: "tortoise.fill").font(.caption).foregroundStyle(accent.opacity(0.8))
-                            .frame(minWidth: 44, minHeight: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Listen to the example slowly")
+    // MARK: Header
+
+    /// Part of speech, gender, article and register from the gloss, when it has any.
+    private var grammarLine: String? {
+        guard let g = lookup.gloss else { return nil }
+        let parts = [g.partOfSpeech, g.gender, g.article, g.register].filter { !$0.isEmpty }
+        if parts.isEmpty { return nil }
+        return parts.joined(separator: " · ")
+    }
+
+    private var sheetHeader: some View {
+        HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                if let grammarLine {
+                    Text(grammarLine).kitSans(12, weight: .semibold).foregroundStyle(Theme.kitAmberText)
+                }
+                Text(displayedWord).kitDisplay(40).foregroundStyle(Theme.kitForest)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let pronunciation = lookup.gloss?.pronunciation, !pronunciation.isEmpty {
+                    Text(pronunciation).kitSans(14).foregroundStyle(Theme.kitSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel("Pronounced \(pronunciation)")
+                }
+                if let selection, let reading = store.reviewedScriptReading(for: selection) {
+                    Text(reading).kitSans(15).foregroundStyle(Theme.kitSoft)
                 }
             }
-            Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
+            Spacer(minLength: 0)
+            if selection == nil {
+                listenButton
+            }
+        }
+    }
+
+    private var listenButton: some View {
+        Button { Haptics.tap(); NaturalVoice.shared.speak(word, surface: .wordTap) } label: {
+            squareIcon("speaker.wave.2.fill")
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Listen")
+    }
+
+    private var slowListenButton: some View {
+        Button { Haptics.tap(); NaturalVoice.shared.speak(word, rate: Tuning.slowVoiceRate, surface: .wordTap) } label: {
+            squareIcon("tortoise.fill")
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Listen slowly")
+    }
+
+    /// A kit secondary control on paper: a hairline square with an ink glyph.
+    private func squareIcon(_ systemImage: String) -> some View {
+        Image(systemName: systemImage)
+            .scaledFont(18, weight: .semibold)
+            .foregroundStyle(Theme.kitForest)
+            .frame(width: PlayerLayout.sheetSquare, height: PlayerLayout.sheetSquare)
+            .overlay(RoundedRectangle(cornerRadius: PlayerLayout.controlRadius, style: .continuous)
+                .strokeBorder(Theme.kitBorder, lineWidth: 1))
+            .contentShape(RoundedRectangle(cornerRadius: PlayerLayout.controlRadius, style: .continuous))
+    }
+
+    // MARK: Lookup states
+
+    @ViewBuilder
+    private var lookupSection: some View {
+        switch lookup {
+        case .loading:
+            lookupLoading
+        case .loaded(let g):
+            glossDetail(g)
+        case .failed(let failure):
+            if selection != nil {
+                Text("A reviewed meaning is unavailable.").kitSans(13).foregroundStyle(Theme.kitSoft)
+            } else {
+                lookupFailure(failure)
+            }
+        }
+    }
+
+    /// Bounded by `Tuning.glossTimeoutSeconds` in the service, so this never runs forever.
+    private var lookupLoading: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            RoundedRectangle(cornerRadius: PlayerLayout.sheetNoteRadius, style: .continuous)
+                .fill(Theme.kitMint)
+                .frame(height: 58)
+                .accessibilityHidden(true)
+            HStack(spacing: 8) {
+                ProgressView().controlSize(.small).tint(Theme.kitTeal)
+                Text("Looking it up…").kitSans(13).foregroundStyle(Theme.kitSoft)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Looking it up")
+    }
+
+    /// What went wrong, what to do, and a retry when a retry could help (a missing key never gets one).
+    @ViewBuilder
+    private func lookupFailure(_ failure: TranslationFailure) -> some View {
+        if failure == .notConfigured, store.guestAccess(on: .video).asksToSignIn {
+            // Opened from a video: a guest gets the quiet sign-in line, never a button or a sheet (store phase B).
+            GuestSignInCard(feature: .tapToLearn, surface: .video)
+        } else {
+            lookupFailureCard(failure)
+        }
+    }
+
+    private func lookupFailureCard(_ failure: TranslationFailure) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: failureIcon(failure)).kitSans(14, weight: .semibold)
+                    .foregroundStyle(Theme.kitAmberText)
+                    .accessibilityHidden(true)
+                Text(failure.title).kitSans(15, weight: .semibold).foregroundStyle(Theme.kitInk)
+            }
+            Text(failure.message).kitSans(13).foregroundStyle(Theme.kitSoft)
+                .fixedSize(horizontal: false, vertical: true)
+            if failure.isRetryable {
+                Button { Haptics.tap(); attempt += 1 } label: {
+                    Label("Try again", systemImage: "arrow.clockwise")
+                        .kitSans(14, weight: .semibold).foregroundStyle(Theme.kitTeal)
+                        .minimumHitTarget()
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Try again")
+                .accessibilityHint("Looks the word up again")
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.kitSand, in: RoundedRectangle(cornerRadius: PlayerLayout.sheetNoteRadius, style: .continuous))
+    }
+
+    private func failureIcon(_ failure: TranslationFailure) -> String {
+        switch failure {
+        case .notConfigured: return "key.slash"
+        case .offline: return "wifi.slash"
+        case .serviceError: return "exclamationmark.triangle.fill"
+        }
+    }
+
+    // MARK: Gloss
+
+    private func glossDetail(_ g: WordGloss) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if !g.translation.isEmpty {
+                meaningNote(g.translation)
+            }
+            if !g.explanation.isEmpty {
+                Text(g.explanation).kitSans(14).foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if !g.otherMeanings.isEmpty {
+                Text("Also: \(g.otherMeanings.joined(separator: ", "))").kitSans(13).foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if !g.baseForm.isEmpty {
+                baseFormLine(g)
+            }
+            termSection(g)
+            examples(g)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// "Here it means": the gloss looked up with the line the word was met in.
+    private func meaningNote(_ translation: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Here it means").kitSans(11, weight: .semibold).foregroundStyle(Theme.kitSoft)
+            Text(translation).kitSans(19, weight: .semibold).foregroundStyle(Theme.kitForest)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, 14).padding(.vertical, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.kitMint, in: RoundedRectangle(cornerRadius: PlayerLayout.sheetNoteRadius, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
+    private func baseFormLine(_ g: WordGloss) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            Text("Base form:").kitSans(13, weight: .semibold).foregroundStyle(Theme.kitSoft)
+            Text(g.baseForm).kitSans(13, weight: .bold).foregroundStyle(Theme.kitInk)
+            if !g.baseFormNote.isEmpty {
+                Text("· \(g.baseFormNote)").kitSans(13).foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private func termSection(_ g: WordGloss) -> some View {
+        if !g.similarPhrases.isEmpty {
+            termGroup("Phrases with similar meaning", terms: g.similarPhrases)
+        } else if !g.relatedWords.isEmpty {
+            termGroup("Related words", terms: g.relatedWords)
+        }
+    }
+
+    private func termGroup(_ label: String, terms: [String]) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(label).kitSans(11, weight: .semibold).foregroundStyle(Theme.kitSoft)
+                .accessibilityAddTraits(.isHeader)
+            FlowLayout(spacing: 6, lineSpacing: 6) {
+                ForEach(terms, id: \.self) { term in
+                    termChip(term)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// A related word opens its own card only for a plain lookup (`termTapAction`).
+    @ViewBuilder
+    private func termChip(_ term: String) -> some View {
+        if let onTermTap = termTapAction {
+            Button { Haptics.tap(); onTermTap(term) } label: {
+                chipLabel(term, tappable: true)
+                    .minimumHitTarget()
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(term)
+            .accessibilityHint("Opens a card for this word")
+        } else {
+            chipLabel(term, tappable: false)
+        }
+    }
+
+    private func chipLabel(_ term: String, tappable: Bool) -> some View {
+        HStack(spacing: 4) {
+            Text(term).kitSans(13, weight: .medium).foregroundStyle(Theme.kitTeal)
+            if tappable {
+                Image(systemName: "arrow.up.right").scaledFont(9, weight: .bold)
+                    .foregroundStyle(Theme.kitTeal)
+                    .accessibilityHidden(true)
+            }
+        }
+        .padding(.horizontal, 10).padding(.vertical, 5)
+        .background(Theme.kitMint, in: Capsule())
+    }
+
+    @ViewBuilder
+    private func examples(_ g: WordGloss) -> some View {
+        if let reviewedGloss = currentReviewedGloss {
+            if !reviewedGloss.sense.examples.isEmpty {
+                DisclosureGroup("Reviewed examples") {
+                    ForEach(reviewedGloss.sense.examples, id: \.id) { example in
+                        exampleBlock(example.text, translation: example.translation)
+                    }
+                }
+                .tint(Theme.kitTeal)
+            }
+        } else if selection == nil, !g.example.isEmpty {
+            exampleBlock(g.example, translation: g.exampleTranslation)
+        }
+    }
+
+    private func exampleBlock(_ text: String, translation: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            KitRule(color: Theme.kitBorder)
+            if selection == nil {
+                exampleListenRow(text)
+            }
+            Text(text).kitDisplay(18).foregroundStyle(Theme.kitInk)
                 .fixedSize(horizontal: false, vertical: true)
             if !translation.isEmpty {
-                Text(translation).font(.footnote).foregroundStyle(Theme.textSecondary)
+                Text(translation).kitSans(13).foregroundStyle(Theme.kitSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .background(accent.opacity(0.1)).clipShape(.rect(cornerRadius: PlayerLayout.rowRadius, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: PlayerLayout.rowRadius, style: .continuous).stroke(accent.opacity(0.22), lineWidth: 1))
+    }
+
+    private func exampleListenRow(_ text: String) -> some View {
+        HStack(spacing: 0) {
+            Text("Example").kitSans(11, weight: .semibold).foregroundStyle(Theme.kitSoft)
+            Spacer(minLength: 0)
+            Button { Haptics.tap(); NaturalVoice.shared.speak(text, surface: .learningCard) } label: {
+                Image(systemName: "speaker.wave.2").scaledFont(15).foregroundStyle(Theme.kitTeal)
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Listen to the example")
+            Button { Haptics.tap(); NaturalVoice.shared.speak(text, rate: Tuning.slowVoiceRate, surface: .learningCard) } label: {
+                Image(systemName: "tortoise.fill").scaledFont(13).foregroundStyle(Theme.kitTeal)
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Listen to the example slowly")
+        }
+    }
+
+    // MARK: Context and actions
+
+    /// The line the word was met in, and — for machine-translated French — where it came from,
+    /// because the card will not quote it (talkmedia-7-1).
+    @ViewBuilder
+    private var contextNote: some View {
+        if !displayedContext.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(displayedContext).kitSans(13).foregroundStyle(Theme.kitSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel("In the transcript: \(displayedContext)")
+                if let provenance = TranscriptCopy.originFootnote(origin) {
+                    Text(provenance).kitSans(11).foregroundStyle(Theme.kitSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(.top, 2)
+        }
+    }
+
+    private var actionRow: some View {
+        HStack(spacing: 8) {
+            SaveToDeckButton(draft: draft, accent: Theme.kitTeal, alreadySaved: alreadySaved,
+                             isBusy: lookup == .loading, onSaved: onSaved)
+            if selection == nil {
+                slowListenButton
+            }
+        }
+        .padding(.top, 2)
     }
 }
 
@@ -1587,23 +2002,23 @@ private struct PlaybackUnavailableView: View {
 
     var body: some View {
         ZStack {
-            Color.black
+            Theme.kitPine
             VStack(spacing: 10) {
                 Image(systemName: "play.slash.fill")
-                    .font(.system(size: 28, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .scaledFont(26, weight: .semibold)
+                    .foregroundStyle(Theme.kitPeach)
                     .accessibilityHidden(true)
                 Text("This video can't play here")
-                    .scaledFont(16, weight: .bold)
+                    .kitDisplay(20)
                     .foregroundStyle(.white)
                 Text("It may be blocked in your country, or it was removed.")
-                    .scaledFont(13)
-                    .foregroundStyle(.white.opacity(0.75))
+                    .kitSans(13)
+                    .foregroundStyle(PlayerPalette.dimText)
                     .multilineTextAlignment(.center)
                 Button(action: onNext) {
                     Label(hasNext ? "Next video" : "Choose another video", systemImage: "forward.fill")
                 }
-                .buttonStyle(.okiriGlass)
+                .buttonStyle(KitOutlineButtonStyle(tint: .white))
                 .padding(.top, 4)
             }
             .padding(16)

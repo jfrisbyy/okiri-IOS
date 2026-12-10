@@ -159,6 +159,36 @@ hq_reliability(p_hours integer default 24) returns jsonb
 - messages are cut to 300 characters, with emails, keys and query strings masked using the same regexes as `hq_safe_stats`;
 - `detail` goes through `hq_safe_stats(detail, 160)`.
 
+### At a glance, and the provider watch (v1.1 priorities 2 and 3)
+
+`hq_providers()` (admin) is the Providers tab's at-a-glance read: per provider, today's usage —
+OpenRouter `llm_ledger` (backend vs the `proxy` task), Supadata credits (`quota_ledger`, UTC day), YouTube units
+(`quota_ledger`, Pacific day), ElevenLabs TTS characters (`daily_counters` `tts_chars` + `tts_chars:*`) — plus the
+last 24 h of `provider_events` per provider (with 402 and 429 counts), the provider-named `health_checks`, and the
+open `ops_alerts` whose kind starts with `provider`. X has no server-side metering: its card shows a provider-named
+health check when one exists and says "no server-side signal" otherwise. The caps stay in `web/hq/config.js` `COSTS`.
+
+`hq_provider_watch()` (service role) is called by the `hq-alerts` function at the start of every cron run
+(deps.providerWatch, tolerant of absence or failure), so a new incident is in that very run's email and push. It
+raises, and resolves when clear (via `resolve_ops_alerts('provider:', still_failing)`):
+
+| dedupe key | severity | condition |
+|---|---|---|
+| `provider:openrouter:402` | critical | a `provider_events` 402 from openrouter in the last hour |
+| `provider:supadata:429` | warning | a `provider_events` 429 from supadata in the last hour |
+| `provider:<p>:quota` | warning at 90 %, critical at 100 % | supadata ≥ 90/100 credits, youtube ≥ 9,000/10,000 units, elevenlabs ≥ 450,000/500,000 characters today |
+
+`_shared/supadata.ts` reports a `provider_events` row (`supadata`/`primary`, status 429, `failed`) on every 429,
+so the rate limit that went unnoticed for a day now reaches the owner within one 5-minute tick.
+
+`hq_pipeline()` (admin) is the Content tab's pipeline read, per language:
+- `videos`: `ready`, `candidates`, and `waiting_captions` (candidates with `requires_target_transcript` and no
+  native `video_captions` row for the language's base code);
+- `runs`: the latest `ingest_runs` row per (language, job) for news_ingest, discover_agent, reverse, ingest,
+  enrich, level_versions and lesson_starter;
+- `failures`: the last 48 h of runs that were `partial`/`error` or stuck (no `finished_at` after 30 min), with
+  counts, stuck counts and the last run's stats through `hq_safe_stats`.
+
 ---
 
 ## 3. Approvals
@@ -295,7 +325,9 @@ The tabs are: overview, usage, spend, content, **languages**, health, **provider
 
 **Controls** gains a **Rollouts** editor. It lists the rules, then lets the owner add or edit one: the name (with suggestions from the kill switches and feature flags), on/off, the percentage, and the app and language overrides. It has a "who gets it" preview that uses the same FNV bucket on a sample install id. Delete is offered too. Every save asks for a reason.
 
-**Providers** has a per-provider card (routing slot with a switch button and a reason, events, failover counts), the health checks table, and open alerts.
+**Providers** has an at-a-glance strip (OpenRouter, Supadata, YouTube, ElevenLabs, X: today's usage against the `COSTS` caps, 402/429 counts, open provider alerts, from `hq_providers()`), a per-provider card (routing slot with a switch button and a reason, events, failover counts), the health checks table, and open alerts.
+
+**Content** starts with the pipeline table (per language: videos ready vs waiting on captions, the last news / discover / reverse run, failures of the last 48 h, from `hq_pipeline()`).
 
 **Approvals** lists pending items with approve and reject (reason required), and has a decided tab.
 

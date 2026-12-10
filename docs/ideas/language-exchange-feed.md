@@ -80,4 +80,4 @@ It is real, casual, native text from real people, and both sides benefit (the ta
   - Fetch and cache server-side: a few hundred to a few thousand posts per day across languages.
   - Show posts per X's display rules, with an official embed or author and link back.
 - **Same requirements as Bluesky:** 18+ only, never Kids, screening, moderation and a report button.
-- **Timing:** post-launch. Do not add this before the ~18 Dec submission.
+- **Timing:** owner decision (10 Dec): **launch with it**, via the official X API, behind a remote switch. Brief: docs/briefs/x-posts.md.

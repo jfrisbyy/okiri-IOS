@@ -1385,14 +1385,18 @@ struct StoreTests {
         #expect(s.learnerLevel.order <= CEFRLevel.A2.order,
                 "drilling A1 Foundation items must never display as B1 — read \(s.learnerLevel.rawValue)")
 
-        // Harder material DOES carry the learner further (a correct answer never carries θ past
-        // the centre of the item's own band, so the harder item must be of a higher band).
+        // Harder material DOES carry ability further (a correct answer never carries θ past the
+        // centre of the item's own band, so the harder item must be of a higher band), but only
+        // inside the band the level reads: one B1 item answered right 400 times is one skill,
+        // practised, and the level follows cold answers on at least two (`LevelBelief`).
+        let before = s.abilityTheta
         var hard = EngineFixtures.gap("hard", concept: "negation", level: .B1)
         hard.irtDifficulty = 0.8
         s.gaps.append(hard)
         for _ in 0..<400 { s.recordReview(gapId: "hard", correct: true, now: now) }
-        #expect(s.abilityTheta > ceiling)
+        #expect(s.abilityTheta > before)
         #expect(s.abilityTheta <= 0.8 + Tuning.thetaEvidenceCeiling + 1e-9)
+        #expect(s.learnerLevel == .A1, "practice on one harder skill is not a promotion: θ = \(s.abilityTheta)")
 
         // The ceiling bounds the GAIN only: a miss still lowers ability, and a
         // learner already placed above the ceiling is never demoted by answering

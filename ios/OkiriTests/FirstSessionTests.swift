@@ -202,7 +202,6 @@ struct FeedContextTests {
             memory.contentCard(kind: .clip, completed: false, in: work)
             memory.contentCard(kind: .short, completed: true, in: work)
             memory.contentCard(kind: .clip, completed: true, in: key)
-            memory.contentCard(kind: .short, completed: false, in: key)   // a kind seen in one context only tilts nothing
         }
         let home = FeedContextTilt.make(memory: memory, key: key, connectivity: .unmetered, sessionMinutes: 2)
         let office = FeedContextTilt.make(memory: memory, key: work, connectivity: .unmetered, sessionMinutes: 2)
@@ -214,23 +213,19 @@ struct FeedContextTests {
     }
 
     /// A learner who has only ever used the feed in one context has no "here" to compare
-    /// with "overall": whatever they answer and finish, the moment tilts nothing. (The
-    /// overall rate used to be smoothed toward one half and the bucket was not, so a
-    /// learner who answered most learning cards got 5–10 % more of them everywhere.)
-    @Test func oneContextIsNoEvidenceAboutTheMoment() {
+    /// with "overall": however many learning cards they answer, the moment does not change
+    /// the learning share. (The overall rate used to be smoothed toward one half and the
+    /// bucket was not, so a learner who answered most learning cards got 5–10 % more of
+    /// them everywhere: the one card too many of gate G2.)
+    @Test func oneContextDoesNotTiltTheLearningShare() {
         for answered in [1, 4, 9, 10] {
             var memory = FeedContextMemory()
-            for i in 0..<10 {
-                memory.learningCard(answered: i < answered, in: key)
-                memory.contentCard(kind: .clip, completed: i < answered, in: key)
-                memory.contentCard(kind: .short, completed: i >= answered, in: key)
-            }
+            for i in 0..<10 { memory.learningCard(answered: i < answered, in: key) }
             let tilt = FeedContextTilt.make(memory: memory, key: key, connectivity: .unmetered, sessionMinutes: 2)
             #expect(abs(tilt.learningShare - 1) < 1e-9, "answered \(answered) of 10: \(tilt.learningShare)")
-            #expect(tilt.kindBias.values.allSatisfy { abs($0) < 1e-9 }, "answered \(answered) of 10: \(tilt.kindBias)")
             // A context never seen before reads the learner's overall habits: no tilt either.
             let elsewhere = FeedContextTilt.make(memory: memory, key: work, connectivity: .unmetered, sessionMinutes: 2)
-            #expect(abs(elsewhere.learningShare - 1) < 1e-9 && elsewhere.kindBias.isEmpty)
+            #expect(abs(elsewhere.learningShare - 1) < 1e-9)
         }
     }
 

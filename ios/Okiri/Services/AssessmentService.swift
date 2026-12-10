@@ -958,21 +958,3 @@ nonisolated enum AssessmentService {
           "Completed event interrupts the background.", "Il est arrivé.", "He arrived.", "imparfait-vs-pc"),
     ]
 }
-
-// MARK: - Engine accuracy tuning (audit C1–C3)
-//
-// Beside their reader while `Tuning.swift` is a shared hot file (24-hour push).
-
-nonisolated extension Tuning {
-    /// P(knows) an item at or below the learner's level, one band above, and further up:
-    /// the answer model `PlacementEngine.levelBelief` scores a placement with.
-    static let placementKnownRate: Double = 0.85
-    static let placementNextBandRate: Double = 0.20
-    static let placementFarBandRate: Double = 0.05
-    /// P(level ≥ b) the answers must give before the learner is PLACED at band b.
-    static let placementLevelConfidence: Double = 0.6
-    /// The same for one category's cleared band (seeding, true beginner).
-    static let placementCategoryConfidence: Double = 0.6
-    /// The share of belief one level must hold before the test stops early.
-    static let placementStopConfidence: Double = 0.9
-}

@@ -293,11 +293,3 @@ nonisolated final class TasteSnapshotMemo: @unchecked Sendable {
         reads[id] = read
     }
 }
-
-// Engine accuracy tuning (audit A5); beside its reader while `Tuning.swift` is a shared hot file.
-nonisolated extension Tuning {
-    /// A domain whose long-term affinity is above this is liked already: not an exploration target.
-    static let tasteExploreLikedAbove: Double = 0.15
-    /// A domain whose long-term affinity is below this has been turned down: not one either.
-    static let tasteExploreDislikedBelow: Double = -0.05
-}

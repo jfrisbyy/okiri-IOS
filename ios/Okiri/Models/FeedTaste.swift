@@ -1134,24 +1134,3 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         return TasteAffinityEntry(value: value, at: Date(timeIntervalSinceReferenceDate: pair[1]))
     }
 }
-
-// MARK: - Engine accuracy tuning (audit A1, A3, A6)
-//
-// Beside their reader while `Tuning.swift` is a shared hot file (24-hour push).
-
-nonisolated extension Tuning {
-    /// Pseudo-impressions at delta 0 that the learner's usual delta per kind is shrunk by.
-    static let tasteKindMeanShrink: Double = 3
-    /// The watched (or read) fraction whose RAW topic delta is 0. The learner's own
-    /// usual dwell is taken off at read time, so this only sets what a first card says:
-    /// design §7.1 reads a 30–80 % watch as a small plus, never a minus.
-    static let tasteTopicNeutralFraction: Double = 0.3
-    /// What a fast skip's topic delta (`feedTasteSkipDelta`, × the above-window factor) is
-    /// multiplied by when it is written to the topic nodes.
-    static let tasteSkipTopicScale: Double = 2.5
-    /// A card left below this watched fraction is one bandit failure for its domain.
-    static let tasteBanditLeftEarlyFraction: Double = 0.15
-    /// Different sub-topics of one domain turned down (inside `tasteNearBlockedDays`)
-    /// before the whole domain is muted.
-    static let tasteDomainMuteNodes: Int = 3
-}

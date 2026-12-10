@@ -330,12 +330,12 @@ struct FeedSimulationTests {
             }
         }
         let worstLearning = deviations.max { abs($0.1) < abs($1.1) }
-        // Engine phase B (p24 session 5, 9 Dec): one B1 session lands on 9 learning cards of 39
-        // (0.231 against a 0.18 target: 0.051, the tolerance is 0.05; mean share 19.3 %). The
-        // cause was not isolated (it appears with the placement, mastery and scheduler fixes,
-        // before any level change). One card on a 1/39 grid; the mix planner needs a look.
+        // Asserted again (engine phase B, 10 Dec). The one card too many (9 learning cards of
+        // 39 in a B1 session) was the context tilt reading a difference between "here" and
+        // "overall" for a learner with one context (`FeedContextTilt.make`); the tree before
+        // phase B failed the same way at seed 3. Ten seeds now: worst deviation 0.03–0.04.
         gates.append(SimGate(id: "G2", text: "learning share within ±\(FeedSimGates.learningShareTolerance) of the level target",
-                             expectedToFailUntil: "the feed mix's learning-share cap after engine phase B (one card over in one B1 session)",
+                             expectedToFailUntil: nil,
                              passed: deviations.allSatisfy { abs($0.1) <= FeedSimGates.learningShareTolerance },
                              detail: "worst deviation \(SimReport.num(worstLearning?.1)) (\(worstLearning?.0 ?? "-")); mean share \(pct(SimReport.mean(french) { $0.learningShareMean }))"))
 

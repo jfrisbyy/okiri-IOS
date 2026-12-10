@@ -234,31 +234,3 @@ nonisolated struct LevelBeliefLedger: Sendable {
         save(defaults)
     }
 }
-
-// Engine accuracy tuning; beside its reader while `Tuning.swift` is a shared hot file.
-nonisolated extension Tuning {
-    /// The prior over levels when a belief begins: on the level read, one band away,
-    /// two bands away, and further (normalised). A placement is one noisy read: about
-    /// a quarter of A2 learners are placed a band off, hence the open neighbours.
-    static let levelBeliefPriorAtLevel: Double = 0.45
-    static let levelBeliefPriorNextBand: Double = 0.30
-    static let levelBeliefPriorTwoBands: Double = 0.10
-    static let levelBeliefPriorFar: Double = 0.05
-    /// The belief the read level needs before it moves: P(level ≥ b) to move up to b,
-    /// P(level ≤ b) to move down to b.
-    static let levelBeliefSwitch: Double = 0.8
-    /// Skills whose answers must agree before the read level moves.
-    static let levelBeliefMinFacts: Int = 2
-    /// Days a cold miss stays a skill's fact whatever is answered on it next.
-    static let levelBeliefMissHoldDays: Double = 7
-    /// A fact's weight after each day (half after about 46 days).
-    static let levelBeliefForgetPerDay: Double = 0.985
-    /// A fact older than this is dropped (its weight is under 7 %).
-    static let levelBeliefFactDays: Double = 180
-    /// Skills remembered at most.
-    static let levelBeliefMaxFacts: Int = 120
-    /// The highest guess rate an answer is read with (a true/false item).
-    static let levelBeliefMaxGuess: Double = 0.5
-    /// How far inside its band's edges held ability stops (rounding at an edge must not flip the level).
-    static let levelBeliefEdgeMargin: Double = 1e-6
-}

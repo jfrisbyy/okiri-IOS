@@ -102,27 +102,3 @@ nonisolated enum AbilityEstimate {
         return min(Tuning.abilityThetaCeiling, max(Tuning.abilityThetaFloor, next))
     }
 }
-
-// Engine accuracy tuning (audit C4–C5); beside its reader while `Tuning.swift` is a shared hot file.
-nonisolated extension Tuning {
-    /// The success rate that MEANS "at this band": what a learner at the centre of a
-    /// band is expected to score on that band's items. It sits just above the midpoint
-    /// between a learner who holds the band (about 85 % on four-option items) and one a
-    /// band below it (about 40 %), where one answer separates the two best; at 0.75 a
-    /// learner who held their band at 75–80 % drifted down a band.
-    static let abilityTargetSuccess: Double = 0.65
-    /// The lowest rate expected of anyone (four-option guessing).
-    static let abilityGuessFloor: Double = 0.25
-    /// The span above the guess floor: slips keep even a far stronger learner under 95 %.
-    static let abilitySuccessSpan: Double = 0.70
-    /// How sharply the expected rate changes with θ (per θ unit; a band is 0.8 wide).
-    static let abilityDiscrimination: Double = 2.2
-    /// The most one spaced answer can move θ.
-    static let abilityStep: Double = 0.08
-    /// An answer asked cold (a check-in, a probe) is the cleanest read of the level; a
-    /// right answer moments after the lesson taught the item, or repeated in the same
-    /// sitting, is mostly the lesson's doing.
-    static let abilityColdWeight: Double = 2
-    static let abilityJustTaughtWeight: Double = 0.5
-    static let abilitySameSittingWeight: Double = 0.25
-}

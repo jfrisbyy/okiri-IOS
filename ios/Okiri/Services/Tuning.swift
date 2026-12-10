@@ -2989,3 +2989,146 @@ nonisolated extension Tuning {
     /// Seconds the pool rests after failing a guest; shorter than `feedPoolRetryAfterSeconds` because a guest has no direct path.
     static let feedPoolGuestRetryAfterSeconds: Double = 30
 }
+
+// MARK: - Engine accuracy, phase B (session F2: level, placement, mastery, review, taste; docs/engine-accuracy-audit.md). Edit only inside this block.
+nonisolated extension Tuning {
+    // MARK: Ability from one answer (audit C4–C5; Services/AbilityEstimate.swift)
+    /// The success rate that MEANS "at this band": what a learner at the centre of a
+    /// band is expected to score on that band's items. It sits just above the midpoint
+    /// between a learner who holds the band (about 85 % on four-option items) and one a
+    /// band below it (about 40 %), where one answer separates the two best; at 0.75 a
+    /// learner who held their band at 75–80 % drifted down a band.
+    static let abilityTargetSuccess: Double = 0.65
+    /// The lowest rate expected of anyone (four-option guessing).
+    static let abilityGuessFloor: Double = 0.25
+    /// The span above the guess floor: slips keep even a far stronger learner under 95 %.
+    static let abilitySuccessSpan: Double = 0.70
+    /// How sharply the expected rate changes with θ (per θ unit; a band is 0.8 wide).
+    static let abilityDiscrimination: Double = 2.2
+    /// The most one spaced answer can move θ.
+    static let abilityStep: Double = 0.08
+    /// An answer asked cold (a check-in, a probe) is the cleanest read of the level; a
+    /// right answer moments after the lesson taught the item, or repeated in the same
+    /// sitting, is mostly the lesson's doing.
+    static let abilityColdWeight: Double = 2
+    static let abilityJustTaughtWeight: Double = 0.5
+    static let abilitySameSittingWeight: Double = 0.25
+
+    // MARK: The level belief (audit C4–C5, second pass; Services/LevelBelief.swift)
+    /// The prior over levels when a belief begins: on the level read, one band away,
+    /// two bands away, and further (normalised). A placement is one noisy read: about
+    /// a quarter of A2 learners are placed a band off, hence the open neighbours.
+    static let levelBeliefPriorAtLevel: Double = 0.45
+    static let levelBeliefPriorNextBand: Double = 0.30
+    static let levelBeliefPriorTwoBands: Double = 0.10
+    static let levelBeliefPriorFar: Double = 0.05
+    /// The belief the read level needs before it moves: P(level ≥ b) to move up to b,
+    /// P(level ≤ b) to move down to b.
+    static let levelBeliefSwitch: Double = 0.8
+    /// Skills whose answers must agree before the read level moves.
+    static let levelBeliefMinFacts: Int = 2
+    /// Days a cold miss stays a skill's fact whatever is answered on it next.
+    static let levelBeliefMissHoldDays: Double = 7
+    /// A fact's weight after each day (half after about 46 days).
+    static let levelBeliefForgetPerDay: Double = 0.985
+    /// A fact older than this is dropped (its weight is under 7 %).
+    static let levelBeliefFactDays: Double = 180
+    /// Skills remembered at most.
+    static let levelBeliefMaxFacts: Int = 120
+    /// The highest guess rate an answer is read with (a true/false item).
+    static let levelBeliefMaxGuess: Double = 0.5
+    /// How far inside its band's edges held ability stops (rounding at an edge must not flip the level).
+    static let levelBeliefEdgeMargin: Double = 1e-6
+
+    // MARK: Placement (audit C1–C3; Services/AssessmentService.swift)
+    /// P(knows) an item at or below the learner's level, one band above, and further up:
+    /// the answer model `PlacementEngine.levelBelief` scores a placement with.
+    static let placementKnownRate: Double = 0.85
+    static let placementNextBandRate: Double = 0.20
+    static let placementFarBandRate: Double = 0.05
+    /// P(level ≥ b) the answers must give before the learner is PLACED at band b.
+    static let placementLevelConfidence: Double = 0.6
+    /// The same for one category's cleared band (seeding, true beginner).
+    static let placementCategoryConfidence: Double = 0.6
+    /// The share of belief one level must hold before the test stops early.
+    static let placementStopConfidence: Double = 0.9
+
+    // MARK: Mastery evidence (audit B2, B3, B9; Models/Concept.swift)
+    /// Answered observation weight a concept needs before it can EARN mastery under the
+    /// rule (`Concept.meetsEarnLine`). The engine's own belief still needs only
+    /// `minObservations`. At 4, an unbroken run of six answers inside a concept's first
+    /// two sittings met the earn line, and a learner who truly knew half the concept was
+    /// certified in 5 % of simulated runs (golden ≤ 2 %; `EvalMasteryTests`). At 8, with
+    /// the guess correction, a 6,000-run simulation of that eval gives 1.3 % false
+    /// certification at ability 0.5 and 93 % proven within a week at 0.95; at 10 the
+    /// first falls to 0.5 % but the second to 90 %, on the golden's edge.
+    static let masteryEarnMinObservations: Double = 8
+    /// The guess rate assumed for an answer picked among options when the caller does
+    /// not pass the real one (four options).
+    static let masteryRecognitionGuessRate: Double = 0.25
+    /// The most a guess rate may be (true/false).
+    static let masteryMaxGuessRate: Double = 0.5
+    /// Graded answers a held mastery may spend below the engine's belief line
+    /// (`masteryThreshold`) before it slips.
+    static let masteryHoldPatienceAnswers: Int = 10
+    /// Proof on "another day" must be at least this long after the last proof of an
+    /// earlier day (12 hours: a night apart, not two sides of midnight).
+    static let masteryProofMinSpacing: TimeInterval = 12 * 3_600
+
+    /// The guess rate of one answer in `format` shown with `options` choices; nil for
+    /// formats that are produced, not picked.
+    static func masteryGuessRate(format: AnswerFormat, options: Int) -> Double? {
+        switch format {
+        case .trueFalse: return 0.5
+        case .multipleChoice, .probe: return 1 / Double(max(2, options))
+        case .match: return 1 / Double(max(2, matchGuessChoices))
+        case .fillBlank, .translation, .arrange, .speaking, .converse: return nil
+        }
+    }
+    /// The choices a match row is picked among, on average (the forced last pairing books nothing).
+    static let matchGuessChoices: Int = 3
+    /// The spacing credit (`FSRS.spacingCredit`) the answer that completes a gap's
+    /// mastery streak must have: the badge is not earned inside one sitting (audit B11).
+    static let gapMasterySpacingCredit: Double = 0.5
+
+    /// The guess rate of one answer: the caller's, or read off the evidence it shows.
+    static func masteryGuessRate(_ stated: Double?, evidence: Set<MasteryEvidenceKind>) -> Double {
+        let rate = stated ?? (evidence == [.recognition] ? masteryRecognitionGuessRate : 0)
+        guard rate.isFinite else { return 0 }
+        return min(masteryMaxGuessRate, max(0, rate))
+    }
+
+    // MARK: Review scheduling (audit B1; Models/FSRS.swift)
+    /// How much later than a miss a fully spaced success is scheduled at the least.
+    static let fsrsSuccessOverMissMargin: Double = 0.25
+
+    // MARK: Taste (audit A1, A3, A6; Models/FeedTaste.swift)
+    /// Pseudo-impressions at delta 0 that the learner's usual delta per kind is shrunk by.
+    static let tasteKindMeanShrink: Double = 3
+    /// The watched (or read) fraction whose RAW topic delta is 0. The learner's own
+    /// usual dwell is taken off at read time, so this only sets what a first card says:
+    /// design §7.1 reads a 30–80 % watch as a small plus, never a minus.
+    static let tasteTopicNeutralFraction: Double = 0.3
+    /// What a fast skip's topic delta (`feedTasteSkipDelta`, × the above-window factor) is
+    /// multiplied by when it is written to the topic nodes.
+    static let tasteSkipTopicScale: Double = 2.5
+    /// A card left below this watched fraction is one bandit failure for its domain.
+    static let tasteBanditLeftEarlyFraction: Double = 0.15
+    /// Different sub-topics of one domain turned down (inside `tasteNearBlockedDays`)
+    /// before the whole domain is muted.
+    static let tasteDomainMuteNodes: Int = 3
+
+    // MARK: Attention (audit A2; Models/FeedItem.swift)
+    /// Seconds of watching that count as full attention to a card, however long its window.
+    static let tasteAttentionFullSeconds: Double = 30
+
+    // MARK: Exploration targets (audit A5; Services/TasteSnapshot.swift)
+    /// A domain whose long-term affinity is above this is liked already: not an exploration target.
+    static let tasteExploreLikedAbove: Double = 0.15
+    /// A domain whose long-term affinity is below this has been turned down: not one either.
+    static let tasteExploreDislikedBelow: Double = -0.05
+
+    // MARK: Show again later (the post leads a later tail; Services/FeedModel.swift)
+    /// Hours a "Show again later" request waits before the post may lead a tail of the feed again.
+    static let feedShowAgainAfterHours: Double = 6
+}

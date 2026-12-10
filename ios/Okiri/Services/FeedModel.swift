@@ -831,6 +831,19 @@ final class FeedModel {
                 returned = trial
             }
         }
+        // "Show again later" (engine phase B): a post asked for long enough ago leads a tail the
+        // same way, once the feed has shown something else first. Its request is answered by the
+        // view when the post is seen (`FeedView.acknowledgeShowAgain`).
+        if returned == nil, maxContent > 0, readsActiveLearningTarget,
+           let candidate = showAgainCandidate(offered: offered, eligible: eligible, now: now) {
+            var attempt = ranker
+            let trial = rankedPage(using: &attempt, candidates: [candidate], shown: items,
+                                   cadence: cadence, limit: 1, afterContent: afterContent)
+            if trial.items.contains(where: { $0.id == candidate.id }) {
+                ranker = attempt
+                returned = trial
+            }
+        }
         let prefix = returned?.items ?? []
         let composition = rankedPage(using: &ranker, candidates: offered, shown: items + prefix,
                                      cadence: returned?.cadence ?? cadence, limit: maxContent - (returned == nil ? 0 : 1),
@@ -843,6 +856,23 @@ final class FeedModel {
         let used = Set(composed.map { $0.id })
         pool.removeAll { used.contains($0.id) }
         microPool.removeAll { used.contains($0.id) }
+    }
+
+    /// The post of the oldest "Show again later" request that is due and can be shown now:
+    /// from the pool when the pool sent it again, else from the request's own copy. Nothing
+    /// while the feed has shown no content yet (a session never opens on it), for a post
+    /// already in this feed, or for one the learner's selection or taste no longer allows.
+    private func showAgainCandidate(offered: [FeedItem], eligible: (FeedItem) -> Bool, now: Date) -> FeedItem? {
+        guard let scope, isCurrentActivation, items.contains(where: { $0.kind.isContent }) else { return nil }
+        // The requests are where the view wrote them: the store's own defaults domain.
+        for request in scope.showAgainRequests(defaults: store.feedCache.defaults ?? .standard) where request.isDue(now: now) {
+            guard !items.contains(where: { $0.id == request.itemID }) else { continue }
+            let pooled = offered.first { $0.id == request.itemID && (request.window == nil || $0.playWindow == request.window) }
+            guard let candidate = pooled ?? request.card?.item, candidate.id == request.itemID,
+                  eligible(candidate), taste.allows(candidate), preparation[candidate.id] != .unavailable else { continue }
+            return candidate
+        }
+        return nil
     }
 
     /// A learner who explicitly chooses practice can scroll practice without

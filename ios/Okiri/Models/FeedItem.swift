@@ -631,12 +631,6 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
     }
 }
 
-// Engine accuracy tuning (audit A2); beside its reader while `Tuning.swift` is a shared hot file.
-nonisolated extension Tuning {
-    /// Seconds of watching that count as full attention to a card, however long its window.
-    static let tasteAttentionFullSeconds: Double = 30
-}
-
 // MARK: - Language
 
 // The feed's language config lives in `TargetLanguageConfig.swift` (FE-21);

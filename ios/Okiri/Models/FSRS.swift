@@ -198,9 +198,3 @@ nonisolated enum FSRS {
         return max(Tuning.fsrsMinIntervalDays, interval)   // engine-11-6
     }
 }
-
-// Engine accuracy tuning (audit B1); beside its reader while `Tuning.swift` is a shared hot file.
-nonisolated extension Tuning {
-    /// How much later than a miss a fully spaced success is scheduled at the least.
-    static let fsrsSuccessOverMissMargin: Double = 0.25
-}

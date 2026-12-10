@@ -388,3 +388,8 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   - Open, from session 5's handover: G17 in the three-day suite (an A1 learner's first days), the level check
     (owner decision D1), the A1 comfort window (feed line and owner).
 - `claude/p24-deploy` carries a deploy record for `b43f31d` (0069, 0070, 33 functions) but no HANDOVER line; not landed.
+- 10 Dec 05:46 · Simulator tests on `main` at `1c39211` (run 48478685485): speech group green. home-and-playback:
+  the two intermittent tests failed, nothing new: `ReaderSelectionUITests` phrase drag (5 failures in 10 runs) and
+  `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` (4 in 10). The engine landing touches neither path.
+  Both need an owner: the Reader one is described above (on-device translation fallback); the clip-player one has
+  not been investigated (Play/Pause label read at lines 57 and 59).

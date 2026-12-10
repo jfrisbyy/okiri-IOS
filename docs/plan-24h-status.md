@@ -457,3 +457,79 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
        school deletion gaps (SCH-1) before any school deploy, the `gl` and `af` speech routes.
   - **Next integrator:** HQ v1.1 and the Kids weekly packs are the two pieces of finished-looking work that are
     not on `main`. Each needs a HANDOVER line from its session, then the usual checks.
+
+## Session F1b (integrator, resumed after session 1's final state)
+
+Session F1b takes over session 1's role: the only writer of `main`, fast-forward only, from `claude/p24-integrate`,
+under the rules above. It lands two handovers that arrived after last call, in this order: HQ v1.1, then Kids part 3.
+
+- 10 Dec 23:35 · **Landed on `claude/p24-integrate`, checked; `main` moves with this entry: HQ v1.1**
+  (`claude/p24-hq` @ `f99b4f1`, session F12): provider watch alerts, the provider at-a-glance cards, the
+  per-language pipeline table, rollouts on the remote-config wire and the app's read of them, approvals, the
+  `hq-alerts` function, migration **0081**. Store mode stays the HQ v1 control (unchanged; off).
+  - Merge `b5288ff`: no conflict. This board keeps the integrator's copy; the HQ session's lines stay on its branch.
+  - **0081 is unique:** `0081_okiri_hq_v11.sql` is the only `0081_*` on any of the 75 remote branches, and no
+    number is used twice on the integrated tree.
+  - **Three fixes the landing needed, all by F1b:**
+    1. `hq-alerts` was not registered. `union_registries.py --check` failed ("deno.json check line misses
+       hq-alerts"). Added to the deno check line and to `config.toml` with `verify_jwt = false` (its cron call
+       sends `x-okiri-cron-secret` and no JWT, as `health_smoke`'s does). `b4a77c4`.
+    2. `run_hq_check.sh` (the HQ v1 pg-check) failed: "config: nine switches: got 10". 0081 seeds a tenth
+       `remote_config` row, `rollouts`, and that runner applies the whole chain. The v1 assertion now leaves the
+       `rollouts` row out; `hq_v11_check.sql` asserts the ten. `5bc2ff7`.
+    3. **The macOS gate failed on the merge** (run 48669508851, `okiri` and `okiri-school-workspaces`):
+       `LanguagePlumbingTests.swift:588: 'nonisolated' modifier cannot be applied to this declaration`, on
+       `actor ScopedFixtureFeedTransport: PoolFeedTransport`. The landing does not touch that file; its new test
+       file changes which files Xcode compiles together. When another file (`FollowsTests`) is checked first, the
+       actor and its initializer take `nonisolated` from the `nonisolated protocol`. Reproduced in the small on
+       Swift 6.2.4 (there it is the initializer warning only, which is why the Linux harness stays green). The
+       conformance now sits in an extension (`f422413`), which does not trigger it. The other actors that conform to a
+       `nonisolated` protocol in the tests are `private` and used in their own file; they were left alone. The same
+       error can come back for any non-private actor that conforms to one on its own declaration.
+  - **Checks on the landed tree:**
+    - macOS build gate [run 48671141447](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48671141447) green on
+      `f422413` (Okiri, Okiri with school workspaces, Okiri Kids; it compiles, it runs no tests).
+    - Linux harness (F12 had not run it): **2031 tests in 174 suites passed, 3 known issues**, the same three as on
+      `1c39211` (two open engine goldens and the engine v3 study's launch goldens); 18 new tests in
+      `RemoteConfigRolloutTests`. That full run was on `b5288ff`; after `f422413` the three suites it could
+      affect were re-run (LanguagePlumbing, Follows, RemoteConfig: 105 tests in 32 suites passed, clean build).
+      The six changed Swift files the harness does not compile parse (`swiftc -parse`).
+    - `deno task check` clean (now including `hq-alerts/index.ts`), **`deno task test` 980/0**, Node shim 979/0,
+      functions smoke OK; backend CI
+      [run 48669508811](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48669508811) green.
+    - 35 pg-check runners pass, among them `run_hq_v11_check.sh` (0081 applied twice on the full chain) and
+      `run_hq_check.sh` after fix 2.
+    - Lints clean: import, foundation, language, privacy manifest, **Kids safety**. Feed fixtures in step,
+      registries clean, Kids harness 139/139, web tests 14/14, HQ page smoke 17/17.
+    - Not checked: nothing ran on a simulator or a phone before the fast-forward; the simulator workflow runs on
+      this push to `main` and its result follows below. The `hq-alerts` email and push channels were exercised by
+      tests only (no Resend or VAPID secret is set).
+  - **Deploy steward: what changed in `backend/` with HQ v1.1. Nothing was deployed by F1b.**
+    - **Migration `0081_okiri_hq_v11.sql`.** Additive (six new tables: `ops_provider_routing`, `hq_alert_acks`,
+      `hq_notifications`, `hq_push_subscriptions`, `hq_settings`, `hq_approvals`; the `rollouts` row in
+      `remote_config` with a guard trigger; the HQ v1.1 RPCs; `hq_provider_watch()`, `hq_providers()`,
+      `hq_pipeline()`). **It depends on 0032 and on 0080, and the deploy record lists 0080 as owner-held and not
+      applied.** So 0081 waits for the owner to release 0080. 0037 is optional for it and is applied. It also
+      schedules cron `hq-alerts` every 5 minutes (`hq_alerts_invoke()`, Vault `project_url` and
+      `clip_pool_cron_secret`): deploy the `hq-alerts` function before or with it, or the cron posts to a
+      function that is not there.
+    - **New function `hq-alerts`** (`verify_jwt = false`; checks `x-okiri-cron-secret` against
+      `CLIP_POOL_CRON_SECRET`). Secrets, read by name: `RESEND_API_KEY`, `HQ_ALERT_EMAIL_TO`, optional
+      `HQ_ALERT_EMAIL_FROM`; `HQ_VAPID_PUBLIC_KEY`, `HQ_VAPID_PRIVATE_KEY`, optional `HQ_VAPID_SUBJECT`. A channel
+      whose secrets are missing answers `not_configured`. It needs 0081.
+    - **`remote-config`:** the reply gains `rollouts` (valid rules only, at most 100; `v` stays 1). It can be
+      deployed without 0081 (no `rollouts` row gives an empty object). The app on this `main` reads rollouts and
+      behaves as before when none arrive.
+    - **`_shared/supadata.ts`:** every 429 now reports a provider event (`provider_events`, 0037), which feeds the
+      `provider:supadata:429` alert. By value import it is bundled into `captions`, `enrich`, `lesson_starter`,
+      `lessons`, `pack_pregen`, `reverse`.
+    - **`_shared/remote_config.ts` and the new `_shared/rollouts.ts`** are bundled (through `proxy.ts`) into
+      `captions`, `enrich`, `gemini-live-token`, `lessons`, `llm-proxy`, `remote-config`, `reverse`,
+      `speak-analyze`, `speak-assist`, `speak-route`, `speak-transcribe`, `stt-proxy`, `transcript-proxy`,
+      `tts-proxy`, `youtube-proxy`: their bundles differ, their behaviour does not, except `remote-config` above.
+    - **`_shared/config.ts`:** one block appended (`HQ_ALERTS_CONFIG`). `_shared/hq_alerts.ts`,
+      `_shared/hq_alerts_store.ts` (used by `hq-alerts` only); `_shared/provider_routing.ts` and
+      `_shared/approvals.ts` are new and imported by no function yet.
+    - `backend/supabase/config.toml` and `deno.json`: the `hq-alerts` entries (fix 1).
+    - The HQ page itself is `web/hq/` (not `backend/`): it calls the 0081 RPCs, so the new tabs show data only
+      after 0081 is applied.

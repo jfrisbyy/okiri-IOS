@@ -202,14 +202,18 @@ test("Okiri HQ: published under /hq/ with self-hosted scripts, its own CSP, and 
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
     assert.ok(!fs.existsSync(path.join(out, "hq", "test")), `${mode}: hq/test must not be published`);
     assert.ok(!fs.existsSync(path.join(out, "hq", "README.md")), `${mode}: hq/README.md must not be published`);
-    const js = fs.readFileSync(path.join(out, "hq", "hq.js"), "utf8");
-    assert.doesNotMatch(js, /\.innerHTML\s*=|insertAdjacentHTML|document\.write|setAttribute\(\s*["']style/, `${mode}: hq.js writes HTML or inline styles`);
+    for (const f of ["sw.js", "manifest.webmanifest"]) assert.ok(fs.existsSync(path.join(out, "hq", f)), `${mode}: hq/${f} must be published`);
+    assert.match(html, /<link rel="manifest" href="manifest\.webmanifest">/, `${mode}: no manifest link`);
+    for (const f of ["hq.js", "sw.js"]) {
+      const js = fs.readFileSync(path.join(out, "hq", f), "utf8");
+      assert.doesNotMatch(js, /\.innerHTML\s*=|insertAdjacentHTML|document\.write|setAttribute\(\s*["']style/, `${mode}: ${f} writes HTML or inline styles`);
+    }
 
     const headers = fs.readFileSync(path.join(out, "_headers"), "utf8");
     const block = headers.split(/\n(?=\S)/).find((b) => b.startsWith("/hq/*\n"));
     assert.ok(block, `${mode}: no /hq/* block in _headers`);
     assert.match(block, /^ {2}! Content-Security-Policy$/m);
-    assert.match(block, /^ {2}Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https:\/\/ubclvjqvddglcsvgxlaz\.supabase\.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'$/m);
+    assert.match(block, /^ {2}Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https:\/\/ubclvjqvddglcsvgxlaz\.supabase\.co 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'$/m);
     assert.match(block, /^ {2}X-Robots-Tag: noindex, nofollow$/m);
     assert.match(block, /^ {2}Cache-Control: no-store$/m);
     assert.match(block, /^ {2}X-Frame-Options: DENY$/m);
@@ -228,6 +232,44 @@ test("Okiri HQ: --include keeps the /hq/* block and its CSP", () => {
   assert.ok(fs.existsSync(path.join(out, "hq", "index.html")));
   assert.match(fs.readFileSync(path.join(out, "_headers"), "utf8"), /\/hq\/\*\n {2}! Content-Security-Policy\n[\s\S]*?connect-src https:\/\/ubclvjqvddglcsvgxlaz\.supabase\.co/);
   assert.match(fs.readFileSync(path.join(out, "robots.txt"), "utf8"), /Disallow: \/hq\//);
+});
+
+test("Okiri HQ: the CSP allows the site itself for fetches, the service worker and the manifest, and nothing wider", () => {
+  const out = tmp("hq-csp");
+  build({ draft: true, out, company: COMPANY, quiet: true, acceptanceReport: null });
+  const block = fs.readFileSync(path.join(out, "_headers"), "utf8").split(/\n(?=\S)/).find((b) => b.startsWith("/hq/*\n"));
+  const csp = block.match(/^ {2}Content-Security-Policy: (.+)$/m)[1];
+  const dir = Object.fromEntries(csp.split(/;\s*/).map((d) => { const [k, ...v] = d.trim().split(/\s+/); return [k, v]; }));
+  assert.deepEqual(dir["connect-src"].sort(), ["'self'", "https://ubclvjqvddglcsvgxlaz.supabase.co"].sort());
+  assert.deepEqual(dir["worker-src"], ["'self'"]);
+  assert.deepEqual(dir["manifest-src"], ["'self'"]);
+  assert.deepEqual(dir["script-src"], ["'self'"]);
+  assert.deepEqual(dir["default-src"], ["'none'"]);
+  assert.doesNotMatch(csp, /\*|unsafe-|blob:|https:\s|http:/, "no wildcard, unsafe-*, blob: or scheme source");
+  const sw = fs.readFileSync(path.join(out, "hq", "sw.js"), "utf8");
+  assert.doesNotMatch(sw, /addEventListener\(\s*["']fetch["']|\bonfetch\b|\bcaches\.\w+\(/, "sw.js must not intercept fetches or cache");
+  const manifest = JSON.parse(fs.readFileSync(path.join(out, "hq", "manifest.webmanifest"), "utf8"));
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.start_url, "./");
+});
+
+test("Okiri HQ: the acceptance report is published to /hq/data/ when present, and its absence is not an error", () => {
+  const sample = path.join(WEB_DIR, "hq", "test", "acceptance-report.sample.json");
+  const out = tmp("hq-report");
+  build({ draft: true, out, company: COMPANY, quiet: true, acceptanceReport: sample });
+  const published = path.join(out, "hq", "data", "acceptance-report.json");
+  assert.ok(fs.existsSync(published), "report not copied");
+  assert.deepEqual(JSON.parse(fs.readFileSync(published, "utf8")), JSON.parse(fs.readFileSync(sample, "utf8")));
+  assert.ok(!fs.existsSync(path.join(out, "hq", "test")), "the sample report (hq/test) must not be published");
+
+  const out2 = tmp("hq-noreport");
+  build({ draft: true, out: out2, company: COMPANY, quiet: true, acceptanceReport: path.join(tmp("none"), "acceptance-report.json") });
+  assert.ok(fs.existsSync(path.join(out2, "hq", "index.html")));
+  assert.ok(!fs.existsSync(path.join(out2, "hq", "data")), "no data folder without a report");
+
+  const bad = path.join(tmp("bad"), "acceptance-report.json");
+  fs.writeFileSync(bad, "{not json");
+  assert.throws(() => build({ draft: true, out: tmp("hq-bad"), company: COMPANY, quiet: true, acceptanceReport: bad }));
 });
 
 // ---------------------------------------------------------------------------------------------------------------

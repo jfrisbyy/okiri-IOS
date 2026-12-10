@@ -162,7 +162,7 @@ final class DialoguePlayer: NSObject {
         let language = SharedLineKey.languageCode(locale)
         let route = VoiceRouter.route(VoiceRouteRequest(surface: .dialogueLine, languageCode: language, textLength: text.count,
                                                         device: DeviceVoices.quality(for: locale), access: context.access,
-                                                        switches: VoiceSwitches(RemoteConfigState.current)))
+                                                        switches: VoiceSwitches(RemoteConfigState.resolved(language: context.languageCode))))
         let step = route.steps.first { $0 != .device }
         Task {
             let fetched: NaturalVoiceFetch? = await Deadline.run(seconds: Tuning.ttsFetchTimeout) {

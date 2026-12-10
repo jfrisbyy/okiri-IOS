@@ -24,8 +24,11 @@ extension FeedModel {
 
     /// The install id the `source` function limits by (the telemetry install id; never a user id).
     var sourcePageInstallId: String { profilingStore.telemetry.installId }
-    /// Whether a source page may list reverse videos (off under the kill switch and in store mode).
-    var sourcePageAllowsReverse: Bool { remoteConfig().isOn(.reverseVideos) }
+    /// Whether a source page may list reverse videos (off under the kill switch, its HQ v1.1 rollout for this feed's
+    /// language, and in store mode).
+    var sourcePageAllowsReverse: Bool {
+        remoteConfig().isOn(.reverseVideos, context: RemoteConfigState.context(language: language.code))
+    }
 
     /// The native language's code, for a reverse video's badge.
     var sourcePageNativeCode: String { profilingStore.currentLanguagePair.native.code }

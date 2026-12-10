@@ -2752,6 +2752,13 @@ nonisolated extension Tuning {
     static let remoteConfigCacheMaxAgeDays: Double = 30
     /// Most new-feature flags kept from one reply.
     static let remoteConfigMaxFeatures: Int = 64
+    // HQ v1.1 rollouts (docs/okiri-hq-v11.md §1; `RolloutRule`). The limits mirror `hq_rollouts_valid`.
+    /// Most rollout rules kept from one reply (the server copies at most this many).
+    static let remoteConfigMaxRollouts: Int = 100
+    /// Most language overrides one rule may hold (a rule with more is dropped whole).
+    static let remoteConfigMaxRolloutLanguages: Int = 60
+    /// The app this build is, for a rule's `apps` overrides.
+    static let remoteConfigRolloutApp: AppKind = .okiri
 
     // The device defaults (used offline with no cache, and for any key the server does not send). Every kill switch
     // defaults to ON: a feature is only ever switched off by a server answer the app has actually received.

@@ -345,7 +345,7 @@ final class NaturalVoice: NSObject {
         let now = Date()
         let request = VoiceRouteRequest(surface: surface, languageCode: language, textLength: clean.count,
                                         device: DeviceVoices.quality(for: locale), access: context.access,
-                                        switches: VoiceSwitches(RemoteConfigState.current),
+                                        switches: VoiceSwitches(RemoteConfigState.resolved(language: context.languageCode)),
                                         standardExhausted: allowance.isSpent(.cloudStandard, now: now),
                                         premiumExhausted: allowance.isSpent(.cloudPremium, now: now))
         Task {

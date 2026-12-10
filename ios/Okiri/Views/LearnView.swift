@@ -765,12 +765,12 @@ private struct LearnPresentations: ViewModifier {
         switch section {
         case .read: ReadView(onClose: close)
         case .deck: DeckView(onClose: close)
-        case .speak:   // FE-19: the speech kill switch
-            if RemoteConfigStore.shared.isOn(.speech) { SpeakView(onClose: close) } else { RemoteFeatureOffView(title: "Speaking", onClose: close) }
+        case .speak:   // FE-19: the speech kill switch (HQ v1.1: with its rollout for the language)
+            if RemoteConfigStore.shared.isOn(.speech, language: store.activeLanguageCode) { SpeakView(onClose: close) } else { RemoteFeatureOffView(title: "Speaking", onClose: close) }
         case .watch: WatchView(onClose: close)
         case .listen: ListenView(onClose: close)
         case .converse:   // FE-19: the Kiri / AI chat kill switch
-            if RemoteConfigStore.shared.isOn(.kiriChat) { ConverseView(onClose: close) } else { RemoteFeatureOffView(title: "Conversation", onClose: close) }
+            if RemoteConfigStore.shared.isOn(.kiriChat, language: store.activeLanguageCode) { ConverseView(onClose: close) } else { RemoteFeatureOffView(title: "Conversation", onClose: close) }
         }
     }
 

@@ -7,8 +7,10 @@
 //     player pool takes its parameters (store mode, identity, the learner's language for YouTube's captions) and
 //     warms one player; the build's channel is detected (an App Store build is always in store mode); then the
 //     server is asked. A changed answer rebuilds the players only when their parameters change.
-//   • On a language switch: YouTube's caption language follows (store mode only).
+//   • On a language switch: YouTube's caption language follows (store mode only), and so does the rollout context.
 //   • On foreground: the server is asked again when the answer is older than its max age.
+//   • HQ v1.1: the rollout context (the telemetry install id, this app, the active language) is set at launch and on
+//     foreground (the install id changes when a guest deletes their data), before the server is asked.
 //
 
 import Foundation
@@ -18,10 +20,11 @@ import StoreKit
 enum RemoteConfigLaunch {
     private static var started = false
 
-    static func start(language: String) async {
+    static func start(language: String, installId: String) async {
         guard !started else { return }
         started = true
         let store = RemoteConfigStore.shared
+        store.setRolloutContext(RolloutContext(language: language, installId: installId))
         let pool = YouTubePlayerPool.shared
         pool.configure(config: store.current, captionLanguage: language)
         pool.warmUp()
@@ -33,11 +36,16 @@ enum RemoteConfigLaunch {
     }
 
     static func languageChanged(_ code: String) {
+        RemoteConfigStore.shared.setRolloutLanguage(code)
         YouTubePlayerPool.shared.configure(config: RemoteConfigStore.shared.current, captionLanguage: code)
     }
 
-    static func foreground() async {
-        await RemoteConfigStore.shared.refresh()
+    static func foreground(installId: String) async {
+        let store = RemoteConfigStore.shared
+        if let context = store.rolloutContext, context.installId != installId {
+            store.setRolloutContext(RolloutContext(app: context.app, language: context.language, installId: installId))
+        }
+        await store.refresh()
     }
 }
 

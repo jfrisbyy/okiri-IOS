@@ -4,11 +4,12 @@ Read [the launch handoff](launch-handoff.md) for product decisions, [the 24-hour
 [its status board](plan-24h-status.md) for the push of 9–10 December, [the roadmap](roadmap-full.md) for what
 comes after it, and [the deploy record](deploy-2026-12-08.md) for production.
 
-## Resume here (written by session 1, the integrator, at 06:10 UTC on 10 December; the push is still running)
+## Resume here (written by session 1, the integrator, at 13:00 UTC on 10 December; the push is over)
 
-**`main` is `1c39211`.** `claude/p24-integrate` is `main` plus status-board commits. Session 1 is the only session
-that should write `main`: fast-forward only, from `claude/p24-integrate`, after the checks below. One other session
-(F3, native UI) pushed to `main` directly twice on 9 December; its status section says the owner asked for it.
+**`main` is the tip of `claude/p24-integrate`.** Its code is the tree of `1c39211`; every commit after that is docs
+only. Session 1 was the only session meant to write `main`: fast-forward only, from `claude/p24-integrate`, after the
+checks below. One other session (F3, native UI) pushed to `main` directly twice on 9 December; its status section
+says the owner asked for it.
 
 What `main` holds, in landing order (details and commit ids: the status board):
 
@@ -21,8 +22,9 @@ What `main` holds, in landing order (details and commit ids: the status board):
 6. The native kit (slices 1 and 2 and two later handovers, through `claude/p24-native-ui` @ `1dfa50d`).
 7. The Codex integration session's branch (Codex packages C1–C4 and C6–C8 with their app wiring), the Codex QA
    reports, and the engine v3 study.
+8. The deploy steward's record for `b43f31d` (docs only).
 
-How it was checked at `1c39211`:
+How it was checked (on `1c39211`; nothing but docs has changed since):
 
 - macOS build gate (`.github/workflows/apple-build-gate.yml`): `xcodebuild build-for-testing` green for Okiri,
   Okiri with `OKIRI_SCHOOL_WORKSPACES`, and Okiri Kids. It compiles; it runs no tests.
@@ -30,19 +32,27 @@ How it was checked at `1c39211`:
   launch goldens). A full run takes about 37 minutes.
 - Backend: `deno task test` 924/0, Node shim 923/0, `deno task check` clean, 35 pg-checks, lints, fixture and
   registry checks, Kids harness 139/139, web 12/12, HQ smoke.
-- Simulator tests (`native-ui-candidate.yml`, runs on pushes to `main`): the speech group is green. In the
-  home-and-playback group two tests fail in about half the runs: `ReaderSelectionUITests` phrase drag (likely the
-  on-device translation fallback raising Apple's download popover over the word sheet) and
+- Simulator tests (`native-ui-candidate.yml`, runs on pushes to `main` that touch `ios/`): the speech group is
+  green. In the home-and-playback group two tests fail in about half the runs: `ReaderSelectionUITests` phrase drag
+  (likely the on-device translation fallback raising Apple's download popover over the word sheet; not proven) and
   `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` (not investigated).
 - **Nothing has run on a phone.**
+
+Production (from [the deploy record](deploy-2026-12-08.md)): the backend is at `b43f31d`, with migrations 0069 and
+0070 applied. Engine phase B batches 2 and 3 changed `events` (official, discover and reverse sources) and are not
+deployed: deploy `events` before an iOS build of this `main` ships.
 
 Not on `main`, and why:
 
 - Session 4's `typed-search` fix (`claude/p24-backend` @ `11c5a1e`): bounced. It fails a Deno-only test and makes a
-  signed-out catalogue search return 401. `typed-search` and migration 0036 are not deployed.
-- Okiri HQ v1.1 (`claude/p24-hq`, migration 0081 claimed): work in progress, never handed over.
-- `claude/p24-deploy`: a deploy record for `b43f31d`, docs only, no handover line.
-- Commits after the last handover on `claude/p24-native-ui`, `claude/p24-engine` and `claude/p24-codex-integration`.
+  signed-out catalogue search return 401. `typed-search` and migration 0036 are not deployed. The same branch holds
+  the record of the R6 deploy from `14d5604`.
+- Okiri HQ v1.1 (`claude/p24-hq` @ `8f4665f`, migration 0081): four commits arrived in the last 15 minutes before
+  last call, with no handover line. It changes the app's remote-config read, so it needs the Linux harness and the
+  macOS gate. Not checked.
+- Okiri Kids weekly packs (`claude/p24-kids` @ `63dcc7c`, migration 0045): one commit at 12:51 UTC, no handover line.
+  Not checked.
+- `claude/p24-native-ui` after `1dfa50d` (comparison boards and a fixture-feed change): not handed over.
 
 Held, on the tree but not to be deployed or switched on without the owner: Kids `0044_kids_family.sql` and the
 `kids` function; the school migrations 0048–0068 and their functions (the school stack is dark, and two learner
@@ -76,12 +86,14 @@ script line contains all of them was not verified).
 
 1. Put a build of `main` on a phone. No commit of this push has run on a device.
 2. Give the two intermittent simulator tests an owner (see above), and the slow-drag feed behaviour session F3
-   could not explain (`NativeHomeUITests.testGuestSlowDragAndSwipe`; a DEBUG trail `-okiri-feed-debug` is in).
-3. Deploy session: `events` and `feed` changed with the feed line and engine phase B; check the status board's
-   deploy notes against what production runs.
-4. Session 4: re-hand over `typed-search` (keep guests served under a per-install and per-IP limit, or get the
+   could not explain (`NativeHomeUITests.testGuestSlowDragAndSwipe`; a DEBUG trail `-okiri-feed-debug` is in; it
+   passed in the last three runs).
+3. Deploy session: deploy `events` from `main` (engine phase B batches 2 and 3). No new migration.
+4. Land HQ v1.1 and the Kids weekly packs once their sessions hand them over: merge, `checks`, the Linux harness
+   for HQ (it touches the app), the macOS gate, then fast-forward.
+5. Session 4: re-hand over `typed-search` (keep guests served under a per-install and per-IP limit, or get the
    owner's decision that guests lose catalogue search).
-5. Owner decisions the push left open: whether direct pushes to `main` by other sessions continue; whether the
+6. Owner decisions the push left open: whether direct pushes to `main` by other sessions continue; whether the
    Codex integration route was intended; O-LES1 (French lesson import); K1 (where a child's data lives) before any
    Kids deploy; S1–S3 before any school deploy; the `gl` and `af` speech routes (not applied: no worker test).
 

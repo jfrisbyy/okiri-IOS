@@ -401,3 +401,59 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   2 and 3 (`events`: official, discover and reverse sources) are on `main` and not deployed. The earlier record of
   the R6 deploy from `14d5604` is still only on `claude/p24-backend` (with the bounced typed-search commit).
 - 10 Dec 07:45 · Poll: no new HANDOVER lines since 05:20; `main` not moved by anyone else.
+- 10 Dec 11:32, 12:20 · Polls: nothing moved.
+- 10 Dec 13:00 · **Final state after last call (12:55 UTC). Session 1 stops landing here.**
+  - **`main` = `claude/p24-integrate`.** The code is the tree of `1c39211`; every commit after it is docs only (this
+    board, `docs/session-state.md`, the deploy record). Nobody else moved `main` after 22:10 on 9 Dec.
+  - **Checks that stand for this `main`** (run on `1c39211`): macOS build gate run 48477720018 green (Okiri, Okiri
+    with school workspaces, Okiri Kids; it compiles, it runs no tests). Linux harness 2013 tests in 173 suites
+    passed, 3 known issues. deno test 924/0, Node shim 923/0, `deno task check` clean, 35 pg-checks, the five lints,
+    fixtures, registries, Kids harness 139/139, web 12/12, HQ smoke. Simulator run 48478685485: speech group green;
+    home-and-playback had the two intermittent failures below. **Nothing has run on a phone.**
+  - **Landed, in order:** the salvage pack, the script line, the feed line (R6); store phase A; lessons 2 and 3 and
+    Q1; engine phase B batch 1; languages A2, B and Q2; the roadmap; the native kit (four handovers through
+    `claude/p24-native-ui` @ `1dfa50d`, two of them pushed to `main` by F3 itself); store phase B; the Codex
+    integration session's branch, Codex QA and the engine v3 study; engine phase B batches 2 and 3; the deploy record.
+  - **Bounced:** session 4's `typed-search` fix (`claude/p24-backend` @ `11c5a1e`). `deno task test` fails on
+    `tests/typed_search_test.ts:357` (a signed-out request gets 401, the test expects 200), and a guest's catalogue
+    search would return 401. Not handed over again. That branch also holds the record of the R6 deploy from
+    `14d5604` (`27b4b0a`, `8fd3c12`), which is therefore not on `main`; the later record for `b43f31d` is.
+  - **Not handed over, so not landed:**
+    - **HQ v1.1** (`claude/p24-hq` @ `8f4665f`, migration 0081). Four commits arrived between 12:42 and 12:54, with
+      no HANDOVER line; its status still says "started". 45 files, including the app's remote-config read
+      (`RemoteConfig.swift`, `RemoteConfigStore.swift`, `Tuning.swift`, a new test file), so it needs the full Linux
+      harness and the macOS gate. Not checked by session 1.
+    - **Kids weekly packs** (`claude/p24-kids` @ `63dcc7c`, one commit at 12:51): a `device_asset` route on the
+      `kids` function, migration `0045_kids_packs_bucket.sql` (inside the Kids range), a publisher tool, an edit to
+      `config.ts` (a hot file). No HANDOVER line and no status entry. Not checked by session 1. Kids stays
+      undeployed in any case (K1).
+    - `claude/p24-native-ui` after `1dfa50d` (`413dcf5`: side-by-side comparison boards, "the fixture feed opens at
+      its top"; `f900efd` is a merge of `main`).
+    - Status-only commits on `claude/p24-engine`, `claude/p24-lessons`, `claude/p24-store` and
+      `claude/p24-codex-integration`: nothing to land (each branch's status section was kept out of this board on
+      purpose; read them on the branches).
+    - `claude/p24-script-runtime-fixes`, `claude/p24-script-teaching-fixes` (session 3's working branches) and
+      `claude/p24-salvage` (replaced by `claude/p24-salvage-hub`): never handed over.
+  - **Not applied, by judgement:** session 7's `config.ts` routes sending `gl` and `af` to the speech worker
+    (provider listings only, no worker test).
+  - **Open simulator tests** (home-and-playback group, all intermittent, none traced to a landing):
+    `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` (5 failures in 10 runs; a system
+    popover covers the word sheet, likely the on-device translation fallback asking for a language download; not
+    proven); `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` (4 in 10; not investigated);
+    `NativeHomeUITests.testGuestSlowDragAndSwipe` (F3's; passed in the last three runs).
+  - **Production** (from the deploy record): backend at `b43f31d`, migrations 0069 and 0070 applied. On `main` and
+    not deployed: engine phase B batches 2 and 3 (`events` accepts official, discover and reverse). Deploy `events`
+    before an iOS build of this `main` ships. Still undeployed on purpose: Kids 0044, school 0048–0068,
+    `typed-search` and 0036.
+  - **Owner questions the push leaves open:**
+    1. F3 pushed to `main` directly twice on 9 Dec (its status says at your request). Should other sessions keep
+       doing that, or does everything go through the integrator?
+    2. The Codex packages came in through the Codex integration session's branch (merges `e1c06e4`, `a7ee368`,
+       `69c03a1`), although session 1's brief said `codex/p24-*` is not landed unless you ask. Was that the route
+       you wanted? The language content was checked by AI reviewers only.
+    3. `typed-search`: do guests keep catalogue search under a per-install and per-IP limit (the audit's ask), or
+       lose it?
+    4. O-LES1 (the French lesson import), K1 (where a child's data lives) before any Kids deploy, S1–S3 and the two
+       school deletion gaps (SCH-1) before any school deploy, the `gl` and `af` speech routes.
+  - **Next integrator:** HQ v1.1 and the Kids weekly packs are the two pieces of finished-looking work that are
+    not on `main`. Each needs a HANDOVER line from its session, then the usual checks.

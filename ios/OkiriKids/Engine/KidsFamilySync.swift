@@ -150,6 +150,8 @@ nonisolated struct KidsFamilyLink: Codable, Hashable, Sendable {
     var appliedControlsVersion: [String: Int] = [:]
     /// Cached weekly packs by language.
     var packs: [String: KidsPackCacheEntry] = [:]
+    /// Children deleted on this device whose server profile still has to be deleted (ids; nothing else).
+    var pendingProfileDeletions: [String] = []
 
     init() {}
 

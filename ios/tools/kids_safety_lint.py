@@ -8,7 +8,8 @@ from a child, or record audio. Runs on every Kids harness run (ios/tools/kidsbui
     python3 -I ios/tools/kids_safety_lint.py --self-test
 
 Rules
-  K1  imports: only Apple frameworks on the allowlist (no SDKs, no WebKit/SafariServices/AdSupport/ATT).
+  K1  imports: only Apple frameworks on the allowlist (no SDKs, no WebKit/SafariServices/AdSupport/ATT;
+      Security is allowed for the keychain).
   K2  no third-party vendor names or ad/analytics identifiers anywhere in Kids code or content.
   K3  network: URL literals only in Platform/ and Views/Parent/, and only to allowlisted first-party hosts.
   K4  speech: any SFSpeechRecognitionRequest must set requiresOnDeviceRecognition = true; no AVAudioRecorder,
@@ -32,9 +33,10 @@ IOS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 KIDS = os.path.join(IOS, "OkiriKids")
 PBX = os.path.join(IOS, "Okiri.xcodeproj", "project.pbxproj")
 
+# Apple frameworks only. Security is the keychain (the parent session and this device's family token live there).
 ALLOWED_IMPORTS = {
     "Foundation", "SwiftUI", "Observation", "AVFoundation", "AVFAudio", "Speech", "UIKit", "Combine",
-    "os", "CryptoKit", "Testing",
+    "os", "CryptoKit", "Security", "Testing",
 }
 VENDOR_TOKENS = [
     "elevenlabs", "openrouter", "perplexity", "supadata", "deepgram", "youtube", "googleapis", "gemini",

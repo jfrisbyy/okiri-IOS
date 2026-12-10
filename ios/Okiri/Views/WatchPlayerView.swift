@@ -1741,10 +1741,31 @@ struct WordCaptureSheet: View {
         case .failed(let failure):
             if selection != nil {
                 Text("A reviewed meaning is unavailable.").kitSans(13).foregroundStyle(Theme.kitSoft)
+            } else if failure == .notConfigured, store.guestAccess(on: .video).asksToSignIn {
+                // Opened from a video: a guest gets the quiet sign-in line (the YouTube rule).
+                guestSignInNote
             } else {
                 lookupFailure(failure)
             }
         }
+    }
+
+    /// A guest's lookup was never sent (no session): the sign-in line in the sheet's paper, with no
+    /// button and nothing presented over the video (`GuestSignInCard` on a video surface).
+    private var guestSignInNote: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: "person.crop.circle.badge.plus").kitSans(14, weight: .semibold)
+                    .foregroundStyle(Theme.kitTeal)
+                    .accessibilityHidden(true)
+                Text(GuestAccessCopy.title(.tapToLearn)).kitSans(15, weight: .semibold).foregroundStyle(Theme.kitInk)
+            }
+            Text(GuestAccessCopy.hint(.tapToLearn)).kitSans(13).foregroundStyle(Theme.kitSoft)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.kitSand, in: RoundedRectangle(cornerRadius: PlayerLayout.sheetNoteRadius, style: .continuous))
     }
 
     /// Bounded by `Tuning.glossTimeoutSeconds` in the service, so this never runs forever.
@@ -1765,17 +1786,7 @@ struct WordCaptureSheet: View {
     }
 
     /// What went wrong, what to do, and a retry when a retry could help (a missing key never gets one).
-    @ViewBuilder
     private func lookupFailure(_ failure: TranslationFailure) -> some View {
-        if failure == .notConfigured, store.guestAccess(on: .video).asksToSignIn {
-            // Opened from a video: a guest gets the quiet sign-in line, never a button or a sheet (store phase B).
-            GuestSignInCard(feature: .tapToLearn, surface: .video)
-        } else {
-            lookupFailureCard(failure)
-        }
-    }
-
-    private func lookupFailureCard(_ failure: TranslationFailure) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Image(systemName: failureIcon(failure)).kitSans(14, weight: .semibold)

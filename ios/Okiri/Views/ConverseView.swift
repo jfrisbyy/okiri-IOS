@@ -1464,7 +1464,14 @@ private struct ConverseCallView: View {
     /// The call's notices, each on the kit's sand block so it reads on the green ground.
     private var inlineNotices: some View {
         VStack(spacing: Space.xs) {
-            if let failure = turnFailure { turnFailureBanner(failure) }
+            if let failure = turnFailure {
+                // A guest's reply was never sent (no session): say what signing in opens, in a post without a button.
+                if failure == .noKey, guestAccess.asksToSignIn {
+                    noticeRow(icon: "person.crop.circle.badge.plus", text: GuestAccessCopy.hint(.kiri), color: Theme.kitForest)
+                } else {
+                    turnFailureBanner(failure)
+                }
+            }
             if hintNotice != nil || hintSuggestion != nil {
                 hintRow.callNoticeSurface(radius: Layout.noticeRadius)
             }

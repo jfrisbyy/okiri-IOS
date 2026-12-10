@@ -63,7 +63,12 @@ final class NativeHomeUITests: XCTestCase {
         }
         let today = firstPost(in: app)
         XCTAssertTrue(today.waitForExistence(timeout: 30))
+        // The feed must hold still on its own before the drag is judged.
+        let opened = today.frame
+        RunLoop.current.run(until: Date().addingTimeInterval(3))
         let start = today.frame
+        XCTAssertLessThan(abs(start.minY - opened.minY), 2,
+                          "The feed moved on its own after opening (was \(opened), now \(start))")
         let dragOrigin = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.64))
         let dragEnd = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.60))
         dragOrigin.press(forDuration: 0.05, thenDragTo: dragEnd, withVelocity: .slow, thenHoldForDuration: 0.2)
@@ -94,7 +99,7 @@ final class NativeHomeUITests: XCTestCase {
     @MainActor
     private func launchGuest() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-okiri-native-kit-fixture"]
+        app.launchArguments = ["-okiri-native-kit-fixture", "-okiri-feed-debug"]
         app.launch()
         let account = app.buttons["home-account"]
         if !account.exists {

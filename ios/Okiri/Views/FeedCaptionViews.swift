@@ -50,8 +50,8 @@ private enum Layout {
     static let outlineRadius: CGFloat = 14
     static let filledRadius: CGFloat = 22
     // Quote
-    static let quoteMarkSize: CGFloat = 64
-    static let quoteMarkHeight: CGFloat = 34
+    static let quoteMarkSize: CGFloat = 48
+    static let quoteMarkHeight: CGFloat = 30
     static let quoteMarkTop: CGFloat = 16
     // Cover
     static let coverRuleTop: CGFloat = 10
@@ -423,15 +423,23 @@ private struct CaptionWords: View {
     var body: some View {
         let words = TranscriptCapture.tokens(of: line.text)
         CaptionFlow(spacing: size * Layout.wordSpacingRatio, lineSpacing: size * style.rowGap) {
-            if style.quoted {
-                mark("«")
-            }
             ForEach(Array(words.enumerated()), id: \.offset) { index, token in
+                glued(token, index: index, last: words.count - 1)
+            }
+        }
+    }
+
+    /// A lyric's « and » travel with its first and last word, so neither is left alone on a row.
+    @ViewBuilder
+    private func glued(_ token: String, index: Int, last: Int) -> some View {
+        if style.quoted, index == 0 || index == last {
+            HStack(alignment: .firstTextBaseline, spacing: size * Layout.wordSpacingRatio) {
+                if index == 0 { mark("«") }
                 word(token, index: index)
+                if index == last { mark("»") }
             }
-            if style.quoted {
-                mark("»")
-            }
+        } else {
+            word(token, index: index)
         }
     }
 
@@ -440,7 +448,8 @@ private struct CaptionWords: View {
         let lookupable = line.allowsWordLookup && TranscriptCapture.isLookupable(headword)
         let saved = lookupable && TranscriptCapture.isHighlighted(headword, savedKeys: savedKeys)
         return Text(token)
-            .underline(lookupable, color: palette.underline)
+            // Only a word already in the Library is underlined; every target-language word can be tapped.
+            .underline(saved, color: palette.underline)
             .modifier(CaptionType(style: style, size: size))
             .foregroundStyle(palette.color(saved: saved, spoken: index < spokenCount))
             .shadow(color: palette.shadow, radius: Layout.textShadowRadius, y: 1)
@@ -926,8 +935,11 @@ private struct CaptionQuoteLook: View {
             Text(verbatim: "«")
                 .kitDisplay(Layout.quoteMarkSize)
                 .foregroundStyle(Theme.kitPeach)
-                .frame(height: Layout.quoteMarkHeight, alignment: .top)
+                // The guillemet sits at the middle of its line box: centring it in a shorter frame keeps
+                // it clear of the line under it.
+                .frame(height: Layout.quoteMarkHeight, alignment: .center)
                 .padding(.top, Layout.quoteMarkTop)
+                .padding(.bottom, 4)
                 .accessibilityHidden(true)
             CaptionLineBlock(parts: parts, style: .quote)
             CaptionActions(parts: parts, filledSay: true)

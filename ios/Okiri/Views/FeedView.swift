@@ -5,6 +5,7 @@
 //  Vertical feed, with one settled page owning playback and learning evidence.
 
 import Foundation
+import Observation
 import SwiftUI
 
 /// In-flight results belong to the Home selection that started them.
@@ -94,6 +95,51 @@ private struct FeedDragStart {
     let itemID: String
     let offset: CGFloat
 }
+
+#if DEBUG
+/// `-okiri-feed-debug`: the pager's last few state changes, drawn over the feed so a UI test's screen
+/// recording shows which path moved it. Never on without the launch argument; compiled out of release.
+@Observable
+@MainActor
+final class FeedDebugTrail {
+    static let shared = FeedDebugTrail()
+    static let isOn = ProcessInfo.processInfo.arguments.contains("-okiri-feed-debug")
+    private(set) var lines: [String] = []
+    @ObservationIgnored private var count = 0
+
+    func note(_ text: String) {
+        guard Self.isOn else { return }
+        count += 1
+        lines.append("\(count) \(text)")
+        if lines.count > 16 { lines.removeFirst(lines.count - 16) }
+    }
+
+    static func short(_ id: String?) -> String { id.map { String($0.suffix(7)) } ?? "nil" }
+}
+
+private struct FeedDebugReadout: View {
+    let current: String?
+    let scroll: String?
+    let idle: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text("cur \(FeedDebugTrail.short(current)) scr \(FeedDebugTrail.short(scroll)) idle \(idle ? 1 : 0)")
+            ForEach(Array(FeedDebugTrail.shared.lines.enumerated()), id: \.offset) { _, line in
+                Text(line)
+            }
+        }
+        .font(.system(size: 9, design: .monospaced))
+        .foregroundStyle(.white)
+        .padding(4)
+        .background(Color.black.opacity(0.75))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 150)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+#endif
 
 /// A short drag's way back to the post it started on, asked of the scroll view itself (each request is new).
 private struct FeedSnapBack: Equatable {
@@ -358,6 +404,11 @@ private struct FeedScreen: View {
             ZStack(alignment: .top) {
                 content(safe: geo.safeAreaInsets)
                 topChrome
+                #if DEBUG
+                if FeedDebugTrail.isOn {
+                    FeedDebugReadout(current: currentId, scroll: scrollId, idle: scrollIsIdle)
+                }
+                #endif
             }
             .frame(width: geo.size.width, height: geo.size.height)
         }
@@ -511,6 +562,9 @@ private struct FeedScreen: View {
             pagerScroll(insets: insets, savedKeys: keys)
                 .onChange(of: snapBack) { _, request in
                     guard let request else { return }
+                    #if DEBUG
+                    FeedDebugTrail.shared.note("snapBack \(FeedDebugTrail.short(request.itemID))")
+                    #endif
                     // The scroll view is asked directly: the position binding can still hold the starting
                     // post when a short drag settles a page on, and setting it again would move nothing.
                     withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) {
@@ -543,6 +597,9 @@ private struct FeedScreen: View {
         .scrollTargetBehavior(.viewAligned(limitBehavior: .alwaysByOne))
         .scrollPosition(id: $scrollId, anchor: .top)
         .onChange(of: scrollId) { _, id in
+            #if DEBUG
+            FeedDebugTrail.shared.note("scrollId \(FeedDebugTrail.short(id)) idle \(scrollIsIdle ? 1 : 0)")
+            #endif
             if scrollIsIdle, dragReturnID == nil, returningTo == nil { currentId = id }
         }
         .onScrollPhaseChange { oldPhase, phase, context in
@@ -560,6 +617,9 @@ private struct FeedScreen: View {
     }
 
     private func updateScrollPhase(from oldPhase: ScrollPhase, to phase: ScrollPhase, geometry: ScrollGeometry) {
+        #if DEBUG
+        FeedDebugTrail.shared.note("phase \(String(describing: phase)) y \(Int(geometry.contentOffset.y)) drag \(FeedDebugTrail.short(dragStart?.itemID)) ret \(FeedDebugTrail.short(dragReturnID))")
+        #endif
         if phase == .tracking || (phase == .interacting && dragStart == nil) {
             dragStart = currentId.map { FeedDragStart(itemID: $0, offset: geometry.contentOffset.y) }
             dragReturnID = nil
@@ -1004,7 +1064,10 @@ private struct FeedScreen: View {
         preloadRetained()
     }
 
-    private func setPage(_ id: String?) {
+    private func setPage(_ id: String?, caller: String = #function) {
+        #if DEBUG
+        FeedDebugTrail.shared.note("setPage \(FeedDebugTrail.short(id)) by \(caller) idle \(scrollIsIdle ? 1 : 0)")
+        #endif
         returningTo = nil
         scrollId = id
         if scrollIsIdle { currentId = id }
@@ -1042,6 +1105,9 @@ private struct FeedScreen: View {
 
     /// Only a settled page owns playback, card lifecycle and the return position.
     private func pageChanged(from old: String?, to new: String?) {
+        #if DEBUG
+        FeedDebugTrail.shared.note("page \(FeedDebugTrail.short(old)) -> \(FeedDebugTrail.short(new)) items \(model.items.count)")
+        #endif
         guard store.isCurrentActivation(activation) else { return }
         model.playbackDidStop()
         userPaused = restoredPosition?.itemID == new ? restoredPosition?.userPaused ?? false : false
@@ -1152,6 +1218,10 @@ private struct FeedScreen: View {
     /// error page was never visible: the embed only shows from its first real frame);
     /// ahead, the card is dropped before the learner reaches it.
     private func videoUnavailable(item: FeedItem, code: Int?, preloaded: Bool) {
+        #if DEBUG
+        // The screenshot fixture keeps its stand-in videos whether or not the simulator can play them.
+        if NativeKitFixture.isOn { return }
+        #endif
         guard isVisible, model.acceptsResults, model.item(id: item.id) != nil else { return }
         let failedCurrent = currentId.flatMap { model.item(id: $0) }.flatMap { current in
             current.video?.videoId == item.video?.videoId ? current : nil

@@ -331,6 +331,36 @@ final class NativeKitScreenshotTests: XCTestCase {
         }
     }
 
+    // MARK: - Paging trail (diagnostic)
+
+    /// The pager's own state trail (`-okiri-feed-debug`, DEBUG only) after a first swipe, a second swipe
+    /// and a short drag, so a capture shows which path moved the feed.
+    @MainActor
+    func test11PagingTrail() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-screenshots", "-okiri-native-kit-fixture", "-okiri-feed-debug"]
+        app.launch()
+        XCTAssertTrue(app.buttons["home-account"].waitForExistence(timeout: Wait.launch), "Home did not open")
+        resetToForYou(app)
+        pause(Wait.feed)
+        capture("90-trail-opened")
+        app.swipeUp()
+        pause(0.4)
+        capture("91-trail-after-first-swipe")
+        pause(2)
+        capture("92-trail-first-swipe-settled")
+        app.swipeUp()
+        pause(2)
+        capture("93-trail-second-swipe-settled")
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.64))
+        let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.60))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.2)
+        pause(0.3)
+        capture("94-trail-after-short-drag")
+        pause(2.5)
+        capture("95-trail-short-drag-settled")
+    }
+
     // MARK: - Practice
 
     /// A mixed practice session over the preview record's sample words (Learn, Mix it up).

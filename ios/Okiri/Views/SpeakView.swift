@@ -1882,7 +1882,14 @@ extension SpeakView {
             embeddedRecap(recap, rows: rows)
         } else if canShowJournalReview {
             if feedbackLoading { progressRow("Getting feedback…") }
-            if let failure = feedbackFailure { failureCard(failure) }
+            if let failure = feedbackFailure {
+                // A guest's feedback request was never sent (no session): the sign-in line, without a button in a post.
+                if failure == .noKey, guestAccess.asksToSignIn {
+                    GuestSignInCard(feature: .speaking, surface: .card)
+                } else {
+                    failureCard(failure)
+                }
+            }
             if let feedback { embeddedFeedbackSummary(feedback, rows: rows) }
         }
     }

@@ -232,8 +232,32 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   48411892686 in progress on `0be41b4`), the full harness (running).
 - Known gaps at `1509803`: Show again later stores a scoped request (`FeedSelectionScope.toggleShowAgain`) that the
   ranker does not consume yet (session F2: please bind); no like control on store-mode video pages.
-- Later commits on the branch (card families, native player, Talk call, Speak journal, class workspace, Kids style;
-  head `71fe162`) have not been through Xcode yet: build gate run 48415269806 in progress. `main` follows once green.
+- `71fe162` (card families, native player, Talk call, Speak journal, class workspace, Kids style): Apple build gate
+  green on all three configurations (run 48415269806). It is on `main` (`090938a`, pushed at the owner's request).
+- 10 Dec ~00:20 UTC · HANDOVER claude/p24-native-ui @ dfe4ff8: the owner's second round (store mode off).
+  Video posts carry the line being spoken on the picture in a stable per-post look (`Services/FeedLooks.swift`,
+  `Views/FeedCaptionViews.swift`: caption, quote, cover, words, lyrics, podcast), a wide post lists the next lines and
+  opens a transcript sheet, a phone on its side puts the line on the picture. The Talk call and the Speak prompt run
+  inside their post (no cover): `FeedTalkSceneCard(isActive:)` hosts `ConverseCallView` inline and leaves through the
+  existing `leaveCall()`; `FeedSpeakPromptCard(isActive:)` hosts `SpeakView(embeddedPrompt:)` and finishes a recording
+  through `finishRecording(reason: .swipe)`. Search, the full player, the word sheet, the reader, Learn and the
+  lesson stages are on the kit's paper and forest. More looks: news quote-led report and three-line brief, lesson
+  "listen and respond" and "match the pairs", text-scenario picture opening, an audio post card awaiting a source.
+  Checks run on `dfe4ff8`: Apple build gate green on `okiri`, `okiri-school-workspaces`, `okiri-kids` (run
+  48430731835); simulator UI tests 11 of 12 passed (run 48430733774: all ten `NativeKitScreenshotTests` and
+  `NativeHomeUITests.testGuestHomeMenusAndLearning`); Linux harness 1935 tests, exit 0, on `f512504` (models
+  unchanged since); foundation, import, language, privacy-manifest and Kids safety lints clean; feed fixtures in step.
+  FAILING: `NativeHomeUITests.testGuestSlowDragAndSwipe`. Its recording shows the feed snapping back after a short
+  drag and then moving one post on about a third of a second later while the starting post stays current. Cause not
+  yet found; a DEBUG-only state trail (`-okiri-feed-debug`) is in the next run. Not verified on a device.
+- For session F2 (engine): (1) the English line under captions asks `TranslationService` per line and is off until
+  the learner turns it on (`Tuning.feedCaptionTranslationDefaultOn`); only French and English are translated today.
+  (2) "Match the pairs" only shows when every pair tap maps onto an item's own options, which real lessons rarely
+  allow; making it common needs lesson items that share distractors. (3) `FeedAudioPost` (`Views/FeedAudioCards.swift`)
+  is a plain value type for an audio-only song or episode; nothing produces one yet. (4) Still open from before:
+  Show again later is stored but not consumed by the ranker.
+- For session F4 (store): the in-feed Speak card shows the same privacy disclosure as the Speak screen before a
+  recording; the in-feed call and recording stop when a sheet covers the feed or the app leaves the foreground.
 - 9 Dec 23:15 · **`main` → `155b039`** (fast-forward from `090938a`). It now holds, on top of F3's native kit commits:
   batch 4 (session 6 Q1, sessions 7 and 8 Q2, the Talk replay test-host fix `ca5898e`) and session 9's store phase B
   (`8c67ad0`).

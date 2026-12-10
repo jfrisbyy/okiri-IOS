@@ -145,3 +145,8 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
   - reverse AI subtitles: 0.
 - **Started F1b integrator** (5.2 high, claude/p24-integrate) to land HQ v1.1 (f99b4f1) and Kids (6880322) with full checks. Kids stays undeployed (data-location decision).
 - **Proposed to the owner:** a content-pipeline session for multi-language ingest (the cron is French-only) and for the 0 reverse subtitles.
+
+## 23:05 UTC, 10 Dec: owner approved engine D1–D4 (docs/decisions/engine-v3-2026-12-10.md)
+- **E1 engine v3 backend** (5.2 high, claude/p24-engine-v3-backend): content priors with YouTube statistics (D3), the server half of decision logging with 24-month retention (D2) and the privacy-policy line, and the tagger measured first (D4).
+- **E2 engine v3 device** (5.2 high, claude/p24-engine-v3-device): the level check (D1), calibration, the device half of logging, exploration by posterior, three-seed goldens, and wiring the three dead signals.
+- **F1b** lands HQ and Kids first; a later integrator pass lands E1/E2.

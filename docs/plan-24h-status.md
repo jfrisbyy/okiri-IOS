@@ -438,3 +438,30 @@ privacy page + App Store kit) was fast-forwarded into `main`'s copy of this file
   **es/ln/sw content**: the checked Spanish Foundation content is sentence-based (about twenty single picture words,
   no colours, no rhymes without a Wikisource fetch), Lingala and Swahili have no checked Foundation content; a pack
   for them needs a checked kid word list and reviewed public-domain rhymes first (rule 4: never invent target text).
+- 14:20 · macOS Kids build (`kids-build.yml`, macos-26: OkiriKids build + simulator tests, Okiri scheme build) green on
+  `4a89877`, `0cb91c4` and `6880322` (runs 48552173783, 48553577604, 48555576700). Docs aligned with the build: the
+  Kids privacy policy and the App Store kit now describe the one-time email-code sign-in (first party; 4.8 not
+  triggered), not Sign in with Apple.
+
+HANDOVER claude/p24-kids @ 6880322: Okiri Kids v1 part 3 (F11). Parent sign-in (one-time email code via our own
+Supabase Auth, no SDK) and device pairing in the app; family sync (children's details and controls both ways with the
+rules in docs/okiri-kids-v1-build.md §5, per-day counts only up); weekly content packs (backend `device_asset`,
+migration 0045 bucket, `backend/tools/kids/publish_kids_pack.ts`; the app validates, caches for the lease and falls
+back to the bundle); kids suitability judge with a file review queue (`ios/tools/kids/review/`, publisher gated on an
+adult's approval); guided talk (fixed script, picture or on-device spoken answers, parent toggle); French pack
+2026-12-10.1 (fear word removed, 9 fox lines added). Checks run: Linux harness 155/155 in 17 suites, Kids safety lint
+0 problems (allowlist gains `Security`), `deno task check` clean, Node shim 928/0, Deno kids suites 12/12, web tests
+12/12, Apple build gate (`okiri-kids` job: OkiriKids build + 102+ simulator tests, Okiri scheme) green on 6880322.
+Shared files touched: `_shared/config.ts` (KIDS_CONFIG.packs appended), `kids/handler.ts`, `kids/index.ts`,
+`backend/migrations/0045_kids_packs_bucket.sql`, `docs/legal/kids-privacy-policy.md`, `docs/launch-kit/okiri-kids-app-store.md`;
+no iOS hot files, nothing in `expo/`, no deploy. For the deploy steward and owner, in order: (1) apply 0044 and 0045
+(0045 is storage-only, not in the pg-check); (2) set the `kids` function secrets `KIDS_PAIRING_KEY` (HMAC for pairing
+codes; falls back to the service-role key when unset) and keep `CLIP_POOL_CRON_SECRET` (publish_pack); (3) enable the
+email provider with one-time codes in Supabase Auth (the email template must carry `{{ .Token }}`); (4) deploy `kids`;
+(5) `deno run --allow-read --allow-write --allow-env --allow-net backend/tools/kids/judge_kids_pack.ts --llm` (needs
+`OPENROUTER_API_KEY`), have an adult set `human.status: approved` with initials and date in the review file, then
+`publish_kids_pack.ts --version 1 --apply` (needs `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `CLIP_POOL_CRON_SECRET`).
+Not done: recorded audio (on-device voice stays), es/ln/sw packs (no checked kid word lists or rhymes; rule 4), Sign
+in with Apple (needs the entitlement on the Kids target and the App ID capability; owner decision), the device cannot
+revoke itself server-side (the parent removes it under Devices). Owner decisions K1–K3 and the bundle ID placeholder
+stand.

@@ -13,9 +13,6 @@
 //
 
 import Foundation
-#if canImport(FoundationNetworking)
-import FoundationNetworking // the Linux type-check only; iOS has URLSession in Foundation
-#endif
 
 /// Our project. The key is the public client key every Okiri app ships; protected routes still need a
 /// signed-in parent's token or a device token.

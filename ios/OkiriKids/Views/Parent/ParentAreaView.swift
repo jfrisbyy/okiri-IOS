@@ -3,7 +3,8 @@
 //  OkiriKids
 //
 //  The grown-ups area (docs/okiri-kids-spec.md §5.9), only ever shown after ParentGateView:
-//  children (add, edit, delete), each child's progress and controls, the parent PIN, about & privacy,
+//  children (add, edit, delete), the family account (parent sign-in, pairing, sync), each child's
+//  progress and controls, the parent PIN, about & privacy,
 //  content credits, the only links in the app (first-party pages) and "delete all data".
 //  This is the only place the app asks for the microphone / speech permission.
 //
@@ -28,6 +29,7 @@ struct ParentAreaView: View {
             List {
                 LearnTogetherNowSection(model: model, onClose: onClose)
                 childrenSection
+                FamilyAccountSection(model: model)
                 pinSection
                 Section("Subscription") {
                     LabeledContent("Okiri Kids subscription", value: "Coming soon")
@@ -528,7 +530,7 @@ struct ParentPrivacyView: View {
                 Text("Each child's nickname, picture, age group and language; which words, songs and stories they've done; stickers; minutes played per day (kept for 90 days); your settings; and your PIN, stored only as a scrambled code.")
             }
             Section("What leaves this device") {
-                Text("Nothing. In this version Okiri Kids doesn't send your child's details, progress or voice anywhere, and there's no account to make.")
+                Text("Nothing, until you choose to set up a family account. If you sign in or pair this device, only each child's nickname, picture, age group and language, your settings for them, and per-day counts (minutes, words proven, songs learned, stories finished) go to Okiri's own servers, so they follow your family to other devices. Never your child's voice, answers, words or stickers, and never to anyone but Okiri.")
             }
             Section("Speech") {
                 Text("Speaking games are off until you turn them on here. Speech is checked on this device only. Nothing is recorded, saved or sent, and what was heard is thrown away straight after the check.")

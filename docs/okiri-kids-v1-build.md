@@ -30,7 +30,8 @@ These are enforced by `ios/tools/kids_safety_lint.py` (runs with every Kids harn
 ios/OkiriKids/
   Engine/      view-free, Foundation-only; compiled and tested on Linux by ios/tools/kidsbuild
   Platform/    iOS-only services: audio (bundled files + AVSpeechSynthesizer fallback), on-device speech,
-               the @Observable app model, persistence location
+               the @Observable app model, persistence location, and the parent sync (KidsFamilySyncService,
+               KidsBackendClient to our own Supabase project only, KidsKeychain for the two tokens)
   Views/       SwiftUI; thin. Views/Parent/ is the only place with TextField, Link or openURL
   Resources/   KidsContent-<lang>.json, PrivacyInfo.xcprivacy
   Assets.xcassets  AppIcon, FoxPoses (the old 12-pose sheet, placeholder until the owner approves a
@@ -64,6 +65,7 @@ The Kids target has **no package dependencies** (the lint checks the project fil
 | `KidsProgressStore.swift` | Codable family state (profiles, evidence, rewards, controls, minutes) + a file store protocol |
 | `ParentSummary.swift` | What a parent sees: words proven, songs learned, stories finished, minutes per day |
 | `KidsLearnTogether.swift` | Learn-together (spec §5.7): the session flag, the turn-taking state machine (`KidsTurns`: child first; a grown-up's answers are never recorded), the grown-up's hint line and heritage "use these at home" words from pack data, and a weekly count of starts |
+| `KidsFamilySync.swift` | The view-free half of the parent sync (spec §5.9): the backend's JSON (profiles with avatar names, controls, device snapshot, pack items), `KidsFamilyLink` (link state in the family file; tokens live in the keychain), controls ↔ settings mapping (server wins on controls, device wins on children's details), the counts-only progress post (`KidsProgressSync.days`: minutes, words proven, songs learned, stories finished per day, 14 days), profile reconciliation, weekly-pack rules (`KidsPackSync`: fetch when the manifest's `pack.<lang>` revision differs, lease = earliest expiry, 7-day cap) and pairing-code normalisation |
 
 ## 4. Backend (main project, Kids-only schema, decision K1 noted)
 
@@ -75,6 +77,17 @@ The Kids target has **no package dependencies** (the lint checks the project fil
   (`_shared/kids_*.ts`) and s08's family half (`_shared/family_*.ts`, `functions/family/*`) with
   Postgres adapters. Parent calls need a signed-in adult. Devices pair with a short-lived code. Parent
   toggles are enforced server-side.
+- `device_asset {profileId, itemId, revision}`: a paired device fetches an item's bytes through the s09 gate
+  (same eligibility as `device_open`). Used for weekly packs: one catalogue item `pack.<lang>` per language whose
+  revision is the pack's `packVersion` and whose file is `KidsContent-<lang>.json` in the private `kids-packs`
+  Storage bucket (migration `0045_kids_packs_bucket.sql`, no client policy). `backend/tools/kids/publish_kids_pack.ts`
+  uploads the repo's packs and calls `publish_pack` (dry run by default; `--apply` needs `SUPABASE_URL`,
+  `SUPABASE_SERVICE_ROLE_KEY`, `CLIP_POOL_CRON_SECRET`). The app validates a downloaded pack with the same loader as
+  the bundled one, keeps it in Application Support for its lease, and falls back to the bundled pack after.
+- Parent sign-in in the app is Supabase Auth's one-time email code (`/auth/v1/otp` then `/auth/v1/verify`): no
+  password, no SDK, no third party. The project must have the email provider with OTP codes enabled (the
+  "Magic Link" template must include `{{ .Token }}`). Sign in with Apple needs an entitlement on the Kids target
+  (not added; owner decision).
 - K1 (separate Supabase project) stays an owner decision; the schema is self-contained so it can move.
 
 ## 5. Owner decisions this build assumes (reversible)
@@ -86,3 +99,8 @@ The Kids target has **no package dependencies** (the lint checks the project fil
   signs in and pairs; the s08 consent records are wired but the pairing flow only needs a signed-in adult.
 - Launch language: French first (the only language with checked Foundation content).
 - Voices: v1 plays bundled audio when present, else the iPhone's on-device voice. No network TTS.
+- Sync direction (v1): a parent's control changes made elsewhere (a newer server version) replace the device's;
+  otherwise the device's controls are pushed. Children's details (nickname, picture, band, language) are pushed
+  from the device; children made elsewhere are adopted with their band's default controls. Deleting a child on
+  the device deletes it on the account at the next sync. "Delete the family account" deletes everything on the
+  server and the device.

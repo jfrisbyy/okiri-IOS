@@ -401,3 +401,29 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   2 and 3 (`events`: official, discover and reverse sources) are on `main` and not deployed. The earlier record of
   the R6 deploy from `14d5604` is still only on `claude/p24-backend` (with the bounced typed-search commit).
 - 10 Dec 07:45 · Poll: no new HANDOVER lines since 05:20; `main` not moved by anyone else.
+
+## Okiri Kids, session 10 part 3 (F11, `claude/p24-kids`, 10 Dec)
+
+The Kids branch's own board (sessions 10 and 10.2: build, handover, learn-together, colouring + Simon says,
+privacy page + App Store kit) was fast-forwarded into `main`'s copy of this file on 10 Dec; its text is at
+`git show bc3b70b:docs/plan-24h-status.md`. Kids-only lines from here on.
+
+- 10 Dec 12:40 · F11 started. `origin/main` merged (a clean fast-forward: the branch was already in main).
+  Harness baseline 139/139, lint clean. Docker + Swift 6.2 image and Deno 2.9.9 set up for the checks.
+- 13:00 · **Parent sign-in and device pairing in the app, and the weekly pack** (the first two "Not done" items):
+  - Backend (`63dcc7c`): `device_asset` route (an item's bytes through the s09 gate), `KIDS_CONFIG.packs`, migration
+    `0045_kids_packs_bucket.sql` (private `kids-packs` bucket, no client policy), `backend/tools/kids/publish_kids_pack.ts`
+    (uploads the repo packs, calls `publish_pack`; dry run by default). Handler test added (8/8).
+  - Engine (`8fe3a5c`): `Engine/KidsFamilySync.swift` (the backend's JSON, `KidsFamilyLink` in the family file, controls
+    mapping, counts-only progress post, profile reconciliation, pack rules, pairing codes); avatars now carry the
+    backend's names; per-day counts of words proven / songs / stories (`KidsDayCounts`, 90-day retention like minutes).
+    11 new tests, 150/150.
+  - Platform (`a588ebe`): `KidsBackendClient` (URLSession to our Supabase project only: Auth email code, the `kids`
+    function), `KidsKeychain` (parent session + device token, ThisDeviceOnly), `KidsFamilySyncService` (sign in, link
+    this device, pair with a code, devices, sync: parent half then device half, weekly pack download validated by the
+    real loader and cached in Application Support for its lease). The lint allowlist gains `Security`.
+  - Parent UI (`4a89877`): "Family account" in Grown-ups: email-code sign-in (keypad for the code), link this device,
+    pair another device (code shown with its countdown), devices with remove, sync now / last sync / pack lease, sign
+    out, unlink, delete the family account; the privacy text says exactly what leaves the device once linked.
+  - Not done inside this item: Sign in with Apple (needs an entitlement on the Kids target, owner decision); the
+    device cannot revoke itself server-side (no device id in the claim; the parent removes it under Devices).

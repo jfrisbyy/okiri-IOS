@@ -63,7 +63,8 @@ enum NativeKitFixture {
             video.clipEnd = 24
         }
         return FeedItem(id: "yt:\(id)", kind: short ? .short : .clip, topic: topic, level: .A2, title: title,
-                        source: FeedSource(creator: "Fixture Studio", platform: .youtube, url: nil), video: video)
+                        source: FeedSource(creator: "Fixture Studio \(id.prefix(2).uppercased())", platform: .youtube, url: nil),
+                        video: video)
     }
 
     /// A short stand-in caption track (the same for every fixture video), so the screenshot run shows the

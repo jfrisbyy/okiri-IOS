@@ -111,7 +111,7 @@ final class FeedDebugTrail {
         guard Self.isOn else { return }
         count += 1
         lines.append("\(count) \(text)")
-        if lines.count > 9 { lines.removeFirst(lines.count - 9) }
+        if lines.count > 16 { lines.removeFirst(lines.count - 16) }
     }
 
     static func short(_ id: String?) -> String { id.map { String($0.suffix(7)) } ?? "nil" }

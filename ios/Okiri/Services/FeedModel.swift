@@ -2446,7 +2446,12 @@ extension FeedModel {
         swipesSinceInputs += 1
         // Everything after the locked cards is recomposed; a tail the flow controller (or a
         // prune) left short is filled back up to `feedRecomposeMinContent` content cards.
-        let start = min(items.count, max(lastShownIndex + 1, max(leftIndex, currentIndex) + 1 + max(0, Tuning.feedLockedAhead)))
+        var start = min(items.count, max(lastShownIndex + 1, max(leftIndex, currentIndex) + 1 + max(0, Tuning.feedLockedAhead)))
+        // A profiling ask slotted into the locked cards (FE-23) is an extra card there: the
+        // locked card it pushed along stays locked instead of falling into the recomposed
+        // tail (it happened to learners with no placement, who get the level-band ask early).
+        let lockedFrom = min(start, max(lastShownIndex + 1, max(leftIndex, currentIndex) + 1))
+        start = min(items.count, start + items[lockedFrom..<start].filter(ProfilingCards.isAskCard).count)
         let started = ContinuousClock.now
         let tail = Array(items[start...])
         let removedContent = tail.filter { $0.kind.isContent }.count

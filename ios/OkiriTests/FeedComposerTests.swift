@@ -329,12 +329,12 @@ struct FeedComposerTests {
 
 @MainActor
 struct FeedRecomposeTests {
-    private func model(_ language: TargetLanguageConfig, archetype: SimArchetype = .a2MusicFood)
+    private func model(_ language: TargetLanguageConfig, archetype: SimArchetype = .a2MusicFood, unplaced: Bool = false)
         -> (FeedModel, SimCandidateSource, AppStore) {
         let store = EngineFixtures.store()
         // The fixture is an A2 learner (the request context below). An unplaced store
         // reads A1 since engine audit C6, so the level is set here, not left to the default.
-        store.abilityTheta = Tuning.placementTheta(for: .A2)
+        if !unplaced { store.abilityTheta = Tuning.placementTheta(for: .A2) }
         let source = SimCandidateSource(catalogue: SimWorld.catalogue(for: language), mode: .v2Quotas, dayZero: EngineFixtures.now)
         var context = SimRequestContext(day: 1, level: .A2)
         context.domainAffinity = [:]
@@ -344,9 +344,11 @@ struct FeedRecomposeTests {
         return (model, source, store)
     }
 
-    @Test(arguments: TargetLanguageConfig.testRuns)
-    func lockedCardsNeverChangeAndTheTailFollowsTheSwipe(_ language: TargetLanguageConfig) async throws {
-        let (model, _, _) = model(language)
+    /// With a placed A2 learner and with a learner who has no placement (reads A1, and is
+    /// asked their level band early: the ask is slotted into the locked cards).
+    @Test(arguments: TargetLanguageConfig.testRuns, [false, true])
+    func lockedCardsNeverChangeAndTheTailFollowsTheSwipe(_ language: TargetLanguageConfig, unplaced: Bool) async throws {
+        let (model, _, _) = model(language, unplaced: unplaced)
         var t = EngineFixtures.now
         await model.load(now: t)
         #expect(model.items.contains { $0.kind.isContent })

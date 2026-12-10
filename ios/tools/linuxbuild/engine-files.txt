@@ -61,6 +61,7 @@ Services/LessonPipeline.swift
 Services/LessonQuestionParser.swift
 Services/LessonScheduler.swift
 Services/LessonService.swift
+Services/LevelBelief.swift
 Services/LevelProgress.swift
 Services/LibraryModel.swift
 Services/LessonSession.swift

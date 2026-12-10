@@ -193,21 +193,28 @@ nonisolated struct FeedContextTilt: Hashable, Sendable {
         var tilt = FeedContextTilt()
         let bucket = memory.buckets[key.id] ?? FeedContextCounts()
         let shrink = max(0, Tuning.feedContextShrinkEvidence)
-        // Learning: answered share here vs overall.
-        func answerRate(_ c: FeedContextCounts, prior: Double, weight: Double) -> Double {
-            (c.learningAnswered + prior * weight) / (c.learningEvidence + weight)
+        // The rate here against the learner's OWN overall rate, the bucket shrunk toward it.
+        // The overall rate is read as it stands (one half with no evidence): smoothing it
+        // toward one half while the bucket was not made "here" differ from "overall" for a
+        // learner who has only ever used the feed in one context, where the two are the same
+        // cards. Someone who answers nine learning cards in ten then got 5–10 % more of them
+        // everywhere, on no evidence about the moment.
+        func rate(_ hits: Double, of total: Double, toward prior: Double, weight: Double) -> Double {
+            let all = total + weight
+            return all > 0 ? (hits + prior * weight) / all : prior
         }
-        let overallRate = answerRate(memory.overall, prior: 0.5, weight: 2)
-        let hereRate = answerRate(bucket, prior: overallRate, weight: shrink)
+        // Learning: answered share here vs overall.
+        let overallRate = rate(memory.overall.learningAnswered, of: memory.overall.learningEvidence, toward: 0.5, weight: 0)
+        let hereRate = rate(bucket.learningAnswered, of: bucket.learningEvidence, toward: overallRate, weight: shrink)
         let span = max(0, Tuning.feedContextLearningTiltMax)
         tilt.learningShare = min(1 + span, max(1 - span, 1 + 2 * (hereRate - overallRate)))
         // Kinds: completion share here vs overall, per kind.
         for kind in FeedKind.allCases where kind.isContent {
             let k = kind.rawValue
             let overallDone = memory.overall.completed[k] ?? 0, overallSkip = memory.overall.skipped[k] ?? 0
-            let base = (overallDone + 1) / (overallDone + overallSkip + 2)
+            let base = rate(overallDone, of: overallDone + overallSkip, toward: 0.5, weight: 0)
             let done = bucket.completed[k] ?? 0, skip = bucket.skipped[k] ?? 0
-            let here = (done + base * shrink) / (done + skip + shrink)
+            let here = rate(done, of: done + skip, toward: base, weight: shrink)
             let bias = min(Tuning.feedContextKindBiasMax, max(-Tuning.feedContextKindBiasMax, Tuning.feedContextKindBiasGain * (here - base)))
             if abs(bias) > 1e-9 { tilt.kindBias[kind] = bias }
         }

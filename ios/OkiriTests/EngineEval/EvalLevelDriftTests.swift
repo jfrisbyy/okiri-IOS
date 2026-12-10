@@ -84,7 +84,7 @@ struct EvalLevelDriftTests {
 
     @Test("A true A1 learner placed B1 is brought down")
     func overPlacedFalls() {
-        let seeds: [UInt64] = Array(1...8)
+        let seeds: [UInt64] = Array(1...16)
         var down = 0
         for seed in seeds {
             let t = Self.trace(placementTruth: .B1, declareBeginner: false, practiceTruth: .A1, days: 14, seed: seed)
@@ -93,7 +93,7 @@ struct EvalLevelDriftTests {
         }
         let ok = EvalScorecard.atLeast(Self.area, "L-over-down-by14", Double(down) / Double(seeds.count), 0.8,
                                        "true A1 placed B1 reads ≤ A2 by day 14")
-        evalExpect(ok, known: "ENG-LEVEL-DOWN", "over-placed learner corrected in \(down) of \(seeds.count)")
+        evalExpect(ok, "over-placed learner corrected in \(down) of \(seeds.count)")
     }
 
     @Test("A correctly placed A2 learner reads steadily")
@@ -153,5 +153,67 @@ struct EvalLevelDriftTests {
         ok = EvalScorecard.atLeast(Self.area, "L-rule-steady-600", steady, 0.9, "true A2 still reads A2 after 600 cold answers, one in four a band above") && ok
         ok = EvalScorecard.atLeast(Self.area, "L-rule-no-inflation", ownBand, 1.0, "true A2 on A2 items only never reads above A2 in 600 answers") && ok
         evalExpect(ok, "ability rule on cold evidence: down \(down), up \(up), steady \(steady), own band \(ownBand)")
+    }
+    // MARK: The level belief on cold evidence
+
+    /// The level `LevelBelief` reads after `facts` cold answers, each on a DIFFERENT
+    /// skill, one a day, from a learner of fixed true level whom the engine first
+    /// reads as `start`. The skills alternate between the band the engine reads (a
+    /// check on what it believes known) and one band above (a blind-spot probe at the
+    /// frontier): the cold answers lessons already ask once reading is open. Returns
+    /// the level read at the end and how many times it changed.
+    static func beliefTrace(truth: CEFRLevel, start: CEFRLevel, facts: Int, seed: UInt64) -> (level: CEFRLevel, changes: Int) {
+        var rng = SeededGenerator(seed: seed)
+        var belief = LevelBelief(around: start)
+        var changes = 0
+        for i in 0..<facts {
+            let read = belief.read
+            let above = CEFRLevel.allCases.first { $0.order == read.order + 1 } ?? read
+            let band = i % 2 == 0 ? read : above
+            let d = band.order - truth.order
+            let knows = d < 0 ? 0.95 : d == 0 ? 0.80 : d == 1 ? 0.20 : 0.03
+            let correct = rng.uniform() < 0.25 + 0.75 * knows
+            let at = EngineFixtures.now.addingTimeInterval(Double(i) * EngineFixtures.day)
+            if belief.observe(key: "skill-\(i)", band: band, correct: correct, guess: 0.25, now: at) != nil { changes += 1 }
+        }
+        return (belief.read, changes)
+    }
+
+    @Test("The level belief follows cold evidence both ways and holds a steady learner")
+    func levelBeliefOnColdEvidence() {
+        let seeds: [UInt64] = Array(1...200)
+        func reads(_ truth: CEFRLevel, from start: CEFRLevel, within facts: Int, _ ok: (CEFRLevel) -> Bool) -> Double {
+            EvalStats.share(seeds) { ok(Self.beliefTrace(truth: truth, start: start, facts: facts, seed: $0).level) }
+        }
+        // Two bands off: the first band within 8 cold answers, the right level within 40.
+        let down8 = reads(.A1, from: .B1, within: 8) { $0.order <= CEFRLevel.A2.order }
+        let down40 = reads(.A1, from: .B1, within: 40) { $0 == .A1 }
+        let up8 = reads(.B1, from: .A1, within: 8) { $0.order >= CEFRLevel.A2.order }
+        let up40 = reads(.B1, from: .A1, within: 40) { $0 == .B1 }
+        // One band off, either way: right within 30.
+        let over1 = reads(.A2, from: .B1, within: 30) { $0 == .A2 }
+        let under1 = reads(.A2, from: .A1, within: 30) { $0 == .A2 }
+        // True A2 read as A2, 120 cold answers over 120 days: reads A2 at the end, and the level changed at most twice.
+        let steady = seeds.map { Self.beliefTrace(truth: .A2, start: .A2, facts: 120, seed: $0) }
+        let steadyEnd = Double(steady.filter { $0.level == .A2 }.count) / Double(seeds.count)
+        let steadyCalm = Double(steady.filter { $0.changes <= 2 }.count) / Double(seeds.count)
+        let steadyMean = steady.map { Double($0.changes) }.reduce(0, +) / Double(seeds.count)
+        var ok = EvalScorecard.atLeast(Self.area, "L-belief-over-down-8", down8, 0.8, "true A1 read as B1 reads ≤ A2 within 8 cold answers on different skills")
+        ok = EvalScorecard.atLeast(Self.area, "L-belief-over-A1-40", down40, 0.8, "true A1 read as B1 reads A1 within 40") && ok
+        ok = EvalScorecard.atLeast(Self.area, "L-belief-under-up-8", up8, 0.8, "true B1 read as A1 reads ≥ A2 within 8 cold answers on different skills") && ok
+        ok = EvalScorecard.atLeast(Self.area, "L-belief-under-B1-40", up40, 0.8, "true B1 read as A1 reads B1 within 40") && ok
+        ok = EvalScorecard.atLeast(Self.area, "L-belief-over1-30", over1, 0.8, "true A2 read as B1 reads A2 within 30") && ok
+        ok = EvalScorecard.atLeast(Self.area, "L-belief-under1-30", under1, 0.8, "true A2 read as A1 reads A2 within 30") && ok
+        ok = EvalScorecard.atLeast(Self.area, "L-belief-steady-end", steadyEnd, 0.9, "true A2 read as A2 still reads A2 after 120 cold answers in 120 days") && ok
+        ok = EvalScorecard.atLeast(Self.area, "L-belief-steady-calm", steadyCalm, 0.9, "the same learner's level changed at most twice") && ok
+        // How the share at the right level grows with the number of cold answers (report).
+        for facts in [10, 20, 30, 40, 60] {
+            let row = [reads(.A1, from: .B1, within: facts) { $0 == .A1 }, reads(.B1, from: .A1, within: facts) { $0 == .B1 },
+                       reads(.A2, from: .B1, within: facts) { $0 == .A2 }, reads(.A2, from: .A1, within: facts) { $0 == .A2 }]
+            EvalScorecard.detail(area: Self.area, id: "L-belief-right-after-\(facts)",
+                                 "A1 read B1 \(row[0]) | B1 read A1 \(row[1]) | A2 read B1 \(row[2]) | A2 read A1 \(row[3])")
+        }
+        EvalScorecard.detail(area: Self.area, id: "L-belief-steady-mean-changes", "\(steadyMean)")
+        evalExpect(ok, "level belief on cold evidence: down \(down8)/\(down40), up \(up8)/\(up40), one band \(over1)/\(under1), steady \(steadyEnd)/\(steadyCalm)")
     }
 }

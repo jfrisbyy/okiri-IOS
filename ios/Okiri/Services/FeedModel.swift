@@ -80,6 +80,8 @@ final class FeedModel {
     @ObservationIgnored private let cacheOwnerID: String
     private(set) var playbackGeneration = UUID()
     @ObservationIgnored private var pendingReturn: FeedScopedReturn?
+    /// Content cards the learner called "Too hard" (or asked for easier) and has not left yet.
+    @ObservationIgnored private var saidTooHard: Set<String> = []
     @ObservationIgnored private var consumedReturnIDs: Set<UUID> = []
     @ObservationIgnored private var returnImpression = FeedImpressionTracker()
     @ObservationIgnored private var returnFrame: (itemID: String, playback: FeedReturnPlaybackTarget, presentedAt: Date)?
@@ -1093,7 +1095,7 @@ final class FeedModel {
         let zone = zones.zone(for: item)
         let fastSkip = signal == .skippedFast
         let watched: Double? = item.kind.isVideo ? watchedSeconds.map { item.watchedFraction(seconds: $0) } : nil
-        let hard = (tapsOnCard[item.id] ?? 0) >= Tuning.feedFlowHardWordTaps
+        let hard = (tapsOnCard[item.id] ?? 0) >= Tuning.feedFlowHardWordTaps || saidTooHard.remove(item.id) != nil
         let outcome = FeedFlowOutcome.content(zone: zone, fastSkip: fastSkip, hard: hard, watchedFraction: watched)
         // The check (if any) goes in first, as the very next card; the flow then
         // adjusts the tail after it.
@@ -1612,6 +1614,7 @@ final class FeedModel {
         guard let appeared = appearedAt.removeValue(forKey: item.id) else { return }
         defer {
             videoExposureNeedsImpression.remove(item.id)
+            saidTooHard.remove(item.id)
             if returnFrame?.itemID == item.id { returnFrame = nil }
         }
         guard awaitingFirstFrame.remove(item.id) == nil else { return }
@@ -1836,9 +1839,15 @@ final class FeedModel {
         emit(TelemetryEvents.difficulty(answer: answer.rawValue, itemId: item.id), now: now)
         // FE-9: τ moves; taste does not (a hard card is not a disliked one).
         switch answer {
-        case .tooHard, .easier: record(.tooHard, for: item, now: now)
-        case .tooEasy: record(.tooEasy, for: item, now: now)
-        case .fine: break
+        case .tooHard, .easier:
+            record(.tooHard, for: item, now: now)
+            // Engine audit A7: the answer is also a hard moment for the flow controller and
+            // the struggle detector, read when the card leaves (as three word taps are).
+            if acceptsResults, item.kind.isContent { saidTooHard.insert(item.id) }
+        case .tooEasy:
+            record(.tooEasy, for: item, now: now)
+            saidTooHard.remove(item.id)
+        case .fine: saidTooHard.remove(item.id)
         }
     }
 
@@ -1982,6 +1991,7 @@ final class FeedModel {
             persist()
         }
         let tooHard = (signal == .skippedFast && fit.isBelowWindow) || taps >= Tuning.feedFlowHardWordTaps
+            || saidTooHard.contains(item.id)
         tasteSession.contentCardLeft(FeedSessionOutcome(fastSkip: signal == .skippedFast, tooHard: tooHard), now: now)
     }
 

@@ -458,6 +458,66 @@ struct FeedFlowTests {
         #expect(eased.allSatisfy { zones.zone(for: $0) != .stretch && zones.zone(for: $0) != .hard })
     }
 
+    /// Engine audit A7: "Too hard" on a card the learner then read to the end is a hard
+    /// moment for the flow controller, exactly as three word taps are: the upcoming cards
+    /// ease off. "Too easy" and "Fine" are not, and a later "Fine" takes the answer back.
+    @Test(arguments: TargetLanguageConfig.testRuns)
+    func tooHardEasesTheUpcomingCardsOff(_ language: TargetLanguageConfig) async throws {
+        let s = store()
+        let level = s.learnerLevel
+        let above = CEFRLevel.allCases[min(level.order + 1, CEFRLevel.allCases.count - 1)]
+        let sources = FeedSources(
+            fetch: { request in
+                var batch = FeedSourceBatch()
+                if request.page < 6 {
+                    batch.items = (0..<Tuning.feedPageSize).map { i in
+                        let n = request.page * Tuning.feedPageSize + i
+                        return FeedItem(id: "news:h\(language.code)-\(n)", kind: .news, topic: .news,
+                                        level: n % 2 == 0 ? above : level, title: "t",
+                                        source: FeedSource(creator: "outlet-\(n)", platform: .news, url: nil))
+                    }
+                }
+                return batch
+            },
+            transcript: { _ in .noCaptions }
+        )
+        let model = FeedModel(store: s, language: language, sources: sources, seed: 9)
+        await model.load(now: now)
+        await model.loadMoreIfNeeded(currentIndex: model.items.count - 1, now: now)
+        let zones = FeedLevelZoneEstimator(level: s.learnerLevel)
+        // The feed is scrolled in order. The first three content cards are read to the end
+        // with no answer, with "Too easy", and with "Too hard" taken back: no ease-off.
+        // The fourth is read to the end and called too hard: the controller eases off.
+        let script: [[FeedDifficultyAnswer]] = [[], [.tooEasy], [.tooHard, .fine], [.tooHard]]
+        var t = now
+        var seen = 0
+        var index = 0
+        while index < model.items.count, seen < script.count {
+            let card = model.items[index]
+            model.cardDidAppear(card, now: t)
+            if card.kind.isContent {
+                for answer in script[seen] { model.difficultyAnswered(card, answer, now: t.addingTimeInterval(5)) }
+            }
+            t = t.addingTimeInterval(60)
+            model.cardDidDisappear(card, watchedSeconds: nil, now: t)
+            if card.kind.isContent {
+                if seen < script.count - 1 {
+                    #expect(!model.flowState.isEasing, "\(script[seen])")
+                } else {
+                    #expect(model.flowState.isEasing)
+                    let window = try #require(model.flowWindows.last)
+                    #expect(window.bias == .ease)
+                    let eased = model.items[window.range].filter(\.kind.isContent)
+                    #expect(!eased.isEmpty)
+                    #expect(eased.allSatisfy { zones.zone(for: $0) != .stretch && zones.zone(for: $0) != .hard })
+                }
+                seen += 1
+            }
+            index += 1
+        }
+        #expect(seen == script.count)
+    }
+
     /// Every content card is a stretch item.
     private struct AllStretch: FeedZoneEstimating {
         func zone(for item: FeedItem) -> FeedSlotZone? { item.kind.isContent ? .stretch : nil }

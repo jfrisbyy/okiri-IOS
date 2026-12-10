@@ -84,3 +84,12 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
   - Discover: next run 06:37.
   - French captions are still stuck: 188 ready, 4,187 waiting; none has become ready since 8 Dec 16:07.
   - Reverse AI subtitles: 0.
+
+## Status at 06:45 UTC, 10 Dec (check-in)
+- **main = `a8c3c60`.** Engine phase B batches 2 and 3 landed (1c39211); the simulator ran on it.
+- **F6b:** running again. `events` needs a redeploy for the new sources.
+- **Live data:**
+  - Discover recovered: new pieces and stories at 06:37.
+  - News: latest 06:17.
+  - French captions: still check against the backlog.
+- **F7:** no push since 02:40.

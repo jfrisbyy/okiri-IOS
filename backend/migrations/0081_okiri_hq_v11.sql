@@ -1135,6 +1135,212 @@ begin
   perform cron.schedule('hq-alerts', '*/5 * * * *', $c$select public.hq_alerts_invoke()$c$);
 end $$;
 
+-- ── §2b Providers: today's usage at a glance, and the provider watch ──────────────────────────────────────────
+-- hq_providers(): one admin read for the Providers tab's at-a-glance cards. Per provider it returns today's
+-- usage (the caps live in web/hq/config.js COSTS, next to their sources) and the last 24 h of provider events.
+-- Everything optional is behind to_regclass, so it answers on a database without 0037 or the ledgers.
+create or replace function public.hq_providers()
+returns jsonb
+language plpgsql stable security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_events jsonb := '[]'::jsonb;
+  v_checks jsonb := '[]'::jsonb;
+  v_alerts jsonb := '[]'::jsonb;
+  v_llm jsonb := jsonb_build_object('calls', 0, 'micro_usd', 0, 'by_task', '[]'::jsonb);
+  v_supadata jsonb := jsonb_build_object('credits', 0, 'calls', 0, 'by_kind', '[]'::jsonb);
+  v_youtube jsonb := jsonb_build_object('units', 0, 'calls', 0, 'by_kind', '[]'::jsonb);
+  v_tts_chars bigint := 0;
+  v_events_installed boolean := to_regclass('public.provider_events') is not null;
+  v_pacific date := (now() at time zone 'America/Los_Angeles')::date;  -- YouTube resets at midnight PT
+begin
+  perform public.hq_require_admin();
+
+  if to_regclass('public.llm_ledger') is not null then
+    select jsonb_build_object(
+        'calls', coalesce(sum(l.calls), 0), 'micro_usd', coalesce(sum(l.micro_usd), 0),
+        'by_task', coalesce(jsonb_agg(jsonb_build_object('task', l.task, 'calls', l.calls, 'micro_usd', l.micro_usd) order by l.micro_usd desc), '[]'::jsonb))
+      into v_llm from public.llm_ledger l where l.day = current_date;
+  end if;
+
+  if to_regclass('public.quota_ledger') is not null then
+    select jsonb_build_object(
+        'credits', coalesce(sum(q.units), 0), 'calls', coalesce(sum(q.calls), 0),
+        'by_kind', coalesce(jsonb_agg(jsonb_build_object('kind', q.kind, 'units', q.units, 'calls', q.calls) order by q.units desc), '[]'::jsonb))
+      into v_supadata from public.quota_ledger q where q.provider = 'supadata' and q.day = current_date;
+    select jsonb_build_object(
+        'units', coalesce(sum(q.units), 0), 'calls', coalesce(sum(q.calls), 0),
+        'by_kind', coalesce(jsonb_agg(jsonb_build_object('kind', q.kind, 'units', q.units, 'calls', q.calls) order by q.units desc), '[]'::jsonb))
+      into v_youtube from public.quota_ledger q where q.provider = 'youtube' and q.day = v_pacific;
+  end if;
+
+  if to_regclass('public.daily_counters') is not null then
+    select coalesce(sum(c.used), 0) into v_tts_chars
+      from public.daily_counters c where c.day = current_date and (c.kind = 'tts_chars' or c.kind like 'tts_chars:%');
+  end if;
+
+  if v_events_installed then
+    execute $q$
+      select coalesce(jsonb_agg(x order by x.provider), '[]'::jsonb) from (
+        select e.provider,
+               count(*) filter (where e.outcome <> 'recovered') as failures,
+               count(*) filter (where e.status = 402) as n_402,
+               count(*) filter (where e.status = 429) as n_429,
+               max(e.at) as last_at,
+               (array_agg(e.status order by e.at desc))[1] as last_status,
+               (array_agg(e.outcome order by e.at desc))[1] as last_outcome
+        from public.provider_events e where e.at > now() - interval '24 hours'
+        group by 1) x $q$ into v_events;
+  end if;
+
+  if to_regclass('public.health_checks') is not null then
+    execute $q$
+      select coalesce(jsonb_agg(x order by x.name), '[]'::jsonb) from (
+        select distinct on (c.name) c.name, c.ok, c.at
+        from public.health_checks c
+        where c.name like 'provider%' or c.name like 'x_%' or c.name like 'supadata%' or c.name like 'youtube%'
+           or c.name like 'openrouter%' or c.name like 'elevenlabs%'
+        order by c.name, c.at desc) x $q$ into v_checks;
+  end if;
+
+  if to_regclass('public.ops_alerts') is not null then
+    execute $q$
+      select coalesce(jsonb_agg(x order by x.raised_at desc), '[]'::jsonb) from (
+        select a.id, a.raised_at, a.last_seen, a.seen_count, a.kind, a.severity,
+               public.hq_safe_text(a.message, 300) as message
+        from public.ops_alerts a
+        where a.resolved_at is null and (a.kind like 'provider%' or a.dedupe_key like 'provider%')
+        order by a.raised_at desc limit 50) x $q$ into v_alerts;
+  end if;
+
+  return jsonb_build_object(
+    'events_installed', v_events_installed,
+    'openrouter', jsonb_build_object('llm_today', v_llm),
+    'supadata', jsonb_build_object('today', v_supadata),
+    'youtube', jsonb_build_object('today', v_youtube, 'quota_day', v_pacific),
+    'elevenlabs', jsonb_build_object('tts_chars_today', v_tts_chars),
+    'events', v_events,
+    'checks', v_checks,
+    'alerts_open', v_alerts);
+end $$;
+
+-- hq_provider_watch(): the provider watch (service role; the hq-alerts run calls it first, so an OpenRouter 402
+-- or a Supadata rate limit is on the owner's phone within one cron tick, not noticed a day later). It raises
+--   provider:openrouter:402   critical  a 402 in the last hour (payment / credit exhausted)
+--   provider:supadata:429     warning   a 429 in the last hour (rate limited)
+--   provider:<p>:quota        warning at 90 % of the day's cap, critical at 100 % (supadata 100 credits,
+--                             youtube 10,000 units, elevenlabs 500,000 characters — the caps of web/hq/config.js)
+-- and resolves each one when its condition clears. Without 0037 (no ops_alerts) it returns installed: false.
+create or replace function public.hq_provider_watch()
+returns jsonb
+language plpgsql security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_raised text[] := '{}';
+  v_still text[] := '{}';
+  v_resolved integer := 0;
+  n_402 bigint := 0;
+  n_429 bigint := 0;
+  v_supadata bigint := 0;
+  v_youtube bigint := 0;
+  v_tts bigint := 0;
+  v_new boolean;
+  r record;
+begin
+  if to_regclass('public.ops_alerts') is null or to_regproc('public.raise_ops_alert') is null then
+    return jsonb_build_object('installed', false);
+  end if;
+
+  if to_regclass('public.provider_events') is not null then
+    execute $q$select count(*) filter (where provider = 'openrouter' and status = 402),
+                       count(*) filter (where provider = 'supadata' and status = 429)
+                from public.provider_events where at > now() - interval '1 hour'$q$ into n_402, n_429;
+  end if;
+  if n_402 > 0 then
+    v_still := array_append(v_still, 'provider:openrouter:402');
+    perform public.raise_ops_alert('provider.openrouter.payment', 'critical',
+      format('OpenRouter answered 402 (payment required / out of credit) %s time(s) in the last hour. News, discover and lessons stall until credit is added.', n_402),
+      jsonb_build_object('n_402_1h', n_402), 'provider:openrouter:402');
+    v_raised := array_append(v_raised, 'provider:openrouter:402');
+  end if;
+  if n_429 > 0 then
+    v_still := array_append(v_still, 'provider:supadata:429');
+    perform public.raise_ops_alert('provider.supadata.rate_limit', 'warning',
+      format('Supadata rate-limited (429) %s call(s) in the last hour. Transcripts and captions are delayed.', n_429),
+      jsonb_build_object('n_429_1h', n_429), 'provider:supadata:429');
+    v_raised := array_append(v_raised, 'provider:supadata:429');
+  end if;
+
+  if to_regclass('public.quota_ledger') is not null then
+    select coalesce(sum(units), 0) into v_supadata from public.quota_ledger where provider = 'supadata' and day = current_date;
+    select coalesce(sum(units), 0) into v_youtube from public.quota_ledger
+      where provider = 'youtube' and day = (now() at time zone 'America/Los_Angeles')::date;
+  end if;
+  if to_regclass('public.daily_counters') is not null then
+    select coalesce(sum(used), 0) into v_tts from public.daily_counters
+      where day = current_date and (kind = 'tts_chars' or kind like 'tts_chars:%');
+  end if;
+  for r in select * from (values ('supadata', v_supadata, 100::bigint, 'credits'),
+                                 ('youtube', v_youtube, 10000::bigint, 'units'),
+                                 ('elevenlabs', v_tts, 500000::bigint, 'characters')) as t(p, used, cap, unit)
+  loop
+    if r.used >= (r.cap * 9) / 10 then
+      v_still := array_append(v_still, 'provider:' || r.p || ':quota');
+      perform public.raise_ops_alert('provider.' || r.p || '.quota',
+        case when r.used >= r.cap then 'critical' else 'warning' end,
+        format('%s used %s of %s %s today (%s%%).', initcap(r.p), r.used, r.cap, r.unit, (r.used * 100) / r.cap),
+        jsonb_build_object('used', r.used, 'cap', r.cap), 'provider:' || r.p || ':quota');
+      v_raised := array_append(v_raised, 'provider:' || r.p || ':quota');
+    end if;
+  end loop;
+
+  select public.resolve_ops_alerts('provider:', v_still) into v_resolved;
+  return jsonb_build_object('installed', true, 'raised', to_jsonb(v_raised), 'resolved', v_resolved);
+end $$;
+
+-- ── §2c The content pipeline, per language ────────────────────────────────────────────────────────────────────
+-- hq_pipeline(): the Content tab's pipeline table. Per language: videos ready vs waiting (candidates, and the
+-- candidates that wait on target-language captions), the last news / discover / reverse / ingest / enrich run,
+-- and the failures of the last 48 h (status partial or error, or stuck past 30 min), stats made safe.
+create or replace function public.hq_pipeline()
+returns jsonb
+language plpgsql stable security definer
+set search_path = public, pg_temp
+as $$
+declare
+  r jsonb;
+begin
+  perform public.hq_require_admin();
+  select jsonb_build_object(
+    'videos', (select coalesce(jsonb_agg(x order by x.language), '[]'::jsonb) from (
+        select v.language,
+               count(*) filter (where v.pool_status = 'ready') as ready,
+               count(*) filter (where v.pool_status = 'candidate') as candidates,
+               count(*) filter (where v.pool_status = 'candidate' and v.requires_target_transcript
+                                and not exists (select 1 from public.video_captions c
+                                                where c.video_id = v.id and c.lang = split_part(v.language, '-', 1)
+                                                  and c.source = 'native')) as waiting_captions
+        from public.videos v group by 1) x),
+    'runs', (select coalesce(jsonb_agg(x order by x.language nulls first, x.job), '[]'::jsonb) from (
+        select distinct on (j.language, j.job) j.language, j.job, j.started_at, j.finished_at, j.status
+        from public.ingest_runs j
+        where j.job in ('news_ingest', 'discover_agent', 'reverse', 'ingest', 'enrich', 'level_versions', 'lesson_starter')
+        order by j.language, j.job, j.started_at desc) x),
+    'failures', (select coalesce(jsonb_agg(x order by x.language nulls first, x.job), '[]'::jsonb) from (
+        select j.language, j.job, count(*) as n, max(j.started_at) as last_at,
+               count(*) filter (where j.finished_at is null) as stuck,
+               public.hq_safe_stats((array_agg(j.stats order by j.started_at desc))[1]) as last_stats
+        from public.ingest_runs j
+        where j.started_at > now() - interval '48 hours'
+          and (j.status in ('partial', 'error')
+               or (j.finished_at is null and j.started_at < now() - interval '30 minutes'))
+        group by 1, 2) x)
+  ) into r;
+  return r;
+end $$;
+
 -- ── Grants ────────────────────────────────────────────────────────────────────────────────────────────────────
 -- HQ RPCs and the shared validators: authenticated may call them (each RPC checks hq_is_admin itself); not anon.
 do $$
@@ -1150,7 +1356,8 @@ begin
     'public.hq_approvals(text, integer)', 'public.hq_decide_approval(bigint, text, text)',
     'public.hq_alerts(integer)', 'public.hq_ack_alert(bigint, text)',
     'public.hq_set_alert_settings(jsonb, text, timestamptz)',
-    'public.hq_push_subscribe(text, text, text, text)', 'public.hq_push_unsubscribe(bigint, text)']
+    'public.hq_push_subscribe(text, text, text, text)', 'public.hq_push_unsubscribe(bigint, text)',
+    'public.hq_providers()', 'public.hq_pipeline()']
   loop
     execute format('revoke all on function %s from public, anon', f);
     execute format('grant execute on function %s to authenticated, service_role', f);
@@ -1161,7 +1368,7 @@ begin
     'public.owner_approval_status(bigint)', 'public.consume_owner_approval(bigint)',
     'public.cancel_owner_approval(bigint)', 'public.hq_expire_approvals()', 'public.hq_held_elsewhere()',
     'public.hq_alert_outbox(text)', 'public.hq_alert_mark(text, jsonb, boolean, text)', 'public.hq_push_gone(text)',
-    'public.hq_safe_text(text, integer)', 'public.hq_push_host(text)']
+    'public.hq_safe_text(text, integer)', 'public.hq_push_host(text)', 'public.hq_provider_watch()']
   loop
     execute format('revoke all on function %s from public, anon, authenticated', f);
     execute format('grant execute on function %s to service_role', f);

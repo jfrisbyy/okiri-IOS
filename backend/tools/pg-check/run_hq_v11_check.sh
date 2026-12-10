@@ -19,6 +19,9 @@ SEED="$(cd "$HERE/../../seed" && pwd)"
 REPO="$(cd "$HERE/../../.." && pwd)"
 IMAGE="${PG_IMAGE:-mirror.gcr.io/library/postgres:17}"
 MODES="${MODES:-without with}"
+# Since main merged session 4's work, 0037_reliability.sql is in backend/migrations: the chain always carries it,
+# so the "without" mode is impossible and only "with" remains.
+if ls "$MIG" | grep -q '^0037_'; then MODES="with"; fi
 EXTRA="$(mktemp -d)"
 NAME=""
 cleanup() { [ -n "$NAME" ] && docker rm -f "$NAME" >/dev/null 2>&1; rm -rf "$EXTRA"; true; }

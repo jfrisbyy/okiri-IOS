@@ -651,3 +651,100 @@ select pg_temp.expect_error('invoke: Vault secrets missing', 'select public.hq_a
 insert into vault.secrets (name, secret) values ('project_url', 'https://example.supabase.test'), ('clip_pool_cron_secret', 's3cret')
 on conflict (name) do nothing;
 select pg_temp.expect('invoke: posts through pg_net', public.hq_alerts_invoke(), 1::bigint);
+
+-- ── §2b Providers at a glance, the provider watch, and §2c the pipeline ─────────────────────────────────────
+reset role;
+select pg_temp.expect('anon cannot run ' || f, has_function_privilege('anon', f, 'execute'), false)
+  from unnest(array['public.hq_providers()', 'public.hq_pipeline()', 'public.hq_provider_watch()']) f;
+select pg_temp.expect('authenticated may call ' || f, has_function_privilege('authenticated', f, 'execute'), true)
+  from unnest(array['public.hq_providers()', 'public.hq_pipeline()']) f;
+select pg_temp.expect('hq_provider_watch is the service role''s',
+  has_function_privilege('authenticated', 'public.hq_provider_watch()', 'execute'), false);
+select pg_temp.expect('service_role may run hq_provider_watch',
+  has_function_privilege('service_role', 'public.hq_provider_watch()', 'execute'), true);
+
+-- Today's usage, seeded.
+insert into public.llm_ledger (day, task, calls, micro_usd) values (current_date, 'news', 5, 123456);
+insert into public.quota_ledger (day, provider, kind, units, calls) values
+  (current_date, 'supadata', 'transcript', 95, 40),
+  ((now() at time zone 'America/Los_Angeles')::date, 'youtube', 'search', 9500, 95);
+insert into public.daily_counters (kind, day, used) values ('tts_chars:u1', current_date, 70000), ('tts_chars', current_date, 30000);
+
+set role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2');
+select public.hq_providers() as prov \gset
+select pg_temp.expect('providers: openrouter spend today', (:'prov'::jsonb #>> '{openrouter,llm_today,micro_usd}')::bigint, 123456::bigint);
+select pg_temp.expect('providers: supadata credits today', (:'prov'::jsonb #>> '{supadata,today,credits}')::bigint, 95::bigint);
+select pg_temp.expect('providers: youtube units today (Pacific day)', (:'prov'::jsonb #>> '{youtube,today,units}')::bigint, 9500::bigint);
+select pg_temp.expect('providers: elevenlabs characters today (per-user counters folded in)',
+  (:'prov'::jsonb #>> '{elevenlabs,tts_chars_today}')::bigint, 100000::bigint);
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c', 'aal2');
+select pg_temp.expect_error('providers: a learner gets 42501', 'select public.hq_providers()', '42501');
+select pg_temp.expect_error('pipeline: a learner gets 42501', 'select public.hq_pipeline()', '42501');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2');
+reset role;
+
+\if :with0037
+-- The watch: a 402 and a 429 in the last hour raise; quota at 95 % warns; clearing resolves.
+insert into public.provider_events (at, provider, slot, source, status, outcome) values
+  (now(), 'openrouter', 'primary', 'news_ingest', 402, 'failed'),
+  (now(), 'supadata', 'primary', 'captions', 429, 'failed');
+set role service_role;
+select public.hq_provider_watch() as w1 \gset
+select pg_temp.expect('watch: installed', (:'w1'::jsonb ->> 'installed')::boolean, true);
+reset role;
+select pg_temp.expect('watch: 402, 429 and two quota alerts open',
+  (select string_agg(dedupe_key, ',' order by dedupe_key) from public.ops_alerts where resolved_at is null and dedupe_key like 'provider:%'),
+  'provider:openrouter:402,provider:supadata:429,provider:supadata:quota,provider:youtube:quota');
+select pg_temp.expect('watch: the 402 is critical',
+  (select severity from public.ops_alerts where dedupe_key = 'provider:openrouter:402' and resolved_at is null), 'critical');
+select pg_temp.expect('watch: quota at 95% is a warning',
+  (select severity from public.ops_alerts where dedupe_key = 'provider:supadata:quota' and resolved_at is null), 'warning');
+set role service_role;
+select pg_temp.expect('watch: a second run bumps, not duplicates',
+  (select public.hq_provider_watch() is not null), true);
+reset role;
+select pg_temp.expect('watch: still four open', (select count(*) from public.ops_alerts where resolved_at is null and dedupe_key like 'provider:%'), 4::bigint);
+update public.provider_events set at = at - interval '2 hours' where status in (402, 429);
+update public.quota_ledger set units = 10 where provider = 'supadata';
+set role service_role;
+select public.hq_provider_watch() as w2 \gset
+reset role;
+select pg_temp.expect('watch: cleared conditions resolve (youtube quota stays)',
+  (select string_agg(dedupe_key, ',' order by dedupe_key) from public.ops_alerts where resolved_at is null and dedupe_key like 'provider:%'),
+  'provider:youtube:quota');
+set role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2');
+select pg_temp.expect('providers: the open provider alert is in the read',
+  (select jsonb_array_length(public.hq_providers() -> 'alerts_open') >= 1), true);
+reset role;
+\endif
+
+-- §2c The pipeline.
+insert into public.videos (id, title, language, audio_match, duration_seconds, is_short, kind, topic, source, pool_status, requires_target_transcript) values
+  ('vidready001', 'ready', 'fr', 'target', 60, true, 'short', 'random', 'chart', 'ready', false),
+  ('vidwaitcap1', 'waiting on captions', 'fr', 'unknown', 60, true, 'short', 'random', 'chart', 'candidate', true),
+  ('vidcapdone1', 'captions arrived', 'fr', 'unknown', 60, true, 'short', 'random', 'chart', 'candidate', true);
+insert into public.video_captions (video_id, lang, segments, source) values ('vidcapdone1', 'fr', '[]', 'native');
+insert into public.ingest_runs (job, language, started_at, finished_at, status, stats) values
+  ('news_ingest', 'fr', now() - interval '3 hours', now() - interval '3 hours', 'ok', '{}'),
+  ('news_ingest', 'fr', now() - interval '1 hour', now() - interval '1 hour', 'ok', '{"stories": 4}'),
+  ('discover_agent', 'fr', now() - interval '2 hours', now() - interval '2 hours', 'error', '{"error": "owner@example.test saw OpenRouter 402"}'),
+  ('reverse', 'fr', now() - interval '2 hours', null, null, '{}');
+set role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2');
+select public.hq_pipeline() as pipe \gset
+select pg_temp.expect('pipeline: fr ready / candidates / waiting on captions',
+  (select row((v ->> 'ready')::int, (v ->> 'candidates')::int, (v ->> 'waiting_captions')::int)::text
+     from jsonb_array_elements(:'pipe'::jsonb -> 'videos') v where v ->> 'language' = 'fr'), row(1, 2, 1)::text);
+select pg_temp.expect('pipeline: the last news run is the newest, ok',
+  (select (r ->> 'status') || '/' || ((r ->> 'started_at')::timestamptz > now() - interval '90 minutes')::text
+     from jsonb_array_elements(:'pipe'::jsonb -> 'runs') r where r ->> 'job' = 'news_ingest' and r ->> 'language' = 'fr'), 'ok/true');
+select pg_temp.expect('pipeline: discover failure and the stuck reverse run are failures',
+  (select string_agg((f ->> 'job') || ':' || (f ->> 'n') || ':stuck=' || (f ->> 'stuck'), ',' order by f ->> 'job')
+     from jsonb_array_elements(:'pipe'::jsonb -> 'failures') f where f ->> 'language' = 'fr'),
+  'discover_agent:1:stuck=0,reverse:1:stuck=1');
+select pg_temp.expect('pipeline: failure stats are redacted',
+  (select f #>> '{last_stats,error}' from jsonb_array_elements(:'pipe'::jsonb -> 'failures') f where f ->> 'job' = 'discover_agent'),
+  '[email] saw OpenRouter 402');
+reset role;

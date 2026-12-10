@@ -15,6 +15,7 @@ evidence_sources_fetched: 16
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 33
 evidence_claims_corrected: 0
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviews of the four Hungarian curriculum files (`docs/curriculum/hu.md`,
@@ -164,3 +165,15 @@ inside the rule 139 sentence is replaced by a `[V]` tag); `hu.md` the case count
 (two places) and the BEA references (three places). Parts of those sentences the source does not
 state (front-rounded endings, the gloss "at someone's place", *magyarul*, front-vowel past forms)
 keep `[I]`.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (33 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-hu-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 7 | `notes/hu.md:74` | [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungaria… | hold | Hungarian verbs raw: kérek, várok table |
+| 18 | `notes/hu.md:165` | [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hu… | hold | Hungarian noun phrase raw: -val/-vel assimilates only after a consonant; a/e lengthening before suffixes |
+| 25 | `notes/hu.md:517` | [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungaria… | hold | raw imperative table: keress, nézz, ments |
+| 27 | `notes/hu.md:567` | [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungaria… | hold | raw: 'Ability is usually expressed with the auxiliar verb tud' |
+| 28 | `notes/hu.md:813` | [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungaria… | hold | raw: kérnék, kérne, kérném; várnék |

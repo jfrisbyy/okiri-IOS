@@ -23,11 +23,11 @@ builds.
 | `01-feed` | For you (the home) | launch; waits for the feed's first card | live server |
 | `02-reader` | Magazine article | `-test-article-reader long` | bundled preview article (no photos) |
 | `03-word-tap` | Word sheet in that article | taps the first word button of 6+ letters | fixture text, live meaning |
-| `04-learn` | Learn | the level ring ("Learn") | preview record |
+| `04-learn` | Learn | the account menu (top left), "Learn" | preview record |
 | `05-lesson` | Mixed practice session | Learn, "Mix it up" | preview record's sample words |
-| `06-kiri` | Talk (Kiri's scenarios) | Learn, the "Talk" tile | bundled scenarios |
+| `06-kiri` | Talk (Kiri's scenarios) | the account menu, "Talk" | bundled scenarios |
 | `07-search` | Smart search with results | "Search", types the English query `travel` | live server |
-| `08-profile` | Profile | the avatar menu, "Open profile" | preview record |
+| `08-profile` | Profile | the account menu, "Settings" | preview record |
 
 A screen that does not settle still produces a capture, plus a line in `notes.txt` beside the
 PNGs, so one slow screen does not lose the set. Check every PNG before using it. The feed, the
@@ -100,8 +100,15 @@ All 8 screens captured at 1320 × 2868 in both appearances, with no notes. Revie
 - **01-feed** opens on the Today card ("Today", "Continue lesson"), not a video. Fine as a screenshot; swipe up in
   the test if a feed card is wanted.
 - **03-word-tap** shows "Couldn't reach the translation service": the run is a guest and the LLM path is down.
-  Re-run once the review build's glosses work, or after Phase B gives guests a sign-in prompt instead.
+  Re-run once the review build's glosses work. Phase B (9 Dec) gives a guest the "Sign in to look up words" line
+  there instead, which is honest but not a store screenshot: capture this screen signed in.
 - **05-lesson** showed the Learn screen (Mix it up did not open); the test now taps Home's "Continue lesson".
 - **07-search** shows third-party YouTube thumbnails with real people. Prefer a capture without identifiable
   third-party faces or channel art in store screenshots.
 - The light run looks the same as dark: the app's theme does not follow the simulator appearance here.
+
+## Build note (9 Dec, 19:40)
+
+The run on `a344d1a` failed at "Build for testing" on hub code, not on the screenshot test:
+`NativeClassroomStaffVerification.swift:67,84` assigned to the caught `error`. Session 1 fixed it on
+`claude/p24-integrate` (`afb67e9`), and that fix is cherry-picked here so this workflow can compile phase B.

@@ -553,8 +553,14 @@ struct WatchPlayerView: View {
                     transcriptNotice(title: TranscriptCopy.noCaptionsTitle, message: TranscriptCopy.noCaptionsMessage,
                                      icon: "captions.bubble", retry: nil)
                 case .unavailable(let failure):
-                    transcriptNotice(title: TranscriptCopy.title(failure), message: TranscriptCopy.message(failure),
-                                     icon: icon(for: failure), retry: transcriptRetry(for: failure))
+                    if failure == .noKey, store.guestAccess(on: .video).asksToSignIn {
+                        // A guest: the quiet sign-in line, with no button and nothing presented over the video.
+                        transcriptNotice(title: TranscriptCopy.signedOutTitle, message: TranscriptCopy.signedOutMessage,
+                                         icon: "person.crop.circle.badge.plus", retry: nil)
+                    } else {
+                        transcriptNotice(title: TranscriptCopy.title(failure), message: TranscriptCopy.message(failure),
+                                         icon: icon(for: failure), retry: transcriptRetry(for: failure))
+                    }
                 }
             }
             if showFollowPill {
@@ -659,7 +665,7 @@ struct WatchPlayerView: View {
                     .foregroundStyle(PlayerPalette.dimText)
                 }
             }
-            if let footnote = TranscriptCopy.coverageFootnote(coverage) {
+            if let footnote = TranscriptCopy.coverageFootnote(coverage, signedOut: store.guestAccess(on: .video).asksToSignIn) {
                 coverageFootnote(footnote, coverage: coverage)
             }
             if let provenance = TranscriptCopy.originFootnote(transcript.origin) {
@@ -1735,10 +1741,31 @@ struct WordCaptureSheet: View {
         case .failed(let failure):
             if selection != nil {
                 Text("A reviewed meaning is unavailable.").kitSans(13).foregroundStyle(Theme.kitSoft)
+            } else if failure == .notConfigured, store.guestAccess(on: .video).asksToSignIn {
+                // Opened from a video: a guest gets the quiet sign-in line (the YouTube rule).
+                guestSignInNote
             } else {
                 lookupFailure(failure)
             }
         }
+    }
+
+    /// A guest's lookup was never sent (no session): the sign-in line in the sheet's paper, with no
+    /// button and nothing presented over the video (`GuestSignInCard` on a video surface).
+    private var guestSignInNote: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: "person.crop.circle.badge.plus").kitSans(14, weight: .semibold)
+                    .foregroundStyle(Theme.kitTeal)
+                    .accessibilityHidden(true)
+                Text(GuestAccessCopy.title(.tapToLearn)).kitSans(15, weight: .semibold).foregroundStyle(Theme.kitInk)
+            }
+            Text(GuestAccessCopy.hint(.tapToLearn)).kitSans(13).foregroundStyle(Theme.kitSoft)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.kitSand, in: RoundedRectangle(cornerRadius: PlayerLayout.sheetNoteRadius, style: .continuous))
     }
 
     /// Bounded by `Tuning.glossTimeoutSeconds` in the service, so this never runs forever.

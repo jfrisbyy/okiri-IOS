@@ -101,8 +101,18 @@ struct SmartSearchKitButtonStyle: ButtonStyle {
 struct SmartSearchLookupFailure: View {
     let failure: TranslationFailure
     let retry: () -> Void
+    @Environment(AppStore.self) private var store: AppStore?
 
     var body: some View {
+        // A guest's lookup was never sent (no session): the sign-in call to action replaces "not available".
+        if failure == .notConfigured, store?.guestAccess().asksToSignIn == true {
+            GuestSignInCard(feature: .tapToLearn)
+        } else {
+            failureText
+        }
+    }
+
+    private var failureText: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             Text(failure.title)
                 .kitSans(15, weight: .semibold)

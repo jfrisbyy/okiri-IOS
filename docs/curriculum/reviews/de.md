@@ -15,6 +15,7 @@ evidence_sources_fetched: 18
 evidence_sources_unreachable: 1
 evidence_tags_upgraded: 20
 evidence_claims_corrected: 3
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **What this is.** The two independent AI reviews of the German files (STANDARD §2.6) and their
@@ -160,3 +161,15 @@ Existing tags that cite a source fetched today and were left unchanged because t
 supports them: Goethe A1 and B1 sizes, Regelwerk 2024 status and comma rule, CC BY-SA grant,
 FrequencyWords licence, DeReWo prohibition, wordfreq status and licence, spaCy MIT/3.7.0/TIGER/`svp`,
 the ten FrequencyWords ranks, and the WP-based phonology facts listed in row 2 above.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (24 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-de-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 1 | `de.md:615` | [V Kohler 1990, doi.org/10.1017/S0025100300004084, read 2026… | hold | Kohler 1990 PDF: /p t k/ aspirated when not preceded by a fricative within the same word |
+| 3 | `de.md:867` | [V, https://www.rechtschreibrat.com/DOX/rfdr_PM_2023-12-15_G… | hold | rechtschreibrat.com PDFs of 15 Dec 2023 (Sonderzeichen) and 3 Jul 2024 (Regelwerk binding from 1 Jul 2024) |
+| 7 | `phonology/de.md:22` | [V, secondary: WP]… | hold | meta-claim: KOH page numbers come from WP; consistent with the file |
+| 16 | `phonology/de.md:384` | [V Kohler 1990 JIPA 20(1):48–50, doi.org/10.1017/S0025100300… | hold | Kohler 1990 is JIPA 20(1) 48-50, 3 pages |
+| 20 | `frequency/de.md:46` | [V DeReWo page, ids-mannheim.de/digspra/pb-s1/projekte/metho… | hold | DeReWo page: Grundformliste 30.000 to 326.946; Wortformliste 100.000; kommerzielle Nutzung nicht erlaubt |

@@ -15,6 +15,7 @@ evidence_sources_fetched: 15
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 15
 evidence_claims_corrected: 3
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 # Chinese, Mandarin (zh): reviews and disagreement log
@@ -365,3 +366,15 @@ No claim was downgraded. Additions that are not corrections: `phonology/zh.md` n
 Note 1 finds "no retroflex sounds" in their Beijing speakers and class zh ch sh r as apical post-alveolar,
 so "retroflex" there is the pinyin and teaching label; and that their tone descriptions carry no Chao
 numbers (the contour numbers in the file are Wikipedia's).
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (27 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-zh-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 1 | `zh.md:164` | [V GF 0025-2021 scanned PDF, www.moe.gov.cn/jyb_xwfb/gzdt_gz… | hold | GF 0025-2021 PDF pages 7-8 (rendered): 语法 48, 81/129, 81/210, 76/286, 71/357, 67/424, 148/572 |
+| 5 | `zh.md:405` | [V Make Me a Hanzi README, https://github.com/skishore/makem… | hold | Make Me a Hanzi README: etymology field with pictophonetic phonetic/semantic/hint |
+| 7 | `zh.md:795` | [V GF 0025-2021 scanned PDF, www.moe.gov.cn/jyb_xwfb/gzdt_gz… | hold | GF table: 音节 1110 total |
+| 11 | `notes/zh.md:152` | [V Make Me a Hanzi README, https://github.com/skishore/makem… | hold | README: decomposition field |
+| 15 | `notes/zh.md:998` | [V Make Me a Hanzi README, https://github.com/skishore/makem… | hold | as [5] |

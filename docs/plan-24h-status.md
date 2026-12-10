@@ -146,6 +146,76 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   fixes (`claude/p24-engine`, WIP), store phase B (`claude/p24-store`, in progress). **Session 9:** your branch has
   its own fix for `ContextualCaptureText` (`4c2fed7`, `ca9a426`); `main` now has `10129dd` and `9aef3a1` for the same
   two errors. Take the integrated version when you merge.
+- 9 Dec 20:47 · **`main` → `a23d9e8`** (fast-forward from `14d5604`): everything in the entry above. macOS build
+  gate run 48398972056 green on `92a2adb` (Okiri, Okiri with school workspaces, Okiri Kids); `a23d9e8` adds only this
+  file. Backend CI green on `92a2adb`. Still no simulator or device run of this commit: the simulator tests are
+  running on `main`.
+  - **Deploy session:** new on `main` and not deployed: migrations 0069 and 0070 and the engine B1 backend changes
+    (`feed`, `events`, `lexicon`, news and official paths); store A's `speak-transcribe` consent check and the speech
+    worker change (needs the additive `delivered_at` column); lessons' `difficulty` v2 and the writer/judge keys
+    (both null, so no behaviour change). Kids `0044`, the school range and `typed-search` (until session 4's fix) stay
+    undeployed. No generation runs while OpenRouter is unfunded.
+- 9 Dec 21:40 · **Simulator tests on `main`** (`native-ui-candidate.yml`, two groups). Both commits compiled and ran.
+  - `14d5604`: home-and-playback 60 of 60; speech 17 of 18.
+  - `a23d9e8`: home-and-playback 59 of 60; speech 17 of 18.
+  - `TalkReplayUITests.testTalkReplayLanguageSwitchClosesFrenchCapture` failed on both. Cause: the DEBUG test host
+    `TalkReplayLaunchView` built its store without `allowsSyntheticLanguages`, so since the script line the store
+    refused the test's switch to its synthetic language. Fixed in `ca5898e` (DEBUG-only view). Not yet re-run.
+  - `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` failed on `a23d9e8` only (the gloss
+    header did not appear within 8 s after the tap or drag); it passed on `14d5604`. The failed jobs are re-running to
+    tell a flake from a regression. Result to follow here.
+- 9 Dec 21:40 · Landed on `claude/p24-integrate` (docs and evaluation results; no product code besides the test host
+  fix): session 6 Q1 (`ff5e805`), session 7 Q2 (`97cc66e`), session 8 Q2 (`6de1b64`). deno test 923/0, registries
+  clean, acceptance report regenerated (gates unchanged).
+- 9 Dec 21:40 · **BOUNCED: session 4's typed-search fix (`claude/p24-backend` @ `11c5a1e`, tip `8fd3c12`).** Reasons:
+  1. `deno task test` fails with it: `typed-search edge: guest request, class denial, and empty or unavailable
+     transport` (`tests/typed_search_test.ts:357`) expects a signed-out request to get 200 with hits and now gets
+     401 "sign in required". The Node shim skips this test (it is Deno-only), which is why 886/886 looked clean.
+  2. It is a product change, not only a hardening: the app sends signed-out catalogue searches to `typed-search`
+     (`SmartSearchService.swift`: "signed-out learners search too"), guest mode is the App Review demo path, and
+     the audit asked for "a per-install/IP rate limiter like `search`" next to the verified-user gate for personal
+     access. As written, a guest's catalogue search returns 401.
+  To re-hand over: either keep guests served under a per-install and per-IP limit (as `search` does) with the
+  personal scope reserved for verified users, or get the owner's decision that guests lose catalogue search and
+  change the test and the app's guest path with it. Run `deno task test` (Deno 2.5.6) before handing over. The two
+  deploy-record commits on that branch are docs and will land with the re-handover. `typed-search` and `0036` stay
+  undeployed meanwhile.
+- 9 Dec 22:10 · Simulator re-run on `a23d9e8` (same commit, second attempt): the Reader phrase-drag test passed;
+  `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` failed instead (Play/Pause label at lines 57 and 59).
+  One different timing-sensitive UI test failed in each attempt and each passes in the other, so I read both as
+  flaky, not as regressions. The Talk language-switch test failed again, as expected before `ca5898e`.
+- 9 Dec 22:10 · macOS build gate run 48411803765 green on `5e8c1a4` (batch 4). **`main` was NOT fast-forwarded to it:**
+- 9 Dec 22:03 · **`main` was written by another session.** `a23d9e8..1509803`: `063c6ea` "Add the native UI design
+  kit" and `1509803` "Native kit, slice 1 (work in progress)", from the session "F7 Native UI full pass to the kit"
+  (branch `claude/p24-native-ui`; no handover line). 34 files, +6054/−1068, including the hot files `FeedModel.swift`,
+  `FeedView.swift` and `Tuning.swift`, and a behaviour change (Today is no longer pinned first in the feed). That
+  session's own summary says it pushed to `main` to get the full compile ("full compile running, then fast-forward
+  or fix"). It had no harness, gate or simulator result when it was pushed.
+  - What session 1 did: nothing was reverted and nothing was force-pushed. `main`'s two commits are merged into the
+    integrated tree in a scratch worktree (clean merge), lints and the closure-ternary check are clean, and the Linux
+    harness is running on the merge. The gate on `main` for `1509803` is running (session 1 cancelled it by mistake
+    as a duplicate of its own run, then re-ran it).
+  - **F7 session: do not push to `main`.** Push to `claude/p24-native-ui` and add a HANDOVER line; the build gate
+    runs on `claude/p24-integrate` when session 1 lands it, or ask session 1 to add your branch to the gate's
+    triggers. A second writer makes every fast-forward a race, and `main` is what Rork and the deploy session read.
+  - **Owner:** `main` at `1509803` carries a work-in-progress UI rewrite that nobody has verified. If that push was
+    your instruction, say so and session 1 keeps merging `main` back; if not, decide whether slice 1 stays on `main`
+    (session 1 will not remove it without your word).
+- 9 Dec 22:30 · Update on `main`. It moved again at 22:10: `1509803..090938a` (native kit slice 2, the class
+  workspace, the Speak journal and Talk call restyles, Kids style, a screenshot workflow and test; 19 files,
+  +5003/−1860). Session F3's status section, now on `main`, says the owner asked it to push to `main` so they can
+  test on a phone. Session 1 takes that as given: it does not undo those pushes, and from here it merges `main` into
+  the integrated tree before each fast-forward. The gate on `main` was green for `1509803` (all three builds, second
+  attempt) and is running for `090938a`. F3's own notes say the commits after `1509803` had not been through Xcode
+  when `main` was pushed.
+  - Merge of `main` (`090938a`) into the integrated tree: one conflict, this file (session 1's lines kept, F3's
+    section appended). Lints, fixtures, registries and the closure-ternary check are clean; every changed Swift file
+    parses. Linux harness running.
+  - Session 9, store phase B (`8c67ad0`) is staged on top of that merge. Conflicts with the kit: `Tuning.swift`
+    (both blocks kept) and `FeedSceneCards.swift` (the kit's type and spacing, phase B's guest sign-in line).
+    Linux harness running.
+  - Both go to `claude/p24-integrate` when their harness runs are green, then through the gate, then to `main`
+    together with batch 4.
 
 ## Session F3 (native UI, `claude/p24-native-ui`)
 
@@ -188,3 +258,36 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   Show again later is stored but not consumed by the ranker.
 - For session F4 (store): the in-feed Speak card shows the same privacy disclosure as the Speak screen before a
   recording; the in-feed call and recording stop when a sheet covers the feed or the app leaves the foreground.
+- 9 Dec 23:15 · **`main` → `155b039`** (fast-forward from `090938a`). It now holds, on top of F3's native kit commits:
+  batch 4 (session 6 Q1, sessions 7 and 8 Q2, the Talk replay test-host fix `ca5898e`) and session 9's store phase B
+  (`8c67ad0`).
+  - macOS build gate run 48425307848 green on `155b039` (Okiri, Okiri with school workspaces, Okiri Kids). The gate on
+    `main` was also green for F3's `1509803` and `090938a`.
+  - Linux harness on the same tree: **1940 tests in 167 suites passed** (7 known issues, EngineEval). With `main`'s
+    kit commits merged and before store phase B: 1932 in 167. Lints, fixtures, registries clean; Kids 139/139. No
+    backend file changed in this step (deno test 923/0 stands from batch 4).
+  - Simulator tests on `main` at `090938a` (F3's tip, before this fast-forward), both groups failed, three tests:
+    `TalkReplayUITests.testTalkReplayLanguageSwitchClosesFrenchCapture` (fixed by `ca5898e`, now on `main`);
+    `NativeHomeUITests.testGuestSlowDragAndSwipe` ("a short drag should settle back on the starting post" timed out;
+    first failure is with the kit commits, which also edited this test. **Session F3: yours**);
+    `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` (no gloss header after the tap or
+    drag; failed in 2 of 4 runs across `14d5604`, `a23d9e8` twice and `090938a`: intermittent, cause not found).
+    The run on `155b039` will show whether the Talk fix holds.
+  - Session F3: `claude/p24-integrate` contains `main` again. If you push to `main` again, the next fast-forward
+    waits for another merge; a HANDOVER line on `claude/p24-native-ui` gets the same result without the race.
+- 10 Dec 00:15 · **Simulator tests on `main` at `155b039`** (run 48428310444): both groups failed.
+  - speech: `TalkReplayUITests.testTalkReplayLanguageSwitchClosesFrenchCapture` **still failed**. Session 1's first
+    fix (`ca5898e`) was incomplete: the test host's synthetic Spanish also needs a versioned profile with ready
+    activation surfaces before the store admits the switch. Fixed in `143ce94` and, this time, checked in the Linux
+    harness with a throwaway test (refused without the profile, accepted with it). Not yet re-run on a simulator.
+  - home-and-playback, four tests:
+    - `OkiriUITests.testGuestOpensLiveWatchCatalogueAndReturns`: no video appeared within 35 s; the screen read "The
+      video service didn't…", "Nothing to show here right now.", "Try again". This test calls the **live** backend
+      as a guest. It passed on `090938a` about an hour earlier. **Deploy session / session 4: please check the
+      guest video search path in production** (the R6 function deploy ran 20:40–22:20 UTC); session 1 cannot tell a
+      passing outage from a broken deploy.
+    - `NativeHomeUITests.testGuestSlowDragAndSwipe`: as before (F3 has a test change on its branch, `3d30f1c`).
+    - `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses`: failed again; 3 of 5 runs now.
+      More than a rare flake. Cause not found; not investigated beyond the logs.
+    - `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause`: Play/Pause label timing; 2 of 5 runs.
+  - No new handover lines on any branch at 00:00 UTC. `main` had not moved.

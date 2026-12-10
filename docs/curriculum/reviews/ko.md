@@ -17,6 +17,7 @@ evidence_sources_fetched: 11
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 4
 evidence_claims_corrected: 1
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 # Korean (ko): reviews and disagreement log
@@ -296,3 +297,15 @@ Not fetched: TOPIK level descriptions (no URL cited), stdict.korean.go.kr (reach
 | 1 | ko.md | Reference descriptions, ISC | "four stages from 2010 to 2017, six levels" | 2010-2011 model study, four research stages, 2016 revision, 2017 application study; six levels plus an open-ended 6+; no CEFR equivalence stated | NIKL newsletter 2018 (row 5) |
 
 No tag was downgraded. The mapping of ISC levels to A1-C2 in the map remains the author's judgement; the article gives no mapping.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (9 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-ko-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `ko.md:146` | [V NIKL 새국어생활 2018 no. 2 (Kim Jungseop), korean.go.kr/nkview… | hold | NIKL 새국어생활 PDF: 7-grade system operated as 6 grades; TOPIK 6 grades; CEFR described only as a 6-level scale, no per-grade equivalence |
+| 1 | `ko.md:152` | [V NIKL list page, korean.go.kr/front_eng/down/down_02V.do?e… | hold | NIKL list page: 공공누리 제1유형; kogl.or.kr type 1: 영리 목적 이용 가능, 2차적 저작물 가능, 출처 표시 |
+| 2 | `ko.md:694` | [V NIKL list page, korean.go.kr/front_eng/down/down_02V.do?e… | hold | NIKL list page: 1단계 982개, 2단계 2,111개 |
+| 3 | `ko.md:923` | [V NIKL list page, korean.go.kr, read 2026-12-09]… | hold | as [1] |
+| 6 | `phonology/ko.md:58` | [V Help:IPA/Korean, en.wikipedia.org/wiki/Help:IPA/Korean, r… | hold | Help:IPA/Korean raw: plain stops and affricate voiced between voiced sounds |

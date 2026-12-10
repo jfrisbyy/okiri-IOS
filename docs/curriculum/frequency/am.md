@@ -114,7 +114,7 @@ Following `vocabulary-frequency-plan.md` §1.2:
   BY-SA §3(b) (review B3).
 - **Leyu, BDU, African Storybook, Global Storybooks, StoryWeaver (CC BY 4.0):** attribution only;
   a credit in About → Credits if a derived column is ever used publicly.
-- **HornMorpho (GPL-3.0, version 5.3.6, listed on the repository page [V HornMorpho, github.com/hltdi/HornMorpho, read 2026-12-09]):** server only; GPL-3.0 has no network-use clause (section 0: "Mere interaction with a user through a computer network, with no transfer of a copy, is not conveying") [V GPL-3.0 text, gnu.org/licenses/gpl-3.0.en.html, read 2026-12-09]; its
+- **HornMorpho (GPL-3.0 [V HornMorpho `setup.py` header, raw.githubusercontent.com/hltdi/HornMorpho, read 2026-12-09]; version 5.3.6 as listed on the repository page [I; github.com page not reachable in Q2 2026-12-09, version unverified]):** server only; GPL-3.0 has no network-use clause (section 0: "Mere interaction with a user through a computer network, with no transfer of a copy, is not conveying") [V GPL-3.0 text, gnu.org/licenses/gpl-3.0.en.html, read 2026-12-09]; its
   output (a lemma per form) is data Okiri computes, not HornMorpho code [I]. For counsel.
 - **Pool captions:** Okiri's own counts; no third-party licence on counts [V-doc: brief §2.1].
 - **For counsel** (owner row O5): combining ODC-By and CC BY-SA data in one derived database;

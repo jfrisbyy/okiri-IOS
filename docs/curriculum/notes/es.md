@@ -836,7 +836,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Use:** The full contrast, frequently meaning-changing (*por ti* = because of / on behalf of you; *para ti* = for you as recipient). [I]
 - **Pitfalls:** en speakers use one "for". fr speakers map *pour*/*par* partly. pt-BR speakers transfer the split well (positive) [I]. hi speakers map postpositions inconsistently [I].
 - **Teach and prove:** Items: choose *por*/*para* with function labels, typed fill-blank including fixed expressions, translate. One productive use = a correct choice in a slot where only one fits.
-- **Sources:** Map row and contrast notes (en, hi), `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 (15.3.5, causality and purpose: por and para) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09].
+- **Sources:** Map row and contrast notes (en, hi), `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 (15.3.4 causales, por + infinitive; 15.3.5 finales, para) [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09; section numbers corrected in Q2 2026-12-09].
 
 ### `ser-estar-meaning-shift`
 - **Form:** Adjectives that change meaning: *listo* (clever / ready), *aburrido* (boring / bored), *malo* (bad / ill or off), *rico* (rich / tasty), *verde* (green / unripe), *vivo* (sharp / alive), *seguro* (safe / sure), *despierto* (alert / awake), *orgulloso* (arrogant / proud) [I]. *estar* for a perceived or noticed state (*estar* + *guapo*, *alto* for change). *ser* for where and when an event takes place. *estar muerto*; *estar casado* (also *ser casado*) [I].
@@ -857,7 +857,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Use:** Abstract statements; referring back to a proposition. [I]
 - **Pitfalls:** en speakers say *la cosa buena* or *el bueno* for "the good thing"; zh-Hans and hi speakers lack a neuter article [I]. fr speakers transfer *ce qui est* + adjective clumsily [I].
 - **Teach and prove:** Items: transform a phrase with *cosa* to *lo* + adjective, choose *lo*/*el*. One productive use = a correct *lo* + adjective or neuter pronoun *lo* in context.
-- **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A2 (7.1.2, neuter lo; 2.6, nominalisation with neuter lo) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; B1 placement *(judgement)*.
+- **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A2 (7.1.2, neuter lo) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; B1 (2.6 Metábasis del adjetivo, "sustantivación mediante el neutro lo") [V, PCIC Gramática B1–B2 inventory, cvc.cervantes.es, read 2026-12-09; was cited as A2 2.6, which does not exist: Q2 2026-12-09]; B1 placement *(judgement)*.
 
 ### `reported-speech-basic`
 - **Form:** *decir que* + clause; *preguntar si* (yes/no) or *preguntar* + question word (accent kept). With a past reporting verb: present to imperfect, preterite to pluperfect (or unchanged), *ir a* to *iba a*, future to conditional; deictic shifts (*hoy* to *ese día*, *aquí* to *allí*), person shifts. No shift when the content is still true [I]. Reported commands (*decir que* + subjunctive) are B2.

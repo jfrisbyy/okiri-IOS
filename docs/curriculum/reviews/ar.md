@@ -17,6 +17,7 @@ evidence_sources_fetched: 15
 evidence_sources_unreachable: 1
 evidence_tags_upgraded: 11
 evidence_claims_corrected: 2
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/ar.md`
@@ -267,3 +268,15 @@ SAP stress sentence, CC BY 4.0 clauses, ODC-By §4.2 and §4.3, MASC card, API r
 licence) was found in the page text. One caution recorded, not a downgrade: the MASC card page
 as rendered shows no gating prompt, but the raw README front matter does, which is what the
 frequency file cites.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (13 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-ar-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 1 | `ar.md:319` | [V Unicode Arabic chart U+0600–06FF, unicode.org/charts/PDF/… | hold | U0600.pdf (Unicode 18.0): 0660 ARABIC-INDIC DIGIT ZERO ... 0669 |
+| 3 | `notes/ar.md:395` | [V UAX 9 Unicode Bidirectional Algorithm v18.0.0 rev 52 (Ara… | hold | UAX 9 (18.0.0, Revision 52): AN Arabic Number = Arabic-Indic digits |
+| 7 | `phonology/ar.md:72` | [V]… | hold | Egyptian Arabic phonology raw vowel table has eː oː |
+| 9 | `phonology/ar.md:110` | [V Wikipedia Egyptian Arabic phonology, read 2026-12-09: lon… | hold | raw: long vowels '(always stressed)'; shortened in unstressed syllables |
+| 11 | `phonology/ar.md:274` | [V Unicode Arabic chart U+0600–06FF, unicode.org/charts/PDF/… | hold | as [1] |

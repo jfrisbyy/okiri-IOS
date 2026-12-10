@@ -17,6 +17,7 @@ evidence_sources_fetched: 13
 evidence_sources_unreachable: 0
 evidence_tags_upgraded: 15
 evidence_claims_corrected: 0
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **Status.** `docs/languages/STANDARD.md` §2.6. The two reviews and the resolution were run on
@@ -291,3 +292,15 @@ No claim was contradicted by a fetched source. No existing [V] tag was downgrade
 | # | file | concept or section | before | after | source |
 |---|---|---|---|---|---|
 | — | — | — | — | — | — |
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (17 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-so-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `so.md:103` | [V Wikipedia Somali language, en.wikipedia.org/wiki/Somali_l… | hold | Somali language raw: ħ ⟨x⟩, ʕ ⟨c⟩ in the pharyngeal column |
+| 1 | `so.md:621` | [V Wikipedia Somali language, en.wikipedia.org/wiki/Somali_l… | hold | raw: five vowel articulations with vowel length |
+| 7 | `so.md:862` | [V, secondary]… | hold | generic |
+| 8 | `notes/so.md:714` | [V Wikipedia Somali phonology, en.wikipedia.org/wiki/Somali_… | hold | Somali phonology raw: epenthetic glottal stop before word-initial vowels |
+| 9 | `notes/so.md:3168` | [V, read 2026-12-09; glottal onset before word-initial vowel… | hold | as [8] |

@@ -875,6 +875,7 @@ private struct FeedSceneThread: View {
 private struct FeedSceneStatusLine: View {
     let state: FeedSceneState?
     let onRetry: () -> Void
+    @Environment(AppStore.self) private var store
 
     var body: some View {
         switch state?.status {
@@ -887,7 +888,9 @@ private struct FeedSceneStatusLine: View {
             }
         case .failed(let failure)?:
             VStack(alignment: .leading, spacing: Space.sm) {
-                Text(failure.message)
+                // A guest's reply was never sent (no session): say what signing in opens, not "not available".
+                Text(failure == .noKey && store.guestAccess(on: .card).asksToSignIn
+                     ? GuestAccessCopy.hint(.kiri) : failure.message)
                     .kitSans(13, weight: .semibold)
                     .foregroundStyle(Theme.warningText)
                     .fixedSize(horizontal: false, vertical: true)

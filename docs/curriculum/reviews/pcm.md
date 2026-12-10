@@ -17,6 +17,7 @@ evidence_sources_fetched: 10
 evidence_sources_unreachable: 1
 evidence_tags_upgraded: 23
 evidence_claims_corrected: 0
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **Status.** `docs/languages/STANDARD.md` §2.6. The two reviews and the resolution were run on
@@ -294,3 +295,15 @@ Not re-fetched: CC BY-SA 4.0 legal code and `LICENSE.txt` (`licence_checked` alr
 No claim was contradicted by a fetched source.
 
 Note on source 5: the map's 9,240 sentences is a computed figure over the conllu files; the README's 9,242 is a different count and is left as a note for the next rebuild.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (26 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-pcm-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 2 | `notes/pcm.md:361` | [V Wikipedia Nigerian Pidgin, en.wikipedia.org, read 2026-12… | hold | Nigerian Pidgin raw: 23 consonants, seven vowels, two tones; SNO page: tone marking |
+| 4 | `notes/pcm.md:401` | [V SNO guide, ifra-nigeria.org, read 2026-12-09]… | hold | SNO page (ifra-nigeria.org): 28 letters = 23 single + 5 digraphs ch, gb, kp, sh, zh; high tones marked (´) |
+| 9 | `phonology/pcm.md:32` | [V SNO guide, ifra-nigeria.org, read 2026-12-09]… | hold | generic |
+| 21 | `frequency/pcm.md:45` | [V Common Voice stats API, commonvoice.mozilla.org/api/v1/st… | hold | Common Voice stats API: pcm 987 sentences, 13 validated hours, 60 speakers |
+| 22 | `frequency/pcm.md:46` | [V Nigerian Pidgin ASR 1.0 card metadata, huggingface.co/api… | hold | HF dataset API: license cc-by-4.0 |

@@ -88,3 +88,59 @@ struct AccountPromptSheet: View {
         if let onClose { onClose() } else { dismiss() }
     }
 }
+
+// MARK: - The sign-in call to action for guests (store phase B)
+
+/// What a guest sees where an AI or translation call cannot be sent (Talk, Speak, guides, word lookups): what
+/// signing in opens and a "Sign in" button that presents `AccountPromptSheet`. On a video surface it is one quiet
+/// line with no button, and nothing is presented (`FeatureGate.guestAccess`, the YouTube rule).
+struct GuestSignInCard: View {
+    let feature: PaidFeature
+    var surface: GateSurface = .screen
+    /// Absent in a view tree that was given no auth manager: the card then shows the line without a button.
+    @Environment(AuthManager.self) private var auth: AuthManager?
+    @State private var showSignIn = false
+
+    private var offersButton: Bool { surface != .video && auth != nil }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                Image(systemName: "person.crop.circle.badge.plus")
+                    .font(.subheadline.weight(.bold)).foregroundStyle(Theme.primary)
+                    .accessibilityHidden(true)
+                Text(GuestAccessCopy.title(feature)).font(.subheadline.weight(.bold)).foregroundStyle(Theme.text)
+            }
+            Text(offersButton ? GuestAccessCopy.message(feature) : GuestAccessCopy.hint(feature))
+                .font(.footnote).foregroundStyle(Theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if offersButton {
+                Button(GuestAccessCopy.button) {
+                    Haptics.tap()
+                    showSignIn = true
+                }
+                .buttonStyle(GlassCapsuleButtonStyle())
+                .accessibilityHint(GuestAccessCopy.buttonHint)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(Theme.primaryLight)
+        .clipShape(.rect(cornerRadius: Radius.card))
+        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.primary.opacity(0.25), lineWidth: 1))
+        .sheet(isPresented: $showSignIn) {
+            if let auth {
+                AccountPromptSheet(ask: .signIn)
+                    .environment(auth)
+                    .presentationDragIndicator(.visible)
+            }
+        }
+    }
+}
+
+extension AppStore {
+    /// The guest answer for a feature that needs a session, on this surface (`FeatureGate.guestAccess`).
+    func guestAccess(on surface: GateSurface = .screen) -> GuestAccess {
+        FeatureGate.guestAccess(isGuest: isGuest, surface: surface)
+    }
+}

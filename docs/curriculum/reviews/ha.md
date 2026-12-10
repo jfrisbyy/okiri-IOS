@@ -17,6 +17,7 @@ evidence_sources_fetched: 11
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 2
 evidence_claims_corrected: 1
+q2_check: 4 sampled, 0 errors, upgrades stand
 ```
 
 **What was reviewed.** `docs/curriculum/ha.md` (the map) and `docs/curriculum/notes/ha.md` (the
@@ -360,3 +361,14 @@ Sources 5-7: the file's licence tags were re-read and stand; `licence_checked` i
 | 2 | phonology/ha.md | Inventory, vibrant row | both r spelled ⟨r⟩ (under Wikipedia spelling tag) | marked [I]: Wikipedia text gives no spelling for r | https://en.wikipedia.org/wiki/Hausa_language |
 
 Upgrades: (1) `ha.md` "Hooked consonants" (implosive ɓ ɗ, ejective ƙ and ts, creaky 'y), now `[V Wikipedia]`; (2) `ha.md` "Hausa of BBC News Hausa" (standard dialects used by BBC, DW, RFI, VOA), now `[V Wikipedia]`. The rest of that sentence (Freedom Radio, Kannywood, published writing) stays `[I]`.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 4 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (4 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-ha-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `ha.md:92` | [V Wikipedia "Hausa language", https://en.wikipedia.org/wiki… | hold | Hausa language raw: BBC, Deutsche Welle, RFI and VOA use Dauranci and Kananci |
+| 1 | `ha.md:652` | [V Wikipedia "Hausa language", https://en.wikipedia.org/wiki… | hold | raw: implosive and ejective (glottalic) consonants |
+| 2 | `frequency/ha.md:77` | [V: README, https://github.com/masakhane-io/masakhane-pos, r… | hold | masakhane-pos README: POS dataset CC-BY-4.0-NC |
+| 3 | `frequency/ha.md:77` | [V, read 2026-12-09]… | hold | README: 'based on HuggingFace implementation (License: Apache 2.0)'; repo LICENSE file is MIT |

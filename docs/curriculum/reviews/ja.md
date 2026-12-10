@@ -16,6 +16,7 @@ evidence_sources_fetched: 9
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 4
 evidence_claims_corrected: 0
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 # Japanese (ja): reviews and disagreement log
@@ -345,3 +346,15 @@ corrections. Two additions of nuance, not tag changes: Okada 1991 says /p t ts k
 ever aspirated" (Wikipedia: "slightly aspirated"), recorded beside the existing tag; and devoicing
 does not occur in accented or lengthened syllables, final unaccented /su/ often reduces to [s].
 The JLPT hedge (log D8) stays open to the owner because jlpt.jp was in maintenance again.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (13 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-ja-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 1 | `ja.md:1035` | [V]… | hold | bunka.go.jp PDF: '字種 2136 字' |
+| 2 | `phonology/ja.md:4` | [V Okada 1991 JIPA Japanese, doi.org/10.1017/S00251003000044… | hold | Okada 1991 PDF reachable (JIPA 21(2)) |
+| 4 | `phonology/ja.md:59` | [V Okada 1991 JIPA Japanese, doi.org/10.1017/S00251003000044… | hold | Okada 1991 PDF: '/p, t, ts, k/ are weakly if ever aspirated' |
+| 7 | `phonology/ja.md:110` | [V Okada 1991 JIPA Japanese, doi.org/10.1017/S00251003000044… | hold | Okada 1991 PDF: two pitch levels; accented mora high, following moras low; unaccented word begins low and continues high from the second mora |
+| 12 | `phonology/ja.md:467` | [V, secondary]… | hold | page reachable |

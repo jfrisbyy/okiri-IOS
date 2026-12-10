@@ -20,6 +20,7 @@ evidence_sources_unreachable: 1
 evidence_tags_upgraded: 12
 evidence_claims_corrected: 6
 evidence_tags_downgraded: 1
+q2_check: 8 sampled, 1 errors, re-checked in full
 ```
 
 # Haitian Creole (ht, Kreyòl ayisyen): reviews and disagreement log
@@ -355,3 +356,25 @@ Evidence pass of 2026-12-09 (AI; fetched sources read, nothing upgraded without 
 - The APiCS page shows no values for the TMA, copula, plural, possession, reduplication or reflexive features; every `APiCS 49 [I]` source cell in the map and notes stays `[I]`.
 - Reference grammars (V15, L98, VD07, S&J10, DeGraff, FSI) were not reachable at one obvious URL; their `[I]` tags stand. The Leipzig licence stays unverified.
 - Wikipedia's 32-symbol list has the digraph *ui*; the AKA 2023 list has 24 letters and 32 graphemes with *u* in its place. Okiri keeps the 1979 list for production (judgement call 7); the difference is now recorded in `phonology/ht.md`.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 8 sampled, 1 errors, re-checked in full.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (72 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-ht-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 3 | `ht.md:112` | [V Wikipedia "Akademi Kreyòl Ayisyen", en.wikipedia.org/wiki… | hold | Akademi Kreyòl Ayisyen raw page; resolution PDF linked from akademikreyol.net |
+| 8 | `ht.md:550` | [V Wikipedia "Haitian Creole", en.wikipedia.org/wiki/Haitian… | error | Haitian Creole raw: ⟨oun⟩ '(rarely)', example oungan; 'mostly of African origin' is not on the page. Reworded; that clause retagged [I] (also in ht.md:208, notes/ht.md, phonology/ht.md) |
+| 13 | `notes/ht.md:109` | [V Wikipedia "Haitian Creole" (Grammar), en.wikipedia.org/wi… | hold | raw: verbs not inflected for tense or person; no gender |
+| 16 | `notes/ht.md:155` | [V Wikipedia "Haitian Creole" (Articles), en.wikipedia.org/w… | hold | raw Orthography and Articles sections |
+| 27 | `notes/ht.md:354` | [V Wikipedia "Haitian Creole" (Orthography), en.wikipedia.or… | hold | raw: 32 symbols; AKA 2023 PDF §1.7: 'ui', examples uit, kuit, pwodui, sue |
+| 53 | `phonology/ht.md:185` | [V Wikipedia "Haitian Creole", en.wikipedia.org/wiki/Haitian… | hold | raw inventory table |
+| 57 | `phonology/ht.md:195` | [V Wikipedia "Haitian Creole", en.wikipedia.org/wiki/Haitian… | hold | raw: kɣejɔl |
+| 64 | `phonology/ht.md:255` | [V Wikipedia "Haitian Creole", en.wikipedia.org/wiki/Haitian… | hold | raw Articles section |
+
+Full re-check of the remaining 58 upgrades (gate failed on the sample): 0 further error(s).
+
+Re-checked against the AKA Dezyèm Rezolisyon PDF (1979 law, 1980 circular, June 2017 and January/September 2023, §1.1 24 letters, §1.3, §1.7-1.8), the Haitian Creole raw wikitext (articles, plural yo, tense markers, orthography rules, Capois possessive, 32 symbols, /ɥi/ in uit), APiCS 49 (value 49-122-2, Fattier, CC BY 4.0), VOA copyright statement, CMU COPYING, FineWeb-2 card (ODC-By), UD Haitian Creole READMEs (CC BY-SA 4.0): all hold. The only unsupported clause is 'mostly of African origin' for oun, repeated in four places; ht.md:208 is a map cell without a tag and was softened too.
+
+Corrections applied (claims reworded to what the source states or the unsupported part retagged `[I]`):
+- ht.md, notes/ht.md, phonology/ht.md: 'oun ... mostly of African origin' -> 'rarely (example oungan)' [V]; 'mostly of African origin' [I]

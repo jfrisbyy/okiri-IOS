@@ -17,6 +17,7 @@ evidence_sources_unreachable: 2
 evidence_tags_upgraded: 16
 evidence_claims_corrected: 5
 resolved_by: session 8 resolver, 2026-12-09; migrated to docs/languages/STANDARD.md §2.6 by the session 8 migration agent, 2026-12-09
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **Both reviewers were AI.** No native speaker of Greek checked the author's work, the reviews or
@@ -268,3 +269,15 @@ Fetched sources: 14 rows fetched plus the Portal and HNC pages counted together 
 | 3 | phonology/el.md | Inventory, main allophones | /ɾ/ "sometimes an approximant between vowels" | tap word-initially, between vowels and before a consonant; short trill after a plosive or fricative; approximant in fast speech | Arvaniti 1999, rhotics |
 | 4 | el.md | Reference descriptions (CGL) and §7 | six levels, skills and use-of-language "[V via secondary sources: SFU, UCLA, Greek Ministry of Foreign Affairs pages]" | re-sourced to the CGL Guide (2013); the SFU page lists the levels only, the UCLA page was unreachable; the CEFR link is now [I] | CGL Guide, "Established certificates" and "The nature of test items" |
 | 5 | el.md | §7 Triantafyllidis entry | both works attributed to the "Triantafyllidis Institute" | dictionary credited to the Institute of Modern Greek Studies, Aristotle University of Thessaloniki (1998) | greek-language.gr dictionary page |
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (19 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-el-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 3 | `el.md:764` | [V, read 2026-12-09]… | hold | greek-language.gr reachable |
+| 6 | `phonology/el.md:24` | [V Arvaniti 1999 JIPA 29(2), https://doi.org/10.1017/S002510… | hold | Arvaniti 1999 PDF: /e/ between close-mid and open-mid, closer to the latter; /a/ central and somewhat raised |
+| 14 | `phonology/el.md:294` | [V, full text read 2026-12-09 from the Cambridge PDF: conson… | hold | PDF read: inventory, prenasalisation, palatals, stress; no intonation section |
+| 15 | `frequency/el.md:40` | [V Dimitropoulou et al. 2010, https://www.frontiersin.org/ar… | hold | Frontiers article: 27,761,198 tokens, 597,540 types |
+| 17 | `frequency/el.md:41` | [V HNC, https://hnc.ilsp.gr, read 2026-12-09]… | hold | hnc.ilsp.gr: 'σχεδόν 97.000.000 λέξεις' |

@@ -16,6 +16,7 @@ evidence_sources_fetched: 17
 evidence_sources_unreachable: 3
 evidence_tags_upgraded: 10
 evidence_claims_corrected: 5
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/hr.md` (the map)
@@ -353,3 +354,15 @@ No existing `[V]` tag was downgraded. No concept id, level or gate-block count w
 resolved: the Handbook itself (Landau et al. 1999) and the JIPA 1995 illustration were not read, so the
 phoneme tables stay `[V, secondary]`; the *Hrvatski B1* description and the Croaticum level contents
 stay unread, so level placements stay `[I]`; the CLASSLA model licence stays `[I]`.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (15 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-hr-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 1 | `notes/hr.md:384` | [V Hrvatski pravopis §2 Slova, pravopis.hr/slova/, read 2026… | hold | pravopis.hr/slova: 'Hrvatska latinica ima 27 jednoslova i 3 dvoslova (dž, lj, nj)' |
+| 5 | `phonology/hr.md:54` | [V, secondary: en.wikipedia.org/wiki/Serbo-Croatian_phonolog… | hold | Serbo-Croatian phonology raw cites Landau et al. 1999 pp. 66-68 for the tables |
+| 6 | `phonology/hr.md:77` | [V Hrvatski pravopis §2 Slova, pravopis.hr/slova/, read 2026… | hold | as [1] |
+| 10 | `phonology/hr.md:150` | [V Hrvatski pravopis §2 Slova, pravopis.hr/slova/, read 2026… | hold | as [1] |
+| 14 | `phonology/hr.md:265` | [V Wikipedia Serbo-Croatian phonology, en.wikipedia.org/wiki… | hold | raw: accent shift to proclitic 'is almost absent from Croatian Neo-Shtokavian idioms' |

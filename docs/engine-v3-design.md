@@ -24,6 +24,9 @@
 | Backend goldens met | 33 of 33 | 33 of 33 | 33 of 33 | real modules |
 | Lab feed goldens met (22 with a bar) | 12 | 11 | **14** | lab, launch world |
 | Cold start: first 20 cards (0 random, 1 best possible) | 0.32 | 0.31 | **0.41** | lab, launch world |
+| The same on the real engine, launch conditions (C = B + content prior only) | 0.29 | 0.28 | 0.29 | real engine: **the lab's gain does not reproduce** |
+| Cards finished, days 2+, real engine, launch conditions (C = B + content prior only) | 0.64 | 0.65 | **0.68** | real engine |
+| Exploration cards truly liked, × chance, real engine, launch conditions (same C) | 1.41 | 1.77 | **2.03** | real engine |
 | Fit of a week of feed (same scale) | 0.31 | 0.30 | **0.37** | lab |
 | Exploration cards truly liked, × chance | 1.28 | 0.95 | **1.60** | lab |
 | Error of `P(complete)` (Brier, lower is better) | 0.280 | 0.276 | **0.233** | lab |
@@ -35,7 +38,7 @@
 
 **Five findings that should shape the launch.**
 
-1. **Knowing the content beats knowing the viewer, at launch.** A perfect taste model (which cannot exist) adds less than a noisy quality estimate per item does (§4.8). Content-derived priors are the largest single gain (§4.4) and need no change on the phone.
+1. **Knowing the content beats knowing the viewer, at launch.** In the lab a perfect taste model (which cannot exist) adds less than a noisy quality estimate per item does (§4.8), and content-derived priors are the largest single gain (§4.4). **On the real engine the prior was tested as data and the result is smaller and different in shape** (§4.3): cards finished over the week rise by about 3 points on both A and B, exploration and taste lift rise, but the first 20 cards barely move (+0.02 to +0.03), because the first session is a fixed script over a hand-picked starter set. Having no users costs the real engine far more than the prior wins back: the first 20 cards fall from 0.45 with population statistics to 0.28 without.
 2. **Supply is the binding constraint.** At the live catalogue's size, close to half of a beginner's week is content they cannot follow, in every state (§4.5). Processing the 3,808 waiting videos is worth more than any upgrade here.
 3. **The level needs a check, and that is the owner's call.** On B the level never moves after placement; half of the "steady" learners in the harness sat one band off for a month. A belief over levels fed by a few cold questions a day fixes it in about five days without flapping (§4.6, decision D1).
 4. **Log decisions from day one.** Every learned method in the appendix depends on records that cannot be back-filled (§6).
@@ -43,7 +46,7 @@
 
 **What C costs.** The launch set is seven items, 41–53 agent hours, none of which collides with F2 or F7 beyond a handful of hook lines (§5). Four owner decisions are needed (§5, D1–D4).
 
-**What is and is not proven.** A and B are measured on the real engine. C is measured in a Python port of the engine, beside that port's own A and B, because this study may not change product code. One upgrade, the content prior, runs through the real engine as data (§4.3). §4.1 shows how close the port is and §4.9 lists what none of this shows.
+**What is and is not proven.** A and B are measured on the real engine. C is measured in a Python port of the engine, beside that port's own A and B, because this study may not change product code. One upgrade, the content prior, runs through the real engine as data (§4.3); there the lab proved right about the week and too optimistic about the first session. §4.1 shows how close the port is and §4.9 lists what none of this shows.
 
 ---
 
@@ -149,7 +152,7 @@ The brief listed many candidate upgrades. Each was prototyped as a switch in the
 
 > **With no users, the scarce thing is knowledge about the content, not a cleverer taste model.** In the lab, handing the engine every viewer's true taste (a perfect taste model, which no algorithm can reach) improved the fit of the feed less than a realistic, noisy estimate of each item's quality did (§4.8). A learner gives the engine about 150 signals a week. The catalogue can be understood before anyone watches it.
 
-So state C puts its effort in four places:
+The real engine agrees in direction and disagrees in size (§4.3): the prior lifts the week, not the first session. So state C puts its effort in four places:
 
 1. **Know the content before the first viewer** (content-derived priors, better tags, a similarity source).
 2. **Check the engine's own predictions against what happens**, per learner, on the phone (calibration, a level belief, one scored prediction of answer success).
@@ -291,6 +294,8 @@ One C upgrade could be measured on the real engine without touching it, because 
 | Domains per 12 cards | 5.5 / 5.7 | 6.3 / 6.6 | agree |
 | Words learned per 15 minutes | 5.7 / 5.9 | 3.5 / 3.9 | the real engine also teaches through packs and checks, which the lab leaves out |
 | Watch time in the comfort or stretch window | 0.84 / 0.84 | 0.79 / 0.80 | agree |
+| Effect of the content prior on the first 20 cards (launch conditions) | +0.03 / +0.02 | +0.12 (on B) | **the lab overstates it** |
+| Effect of the content prior on cards finished | +0.03 / +0.03 | +0.02 (on B) | agree |
 
 The lab is in the right range on most measures and wrong in level on a few. It is used here for **differences between columns**, never for a claim about an absolute value on a phone.
 
@@ -375,27 +380,35 @@ The FE-1 simulation's server double sorts trending, fresh and interest by each i
 <!--T2-->
 | Golden | Bar | A, population | B, population | A, launch | B, launch | A + content prior | B + content prior | What |
 |---|---|---|---|---|---|---|---|---|
-| F3-taste-lift | report (>= 2) | 1.9698 | 2.1195 | – | – | – | – | three seeds: mean lift of true top-3 nodes, days 3+, over catalogue share |
-| F3-taste-rising | report (>= 1) | 0.6667 | 0.6111 | – | – | – | – | three seeds: share of viewer-runs whose top-3 share rose from day 0 to days 3+ |
-| F3-dislike-ratio | report (<= 0.34) | 0.2789 | 0.2387 | – | – | – | – | three seeds: disliked-domain share days 2+ over its catalogue share |
-| F3-hidden-interest | report (>= 0.5) | 0.1111 | 0.2222 | – | – | – | – | three seeds: share of viewer-runs whose hidden interest is shown above its catalogue share |
-| F3-incomprehensible | report (<= 0.05) | 0.0152 | 0.0076 | – | – | – | – | three seeds: worst share of content truly incomprehensible |
-| V-cold-20 | >= 0.25 | 0.4445 | 0.4584 | – | – | – | – | first 20 cards: expected completion, share of the way from random to the oracle |
-| V-cold-skip | <= 0.35 | 0.1611 | 0.1944 | – | – | – | – | first 20 cards: fast skips |
-| V-react-8 | >= 2 | 2.9268 | 2.5772 | – | – | – | – | after a like or save: that domain in the next 8 cards, over its catalogue share |
-| V-explore-hit | >= 0.5 | 0.7531 | 0.7771 | – | – | – | – | exploration cards (days 1+) completed or truly liked |
-| V-explore-lift | >= 1.5 | **1.1970** | **1.3990** | – | – | – | – | exploration cards truly liked, over a random eligible card |
-| V-div-domains | >= 4 | 5.4991 | 5.6539 | – | – | – | – | distinct domains per 12 consecutive content cards, days 1+ |
-| V-div-creator | <= 0.1 | 0.0462 | 0.0993 | – | – | – | – | largest share of one creator in a viewer's week |
-| V-div-spacing | <= 0 | 0.0000 | 0.0000 | – | – | – | – | same creator inside 4 content cards |
-| V-gain-15 | report | 5.6585 | 5.8565 | – | – | – | – | true words learned per 15 minutes of feed time |
-| V-i+1-minutes | >= 0.75 | 0.8359 | 0.8398 | – | – | – | – | share of watch time on cards truly in the comfort or stretch window |
-| V-completion | report | 0.6994 | 0.7172 | – | – | – | – | content cards watched to the end, days 1+ |
+| F3-taste-lift | report (>= 2) | 1.9698 | 2.1195 | 2.2775 | 1.6799 | 2.5925 | 3.0154 | three seeds: mean lift of true top-3 nodes, days 3+, over catalogue share |
+| F3-taste-rising | report (>= 1) | 0.6667 | 0.6111 | 0.6667 | 0.6111 | 0.7222 | 0.6667 | three seeds: share of viewer-runs whose top-3 share rose from day 0 to days 3+ |
+| F3-dislike-ratio | report (<= 0.34) | 0.2789 | 0.2387 | 0.4250 | 0.2813 | 0.4948 | 0.2792 | three seeds: disliked-domain share days 2+ over its catalogue share |
+| F3-hidden-interest | report (>= 0.5) | 0.1111 | 0.2222 | 0.3333 | 0.2778 | 0.5000 | 0.3889 | three seeds: share of viewer-runs whose hidden interest is shown above its catalogue share |
+| F3-incomprehensible | report (<= 0.05) | 0.0152 | 0.0076 | 0.0152 | 0.0000 | 0.0147 | 0.0469 | three seeds: worst share of content truly incomprehensible |
+| V-cold-20 | >= 0.25 | 0.4445 | 0.4584 | 0.2868 | 0.2768 | 0.3169 | 0.2942 | first 20 cards: expected completion, share of the way from random to the oracle |
+| V-cold-skip | <= 0.35 | 0.1611 | 0.1944 | 0.2278 | 0.1917 | 0.1944 | 0.2194 | first 20 cards: fast skips |
+| V-react-8 | >= 2 | 2.9268 | 2.5772 | 2.6839 | 2.3400 | 3.0311 | 2.6672 | after a like or save: that domain in the next 8 cards, over its catalogue share |
+| V-explore-hit | >= 0.5 | 0.7531 | 0.7771 | 0.6298 | 0.6786 | 0.6730 | 0.6931 | exploration cards (days 1+) completed or truly liked |
+| V-explore-lift | >= 1.5 | **1.1970** | **1.3990** | 1.4096 | 1.7686 | 1.5005 | 2.0287 | exploration cards truly liked, over a random eligible card |
+| V-div-domains | >= 4 | 5.4991 | 5.6539 | 5.8988 | 5.8431 | 5.9335 | 5.8096 | distinct domains per 12 consecutive content cards, days 1+ |
+| V-div-creator | <= 0.1 | 0.0462 | 0.0993 | 0.0709 | 0.0543 | 0.0986 | 0.0780 | largest share of one creator in a viewer's week |
+| V-div-spacing | <= 0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | same creator inside 4 content cards |
+| V-gain-15 | report | 5.6585 | 5.8565 | 5.5497 | 5.6324 | 5.3914 | 5.6745 | true words learned per 15 minutes of feed time |
+| V-i+1-minutes | >= 0.75 | 0.8359 | 0.8398 | 0.8207 | 0.8301 | 0.8331 | 0.8248 | share of watch time on cards truly in the comfort or stretch window |
+| V-completion | report | 0.6994 | 0.7172 | 0.6362 | 0.6522 | 0.6710 | 0.6826 | content cards watched to the end, days 1+ |
 | V-explore-cards | report | 19.2222 | 18.8889 | – | – | – | – | exploration cards per viewer-week (days 1+) |
 <!--/T2-->
 
 <!--T2READ-->
-**Reading.** The "launch" and "+ content prior" columns come from a run that was still in progress when this section was first written; see the status line at the end of §4.3.
+**Reading.** Eighteen viewer-runs per column (six viewers, three seeds). Paired differences between "launch" and "+ content prior", with their standard errors, are in brackets.
+
+- **What having no users costs.** Take away the population statistics and the real engine's first 20 cards fall from 0.44 / 0.46 to 0.29 / 0.28, and cards finished from 0.70 / 0.72 to 0.64 / 0.65. The existing FE-1 gates were calibrated in the first condition; launch is the second.
+- **The content prior helps the week.** Cards finished rise by 3 points on both states (A +0.034 ± 0.019, B +0.031 ± 0.016). Exploration lift rises (A 1.41 → 1.50, B 1.77 → 2.03) and so does the three-seed taste lift (A 2.28 → 2.59, B 1.68 → 3.02; one standard error of that mean is about 0.5) and the hidden interest (A 0.33 → 0.50, B 0.28 → 0.39).
+- **It does not fix the first session.** First 20 cards: A +0.031 ± 0.013, B +0.017 ± 0.031. The lab predicted +0.10. The difference is the first session's design: on the real engine it is a scripted round of domains drawn largely from the starter set, so there is little for a prior to choose between. To move the first 20 cards, the starter set's order and the first-session script would have to read the prior too (`FirstSession.swift`); that is a hook for F2 and is added to backlog item 2.
+- **Words learned per 15 minutes are flat** (A 5.55 → 5.39, B 5.63 → 5.67), so the small drop the lab showed for C does not appear here.
+- **No harm to the safeguards**: no spacing breaks; the worst viewer's incomprehensible share stays under the 5% bar (B 0.000 → 0.047 is one viewer-run).
+- **A caveat on the "launch" columns.** In that mode the test double also picks the starter set with no quality knowledge. The real starter set is hand-picked, which is a kind of prior. True launch conditions for an A1 or A2 learner's first session sit between the "launch" and "+ content prior" columns.
+- **Exploration lift passes its bar without population statistics** (B 1.77) and fails with them (B 1.40). With an all-knowing trending source, exploration has less left to find. The golden is sensitive to the condition it is read in.
 <!--/T2READ-->
 
 ### 4.4 The lab: A, B and C in the launch world
@@ -436,11 +449,11 @@ A: 12 of 22 met, B: 11 of 22 met, C: 14 of 22 met
 
 **Reading.**
 - **Goldens met** (of the 22 with a bar): A 12, B 11, C 14.
-- **Cold start**: the first 20 cards go from 31% to 41% of the way from a random card to the best possible 20. All of that gain is the content prior (ablation below).
+- **Cold start**: the first 20 cards go from 31% to 41% of the way from a random card to the best possible 20. All of that gain is the content prior (ablation below). **The real engine does not show it** (§4.3: +0.02 on B), so treat this row as the lab's, not as a forecast.
 - **Fit of the whole week** (`V-match`): 0.30 → 0.37. Completion rises from 63% to 66%. The viewer's true taste for what is shown does not move (0.056 → 0.062): the week fits better because the items are better, not because taste is read better.
 - **Exploration** finds liked content at 1.60 times the chance rate and clears its bar, from 0.95 (B's least-seen rule is no better than chance in this world; A's 1.28 comes from picking the best card by value, which is not exploring).
 - **Calibration**: the Brier score of `P(complete)` falls from 0.276 to 0.233. It still misses the 0.22 bar.
-- **A cost to watch**: words learned per 15 minutes fall from 3.7 to 3.4. The lab's viewer learns a word by tapping it, at most three taps a card, so a viewer who finishes more cards spends more minutes per tap. It is on the edge of the noise, and the lab has no learning cards; the real-engine run in §4.3 is the check.
+- **A cost that did not materialise**: words learned per 15 minutes fall from 3.7 to 3.4 in the lab (its viewer learns a word by tapping it, at most three taps a card, so finishing more cards means more minutes per tap). On the real engine, which also teaches through learning cards, the figure is flat with the prior (§4.3).
 - **Not improved by C**: adaptation to a session mood (`V-adapt-*` fail in every state), the "not interested" leak (0.06 on B and C against a 0.05 bar), dislike suppression, the hidden interest.
 - **Variety holds**: about six domains in any 12 cards, no creator above 7% of a week, no spacing breaks.
 
@@ -637,7 +650,7 @@ Knowing the content is worth more than knowing the viewer, at this stage, in thi
 ### 4.9 What these numbers do not show
 
 - **No real learner has used any of this.** The viewers are a model ("the simulation encodes our assumptions", as the build plan puts it). The decision log of §6 is what replaces the model with evidence.
-- **C was not run in Swift.** Its numbers are the lab's, except the content prior (§4.3). Each backlog item names the Swift golden that will check it once built.
+- **C was not run in Swift.** Its numbers are the lab's, except the content prior (§4.3), and that one comparison showed the lab overstating a gain. The other lab gains (calibration, exploration, the level belief, the answer predictor) carry the same risk until each has its Swift golden. Each backlog item names the Swift golden that will check it once built.
 - **The lab leaves out learning cards.** Words learned per 15 minutes in the lab counts only words picked up by tapping; the real engine's figure (5.7 to 5.9) includes packs and checks.
 - **A week is short.** Nothing here measures retention, month-two taste drift or long-run learning.
 - **The launch world's parameters are guesses**: a quarter of tags wrong, a third of taste across topics, a 0.45 correlation for the quality proxy. §4.5 moves each one.
@@ -663,7 +676,7 @@ Ranked by measured gain per hour, with launch risk as the tie-breaker. Effort is
 | # | Item | Files | Hours | Depends on | Risks | Verified by | Owner (no collision with F2 or F7) |
 |---|---|---|---|---|---|---|---|
 | 1 | **Decision logging** (§6): `feed_decision`, filled value terms, propensity on every slot, serve log, feature snapshot, the three dropped sources | new `ios/Okiri/Services/FeedDecisionLog.swift`; catalogue entries in `Services/Telemetry.swift`; backend `functions/events` catalogue and `events_v2.json`, `functions/feed/index.ts` (serve log), migration `0071_feed_serve_log.sql`. Hook: `FeedModel.recordImpression` and the slot choice in `FeedComposer.nextChoice` | 12–16 | D2 for retention only | payload size; the sampled choice costs a little fit (§4.4); a privacy review of the new fields | contract test and replay test (§6.5); lab row `C-sampled_choice` | **Backend session** (server half); **a new engine-v3 session** (device half, new file); **F2** applies the two hooks |
-| 2 | **Content-derived priors** | backend only: `functions/enrich` (compute), `_shared/feed_v2_select.ts` and the candidate SQL (order by the prior through the existing smoothing), migration `0072_item_prior.sql` | 8–10 | D3, D4 | the proxy may correlate less with real appeal than assumed (§4.5 shows 0.2); popularity bias toward large channels (cap the term, keep it inside-channel) | Swift `EvalLaunchFeedTests` in its `prior` mode against `nopop`; lab `V-cold-20`, `V-match`; new backend goldens (monotone in inputs; real data outweighs the prior after 40 impressions) | **Backend session** |
+| 2 | **Content-derived priors** | backend only: `functions/enrich` (compute), `_shared/feed_v2_select.ts` and the candidate SQL (order by the prior through the existing smoothing), migration `0072_item_prior.sql` | 8–10 | D3, D4 | the proxy may correlate less with real appeal than assumed (§4.5 shows 0.2); popularity bias toward large channels (cap the term, keep it inside-channel); **measured on the real engine it lifts the week (+3 points finished) but not the first session**, unless the starter order and first-session script read it too (a hook in `FirstSession.swift`) | Swift `EvalLaunchFeedTests`, `-prior` against `-nopop`: `V-completion` up by ≥ 0.03 (measured: +0.03), and `V-cold-20` up by ≥ 0.05 once the first-session hook is in (measured without it: +0.02); new backend goldens (monotone in inputs; real data outweighs the prior after 40 impressions) | **Backend session**; **F2** for the first-session hook |
 | 3 | **Level belief (level check)** | new `ios/Okiri/Services/LevelBelief.swift` (pure, reuses the placement belief in `AssessmentService`); probe supply from authored A2 and B1 items. Hook: lesson composition (`ConceptSelector`, `LessonSession`) and `AppStore.recordReview` | 10–12 | **D1** | a learner meets items above their level (5 a day in week one, framed as a quick check); authored probes stop at B1 | `EvalLevelDriftTests`: `L-over-down-by14`, `L-under-A2-by7`, `L-under-B1-by21` turn from known issues to asserted; `levellab.py` | **New engine-v3 session** writes the file and tests; **F2** wires the hooks |
 | 4 | **Per-learner calibration** | new `ios/Okiri/Services/FeedCalibration.swift`; state rides `FeedTaste`'s persistence. Hook: one term in `FeedScorer.predict`, one call in `FeedModel.cardDidDisappear` | 5–6 | none | learns only from cards it chose to show (bounded to ±2.5 logit, step shrinks); must reset with "Reset what it learned" | lab `V-calibration`; a Swift golden on the Brier score of `P(complete)` (the harness already records predictions in `SimDifficultyPrediction`) | **New engine-v3 session**; **F2** applies the hooks |
 | 5 | **Exploration by posterior** | `FeedComposer.nextChoice` (explore pass) | 2–3 | lands after F2's A5 fix, in the same lines | F2 changed this code this week; keep one owner | Swift `V-explore-lift`, `F3-hidden-interest`; lab | **F2** |

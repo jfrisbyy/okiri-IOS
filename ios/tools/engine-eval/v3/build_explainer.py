@@ -36,7 +36,7 @@ def main():
         dict(id="B", name="with the accuracy fixes", big=f"{count(realB)[0]} of {count(realB)[1]}",
              small="accuracy tests passed on the real engine (the fixes now being finished)"),
         dict(id="C", name="with the launch upgrades", big=f"+{fit_gain}% feed fit",
-             small=f"over B in the lab; the first 20 cards are {cold_gain}% better; a wrong level corrects in about 5 days"),
+             small="over B in the lab. On the real engine, the one upgrade that can run there today raised cards finished from 65% to 68%. A wrong level corrects in about 5 days"),
     ]
     areas = [dict(name=n, what=w, a=count(realA, k), b=count(realB, k)) for k, n, w in [
         ("placement", "Placement", "where you start"), ("level", "Level", "does it stay right"),
@@ -46,7 +46,7 @@ def main():
         return [dict(k="A", v=round(A[key], 4)), dict(k="B", v=round(B[key], 4)), dict(k="C", v=round(C[key], 4))]
 
     panels = [
-        dict(title="The first 20 cards for a brand-new learner", sub="0 = picked at random, 1 = the best 20 possible. Launch conditions: no viewers yet.",
+        dict(title="The first 20 cards for a brand-new learner, in the lab", sub="0 = picked at random, 1 = the best 20 possible. Launch conditions: no viewers yet.",
              values=trio("V-cold-20"), max=0.6, target=0.25, targetLabel="bar 0.25", digits=2, better="higher",
              src="Lab, 48 simulated viewer-weeks per version"),
         dict(title="How well a week of feed fits the learner", sub="Same scale: 0 = random, 1 = the best possible.",
@@ -67,14 +67,20 @@ def main():
              src="Knowledge-tracing lab, 300 learners x 300 answers"),
     ]
     if L2B and "V-cold-20-nopop" in L2B and "V-cold-20-prior" in L2B:
-        vals = []
-        if L2A and "V-cold-20-nopop" in L2A:
-            vals.append(dict(k="A", v=float(L2A["V-cold-20-nopop"]["value"])))
-        vals.append(dict(k="B", v=float(L2B["V-cold-20-nopop"]["value"])))
-        vals.append(dict(k="C", v=float(L2B["V-cold-20-prior"]["value"])))
-        panels.insert(1, dict(title="The same first-20-cards test on the real engine", sub="Here C is B plus one upgrade, the starting quality estimates: the only one that can run on the real engine today.",
-                              values=vals, max=0.6, target=0.25, targetLabel="bar 0.25", digits=2, better="higher",
-                              src="Real engine, 18 simulated viewer-weeks per version"))
+        def real(key):
+            vals = []
+            if L2A and key + "-nopop" in L2A:
+                vals.append(dict(k="A", v=float(L2A[key + "-nopop"]["value"])))
+            vals.append(dict(k="B", v=float(L2B[key + "-nopop"]["value"])))
+            vals.append(dict(k="C", v=float(L2B[key + "-prior"]["value"])))
+            return vals
+        note = "Here C is B plus one upgrade, the starting quality estimates: the only one that can run on the real engine today."
+        panels.insert(1, dict(title="The same first-20-cards test on the real engine", sub=note + " The lab's gain does not appear.",
+                              values=real("V-cold-20"), max=0.6, target=0.25, targetLabel="bar 0.25", digits=2, better="higher",
+                              src="Real engine, launch conditions, 18 simulated viewer-weeks per version"))
+        panels.insert(2, dict(title="Cards finished over the week, real engine", sub="Share of cards watched to the end, days 2 to 6. Same C as the panel before: starting estimates only.",
+                              values=real("V-completion"), max=1.0, target=None, digits=2, better="higher",
+                              src="Real engine, launch conditions. With viewers' statistics available: A 0.70, B 0.72"))
 
     def f(x, d=2):
         return f"{x:.{d}f}"
@@ -93,7 +99,7 @@ def main():
             supply.append(dict(items=n, b=round(d["B"]["F-incomprehensible"], 3), c=round(d["C"]["F-incomprehensible"], 3)))
     backlog = [
         dict(name="Write down every decision", notice="Nothing at first. It is what every later, learned improvement is trained on, and it cannot be back-filled.", hours="12–16", need=""),
-        dict(name="Starting quality estimate for every item", notice="Better first sessions: fewer duds before the feed knows you.", hours="8–10", need="your call on YouTube counts"),
+        dict(name="Starting quality estimate for every item", notice="More cards worth finishing from day two (65% to 68% on the real engine). To improve the very first session too, the opening script must use the estimates as well.", hours="8–10", need="your call on YouTube counts"),
         dict(name="Level check", notice="A few quick questions a day in week one. A wrong level corrects itself in about five days.", hours="10–12", need="your approval"),
         dict(name="Self-checking predictions", notice="The feed settles to your habits sooner, whether you finish everything or skip a lot.", hours="5–6", need=""),
         dict(name="Smarter “something new”", notice="The new things you are shown are more often things you like.", hours="2–3", need=""),

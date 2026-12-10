@@ -147,7 +147,7 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   its own fix for `ContextualCaptureText` (`4c2fed7`, `ca9a426`); `main` now has `10129dd` and `9aef3a1` for the same
   two errors. Take the integrated version when you merge.
 
-## Engine v3 design study (`claude/p24-engine-v3-study`), 9 Dec ~23:20 UTC
+## Engine v3 design study (`claude/p24-engine-v3-study`), 9 Dec ~23:20 UTC, updated 10 Dec 00:15 UTC
 
 - **What it is.** A study, no product code: the smartest engine Okiri can launch with and how much smarter it is than
   today. Three states: A = `main` (`a23d9e8`), B = `claude/p24-engine` (`ea30013`), C = B + launch upgrades.
@@ -175,12 +175,20 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
     here).
 - **Owner decisions the backlog needs** (document §5): D1 allow a level check; D2 retention of de-identified training
   rows; D3 YouTube statistics in an item's prior; D4 fund the LLM tagger and judge.
+- **Real engine at launch conditions (10 Dec 00:10 UTC, 18 viewer-runs per column).** With no population
+  statistics the first 20 cards fall from 0.44 / 0.46 (A / B) to 0.29 / 0.28 and cards finished from 0.70 / 0.72 to
+  0.64 / 0.65: the FE-1 gates were calibrated with a server that knows item quality. With a content-derived prior
+  on the wire (the study's main launch upgrade, run as data through the unchanged engine): cards finished +0.03 on
+  both, exploration lift 1.77 → 2.03 on B; the first 20 cards do not move (+0.02 on B), because the first session
+  is scripted over the starter set. The lab had predicted +0.10 there; the document says so (§4.3).
 - **Not verified.** State C is measured in a Python port of the engine, not in Swift (the study may not change
-  product code). Nothing ran on a simulator or a phone. The new Swift suite adds about eight minutes to an eval run;
-  it has been compiled and run on both `a23d9e8` and `ea30013` in its first form (two tests); the third test (the
-  no-population and content-prior modes) was still running when this line was written.
+  product code), apart from the content prior above. Nothing ran on a simulator or a phone. `EvalLaunchFeedTests`
+  has three tests: the first two ran green on `a23d9e8` and `ea30013` together (about eight minutes); the third
+  ran green on both by itself (`--filter launchWithoutPopulationStatistics`, about seven minutes after the
+  build). The three have not been run together in one process since the lock fix in `SimCandidateSource`
+  (`e6199cc`), and the full harness has not been run with these test files.
 - HANDOVER `claude/p24-engine-v3-study` @ (see the branch head): docs and evaluation tooling only; nothing for `main`
-  to build. Checks run: `EvalLaunchFeedTests` green on A and B (first form); `Eval[A-Za-z]+Tests` and
-  `backend_eval.ts` re-run on A and B; Python lab scripts run clean. Safe to merge as docs + test tooling once
+  to build. Checks run: `EvalLaunchFeedTests` green on A and B (see "Not verified" for what ran together);
+  `Eval[A-Za-z]+Tests` and `backend_eval.ts` re-run on A and B; Python lab scripts run clean. Safe to merge as docs + test tooling once
   session 1 has run the full harness on the integrated tree (the test double's default mode is unchanged, but that
   is asserted only by the launch suite reproducing its earlier values, not by the full suite).

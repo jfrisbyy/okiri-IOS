@@ -104,7 +104,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <div class="eyebrow">Okiri · engine study · 9–10 December 2026</div>
     <h1>The smartest engine Okiri can launch with</h1>
     <p class="lede">Okiri launches with no users and no history. This page explains, without the maths, how Okiri chooses what a learner sees today, what changes for launch, and what the tests say about each step.</p>
-    <p>The short answer: Okiri already has a real recommendation engine. The biggest gains for day one do not come from a cleverer taste algorithm. They come from <strong>knowing the content before anyone watches it</strong>, from <strong>the engine checking its own guesses</strong>, and from <strong>having enough content</strong>.</p>
+    <p>The short answer: Okiri already has a real recommendation engine. The gains available for day one do not come from a cleverer taste algorithm. They come from <strong>knowing the content before anyone watches it</strong>, from <strong>the engine checking its own guesses</strong>, and above all from <strong>having enough content</strong>.</p>
   </header>
 
   <section>
@@ -179,6 +179,8 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <h3>What the launch upgrades change</h3>
     <div class="panels" id="panels"></div>
 
+    <div class="note"><strong>One correction from the real engine.</strong> The lab said starting quality estimates would make a new learner's first 20 cards much better. Run through the real engine, they did not: the first session is a fixed opening script over a hand-picked starter set, so the estimates have little to choose between. Over the rest of the week they did what the lab said: more cards finished, and better "something new" cards. The other upgrades could only be measured in the lab so far, and carry the same caution.</div>
+
     <h3>What they do not change</h3>
     <div class="tablewrap"><table id="same"></table></div>
   </section>
@@ -245,7 +247,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <details>
     <summary>How the numbers were measured, and their limits</summary>
     <div class="stack" style="padding-top:0.8rem">
-      <p>Real engine: the engine's own code, compiled and run on Linux against simulated learners whose truth is known. Versions A and B were both run this way (50 accuracy tests, 17 launch tests over three runs each).</p>
+      <p>Real engine: the engine's own code, compiled and run on Linux against simulated learners whose truth is known. Versions A and B were both run this way (50 accuracy tests, 17 launch tests over three runs each, with and without viewers' statistics). One launch upgrade, the starting estimates, was also run this way because it is data, not code.</p>
       <p>Lab: a Python copy of the feed's decision logic with each launch upgrade as a switch. Six viewers, eight runs each, one simulated week. Its absolute values differ from the real engine's; the comparison between columns is what counts.</p>
       <p>The simulated learners are assumptions. They will be re-fitted once real learners exist, which is one reason decision logging is first on the list.</p>
       <p>One viewer's week is noisy. Differences smaller than the gaps drawn here were treated as no difference.</p>

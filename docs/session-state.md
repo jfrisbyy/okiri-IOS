@@ -157,3 +157,8 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
 - **E2 device:** running (item 4 calibration WIP).
 - **Started F1c integrator** to land E1 now and E2 as it hands over.
 - **Deploy steward next:** HQ (0081 plus functions) and E1 (0071, 0072, enrich, feed, events) are undeployed.
+
+## 02:30 UTC, 11 Dec: owner's on-device bug report → F13 started
+- **Bugs:** frozen video with audio playing; the store-mode layout showing; low card variety; the feed scrolling back up.
+- **Found:** live `store_mode` = false, but the app forces store mode on App Store builds (`Tuning.storeModeForcedOnAppStore = true`). F13 sets it false and removes every other path to the store layout.
+- **F13** (5.2 high, claude/p24-feed-bugs): bugs 1 and 2 first; F1c lands them.

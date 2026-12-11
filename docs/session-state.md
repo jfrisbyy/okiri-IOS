@@ -4,6 +4,25 @@ Read [the launch handoff](launch-handoff.md) for product decisions, [the 24-hour
 [its status board](plan-24h-status.md) for the push of 9–10 December, [the roadmap](roadmap-full.md) for what
 comes after it, and [the deploy record](deploy-2026-12-08.md) for production.
 
+## Update on 11 December, 10:40 UTC (session F1d, the integrator after F1c)
+
+The four bugs the owner found on a phone as a guest are on `main`, from `claude/p24-feed-bugs` (session F13b).
+Details and run links are in the "Session F1d" section of [the status board](plan-24h-status.md).
+
+1. **Bug 2** (@ `f59be96`): the store layout only when the server's store mode is on; an App Store build no longer
+   forces it.
+2. **Bugs 1 and 4** (@ `ef3063d`): the post that plays is the post on screen (frozen video with audio), and the
+   feed stays where a flick leaves it (scrolling back up).
+3. **Bug 3** (@ `ef3063d`): a guest is shown scene and Say-it cards; their actions ask to sign in.
+
+Checks that stand for this `main` (code tree `b1e2de6`): macOS build gate green (all three builds), Linux harness
+2093 tests in 182 suites passed with 1 known issue (the feed-surfacing goldens), the five lints, fixtures,
+registries. Simulator: speech green, home-and-playback green (12 UI tests of 12, the six guest home tests among
+them); native-kit screenshots green as a guest. No backend file changed, so the backend checks are as F1c left
+them. **Nothing has run on a phone**: bug 1 itself and bug 3's four sign-in-on-tap flows need the owner's phone.
+
+**Production is unchanged: nothing was deployed.** The deploy steward's list below (F1c) stands.
+
 ## Update on 11 December, later (session F1c, the integrator after F1b)
 
 Engine v3 is on `main`, landed in this order. Details, run links and the deploy steward's list are in the "Session

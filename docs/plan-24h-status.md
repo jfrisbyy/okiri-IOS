@@ -931,3 +931,69 @@ found on a phone, as a guest) as they appear. WIP checkpoints are not landed.
     Two in a row on one commit is what an even-odds test does one time in four, so this does not show the test
     got worse, and it does not show it did not. It still has no owner.
   - No new HANDOVER line from F13b (tip `3b669db`, 08:01: a WIP checkpoint and its notes on bugs 1 and 4).
+- 11 Dec 10:40 · **Landed, `main` → `b1e2de6` (fast-forward from `e586045`) at 10:00: bugs 1 and 4 (the post that
+  plays is the post on screen; the feed stays where a flick leaves it) and bug 3 (a guest is shown scene and
+  Say-it cards)** (`claude/p24-feed-bugs` @ `ef3063d`, HANDOVER `1d3ccbc`). With bug 2 at 07:15, all four of the
+  owner's bugs are on `main`.
+  - Merge `b1e2de6`: one conflict, this board (the integrator's copy kept; F13b's sections, with its measurements
+    and "What the simulator cannot show", stay on its branch). 24 files outside the board, all under `ios/` except
+    `docs/launch-kit/okiri-18-submission.md` (the line that stated the old guest rule). The trees under `ios/` and
+    `backend/` are identical to `ef3063d` and to `ee90f5d`, the commit F13b's checks ran on. No file under
+    `backend/` or `expo/`.
+  - **Checks on the merge, before `main` moved:**
+    - macOS build gate [run 48753238312](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48753238312) green on
+      `b1e2de6`, all three builds.
+    - Linux harness, full: **2093 tests in 182 suites passed, 1 known issue** (ENG-FEED), no warning; F13b's count
+      on `ee90f5d`. New since the bug 2 landing: `FeedPagerTests`, `GuestFeedVarietyTests`, and additions to
+      `PoolFeedTests`, `FeatureGateTests` and `LearningSlotPlannerTests`. (A first attempt ended at once because
+      this container's Docker daemon had stopped; it ran nothing.)
+    - Lints clean: import, foundation, language, privacy manifest, Kids safety. Feed fixtures in step, registries
+      clean. No backend file changed, so `deno` did not run.
+  - **On `main` at `b1e2de6`, all green:**
+    - macOS build gate [run 48759381449](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48759381449), all
+      three builds.
+    - Simulator tests [run 48759381390](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48759381390): speech
+      group green; **home-and-playback green, 54 unit tests and 12 UI tests of 12.** The six `NativeHomeUITests`
+      run as a guest: `testGuestHomeMenusAndLearning`, `testGuestSlowDragAndSwipe`,
+      `testGuestQuickFlicksKeepTheirPostAndItsPicture`, `testGuestTinyFlickLeavesTheFeedLive`,
+      `testGuestFeedReopensOnThePostItWasLeftOn`, `testEvidenceOfNativePagingUnderQuickFlicks`. The clip player's
+      Play/Pause test passed this time (10 failures in 20 recorded runs), and so did the Reader phrase drag.
+    - Native-kit screenshots [run 48759378774](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48759378774)
+      (dispatched on `main`, a guest on the bundled fixtures): green, the six `NativeHomeUITests` among its tests,
+      PNGs in the run's artifact. F1d did not compare the PNGs with the kit's boards.
+  - **Not verified by anyone, from F13b's handover:**
+    - **Nothing has run on a phone.** The simulator does not play YouTube, so bug 1 itself ("audio with a frozen
+      picture") is shown fixed only as far as "the post that plays is the post on screen and its player sits in
+      its card". It needs the owner's phone.
+    - **Bug 3's four sign-in-on-tap flows have been compiled and never run.** As a guest: "Pick up" on a Talk
+      post, "Try a reply" on a Text scene, "Start speaking" on a Speak prompt, and the mic in Say it; each should
+      show the sign-in card and start nothing.
+  - **Changes beyond the four bugs that a learner or the owner should know of:**
+    - `LearningSlotPlanner.pick` (`Tuning.feedLVPromptsAloneAreNotFresh`) changes the learning slot for signed-in
+      learners too: bundled speaking prompts alone no longer count as "something else left".
+    - A comprehension check about the post that left is now placed after the post in view, not in its place.
+    - A brand-new guest who has answered nothing sees the same first 30 cards as before; news stays held back by
+      the scorer (0 at A1, 1 at A2 in the first 30). F13b left both for the engine session and the owner.
+  - **For the deploy steward:** nothing new; neither landing changes a backend file. F1c's list stands, `events`
+    before any build of this `main` reaches a device first of all. F13b's read-only findings on production, which
+    no code here changes: timed captions exist for 79 of 3,875 videos; `official_items`, `video_ai_subtitles` and
+    `lesson_library` have 0 rows.
+- 11 Dec 10:40 · **Final state. Session F1d stops here: F13b has handed over all four bugs and all four are on
+  `main`.**
+  - **`main` = `claude/p24-integrate`.** Its code is the tree of `b1e2de6`; the commit after it is this board and
+    `docs/session-state.md`.
+  - **Landed, in order:** bug 2 (`claude/p24-feed-bugs` @ `f59be96`, merge `ab75b3a`, one conflict in
+    `Tuning.swift`); bugs 1, 4 and 3 (@ `ef3063d`, merge `b1e2de6`). No integrator fix was needed; nothing was
+    bounced.
+  - **Checks that stand for this `main`:** macOS build gate green (run 48759381449). Linux harness 2093 tests in
+    182 suites, 1 known issue. The five lints, fixtures, registries. Simulator: speech green, home-and-playback
+    green (run 48759381390). Native-kit screenshots green as a guest (run 48759378774). Backend checks as F1c left
+    them (no backend file has changed since). **Nothing has run on a phone.**
+  - **Nothing was deployed.**
+  - **For the owner:**
+    1. Test this `main` on the phone as a guest: the four bugs, and the four sign-in-on-tap flows above.
+    2. An App Store build no longer forces the store layout (07:55 entry): store mode for YouTube at release now
+       rests on switching the server's store mode on.
+    3. Unchanged from F1c: the taste-lift golden under its bar, the level check's four choices, K1, 0080. The
+       clip-player test still has no owner; the Reader phrase drag passed in the last three runs.
+  - **Not landed:** F13b's later commits, if any, after `ef3063d` (its tip `67e37f1` adds board lines only).

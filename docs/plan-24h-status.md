@@ -793,3 +793,21 @@ Migration numbers: 0071 and 0072 were free on `main` and on every `claude/p24-*`
   43/43, fixtures and registries in step. The pg-checks listed under items 1 and 2 were not re-run for this
   handover (no SQL changed). The tagger's accuracy is not measured (no model key in this container). No Swift run.
   Nothing deployed. **All three items of this session's brief are now handed over.**
+- 11 Dec 01:15 · **Merged the current `main` (`91beaef4`: HQ v1.1 with 0081, Kids v1 part 3 with 0045) into this
+  branch.** One conflict, this file (main's entries first, this section last). `config.ts` merged cleanly and
+  `ENGINE_V3_CONFIG` is still its last block. 0071 and 0072 are still free on `main`.
+  - **Checks on the merged tree.** `deno task test` 1030 passed, 0 failed. `deno task check` clean. Node shim 1029
+    passed, 0 failed; smoke passed. Backend goldens 43 of 43. Registries clean, fixtures in step, web 14/14.
+    pg-checks on local Postgres 16: full chain 0002→0081 (nothing uncovered), feed log, item prior, account
+    deletion, privacy retention, and the feed v2, follows and first-open checks with 0072 on top.
+  - **One check fails here and is not this branch's:** `run_hq_check.sh` stops at "jobs: long strings cut: got 162,
+    want 160". It fails the same way on `main` at `91beaef4` in this container (Postgres 16 through a stand-in for
+    Docker, not the Postgres 17 image the script names), so it may be the version difference. For the HQ session or
+    the integrator to confirm on Postgres 17.
+- HANDOVER claude/p24-engine-v3-backend @ ef6d0e5c: engine v3 backend, all three items (item 2 content-derived priors
+  with migration 0072; item 1 server half, decision logging with migration 0071; item 8 golden set, measurement and
+  topic tagger), merged with `main` @ `91beaef4`, checks run: deno test 1030/0, `deno task check` clean, Node shim
+  1029/0 and smoke, backend goldens 43/43, fixtures and registries in step, web 14/14, pg-checks on local Postgres 16
+  as listed above. Not run: Swift (the iOS fixture copy of `events_v2.json` changed: run the Linux harness before
+  `main` moves), Postgres 17, and the tagger against a real model. Nothing deployed. This line replaces the three
+  earlier HANDOVER lines of this section.

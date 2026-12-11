@@ -766,6 +766,114 @@ v3 device branch (`claude/p24-engine-v3-device`, session E2) as it appears. WIP 
 - 11 Dec 03:15 · **E2 (`claude/p24-engine-v3-device`):** no HANDOVER line after items 3 and 4. Its tip is
   `cb9f9a7`, a WIP checkpoint of 02:30 (decision log device half, exploration by posterior, the slot's draw, items
   6 and 7). Not landed. F1c keeps checking about every 45 minutes.
+- 11 Dec 04:40 · **Landed on `claude/p24-integrate`, checked; `main` moves with this entry: engine v3 device, items
+  1 (decision log, device half), 5 (exploration by posterior), 6 (three-seed feed goldens) and 7 (the three dead
+  signals)** (`claude/p24-engine-v3-device` @ `cb9f9a7`, session E2, its second HANDOVER line). With items 3 and 4
+  this is every item of E2's brief.
+  - Merge `dc698aa`: one conflict, this board (the integrator's copy kept; E2's lines stay on its branch).
+    `Tuning.swift` merged by itself; the engine v3 block is its last. The fixture copies of `events_v2.json` on the
+    device branch are byte-identical to the ones the backend landing put on `main`. No backend file, nothing under
+    `expo/`. Three view files change (`FeedSheets`, `FeedCaptionViews`, `FeedCards`): a "How was the level?" row
+    (Too hard / Too easy) in a post's details sheet, and a replay signal on a caption-line tap.
+  - **Checks on the landed tree (`dc698aa`):**
+    - macOS build gate [run 48709138991](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48709138991) green
+      (Okiri, Okiri with school workspaces, Okiri Kids). This is the first Xcode compile of the three view edits and
+      of the hot files this batch changes; E2 had only parsed the views.
+    - Linux harness: **2063 tests in 178 suites passed, 1 known issue**, no warning (2053 in 176 with 2 before).
+      EngineEval: mastery, placement, spaced review, level drift and **the engine v3 launch goldens** clean (the
+      exploration lift reads 1.83 against a bar of 1.5; E2 keeps that test marked intermittent because the margin
+      is inside the noise). The one known issue left is ENG-FEED, the feed-surfacing goldens (see the next point).
+      New suites: `FeedDecisionLogTests`, `FeedSignalWiringTests`. Every changed product file outside `Views/` is
+      compiled by the harness; the three view files parse (`swiftc -parse`).
+    - `deno task check` clean, `deno task test` 1030/0, Node shim 1029/0, smoke OK, 37 pg-check runners pass
+      (re-run; no backend file changed). Lints clean: import, foundation, language, privacy manifest, Kids safety.
+      Fixtures in step, registries clean.
+    - Not run: the Kids harness (it compiles none of the changed files; the gate's Kids build is green). Nothing
+      ran on a simulator or a phone before the fast-forward; the simulator result follows below. The harness run
+      was repeated from the start after this container restarted during the landing; the numbers are from the
+      complete second run.
+  - **A golden got worse, and it is not resolved: taste lift.** In this run the feed-surfacing suite misses four
+    goldens under its one known issue: `F-taste-lift` **1.72 against a bar of 2** (three seeds), `F-taste-rising`
+    0.67 against 1, `F-hidden-interest` 0.33 against 0.5, `F-dislike-abs` 0.044 against 0.03. E2 measured the same
+    1.72 and reports 2.64 for `main` before this batch in the same condition; with no statistics and with the
+    content prior the lift is above the bar (2.17 and 2.89 here) and above `main`. E2's paired check on 72 more
+    viewer-runs gives a difference of −0.36 ± 0.32 with the draw, calibration and posterior exploration all on:
+    consistent with no cost and with a small one from the slot's draw. F1c did not re-measure `main` (item 6
+    changed these goldens from one seed to three, so the earlier runs here are not comparable), so which of the
+    other three were already missed before this batch is not known from F1c's runs. **The test run is green only
+    because the suite's known issue covers it.** The switches are `Tuning.feedChoiceSampled`,
+    `feedExploreByPosterior` and `feedCalibrationEnabled`; with the draw off the decision log has no
+    probabilities. For the owner or the next engine session to decide; nothing was switched here.
+  - **For the deploy steward. Nothing was deployed by F1c. This batch changes no file under `backend/`, but it
+    makes one item of the 01:20 list a hard requirement:**
+    1. **Deploy `events` from this `main` before any build of this `main` reaches a device, a Rork build
+       included.** The app now puts `decisionId` on `feed_card_view`, `feed_card_exit`, `feed_card_action`,
+       `word_tap`, `feed_difficulty`, `subtitle_toggle` and `learning_card_answer`, and sends `feed_decision` and
+       `level_belief`. An `events` function with the catalogue from before the engine v3 backend landing refuses
+       each of those events as `unknown_property` or `unknown_event` (checked against the catalogue on `7a6c77d`;
+       production's `events` is older still). The app treats a refused event as delivered and does not send it
+       again, so impressions, exits and word taps would be lost until `events` is deployed. The app has no remote
+       switch for this (`Tuning.decisionLogEnabled` is a compile-time constant).
+    2. The rest stands as listed at 01:20: **0071** (before `feed`), **0072**, then `events`, `feed`, `enrich`,
+       `refresh`, `ingest`, `search`. Once 0071 and `events` are live and a build of this `main` is in use, the
+       nightly job starts building training rows three days after the first decisions arrive.
+    3. **Before that build reaches real users, the published privacy policy must carry the changed text**
+       (`docs/legal/privacy-policy.md` §3.4, §8, §9). Decision logging then collects for the first time.
+    4. HQ v1.1 as before (`remote-config` may go; `hq-alerts` and 0081 wait for the owner-held 0080). **Kids stays
+       undeployed** (0044, 0045, the `kids` function). The Kids app sends no decision log: it has no telemetry, the
+       recorder drops both events for a build marked "kids", and `events` refuses them.
+  - **What a learner sees that is new in this batch:** an ordinary content slot is now a draw among up to five
+    close candidates (the best one wins about nine times in ten) instead of always the best; exploration slots
+    go to the domain with the highest posterior draw; the "How was the level?" row in the details sheet.
+  - **Not built by E2, by its own list:** `pauses` and `backgroundMs` on the exit; the new fields of
+    `learning_card_answer` (backlog item 9); `daysSinceInstall` and `difficultyScore`; a device-side replay test.
+- 11 Dec 05:10 · **`main` → `c5b96aa`** (fast-forward from `a108d2d`) at 04:35: engine v3 device items 1, 5, 6 and
+  7, as in the entry above. Nobody else had moved `main`.
+  - macOS build gate on `main` itself:
+    [run 48714358637](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48714358637) green on `c5b96aa` (all
+    three builds). No backend file changed, so backend CI did not run.
+  - **Simulator tests on `main` at `c5b96aa`**
+    ([run 48714358667](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48714358667)): speech group green.
+    home-and-playback 59 of 60: `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses`
+    failed again (no gloss term, line 36), **the fifth run in a row** (10 in 16 overall). The clip-player test
+    passed (7 in 16). Every home-feed, playback and speech UI test passed with the slot's draw, the decision log
+    and the new details-sheet row in the build. No TLS line.
+- 11 Dec 05:10 · **Final state. Session F1c stops here: the engine v3 backend and both device handovers are landed
+  and checked. E2 has posted nothing after its second HANDOVER line (its tip is that commit, `ebc33b4`, 03:11).**
+  - **`main` = `claude/p24-integrate`.** Its code is the tree of `dc698aa`; the commits after it are this board
+    and `docs/session-state.md`.
+  - **Landed, in order:** engine v3 backend (`claude/p24-engine-v3-backend` @ `ef6d0e5`, merge `eb7e162`); engine
+    v3 device items 3 and 4 (`claude/p24-engine-v3-device` @ `896539b`, merge `0aae96c`); engine v3 device items
+    1, 5, 6 and 7 (@ `cb9f9a7`, merge `dc698aa`). No integrator fix was needed in any of the three; no conflict
+    outside this board.
+  - **Checks that stand for this `main`:** macOS build gate green on `c5b96aa` (run 48714358637). Linux harness
+    2063 tests in 178 suites passed, 1 known issue (ENG-FEED, the feed-surfacing goldens). `deno task test`
+    1030/0, Node shim 1029/0, `deno task check` clean, 37 pg-check runners on Postgres 17, the five lints (Kids
+    safety lint included), fixtures, registries, web 14/14, HQ smoke 17/17 (the last two on the backend landing;
+    nothing under `web/` changed after). Simulator: speech green; home-and-playback one failure, the Reader
+    phrase drag. **Nothing has run on a phone.** The topic tagger has never called a real model.
+  - **Nothing was deployed.** For the deploy steward, in one place:
+    1. **0071** (before `feed`) and **0072**, then **`events`, `feed`, `enrich`, `refresh`, `ingest`, `search`**.
+       `events` must be live before any build of this `main` reaches a device (04:40 entry, point 1).
+    2. The topic tagger starts with `enrich` if `OPENROUTER_API_KEY` is set; measure it against the golden set
+       after the deploy (01:20 entry, point 5).
+    3. The published privacy policy must carry the new text before decision logging collects from real users.
+    4. HQ v1.1: `remote-config` may go; `hq-alerts` and 0081 wait for the owner-held 0080.
+    5. **Kids stays undeployed (rule 6):** 0044, 0045 and the `kids` function wait for decision K1.
+  - **For the owner:**
+    1. **Taste lift** (04:40 entry): the golden reads 1.72 against a bar of 2 with population statistics after
+       the slot's draw, posterior exploration and calibration landed, and E2 could not tell a small cost from
+       noise. Keep the draw (the decision log needs its probabilities), or switch `Tuning.feedChoiceSampled`
+       off until it is measured on more seeds?
+    2. **The level check is on** and changes lessons (02:10 entry): up to three "Quick check" items after the
+       first lesson, with four choices E2 made that decision D1 does not spell out.
+    3. **The Reader phrase-drag simulator test now fails every run** and has no owner.
+    4. E1's two open points: whether `item_feature_snapshot.quality_prior` may outlive a video's 30-day row; the
+       two cheaper tag fixes.
+    5. Unchanged from F1b: K1 before any Kids deploy; 0080 is still held; the French Kids pack awaits an adult.
+  - **Not landed:** nothing of E1's or E2's is left on their branches except their own board sections. Unchanged
+    from session 1's list: `typed-search` (bounced), `claude/p24-native-ui` after `1dfa50d`, the `gl` and `af`
+    speech routes. Other branches were not looked at.
 
 ## Session F13b (four bugs from the owner's phone, `claude/p24-feed-bugs`)
 

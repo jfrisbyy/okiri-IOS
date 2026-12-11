@@ -162,3 +162,11 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
 - **Bugs:** frozen video with audio playing; the store-mode layout showing; low card variety; the feed scrolling back up.
 - **Found:** live `store_mode` = false, but the app forces store mode on App Store builds (`Tuning.storeModeForcedOnAppStore = true`). F13 sets it false and removes every other path to the store layout.
 - **F13** (5.2 high, claude/p24-feed-bugs): bugs 1 and 2 first; F1c lands them.
+
+## Status at 02:45 UTC, 11 Dec (check-in)
+- **main = `0d7404c`:** engine v3 backend (0071/0072, priors, logging, tagger) and device items 3 (level check) and 4 (calibration) landed by F1c.
+- **Started F6c deploy steward** (5 low) for HQ v1.1 and the engine v3 backend. Kids is held.
+- **Running:**
+  - E2: items 1, 5, 6 and 7 in progress;
+  - F13: the feed bugs;
+  - F1c: polling for E2 and F13.

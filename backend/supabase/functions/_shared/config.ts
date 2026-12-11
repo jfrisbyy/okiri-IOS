@@ -2608,4 +2608,36 @@ export const ENGINE_V3_CONFIG = {
     maxAlternatives: 5,
     probabilitySlack: 1e-6,
   },
+  /**
+   * The topic tagger (item 8, design §2.3 C8; owner decision D4). Built because the measurement of 10 December
+   * 2026 found the heaviest tag off topic on 43 of 100 hand-checked pool items (docs/plan-24h-status.md;
+   * backend/tools/topics/golden/). A classifier reads an item's title and description and answers with nodes of
+   * the topic tree; `_shared/topic_classifier.ts` holds it, `enrich` runs it.
+   */
+  tagger: {
+    /** false: no classifier call is made and tagging runs on YouTube's labels alone, as before. */
+    enabled: true,
+    /** The tagger version written beside each item's tags once a classifier has tagged it (CONFIG.topics.taggerVersion is 1: the pool is re-tagged as the daily cap allows). */
+    version: 2,
+    /** Classifier calls a day at most (the pool of about 4,800 videos is re-tagged in about four days; new videos after that are a few hundred a day). */
+    dailyCap: 1_500,
+    /** One call's timeout, ms, and the failures in a row after which a run stops asking (a provider that is down is not hammered). */
+    timeoutMs: 8_000,
+    maxConsecutiveFailures: 3,
+    /** Trust of the classifier's tags in the merge: above YouTube's own labels (0.7), level with a channel's defaults (1). */
+    llmTrust: 1,
+    /**
+     * When the classifier answered, YouTube's labels and category keep only the nodes on the path of one of its
+     * nodes (they can support or sharpen its answer, never add "Lifestyle" beside "Recipes").
+     */
+    classifierLeads: true,
+    /** Description characters the classifier reads. */
+    descriptionChars: 600,
+    /**
+     * Wall-clock budget of the tagging pass in one `enrich` run with a live classifier, ms. The same as FE-4's
+     * (CONFIG.topics.tagTimeBudgetMs), so a run is no longer than before; calls are made one at a time, about ten
+     * a run, which is about the daily cap over a day of runs.
+     */
+    timeBudgetMs: 15_000,
+  },
 } as const;

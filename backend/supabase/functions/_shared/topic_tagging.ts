@@ -11,10 +11,10 @@
 
 import { CONFIG } from "./config.ts";
 import type { LanguageConfig } from "./config.ts";
-import { classifierInput } from "./topic_classifier.ts";
+import { classifierInput, isTransientClassifierError } from "./topic_classifier.ts";
 import type { TopicClassifier } from "./topic_classifier.ts";
 import {
-  legacyTopicFor, level1ForFeedTopic, mergeTopicSources, parseClassifierOutput, tagsForChannelDefaults,
+  ancestorsOf, legacyTopicFor, level1ForFeedTopic, mergeTopicSources, parseClassifierOutput, tagsForChannelDefaults,
   tagsForWikipediaUrls, tagsForYouTubeCategory,
 } from "./topics.ts";
 import type { SourcedTopicTag, TopicSourceTags, TopicTree, TopicsConfig } from "./topics.ts";
@@ -49,6 +49,11 @@ export interface TagContext {
   transcriptHead?: string;
   budget: ClassifierBudget;
   cfg?: TopicsConfig;
+  /**
+   * Engine v3 item 8: when the classifier answered, YouTube's labels and category keep only nodes on
+   * the path of one of its nodes (ENGINE_V3_CONFIG.tagger.classifierLeads). Off by default.
+   */
+  classifierLeads?: boolean;
 }
 
 export interface TagResult {
@@ -59,6 +64,11 @@ export interface TagResult {
   classified: boolean;
   /** Why parts of the classifier's answer were refused, or why the call failed. */
   classifierProblems: string[];
+  /**
+   * How a classifier call failed, when it did: "transient" (budget, provider down: ask again later)
+   * or "permanent" (this item gets no answer). Null when it answered or was not asked.
+   */
+  classifierFailure: "transient" | "permanent" | null;
 }
 
 /** Tags one item. Never throws for a classifier failure: the other sources still tag it. */
@@ -70,6 +80,7 @@ export async function tagItem(item: TaggableItem, ctx: TagContext): Promise<TagR
     category: tagsForYouTubeCategory(ctx.tree, item.category_id),
   };
   let classified = false;
+  let classifierFailure: TagResult["classifierFailure"] = null;
   const classifierProblems: string[] = [];
   const { classifier } = ctx.budget;
   if (classifier && (!classifier.billable || ctx.budget.callsLeft > 0)) {
@@ -82,12 +93,20 @@ export async function tagItem(item: TaggableItem, ctx: TagContext): Promise<TagR
       classifierProblems.push(...parsed.problems);
     } catch (e) {
       classifierProblems.push(`classifier failed: ${e instanceof Error ? e.message : String(e)}`);
+      classifierFailure = isTransientClassifierError(e) ? "transient" : "permanent";
     }
+  }
+  // Engine v3 item 8: the classifier read the item itself; YouTube's generic labels may only agree with it.
+  if (ctx.classifierLeads && (sources.llm?.length ?? 0) > 0) {
+    const named = sources.llm!.map((t) => t.id);
+    const onPath = (id: number) => named.some((n) => n === id || ancestorsOf(ctx.tree, n).includes(id) || ancestorsOf(ctx.tree, id).includes(n));
+    sources.youtube_topics = (sources.youtube_topics ?? []).filter((t) => onPath(t.id));
+    sources.category = (sources.category ?? []).filter((t) => onPath(t.id));
   }
   let tags = mergeTopicSources(ctx.tree, sources, cfg);
   if (tags.length === 0 && item.topic) {
     const root = level1ForFeedTopic(ctx.tree, item.topic);
     if (root !== null) tags = mergeTopicSources(ctx.tree, { legacy: [{ id: root, w: 1 }] }, cfg);
   }
-  return { tags, legacyTopic: legacyTopicFor(ctx.tree, tags), classified, classifierProblems };
+  return { tags, legacyTopic: legacyTopicFor(ctx.tree, tags), classified, classifierProblems, classifierFailure };
 }

@@ -295,7 +295,7 @@ Deno.test("tagging: no classifier, a failing classifier, the legacy fallback, th
 });
 
 Deno.test("classifier input and prompt: public metadata only, trimmed; the list holds only taste nodes", () => {
-  assertEquals(configuredTopicClassifier(() => "set"), null, "no live classifier is wired (owner decision 11)");
+  assertEquals(configuredTopicClassifier(() => "set"), null, "no client handed in: no live classifier (topic_tagger_test covers the live one)");
   const head = transcriptHead([{ text: "a b  c", start: 0, duration: 1 }, { text: "d e", start: 1, duration: 1 }], 4);
   assertEquals(head, "a b c d");
   for (const { code, cfg: c } of languageRuns()) {

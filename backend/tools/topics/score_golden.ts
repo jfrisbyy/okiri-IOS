@@ -5,7 +5,8 @@
 //     backend/tools/topics/golden/topic_golden_fr_2026-12-10.json backend/tools/topics/golden/topic_tags_fr_2026-12-10.json
 //
 // The tags file is `{ tags: { <video id>: [{ id, w, source? }] } }`: the rows of `item_topics`, or a tagger's
-// output for the same videos. No database or network is touched.
+// output for the same videos. No database or network is touched. To score the live tags again (after the
+// tagger has re-tagged the pool), save the result of golden/export_golden_tags.sql and pass it as the tags file.
 //
 // How an item is judged. The feed serves an item's three heaviest taste tags (weight, then id: `wireTopics`).
 // A tag is RIGHT when it is a golden node, an ancestor of one (right but coarser), a descendant of one, or
@@ -28,7 +29,7 @@ if (!goldenPath || !tagsPath) {
 }
 const tree = JSON.parse(Deno.readTextFileSync(new URL("../../supabase/functions/_shared/topic_tree_v1.json", import.meta.url)));
 const golden = JSON.parse(Deno.readTextFileSync(goldenPath));
-const tags = JSON.parse(Deno.readTextFileSync(tagsPath)).tags as Record<string, Array<{ id: number; w: number; source?: string }>>;
+const tags = (JSON.parse(Deno.readTextFileSync(tagsPath)).tags ?? {}) as Record<string, Array<{ id: number; w: number; source?: string }>>;
 
 const parent = new Map<number, number | null>(tree.nodes.map((n: any) => [n.id, n.parent ?? null]));
 const taste = new Set<number>(tree.nodes.filter((n: any) => n.taste !== false).map((n: any) => n.id));

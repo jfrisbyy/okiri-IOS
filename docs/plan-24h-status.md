@@ -627,3 +627,40 @@ Migration numbers: 0071 and 0072 were free on `main` and on every `claude/p24-*`
   - **How sure.** One checker, one pass, titles and descriptions only. Recipe and lesson videos are a third of the
     sample (the pool leans the same way), so the number depends on that mix. With a sample of 100 the 43% carries
     about ±10 points; the bar of 25% is outside that.
+- 11 Dec 00:50 · **Item 8, the tagger, built (the measurement was over the bar).**
+  - **What it is.** `LlmTopicClassifier` in `_shared/topic_classifier.ts`: one `classify` call per video through the
+    backend's metered LLM client (the judge model already in `CONFIG.llm`, the privacy routing every call has, the
+    daily LLM budget). It sends FE-4's constrained prompt (the 310 nodes by id and path) and the video's title and
+    description. The answer is validated as before: an id outside the tree is refused, at most three nodes.
+    `_shared/llm.ts` needed no change.
+  - **The merge.** The classifier's tags are trusted above YouTube's labels (1 against 0.7). When it answered,
+    YouTube's labels and category keep only nodes on the path of one of its nodes, so "Food" still supports
+    "Recipes" and "Lifestyle" is dropped. A channel's own defaults and an owner's correction count as before.
+  - **Store mode.** `enrich` asks the existing store-mode guard for each video. Where captions may not be used,
+    or the check fails, the classifier gets the title and description and nothing else. It never gets a channel
+    name, YouTube tags (not stored) or any count.
+  - **Budget and failure.** 1,500 calls a day (`ENGINE_V3_CONFIG.tagger.dailyCap`), one at a time inside the
+    tagging pass's existing 15 seconds, about ten a run. A video is stamped with tagger version 2 only once the
+    classifier has read it; at the cap the rest wait with the tags they have. A call that fails for a passing
+    reason (budget spent, provider down or refusing the key) leaves the video queued, and three in a row stop the
+    run. A request the provider refuses outright is not retried: the video is tagged from YouTube's labels.
+  - **With the switch off, or no OpenRouter key:** no call, no re-tagging, the tags and the settings are FE-4's.
+  - **Cost, estimated, not measured.** The prompt is about 3,500 tokens, mostly the node list. At the judge
+    model's list price that is roughly $0.0005 a call: under $1 a day at the cap, about $2.50 for the pool of 4,800,
+    then a few cents a day. The ledger's estimate for `classify` (80 micro-dollars) is low; the real cost is booked
+    when the provider reports it.
+  - **Not measured: the tagger's own accuracy.** This container has no OpenRouter key, so the classifier has not
+    been run on a single real title. The tests prove the plumbing and the merge with scripted answers. After the
+    deploy: call `enrich?tagFirst=<ids>` a few times to tag the golden videos first (about ten per run), or wait
+    about four days for the whole pool; run `backend/tools/topics/golden/export_golden_tags.sql` (read-only), save
+    the result, and score it with `score_golden.ts`. The bar from the measurement: today 43 of 100 wrong. If the
+    tagger is not clearly under 25, switch it off (`enabled: false`) and set `version` back; old tags are replaced
+    only as videos are re-tagged, and nothing else depends on it.
+  - **Two cheaper fixes the measurement suggests,** not made here because they change FE-4's rules for every item:
+    stop "Lifestyle" outranking a specific YouTube label in the merge, and give the language-teaching channels
+    default topics (`channels.topic_ids`). Together they would cover about 39 of the 43 without any model call, at
+    the domain level only.
+  - **For the deploy steward.** No migration. Deploy `enrich` (it is already in the set for items 1 and 2). The
+    tagger starts on its own if `OPENROUTER_API_KEY` is set.
+  - **Checks.** `deno task test` 969 passed, 0 failed (12 new in `topic_tagger_test.ts`). `deno task check` clean.
+    Node shim 968 passed, 0 failed; smoke passed. Registries clean, fixtures in step.

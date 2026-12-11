@@ -156,6 +156,28 @@ nonisolated extension FeatureGate {
     }
 }
 
+// MARK: - A guest on a feed card whose action needs a session (11 December 2026)
+
+/// A guest is shown every card kind in For you (owner, 11 December 2026). A card whose own action needs a session
+/// (a Talk call, a Text scene's reply, a recording to be heard) keeps its place and its look; tapping the action
+/// shows the sign-in call to action (`GuestSignInCard`) instead of running it. Nothing that needs a session is
+/// started for a guest: no call, no recording, no reply to the tutor.
+nonisolated enum GuestCardGate {
+    /// What a feed card's own action needs a session for; nil when the card works without one.
+    static func feature(for item: FeedItem) -> PaidFeature? {
+        switch item.kind {
+        case .talkScene, .textScene: return .kiri
+        case .speakPrompt: return .speaking
+        case .short, .clip, .news, .quickCheck, .today, .microLesson, .progress: return nil
+        }
+    }
+
+    /// The feature whose sign-in call to action a tap on the card's action shows; nil when the action runs.
+    static func signInFeature(for item: FeedItem, access: GuestAccess) -> PaidFeature? {
+        access.asksToSignIn ? feature(for: item) : nil
+    }
+}
+
 /// The English copy of the sign-in call to action a guest sees in place of a failed AI call. It never says a
 /// feature is missing from the build: the feature is there, it needs a free account.
 nonisolated enum GuestAccessCopy {

@@ -466,7 +466,8 @@ struct PoolFeedTests {
     }
 
     /// The bundled starter set: with no content at all, a guest's first page is Today and Okiri's own practice
-    /// cards, never a scene or Say-it card (they need a session), with an honest notice.
+    /// cards, with an honest notice. (This guest has answered nothing, so no concept has a scene or a Say-it line
+    /// to offer yet; `sceneAndSayItCardsAreComposedForAGuestToo` covers a guest who has.)
     @Test func aGuestWithNoPoolStillGetsOkirisOwnCards() async throws {
         let store = EngineFixtures.store()
         let transport = StubPoolTransport([], fallback: .failed(.network))
@@ -478,7 +479,6 @@ struct PoolFeedTests {
         let kinds = model.items.map(\.kind)
         #expect(kinds.first == .today && kinds.filter { $0 == .today }.count == 1, "kinds: \(kinds.map(\.rawValue))")
         #expect(kinds.contains { $0 == .microLesson || $0 == .quickCheck || $0 == .speakPrompt }, "kinds: \(kinds.map(\.rawValue))")
-        #expect(!kinds.contains(.talkScene) && !kinds.contains(.textScene))
         #expect(!model.items.contains { $0.kind.isContent })
         #expect(model.fallbackNotice == VideoFeedCopy.title(.offline), "never the no-key notice")
     }
@@ -495,19 +495,44 @@ struct PoolFeedTests {
         #expect(batch.pool?.droppedItems == 2)
     }
 
-    /// Scene and Say-it cards need a session: composed for a learner with one, never for a guest.
-    @Test func sceneAndSayItCardsAreNotComposedForAGuest() async throws {
-        func kinds(open: Bool) async throws -> [FeedItem] {
-            let store = EngineFixtures.store()
-            let model = try poolModel(store, .french, transport: EchoPoolTransport(fixture: try fixture(.french)), seed: 21)
-            if open { model.guestAccessOverride = .open }
-            await model.load(now: now)
-            for index in 0..<40 { await model.loadMoreIfNeeded(currentIndex: index, now: now) }
-            return model.items
+    /// A guest is shown every card kind (owner, 11 December 2026): scene and Say-it cards are composed with no
+    /// account too. The card asks to sign in when its action is tapped (`GuestCardGate`); the feed no longer
+    /// leaves the card out.
+    @Test func sceneAndSayItCardsAreComposedForAGuestToo() async throws {
+        let concepts = ["present-er-verbs", "definite-articles", "negation", "questions"]
+        let store = EngineFixtures.store()
+        store.foundationContent = EngineFixtures.syntheticContent(for: concepts, itemsEach: 6)
+        store.gaps = store.foundationContent(now)
+        // Each concept answered once, so the feed has concepts to prove (scenes and Say-it lines are built on them).
+        for id in concepts { store.recordConceptAnswer(conceptId: id, correct: true, evidence: [.recognition], now: now) }
+        #expect(store.isGuest && FeatureGate.guestAccess(isGuest: store.isGuest, surface: .card).asksToSignIn)
+        // Micro lessons and quick checks off (feed settings), so the learning slots show the cards under test.
+        var taste = store.feedTaste
+        taste.setHiddenForTest(.microLesson)
+        taste.setHiddenForTest(.quickCheck)
+        store.feedTaste = taste
+        let sources = FeedSources(
+            fetch: { request in
+                var batch = FeedSourceBatch()
+                guard request.page < 6 else { return batch }
+                batch.items = (0..<Tuning.feedPageSize).map { i in
+                    FeedItem(id: "news:guest-\(request.page)-\(i)", kind: .news, topic: .news, level: .A1, title: "t",
+                             source: FeedSource(creator: "outlet-\(request.page)-\(i)", platform: .news, url: nil))
+                }
+                return batch
+            },
+            transcript: { _ in .noCaptions })
+        let model = FeedModel(store: store, language: .french, sources: sources, seed: 21)
+        await model.load(now: now)
+        for index in 0..<60 { await model.loadMoreIfNeeded(currentIndex: index, now: now) }
+        let kinds = model.items.map(\.kind.rawValue)
+        #expect(model.items.contains { $0.kind == .talkScene || $0.kind == .textScene }, "kinds: \(kinds)")
+        #expect(model.items.contains { $0.sayIt != nil }, "kinds: \(kinds)")
+        #expect(model.items.contains { $0.kind.isContent })
+        // What the card's action does for this guest: the sign-in call to action, never the call or the reply.
+        for card in model.items where card.kind == .talkScene || card.kind == .textScene || card.kind == .speakPrompt {
+            #expect(GuestCardGate.signInFeature(for: card, access: .signInPrompt) != nil)
         }
-        let guest = try await kinds(open: false)
-        #expect(!guest.contains { $0.kind == .talkScene || $0.kind == .textScene || $0.sayIt != nil })
-        #expect(guest.contains { $0.kind.isContent })
     }
 
     @Test func aFailedPoolFallsBackAndRestsBeforeAskingAgain() async throws {

@@ -3237,13 +3237,44 @@ nonisolated extension Tuning {
     static let feedExploreByPosterior: Bool = true
     /// Joint draws behind the logged probability of an exploration slot's domain.
     static let feedExplorePropensitySamples: Int = 32
+
     // MARK: Feed bugs, 11 December (session F13b): captions state, the pager's settle rule
     /// The note on a video post while its timed captions are being fetched (English UI copy).
     static let feedCaptionsLoadingNote: String = "Captions loading…"
     /// The note on a video post that has no timed captions in the feed's language (English UI copy).
     static let feedCaptionsUnavailableNote: String = "No captions for this video yet"
     /// A drag that would come to rest within this share of the page's height of where it began goes back to its
-    /// post; anything further (a longer drag, or a short quick flick) moves one post on.
-    static let feedPagerStayShare: Double = 0.12
+    /// post; anything further (a longer drag, or a short quick flick) moves one post on. The scroll view's own
+    /// paging only moves on past half a page. Measured on a simulator (874 pt page): a slow 35 pt nudge would
+    /// rest 25 pt on, or 151 pt (17%) when it is let go with some speed left, and must stay; an 87 pt flick
+    /// would rest 266 to 410 pt on (30 to 47%), which the scroll view alone sent back, and must move on.
+    static let feedPagerStayShare: Double = 0.22
+    /// How far into the next post, as a share of the page's height, a gesture that moves on is aimed before the
+    /// scroll view aligns it: past the midpoint between two posts, short of the post after next.
+    static let feedPagerAdvanceReach: Double = 0.75
+    /// Two resting offsets within this share of the page's height of each other are the same post (posts are at
+    /// least most of a page apart, so the pager can tell "back where it was" from "on another post").
+    static let feedPagerSamePostShare: Double = 0.25
+    /// Points within which a gesture counts as having begun on a resting post.
+    static let feedPagerRestTolerance: Double = 1
+    /// Milliseconds the scroll position must hold a post, with the feed at rest, before a change that came
+    /// without a scroll (cards added or removed under a resting feed, a late report) makes it the current post.
+    static let feedPagerHoldMilliseconds: Int = 80
+    /// Milliseconds the content must lie still before the pager reads where it lies (content can move with no
+    /// phase reported, as when the feed opens on a saved position; and a safeguard should an "idle" go missing).
+    static let feedPagerQuietMilliseconds: Int = 250
+    /// How often the pager looks at the content's position while the feed is not settled, milliseconds.
+    static let feedPagerQuietPollMilliseconds: Int = 100
+    /// Milliseconds after the feed asks for a post (opening on a saved position, "next") before it checks that
+    /// the post really is the one on screen, and how many times it asks again when it is not: a lazy stack
+    /// scrolls to a post it has not laid out yet by estimate (seen: offset 96 for a post at 874).
+    static let feedPagerAskCheckMilliseconds: Int = 200
+    static let feedPagerAskAttempts: Int = 3
+    /// Points within which a resting offset counts as on a post's edge (the edges are computed from the page
+    /// shares; the layout rounds each page to a pixel, so a long feed can differ by a point or two).
+    static let feedPagerEdgeTolerance: Double = 4
+    /// Card variety (11 December): bundled speaking prompts on their own do not count as "something else left" for
+    /// the learning slot's once-a-session rule (`LearningSlotPlanner.pick`). Off: they do, as before.
+    static let feedLVPromptsAloneAreNotFresh: Bool = true
 
 }

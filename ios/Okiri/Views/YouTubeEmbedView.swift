@@ -75,6 +75,26 @@ final class YouTubePlayerController {
 
     /// Every refusal, for the pool (the feed drops the card). Called once per load.
     @ObservationIgnored var onFailure: ((PlaybackFailure) -> Void)?
+    /// The one view that shows this player's web view (`YouTubePlayerHostView`), while a card or Watch has it
+    /// mounted. Only that view moves the web view; the pool parks a player only while nothing hosts it, so a
+    /// card can never be left showing its poster while its player plays somewhere out of sight.
+    @ObservationIgnored fileprivate(set) weak var host: YouTubePlayerHostView?
+    /// One of the feed pool's players (they only ever play while a card shows them).
+    @ObservationIgnored fileprivate var isPooled = false
+    /// The web view sits in the view that hosts it: the picture is where the card is. Observed (the feed's video
+    /// cards carry it in their accessibility identifier, which the UI tests read).
+    private(set) var isShown = false
+
+    /// Read again whether the web view sits in its host, once the view update under way is over: the host moves
+    /// the web view while SwiftUI is making or updating views, and an observed value changed in the middle of
+    /// that is not reliably redrawn.
+    fileprivate func noteShown() {
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            let shown = self.host?.showsPlayer ?? false
+            if self.isShown != shown { self.isShown = shown }
+        }
+    }
     /// The page's player parameters (origin, controls, captions); fixed for the page's life.
     let vars: YouTubePlayerVars
 
@@ -220,6 +240,8 @@ final class YouTubePlayerController {
         apiTimeout?.cancel()
         pause()
         isPlaying = false
+        host = nil
+        noteShown()
         webView?.stopLoading()
         webView?.configuration.userContentController.removeScriptMessageHandler(forName: "bridge")
         webView?.navigationDelegate = nil
@@ -333,6 +355,8 @@ final class YouTubePlayerController {
                 if state == 1 {
                     isPlaying = true
                     hasFrame = true
+                    // Sound always goes with a picture: a feed player no card is showing does not play.
+                    if isPooled, host == nil { command("okiriPause()") }
                 } else if state == 2 || state == 0 {
                     isPlaying = false
                 }
@@ -379,6 +403,10 @@ final class YouTubePlayerController {
 
     /// The IFrame API host page. Commands: okiriLoad(gen, id, start, 'play'|'prime'|'cue', end),
     /// okiriPrime(gen), okiriPlay(), okiriPause(), okiriSeek(t), okiriRate(r), okiriStop().
+    /// A pause asked while the video is still loading is kept (`held`) until playback first begins and
+    /// is then applied once: YouTube ignores `pauseVideo` before playback begins, and the video would
+    /// otherwise start, with sound, after its card had gone. Applied once only, so in store mode the
+    /// learner's own tap on YouTube's play control is never undone.
     /// Messages: api, state, time, primed, error — each tagged with the load's `gen`.
     private static func hostHTML(_ vars: YouTubePlayerVars) -> String { """
     <!DOCTYPE html><html><head><meta charset="utf-8">
@@ -387,7 +415,7 @@ final class YouTubePlayerController {
     #player{position:absolute;top:0;left:0;width:100%;height:100%}</style>
     </head><body><div id="player"></div>
     <script>
-    var P=null,apiReady=false,gen=0,vid=null,priming=false,primeStart=0,pending=null,poll=null;
+    var P=null,apiReady=false,gen=0,vid=null,priming=false,primeStart=0,pending=null,poll=null,held=false;
     function send(o){o.gen=gen;try{window.webkit.messageHandlers.bridge.postMessage(o);}catch(e){}}
     function num(f){try{var v=f();return (typeof v==='number'&&isFinite(v))?v:0;}catch(e){return 0;}}
     function tick(){if(!P||!apiReady||!vid||priming)return;var s=-1;try{s=P.getPlayerState();}catch(e){}
@@ -402,11 +430,13 @@ final class YouTubePlayerController {
               if(s===1){priming=false;try{P.pauseVideo();P.seekTo(primeStart,true);}catch(x){}
                 send({type:'primed',current:primeStart,duration:num(function(){return P.getDuration();})});}
               return;}
+            if(s===2){held=false;}
+            if(held&&s===1){held=false;try{P.pauseVideo();}catch(x){}}
             send({type:'state',state:s,current:num(function(){return P.getCurrentTime();}),duration:num(function(){return P.getDuration();})});},
           onError:function(e){priming=false;send({type:'error',code:e.data});}
         }});
     }
-    function okiriLoad(g,id,start,how,end){gen=g;vid=id;priming=false;
+    function okiriLoad(g,id,start,how,end){gen=g;vid=id;priming=false;held=false;
       if(!apiReady){pending=[g,id,start,how,end];return;}
       var a={videoId:id};if(start>0)a.startSeconds=start;if(end>start)a.endSeconds=end;
       try{
@@ -415,12 +445,12 @@ final class YouTubePlayerController {
         else{P.unMute();P.loadVideoById(a);}
       }catch(x){send({type:'error',code:-1});}}
     function okiriPrime(g){if(g!==gen||!apiReady||!P||priming)return;var s=-1;try{s=P.getPlayerState();}catch(x){}
-      if(s===5||s===-1){priming=true;primeStart=num(function(){return P.getCurrentTime();});try{P.mute();P.playVideo();}catch(x){}}}
-    function okiriPlay(){if(!P)return;priming=false;try{P.unMute();P.playVideo();}catch(x){}}
-    function okiriPause(){if(!P)return;priming=false;try{P.pauseVideo();}catch(x){}}
+      if(s===5||s===-1){priming=true;held=false;primeStart=num(function(){return P.getCurrentTime();});try{P.mute();P.playVideo();}catch(x){}}}
+    function okiriPlay(){if(!P)return;priming=false;held=false;try{P.unMute();P.playVideo();}catch(x){}}
+    function okiriPause(){if(!P)return;priming=false;held=true;try{P.pauseVideo();}catch(x){}}
     function okiriSeek(t){try{P.seekTo(t,true);}catch(x){}}
     function okiriRate(r){try{P.setPlaybackRate(r);}catch(x){}}
-    function okiriStop(){priming=false;vid=null;try{P.stopVideo();}catch(x){}}
+    function okiriStop(){priming=false;held=false;vid=null;try{P.stopVideo();}catch(x){}}
     </script>
     <script src="https://www.youtube.com/iframe_api"></script>
     </body></html>
@@ -575,6 +605,7 @@ final class YouTubePlayerPool {
     }
 
     private func observeFailures(of player: YouTubePlayerController) {
+        player.isPooled = true
         player.onFailure = { [weak self, weak player] failure in
             guard let self, let player, let index = self.players.firstIndex(where: { $0 === player }),
                   self.slots.indices.contains(index), let cardId = self.slots[index] else { return }
@@ -582,10 +613,20 @@ final class YouTubePlayerPool {
         }
     }
 
+    /// A card let go of `player`'s web view (it scrolled away, or its page was taken down). Sound always goes
+    /// with a picture: a player nobody shows is paused, and waits in the window like the other spares.
+    func reclaim(_ player: YouTubePlayerController) {
+        guard player.host == nil, players.contains(where: { $0 === player }) else { return }
+        if player.isPlaying { player.pause() }
+        park(player, evenInWindow: true)
+    }
+
     /// A player that no card shows still needs a window, or WebKit stops loading and
-    /// playing it: it waits, invisible, behind the app's content.
-    private func park(_ player: YouTubePlayerController) {
-        guard let webView = player.webView, webView.window == nil, let window = Self.keyWindow() else { return }
+    /// playing it: it waits, invisible, behind the app's content. A player a card is
+    /// showing is never touched (`YouTubePlayerController.host`).
+    private func park(_ player: YouTubePlayerController, evenInWindow: Bool = false) {
+        guard player.host == nil, let webView = player.webView, evenInWindow || webView.window == nil,
+              webView.superview !== parking, let window = Self.keyWindow() else { return }
         if parking.superview !== window {
             parking.frame = window.bounds
             window.insertSubview(parking, at: 0)
@@ -594,6 +635,10 @@ final class YouTubePlayerPool {
         webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         webView.translatesAutoresizingMaskIntoConstraints = true
         parking.addSubview(webView)
+        player.noteShown()
+        #if DEBUG
+        FeedDebugTrail.shared.note("pool parks \(FeedDebugTrail.short(player.videoId))")
+        #endif
     }
 
     /// Memory warning: keep only the player of the card on screen, and keep the pool at
@@ -625,7 +670,9 @@ final class YouTubePlayerPool {
 
 /// Hosts the controller's shared WKWebView. Re-parents the same web view into
 /// whichever container is currently mounted (portrait or fullscreen, or another feed
-/// card), so the video never reloads when switching.
+/// card), so the video never reloads when switching. The container claims the player
+/// (`YouTubePlayerController.host`) for as long as it is mounted and gives it back when
+/// it goes (`YouTubePlayerPool.reclaim`).
 struct YouTubeEmbedView: UIViewRepresentable {
     let controller: YouTubePlayerController
     /// A value that changes whenever this view should re-claim the shared web
@@ -633,21 +680,68 @@ struct YouTubeEmbedView: UIViewRepresentable {
     /// and re-parent the player back into this container.
     var attachmentToken: AnyHashable = 0
 
-    func makeUIView(context: Context) -> UIView {
-        let container = UIView()
+    func makeUIView(context: Context) -> YouTubePlayerHostView {
+        let container = YouTubePlayerHostView()
         container.backgroundColor = .clear
-        attach(to: container)
+        container.show(controller)
         return container
     }
 
-    func updateUIView(_ uiView: UIView, context: Context) {
-        if controller.webView.superview !== uiView {
-            attach(to: uiView)
-        }
+    func updateUIView(_ uiView: YouTubePlayerHostView, context: Context) {
+        uiView.show(controller)
     }
 
-    private func attach(to container: UIView) {
-        let wv = controller.webView!
+    static func dismantleUIView(_ uiView: YouTubePlayerHostView, coordinator: ()) {
+        uiView.letGo()
+    }
+}
+
+/// The view a card (or Watch) shows a player in. It is the only thing that moves the player's web view while
+/// it is mounted: it takes the web view in when it is given a player, again whenever it finds the web view
+/// elsewhere as it joins a window or lays out (so a claim can never be left without its picture), and hands the
+/// player back to the pool when it is taken down.
+final class YouTubePlayerHostView: UIView {
+    private weak var controller: YouTubePlayerController?
+
+    /// Show `next` here (idempotent). The last view asked to show a player holds it.
+    func show(_ next: YouTubePlayerController) {
+        if controller !== next { letGo() }
+        controller = next
+        next.host = self
+        attachIfNeeded()
+    }
+
+    /// This view is going away, or shows another player now.
+    func letGo() {
+        guard let previous = controller else { return }
+        controller = nil
+        guard previous.host === self else { return }
+        previous.host = nil
+        previous.noteShown()
+        #if DEBUG
+        FeedDebugTrail.shared.note("host lets go \(FeedDebugTrail.short(previous.videoId))")
+        #endif
+        YouTubePlayerPool.shared.reclaim(previous)
+    }
+
+    /// Whether the player's web view sits in this view (the picture is where the card is).
+    var showsPlayer: Bool {
+        guard let controller, controller.host === self, let webView = controller.webView else { return false }
+        return webView.superview === self
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window != nil { attachIfNeeded() }
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        attachIfNeeded()
+    }
+
+    private func attachIfNeeded() {
+        guard let controller, controller.host === self, let wv = controller.webView, wv.superview !== self else { return }
         wv.removeFromSuperview()
         wv.autoresizingMask = []
         wv.translatesAutoresizingMaskIntoConstraints = false
@@ -661,14 +755,18 @@ struct YouTubeEmbedView: UIViewRepresentable {
         // With the only subtree hidden there would be nothing left for VoiceOver
         // to focus, so the container itself becomes the element that the SwiftUI
         // `.accessibilityLabel("Video: …")` names.
-        container.isAccessibilityElement = !youTubeControls
-        container.accessibilityTraits = youTubeControls ? [] : .image
-        container.addSubview(wv)
+        isAccessibilityElement = !youTubeControls
+        accessibilityTraits = youTubeControls ? [] : .image
+        addSubview(wv)
         NSLayoutConstraint.activate([
-            wv.leadingAnchor.constraint(equalTo: container.leadingAnchor),
-            wv.trailingAnchor.constraint(equalTo: container.trailingAnchor),
-            wv.topAnchor.constraint(equalTo: container.topAnchor),
-            wv.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+            wv.leadingAnchor.constraint(equalTo: leadingAnchor),
+            wv.trailingAnchor.constraint(equalTo: trailingAnchor),
+            wv.topAnchor.constraint(equalTo: topAnchor),
+            wv.bottomAnchor.constraint(equalTo: bottomAnchor),
         ])
+        controller.noteShown()
+        #if DEBUG
+        FeedDebugTrail.shared.note("host takes \(FeedDebugTrail.short(controller.videoId)) window \(window == nil ? 0 : 1)")
+        #endif
     }
 }

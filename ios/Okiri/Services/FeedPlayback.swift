@@ -137,6 +137,12 @@ nonisolated enum FeedPlayerPolicy {
         shouldPlay && !hasFrame && !failed
     }
 
+    /// The accessibility identifier of the feed's one mounted player (never spoken): it says whether the player's
+    /// own view sits in the card, which is what the UI tests check after every swipe.
+    static func playerIdentifier(isShown: Bool) -> String {
+        isShown ? "feed-video-player" : "feed-video-player-detached"
+    }
+
     /// The card after `id` in the feed (where "Not interested" moves on to).
     static func nextId(after id: String?, in items: [FeedItem]) -> String? {
         guard let id, let index = items.firstIndex(where: { $0.id == id }) else { return nil }
@@ -148,6 +154,171 @@ nonisolated enum FeedPlayerPolicy {
     static func recoveryId(after item: FeedItem, in items: [FeedItem]) -> String? {
         guard let index = items.firstIndex(where: { $0.id == item.id }), let video = item.video else { return nil }
         return items.dropFirst(index + 1).first { $0.video?.videoId != video.videoId }?.id
+    }
+}
+
+// MARK: - Pager
+
+/// Which post the feed is on. The feed bugs of 11 December ("audio plays but the picture is frozen", "it just
+/// auto scrolls back up") came from a current post that could differ from the post on screen: it followed the
+/// scroll position while a drag was only beginning, and a drag judged "short" by its length at lift was pulled
+/// back afterwards although its speed had carried it to the next post. The rules here:
+///   • the current post changes only when the scroll view has SETTLED on another post, or when the feed itself
+///     asks for a post while it is settled (`setPage`);
+///   • a drag that ends where it began leaves the current post alone, whatever the position reported on the way;
+///   • a finger resting on the feed moves nothing and unsettles nothing;
+///   • content can move with no phase reported at all (opening on a saved position does: the scroll view jumps
+///     there silently), so content that moves off its resting place unsettles the feed whether or not a phase
+///     said so, and content that then lies still settles it again. The same watch is the safeguard should an
+///     "idle" report ever go missing: content lying still where it last rested, or where the lifted finger sent
+///     it, is settled whatever was last reported. (No missing report has been observed.)
+/// Where a gesture comes to rest is decided once, when the finger lifts (`FeedPagerPlan`); nothing scrolls the
+/// feed back afterwards.
+nonisolated struct FeedPagerState: Equatable, Sendable {
+    /// SwiftUI's `ScrollPhase`, view-free.
+    enum Phase: Equatable, Sendable {
+        case idle, tracking, interacting, decelerating, animating
+    }
+
+    /// The post that owns playback, the player's view and the learning evidence.
+    private(set) var currentID: String?
+    /// The scroll view rests on a post (a touch that has moved nothing leaves it so).
+    private(set) var isSettled = true
+    /// Where the content rested when the current post was last confirmed (nil: not known yet).
+    private(set) var restOffset: Double?
+    /// The last phase the scroll view reported.
+    private(set) var lastPhase: Phase = .idle
+
+    init() {}
+
+    /// The scroll view changed phase at content offset `offset`, in a container `container` high, with its
+    /// position reporting `positionID`. Returns whether the current post changed.
+    @discardableResult
+    mutating func phaseChanged(to phase: Phase, offset: Double, container: Double, positionID: String?) -> Bool {
+        lastPhase = phase
+        switch phase {
+        case .tracking:
+            // A finger on a resting feed: nothing has moved. On a moving feed it stays unsettled.
+            if isSettled, restOffset == nil { restOffset = offset }
+            return false
+        case .interacting, .decelerating, .animating:
+            if isSettled, restOffset == nil { restOffset = offset }
+            isSettled = false
+            return false
+        case .idle:
+            isSettled = true
+            let before = currentID
+            if let rest = restOffset, currentID != nil,
+               abs(offset - rest) < max(1, container * Tuning.feedPagerSamePostShare) {
+                // Back on the post it left: a short drag, or a touch.
+                restOffset = offset
+                return false
+            }
+            restOffset = offset
+            if let positionID { currentID = positionID }
+            return currentID != before
+        }
+    }
+
+    /// The scroll position has reported `positionID` for `Tuning.feedPagerHoldMilliseconds` with the feed at rest:
+    /// cards came or went under a resting feed, or the report arrived after the scroll had settled.
+    @discardableResult
+    mutating func positionHeld(_ positionID: String?, offset: Double?) -> Bool {
+        guard isSettled, let positionID, positionID != currentID else { return false }
+        currentID = positionID
+        if let offset { restOffset = offset }
+        return true
+    }
+
+    /// Whether content at `offset` has left its resting place while the pager still reads the feed as settled.
+    func hasLeftRest(at offset: Double) -> Bool {
+        guard isSettled, let rest = restOffset else { return false }
+        return abs(offset - rest) > Tuning.feedPagerRestTolerance
+    }
+
+    /// The content moved to `offset`. Off its resting place the feed is not settled, whether or not the scroll
+    /// view reported a phase for it. Returns whether that changed.
+    @discardableResult
+    mutating func contentMoved(to offset: Double) -> Bool {
+        guard hasLeftRest(at: offset) else { return false }
+        isSettled = false
+        return true
+    }
+
+    /// The content has lain still at `offset` for `Tuning.feedPagerQuietMilliseconds` while the feed was not
+    /// settled. It is settled when it lies where it last rested (the post has not changed), where the lifted
+    /// finger sent it (`target`), or anywhere when no gesture was reported at all (the page's size changed under
+    /// it). A finger holding the feed between two posts settles nothing. Returns whether the feed settled.
+    @discardableResult
+    mutating func contentQuiet(at offset: Double, target: Double?, positionID: String?) -> Bool {
+        guard !isSettled else { return false }
+        if let rest = restOffset, abs(offset - rest) <= Tuning.feedPagerRestTolerance, currentID != nil {
+            isSettled = true
+            return true
+        }
+        let reached = target.map { abs(offset - $0) <= Tuning.feedPagerRestTolerance } ?? false
+        guard reached || lastPhase == .idle || lastPhase == .tracking else { return false }
+        isSettled = true
+        restOffset = offset
+        if let positionID { currentID = positionID }
+        return true
+    }
+
+    /// The feed asks for a post (the first page, a restored position, "next" after a practice card). At rest it
+    /// is current at once; during a scroll the settle decides.
+    @discardableResult
+    mutating func setPage(_ id: String?) -> Bool {
+        restOffset = nil
+        guard isSettled, id != currentID else { return false }
+        currentID = id
+        return true
+    }
+}
+
+/// Where a finger lifting off the feed lets it come to rest.
+nonisolated enum FeedPagerPlan {
+    /// Which page the content is on at `offset`: the page whose top edge is nearest, and how far the content is
+    /// from that edge. Pages are the feed's posts in order, each `shares[i]` of the container high (the footer,
+    /// when shown, is a page too). The tops are computed, not read from the scroll view, so this is the check on
+    /// it: a lazy stack scrolls to a post it has not laid out yet by estimate and can come to rest elsewhere.
+    static func page(at offset: Double, shares: [Double], container: Double) -> (index: Int, distance: Double)? {
+        guard offset.isFinite, container.isFinite, container > 0, !shares.isEmpty else { return nil }
+        var top = 0.0
+        var best: (index: Int, distance: Double)? = nil
+        for (index, share) in shares.enumerated() {
+            let distance = abs(offset - top)
+            if best == nil || distance < best!.distance { best = (index, distance) }
+            top += container * max(0, share)
+        }
+        return best
+    }
+
+    enum Rest: Equatable, Sendable {
+        /// Back to this offset, exactly (the post the gesture began on).
+        case stay(Double)
+        /// Not a gesture from a resting post (a feed caught in flight and barely moved): the scroll view's own
+        /// alignment decides. A scroll the feed itself asks for is not a gesture and is never placed at all.
+        case native
+        /// One post on, in the gesture's direction: aim at this offset (inside the next post) and let the
+        /// scroll view align it to that post.
+        case advance(aim: Double)
+    }
+
+    /// `start` is the offset the gesture began at, `projected` where the scroll view would stop by itself (its
+    /// speed included), `restOffset` where the feed last rested. A gesture whose projection stays within
+    /// `Tuning.feedPagerStayShare` of a page of its start does not change the post; a longer drag or a quick
+    /// flick, however short, moves exactly one post on.
+    static func rest(start: Double, projected: Double, restOffset: Double?, container: Double) -> Rest {
+        guard start.isFinite, projected.isFinite, container.isFinite, container > 0 else { return .native }
+        let travel = projected - start
+        guard abs(travel) < container * Tuning.feedPagerStayShare else {
+            // The scroll view's own paging takes the post nearest the projection, so a projection short of
+            // half a page went back. Aim past the midpoint; a harder fling keeps its own (further) projection.
+            let reach = max(abs(travel), container * Tuning.feedPagerAdvanceReach)
+            return .advance(aim: start + (travel < 0 ? -reach : reach))
+        }
+        if let restOffset, abs(start - restOffset) <= Tuning.feedPagerRestTolerance { return .stay(restOffset) }
+        return .native
     }
 }
 

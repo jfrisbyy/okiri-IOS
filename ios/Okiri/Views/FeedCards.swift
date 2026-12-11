@@ -127,8 +127,7 @@ struct FeedCardPage: View {
                                savedKeys: savedKeys, insets: insets, actions: actions, presentation: presentation)
         } else {
         ZStack {
-            card
-                .videoSpeedScrub(item.kind.isVideo ? controller : nil)   // wave 4: scrub sideways for speed
+            scrubbableCard
             scrims
             heartBurst
             if isUserPaused { pausedGlyph }
@@ -138,6 +137,17 @@ struct FeedCardPage: View {
         // Wave 5: every feed card is dark in both appearances (pass 3, light mode).
         .environment(\.colorScheme, .dark)
         .task(id: burstCount) { await runBurst() }
+        }
+    }
+
+    /// The card, with the sideways speed scrub on a video (wave 4). The choice is by the post's kind, which never
+    /// changes, and not by whether it has its player yet: the card must not be rebuilt when the feed settles on it.
+    @ViewBuilder
+    private var scrubbableCard: some View {
+        if item.kind.isVideo {
+            card.videoSpeedScrub(controller)
+        } else {
+            card
         }
     }
 
@@ -512,6 +522,7 @@ struct FeedShortCard: View {
                                                onPlaybackChange: onPlaybackChange, onTimeSample: onTimeSample))
                     .accessibilityElement()
                     .accessibilityLabel("Video: \(item.title)")
+                    .accessibilityIdentifier(FeedPlayerPolicy.playerIdentifier(isShown: controller.isShown))
             }
             if preparation == .unavailable {
                 FeedUnavailableNotice()
@@ -617,6 +628,7 @@ struct FeedClipCard: View {
                                                onPlaybackChange: onPlaybackChange, onTimeSample: onTimeSample))
                     .accessibilityElement()
                     .accessibilityLabel("Video clip: \(item.title)")
+                    .accessibilityIdentifier(FeedPlayerPolicy.playerIdentifier(isShown: controller.isShown))
             }
             if preparation == .unavailable {
                 FeedUnavailableNotice()

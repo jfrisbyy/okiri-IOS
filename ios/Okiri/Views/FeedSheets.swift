@@ -455,6 +455,11 @@ struct FeedShadowingSheet: View {
     @State private var transcribeTask: Task<Void, Never>?
     /// A Say-it card's French was shown in this sheet.
     @State private var revealed = false
+    /// A guest tapped the mic: the sign-in call to action is showing (nothing was recorded).
+    @State private var signInAsked = false
+
+    /// A guest's attempt could not be heard (speech recognition needs a session): the mic asks to sign in instead.
+    private var asksToSignIn: Bool { store.guestAccess(on: .card).asksToSignIn }
 
     /// The English stands in for the line until an attempt or a reveal (Say-it cards).
     private var hidesLine: Bool {
@@ -483,7 +488,11 @@ struct FeedShadowingSheet: View {
                     .buttonStyle(.okiriGlass)
                 }
                 micAvailabilityCard
-                stageContent
+                if signInAsked, asksToSignIn {
+                    GuestSignInCard(feature: .speaking, surface: .card)
+                } else {
+                    stageContent
+                }
                 micRow
             }
             .padding(.horizontal, Space.xl)
@@ -641,6 +650,12 @@ struct FeedShadowingSheet: View {
         if recorder.isRecording {
             Haptics.select()
             finishRecording()
+            return
+        }
+        // A guest: ask to sign in; the microphone never starts and nothing is sent.
+        if asksToSignIn {
+            Haptics.tap()
+            signInAsked = true
             return
         }
         if let notice = FeedShadowing.micNotice(for: recorder.availability) {

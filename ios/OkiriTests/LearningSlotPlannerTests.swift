@@ -197,6 +197,27 @@ struct LearningSlotPlannerTests {
         #expect(LearningSlotPlanner.pick([], targets: t, session: session, profile: profile()) == nil)
     }
 
+    /// Bundled speaking prompts serve no concept and never run out. Alone they are not "something else left":
+    /// they used to take every learning slot once each concept in play had had its one card.
+    @Test func speakingPromptsAloneDoNotShutOutTheConceptsAlreadyShown() throws {
+        let t = targets([input("weak", mastery: 0.2, observations: 8), input("other", mastery: 0.5)])
+        var session = LearningPlannerSession()
+        session.shown(micro("weak"))
+        session.shown(micro("other"))
+        let prompt = LearningCardCandidate(id: "speak:p1", kind: .speakPrompt)
+        let mixed = [prompt, meaning("weak", id: "w")]
+        let pick = try #require(LearningSlotPlanner.pick(mixed, targets: t, session: session, profile: profile()))
+        #expect(mixed[pick].id == "check:w", "a check on a concept already shown is worth more than a casual prompt")
+        // A concept the session has not touched still goes before both.
+        let withNew = mixed + [meaning("new", id: "n")]
+        let third = targets([input("weak", mastery: 0.2, observations: 8), input("other", mastery: 0.5),
+                             input("new", mastery: 0.5)])
+        let fresh = try #require(LearningSlotPlanner.pick(withNew, targets: third, session: session, profile: profile()))
+        #expect(withNew[fresh].conceptId == "new")
+        // With nothing but prompts on offer a prompt fills the slot, as before.
+        #expect(LearningSlotPlanner.pick([prompt], targets: t, session: session, profile: profile()) == 0)
+    }
+
     @Test func theFlowBiasEasesOffTeachingAndProductionAndStretchesWhenCruising() throws {
         let t = targets([input("new-a", state: .neverObserved, observations: 0), input("in-play", mastery: 0.5)])
         let pool = [micro("new-a"), meaning("in-play", id: "m"), scene("in-play")]

@@ -1090,11 +1090,10 @@ have the same files under `ios/` and `backend/`, and the checks below ran on `ee
 - Linux harness, full: **2093 tests in 182 suites passed, 1 known issue** (ENG-FEED, the feed-surfacing goldens),
   no warning. Lints clean: import, foundation, language, privacy manifest, Kids safety. Feed fixtures in step,
   registries clean. No backend file changed.
-- Native-kit screenshots: on `e1c45d7` (an earlier commit of this branch) all eleven `NativeKitScreenshotTests`
-  passed ([run 48707003348](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48707003348); that run's one
-  failure was this branch's own quick-flick test before it was finished). A run on `ee90f5d`
-  ([48741147010](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48741147010)) was still going when this
-  line was written.
+- Native-kit screenshots green on `ee90f5d`
+  ([run 48741147010](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48741147010)): all eleven
+  `NativeKitScreenshotTests` and the six `NativeHomeUITests`, as a guest on the bundled fixtures. The PNGs were
+  not compared with the kit's boards.
 - Not run: nothing on a phone, and the simulator does not play YouTube (see "What the simulator cannot show").
   The DEBUG-only pager trail and the `-okiri-pager-native`, `-okiri-feed-top` launch arguments are compiled out
   of a release build.

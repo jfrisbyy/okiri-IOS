@@ -95,6 +95,7 @@ Services/TranslationService.swift
 Services/Tuning.swift
 Services/YouTubeService.swift
 State/AppStore.swift
+State/AppStore+LevelCheck.swift   # engine v3: the level check's skills (owner decision D1)
 State/WorkspaceNavigation.swift
 Models/FeedWireV2.swift            # FE-0 feed contract (wire types)
 Models/TargetLanguageConfig.swift  # FE-21 language plumbing

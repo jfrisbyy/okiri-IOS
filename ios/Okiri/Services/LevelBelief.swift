@@ -22,13 +22,17 @@
 //     (`PlacementEngine.levelBelief` counts a missed concept once).
 //   • P(level | facts) starts centred on the level the store reads (the placement, or
 //     a level restored from the account) and takes each fact with the test's rates:
-//     an item at or below the level is known 85 % of the time, one band above 20 %,
-//     further up 5 %, otherwise guessed.
+//     an item below the level is known 85 % of the time, one at the level 80 %
+//     (`Tuning.levelBeliefAtLevelRate`), one band above 20 %, further up 5 %,
+//     otherwise guessed.
 //   • A skill missed cold stays a miss for `Tuning.levelBeliefMissHoldDays`, whatever
 //     follows: a missed skill is taught next, and the right answer that follows the
 //     teaching says the lesson worked, not that the level was right after all.
 //   • A fact fades (`Tuning.levelBeliefForgetPerDay`), so a learner who really moves
 //     is found again and last season's misses do not hold them down.
+//   • A level that has just moved may go further the same way but not back for
+//     `Tuning.levelBeliefReversalDays`: a learner on the edge of two bands is read at
+//     one of them, not at each in turn.
 //   • The READ level moves only when the belief is clear: up to band b once
 //     P(level ≥ b) reaches `Tuning.levelBeliefSwitch`, down to band b once
 //     P(level ≤ b) does, and only on the word of at least
@@ -41,10 +45,18 @@
 //  Graded answers that are not cold still move θ, but only inside the band the
 //  belief reads (`LevelBelief.held`): teaching is not evidence of level.
 //
-//  What this does NOT do: ask anything new. It reads the cold answers the lessons
-//  already ask. Inside Foundation those are few above A1 (the checks on placement's
-//  own seeds), so a level check (a few cold items a day at the read band and one
-//  above) would make it much faster; that is an owner decision (engine-10-1).
+//  The belief itself asks nothing. It reads the cold answers the lessons already ask,
+//  and inside Foundation those are few above A1 (the checks on placement's own
+//  seeds), so on their evidence alone a learner placed too low was never found.
+//
+//  THE LEVEL CHECK (owner decision D1, 10 December 2026; `LevelCheck` below) asks:
+//  a few cold items a day at the band the belief reads and one band above, inside
+//  Foundation too. This reverses engine-10-1 for these items only, and only because
+//  a level-check answer is a fact about the LEVEL and nothing else: it seeds no
+//  curriculum, books no mastery evidence and opens no skill, so nothing above A1 is
+//  taught before reading opens. The cadence is five a day in the learner's first
+//  week of checks, two a day after, and one every four days once the belief is
+//  settled. The learner reads each one as a "Quick check".
 //
 
 import Foundation
@@ -68,6 +80,20 @@ nonisolated struct LevelBelief: Codable, Equatable, Sendable {
     private(set) var read: CEFRLevel
     /// One fact per skill, oldest first.
     private(set) var facts: [Fact] = []
+
+    // The level check's own record (`LevelCheck`). Optional, so a belief stored by an
+    // earlier build still decodes.
+    /// When this belief answered its first level check (its first week starts here).
+    private(set) var checkStartedAt: Date?
+    /// The day of the latest level-check answer (the store's day key).
+    private(set) var checkDayKey: String?
+    /// Level checks answered on `checkDayKey`.
+    private(set) var checksThatDay: Int?
+    /// When the latest level check was answered.
+    private(set) var lastCheckAt: Date?
+    /// When the read level last moved, and whether it moved up.
+    private(set) var lastChangeAt: Date?
+    private(set) var lastChangeUp: Bool?
 
     init(around level: CEFRLevel) {
         anchor = level
@@ -93,7 +119,12 @@ nonisolated struct LevelBelief: Codable, Equatable, Sendable {
     /// P(a right answer) on an item of `band` for a learner at `level`: the placement
     /// test's answer model (`Tuning.placementKnownRate` and its neighbours).
     static func pCorrect(level: CEFRLevel, band: Int, guess: Double) -> Double {
-        let known = band <= level.order ? Tuning.placementKnownRate
+        // A band the learner is still working through is known less surely than one
+        // behind them. Read at the placement's single rate, one cold miss at the
+        // learner's own band said "a band lower" five to one, and a steady learner's
+        // level flapped on a couple of slips.
+        let known = band < level.order ? Tuning.placementKnownRate
+            : band == level.order ? Tuning.levelBeliefAtLevelRate
             : band == level.order + 1 ? Tuning.placementNextBandRate : Tuning.placementFarBandRate
         let g = min(Tuning.levelBeliefMaxGuess, max(0, guess.isFinite ? guess : 0))
         return known + (1 - known) * g
@@ -133,9 +164,14 @@ nonisolated struct LevelBelief: Codable, Equatable, Sendable {
         // `levelBeliefMinFacts` skills (as a placement needs two right answers at a band).
         let hitsAbove = facts.filter { $0.correct && $0.band > read.order }.count
         let missesAtOrBelow = facts.filter { !$0.correct && $0.band <= read.order }.count
-        if hitsAbove >= Tuning.levelBeliefMinFacts,
+        // A level that has just moved does not move straight back: for
+        // `levelBeliefReversalDays` it may go further the same way, never the other.
+        let recent = lastChangeAt.map { now.timeIntervalSince($0) < Tuning.levelBeliefReversalDays * 86_400 } ?? false
+        let mayRise = !(recent && lastChangeUp == false)
+        let mayFall = !(recent && lastChangeUp == true)
+        if mayRise, hitsAbove >= Tuning.levelBeliefMinFacts,
            let up = levels.last(where: { $0.order > read.order && atLeast($0) >= Tuning.levelBeliefSwitch }) { return up }
-        if missesAtOrBelow >= Tuning.levelBeliefMinFacts, let down = levels.last(where: { level in
+        if mayFall, missesAtOrBelow >= Tuning.levelBeliefMinFacts, let down = levels.last(where: { level in
             level.order < read.order
                 && zip(levels, p).filter { $0.0.order <= level.order }.map(\.1).reduce(0, +) >= Tuning.levelBeliefSwitch
         }) { return down }
@@ -163,8 +199,25 @@ nonisolated struct LevelBelief: Codable, Equatable, Sendable {
         if facts.count > Tuning.levelBeliefMaxFacts { facts.removeFirst(facts.count - Tuning.levelBeliefMaxFacts) }
         let supported = supportedLevel(now: now)
         guard supported != read else { return nil }
+        lastChangeUp = supported.order > read.order
+        lastChangeAt = now
         read = supported
         return supported
+    }
+
+    // MARK: The level check's record
+
+    /// Level checks answered on the day `dayKey`.
+    func checksAnswered(on dayKey: String) -> Int {
+        checkDayKey == dayKey ? max(0, checksThatDay ?? 0) : 0
+    }
+
+    /// One level check was answered on the day `dayKey` (its answer is observed apart).
+    mutating func noteLevelCheck(dayKey: String, now: Date) {
+        if checkStartedAt == nil { checkStartedAt = now }
+        checksThatDay = checksAnswered(on: dayKey) + 1
+        checkDayKey = dayKey
+        lastCheckAt = now
     }
 
     // MARK: Ability inside the read band
@@ -178,6 +231,112 @@ nonisolated struct LevelBelief: Codable, Equatable, Sendable {
         let next = CEFRLevel.allCases.first { $0.order == level.order + 1 }
         let upper = next.map { Tuning.levelThetaFloor(for: $0) + Tuning.levelHysteresis - Tuning.levelBeliefEdgeMargin } ?? .infinity
         return min(upper, max(lower, theta))
+    }
+}
+
+// MARK: - The level check (owner decision D1)
+
+/// How many cold items the level check asks today, at which band and on which
+/// skills. Pure: the store supplies the belief and the skills that have probe
+/// content (`AppStore.levelCheckSkills`), the lesson selector carries the result as
+/// quick checks, and the store records each answer as a fact about the level only
+/// (`AppStore.recordReview`).
+nonisolated enum LevelCheck {
+    /// The id prefix of a level-check item's own probe record.
+    static let gapIdPrefix = "levelcheck-"
+
+    static func gapId(conceptId: String, session: Int) -> String { "\(gapIdPrefix)\(conceptId)-\(session)" }
+
+    static func isCheckGapId(_ id: String) -> Bool { id.hasPrefix(gapIdPrefix) }
+
+    /// One skill the check could ask about.
+    nonisolated struct Skill: Equatable, Sendable {
+        var id: String
+        var band: CEFRLevel
+        /// Cold right now: not in this lesson, not taught or practised in the last days.
+        var rested: Bool
+    }
+
+    /// P(level), A1 first, with every level above `ceiling` folded into `ceiling`: no
+    /// item above the authored bands exists, so the check cannot tell those apart.
+    static func folded(_ belief: LevelBelief, ceiling: CEFRLevel, now: Date) -> [(level: CEFRLevel, p: Double)] {
+        var out: [(level: CEFRLevel, p: Double)] = []
+        for (level, p) in zip(CEFRLevel.allCases, belief.distribution(now: now)) {
+            if level.order <= ceiling.order || out.isEmpty {
+                out.append((level, p))
+            } else {
+                out[out.count - 1].p += p
+            }
+        }
+        return out
+    }
+
+    /// The belief is settled once one level (of those the check can tell apart) holds
+    /// `Tuning.levelCheckSettledBelief` of it and the read level has not moved for
+    /// `Tuning.levelCheckWatchDays`. Facts fade, so a settled belief opens again by
+    /// itself and the check returns to its daily rhythm.
+    static func isSettled(_ belief: LevelBelief, ceiling: CEFRLevel, now: Date) -> Bool {
+        // A level that has just moved is watched daily for a while, however sure the belief.
+        if let changed = belief.lastChangeAt, now.timeIntervalSince(changed) < Tuning.levelCheckWatchDays * 86_400 {
+            return false
+        }
+        return (folded(belief, ceiling: ceiling, now: now).map { $0.p }.max() ?? 0) >= Tuning.levelCheckSettledBelief
+    }
+
+    /// Level-check items the learner may still be asked on the day `dayKey`.
+    static func allowance(_ belief: LevelBelief, ceiling: CEFRLevel, dayKey: String, now: Date) -> Int {
+        if isSettled(belief, ceiling: ceiling, now: now) {
+            guard let last = belief.lastCheckAt else { return Tuning.levelCheckSettledPerVisit }
+            let days = now.timeIntervalSince(last) / 86_400
+            return days >= Tuning.levelCheckSettledEveryDays ? Tuning.levelCheckSettledPerVisit : 0
+        }
+        let firstWeek = belief.checkStartedAt.map {
+            now.timeIntervalSince($0) < Tuning.levelCheckFirstWeekDays * 86_400
+        } ?? true
+        let quota = firstWeek ? Tuning.levelCheckFirstWeekPerDay : Tuning.levelCheckLaterPerDay
+        return max(0, quota - belief.checksAnswered(on: dayKey))
+    }
+
+    /// The band the next items are asked at: the higher of the two likeliest levels
+    /// (the band only the higher one holds, so the answer separates them), kept to the
+    /// band the belief reads and one band above, and to bands in `supply`.
+    static func band(_ belief: LevelBelief, ceiling: CEFRLevel, supply: Set<CEFRLevel>, now: Date) -> CEFRLevel? {
+        let ranked = folded(belief, ceiling: ceiling, now: now).sorted {
+            $0.p != $1.p ? $0.p > $1.p : $0.level.order < $1.level.order
+        }
+        let informative = ranked.prefix(2).map { $0.level.order }.max() ?? belief.read.order
+        let above = belief.read.order + 1
+        let wanted = min(above, max(belief.read.order, informative))
+        let other = wanted == above ? belief.read.order : above
+        for order in [wanted, other] {
+            if let level = supply.first(where: { $0.order == order }) { return level }
+        }
+        return nil
+    }
+
+    /// The skills today's level check asks next, at most `limit`: rested skills of the
+    /// chosen band, those the belief holds no fact on first, then those whose fact is
+    /// oldest. A skill answered within `Tuning.levelCheckSkillRestDays` waits (a fresh
+    /// answer on it would replace its own fact and add none). `rotation` varies which
+    /// of several equal skills goes first from one session to the next.
+    static func plan(_ belief: LevelBelief, skills: [Skill], dayKey: String, limit: Int, rotation: Int,
+                     now: Date) -> [String] {
+        guard limit > 0, let ceiling = skills.map(\.band).max(by: { $0.order < $1.order }) else { return [] }
+        let allowed = min(limit, allowance(belief, ceiling: ceiling, dayKey: dayKey, now: now))
+        guard allowed > 0 else { return [] }
+        let factAt = Dictionary(belief.facts.map { ($0.key, $0.at) }, uniquingKeysWith: { a, b in max(a, b) })
+        let restedSince = now.addingTimeInterval(-Tuning.levelCheckSkillRestDays * 86_400)
+        let open = skills.filter { skill in skill.rested && (factAt[skill.id].map { $0 < restedSince } ?? true) }
+        guard let band = band(belief, ceiling: ceiling, supply: Set(open.map { $0.band }), now: now) else { return [] }
+        let pool = open.filter { $0.band == band }.sorted { $0.id < $1.id }
+        guard !pool.isEmpty else { return [] }
+        let shift = ((rotation % pool.count) + pool.count) % pool.count
+        let rotated = Array(pool[shift...] + pool[..<shift])
+        let ordered = rotated.enumerated().sorted { a, b in
+            let fa = factAt[a.element.id] ?? .distantPast, fb = factAt[b.element.id] ?? .distantPast
+            return fa != fb ? fa < fb : a.offset < b.offset
+        }
+        return ordered.prefix(allowed).map { $0.element.id }
     }
 }
 
@@ -225,6 +384,17 @@ nonisolated struct LevelBeliefLedger: Sendable {
         beliefs[language] = belief
         save(defaults)
         return moved
+    }
+
+    /// One level check was answered for `language` on the day `dayKey` (`LevelCheck`).
+    /// Its answer is observed apart, through `observe`.
+    mutating func noteLevelCheck(language: String, level: CEFRLevel, dayKey: String, now: Date, defaults: UserDefaults?) {
+        loadIfNeeded(defaults)
+        var belief = beliefs[language] ?? LevelBelief(around: level)
+        if belief.read != level { belief = LevelBelief(around: level) }
+        belief.noteLevelCheck(dayKey: dayKey, now: now)
+        beliefs[language] = belief
+        save(defaults)
     }
 
     /// Forget `language`'s belief (its record was erased), or every belief.

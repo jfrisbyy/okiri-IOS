@@ -1668,6 +1668,12 @@ final class AppStore {
                       isCheckIn: Bool? = nil, format: AnswerFormat? = nil, now: Date = Date(),
                       independentAnswer: Bool = true) {
         guard let idx = gaps.firstIndex(where: { $0.id == gapId }) else { return }
+        // The level check (owner decision D1): its answer is a fact about the level and nothing else.
+        if LevelCheck.isCheckGapId(gapId) {
+            recordLevelCheckAnswer(at: idx, correct: correct, grade: grade, format: format, now: now,
+                                   independentAnswer: independentAnswer)
+            return
+        }
         var gap = gaps[idx]
         let g = grade ?? (correct ? .good : .again)
         let checkIn = isCheckIn ?? (concept(gap.conceptId)?.state == .mastered)
@@ -1753,6 +1759,29 @@ final class AppStore {
                                                key: gap.conceptId ?? gap.id, band: band, correct: correct,
                                                guess: guess, now: now, defaults: persistence) else { return }
         abilityTheta = AbilityEstimate.centre(of: moved)
+    }
+
+    /// One level-check answer (`LevelCheck`, owner decision D1). The item's own record
+    /// is marked answered and the day counts as practised; the answer becomes a fact
+    /// in the level belief. It books no mastery evidence and seeds no curriculum, so a
+    /// check above A1 teaches nothing inside Foundation (engine-10-1 holds for
+    /// everything except the level read). A correct retry is not a cold answer.
+    private func recordLevelCheckAnswer(at idx: Int, correct: Bool, grade: ReviewGrade?, format: AnswerFormat?,
+                                        now: Date, independentAnswer: Bool) {
+        var gap = gaps[idx]
+        let firstAnswer = gap.reviewCount == 0
+        gap.fsrs = FSRS.review(state: gap.fsrs, grade: grade ?? (correct ? .good : .again), now: now)
+        gap.lastReviewedAt = now
+        gap.nextReviewAt = gap.fsrs?.dueAt ?? now.addingTimeInterval(86_400)
+        gap.reviewCount += 1
+        gaps[idx] = gap
+        masteryDays.insert(dayKey(now))
+        if firstAnswer, !(correct && !independentAnswer) {
+            levelBeliefs.noteLevelCheck(language: activeLanguageCode, level: latchedLevel, dayKey: dayKey(now),
+                                        now: now, defaults: persistence)
+            noteColdLevelEvidence(gap, correct: correct, format: format ?? .probe, now: now)
+        }
+        save()
     }
 
     /// The level belief for the active target, if cold answers have begun one (diagnostics, tests).

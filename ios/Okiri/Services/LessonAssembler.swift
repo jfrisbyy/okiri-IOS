@@ -40,13 +40,14 @@ struct LessonAssembler {
         for item in output.items {
             if let gap = byId[item.gapId] {
                 resolved.append((item, gap))
-                if item.role == .probe { probeGapId = gap.id }
+                if item.role == .probe, !LevelCheck.isCheckGapId(gap.id) { probeGapId = gap.id }
             } else if item.role == .probe || item.role == .checkIn, let concept = store.concept(item.conceptId),
                       let gap = store.materializeProbeGap(id: item.gapId, for: concept, now: output.request.now) {
                 // A probe — or a check-in on a concept with no gaps of its own — is a
                 // real French probe item built from the content's `probes` (B13).
                 resolved.append((item, gap))
-                if item.role == .probe {
+                // A level check (owner decision D1) opens nothing: no curriculum is seeded for it.
+                if item.role == .probe, !LevelCheck.isCheckGapId(gap.id) {
                     probeGapId = gap.id
                     // engine-4-4: a blind-spot probe is the only way these concepts are
                     // ever reached, so give the concept its curriculum at the same time.

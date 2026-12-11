@@ -814,6 +814,23 @@ the rest say "No captions for this video yet". The overlay on every video needs 
 needs the caption provider to stop refusing (plan or rate limit: an owner item, and the deploy steward's run).
 Nothing on this branch changes the backend.
 
+**HANDOVER claude/p24-feed-bugs @ f59be96: bug 2, the store layout only when the server's store mode is on**
+(`Tuning.storeModeForcedOnAppStore` false; no YouTube-controls player and no store layout as a captions fallback;
+"Captions loading…" / "No captions for this video yet" on Okiri's player; Watch never shows the store layout
+outside store mode). Checks run on `f59be96`: Apple build gate green on `okiri`, `okiri-school-workspaces` and
+`okiri-kids` ([run 48702697767](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48702697767)); Linux harness
+`StoreMode|RemoteConfig`, 50 tests in 3 suites passed; import, foundation, language and privacy-manifest lints
+clean, feed fixtures in step. On later commits of this branch, which contain `f59be96`: the full Linux harness,
+2073 tests in 179 suites passed with the 2 known issues (EngineEval feed surfacing and launch goldens), no
+warning, on `e1c45d7`; the simulator's speech group green and home-and-playback green apart from this branch's own
+new pager tests (bugs 1 and 4, below) on `3284ee2` and `ed5ef42`. Not run: nothing on a phone; the simulator has
+not run on `f59be96` by itself. Files: `Tuning.swift` (one value, one appended block), `RemoteConfig.swift`
+(comments), `StoreMode.swift` (`FeedCaptionState`), `FeedModel.swift` (`needsPlayerCaptions` → `captionState`),
+`FeedCards.swift`, `FeedCaptionViews.swift`, `FeedView.swift`, `YouTubeEmbedView.swift`, `WatchPlayerView.swift`,
+`StoreModeTests.swift`, `RemoteConfigTests.swift`. No backend file. The later commit `3284ee2` adds one more
+bug 2 change, in `RemoteConfigLaunch.swift` (the server is asked before StoreKit's channel probe); it comes with
+the bugs 1 and 4 handover. **For the owner and the deploy steward:** the captions finding above (79 of 3,875).
+
 ### Bugs 1 and 4: "i hear audio but the visual is frozen", "it just auto scrolls back up"
 
 **One cause for both: the feed's current post could differ from the post on screen.** The current post owns the

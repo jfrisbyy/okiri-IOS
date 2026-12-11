@@ -746,3 +746,23 @@ v3 device branch (`claude/p24-engine-v3-device`, session E2) as it appears. WIP 
   - **For the deploy steward: nothing new.** This batch changes no file under `backend/`. The list in the 01:20
     entry stands (0071, 0072, then `events`, `feed`, `enrich`, `refresh`, `ingest`, `search`; HQ v1.1 as before;
     Kids undeployed).
+- 11 Dec 03:15 · **`main` → `0d7404c`** (fast-forward from `482e97e`) at 02:09: engine v3 device items 3 and 4, as
+  in the entry above. Nobody else had moved `main`.
+  - macOS build gate on `main` itself:
+    [run 48695843295](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48695843295) green on `0d7404c` (all
+    three builds). No backend file changed, so backend CI did not run.
+  - **Simulator tests on `main` at `0d7404c`**
+    ([run 48695843383](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48695843383), two attempts): speech
+    group green both times. home-and-playback, first attempt 58 of 60: the same two tests as on `482e97e`, with
+    the same messages (`ReaderSelectionUITests` phrase drag, no gloss term, line 36; `NativeClipPlayerUITests`
+    Play/Pause, lines 57 and 59). F1c re-ran the failed job once on the same commit: 59 of 60, the clip-player test
+    passed and the Reader phrase drag failed again. No other test failed in either attempt.
+  - **What this says, and does not.** The clip-player test is intermittent as recorded (now 7 failures in 15
+    runs). **The Reader phrase-drag test has failed in the last four runs in a row** (`91beaef`, `482e97e`, and
+    both attempts here; 9 in 15 overall). That streak began on `91beaef`, before either engine v3 landing, and
+    `482e97e` has the same app code as `91beaef`, so the landings are not the cause; but the test is no longer
+    usefully intermittent, and nobody owns it. Cause still not proven (session 1's guess: the on-device
+    translation fallback's download popover covers the word sheet). Neither engine v3 batch touches the Reader.
+- 11 Dec 03:15 · **E2 (`claude/p24-engine-v3-device`):** no HANDOVER line after items 3 and 4. Its tip is
+  `cb9f9a7`, a WIP checkpoint of 02:30 (decision log device half, exploration by posterior, the slot's draw, items
+  6 and 7). Not landed. F1c keeps checking about every 45 minutes.

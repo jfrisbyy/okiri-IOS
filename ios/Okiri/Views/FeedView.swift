@@ -96,8 +96,15 @@ private struct FeedWatchRequest: Identifiable {
 private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
     /// Where the feed last rested (nil before its first settle).
     let restOffset: Double?
+    /// Where the last lifted finger sent the feed: the pager reads it when the content has come to lie still.
+    let sentTo: FeedPagerNumber
 
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        place(&target, context: context)
+        sentTo.set(Double(target.rect.minY))
+    }
+
+    private func place(_ target: inout ScrollTarget, context: TargetContext) {
         let start = Double(context.originalTarget.rect.minY)
         let rest = FeedPagerPlan.rest(start: start, projected: Double(target.rect.minY), restOffset: restOffset,
                                       container: Double(context.containerSize.height))
@@ -110,6 +117,23 @@ private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
         case .advance:
             ViewAlignedScrollTargetBehavior(limitBehavior: .alwaysByOne).updateTarget(&target, context: context)
         }
+    }
+}
+
+/// A number the scroll view's callbacks leave for the pager (the content's offset, the offset a lifted finger
+/// sent it to). A reference, so writing it on every scroll frame redraws nothing.
+private nonisolated final class FeedPagerNumber: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value: Double?
+
+    func set(_ next: Double?) {
+        lock.lock(); defer { lock.unlock() }
+        value = next
+    }
+
+    func get() -> Double? {
+        lock.lock(); defer { lock.unlock() }
+        return value
     }
 }
 
@@ -158,8 +182,21 @@ private struct FeedDebugReadout: View {
         .background(Color.black.opacity(0.75))
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, 150)
-        .allowsHitTesting(false)
         .accessibilityHidden(true)
+        // What the UI tests read: whether the pager holds the feed to be settled on its post.
+        .overlay(alignment: .topLeading) {
+            Color.clear
+                .frame(width: 1, height: 1)
+                .accessibilityElement()
+                .accessibilityIdentifier("feed-debug-pager")
+                .accessibilityValue(pagerValue)
+        }
+        .allowsHitTesting(false)
+    }
+
+    private var pagerValue: String {
+        if idle { return "settled" }
+        return "moving"
     }
 }
 #endif
@@ -281,6 +318,9 @@ private struct FeedScreen: View {
     /// Which post the feed is on (`FeedPagerState`): it changes only when the scroll view settles on another
     /// post, never while a drag is under way, so the post that plays is always the post on screen.
     @State private var pager = FeedPagerState()
+    /// The content's offset as last reported, and the offset the last lifted finger sent it to.
+    @State private var pagerOffset = FeedPagerNumber()
+    @State private var pagerSentTo = FeedPagerNumber()
     /// The scroll view's own report of the post at its top edge (it moves during a drag; the pager reads it
     /// once the feed rests).
     @State private var scrollId: String?
@@ -587,7 +627,7 @@ private struct FeedScreen: View {
             }
             .scrollTargetLayout()
         }
-        .scrollTargetBehavior(FeedPagerBehavior(restOffset: pager.restOffset))
+        .scrollTargetBehavior(FeedPagerBehavior(restOffset: pager.restOffset, sentTo: pagerSentTo))
         .scrollPosition(id: $scrollId, anchor: .top)
         #if DEBUG
         .onChange(of: scrollId) { _, id in
@@ -597,9 +637,16 @@ private struct FeedScreen: View {
         .onScrollPhaseChange { _, phase, context in
             updateScrollPhase(to: phase, geometry: context.geometry)
         }
+        .onScrollGeometryChange(for: Double.self) { geometry in
+            Double(geometry.contentOffset.y)
+        } action: { _, offset in
+            contentMoved(to: offset)
+        }
         // A report that changed without a scroll (cards came or went under a resting feed) is adopted once it
         // has held; one that changes because a drag is beginning never is (the feed is no longer at rest).
         .task(id: FeedPagerHold(positionID: scrollId, settled: scrollIsIdle)) { await adoptHeldPosition() }
+        // The scroll view's phases are not always complete: content that lies still settles the feed too.
+        .task(id: scrollIsIdle) { await watchForQuietContent() }
         .scrollIndicators(.hidden)
         .ignoresSafeArea()
     }
@@ -627,6 +674,43 @@ private struct FeedScreen: View {
         if phase == .decelerating { return .decelerating }
         if phase == .animating { return .animating }
         return .interacting
+    }
+
+    /// Every scroll frame: the offset is kept for the quiet watch (no redraw), and content that has left its
+    /// resting place unsettles the feed even when no phase was reported for it.
+    private func contentMoved(to offset: Double) {
+        pagerOffset.set(offset)
+        guard pager.hasLeftRest(at: offset) else { return }
+        #if DEBUG
+        FeedDebugTrail.shared.note("moved y \(Int(offset)) with no phase")
+        #endif
+        pager.contentMoved(to: offset)
+    }
+
+    /// While the feed is not settled: once the content has lain still for `Tuning.feedPagerQuietMilliseconds`,
+    /// the pager reads where it lies (`FeedPagerState.contentQuiet`). A normal settle ends the watch first.
+    private func watchForQuietContent() async {
+        guard !scrollIsIdle else { return }
+        var last = pagerOffset.get()
+        var quiet = 0
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(Tuning.feedPagerQuietPollMilliseconds))
+            guard !Task.isCancelled, !scrollIsIdle else { return }
+            let offset = pagerOffset.get()
+            if offset != last {
+                last = offset
+                quiet = 0
+                continue
+            }
+            quiet += Tuning.feedPagerQuietPollMilliseconds
+            guard quiet >= Tuning.feedPagerQuietMilliseconds, let offset else { continue }
+            if pager.contentQuiet(at: offset, target: pagerSentTo.get(), positionID: scrollId) {
+                #if DEBUG
+                FeedDebugTrail.shared.note("quiet y \(Int(offset)) settles cur \(FeedDebugTrail.short(currentId))")
+                #endif
+                return
+            }
+        }
     }
 
     private func adoptHeldPosition() async {

@@ -766,3 +766,50 @@ v3 device branch (`claude/p24-engine-v3-device`, session E2) as it appears. WIP 
 - 11 Dec 03:15 · **E2 (`claude/p24-engine-v3-device`):** no HANDOVER line after items 3 and 4. Its tip is
   `cb9f9a7`, a WIP checkpoint of 02:30 (decision log device half, exploration by posterior, the slot's draw, items
   6 and 7). Not landed. F1c keeps checking about every 45 minutes.
+
+## Session F13b (four bugs from the owner's phone, `claude/p24-feed-bugs`)
+
+Replaces session F13, which was stopped before it pushed. The owner tests as a **guest**; every measurement here
+is a guest's. The owner's report, 11 December: "the videos often dont play when scrolling through the app now, i
+hear audio but the visual is frozen, and then we keep defaulting to the 'store mode' view when i said right now we
+need to be only showing our player with the caption overlay, im also not seeing a full variety of different cards
+in the feed, even with the openrouter api being back, and sometimes when i scroll down it just auto scrolls back
+up for no reason".
+
+### Bug 2: the store-mode view appeared when it must not
+
+**Cause found (the one the owner hit).** A video whose timed captions did not arrive was given a second player with
+YouTube's controls and captions (`FeedModel.needsPlayerCaptions` → `YouTubePlayerPool.sync(nativeCaptions:)`), and
+`FeedCardPage.presentation` drew any card whose player had YouTube's controls in the store layout, whatever the
+resolved store mode said. For a guest that was nearly every video: see "Captions in production" below.
+
+**Every path to the store layout, and what each does now:**
+
+| Path | Before | Now |
+|---|---|---|
+| Captions missing or slow | controls player → store layout | Okiri's player, no overlay, a note: "Captions loading…" then "No captions for this video yet" (`FeedCaptionState`, `FeedCaptionsNote`) |
+| A player built with YouTube's controls (`controller.vars.controls`) | store layout on that card | the layout reads the resolved store mode only; the pool builds every player from it |
+| App Store channel | forced on (`Tuning.storeModeForcedOnAppStore` = true) | **false**: the server's `remote_config.store_mode` decides on every channel |
+| `.unknown` channel (StoreKit did not answer) | followed the server | follows the server (now pinned by a test for all four channels) |
+| A kept channel from an earlier launch (`ff.distributionChannel.v1` = appStore) | store mode before any fetch | no effect on store mode |
+| A stale cached remote config with store mode on | in force until the fetch, which waited for StoreKit's channel probe | still what the app starts with, but the server is asked first and the first answer switches it off and rebuilds the players |
+| `player_identity` "honest" / "legacy_origin" | changes the page's origin only | unchanged; a test pins that it never changes the layout |
+| Watch (the full player) with a controls player outside store mode | `StoreModeWatchView` while the player was replaced | a "Preparing player" state; never the store layout outside store mode |
+| Guest-only | none found beyond the captions path above (a guest has no caption provider session, so the fallback fired far more often) | — |
+
+`StoreModeResolver` keeps its `forcedOnAppStore` parameter for the day the switch goes back on. The live
+`remote-config` answer was read on 11 December 03:00 UTC with the public key: `"storeMode": false`,
+`"playerIdentity": "honest"`.
+
+**Captions in production: read this before expecting the overlay on every video.** The guest path itself works:
+`captions?videoId=…&lang=fr` with only the public key answered 200 with the stored lines for two pool videos that
+have them (30 and 148 lines). But only **79** French videos have stored captions. Of the 3,875 French videos with
+`pool_status = 'ready'`: 79 have a `video_captions` row with lines, 77 are marked `native` with no stored row,
+32 have none, and **3,687 are `transcript_status = 'skipped'` and were never captioned**. For those, the `captions`
+function tries the caption provider on demand, and on 11 December every such call failed: nine of nine videos from
+a live guest feed page returned `503 {"status":"unavailable"}`, and the function log reads `captions: fetch for
+<id> failed: rate_limited` for each. So "3,871 French videos are ready" means ready in the pool, not captioned.
+With this branch a guest sees Okiri's player on all of them and the caption overlay on the few that have lines;
+the rest say "No captions for this video yet". The overlay on every video needs the caption backfill to run, which
+needs the caption provider to stop refusing (plan or rate limit: an owner item, and the deploy steward's run).
+Nothing on this branch changes the backend.

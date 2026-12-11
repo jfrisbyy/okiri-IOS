@@ -163,6 +163,52 @@ struct FeedPagerStateTests {
         #expect(fresh && pager.currentID == "n")
     }
 
+    /// Seen on a simulator on 11 December: after a flick that moved nothing the scroll view reported
+    /// "interacting" and then nothing more, so the feed stayed "not settled" and played nothing. Content lying
+    /// still where it last rested settles the feed whatever was last reported.
+    @Test func aGestureTheScrollViewNeverReportsTheEndOfStillSettles() {
+        var pager = resting(on: "a")
+        pager.phaseChanged(to: .interacting, offset: 0, container: page, positionID: "a")
+        #expect(!pager.isSettled)
+        let settled = pager.contentQuiet(at: 0, target: nil, positionID: "a")
+        #expect(settled && pager.isSettled && pager.currentID == "a")
+        let again = pager.contentQuiet(at: 0, target: nil, positionID: "a")
+        #expect(!again, "already settled")
+
+        // The next drag is not announced either (the scroll view still believes it is interacting): the
+        // content leaving its resting place unsettles the feed, and the lift's target settles it again.
+        #expect(!pager.hasLeftRest(at: 0.5))
+        let moved = pager.contentMoved(to: 40)
+        #expect(moved && !pager.isSettled && pager.currentID == "a")
+        let held = pager.contentQuiet(at: 300, target: 0, positionID: "b")
+        #expect(!held && !pager.isSettled, "a finger holding the feed between two posts settles nothing")
+        let landed = pager.contentQuiet(at: page, target: page, positionID: "b")
+        #expect(landed && pager.isSettled && pager.currentID == "b" && pager.restOffset == page)
+    }
+
+    /// The page's size can change under a resting feed (a rotation): the content moves with no gesture at all.
+    @Test func contentThatMovedWithNoGestureSettlesWhereItComesToLie() {
+        var pager = resting(on: "c", at: page * 2)
+        let moved = pager.contentMoved(to: 804)
+        #expect(moved && !pager.isSettled)
+        let settled = pager.contentQuiet(at: 804, target: nil, positionID: "c")
+        #expect(settled && pager.currentID == "c" && pager.restOffset == 804)
+        let still = pager.contentMoved(to: 804.5)
+        #expect(!still, "within the rest tolerance")
+    }
+
+    @Test func aNormalSettleNeedsNoQuietWatch() {
+        var pager = resting(on: "a")
+        pager.phaseChanged(to: .interacting, offset: 20, container: page, positionID: "a")
+        pager.phaseChanged(to: .decelerating, offset: 300, container: page, positionID: "b")
+        let early = pager.contentQuiet(at: 300, target: page, positionID: "b")
+        #expect(!early, "still on its way")
+        let changed = pager.phaseChanged(to: .idle, offset: page, container: page, positionID: "b")
+        #expect(changed && pager.currentID == "b")
+        let late = pager.contentQuiet(at: page, target: page, positionID: "b")
+        #expect(!late)
+    }
+
     /// Exactly one post owns the player through every phase of a swipe: the settled one.
     @Test func exactlyOnePostOwnsThePlayerThroughASwipe() {
         var pager = resting(on: "a")

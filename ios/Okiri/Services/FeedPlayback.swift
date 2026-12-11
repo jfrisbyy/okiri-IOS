@@ -166,7 +166,11 @@ nonisolated enum FeedPlayerPolicy {
 ///   • the current post changes only when the scroll view has SETTLED on another post, or when the feed itself
 ///     asks for a post while it is settled (`setPage`);
 ///   • a drag that ends where it began leaves the current post alone, whatever the position reported on the way;
-///   • a finger resting on the feed moves nothing and unsettles nothing.
+///   • a finger resting on the feed moves nothing and unsettles nothing;
+///   • the scroll view's phase reports are not trusted to be complete (on a simulator it stayed "interacting"
+///     for good after a flick that moved nothing, and the feed then played nothing): content that lies still
+///     where it last rested, or where the lifted finger sent it, is settled whatever was last reported, and
+///     content that moves off its resting place is not, whether or not a phase said so.
 /// Where a gesture comes to rest is decided once, when the finger lifts (`FeedPagerPlan`); nothing scrolls the
 /// feed back afterwards.
 nonisolated struct FeedPagerState: Equatable, Sendable {
@@ -181,6 +185,8 @@ nonisolated struct FeedPagerState: Equatable, Sendable {
     private(set) var isSettled = true
     /// Where the content rested when the current post was last confirmed (nil: not known yet).
     private(set) var restOffset: Double?
+    /// The last phase the scroll view reported.
+    private(set) var lastPhase: Phase = .idle
 
     init() {}
 
@@ -188,6 +194,7 @@ nonisolated struct FeedPagerState: Equatable, Sendable {
     /// position reporting `positionID`. Returns whether the current post changed.
     @discardableResult
     mutating func phaseChanged(to phase: Phase, offset: Double, container: Double, positionID: String?) -> Bool {
+        lastPhase = phase
         switch phase {
         case .tracking:
             // A finger on a resting feed: nothing has moved. On a moving feed it stays unsettled.
@@ -219,6 +226,40 @@ nonisolated struct FeedPagerState: Equatable, Sendable {
         guard isSettled, let positionID, positionID != currentID else { return false }
         currentID = positionID
         if let offset { restOffset = offset }
+        return true
+    }
+
+    /// Whether content at `offset` has left its resting place while the pager still reads the feed as settled.
+    func hasLeftRest(at offset: Double) -> Bool {
+        guard isSettled, let rest = restOffset else { return false }
+        return abs(offset - rest) > Tuning.feedPagerRestTolerance
+    }
+
+    /// The content moved to `offset`. Off its resting place the feed is not settled, whether or not the scroll
+    /// view reported a phase for it. Returns whether that changed.
+    @discardableResult
+    mutating func contentMoved(to offset: Double) -> Bool {
+        guard hasLeftRest(at: offset) else { return false }
+        isSettled = false
+        return true
+    }
+
+    /// The content has lain still at `offset` for `Tuning.feedPagerQuietMilliseconds` while the feed was not
+    /// settled. It is settled when it lies where it last rested (the post has not changed), where the lifted
+    /// finger sent it (`target`), or anywhere when no gesture was reported at all (the page's size changed under
+    /// it). A finger holding the feed between two posts settles nothing. Returns whether the feed settled.
+    @discardableResult
+    mutating func contentQuiet(at offset: Double, target: Double?, positionID: String?) -> Bool {
+        guard !isSettled else { return false }
+        if let rest = restOffset, abs(offset - rest) <= Tuning.feedPagerRestTolerance, currentID != nil {
+            isSettled = true
+            return true
+        }
+        let reached = target.map { abs(offset - $0) <= Tuning.feedPagerRestTolerance } ?? false
+        guard reached || lastPhase == .idle || lastPhase == .tracking else { return false }
+        isSettled = true
+        restOffset = offset
+        if let positionID { currentID = positionID }
         return true
     }
 

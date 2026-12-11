@@ -107,9 +107,11 @@ final class NativeHomeUITests: XCTestCase {
         var videoPosts = 0
         for flick in 1...8 {
             let before = postIdentity(in: app)
-            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.62))
-            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.56))
-            from.press(forDuration: 0.02, thenDragTo: to, withVelocity: .fast, thenHoldForDuration: 0)
+            // A tenth of the screen at speed, lifted while moving: shorter than the old pager's "short drag"
+            // (12% of the page, which it pulled back), fast enough to carry one post on.
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.64))
+            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.54))
+            from.press(forDuration: 0.02, thenDragTo: to, withVelocity: XCUIGestureVelocity(1_200), thenHoldForDuration: 0)
             let deadline = Date().addingTimeInterval(6)
             var landed = postIdentity(in: app)
             while landed == before || landed.isEmpty, Date() < deadline {
@@ -120,6 +122,7 @@ final class NativeHomeUITests: XCTestCase {
             XCTAssertFalse(landed.isEmpty, "No post is current after quick flick \(flick)")
             RunLoop.current.run(until: Date().addingTimeInterval(2))
             XCTAssertEqual(postIdentity(in: app), landed, "The feed moved by itself after quick flick \(flick)")
+            XCTAssertEqual(pagerState(in: app), "settled", "The feed is still held to be moving after quick flick \(flick)")
             let frame = firstPost(in: app).frame
             XCTAssertTrue(frame.minY >= screen.minY && frame.maxY <= screen.maxY,
                           "The current post is not the post on screen after quick flick \(flick): \(frame)")
@@ -136,6 +139,40 @@ final class NativeHomeUITests: XCTestCase {
         capture(app, "Guest Home after quick flicks")
     }
 
+    /// A touch so short and quick that it moves nothing must not leave the feed "not settled": the post on screen
+    /// stays current (it stays exposed to accessibility and its controls stay live), and the next real swipe
+    /// still moves one post on. Seen on 11 December: the scroll view reported "interacting" and nothing after it.
+    @MainActor
+    func testGuestTinyFlickLeavesTheFeedLive() {
+        continueAfterFailure = false
+        let app = launchGuest()
+        showForYou(in: app)
+        XCTAssertTrue(firstPost(in: app).waitForExistence(timeout: 30))
+        RunLoop.current.run(until: Date().addingTimeInterval(3))
+        let before = postIdentity(in: app)
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.62))
+        let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.56))
+        from.press(forDuration: 0.02, thenDragTo: to, withVelocity: .fast, thenHoldForDuration: 0)
+        RunLoop.current.run(until: Date().addingTimeInterval(2))
+        let after = postIdentity(in: app)
+        XCTAssertFalse(after.isEmpty, "No post is current after a tiny flick")
+        XCTAssertEqual(pagerState(in: app), "settled", "The feed is still held to be moving two seconds after a tiny flick")
+        let frame = firstPost(in: app).frame
+        let screen = app.windows.firstMatch.frame
+        XCTAssertTrue(frame.minY >= screen.minY && frame.maxY <= screen.maxY,
+                      "The current post is not the post on screen after a tiny flick: \(frame)")
+        capture(app, "Guest Home after a tiny flick")
+        app.swipeUp()
+        let deadline = Date().addingTimeInterval(6)
+        var landed = postIdentity(in: app)
+        while landed == after || landed.isEmpty, Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+            landed = postIdentity(in: app)
+        }
+        XCTAssertNotEqual(landed, after, "A swipe after a tiny flick should move the feed one post on (was \(before))")
+        capture(app, "Guest Home after the swipe that followed")
+    }
+
     /// For you, whatever the picker was left on.
     @MainActor
     private func showForYou(in app: XCUIApplication) {
@@ -146,6 +183,14 @@ final class NativeHomeUITests: XCTestCase {
         let apply = app.buttons["home.feedPicker.apply"]
         if !apply.isHittable { app.swipeUp() }
         apply.tap()
+    }
+
+    /// "settled" or "moving": the pager's own reading, exposed by the debug readout (`-okiri-feed-debug`).
+    @MainActor
+    private func pagerState(in app: XCUIApplication) -> String {
+        let element = app.descendants(matching: .any).matching(identifier: "feed-debug-pager").firstMatch
+        guard element.exists else { return "" }
+        return element.value as? String ?? ""
     }
 
     /// What tells the current post from its neighbours: its byline, or a practice card's control (the feed never

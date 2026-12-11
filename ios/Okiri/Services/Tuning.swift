@@ -3212,5 +3212,10 @@ nonisolated extension Tuning {
     /// Milliseconds the scroll position must hold a post, with the feed at rest, before a change that came
     /// without a scroll (cards added or removed under a resting feed, a late report) makes it the current post.
     static let feedPagerHoldMilliseconds: Int = 80
+    /// Milliseconds the content must lie still before the pager reads where it lies (the scroll view does not
+    /// always report that a gesture ended: after a flick that moved nothing it has been seen to stay "interacting").
+    static let feedPagerQuietMilliseconds: Int = 250
+    /// How often the pager looks at the content's position while the feed is not settled, milliseconds.
+    static let feedPagerQuietPollMilliseconds: Int = 100
 
 }

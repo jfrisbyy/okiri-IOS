@@ -454,8 +454,6 @@ final class YouTubePlayerPool {
     /// The last `sync` (a reconfiguration hands the cards new players at once).
     @ObservationIgnored private var lastWants: [FeedPlayerPoolPlan.Want] = []
     @ObservationIgnored private var lastItems: [FeedItem] = []
-    @ObservationIgnored private var lastNativeCaptions: Set<String> = []
-    @ObservationIgnored private var lastLanguage: String?
     @ObservationIgnored private var memoryObserver: NSObjectProtocol?
     private let parking: UIView
 
@@ -493,9 +491,7 @@ final class YouTubePlayerPool {
     /// Give the wanted cards their players: a card that keeps its player is not
     /// reloaded (a cued one ahead becomes primed once it is next); freed players load
     /// the newly wanted cards.
-    func sync(_ wants: [FeedPlayerPoolPlan.Want], items: [FeedItem], nativeCaptions: Set<String> = [], language: String? = nil) {
-        lastNativeCaptions = nativeCaptions
-        lastLanguage = language
+    func sync(_ wants: [FeedPlayerPoolPlan.Want], items: [FeedItem]) {
         lastWants = wants
         lastItems = items
         currentCardId = wants.first { $0.role == .current }?.id
@@ -513,18 +509,13 @@ final class YouTubePlayerPool {
                 updated[index] = nil
                 continue
             }
-            var requested = vars
-            if nativeCaptions.contains(cardId) {
-                requested.controls = true
-                requested.captionsOn = true
-                requested.captionLanguage = language.flatMap(YouTubePlayerVars.languageParameter)
-            }
+            // Every pool player runs on the pool's own parameters (the resolved store mode, the identity): a card
+            // whose captions are missing or slow keeps the same player, never one with YouTube's controls.
             var start = FeedPlayerPolicy.playerStart(for: item)
-            if player.vars != requested {
-                // Preserve the active position when the caption service falls back during playback.
+            if player.vars != vars {
                 if previous == cardId, player.hasFrame { start = player.currentTime }
                 player.tearDown()
-                player = YouTubePlayerController(videoId: "", autoplay: false, startAt: nil, vars: requested)
+                player = YouTubePlayerController(videoId: "", autoplay: false, startAt: nil, vars: vars)
                 observeFailures(of: player)
                 players[index] = player
             }
@@ -553,7 +544,7 @@ final class YouTubePlayerPool {
         players = []
         slots = []
         if !lastWants.isEmpty {
-            sync(lastWants, items: lastItems, nativeCaptions: lastNativeCaptions, language: lastLanguage)
+            sync(lastWants, items: lastItems)
         } else if wasWarm {
             warmUp()
         }
@@ -572,8 +563,6 @@ final class YouTubePlayerPool {
     func releaseAll() {
         lastWants = []
         lastItems = []
-        lastNativeCaptions = []
-        lastLanguage = nil
         for player in players { player.release() }
         currentCardId = nil
         slots = Array(repeating: nil, count: players.count)

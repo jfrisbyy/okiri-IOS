@@ -1235,6 +1235,36 @@ struct FeedCaptionBand: View {
     }
 }
 
+/// In place of a video post's captions while it has none: its timed captions are still loading, or the video
+/// has none in the feed's language. The post plays in Okiri's player either way (owner, 11 December 2026: the
+/// store layout is never a fallback for missing captions).
+struct FeedCaptionsNote: View {
+    let state: FeedCaptionState
+
+    var body: some View {
+        if let text = state.note {
+            HStack(spacing: 6) {
+                if state == .loading {
+                    ProgressView()
+                        .controlSize(.mini)
+                        .tint(.white)
+                } else {
+                    Image(systemName: "captions.bubble")
+                        .font(.system(size: 12, weight: .semibold))
+                        .accessibilityHidden(true)
+                }
+                Text(text)
+                    .kitSans(13, weight: .semibold)
+            }
+            .foregroundStyle(.white.opacity(0.85))
+            .shadow(color: FeedPostTone.picture.shadow, radius: 4, y: 1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("feed-captions-note")
+        }
+    }
+}
+
 /// The whole transcript of a post on kit paper (presented as a sheet by the feed).
 struct FeedTranscriptSheet: View {
     let item: FeedItem

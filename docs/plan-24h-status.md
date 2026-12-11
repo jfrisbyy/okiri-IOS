@@ -813,3 +813,52 @@ With this branch a guest sees Okiri's player on all of them and the caption over
 the rest say "No captions for this video yet". The overlay on every video needs the caption backfill to run, which
 needs the caption provider to stop refusing (plan or rate limit: an owner item, and the deploy steward's run).
 Nothing on this branch changes the backend.
+
+### Bugs 1 and 4: "i hear audio but the visual is frozen", "it just auto scrolls back up"
+
+**One cause for both: the feed's current post could differ from the post on screen.** The current post owns the
+player's view, playback and the learning evidence. Three things in the pager (`FeedView`, from the 9 December
+"short drag goes back" change) let it drift from what the learner saw:
+
+1. *The current post followed the scroll position while a drag was only beginning.* The scroll position reports
+   the next post within the first points of a drag. When that report reached the feed before the scroll view said
+   "dragging", the next post became current: its player started (sound) while the post under the finger, now
+   without a player, showed its paused frame or its poster. That is "audio but the visual is frozen".
+2. *A drag was judged "short" by its length when the finger lifted (under 12% of the page) and pulled back
+   afterwards.* A quick flick is short and fast: its speed carries the feed to the next post, and a third of a
+   second later the old code scrolled it back. That is "it just auto scrolls back up". When cause 1 had already
+   moved the current post, the same code pulled the feed on to the wrong post instead (the failing
+   `NativeHomeUITests.testGuestSlowDragAndSwipe`, which session 1 and F3 recorded as intermittent).
+3. *The tail's recompose could take the post on screen.* `cardDidDisappear` for the card that left ran while the
+   model still pointed at that card, so a run of quick swipes that passed the two locked cards put the post now in
+   view into the recomposed tail: it was removed and re-placed under the learner, and a tail that came back
+   shorter left the feed scrolled up.
+
+Two more, found on the way: a pause asked while a video was still loading was ignored by YouTube's player, so a
+post left quickly could start playing, with sound, after it had gone; and the player pool moved ("parked") any
+web view that had no window at the moment it looked, with nothing to stop it taking one a card had just claimed.
+
+**What changed.**
+- `FeedPagerState` (`Services/FeedPlayback.swift`, view-free, tested on Linux): the current post changes only
+  when the scroll view has settled on another post, or when the feed itself asks for a post while it rests. A drag
+  that ends where it began changes nothing, whatever the position reported on the way. A finger resting on the
+  feed unsettles nothing (the video no longer pauses on touch-down).
+- `FeedPagerPlan` and `FeedPagerBehavior`: where a gesture rests is decided once, when the finger lifts, from
+  where the scroll view would stop by itself (its speed included): within 12% of a page of its start it goes back
+  to its post exactly; otherwise it moves one post on through SwiftUI's own view alignment. Nothing scrolls the
+  feed afterwards. The snap-back state (`dragStart`, `dragReturnID`, `snapBack`, `returningTo`) is gone.
+- `FeedModel.pageSettled(on:)`: the view tells the model which post is on screen before the post that left is
+  accounted for, so a recompose, a dropped card or a comprehension check starts after the post in view. One
+  consequence: a comprehension check about the post that left is now placed after the post in view, not in its
+  place (it used to replace the post the learner had just landed on).
+- The settled post keeps its player through a drag (paused, its own frame under the finger) instead of losing it
+  on touch-down and getting it back on release: two fewer moves of the web view per swipe.
+- `YouTubePlayerHostView`: the card's view claims the player while it is mounted, takes the web view back if it
+  ever finds it elsewhere (as it joins a window or lays out), and hands the player to the pool when it goes. The
+  pool parks only a player nothing hosts, and pauses a player a card lets go of. A pooled player that reports
+  "playing" while no card shows it is paused; a pause asked during loading is kept by the page (`held`).
+- **A third way a video could fail to play, found by the simulator run of this branch.** After a very short,
+  very fast flick the scroll view reported "interacting" and then nothing more: the feed stayed "not settled" for
+  good, so nothing played. The pager no longer needs the phase reports to be complete: content that lies still
+  for 250 ms where it last rested, or where the lifted finger sent it, is settled; content that moves off its
+  resting place is not, whether or not a phase said so.

@@ -4,6 +4,29 @@ Read [the launch handoff](launch-handoff.md) for product decisions, [the 24-hour
 [its status board](plan-24h-status.md) for the push of 9–10 December, [the roadmap](roadmap-full.md) for what
 comes after it, and [the deploy record](deploy-2026-12-08.md) for production.
 
+## Update on 11 December (session F1b, the integrator after session 1)
+
+Two handovers that arrived after last call are on `main`, landed in this order. Details, run links and the deploy
+steward's list are in the "Session F1b" section of [the status board](plan-24h-status.md).
+
+1. **Okiri HQ v1.1** (`claude/p24-hq` @ `f99b4f1`): provider watch alerts, the pipeline table, rollouts on the
+   remote-config wire and in the app, approvals, the `hq-alerts` function, migration 0081. Three fixes were needed
+   on landing: `hq-alerts` registered in the function registries, the HQ v1 pg-check's switch count, and a test
+   actor whose protocol conformance moved to an extension (the macOS gate refused it after the merge).
+2. **Okiri Kids v1 part 3** (`claude/p24-kids` @ `6880322`): parent sign-in, pairing, family sync, weekly packs,
+   the kids judge, guided talk, migration 0045. **Code only: migrations 0044 and 0045 and the `kids` function stay
+   undeployed until the owner decides where children's data lives (K1).**
+
+Checks that stand for this `main`: macOS build gate green (all three builds), Linux harness 2031 tests in 174
+suites passed with the same 3 known issues, Kids harness 155/155 (also green on a simulator), `deno task test`
+985/0, Node shim 984/0, `deno task check` clean, 35 pg-checks, the five lints, fixtures, registries, web 14/14, HQ
+smoke 17/17. Nothing has run on a phone.
+
+Production is unchanged by this: nothing was deployed. On `main` and not deployed: `events` (engine phase B
+batches 2 and 3, as before); HQ v1.1's `remote-config` change, the new `hq-alerts` function and 0081, which needs
+the owner-held 0080 first; all of Kids. The sections below are session 1's and are otherwise still current; where
+they say HQ v1.1 and the Kids weekly packs are not on `main`, this update replaces them.
+
 ## Resume here (written by session 1, the integrator, at 13:00 UTC on 10 December; the push is over)
 
 **`main` is the tip of `claude/p24-integrate`.** Its code is the tree of `1c39211`; every commit after that is docs

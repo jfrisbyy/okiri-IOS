@@ -88,6 +88,76 @@ final class NativeHomeUITests: XCTestCase {
         XCTAssertTrue(today.waitForExistence(timeout: 5))
     }
 
+    /// The owner's report from a phone, as a guest (11 December 2026): "i hear audio but the visual is frozen"
+    /// and "sometimes when i scroll down it just auto scrolls back up for no reason". A quick flick lifts after
+    /// a few points and still carries the feed one post on. After each one: the feed is on another post, that
+    /// post is the one on screen (only the current post is exposed to accessibility), it is still there two
+    /// seconds later, and a video post shows its own player (one player, sitting in the card).
+    @MainActor
+    func testGuestQuickFlicksKeepTheirPostAndItsPicture() {
+        continueAfterFailure = false
+        let app = launchGuest()
+        showForYou(in: app)
+        let post = firstPost(in: app)
+        XCTAssertTrue(post.waitForExistence(timeout: 30))
+        RunLoop.current.run(until: Date().addingTimeInterval(3))
+        let screen = app.windows.firstMatch.frame
+        let attached = app.descendants(matching: .any).matching(identifier: "feed-video-player")
+        let detached = app.descendants(matching: .any).matching(identifier: "feed-video-player-detached")
+        var videoPosts = 0
+        for flick in 1...8 {
+            let before = postIdentity(in: app)
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.62))
+            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.56))
+            from.press(forDuration: 0.02, thenDragTo: to, withVelocity: .fast, thenHoldForDuration: 0)
+            let deadline = Date().addingTimeInterval(6)
+            var landed = postIdentity(in: app)
+            while landed == before || landed.isEmpty, Date() < deadline {
+                RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+                landed = postIdentity(in: app)
+            }
+            XCTAssertNotEqual(landed, before, "Quick flick \(flick) should move the feed one post on")
+            XCTAssertFalse(landed.isEmpty, "No post is current after quick flick \(flick)")
+            RunLoop.current.run(until: Date().addingTimeInterval(2))
+            XCTAssertEqual(postIdentity(in: app), landed, "The feed moved by itself after quick flick \(flick)")
+            let frame = firstPost(in: app).frame
+            XCTAssertTrue(frame.minY >= screen.minY && frame.maxY <= screen.maxY,
+                          "The current post is not the post on screen after quick flick \(flick): \(frame)")
+            XCTAssertEqual(detached.count, 0, "A video post lost its player's picture after quick flick \(flick)")
+            XCTAssertLessThanOrEqual(attached.count, 1, "More than one post shows a player after quick flick \(flick)")
+            if attached.count == 1 {
+                videoPosts += 1
+                let player = attached.firstMatch.frame
+                XCTAssertTrue(player.intersects(screen) && player.height > 100,
+                              "The player is not on screen after quick flick \(flick): \(player)")
+            }
+        }
+        XCTAssertGreaterThan(videoPosts, 0, "The fixture feed holds video posts: at least one flick should land on one")
+        capture(app, "Guest Home after quick flicks")
+    }
+
+    /// For you, whatever the picker was left on.
+    @MainActor
+    private func showForYou(in app: XCUIApplication) {
+        let picker = app.buttons["home-feed-picker"]
+        guard (picker.value as? String)?.contains("Following") == true else { return }
+        picker.tap()
+        app.buttons["For you"].tap()
+        let apply = app.buttons["home.feedPicker.apply"]
+        if !apply.isHittable { app.swipeUp() }
+        apply.tap()
+    }
+
+    /// What tells the current post from its neighbours: its byline, or a practice card's control (the feed never
+    /// places two posts by one creator, or two practice cards, next to each other). Empty while no post is
+    /// current. Nothing that changes while a post plays (a caption line) is part of it.
+    @MainActor
+    private func postIdentity(in app: XCUIApplication) -> String {
+        let post = firstPost(in: app)
+        guard post.exists else { return "" }
+        return post.identifier + "|" + post.label
+    }
+
     /// The first post's own chrome: its creator byline, or a practice card's "more" control.
     @MainActor
     private func firstPost(in app: XCUIApplication) -> XCUIElement {

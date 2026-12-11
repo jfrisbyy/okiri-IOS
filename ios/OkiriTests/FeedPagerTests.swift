@@ -1,0 +1,272 @@
+//
+//  FeedPagerTests.swift
+//  OkiriTests
+//
+//  The feed bugs the owner found on a phone on 11 December 2026, as a guest: "i hear audio but the visual is
+//  frozen" and "sometimes when i scroll down it just auto scrolls back up for no reason". Both came from a current
+//  post that could differ from the post on screen. These pin the pager's rules (`FeedPagerState`, `FeedPagerPlan`):
+//  the current post changes only when the scroll view has settled on another post; where a gesture rests is
+//  decided once, when the finger lifts; and the model never moves or takes the post the feed settled on
+//  (`FeedModel.pageSettled`). Every title and id here is synthetic.
+//
+
+import Foundation
+import Testing
+@testable import Okiri
+
+@MainActor
+struct FeedPagerStateTests {
+    /// A page as high as the container.
+    private let page = 874.0
+
+    private func resting(on id: String, at offset: Double = 0) -> FeedPagerState {
+        var pager = FeedPagerState()
+        pager.setPage(id)
+        pager.phaseChanged(to: .idle, offset: offset, container: page, positionID: id)
+        return pager
+    }
+
+    @Test func theFirstPageIsCurrentAtOnce() {
+        var pager = FeedPagerState()
+        #expect(pager.currentID == nil && pager.isSettled)
+        let result1 = pager.setPage("a")
+        #expect(result1)
+        #expect(pager.currentID == "a")
+        let result2 = pager.setPage("a")
+        #expect(!result2, "the same post again changes nothing")
+    }
+
+    /// The old pager made the next post current as soon as the scroll position reported it, which happens within
+    /// the first points of a drag: the next post's sound started behind the post still on screen.
+    @Test func aDragNeverChangesThePostBeforeTheFeedSettles() {
+        var pager = resting(on: "a")
+        let result3 = pager.phaseChanged(to: .tracking, offset: 0, container: page, positionID: "a")
+        #expect(!result3)
+        #expect(pager.isSettled, "a finger resting on the feed moves nothing")
+        // The position already reports the next post while the drag is under way.
+        let result4 = pager.phaseChanged(to: .interacting, offset: 30, container: page, positionID: "b")
+        #expect(!result4)
+        #expect(pager.currentID == "a" && !pager.isSettled)
+        let result5 = pager.positionHeld("b", offset: nil)
+        #expect(!result5, "a report during a drag is never adopted")
+        let result6 = pager.phaseChanged(to: .decelerating, offset: 400, container: page, positionID: "b")
+        #expect(!result6)
+        #expect(pager.currentID == "a")
+        let result7 = pager.phaseChanged(to: .idle, offset: page, container: page, positionID: "b")
+        #expect(result7)
+        #expect(pager.currentID == "b" && pager.isSettled && pager.restOffset == page)
+    }
+
+    /// A short drag that comes back leaves the post alone, even when the position still reports the post it
+    /// drifted towards (the report can lag the settle).
+    @Test func aShortDragThatComesBackLeavesThePostAlone() {
+        for report in ["a", "b"] {
+            var pager = resting(on: "a")
+            pager.phaseChanged(to: .tracking, offset: 0, container: page, positionID: "a")
+            pager.phaseChanged(to: .interacting, offset: 35, container: page, positionID: "b")
+            pager.phaseChanged(to: .decelerating, offset: 20, container: page, positionID: "b")
+            let changed = pager.phaseChanged(to: .idle, offset: 0, container: page, positionID: report)
+            #expect(!changed, "report \(report)")
+            #expect(pager.currentID == "a" && pager.isSettled)
+        }
+    }
+
+    /// A quick flick lifts after a few points and still lands one post on: the post it lands on is current, and
+    /// nothing brings the old one back ("it just auto scrolls back up").
+    @Test func aQuickFlickLandsOnTheNextPostAndStaysThere() {
+        var pager = resting(on: "a")
+        pager.phaseChanged(to: .interacting, offset: 12, container: page, positionID: "a")
+        pager.phaseChanged(to: .decelerating, offset: 40, container: page, positionID: "a")
+        let result8 = pager.phaseChanged(to: .idle, offset: page, container: page, positionID: "b")
+        #expect(result8)
+        #expect(pager.currentID == "b")
+        // A wide post's page is shorter than the container: still another post.
+        pager.phaseChanged(to: .interacting, offset: page + 10, container: page, positionID: "b")
+        let result9 = pager.phaseChanged(to: .idle, offset: page + page * 0.88, container: page, positionID: "c")
+        #expect(result9)
+        #expect(pager.currentID == "c")
+    }
+
+    @Test func aRunOfSwipesChangesThePostOnceWhereItEnds() {
+        var pager = resting(on: "a")
+        var changes = 0
+        let steps: [(FeedPagerState.Phase, Double, String)] = [
+            (.tracking, 0, "a"), (.interacting, 20, "b"), (.decelerating, 500, "b"),
+            (.tracking, 700, "b"), (.interacting, 720, "b"), (.decelerating, 1_300, "c"),
+            (.interacting, 1_500, "c"), (.decelerating, 2_200, "d"), (.idle, page * 3, "d"),
+        ]
+        for (phase, offset, report) in steps {
+            if pager.phaseChanged(to: phase, offset: offset, container: page, positionID: report) { changes += 1 }
+            if phase != .idle { #expect(pager.currentID == "a" && !pager.isSettled || phase == .tracking && offset == 0) }
+        }
+        #expect(changes == 1 && pager.currentID == "d")
+    }
+
+    @Test func catchingAMovingFeedDoesNotSettleIt() {
+        var pager = resting(on: "a")
+        pager.phaseChanged(to: .interacting, offset: 20, container: page, positionID: "a")
+        pager.phaseChanged(to: .decelerating, offset: 300, container: page, positionID: "b")
+        pager.phaseChanged(to: .tracking, offset: 420, container: page, positionID: "b")
+        #expect(!pager.isSettled && pager.currentID == "a", "a finger on a feed in flight: still between posts")
+    }
+
+    /// The scroll position can report the post a moment after the scroll settled.
+    @Test func aLateReportIsAdoptedOnceItHasHeld() {
+        var pager = resting(on: "a")
+        pager.phaseChanged(to: .interacting, offset: 20, container: page, positionID: "a")
+        let result10 = pager.phaseChanged(to: .idle, offset: page, container: page, positionID: "a")
+        #expect(!result10, "the report is late")
+        #expect(pager.currentID == "a")
+        let result11 = pager.positionHeld("b", offset: nil)
+        #expect(result11)
+        #expect(pager.currentID == "b")
+        let again = pager.positionHeld("b", offset: nil)
+        let none = pager.positionHeld(nil, offset: nil)
+        #expect(!again && !none)
+    }
+
+    /// A card placed or removed under a resting feed changes the post on screen without any scroll.
+    @Test func aChangeUnderARestingFeedIsAdoptedOnceItHasHeld() {
+        var pager = resting(on: "a", at: page)
+        let result12 = pager.positionHeld("check", offset: page)
+        #expect(result12)
+        #expect(pager.currentID == "check" && pager.isSettled)
+    }
+
+    @Test func theFeedCanAskForAPostAtRestAndTheSettleDecidesDuringAScroll() {
+        var pager = resting(on: "a")
+        let result13 = pager.setPage("c")
+        #expect(result13, "\"next\" after a practice card")
+        #expect(pager.currentID == "c")
+        pager.phaseChanged(to: .animating, offset: 10, container: page, positionID: "a")
+        #expect(pager.currentID == "c")
+        pager.phaseChanged(to: .idle, offset: page * 2, container: page, positionID: "c")
+        #expect(pager.currentID == "c" && pager.restOffset == page * 2)
+
+        pager.phaseChanged(to: .interacting, offset: page * 2 + 30, container: page, positionID: "c")
+        let result14 = pager.setPage("f")
+        #expect(!result14, "asked while the feed is moving")
+        #expect(pager.currentID == "c")
+        let result15 = pager.phaseChanged(to: .idle, offset: page * 5, container: page, positionID: "f")
+        #expect(result15)
+        #expect(pager.currentID == "f")
+    }
+
+    @Test func aRefreshClearsThePost() {
+        var pager = resting(on: "a")
+        let result16 = pager.setPage(nil)
+        #expect(result16)
+        #expect(pager.currentID == nil && pager.restOffset == nil)
+        let result17 = pager.phaseChanged(to: .idle, offset: 0, container: page, positionID: nil)
+        #expect(!result17)
+        let fresh = pager.setPage("n")
+        #expect(fresh && pager.currentID == "n")
+    }
+
+    /// Exactly one post owns the player through every phase of a swipe: the settled one.
+    @Test func exactlyOnePostOwnsThePlayerThroughASwipe() {
+        var pager = resting(on: "a")
+        let posts = ["a", "b", "c"]
+        func owners() -> [String] { posts.filter { $0 == pager.currentID } }
+        #expect(owners() == ["a"])
+        for (phase, offset, report) in [(FeedPagerState.Phase.tracking, 0.0, "a"), (.interacting, 60, "b"),
+                                        (.decelerating, 600, "b")] {
+            pager.phaseChanged(to: phase, offset: offset, container: page, positionID: report)
+            #expect(owners() == ["a"], "the post under the finger keeps its picture")
+        }
+        pager.phaseChanged(to: .idle, offset: page, container: page, positionID: "b")
+        #expect(owners() == ["b"])
+        #expect(FeedPlayerPolicy.playerIdentifier(isShown: true) != FeedPlayerPolicy.playerIdentifier(isShown: false))
+    }
+}
+
+@MainActor
+struct FeedPagerPlanTests {
+    private let page = 874.0
+
+    /// The slow drag of the simulator test: 4% of the screen, held, then let go.
+    @Test func aShortSlowDragGoesBackToItsPostExactly() {
+        let rest = FeedPagerPlan.rest(start: 1_748, projected: 1_748 + page * 0.04, restOffset: 1_748, container: page)
+        #expect(rest == .stay(1_748))
+        #expect(FeedPagerPlan.rest(start: 1_748.4, projected: 1_700, restOffset: 1_748, container: page) == .stay(1_748),
+                "within the rest tolerance, and upwards too")
+    }
+
+    /// The owner's "auto scrolls back up": a flick that lifts after a few points carries on by its speed. It is
+    /// judged by where it would come to rest, not by how far the finger travelled.
+    @Test func aQuickFlickMovesOnePostOnHoweverShortTheDrag() {
+        #expect(FeedPagerPlan.rest(start: 0, projected: 620, restOffset: 0, container: page) == .advance)
+        #expect(FeedPagerPlan.rest(start: page, projected: page - 500, restOffset: page, container: page) == .advance)
+        #expect(FeedPagerPlan.rest(start: 0, projected: page * Tuning.feedPagerStayShare, restOffset: 0, container: page) == .advance,
+                "the threshold itself moves on")
+        #expect(FeedPagerPlan.rest(start: 0, projected: page * 0.3, restOffset: 0, container: page) == .advance,
+                "a long slow drag moves on too")
+    }
+
+    @Test func aFeedCaughtInFlightRestsOnTheNearestPost() {
+        #expect(FeedPagerPlan.rest(start: 410, projected: 420, restOffset: 0, container: page) == .nearest(410))
+        #expect(FeedPagerPlan.rest(start: 410, projected: 420, restOffset: nil, container: page) == .nearest(410))
+    }
+
+    @Test func nonsenseGeometryFallsBackToTheScrollViewsOwnPaging() {
+        #expect(FeedPagerPlan.rest(start: .nan, projected: 0, restOffset: 0, container: page) == .advance)
+        #expect(FeedPagerPlan.rest(start: 0, projected: 0, restOffset: 0, container: 0) == .advance)
+    }
+}
+
+/// The model's half: what a card leaving sets off (the tail's recompose) starts after the post the feed settled
+/// on. Before `pageSettled`, the model still pointed at the card that left, so a run of quick swipes that passed
+/// the locked cards put the post now on screen into the recomposed tail: it was taken out from under the learner
+/// and the feed jumped.
+@MainActor
+struct FeedPagerSettleTests {
+    private func model() -> FeedModel {
+        let store = EngineFixtures.store()
+        store.abilityTheta = Tuning.placementTheta(for: .A2)
+        let source = SimCandidateSource(catalogue: SimWorld.catalogue(for: .french), mode: .v2Quotas,
+                                        dayZero: EngineFixtures.now)
+        var context = SimRequestContext(day: 1, level: .A2)
+        context.domainAffinity = [:]
+        source.setContext(context)
+        let model = FeedModel(store: store, language: .french, sources: source.feedSources, seed: 7)
+        model.tasteTree = SimTasteTree.tree
+        return model
+    }
+
+    @Test func aRunOfQuickSwipesNeverTakesThePostTheFeedSettledOn() async throws {
+        let model = model()
+        let now = EngineFixtures.now
+        await model.load(now: now)
+        let firstIndex = try #require(model.items.firstIndex { $0.kind.isContent })
+        let first = model.items[firstIndex]
+        model.cardDidAppear(first, now: now)
+        // Four quick swipes without the feed settling in between: past the cards a recompose keeps.
+        let landingIndex = firstIndex + Tuning.feedLockedAhead + 2
+        try #require(landingIndex < model.items.count - 1)
+        let landing = model.items[landingIndex]
+        // What stays put: everything up to the post on screen, and the cards after it that neither the recompose
+        // nor the flow controller may move.
+        let kept = min(Tuning.feedLockedAhead, Tuning.feedFlowLockedAhead)
+        let throughLanding = Array(model.items.prefix(landingIndex + 1 + kept).map(\.id))
+
+        model.pageSettled(on: landing.id)
+        #expect(model.currentIndex == landingIndex)
+        model.cardDidDisappear(first, watchedSeconds: 0.5, now: now.addingTimeInterval(1))
+
+        #expect(!model.recomposeMillis.isEmpty, "the tail was recomposed")
+        #expect(Array(model.items.prefix(throughLanding.count).map(\.id)) == throughLanding,
+                "the post on screen, the cards before it and the next one stay where they are")
+        #expect(model.item(id: landing.id) != nil)
+        #expect(Set(model.items.map(\.id)).count == model.items.count, "no card twice")
+        model.cardDidAppear(landing, now: now.addingTimeInterval(1))
+        #expect(model.currentIndex == landingIndex)
+    }
+
+    @Test func settlingOnAnUnknownPostChangesNothing() async {
+        let model = model()
+        await model.load(now: EngineFixtures.now)
+        let before = model.currentIndex
+        model.pageSettled(on: "not-in-the-feed")
+        #expect(model.currentIndex == before)
+    }
+}

@@ -5,8 +5,9 @@
 //  FE-19 (wave 5): the app-side wiring of the remote config (not in the Linux engine harness: it uses StoreKit).
 //   • At launch: the cached config is already in effect (`RemoteConfigStore.shared` reads it on first use); the
 //     player pool takes its parameters (store mode, identity, the learner's language for YouTube's captions) and
-//     warms one player; the build's channel is detected (an App Store build is always in store mode); then the
-//     server is asked. A changed answer rebuilds the players only when their parameters change.
+//     warms one player; the server is asked; then the build's channel is detected (kept for the day an App Store
+//     build is forced into store mode again: `Tuning.storeModeForcedOnAppStore`, off since 11 December 2026). A
+//     changed answer rebuilds the players only when their parameters change.
 //   • On a language switch: YouTube's caption language follows (store mode only), and so does the rollout context.
 //   • On foreground: the server is asked again when the answer is older than its max age.
 //   • HQ v1.1: the rollout context (the telemetry install id, this app, the active language) is set at launch and on
@@ -31,8 +32,10 @@ enum RemoteConfigLaunch {
         store.observe { config in
             YouTubePlayerPool.shared.configure(config: config, captionLanguage: nil)
         }
-        store.setChannel(await DistributionChannelProbe.detect())
+        // The server is asked first: its answer decides store mode on every channel, and a cached answer from an
+        // earlier day (store mode on, say) must not stay in force while StoreKit is asked where the build came from.
         await store.refresh(force: true)
+        store.setChannel(await DistributionChannelProbe.detect())
     }
 
     static func languageChanged(_ code: String) {

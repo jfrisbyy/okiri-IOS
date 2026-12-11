@@ -167,10 +167,11 @@ nonisolated enum FeedPlayerPolicy {
 ///     asks for a post while it is settled (`setPage`);
 ///   • a drag that ends where it began leaves the current post alone, whatever the position reported on the way;
 ///   • a finger resting on the feed moves nothing and unsettles nothing;
-///   • the scroll view's phase reports are not trusted to be complete (on a simulator it stayed "interacting"
-///     for good after a flick that moved nothing, and the feed then played nothing): content that lies still
-///     where it last rested, or where the lifted finger sent it, is settled whatever was last reported, and
-///     content that moves off its resting place is not, whether or not a phase said so.
+///   • content can move with no phase reported at all (opening on a saved position does: the scroll view jumps
+///     there silently), so content that moves off its resting place unsettles the feed whether or not a phase
+///     said so, and content that then lies still settles it again. The same watch is the safeguard should an
+///     "idle" report ever go missing: content lying still where it last rested, or where the lifted finger sent
+///     it, is settled whatever was last reported. (No missing report has been observed.)
 /// Where a gesture comes to rest is decided once, when the finger lifts (`FeedPagerPlan`); nothing scrolls the
 /// feed back afterwards.
 nonisolated struct FeedPagerState: Equatable, Sendable {
@@ -279,10 +280,12 @@ nonisolated enum FeedPagerPlan {
     enum Rest: Equatable, Sendable {
         /// Back to this offset, exactly (the post the gesture began on).
         case stay(Double)
-        /// A feed caught in flight and barely moved: the post nearest this offset.
-        case nearest(Double)
-        /// One post on, in the gesture's direction.
-        case advance
+        /// Not a gesture from a resting post (a feed caught in flight and barely moved, or a scroll the feed
+        /// itself asked for, such as opening on a saved position): the scroll view's own alignment decides.
+        case native
+        /// One post on, in the gesture's direction: aim at this offset (inside the next post) and let the
+        /// scroll view align it to that post.
+        case advance(aim: Double)
     }
 
     /// `start` is the offset the gesture began at, `projected` where the scroll view would stop by itself (its
@@ -290,10 +293,16 @@ nonisolated enum FeedPagerPlan {
     /// `Tuning.feedPagerStayShare` of a page of its start does not change the post; a longer drag or a quick
     /// flick, however short, moves exactly one post on.
     static func rest(start: Double, projected: Double, restOffset: Double?, container: Double) -> Rest {
-        guard start.isFinite, projected.isFinite, container.isFinite, container > 0 else { return .advance }
-        guard abs(projected - start) < container * Tuning.feedPagerStayShare else { return .advance }
+        guard start.isFinite, projected.isFinite, container.isFinite, container > 0 else { return .native }
+        let travel = projected - start
+        guard abs(travel) < container * Tuning.feedPagerStayShare else {
+            // The scroll view's own paging takes the post nearest the projection, so a projection short of
+            // half a page went back. Aim past the midpoint; a harder fling keeps its own (further) projection.
+            let reach = max(abs(travel), container * Tuning.feedPagerAdvanceReach)
+            return .advance(aim: start + (travel < 0 ? -reach : reach))
+        }
         if let restOffset, abs(start - restOffset) <= Tuning.feedPagerRestTolerance { return .stay(restOffset) }
-        return .nearest(start)
+        return .native
     }
 }
 

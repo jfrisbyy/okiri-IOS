@@ -92,7 +92,8 @@ private struct FeedWatchRequest: Identifiable {
 
 /// Where a lifted finger lets the feed rest (`FeedPagerPlan`): back on the post it began on, or exactly one
 /// post on. The decision is made once, here; nothing scrolls the feed back afterwards. SwiftUI's own view
-/// alignment still places the post, so a page lands exactly on its edge.
+/// alignment still places the post, so a page lands exactly on its edge, and a scroll the feed itself asks for
+/// (opening on a saved position) is left to it entirely.
 private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
     /// Where the feed last rested (nil before its first settle).
     let restOffset: Double?
@@ -127,10 +128,10 @@ private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
         switch rest {
         case .stay(let offset):
             target.rect.origin.y = CGFloat(offset)
-        case .nearest(let offset):
-            target.rect.origin.y = CGFloat(offset)
-            ViewAlignedScrollTargetBehavior(limitBehavior: .never).updateTarget(&target, context: context)
-        case .advance:
+        case .native:
+            ViewAlignedScrollTargetBehavior(limitBehavior: .alwaysByOne).updateTarget(&target, context: context)
+        case .advance(let aim):
+            target.rect.origin.y = CGFloat(aim)
             ViewAlignedScrollTargetBehavior(limitBehavior: .alwaysByOne).updateTarget(&target, context: context)
         }
     }
@@ -696,7 +697,7 @@ private struct FeedScreen: View {
         // A report that changed without a scroll (cards came or went under a resting feed) is adopted once it
         // has held; one that changes because a drag is beginning never is (the feed is no longer at rest).
         .task(id: FeedPagerHold(positionID: scrollId, settled: scrollIsIdle)) { await adoptHeldPosition() }
-        // The scroll view's phases are not always complete: content that lies still settles the feed too.
+        // Content can move with no phase reported (opening on a saved position): content lying still settles the feed too.
         .task(id: scrollIsIdle) { await watchForQuietContent() }
         .scrollIndicators(.hidden)
         .ignoresSafeArea()
@@ -1194,7 +1195,7 @@ private struct FeedScreen: View {
         let generation = model.playbackGeneration
         await model.load()
         guard !Task.isCancelled, model.acceptsPlayback(generation) else { return }
-        let position = home.flatMap { $0.scope?.loadPosition(for: $0.selection) }
+        let position = savedPosition()
         if let position {
             await model.restorePosition(itemID: position.itemID)
         }
@@ -1210,6 +1211,15 @@ private struct FeedScreen: View {
         await model.prepareAhead(currentIndex: currentIndex)
         guard !Task.isCancelled, isVisible, model.acceptsPlayback(generation) else { return }
         preloadRetained()
+    }
+
+    /// Where this feed was left, to open there again.
+    private func savedPosition() -> FeedSelectionPosition? {
+        #if DEBUG
+        // `-okiri-feed-top`: a UI test that counts posts from the first one opens the feed at its top.
+        if ProcessInfo.processInfo.arguments.contains("-okiri-feed-top") { return nil }
+        #endif
+        return home.flatMap { $0.scope?.loadPosition(for: $0.selection) }
     }
 
     private func setPage(_ id: String?, caller: String = #function) {

@@ -3244,8 +3244,13 @@ nonisolated extension Tuning {
     /// The note on a video post that has no timed captions in the feed's language (English UI copy).
     static let feedCaptionsUnavailableNote: String = "No captions for this video yet"
     /// A drag that would come to rest within this share of the page's height of where it began goes back to its
-    /// post; anything further (a longer drag, or a short quick flick) moves one post on.
-    static let feedPagerStayShare: Double = 0.12
+    /// post; anything further (a longer drag, or a short quick flick) moves one post on. The scroll view's own
+    /// paging only moves on past half a page, which sent a lazy flick back up (measured on a simulator: an 87 pt
+    /// flick at 1,200 pt/s would have rested 46% of a page on, and went back).
+    static let feedPagerStayShare: Double = 0.15
+    /// How far into the next post, as a share of the page's height, a gesture that moves on is aimed before the
+    /// scroll view aligns it: past the midpoint between two posts, short of the post after next.
+    static let feedPagerAdvanceReach: Double = 0.75
     /// Two resting offsets within this share of the page's height of each other are the same post (posts are at
     /// least most of a page apart, so the pager can tell "back where it was" from "on another post").
     static let feedPagerSamePostShare: Double = 0.25
@@ -3254,8 +3259,8 @@ nonisolated extension Tuning {
     /// Milliseconds the scroll position must hold a post, with the feed at rest, before a change that came
     /// without a scroll (cards added or removed under a resting feed, a late report) makes it the current post.
     static let feedPagerHoldMilliseconds: Int = 80
-    /// Milliseconds the content must lie still before the pager reads where it lies (the scroll view does not
-    /// always report that a gesture ended: after a flick that moved nothing it has been seen to stay "interacting").
+    /// Milliseconds the content must lie still before the pager reads where it lies (content can move with no
+    /// phase reported, as when the feed opens on a saved position; and a safeguard should an "idle" go missing).
     static let feedPagerQuietMilliseconds: Int = 250
     /// How often the pager looks at the content's position while the feed is not settled, milliseconds.
     static let feedPagerQuietPollMilliseconds: Int = 100

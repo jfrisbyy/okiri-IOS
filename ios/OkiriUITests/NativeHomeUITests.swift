@@ -97,7 +97,7 @@ final class NativeHomeUITests: XCTestCase {
     @MainActor
     func testGuestQuickFlicksKeepTheirPostAndItsPicture() {
         continueAfterFailure = false
-        let app = launchGuest()
+        let app = launchGuest(extra: ["-okiri-feed-top"])
         showForYou(in: app)
         let post = firstPost(in: app)
         XCTAssertTrue(post.waitForExistence(timeout: 30))
@@ -141,9 +141,9 @@ final class NativeHomeUITests: XCTestCase {
         pagerTrail(in: app, attachAs: "Trail after quick flicks")
     }
 
-    /// A touch so short and quick that it moves nothing must not leave the feed "not settled": the post on screen
-    /// stays current (it stays exposed to accessibility and its controls stay live), and the next real swipe
-    /// still moves one post on. Seen on 11 December: the scroll view reported "interacting" and nothing after it.
+    /// A very short, very quick flick, on a feed that may have opened on a saved position (this test does not
+    /// ask for the top): whatever the flick does, two seconds later the feed is settled, the current post is the
+    /// post on screen, and the next real swipe still moves one post on.
     @MainActor
     func testGuestTinyFlickLeavesTheFeedLive() {
         continueAfterFailure = false
@@ -164,7 +164,7 @@ final class NativeHomeUITests: XCTestCase {
         let frame = firstPost(in: app).frame
         let screen = app.windows.firstMatch.frame
         XCTAssertTrue(frame.minY >= screen.minY && frame.maxY <= screen.maxY,
-                      "The current post is not the post on screen after a tiny flick: \(frame). Trail: \(pagerTrail(in: app))")
+                      "The current post (\(after)) is not the post on screen after a tiny flick: \(frame). Trail: \(pagerTrail(in: app))")
         capture(app, "Guest Home after a tiny flick")
         app.swipeUp()
         let deadline = Date().addingTimeInterval(6)
@@ -181,7 +181,7 @@ final class NativeHomeUITests: XCTestCase {
     /// so a run shows what the scroll view itself does with them. Asserts nothing about where the feed lands.
     @MainActor
     func testEvidenceOfNativePagingUnderQuickFlicks() {
-        let app = launchGuest(extra: ["-okiri-pager-native"])
+        let app = launchGuest(extra: ["-okiri-pager-native", "-okiri-feed-top"])
         showForYou(in: app)
         XCTAssertTrue(firstPost(in: app).waitForExistence(timeout: 30))
         RunLoop.current.run(until: Date().addingTimeInterval(3))

@@ -874,8 +874,14 @@ web view that had no window at the moment it looked, with nothing to stop it tak
   ever finds it elsewhere (as it joins a window or lays out), and hands the player to the pool when it goes. The
   pool parks only a player nothing hosts, and pauses a player a card lets go of. A pooled player that reports
   "playing" while no card shows it is paused; a pause asked during loading is kept by the page (`held`).
-- **A third way a video could fail to play, found by the simulator run of this branch.** After a very short,
-  very fast flick the scroll view reported "interacting" and then nothing more: the feed stayed "not settled" for
-  good, so nothing played. The pager no longer needs the phase reports to be complete: content that lies still
-  for 250 ms where it last rested, or where the lifted finger sent it, is settled; content that moves off its
-  resting place is not, whether or not a phase said so.
+- The pager does not need a phase report for every movement. Content can move with none at all (the simulator
+  showed it when the feed opens on a saved position: "moved y 10018 with no phase"), so content that moves off its
+  resting place unsettles the feed and content that then lies still for 250 ms settles it. The same watch is a
+  safeguard should an "idle" report ever go missing; none has been observed.
+- **Measured on the simulator, and the reason a lazy flick "scrolled back up" even without the old snap-back:**
+  SwiftUI's own paging (`viewAligned`, one post at most) takes the post nearest to where the flick would come to
+  rest, so a flick that would rest less than half a page on goes back. An 87 pt flick at 1,200 pt/s would have
+  rested 403 pt on (46% of an 874 pt page) and went back; a 52 pt fast flick, 161 pt, went back; only the long
+  `swipeUp` (702 pt) moved on. The pager now moves one post on from 15% of a page
+  (`Tuning.feedPagerStayShare`), by aiming the scroll view past the midpoint (`feedPagerAdvanceReach`) and letting
+  it align. A scroll the feed itself asks for (opening on a saved position) is left to SwiftUI untouched.

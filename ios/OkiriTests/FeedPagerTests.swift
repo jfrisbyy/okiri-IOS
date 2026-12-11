@@ -163,9 +163,9 @@ struct FeedPagerStateTests {
         #expect(fresh && pager.currentID == "n")
     }
 
-    /// Seen on a simulator on 11 December: after a flick that moved nothing the scroll view reported
-    /// "interacting" and then nothing more, so the feed stayed "not settled" and played nothing. Content lying
-    /// still where it last rested settles the feed whatever was last reported.
+    /// A safeguard (no missing report has been observed): should the scroll view report "interacting" and then
+    /// nothing more, the feed must not stay "not settled", playing nothing. Content lying still where it last
+    /// rested settles the feed whatever was last reported.
     @Test func aGestureTheScrollViewNeverReportsTheEndOfStillSettles() {
         var pager = resting(on: "a")
         pager.phaseChanged(to: .interacting, offset: 0, container: page, positionID: "a")
@@ -186,7 +186,8 @@ struct FeedPagerStateTests {
         #expect(landed && pager.isSettled && pager.currentID == "b" && pager.restOffset == page)
     }
 
-    /// The page's size can change under a resting feed (a rotation): the content moves with no gesture at all.
+    /// Content can move with no gesture and no phase at all: the feed opening on a saved position (seen on a
+    /// simulator on 11 December: "moved y 10018 with no phase"), or the page's size changing under a resting feed.
     @Test func contentThatMovedWithNoGestureSettlesWhereItComesToLie() {
         var pager = resting(on: "c", at: page * 2)
         let moved = pager.contentMoved(to: 804)
@@ -238,25 +239,41 @@ struct FeedPagerPlanTests {
                 "within the rest tolerance, and upwards too")
     }
 
-    /// The owner's "auto scrolls back up": a flick that lifts after a few points carries on by its speed. It is
-    /// judged by where it would come to rest, not by how far the finger travelled.
+    /// The owner's "auto scrolls back up". Measured on a simulator on 11 December: an 87 pt flick at 1,200 pt/s
+    /// would have come to rest 403 pt on (46% of the page), and the scroll view's own paging, which takes the
+    /// post nearest that point, sent it back. A flick is judged by where it would rest, and moves one post on
+    /// from 15% of a page: it is aimed past the midpoint so the scroll view aligns it to the next post.
     @Test func aQuickFlickMovesOnePostOnHoweverShortTheDrag() {
-        #expect(FeedPagerPlan.rest(start: 0, projected: 620, restOffset: 0, container: page) == .advance)
-        #expect(FeedPagerPlan.rest(start: page, projected: page - 500, restOffset: page, container: page) == .advance)
-        #expect(FeedPagerPlan.rest(start: 0, projected: page * Tuning.feedPagerStayShare, restOffset: 0, container: page) == .advance,
-                "the threshold itself moves on")
-        #expect(FeedPagerPlan.rest(start: 0, projected: page * 0.3, restOffset: 0, container: page) == .advance,
-                "a long slow drag moves on too")
+        #expect(FeedPagerPlan.rest(start: 0, projected: 403, restOffset: 0, container: page) == .advance(aim: page * 0.75))
+        #expect(FeedPagerPlan.rest(start: 0, projected: 161, restOffset: 0, container: page) == .advance(aim: page * 0.75),
+                "a 52 pt flick")
+        #expect(FeedPagerPlan.rest(start: page, projected: page - 300, restOffset: page, container: page)
+                == .advance(aim: page - page * 0.75), "and back up")
+        #expect(FeedPagerPlan.rest(start: 0, projected: page * Tuning.feedPagerStayShare, restOffset: 0, container: page)
+                == .advance(aim: page * 0.75), "the threshold itself moves on")
+        // A harder fling keeps its own projection (the scroll view still limits it to one post).
+        #expect(FeedPagerPlan.rest(start: 0, projected: 1_900, restOffset: 0, container: page) == .advance(aim: 1_900))
+        // The aim is past the midpoint to the next post and short of the one after it, for a full page and for
+        // a wide post's shorter page.
+        for share in [1.0, 0.88] {
+            let next = page * share
+            let aim = page * Tuning.feedPagerAdvanceReach
+            #expect(aim > next / 2 && aim < next + (page * 0.88) / 2, "page share \(share)")
+        }
     }
 
-    @Test func aFeedCaughtInFlightRestsOnTheNearestPost() {
-        #expect(FeedPagerPlan.rest(start: 410, projected: 420, restOffset: 0, container: page) == .nearest(410))
-        #expect(FeedPagerPlan.rest(start: 410, projected: 420, restOffset: nil, container: page) == .nearest(410))
+    /// A feed caught in flight and barely moved, and a scroll the feed itself asked for (opening on a saved
+    /// position: the scroll view reports it with no travel), are left to the scroll view's own alignment. On
+    /// 11 December a saved position 11,266 pt down was moved to 11,362 by a rule of this pager's own.
+    @Test func whatIsNotAGestureFromARestingPostIsLeftToTheScrollView() {
+        #expect(FeedPagerPlan.rest(start: 410, projected: 420, restOffset: 0, container: page) == .native)
+        #expect(FeedPagerPlan.rest(start: 410, projected: 420, restOffset: nil, container: page) == .native)
+        #expect(FeedPagerPlan.rest(start: 11_266, projected: 11_266, restOffset: 0, container: page) == .native)
     }
 
     @Test func nonsenseGeometryFallsBackToTheScrollViewsOwnPaging() {
-        #expect(FeedPagerPlan.rest(start: .nan, projected: 0, restOffset: 0, container: page) == .advance)
-        #expect(FeedPagerPlan.rest(start: 0, projected: 0, restOffset: 0, container: 0) == .advance)
+        #expect(FeedPagerPlan.rest(start: .nan, projected: 0, restOffset: 0, container: page) == .native)
+        #expect(FeedPagerPlan.rest(start: 0, projected: 0, restOffset: 0, container: 0) == .native)
     }
 }
 

@@ -255,6 +255,15 @@ struct FeedTalkCallView: View {
                                                 readiness: store.readiness(for: .speaking))?.message
     }
 
+    /// A guest on a Talk post that could otherwise ring: the feature whose sign-in call to action picking up shows
+    /// (`GuestCardGate`). Nil for a learner with a session, a replay, or a post that cannot open at all. The call
+    /// itself stays closed to a guest (`unavailability`, `makeOpening`).
+    static func signInFeature(for item: FeedItem, store: AppStore, audio: TalkCallAudio?) -> PaidFeature? {
+        guard scenario(for: item) != nil, store.activeLanguageCode == TargetLanguageConfig.french.code,
+              audio?.isReplay != true else { return nil }
+        return GuestCardGate.signInFeature(for: item, access: store.guestAccess(on: .card))
+    }
+
     /// The feed call's colours (the full-screen cover and the inline post share them).
     static let gradient = LinearGradient(colors: [Theme.feedForest, Theme.feedInk], startPoint: .top, endPoint: .bottom)
 

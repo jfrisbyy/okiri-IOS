@@ -3204,5 +3204,8 @@ nonisolated extension Tuning {
     /// A drag that would come to rest within this share of the page's height of where it began goes back to its
     /// post; anything further (a longer drag, or a short quick flick) moves one post on.
     static let feedPagerStayShare: Double = 0.12
+    /// Card variety (11 December): bundled speaking prompts on their own do not count as "something else left" for
+    /// the learning slot's once-a-session rule (`LearningSlotPlanner.pick`). Off: they do, as before.
+    static let feedLVPromptsAloneAreNotFresh: Bool = true
 
 }

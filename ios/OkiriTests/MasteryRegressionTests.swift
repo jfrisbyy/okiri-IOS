@@ -207,7 +207,6 @@ struct MasteryRegressionTests {
         let erring = !wrongOn.isEmpty
         let model = FeedModel(store: s, sources: stubSources(prefix: "r\(d)"), seed: UInt64(300 + d),
                               sceneResponder: responder(erring ? .rejected : .confirmed))
-        model.guestAccessOverride = .open   // the fixture store has no account; scenes need a session (store phase B)
         await model.load(now: when)
         var session = Session()
         var index = 0

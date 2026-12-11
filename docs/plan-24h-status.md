@@ -699,3 +699,50 @@ v3 device branch (`claude/p24-engine-v3-device`, session E2) as it appears. WIP 
     fixes (stop "Lifestyle" outranking a specific label; default topics for language-teaching channels).
 - 11 Dec 01:20 · **E2 (`claude/p24-engine-v3-device`):** no HANDOVER line yet. The branch holds item 3 (the level
   check, `90db266`) and three WIP checkpoints (to `4c0900b`). Not landed. F1c checks about every 45 minutes.
+- 11 Dec 02:10 · **`main` → `482e97e`** (fast-forward from `7a6c77d`) at 01:19: the engine v3 backend, as in the
+  entry above. Nobody else had moved `main` (F1b's last board entry, `7a6c77d`, arrived during the checks and was
+  merged under the landing).
+  - macOS build gate on `main` itself:
+    [run 48689199200](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48689199200) green on `482e97e` (all
+    three builds). Backend CI [run 48689199077](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48689199077) green.
+  - **Simulator tests on `main` at `482e97e`**
+    ([run 48689199234](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48689199234)): speech group green.
+    home-and-playback 58 of 60: **both** recorded intermittent tests failed in the same run,
+    `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` (no gloss term, line 36; now 7
+    failures in 13 runs) and `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` ("Pause" is not "Play",
+    line 59; now 6 in 13). The landing changes two test fixture files under `ios/` and no app or UI-test file, so
+    neither failure is traced to it; it is the first of F1b's and F1c's runs in which the two fail together. No
+    other test failed and the log has no TLS line.
+- 11 Dec 02:10 · **Landed on `claude/p24-integrate`, checked; `main` moves with this entry: engine v3 device,
+  items 3 and 4** (`claude/p24-engine-v3-device` @ `896539b`, session E2, its first HANDOVER line): the level check
+  (owner decision D1: up to three cold "Quick check" items in a lesson, feeding the level belief only) and the
+  per-learner calibration of P(complete) (`FeedCalibration`, stored in the learner's taste record).
+  - Merge `0aae96c`: no conflict. `Tuning.swift` merged by itself; the engine v3 block is its last. The branch was
+    cut from `43f3140`, so this is the first time items 3 and 4 are compiled with HQ v1.1's rollouts and the engine
+    v3 backend's fixtures. **Only the handed-over line is taken** (`90db266`, `a7bbcc5`, `896539b`); E2's WIP
+    checkpoints (the decision log's device half, exploration, items 6 and 7) sit on the other side of its branch
+    and are not on `main`. `FeedDecisionLog.swift` here is the 26-line `FeedSlotDecision` struct that calibration
+    reads; nothing is sent to the server yet. No view file, no backend file, nothing under `expo/`.
+  - **Checks on the landed tree (`0aae96c`):**
+    - macOS build gate [run 48691075160](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48691075160) green
+      (Okiri, Okiri with school workspaces, Okiri Kids). E2 had run no macOS build.
+    - Linux harness: **2053 tests in 176 suites passed, 2 known issues**, no warning (2031 in 174 with 3 before).
+      EngineEval: mastery, placement, spaced review and **level drift** clean (the known issue ENG-LEVEL-UP is
+      gone: an under-placed learner is now promoted, and the golden asserts it); feed surfacing and the engine v3
+      launch goldens keep one recorded issue each. `FeedCalibrationTests` and `LevelCheckTests` are the two new
+      suites. All fourteen changed product files are compiled by the harness.
+    - `deno task check` clean, `deno task test` 1030/0, Node shim 1029/0, smoke OK, 37 pg-check runners pass
+      (re-run; no backend file changed). Lints clean: import, foundation, language, privacy manifest, Kids safety.
+      Fixtures in step, registries clean (three files added to `engine-files.txt`).
+    - Not run: the Kids harness (it compiles none of the changed files; the gate's Kids build is green). Nothing
+      ran on a simulator or a phone before the fast-forward; the simulator result follows below.
+  - **What the owner should know before a build of this `main` ships.** Both features are on by default
+    (`Tuning.levelCheckEnabled`, `Tuning.feedCalibrationEnabled`). The level check changes what a learner sees:
+    lessons after the first may end with up to three multiple-choice "Quick check" items at or one band above
+    the learner's read level, inside Foundation too. E2 lists four choices the decision does not spell out (no
+    check in the first lesson; three per lesson; a skill rests 14 days; a check's record is dropped after two
+    days) and three changes to F2's level belief (its section on its branch has the measurements). Calibration is
+    learned on the device and rides the taste record into the account mirror; "Reset what it learned" clears it.
+  - **For the deploy steward: nothing new.** This batch changes no file under `backend/`. The list in the 01:20
+    entry stands (0071, 0072, then `events`, `feed`, `enrich`, `refresh`, `ingest`, `search`; HQ v1.1 as before;
+    Kids undeployed).

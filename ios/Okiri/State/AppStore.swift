@@ -1777,6 +1777,12 @@ final class AppStore {
         gaps[idx] = gap
         masteryDays.insert(dayKey(now))
         if firstAnswer, !(correct && !independentAnswer) {
+            // The decision log (`level_belief`, at most one a day): the first check of a new
+            // day reports the belief as the last check day left it. Dropped in a Kids build.
+            if let before = levelBelief(), let day = before.checkDayKey, day != dayKey(now) {
+                telemetry.record(FeedDecisionLog.levelBelief(before, probesAsked: before.checksAnswered(on: day), now: now),
+                                 language: activeLanguageCode, now: now)
+            }
             levelBeliefs.noteLevelCheck(language: activeLanguageCode, level: latchedLevel, dayKey: dayKey(now),
                                         now: now, defaults: persistence)
             noteColdLevelEvidence(gap, correct: correct, format: format ?? .probe, now: now)

@@ -3195,9 +3195,12 @@ nonisolated extension Tuning {
     static let feedChoiceTopCandidates: Int = 5
     /// A candidate further than this below the best in value never enters the draw.
     static let feedChoiceValueWindow: Double = 0.3
-    /// The draw's temperature on the value scale: p ∝ exp(V / T). At 0.08 the best card
-    /// wins about nine times in ten on the value gaps a page shows.
-    static let feedChoiceTemperature: Double = 0.08
+    /// The draw's temperature on the value scale: p ∝ exp(V / T), set so that the best
+    /// card wins about nine times in ten (design §6.1 rule 3). Measured on the real engine
+    /// (three simulated viewers, four days, 190 ordinary slots; the best and second-best
+    /// values differ by 0.05 at the median): the best card wins 55 % of draws at the
+    /// lab's 0.08, 80 % at 0.02, 88 % at 0.01 and 92 % at 0.005.
+    static let feedChoiceTemperature: Double = 0.0075
     /// The share of the draw spread evenly over the candidates, so that no logged
     /// probability falls under about 0.01 (the server half's replay finding).
     static let feedChoiceUniformShare: Double = 0.05

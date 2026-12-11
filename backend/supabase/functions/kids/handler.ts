@@ -25,6 +25,8 @@
 //   device_open {profileId, itemId, revision, microphone?}   → s09 open decision (mic toggle enforced here)
 //   device_progress {profileId, days: [{day, minutes, wordsProven, songsLearned, storiesFinished}]}
 //                                                  → counts only; any other field refuses the post
+//   device_asset {profileId, itemId, revision}     → the item's bytes (a weekly pack JSON, later audio) from our own
+//                                                     private store, through the same gate as device_open
 // Trusted (x-okiri-cron-secret): publish_pack {manifest}  → stage and activate a weekly pack manifest (s09).
 
 import { KIDS_CONFIG } from "../_shared/config.ts";
@@ -55,6 +57,8 @@ export interface KidsHandlerDeps {
   pairingKey: CryptoKey;
   /** The scheduler / owner secret check, for publish_pack. */
   isTrusted(req: Request): boolean;
+  /** Read an immutable asset (a pack file) from our own private store; absent → device_asset answers 503. */
+  readAsset?(assetRef: string): Promise<{ bytes: ArrayBuffer; mediaType: string } | null>;
   now(): number;
 }
 
@@ -169,7 +173,7 @@ const PARENT_ACTIONS = new Set([
   "revoke_device",
   "delete_family",
 ]);
-const DEVICE_ACTIONS = new Set(["device_profiles", "device_sync", "device_open", "device_progress"]);
+const DEVICE_ACTIONS = new Set(["device_profiles", "device_sync", "device_open", "device_progress", "device_asset"]);
 
 function familyStatus(error: unknown): Response {
   if (error instanceof FamilyError && error.code !== "retry") {
@@ -411,10 +415,12 @@ async function deviceAction(req: Request, action: string, body: Record<string, u
     return json({ v: 1, profileId: profile.id, accepted: parsed.days.length });
   }
 
-  // device_sync and device_open go through s09's gate (handleKidsRequest) with this device's authority.
+  // device_sync, device_open and device_asset go through s09's gate (handleKidsRequest) with this device's authority.
   const scope = { profileId: profile.id, workspaceId: device.familyId, language: profile.language, channel: "kids_home" };
   const inner = action === "device_sync"
     ? { action: "device_snapshot", scope }
+    : action === "device_asset"
+    ? { action: "asset", scope, itemId: body.itemId, revision: body.revision }
     : { action: "open", scope, itemId: body.itemId, revision: body.revision, microphone: body.microphone };
   const response = await handleKidsRequest(
     new Request("https://kids.internal/", {
@@ -426,9 +432,22 @@ async function deviceAction(req: Request, action: string, body: Record<string, u
       parents: controlsService(deps),
       catalogue: kidsCatalogueStore(deps.repo),
       authorizeChild: (childToken, childScope) => authorizeDevice(deps, childToken, childScope),
+      readAsset: deps.readAsset,
       now: deps.now,
     },
   );
+  if (action === "device_asset" && response.ok) {
+    // The bytes as they are, never cached, with the store's media type.
+    return new Response(response.body, {
+      status: 200,
+      headers: {
+        "content-type": response.headers.get("content-type") ?? "application/octet-stream",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+        ...CORS,
+      },
+    });
+  }
   return json({ v: 1, ...await response.json() }, response.status);
 }
 

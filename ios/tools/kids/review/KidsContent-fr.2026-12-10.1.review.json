@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "language": "fr",
+  "packVersion": "2026-12-10.1",
+  "judgedAt": "2026-12-10T13:10:26.961Z",
+  "rules": {
+    "verdict": "pass",
+    "flags": [],
+    "items": 216
+  },
+  "llm": null,
+  "human": {
+    "status": "pending"
+  }
+}

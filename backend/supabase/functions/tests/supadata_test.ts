@@ -3,6 +3,7 @@
 
 import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
 import { captionLanguageMatches, cleanCaptionText, fetchNativeTranscript, readReply } from "../_shared/supadata.ts";
+import { setReliabilitySink } from "../_shared/reliability.ts";
 
 function stub(replies: Array<{ status: number; body?: unknown }>) {
   const urls: URL[] = [];
@@ -85,4 +86,15 @@ Deno.test("a network error is transient and costs nothing", async () => {
   const r = await fetchNativeTranscript({ key: "k", timeoutMs: 1000, fetchFn }, "abcdefghijk", "fr");
   assertEquals(r.kind, "transient");
   assertEquals(r.credits, 0);
+});
+
+Deno.test("a 429 reports a supadata provider event (the rate-limit alert's signal)", async () => {
+  const events: unknown[] = [];
+  setReliabilitySink({ event: (e) => events.push(e) }, "test");
+  try {
+    await fetchNativeTranscript(stub([{ status: 429 }]).client, "abcdefghijk", "fr");
+  } finally {
+    setReliabilitySink(null);
+  }
+  assertEquals(events, [{ provider: "supadata", slot: "primary", source: "test", status: 429, outcome: "failed" }]);
 });

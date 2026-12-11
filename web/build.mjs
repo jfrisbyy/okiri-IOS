@@ -46,14 +46,19 @@ export const ROUTES = ["/", ...DOC_PAGES.map((p) => p.route)];
  *  and served with its own strict CSP (web/hq/README.md). Its tests, fixtures and READMEs are not published. */
 export const HQ_DIR = path.join(WEB_DIR, "hq");
 const HQ_UNPUBLISHED = (entry) => (entry.isDirectory() && entry.name === "test") || (entry.isFile() && entry.name === "README.md");
+/** The language acceptance report (ios/tools/languages/acceptance.py --write). When present it is published as
+ *  /hq/data/acceptance-report.json for HQ's Languages tab (docs/okiri-hq-v11.md §5); the repository is public, so
+ *  this publishes nothing new. When absent the tab says so. */
+export const ACCEPTANCE_REPORT = path.join(REPO_DIR, "docs", "languages", "acceptance-report.json");
 
 /** The /hq/* CSP: scripts and styles from the site only, and connections only to the Supabase project in
- *  web/hq/config.js (read from that file, so the URL lives in one place). */
+ *  web/hq/config.js (read from that file, so the URL lives in one place) and to the site itself (the acceptance
+ *  report). The push service worker (sw.js) and the web app manifest come from the site only. */
 export function hqCsp(configFile = path.join(HQ_DIR, "config.js")) {
   const m = fs.readFileSync(configFile, "utf8").match(/SUPABASE_URL:\s*"(https:\/\/[a-z0-9.-]+)\/?"/i);
   if (!m) throw new Error(`${path.relative(REPO_DIR, configFile)}: SUPABASE_URL: "https://<ref>.supabase.co" not found`);
   const origin = new URL(m[1]).origin;
-  return `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ${origin}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
+  return `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ${origin} 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
 }
 
 /** Cloudflare Pages rules for /hq/*: detach the site-wide values ("! Name") and set HQ's own. */
@@ -353,7 +358,7 @@ export function parseArgs(argv) {
   return args;
 }
 
-export function build({ draft = false, landing = false, out, company, include = null, quiet = false }) {
+export function build({ draft = false, landing = false, out, company, include = null, quiet = false, acceptanceReport = ACCEPTANCE_REPORT }) {
   const log = quiet ? () => {} : (m) => console.log(m);
   const values = loadCompany(company);
   if (landing && include) throw new Error("--landing cannot be combined with --include.");
@@ -431,6 +436,12 @@ export function build({ draft = false, landing = false, out, company, include = 
   if (fs.existsSync(HQ_DIR)) {
     fs.rmSync(path.join(out, "hq"), { recursive: true, force: true });
     copyDir(HQ_DIR, path.join(out, "hq"), HQ_UNPUBLISHED);
+    if (acceptanceReport && fs.existsSync(acceptanceReport)) {
+      const report = JSON.parse(fs.readFileSync(acceptanceReport, "utf8")); // fail the build on a broken file
+      if (!Array.isArray(report)) throw new Error(`${path.relative(REPO_DIR, acceptanceReport)}: expected a JSON array`);
+      writeFile(path.join(out, "hq", "data", "acceptance-report.json"), JSON.stringify(report));
+      log(`hq: acceptance report (${report.length} languages)`);
+    }
   }
 
   const site = values.site_url;

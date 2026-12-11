@@ -207,6 +207,11 @@ verify_jwt = false
 [functions.hq-logs]
 verify_jwt = false
 
+# Okiri HQ v1.1 (docs/okiri-hq-v11.md §4): hq-alerts is called only by cron `hq-alerts` (hq_alerts_invoke(), 0081),
+# which sends x-okiri-cron-secret and no JWT; the handler checks the secret.
+[functions.hq-alerts]
+verify_jwt = false
+
 # Okiri Kids (migration 0044, docs/okiri-kids-v1-build.md §4): parents authorise in code (a signed-in adult's JWT),
 # devices with their own paired token (X-Kids-Device); the gateway's JWT check would refuse the device calls.
 [functions.kids]

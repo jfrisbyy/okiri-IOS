@@ -212,3 +212,49 @@ Deno.test("both caption endpoints withhold text before reading caches or calling
   assertEquals(captions.fetched, []);
   assertEquals(proxy.calls, []);
 });
+
+// ---------------------------------------------------------------------------
+// HQ v1.1 rollouts on the wire (docs/okiri-hq-v11.md §1): valid rules only, rule by rule, `v` stays 1
+
+Deno.test("remote config: no rollouts row gives an empty rollouts object, and v stays 1", () => {
+  const wire = buildRemoteConfig(snapshot({}));
+  assertEquals(wire.rollouts, {});
+  assertEquals(wire.v, 1);
+});
+
+Deno.test("remote config: rollouts carries the valid rules and drops the invalid and reserved ones", async () => {
+  const values = {
+    kiri_chat: true,
+    features: { talk_v2: false },
+    rollouts: {
+      kiri_chat: { on: true, pct: 50, apps: { kids: { on: false } } },
+      talk_v2: { on: true, pct: 10, langs: { fr: { pct: 100 }, "pt-BR": { on: false } } },
+      store_mode: { on: true, pct: 100 },
+      broken: { on: true, pct: 150 },
+      also_broken: { on: true, pct: 5, apps: { web: { on: true } } },
+    },
+  };
+  const wire = buildRemoteConfig(snapshot(values));
+  assertEquals(wire.rollouts, {
+    kiri_chat: { on: true, pct: 50, apps: { kids: { on: false } } },
+    talk_v2: { on: true, pct: 10, langs: { fr: { pct: 100 }, "pt-BR": { on: false } } },
+  });
+  assertEquals(wire.v, 1);
+  assertEquals(wire.storeMode, false, "a rollout named store_mode never touches store mode");
+  assert(!("rollouts" in wire.features), "rollouts is not a feature flag");
+  const res = await handleRemoteConfig(new Request("https://x/remote-config"), { snapshot: () => Promise.resolve(snapshot(values)) });
+  const body = await res.json();
+  assertEquals(Object.keys(body.rollouts).sort(), ["kiri_chat", "talk_v2"]);
+});
+
+Deno.test("remote config: a rollouts row that is not an object (v1's booleans, an array) gives {}", () => {
+  for (const raw of [true, [1, 2], "x", null, { a: true, b: false }]) {
+    assertEquals(buildRemoteConfig(snapshot({ rollouts: raw })).rollouts, {}, JSON.stringify(raw));
+  }
+});
+
+Deno.test("remote config: at most 100 rollout rules reach the wire", () => {
+  const rules: Record<string, unknown> = {};
+  for (let i = 0; i < 120; i++) rules[`r${i}`] = { on: true, pct: 1 };
+  assertEquals(Object.keys(buildRemoteConfig(snapshot({ rollouts: rules })).rollouts).length, 100);
+});

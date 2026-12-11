@@ -73,16 +73,17 @@ apps. Those backups are held by you and Apple, not by us.
 
 ## 5. If you choose to connect an account {#account}
 
-In the grown-ups area, a parent can choose to **sign in with Apple** and then pair the family's other devices with
-a short code. This is optional. Okiri Kids works the same without it. When you connect, we ask you to read this
-notice and record that you accepted it (section 7).
+In the grown-ups area, a parent can choose to **sign in with their email address** (we email you a one-time code;
+there is no password) and then pair the family's other devices with a short code. This is optional. Okiri Kids
+works the same without it. When you connect, we ask you to read this notice and record that you accepted it
+(section 7).
 
 ### 5.1 What we collect {#collected}
 
 **About you, the parent:**
 
-- **Your sign-in details from Apple:** an account identifier, and the email address Apple shares with us. If you
-  choose "Hide My Email", it is a private relay address.
+- **Your sign-in details:** your email address and an account identifier. The one-time codes we email you expire
+  within minutes and are not kept.
 - **Your family settings:** your time zone (so a day's progress counts on the right day), the controls you set for
   each child, and the record that you accepted this notice (the notice version and the date).
 - **Your paired devices:** a random code for each paired device, which we store only in scrambled (hashed) form,
@@ -136,7 +137,7 @@ it for anything else:
 | Provider | What it does for us | What it handles |
 |---|---|---|
 | **Supabase** | Hosts our database, sign-in and server functions (in the United States, Northern Virginia) | The account data in section 5, if you connect an account |
-| **Apple** | Sign in with Apple; the App Store, including any purchase you make | Your sign-in; purchases are handled by Apple, and we never see card details |
+| **Apple** | The App Store, including any purchase you make | Purchases are handled by Apple, and we never see card details |
 | **Cloudflare** | Hosts the okiri.app website | The IP address and browser details of website visitors, not app data |
 
 Okiri Kids contains **no third-party analytics, advertising or tracking software**, and no other company's code
@@ -210,7 +211,7 @@ When we delete data from our servers, it is deleted from our database straight a
 provider's routine backups, if any, disappear as those backups are replaced.
 
 The parent account uses the same sign-in system as the grown-up Okiri app. If you sign in to both apps with the
-same account (for example, the same Apple ID), deleting your Okiri account also deletes your Okiri Kids family
+same account (the same email address), deleting your Okiri account also deletes your Okiri Kids family
 data.
 
 ## 11. Designed for children {#children-by-design}

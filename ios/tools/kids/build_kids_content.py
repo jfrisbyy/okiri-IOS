@@ -29,7 +29,7 @@ FOUNDATION = os.path.join(IOS, "Okiri", "Resources", "FoundationContent.json")
 RHYMES = os.path.join(HERE, "rhymes-fr.json")
 OUT = os.path.join(IOS, "OkiriKids", "Resources", "KidsContent-fr.json")
 
-PACK_VERSION = "2026-12-09.1"
+PACK_VERSION = "2026-12-10.1"
 BANDS = ("4-6", "7-9", "10-12")
 FOUNDATION_SOURCE = {"title": "Okiri Foundation content (checked)", "licence": "Okiri", "url": None,
                      "credit": None}
@@ -193,7 +193,6 @@ WORDS = [
     ("feelings-vocab", "surpris", "feelings", "7-9", "😮"),
     ("feelings-vocab", "énervé", "feelings", "7-9", "😠"),
     ("feelings-vocab", "inquiet", "feelings", "10-12", "😟"),
-    ("avoir-expressions", "avoir peur", "feelings", "7-9", "😨"),
     ("avoir-expressions", "avoir faim", "feelings", "7-9", "😋"),
     ("describing-people", "drôle", "feelings", "7-9", "😂"),
     # describing
@@ -288,6 +287,16 @@ FOX_LINES = {
     # Learn-together turns (spec §5.7): the child always goes first.
     "turn.child": "Your turn!",
     "turn.grownUp": "Grown-up's turn!",
+    # Guided talk (spec §3.1): a fixed script. The fox asks, the child taps a picture (or says the word).
+    "intro.guidedTalk": "Let's have a little chat! I'll ask, you point.",
+    "talk.q.1": "Which one do you like best?",
+    "talk.q.2": "Which one would you take on a walk?",
+    "talk.q.3": "Which one would you show a friend?",
+    "talk.q.4": "Which one would you like to see tomorrow?",
+    "talk.chose": "Ooh, you chose…",
+    "talk.sayIt": "Can you say it with me?",
+    "talk.tapIt": "Now tap it when I say it!",
+    "talk.bye": "What a lovely chat! Thank you.",
 }
 FOX_MAX_WORDS = 12
 
@@ -311,9 +320,11 @@ DENY_EN = {
     "pain", "hurt", "hurts", "ache", "headache", "sick", "ill", "illness", "hospital", "doctor", "medicine",
     "fever", "flu", "broken", "kiss", "kissing", "boyfriend", "girlfriend", "husband", "wife", "sexy", "date",
     "work", "job", "boss", "news",
+    # fear (the kids suitability judge, backend/supabase/functions/_shared/kids_suitability.ts, flags these too)
+    "afraid", "scared", "scary", "fear", "monster", "ghost", "nightmare",
 }
 DENY_FR = {"vin", "bière", "alcool", "argent", "euros", "mal", "malade", "hôpital", "médecin", "mort",
-           "tuer", "fusil", "bisou", "travail", "prix", "coûte"}
+           "tuer", "fusil", "bisou", "travail", "prix", "coûte", "peur", "monstre", "fantôme"}
 
 # Leading articles stripped to get the bare word the speech matcher also accepts.
 ARTICLE = re.compile(r"^(le |la |les |l'|un |une |des |du |de la |de l')", re.IGNORECASE)
@@ -563,13 +574,14 @@ def build() -> tuple[dict, list[str]]:
                                                "hurry", "one more"}):
             errs.append(f"fox line {f['id']}: not allowed ('{h}')")
     kinds = ("listenAndTap", "memoryMatch", "singAlong", "teachTheFox", "sentenceBlocks",
-             "listenAndRepeat", "homeHunt", "story", "colouring", "simonSays")
+             "listenAndRepeat", "homeHunt", "story", "colouring", "simonSays", "guidedTalk")
     fox_ids = {f["id"] for f in fox}
     for k in kinds:
         if f"intro.{k}" not in fox_ids:
             errs.append(f"fox line intro.{k} is missing")
     for need in ("sleep.done", "sleep.limit", "praise.1", "stretch.1", "turn.child", "turn.grownUp",
-                 "simon.says", "simon.which", "simon.giggle", "colouring.done"):
+                 "simon.says", "simon.which", "simon.giggle", "colouring.done",
+                 "talk.q.1", "talk.q.2", "talk.q.3", "talk.q.4", "talk.chose", "talk.sayIt", "talk.tapIt", "talk.bye"):
         if need not in fox_ids:
             errs.append(f"fox line {need} is missing")
 

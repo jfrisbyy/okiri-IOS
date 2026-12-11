@@ -458,6 +458,129 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   - **Next integrator:** HQ v1.1 and the Kids weekly packs are the two pieces of finished-looking work that are
     not on `main`. Each needs a HANDOVER line from its session, then the usual checks.
 
+## Session F1b (integrator, resumed after session 1's final state)
+
+Session F1b takes over session 1's role: the only writer of `main`, fast-forward only, from `claude/p24-integrate`,
+under the rules above. It lands two handovers that arrived after last call, in this order: HQ v1.1, then Kids part 3.
+
+- 10 Dec 23:35 · **Landed on `claude/p24-integrate`, checked; `main` moves with this entry: HQ v1.1**
+  (`claude/p24-hq` @ `f99b4f1`, session F12): provider watch alerts, the provider at-a-glance cards, the
+  per-language pipeline table, rollouts on the remote-config wire and the app's read of them, approvals, the
+  `hq-alerts` function, migration **0081**. Store mode stays the HQ v1 control (unchanged; off).
+  - Merge `b5288ff`: no conflict. This board keeps the integrator's copy; the HQ session's lines stay on its branch.
+  - **0081 is unique:** `0081_okiri_hq_v11.sql` is the only `0081_*` on any of the 75 remote branches, and no
+    number is used twice on the integrated tree.
+  - **Three fixes the landing needed, all by F1b:**
+    1. `hq-alerts` was not registered. `union_registries.py --check` failed ("deno.json check line misses
+       hq-alerts"). Added to the deno check line and to `config.toml` with `verify_jwt = false` (its cron call
+       sends `x-okiri-cron-secret` and no JWT, as `health_smoke`'s does). `b4a77c4`.
+    2. `run_hq_check.sh` (the HQ v1 pg-check) failed: "config: nine switches: got 10". 0081 seeds a tenth
+       `remote_config` row, `rollouts`, and that runner applies the whole chain. The v1 assertion now leaves the
+       `rollouts` row out; `hq_v11_check.sql` asserts the ten. `5bc2ff7`.
+    3. **The macOS gate failed on the merge** (run 48669508851, `okiri` and `okiri-school-workspaces`):
+       `LanguagePlumbingTests.swift:588: 'nonisolated' modifier cannot be applied to this declaration`, on
+       `actor ScopedFixtureFeedTransport: PoolFeedTransport`. The landing does not touch that file; its new test
+       file changes which files Xcode compiles together. When another file (`FollowsTests`) is checked first, the
+       actor and its initializer take `nonisolated` from the `nonisolated protocol`. Reproduced in the small on
+       Swift 6.2.4 (there it is the initializer warning only, which is why the Linux harness stays green). The
+       conformance now sits in an extension (`f422413`), which does not trigger it. The other actors that conform to a
+       `nonisolated` protocol in the tests are `private` and used in their own file; they were left alone. The same
+       error can come back for any non-private actor that conforms to one on its own declaration.
+  - **Checks on the landed tree:**
+    - macOS build gate [run 48671141447](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48671141447) green on
+      `f422413` (Okiri, Okiri with school workspaces, Okiri Kids; it compiles, it runs no tests).
+    - Linux harness (F12 had not run it): **2031 tests in 174 suites passed, 3 known issues**, the same three as on
+      `1c39211` (two open engine goldens and the engine v3 study's launch goldens); 18 new tests in
+      `RemoteConfigRolloutTests`. That full run was on `b5288ff`; after `f422413` the three suites it could
+      affect were re-run (LanguagePlumbing, Follows, RemoteConfig: 105 tests in 32 suites passed, clean build).
+      The six changed Swift files the harness does not compile parse (`swiftc -parse`).
+    - `deno task check` clean (now including `hq-alerts/index.ts`), **`deno task test` 980/0**, Node shim 979/0,
+      functions smoke OK; backend CI
+      [run 48669508811](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48669508811) green.
+    - 35 pg-check runners pass, among them `run_hq_v11_check.sh` (0081 applied twice on the full chain) and
+      `run_hq_check.sh` after fix 2.
+    - Lints clean: import, foundation, language, privacy manifest, **Kids safety**. Feed fixtures in step,
+      registries clean, Kids harness 139/139, web tests 14/14, HQ page smoke 17/17.
+    - Not checked: nothing ran on a simulator or a phone before the fast-forward; the simulator workflow runs on
+      this push to `main` and its result follows below. The `hq-alerts` email and push channels were exercised by
+      tests only (no Resend or VAPID secret is set).
+  - **Deploy steward: what changed in `backend/` with HQ v1.1. Nothing was deployed by F1b.**
+    - **Migration `0081_okiri_hq_v11.sql`.** Additive (six new tables: `ops_provider_routing`, `hq_alert_acks`,
+      `hq_notifications`, `hq_push_subscriptions`, `hq_settings`, `hq_approvals`; the `rollouts` row in
+      `remote_config` with a guard trigger; the HQ v1.1 RPCs; `hq_provider_watch()`, `hq_providers()`,
+      `hq_pipeline()`). **It depends on 0032 and on 0080, and the deploy record lists 0080 as owner-held and not
+      applied.** So 0081 waits for the owner to release 0080. 0037 is optional for it and is applied. It also
+      schedules cron `hq-alerts` every 5 minutes (`hq_alerts_invoke()`, Vault `project_url` and
+      `clip_pool_cron_secret`): deploy the `hq-alerts` function before or with it, or the cron posts to a
+      function that is not there.
+    - **New function `hq-alerts`** (`verify_jwt = false`; checks `x-okiri-cron-secret` against
+      `CLIP_POOL_CRON_SECRET`). Secrets, read by name: `RESEND_API_KEY`, `HQ_ALERT_EMAIL_TO`, optional
+      `HQ_ALERT_EMAIL_FROM`; `HQ_VAPID_PUBLIC_KEY`, `HQ_VAPID_PRIVATE_KEY`, optional `HQ_VAPID_SUBJECT`. A channel
+      whose secrets are missing answers `not_configured`. It needs 0081.
+    - **`remote-config`:** the reply gains `rollouts` (valid rules only, at most 100; `v` stays 1). It can be
+      deployed without 0081 (no `rollouts` row gives an empty object). The app on this `main` reads rollouts and
+      behaves as before when none arrive.
+    - **`_shared/supadata.ts`:** every 429 now reports a provider event (`provider_events`, 0037), which feeds the
+      `provider:supadata:429` alert. By value import it is bundled into `captions`, `enrich`, `lesson_starter`,
+      `lessons`, `pack_pregen`, `reverse`.
+    - **`_shared/remote_config.ts` and the new `_shared/rollouts.ts`** are bundled (through `proxy.ts`) into
+      `captions`, `enrich`, `gemini-live-token`, `lessons`, `llm-proxy`, `remote-config`, `reverse`,
+      `speak-analyze`, `speak-assist`, `speak-route`, `speak-transcribe`, `stt-proxy`, `transcript-proxy`,
+      `tts-proxy`, `youtube-proxy`: their bundles differ, their behaviour does not, except `remote-config` above.
+    - **`_shared/config.ts`:** one block appended (`HQ_ALERTS_CONFIG`). `_shared/hq_alerts.ts`,
+      `_shared/hq_alerts_store.ts` (used by `hq-alerts` only); `_shared/provider_routing.ts` and
+      `_shared/approvals.ts` are new and imported by no function yet.
+    - `backend/supabase/config.toml` and `deno.json`: the `hq-alerts` entries (fix 1).
+    - The HQ page itself is `web/hq/` (not `backend/`): it calls the 0081 RPCs, so the new tabs show data only
+      after 0081 is applied.
+- 11 Dec 00:10 · **`main` → `651ae90`** (fast-forward from `43f3140`) at 23:36 on 10 Dec: HQ v1.1, as in the entry
+  above. Nobody else had moved `main`.
+  - macOS build gate on `main` itself:
+    [run 48673645966](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48673645966) green on `651ae90` (all
+    three builds). Backend CI [run 48673645976](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48673645976) green.
+  - **Simulator tests on `main` at `651ae90`**
+    ([run 48673646003](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48673646003)): speech group green
+    (18 of 18). home-and-playback 59 of 60: `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` failed
+    (Play/Pause label, lines 57 and 59). It is the intermittent test session 1 recorded (now 5 failures in 11
+    runs); the HQ landing does not touch the clip player. The Reader phrase-drag and slow-drag tests passed.
+  - Seen in that run's log and not explained: after the UI tests, when the unit-test host app started, its
+    `remote-config` request timed out and 44 TLS lines read `CERTIFICATE_VERIFY_FAILED` on several connections.
+    The speech job of the same run and the run on `1c39211` have none. The landing changes no session, trust
+    or URL code, so this reads as that runner's network; the next run on `main` will show whether it repeats.
+- 11 Dec 00:10 · **Landed on `claude/p24-integrate`, checked; `main` moves with this entry: Okiri Kids v1 part 3**
+  (`claude/p24-kids` @ `6880322`, session F11): parent sign-in by one-time email code, device pairing, family sync,
+  weekly content packs (the `device_asset` route, the publisher tool, migration **0045**), the kids suitability
+  judge with its review queue, guided talk, French pack 2026-12-10.1.
+  - **The code lands. Nothing of Kids is deployed, and nothing of it may be deployed yet. Rule 6 stands:**
+    migrations `0044_kids_family.sql` and `0045_kids_packs_bucket.sql` and the `kids` function stay **undeployed**
+    until the owner decides where children's data lives (decision K1: a separate project or a schema). The
+    handover's five deploy steps (apply 0044 and 0045, set `KIDS_PAIRING_KEY`, enable one-time email codes in
+    Supabase Auth, deploy `kids`, judge and publish a pack) all wait for that decision. Until then the Kids app
+    runs on its bundled pack; parent sign-in, pairing, sync and weekly packs have no server to talk to.
+  - Merge `064b4ef`: one conflict, this board (the integrator's copy kept; the Kids session's lines stay on its
+    branch). `config.ts` merged by itself (HQ's block and `KIDS_CONFIG.packs`). No file under `ios/Okiri`,
+    `ios/OkiriTests` or `expo/` is touched. 0045 is the only `0045_*` on any remote branch.
+  - **Checks on the landed tree (`064b4ef`):**
+    - macOS build gate [run 48673831276](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48673831276) green
+      (Okiri, Okiri with school workspaces, Okiri Kids).
+    - Linux harness: **2031 tests in 174 suites passed, 3 known issues** (unchanged; Kids changes no file it
+      compiles). Kids harness **155 tests in 17 suites passed** (139 before). Every Swift file under
+      `ios/OkiriKids` parses.
+    - `deno task check` clean, **`deno task test` 985/0**, Node shim 984/0, functions smoke OK; backend CI
+      [run 48673831103](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48673831103) green.
+    - 35 pg-check runners pass (the full chain now applies 0045; `run_kids_family_check.sh` passes).
+    - Lints clean: import, foundation, language, privacy manifest, and the **Kids safety lint** (0 problems; its
+      allowlist gains `Security`, for the keychain). Fixtures in step, registries clean, web 14/14, HQ smoke 17/17.
+    - Not run by F1b: the Kids simulator tests on the integrated tree. `kids-build.yml` runs only on
+      `claude/p24-kids`, where F11 reports it green on `6880322`; the gate's `okiri-kids` job compiles the app
+      and its tests and runs none. The review file for the French pack says `human.status: pending`: no adult
+      has approved it, and the publisher refuses it until one does.
+  - **Deploy steward: Kids changes in `backend/`, for the record only. Do not deploy any of it (rule 6).**
+    `0045_kids_packs_bucket.sql` (a private `kids-packs` Storage bucket, no policies); the `kids` function
+    (`kids/handler.ts`, `kids/index.ts`: the `device_asset` route); `_shared/config.ts` (`KIDS_CONFIG.packs`
+    appended inside the Kids block, so every bundle's text differs and no other function's behaviour does);
+    `_shared/kids_suitability.ts` (used by the tools only); `backend/tools/kids/judge_kids_pack.ts` and
+    `publish_kids_pack.ts` (offline tools; not to be run against production before K1).
 ## Engine v3 backend (session E1, branch `claude/p24-engine-v3-backend`, from `main` @ `43f3140`)
 
 Owner decisions D1–D4 of 10 Dec are in `docs/decisions/engine-v3-2026-12-10.md` (copied from the handoff branch).

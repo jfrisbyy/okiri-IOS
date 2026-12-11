@@ -585,7 +585,10 @@ struct LanguagePlumbingTests {
 }
 
 /// The production pool client sees the same synthetic inventory IDs for both targets.
-actor ScopedFixtureFeedTransport: PoolFeedTransport {
+/// The conformance sits in the extension below the actor: declared on the actor itself, the compiler takes
+/// `nonisolated` from the `nonisolated protocol` onto the actor and its initializer when another file
+/// (`FollowsTests`) is checked first, and Xcode then refuses the actor ("'nonisolated' modifier cannot be applied").
+actor ScopedFixtureFeedTransport {
     private let fixture: Data
     private(set) var requests: [FeedV2Request] = []
 
@@ -616,3 +619,5 @@ actor ScopedFixtureFeedTransport: PoolFeedTransport {
         return .response(wire)
     }
 }
+
+extension ScopedFixtureFeedTransport: PoolFeedTransport {}

@@ -1,0 +1,182 @@
+[
+ {
+  "name": "kiri_chat",
+  "installId": "00000000-0000-0000-0000-000000000000",
+  "hash": 1260704639,
+  "bucket": 39
+ },
+ {
+  "name": "kiri_chat",
+  "installId": "3F2504E0-4F89-11D3-9A0C-0305E82C3301",
+  "hash": 2757496546,
+  "bucket": 46
+ },
+ {
+  "name": "kiri_chat",
+  "installId": "install-1",
+  "hash": 210892836,
+  "bucket": 36
+ },
+ {
+  "name": "kiri_chat",
+  "installId": "",
+  "hash": 3731266739,
+  "bucket": 39
+ },
+ {
+  "name": "kiri_chat",
+  "installId": "é-ünïcødé-日本",
+  "hash": 3990356180,
+  "bucket": 80
+ },
+ {
+  "name": "speech",
+  "installId": "00000000-0000-0000-0000-000000000000",
+  "hash": 1773640163,
+  "bucket": 63
+ },
+ {
+  "name": "speech",
+  "installId": "3F2504E0-4F89-11D3-9A0C-0305E82C3301",
+  "hash": 4041406174,
+  "bucket": 74
+ },
+ {
+  "name": "speech",
+  "installId": "install-1",
+  "hash": 2624759800,
+  "bucket": 0
+ },
+ {
+  "name": "speech",
+  "installId": "",
+  "hash": 3577059287,
+  "bucket": 87
+ },
+ {
+  "name": "speech",
+  "installId": "é-ünïcødé-日本",
+  "hash": 56569056,
+  "bucket": 56
+ },
+ {
+  "name": "news",
+  "installId": "00000000-0000-0000-0000-000000000000",
+  "hash": 188919504,
+  "bucket": 4
+ },
+ {
+  "name": "news",
+  "installId": "3F2504E0-4F89-11D3-9A0C-0305E82C3301",
+  "hash": 2905499481,
+  "bucket": 81
+ },
+ {
+  "name": "news",
+  "installId": "install-1",
+  "hash": 2541080629,
+  "bucket": 29
+ },
+ {
+  "name": "news",
+  "installId": "",
+  "hash": 3345856308,
+  "bucket": 8
+ },
+ {
+  "name": "news",
+  "installId": "é-ünïcødé-日本",
+  "hash": 3721096309,
+  "bucket": 9
+ },
+ {
+  "name": "new_onboarding",
+  "installId": "00000000-0000-0000-0000-000000000000",
+  "hash": 3471211379,
+  "bucket": 79
+ },
+ {
+  "name": "new_onboarding",
+  "installId": "3F2504E0-4F89-11D3-9A0C-0305E82C3301",
+  "hash": 1673132974,
+  "bucket": 74
+ },
+ {
+  "name": "new_onboarding",
+  "installId": "install-1",
+  "hash": 2922317128,
+  "bucket": 28
+ },
+ {
+  "name": "new_onboarding",
+  "installId": "",
+  "hash": 2783669543,
+  "bucket": 43
+ },
+ {
+  "name": "new_onboarding",
+  "installId": "é-ünïcødé-日本",
+  "hash": 242099984,
+  "bucket": 84
+ },
+ {
+  "name": "talk_v2",
+  "installId": "00000000-0000-0000-0000-000000000000",
+  "hash": 1108774922,
+  "bucket": 22
+ },
+ {
+  "name": "talk_v2",
+  "installId": "3F2504E0-4F89-11D3-9A0C-0305E82C3301",
+  "hash": 1219620879,
+  "bucket": 79
+ },
+ {
+  "name": "talk_v2",
+  "installId": "install-1",
+  "hash": 2016452379,
+  "bucket": 79
+ },
+ {
+  "name": "talk_v2",
+  "installId": "",
+  "hash": 3409113166,
+  "bucket": 66
+ },
+ {
+  "name": "talk_v2",
+  "installId": "é-ünïcødé-日本",
+  "hash": 2455114311,
+  "bucket": 11
+ },
+ {
+  "name": "a",
+  "installId": "00000000-0000-0000-0000-000000000000",
+  "hash": 3451958174,
+  "bucket": 74
+ },
+ {
+  "name": "a",
+  "installId": "3F2504E0-4F89-11D3-9A0C-0305E82C3301",
+  "hash": 2861003051,
+  "bucket": 51
+ },
+ {
+  "name": "a",
+  "installId": "install-1",
+  "hash": 575849183,
+  "bucket": 83
+ },
+ {
+  "name": "a",
+  "installId": "",
+  "hash": 354725282,
+  "bucket": 82
+ },
+ {
+  "name": "a",
+  "installId": "é-ünïcødé-日本",
+  "hash": 3513157139,
+  "bucket": 39
+ }
+]

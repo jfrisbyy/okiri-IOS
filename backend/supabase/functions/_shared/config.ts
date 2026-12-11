@@ -2479,6 +2479,49 @@ export const HQ_LOGS_CONFIG = {
   upstreamTimeoutMs: 10_000,
 } as const;
 
+// MARK: - Okiri HQ v1.1 alerts (docs/okiri-hq-v11.md §4): the `hq-alerts` function (_shared/hq_alerts.ts) mails and
+// web-pushes the owner about open ops alerts and pending approvals. Edit only inside this block.
+
+export const HQ_ALERTS_CONFIG = {
+  /** The scheduler's secret (x-okiri-cron-secret), the one every scheduled function checks. */
+  cronSecret: "CLIP_POOL_CRON_SECRET",
+  /** Secrets read by name. Email needs the Resend key and the recipient; push needs both VAPID keys. */
+  secrets: {
+    resendKey: "RESEND_API_KEY",
+    emailTo: "HQ_ALERT_EMAIL_TO",
+    emailFrom: "HQ_ALERT_EMAIL_FROM",
+    vapidPublic: "HQ_VAPID_PUBLIC_KEY",
+    vapidPrivate: "HQ_VAPID_PRIVATE_KEY",
+    vapidSubject: "HQ_VAPID_SUBJECT",
+  },
+  /** Resend's send endpoint (one email per run). */
+  resendUrl: "https://api.resend.com/emails",
+  defaultFrom: "Okiri HQ <alerts@okiri.app>",
+  /** The subject's prefix, and the whole subject when there is nothing to count. */
+  subjectPrefix: "[Okiri]",
+  defaultSubject: "[Okiri] HQ alerts",
+  defaultVapidSubject: "mailto:alerts@okiri.app",
+  /** Seconds a push service keeps an undelivered tickle (the TTL header). */
+  pushTtlSeconds: 3_600,
+  /** Seconds a VAPID JWT is valid (its `exp` = now + this; push services accept at most 24 h). */
+  jwtLifetimeSeconds: 12 * 3_600,
+  /** The push services the function will call (re-checked here, not only in hq_push_subscribe: no SSRF). */
+  allowedPushHosts: ["fcm.googleapis.com", "updates.push.services.mozilla.com", "push.services.mozilla.com", "web.push.apple.com"] as readonly string[],
+  allowedPushHostSuffixes: [".notify.windows.com"] as readonly string[],
+  /** Items in one email (the outbox caps each list at 50 too), and subscriptions tickled per run. */
+  maxItems: 50,
+  maxSubscriptions: 20,
+  /** The HQ page: an item links to `${linkBase}#alerts` or `#approvals`. */
+  linkBase: "https://okiri.app/hq/",
+  /** Characters kept of an alert message, an approval title, and an error recorded in hq_notifications. */
+  messageChars: 300,
+  titleChars: 200,
+  errorChars: 200,
+  /** Milliseconds one Resend call, and one push call, may take. */
+  resendTimeoutMs: 10_000,
+  pushTimeoutMs: 5_000,
+} as const;
+
 // MARK: - Okiri Kids backend (session 10, `kids` function, migration 0044). Edit only inside this block.
 
 export const KIDS_CONFIG = {
@@ -2528,6 +2571,20 @@ export const KIDS_CONFIG = {
   http: { maxBodyBytes: 16_384 },
   /** Kids catalogue: an item's appeal for the child's audience must reach this to be offered in a feed. */
   catalogue: { appealFloor: 0.1 },
+  /**
+   * Weekly content packs (spec §5.9 "this week's packs"). A pack is one KidsContent-<lang>.json (the same schema the
+   * app bundles) published as a catalogue item `pack.<lang>` whose revision is the pack's version, with the file in
+   * the private `kids-packs` Storage bucket (migration 0045). Devices fetch it through `device_asset` only.
+   */
+  packs: {
+    bucket: "kids-packs",
+    itemIdPrefix: "pack.",
+    assetPrefix: "kids/packs/",
+    /** The largest pack file a device accepts; the bucket enforces the same limit. */
+    maxBytes: 4_000_000,
+    /** How long a published manifest stays valid (the publisher sets validUntil = publishedAt + this). */
+    validDays: 21,
+  },
 } as const;
 
 // MARK: - Engine v3, backend half (docs/engine-v3-design.md §5 items 1, 2 and 8; owner decisions D2–D4 of

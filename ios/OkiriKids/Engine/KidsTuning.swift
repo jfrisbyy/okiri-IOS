@@ -46,15 +46,19 @@ nonisolated enum KidsTuning {
     static func recipe(_ band: KidsAgeBand) -> [KidsActivityKind] {
         switch band {
         case .early:
-            return [.listenAndTap, .singAlong, .memoryMatch, .teachTheFox, .listenAndRepeat, .homeHunt]
+            return [.listenAndTap, .singAlong, .guidedTalk, .teachTheFox, .listenAndRepeat, .homeHunt]
         case .middle:
-            return [.listenAndTap, .memoryMatch, .singAlong, .teachTheFox, .sentenceBlocks,
+            return [.listenAndTap, .guidedTalk, .singAlong, .teachTheFox, .sentenceBlocks,
                     .listenAndRepeat, .homeHunt, .story]
         case .older:
             return [.listenAndTap, .sentenceBlocks, .memoryMatch, .singAlong, .teachTheFox,
-                    .listenAndRepeat, .sentenceBlocks, .story, .memoryMatch, .teachTheFox]
+                    .listenAndRepeat, .sentenceBlocks, .story, .guidedTalk, .teachTheFox]
         }
     }
+
+    /// Guided talk's slot becomes this when a parent has guided talk off (`KidsControls.guidedTalkAllowed`)
+    /// or the pack is too small for it: the game it took the place of.
+    static let guidedTalkReplacement: KidsActivityKind = .memoryMatch
 
     /// What a `listenAndRepeat` slot becomes when the parent has the microphone off.
     static func micOffReplacement(_ band: KidsAgeBand) -> KidsActivityKind {
@@ -66,7 +70,7 @@ nonisolated enum KidsTuning {
         switch band {
         case .early:
             return [.listenAndTap, .memoryMatch, .singAlong, .teachTheFox, .homeHunt, .listenAndRepeat,
-                    .colouring, .simonSays]
+                    .colouring, .simonSays, .guidedTalk]
         case .middle:
             return Set(KidsActivityKind.allCases)
         case .older:
@@ -83,6 +87,7 @@ nonisolated enum KidsTuning {
         case .singAlong, .story, .listenAndRepeat: return .listenAndTap
         case .sentenceBlocks, .homeHunt: return .teachTheFox
         case .colouring, .simonSays: return .homeHunt
+        case .guidedTalk: return guidedTalkReplacement
         case .listenAndTap, .memoryMatch, .teachTheFox: return .memoryMatch
         }
     }
@@ -149,10 +154,25 @@ nonisolated enum KidsTuning {
     /// tap there counts as recall; that is how a child with the microphone off can prove a word.
     static func evidenceKind(for activity: KidsActivityKind) -> KidsEvidenceKind {
         switch activity {
-        case .listenAndTap, .memoryMatch, .singAlong, .homeHunt, .story, .colouring, .simonSays: return .recognition
+        case .listenAndTap, .memoryMatch, .singAlong, .homeHunt, .story, .colouring, .simonSays, .guidedTalk: return .recognition
         case .teachTheFox, .listenAndRepeat, .sentenceBlocks: return .recall
         }
     }
+
+    // MARK: - Guided talk (spec §3.1) — a fixed script, no free text, no model on the device
+
+    /// Questions the fox asks in one guided talk (one picture answer each).
+    static func guidedTalkTurns(_ band: KidsAgeBand) -> Int {
+        band == .early ? 3 : 4
+    }
+
+    /// Picture answers offered per question.
+    static func guidedTalkOptions(_ band: KidsAgeBand) -> Int {
+        band == .early ? 2 : 3
+    }
+
+    /// The scripted question lines, used in turn ("talk.q.1", "talk.q.2", …); every pack must have them.
+    static let guidedTalkQuestionLines = ["talk.q.1", "talk.q.2", "talk.q.3", "talk.q.4"]
 
     // MARK: - The practice slot: home hunt, Simon says, colouring (practice, not proof)
 
@@ -281,4 +301,26 @@ nonisolated enum KidsTuning {
     /// Per-day minutes are kept this long, then dropped (privacy retention).
     static let minutesRetentionDays = 90
     static let summaryDays = 7
+
+    // MARK: - Parent sync (spec §5.9; the `kids` function, backend KIDS_CONFIG). Parent-only; off until a parent signs in.
+
+    /// The parent notice version `create_profile` records (KIDS_PARENT_NOTICE_VERSION on the backend).
+    static let parentNoticeVersion = 1
+    /// Pairing codes as the backend makes them (KIDS_CONFIG.pairing): 8 letters from an unambiguous alphabet.
+    static let pairingCodeLength = 8
+    static let pairingCodeAlphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
+    /// The one-time sign-in code the parent gets by email.
+    static let parentEmailCodeLength = 6
+    /// Two syncs are never closer than this unless a parent asks ("Sync now").
+    static let syncMinInterval: TimeInterval = 15 * 60
+    /// Days of counts one progress post carries (KIDS_CONFIG.progress.maxDaysPerPost; the backend keeps the larger value).
+    static let syncProgressDays = 14
+    /// A cached weekly pack is dropped when it has been this long since the device last synced, whatever its lease says.
+    static let packCacheMaxAgeDays = 7
+    /// A parent session is refreshed when it has less than this long to live.
+    static let sessionRefreshLead: TimeInterval = 120
+    /// Request timeout for every call to our backend.
+    static let syncRequestTimeout: TimeInterval = 20
+    /// Pack files larger than this are refused (KIDS_CONFIG.packs.maxBytes).
+    static let packMaxBytes = 4_000_000
 }

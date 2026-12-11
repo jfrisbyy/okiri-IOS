@@ -8,6 +8,8 @@
 //  `Tuning.remoteConfigCacheMaxAgeDays`, else the device defaults (every kill switch on). A failed or unreadable
 //  reply never changes anything. Observers (`observe`) hear every change of the effective config: the player pool
 //  rebuilds its pages when store mode or the player identity changes.
+//  HQ v1.1: the store also keeps the rollout context (install id, app, active language) that `RemoteConfigLaunch`
+//  sets; `isOn(_:language:)`, `feature(_:language:default:)` and `resolved(language:)` apply the rollout rules.
 //
 //  The request carries only the public project key: nothing about the learner or the install.
 //
@@ -110,8 +112,47 @@ final class RemoteConfigStore {
         if publishes { RemoteConfigState.set(current) }
     }
 
-    /// Whether a kill switch's feature is on.
+    /// Whether a kill switch's feature is on (the switch alone).
     func isOn(_ name: RemoteSwitch) -> Bool { current.isOn(name) }
+
+    // MARK: Rollouts (HQ v1.1)
+
+    /// This install, app and active language, for the rollout rules (nil: not set yet; an unknown install is used).
+    private(set) var rolloutContext: RolloutContext?
+
+    /// Sets the rollout context (and, for the shared store, `RemoteConfigState`'s, for code off the main actor).
+    func setRolloutContext(_ context: RolloutContext) {
+        guard context != rolloutContext else { return }
+        rolloutContext = context
+        if publishes { RemoteConfigState.setContext(context) }
+    }
+
+    /// The active language changed: the rollout context follows (nothing before a context is set).
+    func setRolloutLanguage(_ code: String) {
+        guard let rolloutContext else { return }
+        setRolloutContext(rolloutContext.with(language: code))
+    }
+
+    /// The context for a language (nil: the context's own).
+    func rolloutContext(for language: String?) -> RolloutContext {
+        guard let rolloutContext else { return RolloutContext(language: language, installId: "") }
+        return rolloutContext.with(language: language)
+    }
+
+    /// A kill switch with its rollout (`language` nil: the context's). Never on when the switch is off.
+    func isOn(_ name: RemoteSwitch, language: String?) -> Bool {
+        current.isOn(name, context: rolloutContext(for: language))
+    }
+
+    /// A feature flag with its rollout (`language` nil: the context's).
+    func feature(_ name: String, language: String?, default fallback: Bool = false) -> Bool {
+        current.feature(name, context: rolloutContext(for: language), default: fallback)
+    }
+
+    /// What the app runs with the rollouts applied for a language (`language` nil: the context's).
+    func resolved(language: String?) -> RemoteConfig {
+        current.resolved(for: rolloutContext(for: language))
+    }
 
     /// Store mode as the app runs it.
     var storeMode: Bool { current.storeMode }

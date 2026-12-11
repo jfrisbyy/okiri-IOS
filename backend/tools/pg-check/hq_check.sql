@@ -184,7 +184,10 @@ select pg_temp.expect('jobs: recent non-ok runs listed', jsonb_array_length(publ
 select pg_temp.expect('jobs: cron read',
   (select (c ->> 'succeeded')::int from jsonb_array_elements(public.hq_jobs(24, 30) -> 'cron') c where c ->> 'jobname' = 'hq-check-job'), 1);
 select pg_temp.expect('jobs: net absent is null', public.hq_jobs() -> 'net', 'null'::jsonb);
-select pg_temp.expect('config: nine switches', jsonb_array_length(public.hq_config() -> 'switches'), 9);
+-- The nine keys of HQ v1. 0081 (HQ v1.1) adds a tenth row, `rollouts`, which hq_v11_check.sql counts; this check
+-- runs on the whole chain, so it leaves that row out.
+select pg_temp.expect('config: nine switches',
+  (select count(*) from jsonb_array_elements(public.hq_config() -> 'switches') s where s ->> 'key' <> 'rollouts'), 9::bigint);
 
 -- ── The write path ──────────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.expect_error('reason required', $q$select public.hq_set_config('store_mode', 'true'::jsonb, '  ')$q$, '22023');

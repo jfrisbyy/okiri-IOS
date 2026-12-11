@@ -148,13 +148,28 @@ nonisolated struct KidProfile: Codable, Hashable, Identifiable, Sendable {
 }
 
 nonisolated enum KidsAvatars {
-    /// Our own picture set. No photos.
-    static let all = ["🦊", "🐼", "🐯", "🐸", "🐙", "🦉", "🐢", "🦄"]
+    /// Our own picture set, in the parent's order. No photos. Each picture has a plain name the family
+    /// backend stores (KIDS_CONFIG.profiles.avatars); the app keeps the picture, sync maps between them.
+    static let named: [(picture: String, name: String)] = [
+        ("🦊", "fox"), ("🦉", "owl"), ("🐻", "bear"), ("🐰", "rabbit"), ("🐱", "cat"), ("🐶", "dog"),
+        ("🐼", "panda"), ("🐸", "frog"), ("🐧", "penguin"), ("🦁", "lion"), ("🐢", "turtle"), ("🦔", "hedgehog"),
+    ]
+    static let all: [String] = named.map(\.picture)
+
+    /// The backend's name for a picture; an unknown picture (an older save) syncs as the fox.
+    static func name(for picture: String) -> String {
+        named.first { $0.picture == picture }?.name ?? named[0].name
+    }
+
+    /// The picture for a backend name; an unknown name shows as the fox.
+    static func picture(for name: String) -> String {
+        named.first { $0.name == name }?.picture ?? named[0].picture
+    }
 }
 
 // MARK: - Activities
 
-/// The mini games and players (spec §5.5). v1 ships the first eight; colouring and Simon says follow.
+/// The mini games and players (spec §5.5) and guided talk (spec §3.1).
 nonisolated enum KidsActivityKind: String, Codable, CaseIterable, Sendable {
     case listenAndTap       // hear a word, tap its picture (2–4)
     case memoryMatch        // flip pairs: picture ↔ word / sound
@@ -166,11 +181,12 @@ nonisolated enum KidsActivityKind: String, Codable, CaseIterable, Sendable {
     case story              // a short tale read aloud with highlighted lines
     case colouring          // colour a page; each part and colour is named aloud (4–9, practice)
     case simonSays          // the fox says an action; the child does it and taps "Done!" (4–9, practice)
+    case guidedTalk         // the fox asks, the child answers with a picture (or says the word); a fixed script (spec §3.1)
 
     /// Practice-only games never count as proof (spec §5.5).
     var isProof: Bool {
         switch self {
-        case .listenAndTap, .memoryMatch, .teachTheFox, .sentenceBlocks, .listenAndRepeat: return true
+        case .listenAndTap, .memoryMatch, .teachTheFox, .sentenceBlocks, .listenAndRepeat, .guidedTalk: return true
         case .singAlong, .homeHunt, .story, .colouring, .simonSays: return false
         }
     }

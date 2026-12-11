@@ -42,7 +42,7 @@ function manifest(version: number, publishedAt: number): KidsCatalogueManifest {
     version,
     publishedAt,
     validUntil: publishedAt + 14 * DAY,
-    rows: [entry("rhyme-1", "rhyme"), entry("news-1", "news"), entry("talk-1", "guided_talk"), entry("story-1", "story")],
+    rows: [entry("rhyme-1", "rhyme"), entry("news-1", "news"), entry("talk-1", "guided_talk"), entry("story-1", "story"), entry("pack.fr", "pack")],
     withdrawnAssetRefs: [],
     withdrawnItemIds: [],
   };
@@ -52,8 +52,12 @@ async function fixture() {
   let now = T0;
   const repo = new MemoryKidsFamilyRepo(() => now);
   const sessions: Record<string, string> = { "parent-a": PARENT_A, "parent-b": PARENT_B };
+  const assets = new Map<string, { bytes: ArrayBuffer; mediaType: string }>([
+    ["kids/fr/pack.fr.json", { bytes: new TextEncoder().encode('{"schemaVersion":1,"language":"fr"}').buffer as ArrayBuffer, mediaType: "application/json" }],
+  ]);
   const deps = {
     repo,
+    readAsset: (ref: string) => Promise.resolve(assets.get(ref) ?? null),
     verifySession: (token: string) =>
       Promise.resolve(sessions[token] ? { userId: sessions[token], expiresAt: new Date(now + 3_600_000).toISOString() } : null),
     pairingKey: await importPairingKey("test-pairing-key"),
@@ -82,7 +86,14 @@ async function fixture() {
     return claim.body.deviceToken as string;
   };
   const publish = (m: KidsCatalogueManifest) => call({ action: "publish_pack", manifest: m }, { "x-okiri-cron-secret": "cron" });
-  return { repo, call, parent, device, a, b: parent("parent-b"), createProfile, pair, publish, setNow: (t: number) => now = t };
+  /** A device call whose response is returned raw (device_asset answers with the asset's bytes, not JSON). */
+  const raw = (token: string, body: Record<string, unknown>) =>
+    handleKids(new Request("https://x/functions/v1/kids", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-kids-device": token },
+      body: JSON.stringify({ v: 1, ...body }),
+    }), deps);
+  return { repo, deps, call, parent, device, raw, a, b: parent("parent-b"), createProfile, pair, publish, setNow: (t: number) => now = t };
 }
 
 Deno.test("kids: parent routes need a signed-in adult, and one family never reaches another's child", async () => {
@@ -207,7 +218,7 @@ Deno.test("kids: the parent's news, guided-talk and microphone toggles are enfor
   };
 
   // Defaults: every toggle off. News and guided talk never reach the device, whatever it asks.
-  assertEquals(await ids(profileId), ["rhyme-1", "story-1"]);
+  assertEquals(await ids(profileId), ["pack.fr", "rhyme-1", "story-1"]);
   assertEquals((await dev({ action: "device_open", profileId, itemId: "news-1", revision: "cut-1" })).status, 404);
   assertEquals((await dev({ action: "device_open", profileId, itemId: "talk-1", revision: "cut-1" })).status, 404);
   assertEquals((await dev({ action: "device_open", profileId, itemId: "rhyme-1", revision: "cut-1" })).status, 200);
@@ -222,7 +233,7 @@ Deno.test("kids: the parent's news, guided-talk and microphone toggles are enfor
     changes: { news: true, guidedTalk: true },
   });
   assertEquals(set.status, 200, JSON.stringify(set.body));
-  assertEquals(await ids(profileId), ["news-1", "rhyme-1", "story-1", "talk-1"]);
+  assertEquals(await ids(profileId), ["news-1", "pack.fr", "rhyme-1", "story-1", "talk-1"]);
   // The microphone is still off: guided talk opens with taps, not with on-device speech.
   const micOff = await dev({ action: "device_open", profileId, itemId: "talk-1", revision: "cut-1", microphone: "on_device" });
   assertEquals([micOff.status, micOff.body.code], [403, "microphone_disabled"]);
@@ -235,10 +246,10 @@ Deno.test("kids: the parent's news, guided-talk and microphone toggles are enfor
     changes: { microphone: true, blockedItems: ["story-1"] },
   })).status, 200);
   assertEquals((await dev({ action: "device_open", profileId, itemId: "talk-1", revision: "cut-1", microphone: "on_device" })).status, 200);
-  assertEquals(await ids(profileId), ["news-1", "rhyme-1", "talk-1"], "a parent block is enforced too");
+  assertEquals(await ids(profileId), ["news-1", "pack.fr", "rhyme-1", "talk-1"], "a parent block is enforced too");
   // A stale edit is refused; the sibling keeps its own defaults (and news never reaches 4-6).
   assertEquals((await f.a({ action: "set_controls", profileId, expectedVersion: 0, authorityVersion: controls.body.authorityVersion, changes: { news: false } })).status, 409);
-  assertEquals(await ids(youngId), ["rhyme-1", "story-1"]);
+  assertEquals(await ids(youngId), ["pack.fr", "rhyme-1", "story-1"]);
 
   // The weekly lease: the snapshot is valid offline for KIDS_CONFIG.offline.leaseDays.
   const snapshot = (await dev({ action: "device_sync", profileId })).body;
@@ -279,6 +290,32 @@ Deno.test("kids: a pairing code expires, claims once, and a revoked device is sh
   assertEquals((await f.b({ action: "revoke_device", deviceId: devices[0].id })).status, 404, "only the family's own devices");
   assertEquals((await f.a({ action: "revoke_device", deviceId: devices[0].id })).status, 200);
   assertEquals((await f.device(token)({ action: "device_profiles" })).status, 401);
+});
+
+Deno.test("kids: a paired device fetches the weekly pack's bytes through the gate, and nothing else", async () => {
+  const f = await fixture();
+  await f.publish(manifest(1, T0 - 1000));
+  const profileId = (await f.createProfile(f.a, { band: "4-6" })).body.profile.id;
+  const token = await f.pair(f.a);
+  const items = (await f.device(token)({ action: "device_sync", profileId })).body.pack.items as { id: string; revision: string; kind: string; assetRef?: string }[];
+  const pack = items.find((i) => i.id === "pack.fr")!;
+  assertEquals([pack.kind, pack.revision, pack.assetRef], ["pack", "cut-1", "kids/fr/pack.fr.json"]);
+
+  const ok = await f.raw(token, { action: "device_asset", profileId, itemId: "pack.fr", revision: "cut-1" });
+  assertEquals(ok.status, 200);
+  assertEquals(ok.headers.get("content-type"), "application/json");
+  assertEquals(ok.headers.get("cache-control"), "no-store");
+  assertEquals(await ok.json(), { schemaVersion: 1, language: "fr" });
+
+  const wrongRevision = await f.device(token)({ action: "device_asset", profileId, itemId: "pack.fr", revision: "cut-2" });
+  assertEquals(wrongRevision.status, 404);
+  const blocked = await f.device(token)({ action: "device_asset", profileId, itemId: "news-1", revision: "cut-1" });
+  assertEquals(blocked.status, 404, "news never reaches a 4-6 device, bytes included");
+  assertEquals((await f.call({ action: "device_asset", profileId, itemId: "pack.fr", revision: "cut-1" })).status, 401);
+  // A row whose file is missing from our store is unavailable, never fetched elsewhere.
+  f.deps.readAsset = () => Promise.resolve(null);
+  const missing = await f.device(token)({ action: "device_asset", profileId, itemId: "pack.fr", revision: "cut-1" });
+  assertEquals([missing.status, missing.body.code], [503, "asset_unavailable"]);
 });
 
 Deno.test("kids: deleting a child or the family removes its data and its devices' access", async () => {

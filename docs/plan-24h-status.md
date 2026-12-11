@@ -885,3 +885,61 @@ web view that had no window at the moment it looked, with nothing to stop it tak
   `swipeUp` (702 pt) moved on. The pager now moves one post on from 15% of a page
   (`Tuning.feedPagerStayShare`), by aiming the scroll view past the midpoint (`feedPagerAdvanceReach`) and letting
   it align. A scroll the feed itself asks for (opening on a saved position) is left to SwiftUI untouched.
+
+### Bug 3: little variety of card kinds for a guest
+
+**Measured (French, English native, a guest).** A live guest `feed` v2 request (11 December, public key only) is
+served only shorts, clips, news and discover pieces: three first-open pages with limit 150 returned 56 / 32 / 17
+items at A1 and 72 / 34 / 17 at A2 (sources: starter, fresh, trending at A2, news, discover); a plain page with
+limit 30 returned 15 (6 shorts, 3 clips, 6 news). There is no guest-only branch in `feed/index.ts` or
+`feed_v2_select.ts`, every kill switch is on and store mode is off. The device then composes that pool; the counts
+below are the first 30 cards of `GuestFeedVarietyTests` (the Linux harness, a token-only copy of three production
+guest pages as the pool), on `f59be96` (before) and on this branch (after).
+
+| Guest | | short | clip | news | discover | micro lesson | quick check | speak prompt | Talk scene | Text scene | Say it | today |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A1, nothing answered yet | before | 11 | 8 | 0 | 5 | 3 | 0 | 2 | 0 | 0 | 0 | 1 |
+| | after | 11 | 8 | 0 | 5 | 3 | 0 | 2 | 0 | 0 | 0 | 1 |
+| A1, 3 concepts answered the day before | before | 11 | 8 | 0 | 5 | 0 | 3 | 2 | 0 | 0 | 0 | 1 |
+| | after | 11 | 8 | 0 | 5 | 0 | 4 | 0 | 0 | 1 | 0 | 1 |
+| A2, nothing answered yet | before | 9 | 9 | 1 | 5 | 3 | 0 | 2 | 0 | 0 | 0 | 1 |
+| | after | 9 | 9 | 1 | 5 | 3 | 0 | 2 | 0 | 0 | 0 | 1 |
+| A2, 3 concepts answered the day before | before | 9 | 9 | 1 | 5 | 0 | 3 | 2 | 0 | 0 | 0 | 1 |
+| | after | 9 | 9 | 1 | 5 | 0 | 4 | 0 | 0 | 1 | 0 | 1 |
+
+Over the first 60 cards, for the guest with 3 concepts answered (learning cards only; content unchanged): A1
+before 0 micro lessons, 4 quick checks, 7 speak prompts, 0 Talk, 0 Text; after 3, 4, 2, 1, 1. A2 before 0, 3, 7,
+0, 0; after 2, 5, 1, 1, 1.
+
+**What changed.**
+- Store phase B's gate is gone: Say-it and scene cards are composed for a guest (`FeedModel.buildComposeInputs`;
+  `guestAccessOverride` removed with it). The owner's decision of 11 December: a guest sees every card kind.
+- `GuestCardGate` (`FeatureGate.swift`) names the cards whose own action needs a session. On a guest's tap they
+  show the existing `GuestSignInCard` and start nothing: "Pick up" on a Talk post (no call opens;
+  `unavailability` and `makeOpening` still refuse a guest), a Text scene's "Try a reply", suggestion or typed
+  reply (`scenes.start` and `scenes.send` are not called), "Start speaking" on the in-feed Speak prompt (the
+  microphone never starts), and the Say-it sheet's mic (nothing is recorded).
+- `LearningSlotPlanner.pick`, one switch (`Tuning.feedLVPromptsAloneAreNotFresh`): bundled speaking prompts serve
+  no concept, so they always counted as "something else left" and took every learning slot once each concept had
+  had its one card (7 speak prompts and no scene or micro lesson in 60 cards). **This changes the planner for
+  signed-in learners too.**
+- `docs/launch-kit/okiri-18-submission.md`: the line that stated the old guest rule.
+
+**Still starving kinds, measured and left for their owners (nothing here was changed):**
+- **News: 0 at A1 and 1 at A2 in the first 30 cards, before and after.** Not a quota: the scorer's comprehension
+  hold-back rates nearly every profiled level version ineligible for a learner new to that level (14 of 17 news
+  and 12 of 23 discover pieces at A1; 15 of 18 and 12 of 24 at A2), and the composer holds those back. Two fixes
+  were tried and dropped because each failed a simulation gate (reading Okiri's own level version by its level
+  label as comfort: news 3 and discover 3 in the first 30, G14 fails with 155 of 770; as stretch: G15 fails with
+  109 of 126). `FeedScorer`, `FeedComposer` and `Comprehensibility` are untouched. **For the engine session (E2)
+  and the owner:** a news card shows the native headline and a short A1 line, so holding it back on the vocabulary
+  of its full text may not be what is wanted.
+- **Empty on the server** (read-only queries, 11 December): `official_items` 0 rows (no official Okiri items);
+  `video_ai_subtitles` 0 rows, so none of the 101 reverse videos is served; `lesson_library` 0 rows, so every core
+  word pack answers a guest `no_shared_item` (a guest never triggers generation). For the deploy steward.
+- **Stories:** 2 exist with ready French versions; `discoverItemV2` drops any piece without an https source link
+  and the device decoder requires one too (the config comment says this is deliberate).
+- **A guest who has answered nothing gets no scene, Say-it or quick check**, signed in or not: those cards are
+  built on concepts that already have an answer. The first 30 cards of a brand-new guest are therefore unchanged
+  by this branch.
+- Readers are not feed cards; they are in the Read library (16 French readers since the Codex landing).

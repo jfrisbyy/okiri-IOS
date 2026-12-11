@@ -508,7 +508,7 @@ Migration numbers: 0071 and 0072 were free on `main` and on every `claude/p24-*`
   checks run: deno test 939/0, `deno task check` clean, Node shim 938/0 and smoke, backend goldens 43/43, registries,
   pg-checks on local Postgres 16 (item prior, full chain, feed v2, follows, availability, first open). No Swift run.
   Nothing deployed.
-- 11 Dec 01:10 · **Item 1 (decision logging), server half, built.**
+- 11 Dec 00:00 · **Item 1 (decision logging), server half, built.**
   - **Catalogue (`events_v2.json`, both copies, and `events_v2_catalog.ts`).** New events `feed_decision` and
     `level_belief`. `decisionId` is accepted on `feed_card_view`, `feed_card_exit`, `feed_card_action`, `word_tap`,
     `feed_difficulty`, `subtitle_toggle` and `learning_card_answer`. The exit gains `pauses`, `deliberateReplay` and
@@ -591,3 +591,39 @@ Migration numbers: 0071 and 0072 were free on `main` and on every `claude/p24-*`
   12/12, pg-checks on local Postgres 16 (feed log, item prior, full chain, account deletion, privacy, measurement).
   No Swift run: the iOS fixture copy of `events_v2.json` changed, so the Linux harness should run before `main`
   moves. Nothing deployed.
+- 11 Dec 00:10 · **Item 8, the measurement (D4: measure first). Today's tags are wrong on 43 of 100 items: build
+  the tagger.**
+  - **The golden set.** `backend/tools/topics/golden/topic_golden_fr_2026-12-10.json`: 100 ready French pool
+    videos, the first 101 in a fixed pseudo-random order (md5 of the id with a salt) without one whose title and
+    description did not settle a topic. Each has its best topic nodes (at most three) and the other nodes a careful
+    tagger could defensibly give. Checked by reading title, description and channel name only, which is what store
+    mode allows for third-party video. Read-only against the live pool. The file stores ids, node ids and the
+    checker's own one-line summary; no title or description. The checker was this session (AI), not a person.
+  - **The score** (`deno run --allow-read backend/tools/topics/score_golden.ts <golden> <tags>`; today's
+    `item_topics` rows for the 100 videos are saved beside the golden set):
+
+    | Measure | As judged | With `education` accepted for language lessons |
+    |---|---|---|
+    | Heaviest tag is off the item's topic (**the decision measure**) | **43 of 100** | 33 of 100 |
+    | Share of tag weight on off-topic nodes | 41% | 31% |
+    | No served tag is right at all | 15 | 5 |
+    | Heaviest tag right, but only a level-1 domain | 28 | 38 |
+    | Heaviest tag is a golden node | 19 | 19 |
+
+    The bar was a quarter. Both readings are over it.
+  - **Where the 43 come from.** Three patterns, all from YouTube's own labels, which are today's only tag sources
+    in practice (no channel has default topics and no classifier is wired):
+    - 27 recipe videos whose heaviest tag is `lifestyle` (20) or `vlogs` (7). YouTube files cooking under "Food"
+      and "Lifestyle"; the merge gives the generic one the larger weight, or the "People & Blogs" category
+      outranks "Food". Food is the second tag on all 27, at a weight of 0.23 to 0.35, and never deeper than the
+      domain.
+    - 12 French lessons: 10 tagged `education` (YouTube's "Knowledge"), one `vlogs`, one `lifestyle`. None reaches
+      `language_learning`, the tree's own domain for them.
+    - 3 news items tagged `politics` or `society` (a train incident, an evening bulletin, a space telescope), and
+      one stunt video tagged `lifestyle`.
+  - **What it means for the feed.** A learner who likes recipe videos builds most of that taste on `lifestyle`,
+    shared with vlogs and shopping videos. A lesson video cannot be told from any other educational video. And only
+    19 items in 100 carry a tag below the domain level, so taste has little to learn below it.
+  - **How sure.** One checker, one pass, titles and descriptions only. Recipe and lesson videos are a third of the
+    sample (the pool leans the same way), so the number depends on that mix. With a sample of 100 the 43% carries
+    about ±10 points; the bar of 25% is outside that.

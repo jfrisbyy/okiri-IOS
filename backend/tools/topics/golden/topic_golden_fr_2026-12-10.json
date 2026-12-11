@@ -1,0 +1,1374 @@
+{
+ "about": "Hand-checked golden topic tags for 100 pool items (engine v3 backlog item 8, owner decision D4). The first 101 ready French pool videos in the order md5(id || 'engine-v3-golden-2026-12-10'), read on 10 December 2026, without number 46, whose title and description did not settle a topic. Checked by reading title, description and channel name only (what store mode allows for third-party video). No title or description is stored here: `note` is the checker's own summary.",
+ "tree": "topic_tree_v1.json",
+ "language": "fr",
+ "skipped": [
+  {
+   "n": 46,
+   "id": "h09h4jxhA1Q",
+   "why": "title and description do not settle a topic"
+  }
+ ],
+ "fields": {
+  "golden": "the best nodes for the item, most fitting first (at most 3)",
+  "ok": "other nodes a careful tagger could defensibly give; an ancestor of a golden node is always acceptable (right but coarse)"
+ },
+ "items": [
+  {
+   "n": 1,
+   "id": "o8Nr75lgB8A",
+   "golden": [
+    4401
+   ],
+   "ok": [
+    44,
+    44011
+   ],
+   "note": "recipe short"
+  },
+  {
+   "n": 2,
+   "id": "qBikCxE_UIc",
+   "golden": [
+    1503,
+    1501
+   ],
+   "ok": [
+    15,
+    1406,
+    14
+   ],
+   "note": "singer anecdote from a TV show"
+  },
+  {
+   "n": 3,
+   "id": "jntrH3zYs8c",
+   "golden": [
+    1106,
+    2113
+   ],
+   "ok": [
+    11,
+    12,
+    1201,
+    14
+   ],
+   "note": "French teacher's short on how the French watch football"
+  },
+  {
+   "n": 4,
+   "id": "2VgFJaHT-3A",
+   "golden": [
+    2015,
+    2001
+   ],
+   "ok": [
+    20,
+    2014,
+    2018
+   ],
+   "note": "song performed live on a TV music show"
+  },
+  {
+   "n": 5,
+   "id": "bnp6l7lDipM",
+   "golden": [
+    1507,
+    1403
+   ],
+   "ok": [
+    15,
+    14,
+    1406
+   ],
+   "note": "creator duo, studio stunt"
+  },
+  {
+   "n": 6,
+   "id": "nJIpX1GqW-Y",
+   "golden": [
+    1102,
+    1101
+   ],
+   "ok": [
+    11,
+    1105
+   ],
+   "note": "French lesson: connectors"
+  },
+  {
+   "n": 7,
+   "id": "jixJvI0Owuc",
+   "golden": [
+    2001
+   ],
+   "ok": [
+    20,
+    2014
+   ],
+   "note": "official pop music video"
+  },
+  {
+   "n": 8,
+   "id": "cRJ1wWY1APE",
+   "golden": [
+    4401
+   ],
+   "ok": [
+    44,
+    44012,
+    4411
+   ],
+   "note": "home cheese-making recipe"
+  },
+  {
+   "n": 9,
+   "id": "-RpruzhYViA",
+   "golden": [
+    2015,
+    2001
+   ],
+   "ok": [
+    20,
+    1501,
+    2018
+   ],
+   "note": "TV special of French songs"
+  },
+  {
+   "n": 10,
+   "id": "UBogep4OUVw",
+   "golden": [
+    4410,
+    5112
+   ],
+   "ok": [
+    44,
+    4401,
+    4408,
+    51,
+    4001
+   ],
+   "note": "what people eat in a day, overseas territory"
+  },
+  {
+   "n": 11,
+   "id": "djHC0W1O6sw",
+   "golden": [
+    20021,
+    2002
+   ],
+   "ok": [
+    20,
+    2001,
+    2009
+   ],
+   "note": "rap single announcement"
+  },
+  {
+   "n": 12,
+   "id": "KoUUdIbBNNc",
+   "golden": [
+    4401,
+    4408
+   ],
+   "ok": [
+    44,
+    44011
+   ],
+   "note": "recipe short"
+  },
+  {
+   "n": 13,
+   "id": "9r96GOTc0YU",
+   "golden": [
+    3601
+   ],
+   "ok": [
+    36,
+    3604,
+    3602
+   ],
+   "note": "news clip: car stuck on rails"
+  },
+  {
+   "n": 14,
+   "id": "RDMb5uds_Mg",
+   "golden": [
+    4412,
+    4402
+   ],
+   "ok": [
+    44,
+    1501,
+    4401
+   ],
+   "note": "TV cooking show, dessert"
+  },
+  {
+   "n": 15,
+   "id": "NqxVnvIPnZc",
+   "golden": [
+    1107,
+    1105
+   ],
+   "ok": [
+    11,
+    1102
+   ],
+   "note": "French level test"
+  },
+  {
+   "n": 16,
+   "id": "uDbEal3RKXs",
+   "golden": [
+    4412,
+    4408
+   ],
+   "ok": [
+    44,
+    1501,
+    4401
+   ],
+   "note": "TV cooking show, pasta"
+  },
+  {
+   "n": 17,
+   "id": "k6CpWfz1nfs",
+   "golden": [
+    1403,
+    1507
+   ],
+   "ok": [
+    15,
+    14,
+    4005,
+    2102
+   ],
+   "note": "couple drawing challenge"
+  },
+  {
+   "n": 18,
+   "id": "mWdi1h6KdKc",
+   "golden": [
+    1401
+   ],
+   "ok": [
+    14,
+    15,
+    1507,
+    3503
+   ],
+   "note": "comedy sketch: women vs men"
+  },
+  {
+   "n": 19,
+   "id": "TBTbe91e6x4",
+   "golden": [
+    20021,
+    2002,
+    2001
+   ],
+   "ok": [
+    20,
+    2009
+   ],
+   "note": "rap/pop official video"
+  },
+  {
+   "n": 20,
+   "id": "9YJOgwVdrxE",
+   "golden": [
+    1301,
+    1308
+   ],
+   "ok": [
+    13,
+    1309
+   ],
+   "note": "first-person shooter fan video"
+  },
+  {
+   "n": 21,
+   "id": "4Vss3FEDnMs",
+   "golden": [
+    1403,
+    1507
+   ],
+   "ok": [
+    15,
+    14,
+    4005
+   ],
+   "note": "stunt: toys against giant scissors"
+  },
+  {
+   "n": 22,
+   "id": "XbnhtDu8mcg",
+   "golden": [
+    1403,
+    1507
+   ],
+   "ok": [
+    15,
+    14,
+    1505
+   ],
+   "note": "couple word game"
+  },
+  {
+   "n": 23,
+   "id": "Er62Ke21suI",
+   "golden": [
+    1401,
+    1406
+   ],
+   "ok": [
+    14,
+    15,
+    3205
+   ],
+   "note": "meme sketch"
+  },
+  {
+   "n": 24,
+   "id": "6vmOicR_U1c",
+   "golden": [
+    3602,
+    3601
+   ],
+   "ok": [
+    36,
+    1501
+   ],
+   "note": "evening TV news bulletin"
+  },
+  {
+   "n": 25,
+   "id": "V_fCqMXSOW8",
+   "golden": [
+    3101,
+    3601
+   ],
+   "ok": [
+    31,
+    36,
+    3102,
+    3103
+   ],
+   "note": "foreign regional election result"
+  },
+  {
+   "n": 26,
+   "id": "ebPE_QHhSSY",
+   "golden": [
+    4009,
+    1403
+   ],
+   "ok": [
+    40,
+    15,
+    1507,
+    4101
+   ],
+   "note": "shopping challenge"
+  },
+  {
+   "n": 27,
+   "id": "upCp78VYUUE",
+   "golden": [
+    4001
+   ],
+   "ok": [
+    40,
+    4101
+   ],
+   "note": "mini vlog"
+  },
+  {
+   "n": 28,
+   "id": "dG4gB8UBfUg",
+   "golden": [
+    1102
+   ],
+   "ok": [
+    11,
+    1104
+   ],
+   "note": "French vocabulary quiz"
+  },
+  {
+   "n": 29,
+   "id": "4QQRkS98ZDk",
+   "golden": [
+    4401,
+    4408
+   ],
+   "ok": [
+    44
+   ],
+   "note": "burger recipe"
+  },
+  {
+   "n": 30,
+   "id": "mK9i5wK1kqU",
+   "golden": [
+    4412,
+    4402
+   ],
+   "ok": [
+    44,
+    1501,
+    4401
+   ],
+   "note": "TV cooking show, dessert"
+  },
+  {
+   "n": 31,
+   "id": "sc-JqwqocWU",
+   "golden": [
+    4401,
+    4410
+   ],
+   "ok": [
+    44,
+    44011
+   ],
+   "note": "traditional stew recipe"
+  },
+  {
+   "n": 32,
+   "id": "BwNOPtrdQ9I",
+   "golden": [
+    4401,
+    4407
+   ],
+   "ok": [
+    44
+   ],
+   "note": "vegetable recipe"
+  },
+  {
+   "n": 33,
+   "id": "gQ8fdTxYozU",
+   "golden": [
+    1507,
+    1407
+   ],
+   "ok": [
+    15,
+    14,
+    1503,
+    1504,
+    16
+   ],
+   "note": "creator duo with an actor guest"
+  },
+  {
+   "n": 34,
+   "id": "5zIGfv-IjPI",
+   "golden": [
+    4401
+   ],
+   "ok": [
+    44,
+    4402
+   ],
+   "note": "autumn recipe short by a cooking channel"
+  },
+  {
+   "n": 35,
+   "id": "w0obmAgX1kQ",
+   "golden": [
+    1406,
+    1401
+   ],
+   "ok": [
+    14,
+    15,
+    1507,
+    4001,
+    3503
+   ],
+   "note": "relatable comedy short"
+  },
+  {
+   "n": 36,
+   "id": "xK0lyeTkqhE",
+   "golden": [
+    20021,
+    2002
+   ],
+   "ok": [
+    20
+   ],
+   "note": "rap video announcement"
+  },
+  {
+   "n": 37,
+   "id": "yFaiek5SoF0",
+   "golden": [
+    4401
+   ],
+   "ok": [
+    44,
+    44011
+   ],
+   "note": "recipe short"
+  },
+  {
+   "n": 38,
+   "id": "OWdBczqwHVI",
+   "golden": [
+    4401
+   ],
+   "ok": [
+    44
+   ],
+   "note": "sauce recipe"
+  },
+  {
+   "n": 39,
+   "id": "2rAsNpbwNs4",
+   "golden": [
+    20021,
+    2018,
+    2015
+   ],
+   "ok": [
+    20,
+    2002,
+    2001
+   ],
+   "note": "karaoke performance of a rap song"
+  },
+  {
+   "n": 40,
+   "id": "3Sm4Qd3TEMw",
+   "golden": [
+    1507,
+    1406
+   ],
+   "ok": [
+    15,
+    14,
+    4001
+   ],
+   "note": "creator anecdote, comic"
+  },
+  {
+   "n": 41,
+   "id": "f2wUV4y-Cwk",
+   "golden": [
+    3503
+   ],
+   "ok": [
+    15,
+    35,
+    1501,
+    1502,
+    16,
+    1607,
+    3607
+   ],
+   "note": "brothers reunited after decades"
+  },
+  {
+   "n": 42,
+   "id": "UvjlROgxZSw",
+   "golden": [
+    4401,
+    4408
+   ],
+   "ok": [
+    44
+   ],
+   "note": "rice and chicken recipe"
+  },
+  {
+   "n": 43,
+   "id": "TeEW5cEFtbg",
+   "golden": [
+    4402,
+    4401
+   ],
+   "ok": [
+    44,
+    2110
+   ],
+   "note": "Christmas spice bread recipe"
+  },
+  {
+   "n": 44,
+   "id": "3Viyn_2IMT0",
+   "golden": [
+    1201,
+    1222
+   ],
+   "ok": [
+    12,
+    12011,
+    12012
+   ],
+   "note": "football talk about a striker"
+  },
+  {
+   "n": 45,
+   "id": "ZydV7ypXttk",
+   "golden": [
+    1106,
+    1102
+   ],
+   "ok": [
+    11,
+    3405
+   ],
+   "note": "French expressions for work"
+  },
+  {
+   "n": 47,
+   "id": "KVZCBVkHPSU",
+   "golden": [
+    4401,
+    44011
+   ],
+   "ok": [
+    44,
+    4413
+   ],
+   "note": "easy quiche recipe"
+  },
+  {
+   "n": 48,
+   "id": "a6BY18Osrn4",
+   "golden": [
+    1104,
+    1108
+   ],
+   "ok": [
+    11,
+    1101,
+    1506
+   ],
+   "note": "French learning podcast: habits"
+  },
+  {
+   "n": 49,
+   "id": "3YLIpxu2rC8",
+   "golden": [
+    2015,
+    2001
+   ],
+   "ok": [
+    20,
+    2014,
+    2003
+   ],
+   "note": "live concert recording, French pop"
+  },
+  {
+   "n": 50,
+   "id": "NaKtTo2r61U",
+   "golden": [
+    4401
+   ],
+   "ok": [
+    44,
+    4407
+   ],
+   "note": "soup recipe"
+  },
+  {
+   "n": 51,
+   "id": "Z2M3zvfjxs8",
+   "golden": [
+    1104
+   ],
+   "ok": [
+    11,
+    4008,
+    1506
+   ],
+   "note": "French listening practice podcast"
+  },
+  {
+   "n": 52,
+   "id": "D4uTg1ZnFzc",
+   "golden": [
+    1406,
+    1401
+   ],
+   "ok": [
+    14,
+    15,
+    1507
+   ],
+   "note": "comedy short"
+  },
+  {
+   "n": 53,
+   "id": "nplDMc08HVM",
+   "golden": [
+    4402,
+    4401
+   ],
+   "ok": [
+    44
+   ],
+   "note": "brioche recipe"
+  },
+  {
+   "n": 54,
+   "id": "9cxd_nZuvaM",
+   "golden": [
+    4401
+   ],
+   "ok": [
+    44,
+    44012,
+    4411
+   ],
+   "note": "home cheese-making recipe"
+  },
+  {
+   "n": 55,
+   "id": "cZczBRoY06A",
+   "golden": [
+    4402,
+    4410
+   ],
+   "ok": [
+    44,
+    4401
+   ],
+   "note": "regional cake recipe"
+  },
+  {
+   "n": 56,
+   "id": "Q-v5UKICR7U",
+   "golden": [
+    3211,
+    3207,
+    3201
+   ],
+   "ok": [
+    32
+   ],
+   "note": "audio player unboxing"
+  },
+  {
+   "n": 57,
+   "id": "B8s133T_9io",
+   "golden": [
+    20021,
+    2002
+   ],
+   "ok": [
+    20,
+    2017,
+    2001
+   ],
+   "note": "rap release announcement"
+  },
+  {
+   "n": 58,
+   "id": "D7PKOvZB5C0",
+   "golden": [
+    1104,
+    1108
+   ],
+   "ok": [
+    11,
+    1102,
+    1105
+   ],
+   "note": "French learning podcast: talking about yourself"
+  },
+  {
+   "n": 59,
+   "id": "R-yjJKPMrmE",
+   "golden": [
+    2001,
+    2015
+   ],
+   "ok": [
+    20,
+    2014
+   ],
+   "note": "French pop song on a TV music show"
+  },
+  {
+   "n": 60,
+   "id": "SBQ1f0_Jvps",
+   "golden": [
+    1106
+   ],
+   "ok": [
+    11,
+    1102
+   ],
+   "note": "French idiom explained"
+  },
+  {
+   "n": 61,
+   "id": "uWECykGXI4U",
+   "golden": [
+    1507
+   ],
+   "ok": [
+    15,
+    4001,
+    1608
+   ],
+   "note": "creator backstage short"
+  },
+  {
+   "n": 62,
+   "id": "1zaPl03h9MI",
+   "golden": [
+    3010,
+    3507
+   ],
+   "ok": [
+    30,
+    35,
+    3011,
+    3508,
+    4004,
+    3005,
+    3008,
+    3605
+   ],
+   "note": "radio piece on a memory study"
+  },
+  {
+   "n": 63,
+   "id": "7iUTKlcpOJI",
+   "golden": [
+    1401,
+    1406
+   ],
+   "ok": [
+    14,
+    15,
+    3205
+   ],
+   "note": "meme sketch"
+  },
+  {
+   "n": 64,
+   "id": "uCUjy0UKd8M",
+   "golden": [
+    4401
+   ],
+   "ok": [
+    44,
+    4410
+   ],
+   "note": "burger recipe"
+  },
+  {
+   "n": 65,
+   "id": "wQkw2Of5DSY",
+   "golden": [
+    4401
+   ],
+   "ok": [
+    44
+   ],
+   "note": "stuffed potato recipe"
+  },
+  {
+   "n": 66,
+   "id": "dkY7yWDbDcc",
+   "golden": [
+    4401
+   ],
+   "ok": [
+    44,
+    4410
+   ],
+   "note": "duck breast recipe"
+  },
+  {
+   "n": 67,
+   "id": "zBEa8F_dmMQ",
+   "golden": [
+    1403,
+    1507
+   ],
+   "ok": [
+    15,
+    14,
+    1505
+   ],
+   "note": "game challenge short"
+  },
+  {
+   "n": 68,
+   "id": "RmTxNSBQpBs",
+   "golden": [
+    4401
+   ],
+   "ok": [
+    44,
+    44012,
+    4411
+   ],
+   "note": "home cheese-making recipe"
+  },
+  {
+   "n": 69,
+   "id": "X6GCsf4SqE4",
+   "golden": [
+    2015,
+    2001,
+    1501
+   ],
+   "ok": [
+    20,
+    2014,
+    2018
+   ],
+   "note": "TV music show tribute"
+  },
+  {
+   "n": 70,
+   "id": "H7iGtYOaPAo",
+   "golden": [
+    20021,
+    2002
+   ],
+   "ok": [
+    20,
+    20022
+   ],
+   "note": "rap video"
+  },
+  {
+   "n": 71,
+   "id": "mhzaOcna4Ow",
+   "golden": [
+    1503
+   ],
+   "ok": [
+    15,
+    20,
+    1501,
+    1504,
+    2017
+   ],
+   "note": "singer interview clip"
+  },
+  {
+   "n": 72,
+   "id": "WaiIjTlv0YM",
+   "golden": [
+    1101
+   ],
+   "ok": [
+    11
+   ],
+   "note": "French grammar exercise"
+  },
+  {
+   "n": 73,
+   "id": "BuAWT8mX--4",
+   "golden": [
+    4401,
+    4413,
+    4406
+   ],
+   "ok": [
+    44,
+    4407
+   ],
+   "note": "budget risotto recipe"
+  },
+  {
+   "n": 74,
+   "id": "wEJnraT3qRA",
+   "golden": [
+    4004
+   ],
+   "ok": [
+    40,
+    41,
+    4103,
+    35,
+    3508,
+    15,
+    3005
+   ],
+   "note": "cautionary story about skin bleaching"
+  },
+  {
+   "n": 75,
+   "id": "FWFrOWC0PfY",
+   "golden": [
+    1107,
+    1108
+   ],
+   "ok": [
+    11,
+    1104
+   ],
+   "note": "beginner exam questions in French"
+  },
+  {
+   "n": 76,
+   "id": "0JmEJjXRsBQ",
+   "golden": [
+    4401,
+    4408
+   ],
+   "ok": [
+    44,
+    4403
+   ],
+   "note": "West African lamb recipe"
+  },
+  {
+   "n": 77,
+   "id": "lz5L652VL3g",
+   "golden": [
+    3201
+   ],
+   "ok": [
+    32,
+    3211,
+    3207
+   ],
+   "note": "futuristic headset short"
+  },
+  {
+   "n": 78,
+   "id": "HwMIpCgi80c",
+   "golden": [
+    4101,
+    4009
+   ],
+   "ok": [
+    41,
+    40,
+    4106,
+    3401,
+    36,
+    3205
+   ],
+   "note": "news short on sought-after boots"
+  },
+  {
+   "n": 79,
+   "id": "JBWyq03dfeQ",
+   "golden": [
+    1401
+   ],
+   "ok": [
+    14,
+    15,
+    4007,
+    3503
+   ],
+   "note": "couple comedy sketch"
+  },
+  {
+   "n": 80,
+   "id": "G_jN7icWjk4",
+   "golden": [
+    4401,
+    4410
+   ],
+   "ok": [
+    44,
+    44011
+   ],
+   "note": "classic chicken recipe"
+  },
+  {
+   "n": 81,
+   "id": "LBApUky-aKk",
+   "golden": [
+    4408,
+    4401
+   ],
+   "ok": [
+    44,
+    5112
+   ],
+   "note": "Peruvian ceviche recipe"
+  },
+  {
+   "n": 82,
+   "id": "LIEP8-3qn3s",
+   "golden": [
+    1612,
+    1609
+   ],
+   "ok": [
+    16
+   ],
+   "note": "full-length drama thriller film"
+  },
+  {
+   "n": 83,
+   "id": "Iui_Uo6Wxrg",
+   "golden": [
+    1403
+   ],
+   "ok": [
+    14,
+    15,
+    1509
+   ],
+   "note": "prank reactions"
+  },
+  {
+   "n": 84,
+   "id": "6U9xdruyQlI",
+   "golden": [
+    20021,
+    2002,
+    2009
+   ],
+   "ok": [
+    20,
+    2001
+   ],
+   "note": "rap and afropop mix"
+  },
+  {
+   "n": 85,
+   "id": "ON8fmz6sVGE",
+   "golden": [
+    1105,
+    1104
+   ],
+   "ok": [
+    11
+   ],
+   "note": "French learning podcast: speaking tips"
+  },
+  {
+   "n": 86,
+   "id": "k_IcU5CvBCU",
+   "golden": [
+    2108
+   ],
+   "ok": [
+    21,
+    2101,
+    4005,
+    1507
+   ],
+   "note": "creators promote their comics"
+  },
+  {
+   "n": 87,
+   "id": "k8sBX8WrI6k",
+   "golden": [
+    20021,
+    2002
+   ],
+   "ok": [
+    20,
+    2001,
+    2017
+   ],
+   "note": "rap video announcement"
+  },
+  {
+   "n": 88,
+   "id": "141ptCrm1eM",
+   "golden": [
+    4408,
+    2101
+   ],
+   "ok": [
+    44,
+    4401,
+    4001
+   ],
+   "note": "cookbook announcement"
+  },
+  {
+   "n": 89,
+   "id": "dDDYzLhPang",
+   "golden": [
+    1201
+   ],
+   "ok": [
+    12,
+    12014,
+    1007
+   ],
+   "note": "football trivia: goalkeeper gloves"
+  },
+  {
+   "n": 90,
+   "id": "GBVo1bXhJtY",
+   "golden": [
+    1403,
+    1507
+   ],
+   "ok": [
+    15,
+    14,
+    4005,
+    2102
+   ],
+   "note": "couple drawing challenge"
+  },
+  {
+   "n": 91,
+   "id": "Si25eB-gQvw",
+   "golden": [
+    4401,
+    44011
+   ],
+   "ok": [
+    44
+   ],
+   "note": "quick fish recipe"
+  },
+  {
+   "n": 92,
+   "id": "Ug-laMa2_Ec",
+   "golden": [
+    20021,
+    2002,
+    2009
+   ],
+   "ok": [
+    20,
+    20022
+   ],
+   "note": "rap official video"
+  },
+  {
+   "n": 93,
+   "id": "El6anoHoBBU",
+   "golden": [
+    30011,
+    3010
+   ],
+   "ok": [
+    30,
+    3001,
+    30012,
+    36,
+    3601
+   ],
+   "note": "news short: first images from a space telescope"
+  },
+  {
+   "n": 94,
+   "id": "VIYxKoEmQl4",
+   "golden": [
+    2002,
+    20021
+   ],
+   "ok": [
+    20,
+    2001,
+    1507
+   ],
+   "note": "rapper's short around a song"
+  },
+  {
+   "n": 95,
+   "id": "SNxVRqTg3TM",
+   "golden": [
+    4401,
+    4410
+   ],
+   "ok": [
+    44,
+    4412
+   ],
+   "note": "beef stew recipe teaser"
+  },
+  {
+   "n": 96,
+   "id": "9CQJlu3fl8c",
+   "golden": [
+    4402,
+    4406,
+    4413
+   ],
+   "ok": [
+    44,
+    4401
+   ],
+   "note": "healthy budget cake recipe"
+  },
+  {
+   "n": 97,
+   "id": "3x0CG4rX2sU",
+   "golden": [
+    1401
+   ],
+   "ok": [
+    14,
+    15,
+    4007,
+    3503,
+    1507
+   ],
+   "note": "couple comedy short"
+  },
+  {
+   "n": 98,
+   "id": "WBvnth5Mbls",
+   "golden": [
+    1403,
+    1507
+   ],
+   "ok": [
+    15,
+    14,
+    1505
+   ],
+   "note": "creator challenge short"
+  },
+  {
+   "n": 99,
+   "id": "rlSIs4Us32g",
+   "golden": [
+    1401,
+    1404
+   ],
+   "ok": [
+    14,
+    15,
+    1501,
+    1607,
+    1603
+   ],
+   "note": "absurd comedy series episode"
+  },
+  {
+   "n": 100,
+   "id": "FLz61AjbWLg",
+   "golden": [
+    12015,
+    1201
+   ],
+   "ok": [
+    12
+   ],
+   "note": "football transfer fees"
+  },
+  {
+   "n": 101,
+   "id": "zhJaW5h7SXE",
+   "golden": [
+    1209
+   ],
+   "ok": [
+    12
+   ],
+   "note": "sprint point-of-view short"
+  }
+ ]
+}

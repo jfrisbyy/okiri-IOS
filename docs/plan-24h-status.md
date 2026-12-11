@@ -969,7 +969,7 @@ web view that had no window at the moment it looked, with nothing to stop it tak
   that ends where it began changes nothing, whatever the position reported on the way. A finger resting on the
   feed unsettles nothing (the video no longer pauses on touch-down).
 - `FeedPagerPlan` and `FeedPagerBehavior`: where a gesture rests is decided once, when the finger lifts, from
-  where the scroll view would stop by itself (its speed included): within 12% of a page of its start it goes back
+  where the scroll view would stop by itself (its speed included): within 22% of a page of its start it goes back
   to its post exactly; otherwise it moves one post on through SwiftUI's own view alignment. Nothing scrolls the
   feed afterwards. The snap-back state (`dragStart`, `dragReturnID`, `snapBack`, `returningTo`) is gone.
 - `FeedModel.pageSettled(on:)`: the view tells the model which post is on screen before the post that left is

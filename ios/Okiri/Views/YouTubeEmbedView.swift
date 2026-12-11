@@ -83,7 +83,18 @@ final class YouTubePlayerController {
     @ObservationIgnored fileprivate var isPooled = false
     /// The web view sits in the view that hosts it: the picture is where the card is. Observed (the feed's video
     /// cards carry it in their accessibility identifier, which the UI tests read).
-    fileprivate(set) var isShown = false
+    private(set) var isShown = false
+
+    /// Read again whether the web view sits in its host, once the view update under way is over: the host moves
+    /// the web view while SwiftUI is making or updating views, and an observed value changed in the middle of
+    /// that is not reliably redrawn.
+    fileprivate func noteShown() {
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            let shown = self.host?.showsPlayer ?? false
+            if self.isShown != shown { self.isShown = shown }
+        }
+    }
     /// The page's player parameters (origin, controls, captions); fixed for the page's life.
     let vars: YouTubePlayerVars
 
@@ -230,7 +241,7 @@ final class YouTubePlayerController {
         pause()
         isPlaying = false
         host = nil
-        isShown = false
+        noteShown()
         webView?.stopLoading()
         webView?.configuration.userContentController.removeScriptMessageHandler(forName: "bridge")
         webView?.navigationDelegate = nil
@@ -624,7 +635,10 @@ final class YouTubePlayerPool {
         webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         webView.translatesAutoresizingMaskIntoConstraints = true
         parking.addSubview(webView)
-        player.isShown = false
+        player.noteShown()
+        #if DEBUG
+        FeedDebugTrail.shared.note("pool parks \(FeedDebugTrail.short(player.videoId))")
+        #endif
     }
 
     /// Memory warning: keep only the player of the card on screen, and keep the pool at
@@ -703,7 +717,10 @@ final class YouTubePlayerHostView: UIView {
         controller = nil
         guard previous.host === self else { return }
         previous.host = nil
-        previous.isShown = false
+        previous.noteShown()
+        #if DEBUG
+        FeedDebugTrail.shared.note("host lets go \(FeedDebugTrail.short(previous.videoId))")
+        #endif
         YouTubePlayerPool.shared.reclaim(previous)
     }
 
@@ -747,6 +764,9 @@ final class YouTubePlayerHostView: UIView {
             wv.topAnchor.constraint(equalTo: topAnchor),
             wv.bottomAnchor.constraint(equalTo: bottomAnchor),
         ])
-        controller.isShown = true
+        controller.noteShown()
+        #if DEBUG
+        FeedDebugTrail.shared.note("host takes \(FeedDebugTrail.short(controller.videoId)) window \(window == nil ? 0 : 1)")
+        #endif
     }
 }

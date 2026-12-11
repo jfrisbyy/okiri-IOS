@@ -128,7 +128,7 @@ final class NativeHomeUITests: XCTestCase {
             XCTAssertEqual(pagerState(in: app), "settled",
                            "The feed is still held to be moving after quick flick \(flick). Trail: \(pagerTrail(in: app))")
             XCTAssertEqual(detached.count, 0,
-                           "A video post lost its player's picture after quick flick \(flick). Trail: \(pagerTrail(in: app))")
+                           "A video post lost its player's picture after quick flick \(flick): \(describe(detached)); shown: \(describe(attached)). Trail: \(pagerTrail(in: app))")
             XCTAssertLessThanOrEqual(attached.count, 1, "More than one post shows a player after quick flick \(flick)")
             // The fixture's video posts are the ones by "Fixture Studio …": the post on screen must be the one
             // post that shows a player, and the player must be on screen with it.
@@ -233,6 +233,12 @@ final class NativeHomeUITests: XCTestCase {
         let element = app.descendants(matching: .any).matching(identifier: "feed-debug-pager").firstMatch
         guard element.exists else { return "" }
         return element.value as? String ?? ""
+    }
+
+    /// Each matching element's label and frame, for a failure message.
+    @MainActor
+    private func describe(_ query: XCUIElementQuery) -> String {
+        query.allElementsBoundByIndex.map { "\($0.label) \($0.frame)" }.joined(separator: "; ")
     }
 
     /// The post on screen: the byline (or a practice card's control) whose frame lies on the screen, since posts

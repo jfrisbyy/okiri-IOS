@@ -457,3 +457,61 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
        school deletion gaps (SCH-1) before any school deploy, the `gl` and `af` speech routes.
   - **Next integrator:** HQ v1.1 and the Kids weekly packs are the two pieces of finished-looking work that are
     not on `main`. Each needs a HANDOVER line from its session, then the usual checks.
+
+## Engine v3 device (session E2, branch `claude/p24-engine-v3-device`, from `main` @ `43f3140`)
+
+Owner decisions D1–D4 of 10 Dec are in `docs/decisions/engine-v3-2026-12-10.md` (copied from the handoff branch; the
+same file is on `claude/p24-engine-v3-backend`). F2 and F7 are finished, so this session applied the hooks itself.
+Checks are the Linux harness (`ios/tools/linuxbuild/run.sh`, Swift 6.2 in Docker) with the EngineEval suites. No
+macOS build, simulator or phone has run any of this.
+
+- 11 Dec 01:35 · **Item 3, the level check (D1), built.**
+  - **What it does.** A lesson may carry up to three cold items (five a day in the first week of checks, two a day
+    after, one every four days once the belief is settled) at the band the level belief reads and one band above,
+    inside Foundation too. They are asked last, as multiple-choice probes, and the learner reads each as a "Quick
+    check". The very first lesson carries none. The level still changes only at 80% belief.
+  - **What a check's answer does, and does not.** It is one fact in the level belief (`LevelBelief`) and nothing
+    else: it books no mastery evidence, seeds no curriculum and opens no skill, so nothing above A1 is taught inside
+    Foundation. engine-10-1 is reversed for these items only.
+  - **Where.** `Services/LevelBelief.swift` (F2's file: `LevelCheck` added, pure), new `State/AppStore+LevelCheck.swift`.
+    Hooks: `ConceptSelector.selectSmart` (step 6), `LessonAssembler` (a check seeds nothing and is not the lesson's
+    probe), `AppStore.recordReview` (early branch), `SelectionOutput` (`probeItem` excludes checks; `lessonItems`,
+    `levelCheckItems`), one line in `LessonCopy`. Constants in one block at the end of `Tuning.swift`.
+  - **Three changes to F2's belief, each forced by measurement.** With the check feeding it, a correctly placed A2
+    learner's level flapped (up to six changes in 30 days; one seed stuck at A1), because one cold miss at the
+    learner's own band read "a band lower" five to one. Now: (1) an item of the learner's own band is read as known
+    80% of the time (`levelBeliefAtLevelRate`; a band below stays at 85%); (2) a level that has just moved may go
+    further the same way but not back for 14 days; (3) for seven days after a move the belief does not count as
+    settled, so the check keeps its daily rhythm. F2's own belief goldens still pass (lowest: `L-belief-over-down-8`
+    0.865 against 0.8; it was 0.915).
+  - **Measured (real engine, lesson loop).** `L-under-A2-by7` 1.00 and `L-under-B1-by21` 1.00 (both 0.00 on `main`;
+    now asserted, the known issue ENG-LEVEL-UP is gone). `L-over-down-by14` 1.00. `L-steady-changes` 2 (bar ≤ 2).
+    Outside the goldens, once: 24 more steady seeds, none above two changes; 16 more under-placed seeds, 16 at A2 by
+    day 7 and B1 by day 21; 16 true beginners who declared beginner, all still A1 on day 14.
+  - **Older tests that changed, and why.** Three `ConceptSelectorTests` and one `HeadlessDriverTests` assertion
+    pinned a lesson's exact item set: they now read `lessonItems`. The simulated runs' invariant "nothing
+    prerequisite-blocked is selected" exempts level-check items (that is the decision) and checks the check's own
+    rules instead (a probe, at the level read or one band above, on a skill the lesson does not carry, at most three).
+  - **Choices this session made that the decision does not spell out.** No check in the first lesson; at most three
+    per lesson; a skill rests 14 days after a fact on it; a check's own probe record is dropped after two days.
+- 11 Dec 01:35 · **Item 4, per-learner calibration of P(complete), built.**
+  - `Services/FeedCalibration.swift`: a bias and one offset per content kind on the logit, nudged by the prediction
+    error after every content card left, step shrinking with evidence, the term and each number inside ±2.5. It rides
+    `FeedTaste` (stored, merged by evidence, cleared by "Reset what it learned"). Hooks: one term in
+    `FeedScorer.predict`; one call in `FeedModel.cardDidDisappear`, which checks the prediction made when the composer
+    chose the card (`FeedSlotDecision`, kept from `FeedRanker.compose`).
+  - **Golden (`EvalLaunchFeedTests`, 18 viewer-runs, first 100 cards).** Brier score of P(complete) 0.229 → 0.217 with
+    the term (population statistics; the lab's bar is 0.22), 0.277 → 0.243 with none. Asserted: the gain is at least
+    0.005 and no viewer-run is worse by more than 0.01 (worst: −0.003). The 0.22 bar is recorded, not asserted: it
+    is met in one of three conditions.
+  - **Everything else, against `main` in the same run, is inside the noise the study measured** and no golden changed
+    status: cards finished 0.714 → 0.698, time in the comfort or stretch window 0.850 → 0.815, exploration lift 1.14
+    → 1.31, taste lift (one seed) 2.73 → 2.42. The lab predicted that calibration moves nothing but the error.
+  - One recorded trace (`beginnerSeedOneDifficultyTrace`) moved, as it does whenever the cards shown move; re-recorded.
+- HANDOVER claude/p24-engine-v3-device @ 896539b: engine v3 items 3 (level check, D1) and 4 (per-learner
+  calibration), device only, hooks applied, checks run: Linux harness on `a7bbcc5` 2035 tests in 175 suites, 2 known
+  issues (the two feed-golden suites; the level one is gone) and one failing test, the recorded trace
+  `beginnerSeedOneDifficultyTrace`, re-recorded in `896539b` and re-run there with the calibration and level-check
+  suites (23 tests, passed); import, foundation, language, privacy-manifest and Kids safety lints clean; fixtures and
+  registries in step. `896539b` differs from `a7bbcc5` in two test files only. Not run: macOS build gate, simulator,
+  device, backend tests (no backend file changed). No view file changed in this batch.

@@ -515,3 +515,76 @@ macOS build, simulator or phone has run any of this.
   suites (23 tests, passed); import, foundation, language, privacy-manifest and Kids safety lints clean; fixtures and
   registries in step. `896539b` differs from `a7bbcc5` in two test files only. Not run: macOS build gate, simulator,
   device, backend tests (no backend file changed). No view file changed in this batch.
+- 11 Dec 03:15 · **Item 1, decision logging, device half, built** (the server half is `claude/p24-engine-v3-backend` @
+  `5c45a117`; **land that first**).
+  - **Contract.** `events_v2.json` and `MANIFEST.json`, in both fixture folders, are byte-identical copies from the
+    backend branch at `5c45a117`, so the fixtures are in step here and merge without conflict. This branch carries
+    no backend code: on this branch alone a backend test that compares the catalogue with the fixture would fail.
+  - **What is sent.** One `feed_decision` right after each `feed_card_view` of a card that filled a slot: the slot
+    type (content, explore, follow, script, learning), the probability the card was chosen, how many candidates
+    kept the rules, the value and its terms, the seven predictions, taste and comprehension as the engine read
+    them, coarse learner state, the item's Okiri-derived features (level, window, age, up to three topic nodes,
+    the lexical profile as eight band shares) and the policy versions. One decision in five also lists up to five
+    candidates the draw could have taken. The impression, exit, actions, word taps, difficulty, subtitle switch and
+    learning answers carry the same `decisionId`. `level_belief` is sent at most once a day, when the next check day
+    begins. Today and progress cards, and a content card the ranker did not place through a slot, get no decision.
+  - **What is never sent.** No title, text, word, lemma id or search text has a property. The creator travels as a
+    one-way hash of its key (the key is the creator's display name, so it is not sent as it is). A test checks the
+    wire for titles and names.
+  - **Kids.** The Kids app has no telemetry. In addition the recorder drops `feed_decision` and `level_belief` for
+    any build whose version or platform contains "kids" (the server's own marker), tested through the recorder.
+  - **The slot's draw (design §6.1 rule 3), in `FeedComposer.nextChoice`.** An ordinary slot is a draw among up to
+    five rule-passing candidates within 0.3 of the best value, p ∝ exp(V / T) with a 5% uniform share (the server
+    half's replay finding); the jitter is gone. **The lab's temperature was wrong for the real engine:** at 0.08
+    the best card won 55% of draws, because the best and second-best values differ by only 0.05 at the median
+    (190 slots measured). T is 0.0075, where the best card wins about nine times in ten, as the design intends.
+    A declared interest still breaks a tie between equal cards. The first session's script is not a draw.
+  - **Where.** New `Services/FeedDecisionLog.swift`; catalogue entries and the build guard in `Telemetry.swift`.
+    Hooks: `FeedComposer.nextChoice` (the draw), `FeedRanker.compose` (the roll and the slot's decision),
+    `FeedModel.recordImpression` and `FeedModel.emit` (the record and the id), `AppStore.recordReview`'s level-check
+    branch (`level_belief`). `FeedValue` gained `unknownTypes`.
+  - **Not built.** `pauses` and `backgroundMs` on the exit; `predicted`, `independence` and the other new fields of
+    `learning_card_answer` (they belong to backlog item 9); `daysSinceInstall` and `difficultyScore` (the device has
+    neither); a device-side replay test over the simulation (the server half's replay test covers the estimator).
+- 11 Dec 03:15 · **Item 5, exploration by posterior, built** (`FeedComposer.nextChoice`, explore pass). One draw per
+  domain per compose from its Beta posterior; an exploration slot takes the explorable card whose domain drew
+  highest. Its logged probability is the share of 32 joint draws the domain wins.
+- 11 Dec 03:15 · **Item 6, three-seed feed goldens, adopted.** `EvalFeedTasteTests` reads seeds 3, 11 and 29 (18
+  viewer-runs) and prints the noise of the mean; the launch suite's duplicate F3 pass over the same runs is removed.
+- 11 Dec 03:15 · **Item 7, the three dead signals.** The subtitle switch was already wired by the native kit
+  (`FeedCaptionViews`). Added: a "Too hard / Too easy" row in the details sheet (`FeedSheets`, calls
+  `difficultyAnswered`) and `replayedLine` on a caption-line tap (`FeedCaptionViews`, `FeedCards`). A caption WORD tap
+  also rewinds its line; `FeedModel` takes that replay back when the lookup follows within a second, so a lookup is
+  not read as a liked replay. The exit carries `deliberateReplay`. `FeedSignalWiringTests` is the contract test.
+  **The three view edits were parsed (`swiftc -parse`), not compiled: they need the macOS build gate.**
+- **Measured on the final tree** (`fffdb5a`, 18 viewer-runs per condition; `main` in brackets, same harness):
+
+  | Golden | population statistics | none | content prior |
+  |---|---|---|---|
+  | `V-explore-lift` (bar 1.5) | **1.83** (1.14) | 1.57 (1.69) | 1.74 (1.50) |
+  | hidden interest above catalogue share (bar 0.5) | 0.33 (0.22) | 0.22 (0.50) | 0.39 (0.39) |
+  | taste lift, three seeds (bar 2) | 1.72 (2.64) | 2.43 (2.06) | 2.89 (2.12) |
+  | cards finished | 0.715 (0.714) | 0.654 (0.630) | 0.681 (0.681) |
+  | Brier of P(complete), without → with calibration | 0.226 → 0.215 | 0.265 → 0.236 | 0.245 → 0.223 |
+
+  - **Exploration lift** now passes where it is asserted (1.83). The launch test therefore reports no known issue in
+    this run; it stays marked intermittent, because the margin is inside the noise.
+  - **Hidden interest is not improved** (0.33, 0.22, 0.39 against a bar of 0.5). Item 5 does not deliver that golden.
+  - **Taste lift is the open question.** `F-taste-lift` read 1.72 with population statistics (2.64 on `main`) and
+    is higher than `main` in the other two conditions; over all 54 viewer-runs the mean is 2.35 against 2.27. A
+    paired check on 72 more viewer-runs (twelve seeds, population statistics): 2.10 ± 0.23 with everything on,
+    2.46 ± 0.28 with calibration, the draw and posterior exploration switched off, a difference of −0.36 ± 0.32.
+    Taken apart on 36 runs each: calibration −0.04 ± 0.44, posterior exploration +0.14 ± 0.42. **Not resolved:**
+    consistent with no cost and with a small one from the draw. The switches are `Tuning.feedChoiceSampled`,
+    `feedExploreByPosterior` and `feedCalibrationEnabled`; without the draw the log has no probabilities.
+  - The recorded trace `beginnerSeedOneDifficultyTrace` moved again and is re-recorded (its comment keeps both).
+- HANDOVER claude/p24-engine-v3-device @ cb9f9a7: engine v3 items 1 (decision log, device half), 5 (exploration by
+  posterior), 6 (three-seed goldens) and 7 (dead signals), on top of items 3 and 4; **needs
+  `claude/p24-engine-v3-backend` @ `5c45a117` landed first**; checks run: Linux harness on `fffdb5a` 2045 tests in
+  177 suites, 1 known issue (the feed-surfacing goldens) and one failing test, the recorded trace, re-recorded in
+  the next commit and re-run there with the decision-log, signal, telemetry, contract, level-check and calibration
+  suites (67 tests, passed); the handed-over commit differs from `fffdb5a` in that one test file;
+  import, foundation, language, privacy-manifest and Kids safety lints clean; fixtures and registries in step; the
+  three changed view files parse and add no closure ternary. Not run: macOS build gate (three view files and the
+  hot files `FeedModel.swift`, `AppStore.swift`, `Tuning.swift`, `Telemetry.swift` changed), simulator, device,
+  backend tests.

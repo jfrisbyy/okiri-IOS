@@ -2369,6 +2369,7 @@ final class FeedModel {
     /// the log is off for this build). The record is sent right after the impression.
     private func decisionRecord(for item: FeedItem, position: Int, now: Date) -> (id: String, record: TelemetryRecord)? {
         guard Tuning.decisionLogEnabled, readsActiveLearningTarget else { return nil }
+        guard item.kind.isContent ? slotDecisions[item.id] != nil : TelemetryEvents.defaultSlot(for: item.kind) == .learning else { return nil }
         let id = store.telemetry.makeId()
         let taste = store.feedTaste
         let policy = FeedDecisionLog.Policy(build: Telemetry.bundleVersion, rankerConfigVersion: rankerConfig.version)
@@ -2377,11 +2378,15 @@ final class FeedModel {
             band: store.learnerLevel, tolerance: taste.difficultyTolerance,
             flowSuccess: outcomes >= max(1, Tuning.feedFlowMinOutcomes) ? flowState.sessionSuccessRate : nil,
             tasteImpressions: taste.impressionWeight(now: now))
-        guard item.kind.isContent, let decision = slotDecisions[item.id] else {
+        guard item.kind.isContent else {
+            // A learning card is the planner's pick; a card that fills no slot (Today, progress) has no decision.
+            guard TelemetryEvents.defaultSlot(for: item.kind) == .learning else { return nil }
             return (id, FeedDecisionLog.plainRecord(decisionId: id, item: item, position: position,
                                                     sessionCardIndex: sessionCardIndex, requestId: requestIds[item.id],
                                                     policy: policy, learner: learner))
         }
+        // A content card the ranker did not place through a slot (a bridge card) was not scored: no decision.
+        guard let decision = slotDecisions[item.id] else { return nil }
         let topics = tasteTree.count > 0 ? tasteTree.resolve(item.topics, fallback: nil).map { (node: $0.id, weight: $0.w) } : []
         return (id, FeedDecisionLog.record(decisionId: id, item: item, position: position, sessionCardIndex: sessionCardIndex,
                                            requestId: requestIds[item.id], decision: decision, topics: topics,

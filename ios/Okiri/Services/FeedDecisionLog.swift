@@ -247,9 +247,10 @@ nonisolated enum FeedDecisionLog {
         return TelemetryRecord(name: .feedDecision, properties: p)
     }
 
-    /// The `feed_decision` of a card no draw chose: a learning card (the planner's pick),
-    /// the Today card, a progress card. It says which slot the card filled and under
-    /// which policy; a content slot's features, value and predictions do not apply.
+    /// The `feed_decision` of a learning card: the planner's pick, with no draw. It says
+    /// which slot the card filled and under which policy; a content slot's features,
+    /// value and predictions do not apply. (A card that fills no slot, such as Today or
+    /// a progress card, has no decision.)
     static func plainRecord(decisionId: String, item: FeedItem, position: Int, sessionCardIndex: Int,
                             requestId: String?, policy: Policy, learner: Learner) -> TelemetryRecord {
         var p = base(decisionId: decisionId, item: item, position: position, sessionCardIndex: sessionCardIndex,

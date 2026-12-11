@@ -237,7 +237,11 @@ struct FeedDecisionLogTests {
         let views = events.filter { $0.name == "feed_card_view" }
         let decisions = events.filter { $0.name == "feed_decision" }
         #expect(views.count == shown && shown >= 30)
-        #expect(decisions.count == views.count, "one decision per impression")
+        // One decision per impression of a card that filled a slot (content or learning).
+        func kind(_ event: TelemetryEvent) -> FeedKind { FeedKind(rawValue: string(event.properties["kind"]) ?? "") ?? .today }
+        let slotted = views.filter { kind($0).isContent || TelemetryEvents.defaultSlot(for: kind($0)) == .learning }
+        #expect(decisions.count == slotted.count && slotted.count >= shown - 2, "one decision per slotted impression")
+        #expect(views.filter { !slotted.contains($0) }.allSatisfy { $0.properties["decisionId"] == nil })
         let required = try #require(contract.catalog["feed_decision"]?.required).keys
 
         var byId: [String: TelemetryEvent] = [:]
@@ -245,6 +249,7 @@ struct FeedDecisionLogTests {
         #expect(byId.count == decisions.count, "a decision id names one decision")
         var drawn = 0, withAlternatives = 0, contentDecisions = 0
         for (index, view) in views.enumerated() {
+            guard slotted.contains(view) else { continue }
             let id = try #require(string(view.properties["decisionId"]))
             let decision = try #require(byId[id], "the impression's decision was recorded")
             // Sent with the impression it belongs to: the very next event.

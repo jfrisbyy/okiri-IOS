@@ -58,6 +58,9 @@ struct StoreModeTests {
         #expect(remoteClearance.playbackURL(config: nonStore, currentTarget: "es", stillAuthorized: true) == nil)
         #expect(remoteClearance.playbackURL(config: nonStore, currentTarget: "fr", stillAuthorized: false) == nil)
         #expect(remoteClearance.playbackURL(config: config(storeMode: false, channel: .appStore),
+                                            currentTarget: "fr", stillAuthorized: true) == remote,
+                "an App Store build follows the server's store mode too")
+        #expect(remoteClearance.playbackURL(config: config(storeMode: true, channel: .appStore),
                                             currentTarget: "fr", stillAuthorized: true) == nil)
 
         let local = URL(fileURLWithPath: "/fixture/clip.mp4")
@@ -137,9 +140,37 @@ struct StoreModeTests {
         #expect(ContentRights.of(news("n")) == .notYouTube)
     }
 
-    @Test func anAppStoreBuildPresentsStoreModeEvenWhenTheServerSaysOff() {
-        let p = VideoPresentation.of(video("a"), config: config(storeMode: false, channel: .appStore))
-        #expect(p.layout == .unobstructed)
+    /// Owner, 11 December 2026: "right now we need to be only showing our player with the caption overlay". The
+    /// server's switch decides on every channel; nothing else leads to the store layout.
+    @Test func everyChannelPresentsOkirisPlayerWhileTheServerSaysStoreModeIsOff() {
+        for channel in [DistributionChannel.appStore, .testFlight, .development, .unknown] {
+            for card in [video("a"), video("o", official: true)] {
+                let p = VideoPresentation.of(card, config: config(storeMode: false, channel: channel))
+                #expect(p.layout == .immersive && p.okiriSubtitles == .overlay, "\(channel)")
+                #expect(!p.youTubeCaptionsInPlayer && !p.showsYouTubeCaptionsNote && !p.showsWatchOnYouTube
+                        && !p.playerReceivesTouches && p.okiriGesturesOnPlayer, "\(channel)")
+            }
+            let vars = YouTubePlayerVars.make(config: config(storeMode: false, channel: channel),
+                                              bundleIdentifier: "app.okiri.test", captionLanguage: "fr")
+            #expect(!vars.controls && !vars.captionsOn && vars.captionLanguage == nil, "\(channel)")
+            let on = VideoPresentation.of(video("a"), config: config(storeMode: true, channel: channel))
+            #expect(on.layout == .unobstructed, "the server's switch still turns it on: \(channel)")
+        }
+    }
+
+    /// The player identity ("honest" or the legacy origin) changes the page's origin and nothing about the layout.
+    @Test func thePlayerIdentityNeverChangesTheLayout() {
+        for identity in [YouTubePlayerIdentityMode.honest, .legacyOrigin] {
+            var raw = RemoteConfig.defaults
+            raw.storeMode = false
+            raw.playerIdentity = identity
+            for channel in [DistributionChannel.appStore, .testFlight, .development, .unknown] {
+                let resolved = raw.effective(channel: channel)
+                #expect(VideoPresentation.of(video("a"), config: resolved).layout == .immersive)
+                #expect(!YouTubePlayerVars.make(config: resolved, bundleIdentifier: "app.okiri.test",
+                                                captionLanguage: "fr").controls)
+            }
+        }
     }
 
     // MARK: - Player size
@@ -299,26 +330,39 @@ struct StoreModeTests {
         }
     }
 
-    @Test func nativeCaptionsOnlyReplaceMissingOptionalTimedText() async {
+    /// Missing or slow captions are a state of Okiri's own player ("loading", then "unavailable"), never a reason
+    /// for YouTube's controls or the store layout (owner, 11 December 2026).
+    @Test func aVideoWithoutTimedCaptionsKeepsOkirisPlayerAndSaysSo() async {
         let card = video("plain")
         let required = video("required", targetAudio: false, requiresTarget: true)
-        var providers = sources(pages: [], asked: TranscriptAskLog())
-        providers.captions = { _, _ in .noCaptions }
-        let model = FeedModel(store: EngineFixtures.store(), sources: providers, seed: 5)
-        model.remoteConfig = { self.config(storeMode: false) }
-        #expect(!model.needsPlayerCaptions(card))
-        await model.prepareClip(for: card)
-        #expect(model.needsPlayerCaptions(card))
-        #expect(model.canMountPlayer(for: card))
-        #expect(!model.canMountPlayer(for: required))
-        await model.prepareClip(for: required)
-        #expect(!model.needsPlayerCaptions(required))
-        #expect(!model.canMountPlayer(for: required))
+        for answer in [TranscriptResult.noCaptions, .unavailable(.noKey), .unavailable(.serviceError)] {
+            var providers = sources(pages: [], asked: TranscriptAskLog())
+            providers.captions = { _, _ in answer }
+            let model = FeedModel(store: EngineFixtures.store(), sources: providers, seed: 5)
+            model.remoteConfig = { self.config(storeMode: false) }
+            #expect(model.captionState(for: card) == .loading, "before the lookup")
+            await model.prepareClip(for: card)
+            #expect(model.captionState(for: card) == .unavailable)
+            #expect(model.captionState(for: card).note == Tuning.feedCaptionsUnavailableNote)
+            #expect(model.canMountPlayer(for: card), "it still plays, in Okiri's player")
+            #expect(!model.canMountPlayer(for: required))
+            await model.prepareClip(for: required)
+            #expect(!model.canMountPlayer(for: required), "a video that needs target captions is not shown without them")
+        }
 
         let available = FeedModel(store: EngineFixtures.store(), sources: sources(pages: [], asked: TranscriptAskLog()), seed: 5)
         available.remoteConfig = { self.config(storeMode: false) }
         await available.prepareClip(for: card)
-        #expect(!available.needsPlayerCaptions(card))
+        #expect(available.captionState(for: card) == .ready && available.captionState(for: card).note == nil)
+    }
+
+    @Test func theCaptionStateFollowsTheLookupAlone() {
+        #expect(FeedCaptionState.resolve(preparation: nil, hasLines: false) == .loading)
+        #expect(FeedCaptionState.resolve(preparation: .loading, hasLines: false) == .loading)
+        #expect(FeedCaptionState.resolve(preparation: .ready, hasLines: false) == .unavailable)
+        #expect(FeedCaptionState.resolve(preparation: .unavailable, hasLines: false) == .unavailable)
+        #expect(FeedCaptionState.resolve(preparation: .ready, hasLines: true) == .ready)
+        #expect(FeedCaptionState.loading.note == Tuning.feedCaptionsLoadingNote)
     }
 
     @Test func theNewsKillSwitchKeepsNewsOutOfAComposedFeed() async {

@@ -142,15 +142,14 @@ struct FeedCardPage: View {
     }
 
     /// FE-19: how this card's video is presented (store mode, the captions-overlay and speech switches; HQ v1.1 with
-    /// their rollouts for the feed's language).
+    /// their rollouts for the feed's language). The resolved store mode alone picks the layout: a post whose
+    /// captions are missing or slow keeps Okiri's player (`captionState`), and no player's own state changes it.
     private var presentation: VideoPresentation {
-        var config = RemoteConfigStore.shared.resolved(language: model.language.code)
-        if !config.storeMode, controller?.vars.controls == true {
-            config.storeMode = true
-            return VideoPresentation.make(rights: .thirdPartyYouTube, config: config)
-        }
-        return VideoPresentation.of(item, config: config)
+        VideoPresentation.of(item, config: RemoteConfigStore.shared.resolved(language: model.language.code))
     }
+
+    /// Where this video's timed captions stand (loading, in hand, or none).
+    private var captionState: FeedCaptionState { model.captionState(for: item) }
 
     /// What the cards read from the learner (headline stage, language names).
     private var context: FeedCardContext { model.cardContext }
@@ -266,6 +265,12 @@ struct FeedCardPage: View {
             if item.kind == .short, showsCaptions, let controller {
                 FeedCaptionOverlay(item: item, model: model, controller: controller, look: look, savedKeys: savedKeys,
                                    onWord: lookUpWord, onSay: sayAction, onTranscript: showTranscript)
+                    .padding(.leading, KitMetrics.deckLeading)
+                    .padding(.trailing, KitMetrics.deckTrailing)
+            }
+            if item.kind == .short, showsCaptions, captionState != .ready {
+                // No timed captions (yet): Okiri's player plays on with no overlay, and the post says why.
+                FeedCaptionsNote(state: captionState)
                     .padding(.leading, KitMetrics.deckLeading)
                     .padding(.trailing, KitMetrics.deckTrailing)
             }
@@ -554,6 +559,9 @@ struct FeedClipCard: View {
     /// A phone on its side: the frame takes the page and the captions sit on the picture.
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
+    /// Where this clip's timed captions stand (loading, in hand, or none).
+    private var captionState: FeedCaptionState { model.captionState(for: item) }
+
     var body: some View {
         if verticalSizeClass == .compact {
             sideways
@@ -637,12 +645,16 @@ struct FeedClipCard: View {
     /// way to the whole episode. Without captions the title takes the caption's place.
     private var band: some View {
         VStack(alignment: .leading, spacing: Space.xs) {
-            if showsCaptions, let controller {
+            if showsCaptions, captionState == .ready, let controller {
                 bandTitle
                 FeedCaptionBand(item: item, model: model, controller: controller, look: look, savedKeys: savedKeys,
                                 onWord: onWord, onSay: onSay, onTranscript: onTranscript)
             } else {
                 FeedPostCaption(title: item.title, onTap: onDetails)
+                if showsCaptions {
+                    // No timed captions (yet): the title keeps the caption's place and the post says why.
+                    FeedCaptionsNote(state: captionState)
+                }
             }
             fullEpisodeLink
         }

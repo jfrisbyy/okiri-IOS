@@ -2779,9 +2779,10 @@ nonisolated extension Tuning {
     // below the player, no Supadata or stored captions for YouTube videos, "Watch on YouTube" on every video card.
     /// Store mode's default: OFF for the beta (owner: keep the full experience while unreleased); the server switches it.
     static let storeModeDefault: Bool = false
-    /// An App Store (production) build is always in store mode, whatever the server says (the quota application's
-    /// pre-submission gate: "not switchable off for App Store users"). TestFlight and development builds follow the server.
-    static let storeModeForcedOnAppStore: Bool = true
+    /// Whether an App Store (production) build is in store mode whatever the server says. OFF (owner, 11 December
+    /// 2026: "right now we need to be only showing our player with the caption overlay"): the server's
+    /// `remote_config.store_mode` decides on every channel, and the HQ switch turns it on later.
+    static let storeModeForcedOnAppStore: Bool = false
     /// The smallest side of the YouTube player in store mode, points (YouTube RMF: a viewport of at least 200×200).
     static let storeModePlayerMinSide: Double = 200
     /// Height kept below a Short's player for the learning panel in store mode, points (the player shrinks to leave it).
@@ -3194,5 +3195,14 @@ nonisolated extension Tuning {
     static let feedCalibrationStepFloor: Double = 0.02
     /// The share of each step that goes to the learner's bias (the rest to the kind's offset).
     static let feedCalibrationBiasShare: Double = 0.6
+
+    // MARK: Feed bugs, 11 December (session F13b): captions state, the pager's settle rule
+    /// The note on a video post while its timed captions are being fetched (English UI copy).
+    static let feedCaptionsLoadingNote: String = "Captions loading…"
+    /// The note on a video post that has no timed captions in the feed's language (English UI copy).
+    static let feedCaptionsUnavailableNote: String = "No captions for this video yet"
+    /// A drag that would come to rest within this share of the page's height of where it began goes back to its
+    /// post; anything further (a longer drag, or a short quick flick) moves one post on.
+    static let feedPagerStayShare: Double = 0.12
 
 }

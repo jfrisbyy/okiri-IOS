@@ -280,8 +280,10 @@ struct WatchPlayerView: View {
             } else if !controller.vars.controls {
                 immersiveWatch
             } else {
-                // Keep the provider's controls exposed while the replacement player is prepared.
-                StoreModeWatchView(video: video, controller: controller, onNextVideo: onNextVideo)
+                // Store mode is off and this player was built for it: `refreshPlayerPolicy` is replacing it. The
+                // store layout is never shown outside store mode, not even for that moment.
+                ProgressView("Preparing player")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
         .onAppear { refreshPlayerPolicy() }

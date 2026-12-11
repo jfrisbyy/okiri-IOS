@@ -1279,11 +1279,10 @@ final class FeedModel {
         return true
     }
 
-    /// Use the player's CC control when the timed-text lookup finished without a usable target-language track.
-    func needsPlayerCaptions(_ item: FeedItem) -> Bool {
-        guard let video = item.video, !video.requiresTargetTranscript, !ReverseVideo.isReverse(item),
-              !remoteConfig().storeMode, preparation[item.id] == .ready else { return false }
-        return subtitles[item.id]?.isEmpty != false
+    /// Where the post's timed captions stand. A post without them plays in Okiri's player all the same and says so
+    /// (`FeedCaptionState`); it is never handed YouTube's controls or the store layout as a fallback.
+    func captionState(for item: FeedItem) -> FeedCaptionState {
+        FeedCaptionState.resolve(preparation: preparation[item.id], hasLines: subtitles[item.id]?.isEmpty == false)
     }
 
     /// Prepare the video cards from the one on screen to `Tuning.feedPrepareAhead` ahead.

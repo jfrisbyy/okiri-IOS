@@ -41,6 +41,37 @@ nonisolated enum ContentRights: Equatable, Sendable {
     }
 }
 
+// MARK: - Timed captions on a video post
+
+/// Where a video post's own timed captions stand. With none (yet) the post still plays in Okiri's player with no
+/// overlay and says so; it never falls back to YouTube's controls or the store layout (owner, 11 December 2026:
+/// "only showing our player with the caption overlay"). The layout follows the resolved store mode alone.
+nonisolated enum FeedCaptionState: Equatable, Sendable {
+    /// The lookup has not finished.
+    case loading
+    /// Lines in the feed's language are in hand.
+    case ready
+    /// The lookup finished without usable lines (none exist, the service did not answer, or the card was dropped).
+    case unavailable
+
+    static func resolve(preparation: FeedPreparation?, hasLines: Bool) -> FeedCaptionState {
+        if hasLines { return .ready }
+        switch preparation {
+        case .ready, .unavailable: return .unavailable
+        case .loading, nil: return .loading
+        }
+    }
+
+    /// What the post says in place of its captions (nil once it has them).
+    var note: String? {
+        switch self {
+        case .loading: return Tuning.feedCaptionsLoadingNote
+        case .unavailable: return Tuning.feedCaptionsUnavailableNote
+        case .ready: return nil
+        }
+    }
+}
+
 // MARK: - Presentation
 
 nonisolated struct VideoPresentation: Equatable, Sendable {

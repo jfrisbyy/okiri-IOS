@@ -13,8 +13,9 @@
 //  Fail-safe: offline with no cache, every kill switch is ON and store mode is the build's default (off for the beta)
 //  — a feature is only ever switched off by an answer the app actually received.
 //
-//  `effective(channel:)` resolves what the app runs: an App Store build is always in store mode
-//  (`Tuning.storeModeForcedOnAppStore`); store mode forces the honest player identity and switches reverse videos off
+//  `effective(channel:)` resolves what the app runs: store mode is the server's word on every channel (an App Store
+//  build is forced into it only while `Tuning.storeModeForcedOnAppStore` is on; it is off since 11 December 2026);
+//  store mode forces the honest player identity and switches reverse videos off
 //  (their subtitles are made from YouTube captions). `RemoteConfigState` holds the effective config for code that
 //  cannot await the main actor (the feed's compose, the player's page). Pure value types, view-free.
 //
@@ -262,7 +263,8 @@ nonisolated enum RolloutBucket {
 }
 
 nonisolated enum StoreModeResolver {
-    /// Store mode as the app runs it: the server's word, except that an App Store build is always in store mode.
+    /// Store mode as the app runs it: the server's word on every channel (an unknown one included). Only while
+    /// `Tuning.storeModeForcedOnAppStore` is on does an App Store build stay in store mode whatever the server says.
     static func isOn(serverSays: Bool, channel: DistributionChannel,
                      forcedOnAppStore: Bool = Tuning.storeModeForcedOnAppStore) -> Bool {
         if forcedOnAppStore && channel == .appStore { return true }

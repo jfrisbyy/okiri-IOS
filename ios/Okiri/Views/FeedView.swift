@@ -200,11 +200,7 @@ private final class FeedPlayerCache {
         let wants = FeedPlayerPoolPlan.wanted(in: model.items, currentIndex: currentIndex) {
             model.canMountPlayer(for: $0)
         }
-        let nativeCaptions = Set(wants.compactMap { want -> String? in
-            guard let item = model.item(id: want.id), model.needsPlayerCaptions(item) else { return nil }
-            return item.id
-        })
-        pool.sync(wants, items: model.items, nativeCaptions: nativeCaptions, language: model.language.code)
+        pool.sync(wants, items: model.items)
     }
 
     func relinquish() {
@@ -440,12 +436,6 @@ private struct FeedScreen: View {
         }
     }
 
-    /// Whether the current card needs the player's own captions (nil with no current card).
-    private var currentNeedsPlayerCaptions: Bool? {
-        guard let currentId, let item = model.item(id: currentId) else { return nil }
-        return model.needsPlayerCaptions(item)
-    }
-
     /// Reactions to the current card, the follow list and what the model has prepared.
     private var observingCards: some View {
         framed
@@ -469,9 +459,6 @@ private struct FeedScreen: View {
         .onChange(of: visiblePlayerReady) { _, _ in resumePlayerPosition() }
         .onChange(of: Set(model.followList.active.map(\.key))) { _, _ in
             if model.selection.stream == .following { refresh() }
-        }
-        .onChange(of: currentNeedsPlayerCaptions) { _, _ in
-            preloadRetained()
         }
         .onChange(of: home?.scopedReturn, initial: true) { _, _ in seekScopedReturn() }
         .onChange(of: model.items.map(\.id)) { _, _ in seekScopedReturn() }

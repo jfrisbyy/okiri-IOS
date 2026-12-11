@@ -120,16 +120,22 @@ struct RemoteConfigTests {
 
     // MARK: - Effective config
 
-    @Test func anAppStoreBuildIsAlwaysInStoreModeOthersFollowTheServer() {
+    /// Owner, 11 December 2026: the server switch decides store mode on every channel (the App Store force is off).
+    @Test func everyChannelFollowsTheServersStoreMode() {
+        #expect(!Tuning.storeModeForcedOnAppStore)
         var off = RemoteConfig.defaults
         off.storeMode = false
-        #expect(off.effective(channel: .appStore).storeMode, "the pre-submission gate")
-        for channel in [DistributionChannel.testFlight, .development, .unknown] {
-            #expect(!off.effective(channel: channel).storeMode, "\(channel)")
-        }
         var on = off
         on.storeMode = true
-        #expect(on.effective(channel: .testFlight).storeMode, "switchable remotely without an update")
+        for channel in [DistributionChannel.appStore, .testFlight, .development, .unknown] {
+            #expect(!off.effective(channel: channel).storeMode, "\(channel)")
+            #expect(on.effective(channel: channel).storeMode, "switchable remotely without an update: \(channel)")
+            #expect(StoreModeResolver.isOn(serverSays: false, channel: channel) == false)
+            #expect(StoreModeResolver.isOn(serverSays: true, channel: channel))
+        }
+        // The force is still there for the day it is switched back on, and only for an App Store build.
+        #expect(StoreModeResolver.isOn(serverSays: false, channel: .appStore, forcedOnAppStore: true))
+        #expect(!StoreModeResolver.isOn(serverSays: false, channel: .unknown, forcedOnAppStore: true))
         #expect(!StoreModeResolver.isOn(serverSays: false, channel: .appStore, forcedOnAppStore: false))
     }
 
@@ -204,18 +210,37 @@ struct RemoteConfigTests {
         #expect(await store.refresh(now: now.addingTimeInterval(710)) == false, "not due")
     }
 
-    @Test func theChannelIsKeptAndAnAppStoreBuildStaysInStoreModeOffline() {
+    @Test func theChannelIsKeptAndNeverSwitchesStoreModeOnByItself() {
         let scratch = ScratchDefaults()
         let store = RemoteConfigStore(defaults: scratch.defaults, transport: RemoteReplies([]), publishes: false, now: now)
         #expect(!store.storeMode)
         var heard: [Bool] = []
         store.observe { heard.append($0.storeMode) }
         store.setChannel(.appStore)
-        #expect(store.storeMode && heard == [true])
+        #expect(!store.storeMode && heard.isEmpty, "an App Store build follows the server's switch")
         store.setChannel(.unknown)
         #expect(store.channel == .appStore, "an unknown answer never replaces a known channel")
         let next = RemoteConfigStore(defaults: scratch.defaults, transport: RemoteReplies([]), publishes: false, now: now)
-        #expect(next.channel == .appStore && next.storeMode, "known before any fetch on the next launch")
+        #expect(next.channel == .appStore && !next.storeMode, "a kept channel does not bring store mode back")
+    }
+
+    /// A cached answer from when the server said store mode was on is only what the app starts with: the first
+    /// answer that says off switches it off (and the players are rebuilt through the observer).
+    @Test func aStaleCachedStoreModeGivesWayToTheServersAnswer() async {
+        let scratch = ScratchDefaults()
+        let first = RemoteConfigStore(defaults: scratch.defaults, transport: RemoteReplies([full(storeMode: true)]),
+                                      publishes: false, now: now)
+        #expect(await first.refresh(now: now) && first.storeMode)
+        let next = RemoteConfigStore(defaults: scratch.defaults, transport: RemoteReplies([full(storeMode: false)]),
+                                     channel: .appStore, publishes: false, now: now.addingTimeInterval(60))
+        #expect(next.storeMode, "the cached answer, until the server is asked")
+        var heard: [Bool] = []
+        next.observe { heard.append($0.storeMode) }
+        #expect(await next.refresh(now: now.addingTimeInterval(61), force: true))
+        #expect(!next.storeMode && heard == [false])
+        let later = RemoteConfigStore(defaults: scratch.defaults, transport: RemoteReplies([]), publishes: false,
+                                      now: now.addingTimeInterval(120))
+        #expect(!later.storeMode, "and the cache now holds the newer answer")
     }
 
     @Test func aTestStoreNeverTouchesTheSharedState() async {

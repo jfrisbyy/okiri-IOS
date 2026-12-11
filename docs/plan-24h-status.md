@@ -986,13 +986,23 @@ web view that had no window at the moment it looked, with nothing to stop it tak
   showed it when the feed opens on a saved position: "moved y 10018 with no phase"), so content that moves off its
   resting place unsettles the feed and content that then lies still for 250 ms settles it. The same watch is a
   safeguard should an "idle" report ever go missing; none has been observed.
-- **Measured on the simulator, and the reason a lazy flick "scrolled back up" even without the old snap-back:**
-  SwiftUI's own paging (`viewAligned`, one post at most) takes the post nearest to where the flick would come to
-  rest, so a flick that would rest less than half a page on goes back. An 87 pt flick at 1,200 pt/s would have
-  rested 403 pt on (46% of an 874 pt page) and went back; a 52 pt fast flick, 161 pt, went back; only the long
-  `swipeUp` (702 pt) moved on. The pager now moves one post on from 15% of a page
-  (`Tuning.feedPagerStayShare`), by aiming the scroll view past the midpoint (`feedPagerAdvanceReach`) and letting
-  it align. A scroll the feed itself asks for (opening on a saved position) is left to SwiftUI untouched.
+- **Measured on the simulator: a weak flick "scrolled back up" even without the old snap-back.** SwiftUI's own
+  paging (`viewAligned`, one post at most) takes the post nearest to where the flick would come to rest, so a
+  flick that would rest less than half a page on goes back. An 87 pt flick would have rested 266 to 410 pt on (30
+  to 47% of an 874 pt page) and went back; only the long `swipeUp` (702 pt) moved on. The pager now moves one post
+  on from 22% of a page (`Tuning.feedPagerStayShare`), by aiming the scroll view past the midpoint
+  (`feedPagerAdvanceReach`) and letting it align. A slow 35 pt nudge (25 pt, or 151 pt when let go with some speed
+  left) stays.
+- **A fourth cause of "audio but the picture is another post", found in the simulator's trail: the feed reopening
+  on a saved position.** The scroll to the saved post went through the same paging rule as a finger, which snaps
+  to the nearest post already laid out. A feed left on its second post was asked for offset 96 (the lazy stack's
+  first estimate) and was aligned to 0: the first post on screen, the second post current and playing. It was so
+  before this branch too. Now only a finger's gesture is placed (`FeedPagerBehavior.finger`); a scroll the feed
+  asks for stays exactly as SwiftUI computes it. `testGuestFeedReopensOnThePostItWasLeftOn` checks it.
+- **The video card was rebuilt every time it gained or lost its player** (`videoSpeedScrub` chose between two
+  view trees by whether a player was there), so the player's web view was taken by three successive host views at
+  each settle ("host takes" three times in the trail), and before this branch at every touch-down too. The scrub
+  is now one view tree either way, chosen by the post's kind.
 
 ### Bug 3: little variety of card kinds for a guest
 

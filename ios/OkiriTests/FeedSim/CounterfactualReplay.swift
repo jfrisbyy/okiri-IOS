@@ -124,7 +124,16 @@ struct CounterfactualReplay {
         var ranker = FeedRanker(seed: seed)
         let composition = ranker.compose(candidates: pool, quickChecks: [], speakPrompts: [], context: context,
                                          maxContent: 1, excluding: excluding)
-        let card = try #require(composition.items.first)
+        let drawn = try #require(composition.items.first)
+        // Engine v3: an ordinary slot is a draw among its best candidates, so one composition
+        // shows one sample. What these traces compare is what the engine PREFERS: the card
+        // the slot's draw makes most likely (the drawn card, or a likelier alternative).
+        var card = drawn
+        if let made = composition.decisions[drawn.id],
+           let likelier = made.alternatives.max(by: { $0.propensity < $1.propensity }), likelier.propensity > made.propensity,
+           let preferred = pool.first(where: { $0.id == likelier.itemId }) {
+            card = preferred
+        }
         let value = FeedRanker.baseScore(card, context: context)
         // This is an empty ordinary slot with no plan, no seen candidates and no
         // lexical holdback. Check that the winning card can meet the soft rules.
@@ -136,7 +145,7 @@ struct CounterfactualReplay {
         #expect(FeedComposer.domainOK(facts, state: state, context: rules))
         #expect(FeedComposer.newsOK(facts, state: state) && FeedComposer.sensitiveOK(facts, state: state))
         #expect(FeedComposer.topicRunOK(facts, state: state))
-        let isExploration = composition.marks[card.id]?.exploration == true
+        let isExploration = composition.marks[drawn.id]?.exploration == true
         #expect(!isExploration)
         return Decision(eligible: candidates.map(\.id).sorted(), chosen: card.id,
                         reason: usedPrior ? "explicitBroadTieBreak" : String(describing: value.reason),

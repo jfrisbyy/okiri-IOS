@@ -154,6 +154,42 @@ struct FeedDecisionLogTests {
         #expect(FeedDecisionLog.creatorToken("le monde")?.contains("monde") == false)
     }
 
+    @Test("A sampled decision lists the draw's alternatives; their probabilities and the chosen card's stay within 1")
+    func recordListsAlternatives() throws {
+        let item = candidate("chosen", value: 1).item
+        let context = FeedRankContext(level: .A2, taste: FeedTaste(), now: t0, watchingUnlocked: true, language: .french)
+        let value = try #require(FeedRanker.baseScore(item, context: context).value)
+        var decision = FeedSlotDecision(value: value)
+        decision.propensity = 0.7
+        decision.candidates = 9
+        decision.alternatives = [
+            .init(itemId: "yt:alt-1", value: 1.31, propensity: 0.2), .init(itemId: "yt:alt-2", value: 1.2, propensity: 0.06),
+            .init(itemId: item.id, value: 9, propensity: 0.5),        // never the chosen card itself
+            .init(itemId: "yt:alt-3", value: 1.1, propensity: 0.9),   // would take the sum above 1: left out
+            .init(itemId: "yt:alt-4", value: 1.0, propensity: 0.04),
+        ]
+        let sampled = try #require((0..<200).map { String(format: "00000000-0000-4000-8000-%012d", $0) }
+            .first { FeedDecisionLog.sendsAlternatives(decisionId: $0) })
+        let unsampled = try #require((0..<200).map { String(format: "00000000-0000-4000-8000-%012d", $0) }
+            .first { !FeedDecisionLog.sendsAlternatives(decisionId: $0) })
+        func record(_ id: String) -> TelemetryRecord {
+            FeedDecisionLog.record(decisionId: id, item: item, position: 4, sessionCardIndex: 4, requestId: nil,
+                                   decision: decision, topics: [(node: 12, weight: 0.7), (node: 7, weight: 0.3)], lex: nil,
+                                   policy: .init(build: "1.0 (1)", rankerConfigVersion: 0),
+                                   learner: .init(band: .A2, tolerance: 0, flowSuccess: nil, tasteImpressions: 0), now: t0)
+        }
+        let listed = record(sampled).properties
+        #expect(listed["alternativesSampled"] == .bool(true))
+        #expect(listed["altItemIds"] == .strings(["yt:alt-1", "yt:alt-2", "yt:alt-4"]))
+        #expect(listed["altPropensities"] == .doubles([0.2, 0.06, 0.04]))
+        #expect(listed["altValues"] == .doubles([1.31, 1.2, 1.0]))
+        #expect(listed["propensity"] == .double(0.7) && listed["candidates"] == .int(9))
+        #expect(listed["topicNodes"] == .ints([12, 7]) && listed["topicWeights"] == .doubles([0.7, 0.3]))
+        let plain = record(unsampled).properties
+        #expect(plain["alternativesSampled"] == nil && plain["altItemIds"] == nil && plain["altPropensities"] == nil)
+        #expect(plain["pred"] != nil && plain["terms"] != nil && plain["item"] != nil)
+    }
+
     // MARK: A scripted session against the contract
 
     private func sources() -> FeedSources {
@@ -247,7 +283,7 @@ struct FeedDecisionLogTests {
         var byId: [String: TelemetryEvent] = [:]
         for decision in decisions { byId[string(decision.properties["decisionId"]) ?? ""] = decision }
         #expect(byId.count == decisions.count, "a decision id names one decision")
-        var drawn = 0, withAlternatives = 0, contentDecisions = 0
+        var drawn = 0, withAlternatives = 0, contentDecisions = 0, sampledDraws = 0
         for (index, view) in views.enumerated() {
             guard slotted.contains(view) else { continue }
             let id = try #require(string(view.properties["decisionId"]))
@@ -279,6 +315,8 @@ struct FeedDecisionLogTests {
                     #expect(pred.values.allSatisfy { $0 >= 0 && $0 <= 1 })
                 }
                 if p < 1 { drawn += 1 }
+                // A drawn ordinary slot on a sampled decision lists what the draw could have taken.
+                if p < 1, slot == "content" || slot == "follow", FeedDecisionLog.sendsAlternatives(decisionId: id) { sampledDraws += 1 }
             } else {
                 #expect(slot == "learning" && p == 1)
             }
@@ -301,8 +339,8 @@ struct FeedDecisionLogTests {
         }
         #expect(contentDecisions >= 20)
         #expect(drawn > 0, "ordinary slots were drawn, with a probability under 1")
-        #expect(withAlternatives > 0, "some decisions list what was not chosen")
-        #expect(Double(withAlternatives) <= 0.6 * Double(decisions.count), "and only a sample of them")
+        #expect(withAlternatives == sampledDraws, "a sampled draw lists what was not chosen")
+        #expect(Double(withAlternatives) <= 0.6 * Double(decisions.count), "and only a sample of decisions do")
 
         // Outcomes join the decision: every exit and action carries its card's decision id.
         let outcomes = events.filter { ["feed_card_exit", "feed_card_action"].contains($0.name) }

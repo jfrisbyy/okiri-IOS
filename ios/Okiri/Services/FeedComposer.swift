@@ -412,8 +412,7 @@ nonisolated enum FeedComposer {
                 probabilities = drawProbabilities(values: drawn.map { candidates[$0].score.total })
                 first = drawn[drawIndex(probabilities, roll: roll)]
             }
-            let baseline = candidates[first]
-            func equivalent(_ candidate: FeedComposerCandidate) -> Bool {
+            func equivalent(_ candidate: FeedComposerCandidate, to baseline: FeedComposerCandidate) -> Bool {
                 candidate.item.kind == baseline.item.kind && candidate.zone == baseline.zone
                     && candidate.facts.coverageClass == baseline.facts.coverageClass
                     && candidate.facts.followed == baseline.facts.followed
@@ -422,11 +421,12 @@ nonisolated enum FeedComposer {
                         == (baseline.score.value?.total ?? baseline.score.total)
                     && eligible(candidate)
             }
-            let afterFirst = candidates.indices.dropFirst(first + 1)
             if explorePass {
+                let baseline = candidates[first]
                 // The ranker has already shuffled equal scores with independent seeded jitter.
                 let tied = scripted ? 1 : 1 + candidates.indices.count {
-                    $0 != first && candidates[$0].facts.exploreSeen == baseline.facts.exploreSeen && equivalent(candidates[$0])
+                    $0 != first && candidates[$0].facts.exploreSeen == baseline.facts.exploreSeen
+                        && equivalent(candidates[$0], to: baseline)
                 }
                 var domains: [String] = []
                 for index in open where !domains.contains(candidates[index].facts.domainKey) {
@@ -435,32 +435,38 @@ nonisolated enum FeedComposer {
                 return FeedComposerChoice(index: first, slotPropensity: 1 / Double(tied), propensity: 1 / Double(tied),
                                           eligible: open.count, exploreDomains: domains)
             }
-            // What the draw could have taken instead, and how many candidates kept the rules.
-            var choice = FeedComposerChoice(index: first)
-            if let at = drawn.firstIndex(of: first) {
-                choice.propensity = probabilities[at]
-                choice.alternatives = zip(drawn, probabilities).filter { $0.0 != first }
-                    .map { FeedComposerAlternative(index: $0.0, propensity: $0.1) }
-                var kept = 0
-                for candidate in candidates where eligible(candidate) { kept += 1 }
-                choice.eligible = kept
+            /// A declared interest breaks a tie between equal cards: the card a pick settles on.
+            func settled(_ index: Int) -> Int {
+                let baseline = candidates[index]
+                guard !declaredInterests.isEmpty, !baseline.facts.sensitive,
+                      baseline.facts.coverageClass != .ineligible,
+                      !declaredInterests.contains(baseline.item.topic),
+                      baseline.score.value != nil else { return index }
+                return candidates.indices.first { other in
+                    other != index && declaredInterests.contains(candidates[other].item.topic)
+                        && equivalent(candidates[other], to: baseline)
+                } ?? index
             }
-            guard !declaredInterests.isEmpty, !baseline.facts.sensitive,
-                  baseline.facts.coverageClass != .ineligible,
-                  !declaredInterests.contains(baseline.item.topic),
-                  baseline.score.value != nil else { return choice }
-            let preferred = afterFirst.first { index in
-                let candidate = candidates[index]
-                return declaredInterests.contains(candidate.item.topic) && equivalent(candidate)
+            let chosen = settled(first)
+            var choice = FeedComposerChoice(index: chosen)
+            guard !drawn.isEmpty else { return choice }
+            // The draw's probabilities, each on the card its pick settles on: the chosen card's
+            // probability, what else the draw could have taken, and how many candidates kept the rules.
+            var mass: [Int: Double] = [:]
+            var order: [Int] = []
+            for (index, probability) in zip(drawn, probabilities) {
+                let final = settled(index)
+                if mass[final] == nil { order.append(final) }
+                mass[final, default: 0] += probability
             }
-            guard let preferred else { return choice }
-            // A declared interest breaks a tie between equal cards: the same value, so the
-            // same probability under the draw. The card it replaces is no alternative to itself.
-            var swapped = FeedComposerChoice(index: preferred)
-            swapped.propensity = choice.propensity
-            swapped.eligible = choice.eligible
-            swapped.alternatives = choice.alternatives.filter { $0.index != preferred }
-            return swapped
+            choice.propensity = mass[chosen] ?? 1
+            choice.alternatives = order.filter { $0 != chosen }
+                .map { FeedComposerAlternative(index: $0, propensity: mass[$0] ?? 0) }
+                .sorted { $0.propensity != $1.propensity ? $0.propensity > $1.propensity : $0.index < $1.index }
+            var kept = 0
+            for candidate in candidates where eligible(candidate) { kept += 1 }
+            choice.eligible = kept
+            return choice
         }
         for explorePass in passes {
             if zoneFirm {

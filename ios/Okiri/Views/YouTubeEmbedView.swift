@@ -79,6 +79,8 @@ final class YouTubePlayerController {
     /// mounted. Only that view moves the web view; the pool parks a player only while nothing hosts it, so a
     /// card can never be left showing its poster while its player plays somewhere out of sight.
     @ObservationIgnored fileprivate(set) weak var host: YouTubePlayerHostView?
+    /// One of the feed pool's players (they only ever play while a card shows them).
+    @ObservationIgnored fileprivate var isPooled = false
     /// The web view sits in the view that hosts it: the picture is where the card is. Observed (the feed's video
     /// cards carry it in their accessibility identifier, which the UI tests read).
     fileprivate(set) var isShown = false
@@ -342,6 +344,8 @@ final class YouTubePlayerController {
                 if state == 1 {
                     isPlaying = true
                     hasFrame = true
+                    // Sound always goes with a picture: a feed player no card is showing does not play.
+                    if isPooled, host == nil { command("okiriPause()") }
                 } else if state == 2 || state == 0 {
                     isPlaying = false
                 }
@@ -388,6 +392,8 @@ final class YouTubePlayerController {
 
     /// The IFrame API host page. Commands: okiriLoad(gen, id, start, 'play'|'prime'|'cue', end),
     /// okiriPrime(gen), okiriPlay(), okiriPause(), okiriSeek(t), okiriRate(r), okiriStop().
+    /// A pause asked while the video is still loading is kept (`held`): YouTube ignores `pauseVideo`
+    /// before playback begins, and the video would otherwise start, with sound, after its card had gone.
     /// Messages: api, state, time, primed, error — each tagged with the load's `gen`.
     private static func hostHTML(_ vars: YouTubePlayerVars) -> String { """
     <!DOCTYPE html><html><head><meta charset="utf-8">
@@ -396,7 +402,7 @@ final class YouTubePlayerController {
     #player{position:absolute;top:0;left:0;width:100%;height:100%}</style>
     </head><body><div id="player"></div>
     <script>
-    var P=null,apiReady=false,gen=0,vid=null,priming=false,primeStart=0,pending=null,poll=null;
+    var P=null,apiReady=false,gen=0,vid=null,priming=false,primeStart=0,pending=null,poll=null,held=false;
     function send(o){o.gen=gen;try{window.webkit.messageHandlers.bridge.postMessage(o);}catch(e){}}
     function num(f){try{var v=f();return (typeof v==='number'&&isFinite(v))?v:0;}catch(e){return 0;}}
     function tick(){if(!P||!apiReady||!vid||priming)return;var s=-1;try{s=P.getPlayerState();}catch(e){}
@@ -411,11 +417,12 @@ final class YouTubePlayerController {
               if(s===1){priming=false;try{P.pauseVideo();P.seekTo(primeStart,true);}catch(x){}
                 send({type:'primed',current:primeStart,duration:num(function(){return P.getDuration();})});}
               return;}
+            if(held&&s===1){try{P.pauseVideo();}catch(x){}}
             send({type:'state',state:s,current:num(function(){return P.getCurrentTime();}),duration:num(function(){return P.getDuration();})});},
           onError:function(e){priming=false;send({type:'error',code:e.data});}
         }});
     }
-    function okiriLoad(g,id,start,how,end){gen=g;vid=id;priming=false;
+    function okiriLoad(g,id,start,how,end){gen=g;vid=id;priming=false;held=false;
       if(!apiReady){pending=[g,id,start,how,end];return;}
       var a={videoId:id};if(start>0)a.startSeconds=start;if(end>start)a.endSeconds=end;
       try{
@@ -424,12 +431,12 @@ final class YouTubePlayerController {
         else{P.unMute();P.loadVideoById(a);}
       }catch(x){send({type:'error',code:-1});}}
     function okiriPrime(g){if(g!==gen||!apiReady||!P||priming)return;var s=-1;try{s=P.getPlayerState();}catch(x){}
-      if(s===5||s===-1){priming=true;primeStart=num(function(){return P.getCurrentTime();});try{P.mute();P.playVideo();}catch(x){}}}
-    function okiriPlay(){if(!P)return;priming=false;try{P.unMute();P.playVideo();}catch(x){}}
-    function okiriPause(){if(!P)return;priming=false;try{P.pauseVideo();}catch(x){}}
+      if(s===5||s===-1){priming=true;held=false;primeStart=num(function(){return P.getCurrentTime();});try{P.mute();P.playVideo();}catch(x){}}}
+    function okiriPlay(){if(!P)return;priming=false;held=false;try{P.unMute();P.playVideo();}catch(x){}}
+    function okiriPause(){if(!P)return;priming=false;held=true;try{P.pauseVideo();}catch(x){}}
     function okiriSeek(t){try{P.seekTo(t,true);}catch(x){}}
     function okiriRate(r){try{P.setPlaybackRate(r);}catch(x){}}
-    function okiriStop(){priming=false;vid=null;try{P.stopVideo();}catch(x){}}
+    function okiriStop(){priming=false;held=false;vid=null;try{P.stopVideo();}catch(x){}}
     </script>
     <script src="https://www.youtube.com/iframe_api"></script>
     </body></html>
@@ -584,6 +591,7 @@ final class YouTubePlayerPool {
     }
 
     private func observeFailures(of player: YouTubePlayerController) {
+        player.isPooled = true
         player.onFailure = { [weak self, weak player] failure in
             guard let self, let player, let index = self.players.firstIndex(where: { $0 === player }),
                   self.slots.indices.contains(index), let cardId = self.slots[index] else { return }

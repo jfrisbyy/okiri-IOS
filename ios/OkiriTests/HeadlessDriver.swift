@@ -409,10 +409,29 @@ struct SimulatedRun {
                 if store.readiness(for: .reading) == .unlocked { readingEverOpened = true }
                 let selector = driver.pipeline.selector
                 let output = driver.select(.smart)
-                // Invariant: nothing prerequisite-blocked may be selected.
-                for item in output.items {
+                // Invariant: nothing prerequisite-blocked may be selected as lesson material.
+                // The level check (owner decision D1, 10 December 2026) is the one exception:
+                // it asks cold about skills the learner has not reached, and opens none of them.
+                for item in output.lessonItems {
                     if let cid = item.conceptId, let concept = store.concept(cid), selector.isPrerequisiteBlocked(concept) {
                         violations.append("day \(day): \(item.gapId) belongs to blocked concept \(cid)")
+                    }
+                }
+                // Invariants of the level check itself: a probe, at the level read or one band
+                // above it, on a skill the lesson does not carry, within the lesson's count.
+                let checks = output.levelCheckItems
+                if checks.count > Tuning.levelCheckPerLesson {
+                    violations.append("day \(day): \(checks.count) level-check items in one lesson")
+                }
+                let ownConcepts = Set(output.lessonItems.compactMap { $0.conceptId })
+                for item in checks {
+                    guard let cid = item.conceptId, let concept = store.concept(cid) else {
+                        violations.append("day \(day): level check \(item.gapId) names no skill")
+                        continue
+                    }
+                    let distance = concept.cefrLevel.order - store.learnerLevel.order
+                    if item.role != .probe || distance < 0 || distance > 1 || ownConcepts.contains(cid) {
+                        violations.append("day \(day): level check \(item.gapId) is not a cold item at the level read or one above")
                     }
                 }
                 if let target = output.targetConceptId {

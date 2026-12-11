@@ -232,6 +232,8 @@ nonisolated struct FeedComposition: Sendable {
     let cadence: FeedCadence
     /// FE-11: each placed content card's mark for the composer's window rules (by id).
     var marks: [String: FeedComposerMark] = [:]
+    /// Engine v3: what the composer knew when it placed each content card (by id).
+    var decisions: [String: FeedSlotDecision] = [:]
 }
 
 // MARK: - Ranker
@@ -363,6 +365,7 @@ nonisolated struct FeedRanker {
         var state = cadence
         var out: [FeedItem] = []
         var marks: [String: FeedComposerMark] = [:]
+        var decisions: [String: FeedSlotDecision] = [:]
         var contentCount = 0
         let limit = max(0, maxContent)
 
@@ -431,6 +434,9 @@ nonisolated struct FeedRanker {
             item.why = reason.line(language: context.language, kind: item.kind)
             FeedComposer.book(ranked, exploration: exploration, slotPropensity: slotPropensity, into: &state)
             marks[item.id] = state.recentMarks.last
+            if let value = ranked.score.value {
+                decisions[item.id] = FeedSlotDecision(value: value, calibration: taste.calibration.logit(for: item.kind))
+            }
             out.append(item)
             contentCount += 1
             state.recentCreators.append(item.source.creatorKey)
@@ -605,7 +611,7 @@ nonisolated struct FeedRanker {
                                                  lastResort: emptyFeed()) {
             append(seen.remove(at: choice.index))
         }
-        return FeedComposition(items: out, cadence: state, marks: marks)
+        return FeedComposition(items: out, cadence: state, marks: marks, decisions: decisions)
     }
 
     /// Inserts not hidden, not already in the feed, unseen first (in the given

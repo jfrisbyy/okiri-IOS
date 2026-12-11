@@ -301,6 +301,8 @@ final class FeedModel {
     @ObservationIgnored private var composeInputs: FeedComposeInputs? = nil
     /// FE-11: each composed content card's mark for the composer's window rules.
     @ObservationIgnored private var composerMarks: [String: FeedComposerMark] = [:]
+    /// Engine v3: what the composer knew when it placed each content card (`FeedSlotDecision`).
+    @ObservationIgnored private(set) var slotDecisions: [String: FeedSlotDecision] = [:]
     /// FE-11: wall time of each per-swipe recompose this session, ms (measurement only).
     @ObservationIgnored private(set) var recomposeMillis: [Double] = []
     /// FE-11: an answer since the inputs were read (they are read again before the next recompose).
@@ -509,6 +511,7 @@ final class FeedModel {
         tapsOnCard = [:]
         flowWindows = []
         composerMarks = [:]   // FE-11
+        slotDecisions = [:]
         scenes.reset()
         currentIndex = 0
         isExhausted = false
@@ -853,6 +856,8 @@ final class FeedModel {
         cadence = composition.cadence
         composerMarks.merge(returned?.marks ?? [:]) { _, new in new }
         composerMarks.merge(composition.marks) { _, new in new }
+        slotDecisions.merge(returned?.decisions ?? [:]) { _, new in new }
+        slotDecisions.merge(composition.decisions) { _, new in new }
         let used = Set(composed.map { $0.id })
         pool.removeAll { used.contains($0.id) }
         microPool.removeAll { used.contains($0.id) }
@@ -1660,6 +1665,7 @@ final class FeedModel {
             record(read, for: current, now: now)   // FE-9: a news card's dwell
         }
         if current.kind.isContent { tasteCardLeft(current, signal: signal, watchedSeconds: watchedSeconds, now: now) }
+        calibrateCompletion(current, dwell: dwell, watchedSeconds: watchedSeconds)   // engine v3: P(complete) against what happened
         recordExit(current, dwell: dwell, watchedSeconds: watchedSeconds, now: now)
         if pendingReturn?.itemID == item.id, returnImpression.left(item.id, now: now) {
             offerQualifiedReturn(for: item, presentedAt: appeared)
@@ -2023,6 +2029,19 @@ final class FeedModel {
         let tooHard = (signal == .skippedFast && fit.isBelowWindow) || taps >= Tuning.feedFlowHardWordTaps
             || saidTooHard.contains(item.id)
         tasteSession.contentCardLeft(FeedSessionOutcome(fastSkip: signal == .skippedFast, tooHard: tooHard), now: now)
+    }
+
+    /// Engine v3 (`FeedCalibration`): the P(complete) the scorer gave this card when the
+    /// composer chose it, checked against whether the learner finished it. Learned on the
+    /// device, in the learner's own taste record; "Reset what it learned" clears it.
+    private func calibrateCompletion(_ item: FeedItem, dwell: Double, watchedSeconds: Double?) {
+        guard readsActiveLearningTarget, let predicted = slotDecisions[item.id]?.value.predictions.complete,
+              let completed = FeedCalibration.completed(item, dwellSeconds: dwell, watchedSeconds: watchedSeconds) else { return }
+        var taste = store.feedTaste
+        taste.learnCompletion(kind: item.kind, predicted: predicted, completed: completed)
+        guard taste != store.feedTaste else { return }
+        store.feedTaste = taste
+        persist()
     }
 
     // MARK: - Quick checks

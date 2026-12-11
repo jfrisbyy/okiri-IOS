@@ -3169,8 +3169,23 @@ nonisolated extension Tuning {
     static let levelCheckFirstSession: Int = 1
     /// Days a skill waits after a level fact on it before the check asks it again.
     static let levelCheckSkillRestDays: Double = 14
+    /// Days a level-check item's own record is kept after it was last touched.
+    static let levelCheckRecordDays: Double = 2
     /// A skill is cold when it was not a lesson target in this many sessions…
     static let levelCheckTaughtRestSessions: Int = 2
     /// …and none of its own items was answered in this many days.
     static let levelCheckPractisedRestDays: Double = 2
+
+    // MARK: Per-learner calibration of P(complete) (Services/FeedCalibration.swift)
+    /// The calibration term is learned and read. Off: the term is 0 and nothing is learned.
+    static let feedCalibrationEnabled: Bool = true
+    /// The term, and each of its numbers, stays inside ± this on the logit of P(complete).
+    static let feedCalibrationMaxLogit: Double = 2.5
+    /// The step on the prediction error: `step / (1 + decay · cards) + floor`.
+    static let feedCalibrationStep: Double = 0.6
+    static let feedCalibrationStepDecay: Double = 0.08
+    static let feedCalibrationStepFloor: Double = 0.02
+    /// The share of each step that goes to the learner's bias (the rest to the kind's offset).
+    static let feedCalibrationBiasShare: Double = 0.6
+
 }

@@ -449,6 +449,8 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
     private(set) var dwellBaseline: [FeedKind: Double] = [:]
     /// Stable IDs travel with the same target's accumulated evidence.
     private var qualifiedEventIDs: Set<String> = []
+    /// Engine v3: this learner's calibration of P(complete) (`FeedCalibration`).
+    private(set) var calibration = FeedCalibration()
 
     init() {}
 
@@ -829,6 +831,13 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         toleranceAt = nil
         notInterestedMarks = []
         dwellBaseline = [:]
+        calibration = FeedCalibration()
+    }
+
+    /// Engine v3: one content card left, checked against the P(complete) the scorer gave
+    /// it when it was chosen (`FeedCalibration.observe`).
+    mutating func learnCompletion(kind: FeedKind, predicted: Double, completed: Bool) {
+        calibration.observe(kind: kind, predicted: predicted, completed: completed)
     }
 
     /// FE-9: the account mirror's merge (`user_feed_profile`, §2.12): per node,
@@ -861,6 +870,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         out.notInterestedMarks = Array(marks.sorted { $0.at < $1.at }.suffix(Tuning.tasteNotInterestedMarkCap))
         out.notInterestedCreators = notInterestedCreators.union(other.notInterestedCreators)
         out.notInterestedTopics = notInterestedTopics.union(other.notInterestedTopics)
+        if other.calibration.cards > calibration.cards { out.calibration = other.calibration }   // the side that has seen more
         return out
     }
 
@@ -968,6 +978,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         case nodeEvidence, kindTotals, creatorAffinity, formatAffinity, artistAffinity, musicEngagement, engagementTotals
         case domainBandit, difficultyTolerance, toleranceAt, notInterestedMarks, dwellBaseline, nodeKinds
         case unplayableVideoIds, qualifiedEventIDs, hasExplicitFeedPreference
+        case calibration
     }
 
     init(from decoder: Decoder) throws {
@@ -1038,6 +1049,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         if let at = (try? c.decodeIfPresent(Double.self, forKey: .toleranceAt)) ?? nil, at.isFinite {
             toleranceAt = Date(timeIntervalSinceReferenceDate: at)
         }
+        calibration = ((try? c.decodeIfPresent(FeedCalibration.self, forKey: .calibration)) ?? nil) ?? FeedCalibration()
         let rawDwell = (try? c.decodeIfPresent([String: Double].self, forKey: .dwellBaseline)) ?? [:]
         for (k, v) in rawDwell {
             guard let kind = FeedKind(rawValue: k), kind.isContent, v.isFinite else { continue }
@@ -1099,6 +1111,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         }
         if difficultyTolerance != 0 { try c.encode(difficultyTolerance, forKey: .difficultyTolerance) }
         try c.encodeIfPresent(toleranceAt?.timeIntervalSinceReferenceDate, forKey: .toleranceAt)
+        if !calibration.isEmpty { try c.encode(calibration, forKey: .calibration) }
         if !dwellBaseline.isEmpty {
             var out: [String: Double] = [:]
             for (kind, v) in dwellBaseline { out[kind.rawValue] = v }

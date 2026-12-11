@@ -232,3 +232,5 @@ Services/ScriptTeachingEngine.swift
 Services/ScriptTeachingProgress.swift
 Services/ScriptTeachingPresentation.swift  # Feed/Learn session; its AVFoundation cue player (ScriptTeachingAudioPlayer.swift) stays out
 Services/FeedLooks.swift            # native kit: which look a post wears (pure, stable per post)
+Services/FeedCalibration.swift      # engine v3: per-learner calibration of P(complete)
+Services/FeedDecisionLog.swift      # engine v3: what the composer knew when it chose a card; the decision record

@@ -302,6 +302,24 @@ struct LevelCheckTests {
         #expect(Self.levelChecks(in: driver.select(.smart)).count == Tuning.levelCheckSettledPerVisit)
     }
 
+    @Test("A level-check record is dropped once it is old; the fact stays in the belief")
+    func oldRecordsAreDropped() throws {
+        let (store, driver) = Self.beginnerStore()
+        _ = driver.runSmartLesson { _ in true }
+        driver.advance(days: 0.1)
+        _ = driver.runLesson(.smart(now: driver.now), answering: { gap in !LevelCheck.isCheckGapId(gap.id) })
+        let first = store.gaps.filter { LevelCheck.isCheckGapId($0.id) }.map { $0.id }
+        #expect(first.count == Tuning.levelCheckPerLesson)
+        let facts = store.levelBelief()?.facts.count ?? 0
+        // The next check answered some days later clears the old records.
+        driver.advance(days: Tuning.levelCheckSettledEveryDays + Tuning.levelCheckRecordDays)
+        _ = driver.runLesson(.smart(now: driver.now), answering: { gap in !LevelCheck.isCheckGapId(gap.id) })
+        let now = store.gaps.filter { LevelCheck.isCheckGapId($0.id) }.map { $0.id }
+        #expect(!now.isEmpty)
+        #expect(Set(now).isDisjoint(with: first))
+        #expect((store.levelBelief()?.facts.count ?? 0) > facts, "the belief keeps every fact")
+    }
+
     @Test("A level check is asked as a quick check: one multiple-choice probe, no heart, no retry")
     func askedAsAQuickCheck() throws {
         let (_, driver) = Self.beginnerStore()

@@ -354,8 +354,11 @@ nonisolated struct FeedScorer: Sendable {
         let tasteLogit = c.betaAffinity * t.combined + c.betaCreator * t.creator + c.betaFormat * t.format
             + c.betaMusic * t.music
         let near = t.nearBlocked ? 1.0 : 0.0
+        // Engine v3: this learner's own correction to P(complete), learned from the cards
+        // they left (`FeedCalibration`; 0 until then, and bounded).
+        let calibration = legacyTaste.calibration.logit(for: item.kind)
         return FeedPredictions(
-            complete: Self.sigmoid(Self.logit(p.complete) + tasteLogit + c.betaFit * fitTerm + sourceBias),
+            complete: Self.sigmoid(Self.logit(p.complete) + tasteLogit + c.betaFit * fitTerm + sourceBias + calibration),
             like: Self.sigmoid(Self.logit(p.like) + c.betaAffinity * t.combined + c.betaCreator * t.creator),
             save: Self.sigmoid(Self.logit(p.save) + c.betaAffinity * t.combined + c.betaCreator * t.creator),
             share: Self.sigmoid(Self.logit(p.share) + c.betaAffinity * t.combined + c.betaCreator * t.creator),

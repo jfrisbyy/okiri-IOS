@@ -1781,6 +1781,10 @@ final class AppStore {
                                         now: now, defaults: persistence)
             noteColdLevelEvidence(gap, correct: correct, format: format ?? .probe, now: now)
         }
+        // A level-check record has done its work once the belief holds its fact: older
+        // ones (answered, or made for a lesson that was never finished) are dropped.
+        let stale = now.addingTimeInterval(-Tuning.levelCheckRecordDays * 86_400)
+        gaps.removeAll { LevelCheck.isCheckGapId($0.id) && ($0.lastReviewedAt ?? $0.createdAt) < stale }
         save()
     }
 

@@ -581,3 +581,43 @@ under the rules above. It lands two handovers that arrived after last call, in t
     appended inside the Kids block, so every bundle's text differs and no other function's behaviour does);
     `_shared/kids_suitability.ts` (used by the tools only); `backend/tools/kids/judge_kids_pack.ts` and
     `publish_kids_pack.ts` (offline tools; not to be run against production before K1).
+- 11 Dec 00:50 · **`main` → `91beaef`** (fast-forward from `651ae90`) at 00:14: Okiri Kids v1 part 3, as in the
+  entry above. Nobody else had moved `main`.
+  - macOS build gate on `main` itself:
+    [run 48678695102](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48678695102) green on `91beaef` (all
+    three builds). Backend CI [run 48678695002](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48678695002) green.
+  - **Kids simulator tests on `main`** (`kids-build.yml`, started by hand on `main`;
+    [run 48678705808](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48678705808)): green. OkiriKids builds,
+    155 tests in 17 suites passed on a simulator, the Okiri scheme builds. This closes the "not run by F1b" line
+    in the Kids entry.
+  - **Simulator tests on `main` at `91beaef`**
+    ([run 48678695021](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48678695021)): speech group green
+    (18 of 18). home-and-playback 59 of 60:
+    `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` failed (no gloss header). It is
+    the other intermittent test session 1 recorded (now 6 failures in 12 runs); the Kids landing touches no file
+    of the Okiri app. The clip-player test, which failed on `651ae90`, passed here. One different intermittent
+    test failed in each of the two runs, as on 9 December; neither run shows a new failure.
+  - The TLS and time-out lines seen in the `651ae90` run did not come back (none in either job of this run).
+- 11 Dec 00:50 · **Final state. Session F1b stops here; both handovers are landed and checked.**
+  - **`main` = `claude/p24-integrate`.** Its code is the tree of `064b4ef`; the commits after it are this board
+    and `docs/session-state.md`.
+  - **Landed, in order:** HQ v1.1 (`claude/p24-hq` @ `f99b4f1`), then Okiri Kids v1 part 3 (`claude/p24-kids` @
+    `6880322`). Three integrator fixes rode with HQ: `b4a77c4` (register `hq-alerts`), `5bc2ff7` (HQ v1 pg-check),
+    `f422413` (the test actor's conformance). None with Kids.
+  - **Checks that stand for this `main`:** macOS build gate green on `91beaef` (run 48678695102). Linux harness
+    2031 tests in 174 suites passed, 3 known issues. Kids harness 155/155 on Linux and on a simulator.
+    `deno task test` 985/0, Node shim 984/0, `deno task check` clean, 35 pg-checks, the five lints (Kids safety
+    lint included), fixtures, registries, web 14/14, HQ smoke 17/17. Simulator: speech green; home-and-playback
+    one intermittent failure per run (above). **Nothing has run on a phone.**
+  - **Nothing was deployed.** For the deploy steward, the HQ list is in the 23:35 entry: `remote-config` may go
+    now; `hq-alerts` and 0081 wait for the owner-held 0080. **Kids stays undeployed (rule 6):** 0044, 0045 and
+    the `kids` function wait for the owner's decision K1 on where children's data lives. `events` (engine phase
+    B batches 2 and 3) is still on `main` and not deployed, as session 1 left it.
+  - **For the owner:**
+    1. K1, before any Kids deploy. Until then parent sign-in, pairing, sync and weekly packs have no server.
+    2. 0080 (HQ v1) is still held, so HQ v1.1's migration, alerts and new tabs cannot go live either.
+    3. The French Kids pack 2026-12-10.1 awaits an adult's approval in its review file before it can be published.
+    4. The two intermittent simulator tests still have no owner (Reader phrase drag, clip-player Play/Pause).
+  - **Not landed, unchanged from session 1's list:** `typed-search` (bounced), `claude/p24-native-ui` after
+    `1dfa50d`, the `gl` and `af` speech routes. Branches that gained commits since last call and carry no
+    HANDOVER line were not looked at.

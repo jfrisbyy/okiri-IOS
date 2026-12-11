@@ -664,3 +664,9 @@ Migration numbers: 0071 and 0072 were free on `main` and on every `claude/p24-*`
     tagger starts on its own if `OPENROUTER_API_KEY` is set.
   - **Checks.** `deno task test` 969 passed, 0 failed (12 new in `topic_tagger_test.ts`). `deno task check` clean.
     Node shim 968 passed, 0 failed; smoke passed. Registries clean, fixtures in step.
+- HANDOVER claude/p24-engine-v3-backend @ 955dd696: engine v3 item 8 (golden set of 100 pool items with the scoring
+  tool; today's tags wrong on 43 of 100; the topic tagger in `enrich` behind `ENGINE_V3_CONFIG.tagger`), on top of
+  items 2 and 1, checks run: deno test 969/0, `deno task check` clean, Node shim 968/0 and smoke, backend goldens
+  43/43, fixtures and registries in step. The pg-checks listed under items 1 and 2 were not re-run for this
+  handover (no SQL changed). The tagger's accuracy is not measured (no model key in this container). No Swift run.
+  Nothing deployed. **All three items of this session's brief are now handed over.**

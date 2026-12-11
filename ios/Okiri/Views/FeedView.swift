@@ -98,9 +98,25 @@ private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
     let restOffset: Double?
     /// Where the last lifted finger sent the feed: the pager reads it when the content has come to lie still.
     let sentTo: FeedPagerNumber
+    #if DEBUG
+    /// `-okiri-pager-native`: SwiftUI's own paging alone, to compare against in the UI tests.
+    var native = false
+    /// What each lift was given and where it was sent, for the debug trail.
+    var lifts: FeedPagerLifts? = nil
+    #endif
 
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        #if DEBUG
+        let proposed = Double(target.rect.minY)
+        if native {
+            ViewAlignedScrollTargetBehavior(limitBehavior: .alwaysByOne).updateTarget(&target, context: context)
+        } else {
+            place(&target, context: context)
+        }
+        lifts?.add("lift start \(Int(context.originalTarget.rect.minY)) proposed \(Int(proposed)) v \(Int(context.velocity.dy)) -> \(Int(target.rect.minY))")
+        #else
         place(&target, context: context)
+        #endif
         sentTo.set(Double(target.rect.minY))
     }
 
@@ -137,6 +153,28 @@ private nonisolated final class FeedPagerNumber: @unchecked Sendable {
     }
 }
 
+#if DEBUG
+/// What the pager's behaviour saw at each lift, left for the debug trail (the behaviour runs off the main actor's
+/// isolation and cannot write the trail itself).
+private nonisolated final class FeedPagerLifts: @unchecked Sendable {
+    private let lock = NSLock()
+    private var notes: [String] = []
+
+    func add(_ note: String) {
+        lock.lock(); defer { lock.unlock() }
+        notes.append(note)
+        if notes.count > 12 { notes.removeFirst(notes.count - 12) }
+    }
+
+    func drain() -> [String] {
+        lock.lock(); defer { lock.unlock() }
+        let drained = notes
+        notes = []
+        return drained
+    }
+}
+#endif
+
 /// The scroll position's report and whether the feed rests: a report that holds while it rests is adopted.
 private struct FeedPagerHold: Equatable {
     let positionID: String?
@@ -152,6 +190,8 @@ final class FeedDebugTrail {
     static let shared = FeedDebugTrail()
     static let isOn = ProcessInfo.processInfo.arguments.contains("-okiri-feed-debug")
     private(set) var lines: [String] = []
+    /// The last 80 lines, for the UI tests (the readout's accessibility label; the screen shows 16).
+    private(set) var history: [String] = []
     @ObservationIgnored private var count = 0
 
     func note(_ text: String) {
@@ -159,6 +199,8 @@ final class FeedDebugTrail {
         count += 1
         lines.append("\(count) \(text)")
         if lines.count > 16 { lines.removeFirst(lines.count - 16) }
+        history.append("\(count) \(text)")
+        if history.count > 80 { history.removeFirst(history.count - 80) }
     }
 
     static func short(_ id: String?) -> String { id.map { String($0.suffix(7)) } ?? "nil" }
@@ -189,6 +231,7 @@ private struct FeedDebugReadout: View {
                 .frame(width: 1, height: 1)
                 .accessibilityElement()
                 .accessibilityIdentifier("feed-debug-pager")
+                .accessibilityLabel(FeedDebugTrail.shared.history.joined(separator: " / "))
                 .accessibilityValue(pagerValue)
         }
         .allowsHitTesting(false)
@@ -321,6 +364,9 @@ private struct FeedScreen: View {
     /// The content's offset as last reported, and the offset the last lifted finger sent it to.
     @State private var pagerOffset = FeedPagerNumber()
     @State private var pagerSentTo = FeedPagerNumber()
+    #if DEBUG
+    @State private var pagerLifts = FeedPagerLifts()
+    #endif
     /// The scroll view's own report of the post at its top edge (it moves during a drag; the pager reads it
     /// once the feed rests).
     @State private var scrollId: String?
@@ -521,7 +567,12 @@ private struct FeedScreen: View {
             if model.selection.stream == .following { refresh() }
         }
         .onChange(of: home?.scopedReturn, initial: true) { _, _ in seekScopedReturn() }
-        .onChange(of: model.items.map(\.id)) { _, _ in seekScopedReturn() }
+        .onChange(of: model.items.map(\.id)) { _, ids in
+            #if DEBUG
+            FeedDebugTrail.shared.note("items \(ids.count) cur at \(ids.firstIndex { $0 == currentId }.map(String.init) ?? "-")")
+            #endif
+            seekScopedReturn()
+        }
         .onChange(of: model.preparation) { _, _ in
             preloadRetained()
             seekScopedReturn()
@@ -627,7 +678,7 @@ private struct FeedScreen: View {
             }
             .scrollTargetLayout()
         }
-        .scrollTargetBehavior(FeedPagerBehavior(restOffset: pager.restOffset, sentTo: pagerSentTo))
+        .scrollTargetBehavior(pagerBehavior)
         .scrollPosition(id: $scrollId, anchor: .top)
         #if DEBUG
         .onChange(of: scrollId) { _, id in
@@ -651,6 +702,25 @@ private struct FeedScreen: View {
         .ignoresSafeArea()
     }
 
+    private var pagerBehavior: FeedPagerBehavior {
+        var behavior = FeedPagerBehavior(restOffset: pager.restOffset, sentTo: pagerSentTo)
+        #if DEBUG
+        if FeedDebugTrail.isOn {
+            behavior.lifts = pagerLifts
+            behavior.native = ProcessInfo.processInfo.arguments.contains("-okiri-pager-native")
+        }
+        #endif
+        return behavior
+    }
+
+    #if DEBUG
+    /// The lifts the behaviour saw since the last look, into the debug trail.
+    private func notePagerLifts() {
+        guard FeedDebugTrail.isOn else { return }
+        for note in pagerLifts.drain() { FeedDebugTrail.shared.note(note) }
+    }
+    #endif
+
     /// A wide post's page is a little shorter than the screen so the next post shows beneath it; a
     /// phone on its side and the largest text sizes give it the whole page.
     private func pageShare(_ item: FeedItem) -> CGFloat {
@@ -661,7 +731,9 @@ private struct FeedScreen: View {
     /// The pager's one rule (`FeedPagerState`): the current post changes when the scroll view settles on another
     /// post. A drag that ends where it began, and a finger that only rests on the feed, change nothing.
     private func updateScrollPhase(to phase: ScrollPhase, geometry: ScrollGeometry) {
+        pagerOffset.set(Double(geometry.contentOffset.y))
         #if DEBUG
+        notePagerLifts()
         FeedDebugTrail.shared.note("phase \(String(describing: phase)) y \(Int(geometry.contentOffset.y)) scr \(FeedDebugTrail.short(scrollId))")
         #endif
         pager.phaseChanged(to: Self.pagerPhase(phase), offset: Double(geometry.contentOffset.y),
@@ -691,12 +763,16 @@ private struct FeedScreen: View {
     /// the pager reads where it lies (`FeedPagerState.contentQuiet`). A normal settle ends the watch first.
     private func watchForQuietContent() async {
         guard !scrollIsIdle else { return }
-        var last = pagerOffset.get()
+        // The offset is only reported when it changes: before its first change the content lies where it rested.
+        var last = pagerOffset.get() ?? pager.restOffset
         var quiet = 0
         while !Task.isCancelled {
             try? await Task.sleep(for: .milliseconds(Tuning.feedPagerQuietPollMilliseconds))
             guard !Task.isCancelled, !scrollIsIdle else { return }
-            let offset = pagerOffset.get()
+            #if DEBUG
+            notePagerLifts()
+            #endif
+            let offset = pagerOffset.get() ?? pager.restOffset
             if offset != last {
                 last = offset
                 quiet = 0

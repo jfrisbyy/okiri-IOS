@@ -86,6 +86,7 @@ final class NativeHomeUITests: XCTestCase {
         capture(app, "Guest Home after vertical swipe")
         app.swipeDown()
         XCTAssertTrue(today.waitForExistence(timeout: 5))
+        pagerTrail(in: app, attachAs: "Trail after the slow drag and swipes")
     }
 
     /// The owner's report from a phone, as a guest (11 December 2026): "i hear audio but the visual is frozen"
@@ -118,14 +119,14 @@ final class NativeHomeUITests: XCTestCase {
                 RunLoop.current.run(until: Date().addingTimeInterval(0.2))
                 landed = postIdentity(in: app)
             }
-            XCTAssertNotEqual(landed, before, "Quick flick \(flick) should move the feed one post on")
+            XCTAssertNotEqual(landed, before, "Quick flick \(flick) should move the feed one post on. Trail: \(pagerTrail(in: app, attachAs: "Trail at the failed quick flick"))")
             XCTAssertFalse(landed.isEmpty, "No post is current after quick flick \(flick)")
             RunLoop.current.run(until: Date().addingTimeInterval(2))
-            XCTAssertEqual(postIdentity(in: app), landed, "The feed moved by itself after quick flick \(flick)")
+            XCTAssertEqual(postIdentity(in: app), landed, "The feed moved by itself after quick flick \(flick). Trail: \(pagerTrail(in: app))")
             XCTAssertEqual(pagerState(in: app), "settled", "The feed is still held to be moving after quick flick \(flick)")
             let frame = firstPost(in: app).frame
             XCTAssertTrue(frame.minY >= screen.minY && frame.maxY <= screen.maxY,
-                          "The current post is not the post on screen after quick flick \(flick): \(frame)")
+                          "The current post is not the post on screen after quick flick \(flick): \(frame). Trail: \(pagerTrail(in: app))")
             XCTAssertEqual(detached.count, 0, "A video post lost its player's picture after quick flick \(flick)")
             XCTAssertLessThanOrEqual(attached.count, 1, "More than one post shows a player after quick flick \(flick)")
             if attached.count == 1 {
@@ -137,6 +138,7 @@ final class NativeHomeUITests: XCTestCase {
         }
         XCTAssertGreaterThan(videoPosts, 0, "The fixture feed holds video posts: at least one flick should land on one")
         capture(app, "Guest Home after quick flicks")
+        pagerTrail(in: app, attachAs: "Trail after quick flicks")
     }
 
     /// A touch so short and quick that it moves nothing must not leave the feed "not settled": the post on screen
@@ -156,11 +158,13 @@ final class NativeHomeUITests: XCTestCase {
         RunLoop.current.run(until: Date().addingTimeInterval(2))
         let after = postIdentity(in: app)
         XCTAssertFalse(after.isEmpty, "No post is current after a tiny flick")
-        XCTAssertEqual(pagerState(in: app), "settled", "The feed is still held to be moving two seconds after a tiny flick")
+        pagerTrail(in: app, attachAs: "Trail after a tiny flick")
+        XCTAssertEqual(pagerState(in: app), "settled",
+                       "The feed is still held to be moving two seconds after a tiny flick. Trail: \(pagerTrail(in: app))")
         let frame = firstPost(in: app).frame
         let screen = app.windows.firstMatch.frame
         XCTAssertTrue(frame.minY >= screen.minY && frame.maxY <= screen.maxY,
-                      "The current post is not the post on screen after a tiny flick: \(frame)")
+                      "The current post is not the post on screen after a tiny flick: \(frame). Trail: \(pagerTrail(in: app))")
         capture(app, "Guest Home after a tiny flick")
         app.swipeUp()
         let deadline = Date().addingTimeInterval(6)
@@ -169,8 +173,31 @@ final class NativeHomeUITests: XCTestCase {
             RunLoop.current.run(until: Date().addingTimeInterval(0.2))
             landed = postIdentity(in: app)
         }
-        XCTAssertNotEqual(landed, after, "A swipe after a tiny flick should move the feed one post on (was \(before))")
+        XCTAssertNotEqual(landed, after, "A swipe after a tiny flick should move the feed one post on (was \(before)). Trail: \(pagerTrail(in: app))")
         capture(app, "Guest Home after the swipe that followed")
+    }
+
+    /// Evidence, not a gate: the same quick and tiny flicks with SwiftUI's own paging alone (`-okiri-pager-native`),
+    /// so a run shows what the scroll view itself does with them. Asserts nothing about where the feed lands.
+    @MainActor
+    func testEvidenceOfNativePagingUnderQuickFlicks() {
+        let app = launchGuest(extra: ["-okiri-pager-native"])
+        showForYou(in: app)
+        XCTAssertTrue(firstPost(in: app).waitForExistence(timeout: 30))
+        RunLoop.current.run(until: Date().addingTimeInterval(3))
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.64))
+        let near = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.58))
+        let far = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.54))
+        from.press(forDuration: 0.02, thenDragTo: near, withVelocity: .fast, thenHoldForDuration: 0)
+        RunLoop.current.run(until: Date().addingTimeInterval(3))
+        pagerTrail(in: app, attachAs: "Native paging: after a tiny flick")
+        from.press(forDuration: 0.02, thenDragTo: far, withVelocity: XCUIGestureVelocity(1_200), thenHoldForDuration: 0)
+        RunLoop.current.run(until: Date().addingTimeInterval(3))
+        pagerTrail(in: app, attachAs: "Native paging: after a quick flick")
+        app.swipeUp()
+        RunLoop.current.run(until: Date().addingTimeInterval(3))
+        pagerTrail(in: app, attachAs: "Native paging: after a swipe")
+        capture(app, "Native paging after flicks")
     }
 
     /// For you, whatever the picker was left on.
@@ -183,6 +210,22 @@ final class NativeHomeUITests: XCTestCase {
         let apply = app.buttons["home.feedPicker.apply"]
         if !apply.isHittable { app.swipeUp() }
         apply.tap()
+    }
+
+    /// The pager's state trail (`-okiri-feed-debug`): every phase the scroll view reported, each lift and where
+    /// it was sent, each change of post. Kept with the test's result, and quoted when an expectation fails.
+    @MainActor
+    @discardableResult
+    private func pagerTrail(in app: XCUIApplication, attachAs name: String? = nil) -> String {
+        let element = app.descendants(matching: .any).matching(identifier: "feed-debug-pager").firstMatch
+        let trail = element.exists ? element.label : "(no trail)"
+        if let name {
+            let attachment = XCTAttachment(string: trail.replacingOccurrences(of: " / ", with: "\n"))
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        return trail
     }
 
     /// "settled" or "moving": the pager's own reading, exposed by the debug readout (`-okiri-feed-debug`).
@@ -212,9 +255,9 @@ final class NativeHomeUITests: XCTestCase {
 
     /// The bundled feed fixture keeps the walk off the network (NativeKitFixture.swift, DEBUG only).
     @MainActor
-    private func launchGuest() -> XCUIApplication {
+    private func launchGuest(extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-okiri-native-kit-fixture", "-okiri-feed-debug"]
+        app.launchArguments = ["-okiri-native-kit-fixture", "-okiri-feed-debug"] + extra
         app.launch()
         let account = app.buttons["home-account"]
         if !account.exists {

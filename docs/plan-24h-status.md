@@ -621,3 +621,81 @@ under the rules above. It lands two handovers that arrived after last call, in t
   - **Not landed, unchanged from session 1's list:** `typed-search` (bounced), `claude/p24-native-ui` after
     `1dfa50d`, the `gl` and `af` speech routes. Branches that gained commits since last call and carry no
     HANDOVER line were not looked at.
+
+## Session F1c (integrator, after F1b's final state)
+
+Session F1c takes over the integrator's role from F1b: the only writer of `main`, fast-forward only, from
+`claude/p24-integrate`, under the rules above. It lands the engine v3 backend, then each HANDOVER batch of the engine
+v3 device branch (`claude/p24-engine-v3-device`, session E2) as it appears. WIP checkpoints are not landed.
+
+- 11 Dec 01:20 · **Landed on `claude/p24-integrate`, checked; `main` moves with this entry: engine v3 backend**
+  (`claude/p24-engine-v3-backend` @ `ef6d0e5`, session E1): item 2, content-derived item priors (migration
+  **0072**); item 1, the server half of decision logging (migration **0071**, the events catalogue, the `feed` serve
+  log, de-identified training rows); item 8, the golden set of 100 French pool items, its scoring tool and the topic
+  tagger in `enrich`.
+  - Merge `eb7e162`: one conflict, this board (the integrator's copy kept; E1's lines stay on its branch).
+    `config.ts` merged by itself and `ENGINE_V3_CONFIG` is its last block. No file under `ios/Okiri` or `expo/` is
+    touched; under `ios/` only the two fixture files change (`OkiriTests/Fixtures/events_v2.json`, `MANIFEST.json`).
+    0071 and 0072 are on no other of the 77 remote branches, and no number is used twice on the tree. No migration
+    after 0018 redefines `feed_candidates_v2`, the definition 0072 re-creates with one more column.
+  - **Checks on the landed tree:**
+    - macOS build gate [run 48684580932](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48684580932) green on
+      `eb7e162` (Okiri, Okiri with school workspaces, Okiri Kids; it compiles, it runs no tests). Backend CI
+      [run 48684580918](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48684580918) green.
+    - Linux harness (E1 ran no Swift; the iOS copy of `events_v2.json` changed): **2031 tests in 174 suites
+      passed, 3 known issues**, no warning. The same count and the same three known issues as on `91beaef`, all in
+      the EngineEval suites, which ran: mastery, placement and spaced review clean; feed surfacing, level drift and
+      the engine v3 launch goldens with one recorded issue each. The run was on the merge before F1b's last board
+      entry was merged under it; the two trees differ in this file only.
+    - `deno task check` clean, **`deno task test` 1030/0**, Node shim 1029/0, functions smoke OK.
+    - **37 pg-check runners pass on Postgres 17** (35 before; new: `run_feed_log_check.sh`, with and without 0072,
+      and `run_item_prior_check.sh`). The full chain applies 0071 and 0072 and leaves no learner column uncovered.
+    - Lints clean: import, foundation, language, privacy manifest, Kids safety. Feed fixtures in step, registries
+      clean, web tests 14/14, HQ page smoke 17/17.
+    - Not run: the Kids harness (no Kids file changes). The tagger against a real model (E1 had no model key; nor
+      does this container). Nothing ran on a simulator or a phone before the fast-forward; the simulator workflow
+      runs on this push to `main` and its result follows below.
+  - **`run_hq_check.sh` on Postgres 17: passes. E1's "jobs: long strings cut: got 162, want 160" is not real.** It
+    is not the Postgres version either. `hq_safe_stats` cuts to 159 characters plus "…"; a database whose encoding
+    is `SQL_ASCII` counts that as 159 + 3 bytes. Reproduced on the Postgres 17 image: 160 in a UTF8 database, 162
+    in a `SQL_ASCII` one. E1's stand-in cluster was not UTF8; the Docker image the runner names and Supabase are.
+    Nothing changed.
+  - **For the deploy steward. Nothing was deployed by F1c.** What is on `main` and not in production, in the
+    order to apply it:
+    1. **Already waiting from earlier landings (unchanged):** `events` (engine phase B batches 2 and 3; it is in
+       the set below anyway). HQ v1.1: `remote-config` may go now; `hq-alerts` and **0081** wait for the owner-held
+       0080 (F1b's 10 Dec 23:35 entry has the secrets and the cron).
+    2. **Migration `0071_feed_serve_log.sql`.** Additive: an index on `events`, the tables `feed_serve_log`,
+       `item_feature_snapshot`, `feed_training_rows`, `feed_training_keys`, `feed_training_state`, their functions,
+       and two cron jobs (`feed-training-build` 03:23 UTC, `feed-log-purge` 05:13 UTC). Depends on 0002, 0004, 0008
+       and 0009 only. Apply it before deploying `feed` (without the table every v2 response logs one error line and
+       is otherwise unaffected).
+    3. **Migration `0072_item_prior.sql`.** Additive: `videos.like_ratio`, the table `item_prior`, new functions,
+       and `feed_candidates_v2` dropped and created again with one more column (`content_prior`). Order against
+       the functions is free either way; 0071 and 0072 do not depend on each other.
+    4. **Functions whose behaviour changes: `events`, `feed`, `enrich`, `refresh`, `ingest`, `search`.**
+       - `events`: accepts `feed_decision` and `level_belief` and the new optional fields; refuses the decision log
+         from a Kids build. Every addition is optional, so the shipped app's events validate as before.
+       - `feed`: orders with the content prior, sends it on the wire as 12 pseudo-impressions, writes the serve log.
+       - `enrich`: computes due priors (400 a run), fills feature snapshots, and runs the topic tagger.
+       - `refresh`, `ingest`, `search`: store likes per view while YouTube's answer is in hand (best effort; before
+         0072 they log one line and go on).
+    5. **The topic tagger starts by itself once `enrich` is deployed, if `OPENROUTER_API_KEY` is set** (the key
+       the other LLM calls use). Up to 1,500 calls a day; E1's estimate is under $1 a day at the cap and about
+       $2.50 for the French pool, and that estimate is not measured. **Its accuracy is not measured at all.** After
+       the deploy: `enrich?tagFirst=<ids>` for the golden videos, then
+       `backend/tools/topics/golden/export_golden_tags.sql` (read-only) and `score_golden.ts`. Today's tags are
+       wrong on 43 of 100; if the tagger is not clearly under 25, set `ENGINE_V3_CONFIG.tagger.enabled` to false
+       and its `version` back.
+    6. **Bundles that differ in text only:** `reverse` and `source` include the changed `feed_v2_select.ts` and
+       `item_prior.ts` (their rows carry no `content_prior`, so their answers are the same); every function
+       includes `config.ts`, which gained the `ENGINE_V3_CONFIG` block. None of these needs a deploy for this.
+    7. **Not in `backend/` but tied to it:** `docs/legal/privacy-policy.md` changed (§3.4, §8, §9: the decision
+       log, 6 and 24 months, what deletion does). The published policy should say this before decision logging
+       collects from real users, which also needs the device half (not landed yet). For the lawyer skim.
+    8. **Kids stays undeployed (rule 6):** 0044, 0045 and the `kids` function. Nothing in this landing changes that.
+  - **Open points E1 left for the owner:** whether `item_feature_snapshot.quality_prior` may outlive a video's
+    30-day row under YouTube's rule (a derived, capped number; nothing reads it yet); and the two cheaper tag
+    fixes (stop "Lifestyle" outranking a specific label; default topics for language-teaching channels).
+- 11 Dec 01:20 · **E2 (`claude/p24-engine-v3-device`):** no HANDOVER line yet. The branch holds item 3 (the level
+  check, `90db266`) and three WIP checkpoints (to `4c0900b`). Not landed. F1c checks about every 45 minutes.

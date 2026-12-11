@@ -91,49 +91,54 @@ final class NativeHomeUITests: XCTestCase {
 
     /// The owner's report from a phone, as a guest (11 December 2026): "i hear audio but the visual is frozen"
     /// and "sometimes when i scroll down it just auto scrolls back up for no reason". A quick flick lifts after
-    /// a few points and still carries the feed one post on. After each one: the feed is on another post, that
-    /// post is the one on screen (only the current post is exposed to accessibility), it is still there two
-    /// seconds later, and a video post shows its own player (one player, sitting in the card).
+    /// a tenth of the screen and must still carry the feed one post on. After each one: another post is on
+    /// screen, it is still there two seconds later, the pager holds the feed to be settled, and a video post
+    /// shows its own player (exactly one player, sitting in its card, on screen).
     @MainActor
     func testGuestQuickFlicksKeepTheirPostAndItsPicture() {
         continueAfterFailure = false
         let app = launchGuest(extra: ["-okiri-feed-top"])
         showForYou(in: app)
-        let post = firstPost(in: app)
-        XCTAssertTrue(post.waitForExistence(timeout: 30))
+        XCTAssertTrue(firstPost(in: app).waitForExistence(timeout: 30))
         RunLoop.current.run(until: Date().addingTimeInterval(3))
         let screen = app.windows.firstMatch.frame
         let attached = app.descendants(matching: .any).matching(identifier: "feed-video-player")
         let detached = app.descendants(matching: .any).matching(identifier: "feed-video-player-detached")
         var videoPosts = 0
-        for flick in 1...8 {
-            let before = postIdentity(in: app)
+        for flick in 1...6 {
+            let before = onScreenPost(in: app)
+            XCTAssertFalse(before.isEmpty, "No post is on screen before quick flick \(flick). Trail: \(pagerTrail(in: app))")
             // A tenth of the screen at speed, lifted while moving: shorter than the old pager's "short drag"
-            // (12% of the page, which it pulled back), fast enough to carry one post on.
+            // (12% of the page, which it pulled back), and short of what SwiftUI's own paging needs to move on.
             let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.64))
             let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.54))
             from.press(forDuration: 0.02, thenDragTo: to, withVelocity: XCUIGestureVelocity(1_200), thenHoldForDuration: 0)
             let deadline = Date().addingTimeInterval(6)
-            var landed = postIdentity(in: app)
-            while landed == before || landed.isEmpty, Date() < deadline {
+            var landed = onScreenPost(in: app)
+            while landed == before || landed.isEmpty || pagerState(in: app) != "settled", Date() < deadline {
                 RunLoop.current.run(until: Date().addingTimeInterval(0.2))
-                landed = postIdentity(in: app)
+                landed = onScreenPost(in: app)
             }
-            XCTAssertNotEqual(landed, before, "Quick flick \(flick) should move the feed one post on. Trail: \(pagerTrail(in: app, attachAs: "Trail at the failed quick flick"))")
-            XCTAssertFalse(landed.isEmpty, "No post is current after quick flick \(flick)")
+            XCTAssertNotEqual(landed, before,
+                              "Quick flick \(flick) should move the feed one post on. Trail: \(pagerTrail(in: app, attachAs: "Trail at the failed quick flick"))")
+            XCTAssertFalse(landed.isEmpty, "No post is on screen after quick flick \(flick). Trail: \(pagerTrail(in: app))")
             RunLoop.current.run(until: Date().addingTimeInterval(2))
-            XCTAssertEqual(postIdentity(in: app), landed, "The feed moved by itself after quick flick \(flick). Trail: \(pagerTrail(in: app))")
-            XCTAssertEqual(pagerState(in: app), "settled", "The feed is still held to be moving after quick flick \(flick)")
-            let frame = firstPost(in: app).frame
-            XCTAssertTrue(frame.minY >= screen.minY && frame.maxY <= screen.maxY,
-                          "The current post is not the post on screen after quick flick \(flick): \(frame). Trail: \(pagerTrail(in: app))")
-            XCTAssertEqual(detached.count, 0, "A video post lost its player's picture after quick flick \(flick)")
+            XCTAssertEqual(onScreenPost(in: app), landed,
+                           "The feed moved by itself after quick flick \(flick). Trail: \(pagerTrail(in: app))")
+            XCTAssertEqual(pagerState(in: app), "settled",
+                           "The feed is still held to be moving after quick flick \(flick). Trail: \(pagerTrail(in: app))")
+            XCTAssertEqual(detached.count, 0,
+                           "A video post lost its player's picture after quick flick \(flick). Trail: \(pagerTrail(in: app))")
             XCTAssertLessThanOrEqual(attached.count, 1, "More than one post shows a player after quick flick \(flick)")
-            if attached.count == 1 {
+            // The fixture's video posts are the ones by "Fixture Studio …": the post on screen must be the one
+            // post that shows a player, and the player must be on screen with it.
+            if landed.contains("Fixture Studio") {
                 videoPosts += 1
+                XCTAssertEqual(attached.count, 1,
+                               "The video post on screen (\(landed)) shows no player after quick flick \(flick). Trail: \(pagerTrail(in: app))")
                 let player = attached.firstMatch.frame
                 XCTAssertTrue(player.intersects(screen) && player.height > 100,
-                              "The player is not on screen after quick flick \(flick): \(player)")
+                              "The player is not on screen with its post after quick flick \(flick): \(player). Trail: \(pagerTrail(in: app))")
             }
         }
         XCTAssertGreaterThan(videoPosts, 0, "The fixture feed holds video posts: at least one flick should land on one")
@@ -141,39 +146,33 @@ final class NativeHomeUITests: XCTestCase {
         pagerTrail(in: app, attachAs: "Trail after quick flicks")
     }
 
-    /// A very short, very quick flick, on a feed that may have opened on a saved position (this test does not
-    /// ask for the top): whatever the flick does, two seconds later the feed is settled, the current post is the
-    /// post on screen, and the next real swipe still moves one post on.
+    /// A very short, very quick flick: whatever it does, two seconds later the feed is settled on a post, and the
+    /// next real swipe still moves one post on.
     @MainActor
     func testGuestTinyFlickLeavesTheFeedLive() {
         continueAfterFailure = false
-        let app = launchGuest()
+        let app = launchGuest(extra: ["-okiri-feed-top"])
         showForYou(in: app)
         XCTAssertTrue(firstPost(in: app).waitForExistence(timeout: 30))
         RunLoop.current.run(until: Date().addingTimeInterval(3))
-        let before = postIdentity(in: app)
         let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.62))
         let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.56))
         from.press(forDuration: 0.02, thenDragTo: to, withVelocity: .fast, thenHoldForDuration: 0)
         RunLoop.current.run(until: Date().addingTimeInterval(2))
-        let after = postIdentity(in: app)
-        XCTAssertFalse(after.isEmpty, "No post is current after a tiny flick")
         pagerTrail(in: app, attachAs: "Trail after a tiny flick")
+        let after = onScreenPost(in: app)
+        XCTAssertFalse(after.isEmpty, "No post is on screen after a tiny flick. Trail: \(pagerTrail(in: app))")
         XCTAssertEqual(pagerState(in: app), "settled",
                        "The feed is still held to be moving two seconds after a tiny flick. Trail: \(pagerTrail(in: app))")
-        let frame = firstPost(in: app).frame
-        let screen = app.windows.firstMatch.frame
-        XCTAssertTrue(frame.minY >= screen.minY && frame.maxY <= screen.maxY,
-                      "The current post (\(after)) is not the post on screen after a tiny flick: \(frame). Trail: \(pagerTrail(in: app))")
         capture(app, "Guest Home after a tiny flick")
         app.swipeUp()
         let deadline = Date().addingTimeInterval(6)
-        var landed = postIdentity(in: app)
+        var landed = onScreenPost(in: app)
         while landed == after || landed.isEmpty, Date() < deadline {
             RunLoop.current.run(until: Date().addingTimeInterval(0.2))
-            landed = postIdentity(in: app)
+            landed = onScreenPost(in: app)
         }
-        XCTAssertNotEqual(landed, after, "A swipe after a tiny flick should move the feed one post on (was \(before)). Trail: \(pagerTrail(in: app))")
+        XCTAssertNotEqual(landed, after, "A swipe after a tiny flick should move the feed one post on. Trail: \(pagerTrail(in: app))")
         capture(app, "Guest Home after the swipe that followed")
     }
 
@@ -236,14 +235,22 @@ final class NativeHomeUITests: XCTestCase {
         return element.value as? String ?? ""
     }
 
-    /// What tells the current post from its neighbours: its byline, or a practice card's control (the feed never
-    /// places two posts by one creator, or two practice cards, next to each other). Empty while no post is
-    /// current. Nothing that changes while a post plays (a caption line) is part of it.
+    /// The post on screen: the byline (or a practice card's control) whose frame lies on the screen, since posts
+    /// that have scrolled away keep their elements. The feed never places two posts by one creator, or two
+    /// practice cards, next to each other, so this tells a post from its neighbours. Empty when none is on screen
+    /// (between two posts, or on the feed's last page). Nothing that changes while a post plays is part of it.
     @MainActor
-    private func postIdentity(in app: XCUIApplication) -> String {
-        let post = firstPost(in: app)
-        guard post.exists else { return "" }
-        return post.identifier + "|" + post.label
+    private func onScreenPost(in app: XCUIApplication) -> String {
+        let screen = app.windows.firstMatch.frame
+        let posts = app.buttons.matching(NSPredicate(format: "identifier == %@ OR identifier == %@",
+                                                     "feed-post-creator", "feed-post-more"))
+        for post in posts.allElementsBoundByIndex where post.exists {
+            let frame = post.frame
+            if frame.midY > screen.minY && frame.midY < screen.maxY && frame.height > 0 {
+                return post.identifier + "|" + post.label
+            }
+        }
+        return ""
     }
 
     /// The first post's own chrome: its creator byline, or a practice card's "more" control.

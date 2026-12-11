@@ -176,3 +176,9 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
 - **F6c deployed the engine v3 backend:** 0071, 0072, events, feed, refresh, ingest, search and remote-config v7; the enrich loader was repaired.
 - **HQ held:** 0080 (HQ v1) is owner-held, so 0081 and hq-alerts can't go either. Owner decision needed: release 0080 and set the HQ secrets.
 - **F13b:** bug 2 handed over at f59be96 (store layout only when the server says so). Bug 3 (guest variety) merged on its branch. Bug 4 (pager) is being tested; 2 flick tests failing. Bug 1 next.
+
+## Status at 06:45 UTC, 11 Dec (check-in)
+- **main = `a782eac`:** engine v3 device fully landed. F1c posted its final state and stopped.
+- **F13b:** bug 2 handed over at f59be96, not yet landed. Bugs 3 and 4 are WIP on its branch (gesture placement, the video card not rebuilt when it gains its player).
+- **Started F1d integrator** (5.2 medium) to land F13b's handovers as they appear.
+- **HQ 0080/0081 still owner-held.**

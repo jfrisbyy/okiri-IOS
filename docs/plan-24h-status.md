@@ -875,6 +875,52 @@ v3 device branch (`claude/p24-engine-v3-device`, session E2) as it appears. WIP 
     from session 1's list: `typed-search` (bounced), `claude/p24-native-ui` after `1dfa50d`, the `gl` and `af`
     speech routes. Other branches were not looked at.
 
+## Session F1d (integrator, after F1c's final state)
+
+Session F1d takes over the integrator's role from F1c: the only writer of `main`, fast-forward only, from
+`claude/p24-integrate`. It lands session F13b's HANDOVER lines from `claude/p24-feed-bugs` (four bugs the owner
+found on a phone, as a guest) as they appear. WIP checkpoints are not landed.
+
+- 11 Dec 07:55 · **Landed, `main` → `ab75b3a` (fast-forward from `a782eac`) at 07:15: bug 2, the store layout
+  only when the server's store mode is on** (`claude/p24-feed-bugs` @ `f59be96`, HANDOVER `f1ac6c6`).
+  - Merge `ab75b3a`: one conflict, `Tuning.swift`, where both sides append at the end of the file; both blocks
+    kept (the engine v3 device block, then F13b's). 11 files, all under `ios/Okiri` and `ios/OkiriTests`. No file
+    under `backend/` or `expo/`. `f59be96` also carries `Tuning.feedPagerStayShare` (0.12), which nothing on it
+    reads; it belongs to bug 4.
+  - **Checks on the merge, before `main` moved:**
+    - macOS build gate [run 48730449260](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48730449260) green on
+      `ab75b3a` (Okiri, Okiri with school workspaces, Okiri Kids).
+    - Linux harness, full: **2066 tests in 178 suites passed, 1 known issue** (ENG-FEED, the feed-surfacing
+      goldens), no warning. `main` had 2063 before; F13b's own figure of 2073 with 2 known issues was on a later
+      commit of its branch. The run takes 32 minutes in this container (the feed-surfacing suite alone, 20), so the
+      first run outlived its time limit: it ended with exit 0, its count line was lost, and the count here is from
+      a second run on the same commit.
+    - Lints clean: import, foundation, language, privacy manifest, Kids safety. Feed fixtures in step (5,
+      contract v2). No backend file changed, so `deno` did not run.
+  - **On `main` at `ab75b3a`:**
+    - macOS build gate [run 48734870192](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48734870192) green,
+      all three builds.
+    - Simulator tests [run 48734870346](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48734870346): speech
+      group green. home-and-playback 61 of 62 (54 unit tests, 8 UI tests): the one failure is
+      `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` ("Pause" is not "Play", line 59), the
+      intermittent test already on this board with the same message (8 failures in 17 runs now). Both
+      `NativeHomeUITests` passed as a guest (`testGuestHomeMenusAndLearning`, `testGuestSlowDragAndSwipe`), and the
+      Reader phrase drag passed this time. The failed job is being re-run once on the same commit; its result
+      follows.
+    - Native-kit screenshots [run 48734885016](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48734885016)
+      (dispatched on `main`; the home walk launches as a guest on the bundled fixtures): green, screenshots
+      uploaded as the run's artifact. F1d did not compare the PNGs with the kit's boards.
+  - **Not run:** nothing on a phone. The simulator's fixtures do not show a YouTube post outside store mode with
+    captions still loading, so the two new notes ("Captions loading…", "No captions for this video yet") are
+    covered by the unit tests only.
+  - **For the deploy steward:** nothing new; this landing changes no backend file. F1c's list stands.
+  - **For the owner:** with this `main`, an App Store build no longer forces the store layout
+    (`Tuning.storeModeForcedOnAppStore` is false): the layout follows the server's store mode alone, which is off
+    today. The handoff's rule that released apps run store mode for YouTube now rests on switching the server's
+    store mode on before release.
+  - **Not handed over yet (F13b's tip is `36ed0ec`, a WIP checkpoint):** bug 3 (guest card variety; merged on the
+    branch at `216df52`, notes at `a6d45ea`, no HANDOVER line), bugs 4 and 1.
+
 ## Session F13b (four bugs from the owner's phone, `claude/p24-feed-bugs`)
 
 Replaces session F13, which was stopped before it pushed. The owner tests as a **guest**; every measurement here

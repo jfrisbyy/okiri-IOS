@@ -316,4 +316,61 @@ await check("backend-lessons", "D10.lesson_coverage_oov", 9 / 11, "eq",
     }
   });
 
+// ---------------------------------------------------------------- engine v3 item 2: content-derived priors
+
+{
+  const IP = await mod("_shared/item_prior.ts");
+  const { ENGINE_V3_CONFIG } = await mod("_shared/config.ts");
+  const P = ENGINE_V3_CONFIG.itemPrior;
+  const stats = CONFIG.stats;
+  const at = (over: Record<string, unknown>) => ({
+    kind: "clip", popularity: 8, channelMedianPopularity: 8, channelVideos: 20, likeRatio: 0.03, channelMedianLikeRatio: 0.03,
+    channelLikeVideos: 20, approvedChannel: false, learnerFriendly: false, starter: false, appeal: null, ...over,
+  });
+  const prior = (over: Record<string, unknown>) => IP.contentPrior(at(over), stats).prior as number;
+  const nonDecreasing = (xs: number[]) => xs.every((x, i) => i === 0 || x >= xs[i - 1] - 1e-12);
+
+  await check("backend-prior", "P2.monotone_views", 1, "eq", "content prior never falls as a video's age-adjusted views rise (its channel fixed)",
+    () => b(nonDecreasing(Array.from({ length: 49 }, (_, i) => prior({ popularity: 2 + i / 4 }))) && prior({ popularity: 12 }) > prior({ popularity: 4 })));
+  await check("backend-prior", "P2.monotone_likes", 1, "eq", "content prior never falls as likes per view rise",
+    () => b(nonDecreasing([0, 0.001, 0.005, 0.01, 0.03, 0.06, 0.12, 0.5, 1].map((r) => prior({ likeRatio: r }))) && prior({ likeRatio: 0.1 }) > prior({ likeRatio: 0.005 })));
+  await check("backend-prior", "P2.monotone_judge_curation", 1, "eq", "content prior never falls with a higher judged appeal or a curation flag",
+    () => b(nonDecreasing([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1].map((a) => prior({ appeal: a }))) &&
+      prior({ approvedChannel: true }) > prior({}) && prior({ learnerFriendly: true }) > prior({}) && prior({ starter: true }) > prior({})));
+  await check("backend-prior", "P2.inside_channel", 0, "eq", "difference between a large and a small channel's video, each one unit above its own median",
+    () => Math.abs(prior({ popularity: 15, channelMedianPopularity: 14 }) - prior({ popularity: 5, channelMedianPopularity: 4 })));
+  await check("backend-prior", "P2.no_channel_reference", stats.kindPriors.clip.complete, "eq", "a channel with too few videos gives no YouTube term: the kind default",
+    () => prior({ popularity: 30, likeRatio: 1, channelVideos: P.youtube.minChannelVideos - 1, channelLikeVideos: 0 }));
+  await check("backend-prior", "P2.youtube_cap", P.youtube.cap, "eq", "largest YouTube term (logit units) at absurd views and likes",
+    () => IP.youtubeTerm(at({ popularity: 1e6, likeRatio: 1 })));
+  await check("backend-prior", "P2.cold_weight", P.pseudoImpressions / (P.pseudoImpressions + stats.smoothingK), "eq",
+    "with no impressions, share of the way the ordering rate moves from the kind default to the prior", () => {
+      const base = stats.kindPriors.clip.complete;
+      return (IP.rateWithPrior(0, 0, 0.6, P.pseudoImpressions, base, stats.smoothingK) - base) / (0.6 - base);
+    });
+  await check("backend-prior", "P2.data_outweighs_at_40", 1, "eq",
+    "40 impressions: the lowest reachable prior with 32 completions ranks above the highest reachable prior with none", () => {
+      const base = stats.kindPriors.clip.complete, m = P.pseudoImpressions, k = stats.smoothingK;
+      const low = prior({ popularity: -100, likeRatio: 0, appeal: 0 });
+      const high = prior({ popularity: 100, likeRatio: 1, appeal: 1, approvedChannel: true, learnerFriendly: true, starter: true });
+      return b(IP.rateWithPrior(32, 40, low, m, base, k) > IP.rateWithPrior(0, 0, high, m, base, k) && 40 / (40 + m + k) > (m + k) / (40 + m + k));
+    });
+  await check("backend-prior", "P2.device_agrees", 0, "eq", "largest gap between the device's shrunk wire rate and the server's ordering rate (5 cases)", () => {
+    const base = stats.kindPriors.clip.complete, m = P.pseudoImpressions, k = stats.smoothingK;
+    let worst = 0;
+    for (const [n, s, c] of [[0, 0, 0.5], [5, 4, 0.2], [40, 32, 0.2], [40, 4, 0.6], [400, 100, 0.45]]) {
+      const wire = IP.withContentPrior({ impressions: n, completions: s, fastSkips: 0, likes: 0, saves: 0, shares: 0, notInterested: 0 }, null, "clip", stats, c, m);
+      const device = (wire.n / (wire.n + 20)) * wire.complete + (20 / (wire.n + 20)) * base;
+      worst = Math.max(worst, Math.abs(device - IP.rateWithPrior(s, n, c, m, base, k)));
+    }
+    return worst;
+  });
+  await check("backend-prior", "P2.wire_unchanged_without_prior", 1, "eq", "an item with no content prior gets the same wire priors as before", () => {
+    const row = { ...poolRow("interest", 1), item_counts: { impressions: 30, completions: 12, fastSkips: 3, likes: 1, saves: 0, shares: 0, notInterested: 0 } };
+    const before = JSON.stringify(S.toFeedItemV2(TOPIC_TREE, row, "interest", 0.5, "fr", stats, 0).priors);
+    return b(JSON.stringify(S.toFeedItemV2(TOPIC_TREE, row, "interest", 0.5, "fr").priors) === before &&
+      S.toFeedItemV2(TOPIC_TREE, { ...row, item_counts: null, content_prior: 0.5 }, "interest", 0.5, "fr").priors.n === P.pseudoImpressions);
+  });
+}
+
 Deno.exit(0);

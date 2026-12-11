@@ -13,7 +13,7 @@
 //
 // Language-agnostic: the request names its target language; nothing here names one.
 
-import { CEFR_BANDS, CONFIG, FIRST_OPEN_CONFIG, FIRST_SESSION_CONFIG } from "./config.ts";
+import { CEFR_BANDS, CONFIG, ENGINE_V3_CONFIG, FIRST_OPEN_CONFIG, FIRST_SESSION_CONFIG } from "./config.ts";
 import type { CefrBand, LanguageConfig } from "./config.ts";
 import {
   CONTENT_KINDS, ENTITLEMENT_TIERS, FEED_CONTRACT_VERSION, isLanguageCode, MAX_LEARNING_LEMMAS, MAX_REQUEST_TOPICS, MAX_TOPICS_PER_ITEM,
@@ -24,6 +24,7 @@ import type {
 } from "./feed_v2_contract.ts";
 import { seededRandom } from "./feed_select.ts";
 import { firstOpenShares } from "./first_open_mix.ts";
+import { withContentPrior } from "./item_prior.ts";
 import { wireLexFromRow } from "./lexicon.ts";
 import type { LexColumnsRow } from "./lexicon.ts";
 import { namesOutlet } from "./rewrite_checks.ts";
@@ -423,6 +424,11 @@ export interface CandidateParams {
   undatedFreshness: number;
   k: number;
   priorComplete: Record<string, number>;
+  /**
+   * Engine v3 item 2 (0072): pseudo-impressions an item's content-derived prior counts for in the
+   * server's orders; 0 (or absent) leaves every order as it was before the prior existed.
+   */
+  contentPriorN: number;
   seed: number;
 }
 
@@ -461,6 +467,7 @@ export function planRequest(
   cfg: FeedV2Config = CONFIG.feedV2,
   feed: { bandsBelow: number; bandsAbove: number; stretchOffset: number } = CONFIG.feed,
   stats: { smoothingK: number; trendingWindowHours: number; kindPriors: Record<string, { complete: number }> } = CONFIG.stats,
+  prior: { pseudoImpressions: number } = ENGINE_V3_CONFIG.itemPrior,
 ): PlannedRequest {
   const quotas = allocateQuotas(req, cfg);
   // The v1 band window (CONFIG.feed: two bands below, one above, one more with stretch).
@@ -524,6 +531,7 @@ export function planRequest(
       undatedFreshness: cfg.undatedFreshness,
       k: stats.smoothingK,
       priorComplete: Object.fromEntries(Object.entries(stats.kindPriors).map(([k, p]) => [k, p.complete])),
+      contentPriorN: Math.max(0, prior.pseudoImpressions),
       seed: req.seed,
     },
     news: (quotas.news ?? 0) > 0
@@ -573,6 +581,8 @@ export interface PoolCandidateRow extends LexColumnsRow {
   /** The item's and its channel's counts in the learner's band (item_stats / channel_stats); null when none. */
   item_counts: EngagementCounts | null;
   channel_counts: EngagementCounts | null;
+  /** Engine v3 item 2 (0072): the item's content-derived completion prior; null or absent when it has none. */
+  content_prior?: number | null;
 }
 
 /** One row of `news_candidates_v2`: a story (shared original) and, when it exists, its level version. */
@@ -682,6 +692,7 @@ export function toFeedItemV2(
   propensity: number,
   language: string,
   smoothing: SmoothingConfig = CONFIG.stats,
+  priorN: number = ENGINE_V3_CONFIG.itemPrior.pseudoImpressions,
 ): FeedV2Item {
   const isShort = row.kind === "short";
   const topics = wireTopics(tree, row.topics);
@@ -712,7 +723,9 @@ export function toFeedItemV2(
     },
     difficulty: row.difficulty_score === null ? null : { score: row.difficulty_score, wordsPerSecond: row.words_per_second ?? null },
     lex: wireLexFromRow(row),
-    priors: itemPriors(row.item_counts, row.channel_counts, row.kind, smoothing),
+    // Engine v3 item 2: a content-derived prior travels as `priorN` pseudo-impressions; without one, the rule is unchanged.
+    priors: withContentPrior(row.item_counts, row.channel_counts, row.kind, smoothing, row.content_prior ?? null, priorN) ??
+      itemPriors(row.item_counts, row.channel_counts, row.kind, smoothing),
     origin: origin(source, row.source_score, propensity),
     starterBand: row.starter_band,
     sensitive: topics.some((t) => isSensitive(tree, t.id)),

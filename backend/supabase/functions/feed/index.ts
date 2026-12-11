@@ -72,6 +72,9 @@ import type { ReverseCandidateRow } from "../_shared/reverse.ts";
 import { newsQualityParams } from "../_shared/news_quality.ts";
 import { articleIds, withHeadlineLines } from "../_shared/headline_lines.ts";
 import { readHeadlineLines } from "../_shared/news_quality_store.ts";
+// Engine v3 item 1 (migration 0071): what each response contained.
+import { serveLogRow } from "../_shared/feed_serve_log.ts";
+import { ENGINE_V3_CONFIG } from "../_shared/config.ts";
 
 /** The v2 path (FE-7). */
 async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config): Promise<Response> {
@@ -149,6 +152,21 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
       p_language: request.language, p_country: request.news.countryCode,
       p_outlets: [...new Set([...request.news.outlets, ...request.follows.outlets])], p_topics: demandTopics(TOPIC_TREE, request),
     }));
+  }
+  // Engine v3 item 1: the serve log (best effort; a repeated request id keeps its first row).
+  const logRow = serveLogRow(request, plan.quotas, response, userId,
+    { priorVersion: ENGINE_V3_CONFIG.itemPrior.version, priorN: plan.params.contentPriorN });
+  if (logRow) {
+    const write = Promise.resolve(db.from("feed_serve_log").upsert(logRow, { onConflict: "request_id", ignoreDuplicates: true }))
+      .then(({ error }: { error: { message: string } | null }) => {
+        if (error) console.error(`feed_serve_log insert failed: ${error.message}`);
+      })
+      .catch((e) => console.error(`feed_serve_log insert failed: ${String(e)}`));
+    // In the background where the platform allows it, so the page is never held for its own log.
+    // deno-lint-ignore no-explicit-any
+    const edge = (globalThis as any).EdgeRuntime;
+    if (edge && typeof edge.waitUntil === "function") edge.waitUntil(write);
+    else sideEffects.push(write);
   }
   for (const r of await Promise.allSettled(sideEffects)) {
     if (r.status === "rejected") console.error(`feed v2 side effect failed: ${String(r.reason)}`);

@@ -31,6 +31,7 @@ import type { YouTubeClient } from "../_shared/youtube.ts";
 import type { YTVideoItem } from "../_shared/types.ts";
 import { jobLanguageOrThrow } from "../_shared/languages.ts";
 import type { LanguageConfig } from "../_shared/config.ts";
+import { recordLikeRatios } from "../_shared/item_prior_store.ts";
 
 // FE-21: `?language=<code>` picks the target language (pg_cron sends none: the default);
 // an unconfigured language throws inside the job, which records the error and does nothing.
@@ -96,6 +97,9 @@ async function refresh(lang: LanguageConfig, opts: { backfillRegions: boolean } 
         const { data, error: upErr } = await db.rpc("apply_video_refresh", { p_rows: keep });
         if (upErr) console.error(`apply_video_refresh failed: ${upErr.message}`);
         else stats.videosRefreshed = Number(stats.videosRefreshed) + Number(data ?? 0);
+        // Engine v3 item 2 (0072, owner decision D3): likes per view, refreshed on the same 30-day clock (best effort).
+        const kept = new Set(keep.map((k) => k.id));
+        await recordLikeRatios(db, (r.value.items ?? []).filter((i: YTVideoItem) => !!i.id && kept.has(i.id)));
       }
       stats.videosDeleted = Number(stats.videosDeleted) + await deleteVideos(db, drop, nowIso);
     }

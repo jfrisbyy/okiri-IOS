@@ -7,9 +7,22 @@
 // transaction per item; owner-corrected items are left alone).
 //
 // Classifier calls are counted in quota_ledger as provider 'openrouter', kind
-// 'topic_classifier' (0009 extends the provider check). No live classifier is
-// wired yet (topic_classifier.ts), so today this tags from the channel's
-// defaults, YouTube's topics and the category only.
+// 'topic_classifier' (0009 extends the provider check). Without a classifier
+// (topic_classifier.ts `configuredTopicClassifier` returned null) this tags from
+// the channel's defaults, YouTube's topics and the category only.
+//
+// Engine v3 item 8, with the live classifier (`waitForClassifier`, set by enrich):
+//   • an item is stamped with the tagger version only once the classifier has
+//     been asked for it; when the day's calls are used up the batch stops and
+//     the rest of the pool waits for tomorrow with the tags it has (without
+//     the flag, FE-4's rule holds: past the cap an item is tagged from the
+//     metadata sources and stamped);
+//   • a call that fails for a passing reason (budget, provider down) leaves the
+//     item untouched and queued; after `maxConsecutiveFailures` in a row the
+//     batch stops;
+//   • `allowsTranscript` decides per video whether the transcript head may be
+//     read (the store-mode guard): where it may not, or the check fails, the
+//     classifier gets the title and description only.
 
 import type { LanguageConfig } from "./config.ts";
 import type { Db } from "./runtime.ts";
@@ -68,30 +81,50 @@ export interface TaggingRunInput {
   heads: ReadonlyMap<string, string>;
   /** Milliseconds left in the run's wall-clock budget. */
   timeLeft: () => number;
+  /** Ids tagged before the rest of the queue (after `heads`), e.g. a golden set to score. */
+  preferIds?: readonly string[];
+  /** Whether a video's transcript head may be read. Absent: wherever one was fetched (the behaviour before store mode). */
+  allowsTranscript?: (videoId: string) => Promise<boolean>;
+  /** ENGINE_V3_CONFIG.tagger.classifierLeads, and the failures in a row that stop a run's classifier calls. */
+  classifierLeads?: boolean;
+  maxConsecutiveFailures?: number;
+  /** With a billable classifier out of calls, stop the batch instead of stamping items it never read. */
+  waitForClassifier?: boolean;
 }
 
 /** Tags the next batch of items; returns stats for the run log. Errors on one item do not stop the batch. */
 export async function runTopicTagging(db: Db, input: TaggingRunInput): Promise<Record<string, number | string>> {
   const { tree, lang, cfg, day, classifier } = input;
   const stats: Record<string, number | string> = { tagged: 0, classified: 0, refused: 0, failed: 0 };
-  const queue = await topicTagQueue(db, lang.code, cfg.taggerVersion, [...input.heads.keys()], cfg.tagBatchPerRun);
+  const queue = await topicTagQueue(db, lang.code, cfg.taggerVersion, [...input.heads.keys(), ...(input.preferIds ?? [])], cfg.tagBatchPerRun);
   if (queue.length === 0) return stats;
   const channels = await channelTopicIds(db, queue.map((q) => q.channel_id ?? ""));
   const callsLeft = classifier?.billable ? Math.max(0, cfg.classifierDailyCap - await classifierCallsToday(db, day)) : 0;
   const budget = { classifier, callsLeft };
   let billed = 0;
+  let failuresInARow = 0;
   for (const item of queue) {
     if (input.timeLeft() <= 0) { stats.note = "time budget reached"; break; }
+    // A live classifier out of calls: the rest waits (an item is stamped only once it has been asked about).
+    if (input.waitForClassifier && classifier?.billable && budget.callsLeft <= 0) { stats.note = "classifier daily cap reached"; break; }
     try {
       const before = budget.callsLeft;
       const result = await tagItem(item, {
         tree, lang, cfg, budget,
         channelTopicIds: channels.get(item.channel_id ?? "") ?? [],
-        transcriptHead: input.heads.get(item.id),
+        transcriptHead: await readableHead(input, item.id),
+        classifierLeads: input.classifierLeads,
       });
       billed += before - budget.callsLeft;
       if (result.classified) stats.classified = Number(stats.classified) + 1;
       if (result.classifierProblems.length > 0) stats.refused = Number(stats.refused) + 1;
+      if (result.classifierFailure === "transient") {
+        // Left as it is and still queued: the next run asks again.
+        stats.deferred = Number(stats.deferred ?? 0) + 1;
+        if (++failuresInARow >= (input.maxConsecutiveFailures ?? Infinity)) { stats.note = "classifier unavailable"; break; }
+        continue;
+      }
+      failuresInARow = 0;
       await writeItemTopics(db, item.id, lang.code, result.tags, cfg.taggerVersion);
       stats.tagged = Number(stats.tagged) + 1;
     } catch (e) {
@@ -106,4 +139,16 @@ export async function runTopicTagging(db: Db, input: TaggingRunInput): Promise<R
     if (error) console.error(`record_quota_usage failed for ${CLASSIFIER_LEDGER.provider}: ${error.message}`);
   }
   return stats;
+}
+
+/** The transcript head the classifier may read for one video: none where the guard says no, or cannot say. */
+async function readableHead(input: TaggingRunInput, videoId: string): Promise<string | undefined> {
+  const head = input.heads.get(videoId);
+  if (head === undefined || !input.allowsTranscript) return head;
+  try {
+    return (await input.allowsTranscript(videoId)) ? head : undefined;
+  } catch (e) {
+    console.error(`topic tagging ${videoId}: transcript check failed, reading title and description only: ${e instanceof Error ? e.message : String(e)}`);
+    return undefined;
+  }
 }

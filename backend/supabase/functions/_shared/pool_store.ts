@@ -5,6 +5,7 @@ import type { Db } from "./runtime.ts";
 import { admit } from "./youtube.ts";
 import type { AdmitContext } from "./youtube.ts";
 import type { RejectReason, VideoRow, VideoSource, YTVideoItem } from "./types.ts";
+import { recordLikeRatios } from "./item_prior_store.ts";
 
 const IN_CHUNK = 200;
 
@@ -91,6 +92,8 @@ export async function admitAndStore(db: Db, inputs: AdmitInput[]): Promise<Store
     if (error) throw new Error(`upsert_pool_videos failed: ${error.message}`);
     inserted += Number(data ?? 0);
   }
+  // Engine v3 item 2 (0072): likes per view for the admitted videos, while YouTube's answer is in hand (best effort).
+  await recordLikeRatios(db, inputs.map((i) => i.item).filter((item) => !!item.id && admitted.has(item.id)));
   const rejectedRows = [...rejected.values()].map((r) => ({ ...r, rejected_at: new Date().toISOString() }));
   for (let i = 0; i < rejectedRows.length; i += IN_CHUNK) {
     const { error } = await db.from("rejected_videos").upsert(rejectedRows.slice(i, i + IN_CHUNK), { onConflict: "id" });

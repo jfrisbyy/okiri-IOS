@@ -52,10 +52,21 @@ import type { TranscriptCacheWriter } from "../_shared/transcript_cache_seed.ts"
 import { storeEnrichCaptions } from "../_shared/captions_store.ts";
 import { storedTranscript } from "../_shared/captions_reuse.ts";
 import type { CaptionRow } from "../_shared/captions.ts";
+// Engine v3 item 2: content-derived priors (migration 0072).
+import { refreshItemPriors, snapshotItemFeatures } from "../_shared/item_prior_store.ts";
+// Engine v3 item 8: the live topic classifier (owner decision D4), metered like every backend LLM call.
+import { ENGINE_V3_CONFIG } from "../_shared/config.ts";
+import { meteredLlm } from "../_shared/originals_runtime.ts";
+import { storeModeCaptionsGuard } from "../_shared/remote_config_store.ts";
+import { taggingSetup, tagFirstIds } from "../_shared/topic_classifier.ts";
 
 // FE-21: `?language=<code>` picks the target language (pg_cron sends none: the default);
 // an unconfigured language throws inside the job, which records the error and does nothing.
-Deno.serve((req) => preflight(req) ?? runScheduled(req, "enrich", () => enrich(jobLanguageOrThrow(req.url, config()))));
+// Engine v3 item 8: `?tagFirst=<id>,<id>,…` tags those pool videos before the rest of the queue (for scoring a golden set).
+Deno.serve((req) =>
+  preflight(req) ?? runScheduled(req, "enrich", () =>
+    enrich(jobLanguageOrThrow(req.url, config()), { tagFirst: tagFirstIds(new URL(req.url).searchParams.get("tagFirst")) }))
+);
 
 interface QueuedVideo {
   id: string;
@@ -65,7 +76,7 @@ interface QueuedVideo {
   transcript_attempts: number;
 }
 
-async function enrich(lang: LanguageConfig): Promise<Record<string, unknown>> {
+async function enrich(lang: LanguageConfig, opts: { tagFirst: string[] } = { tagFirst: [] }): Promise<Record<string, unknown>> {
   const cfg = config();
   const db = adminClient();
   const now = new Date();
@@ -81,6 +92,16 @@ async function enrich(lang: LanguageConfig): Promise<Record<string, unknown>> {
   const topicHeads = new Map<string, string>(); // FE-4: transcript heads for the topic classifier
 
   try {
+    // Engine v3 item 2: priors for the videos that are due (content only; needs no transcript and no key).
+    const priors = await refreshItemPriors(db, lang.code, cfg, timeLeft);
+    stats.priorsDue = priors.due;
+    stats.priorsStored = priors.stored;
+    if (priors.error) stats.priorsError = priors.error.slice(0, 200);
+    // Engine v3 item 1 (0071): feature snapshots that outlive the 30-day item row.
+    const snapshots = await snapshotItemFeatures(db, lang.code);
+    stats.featureSnapshots = snapshots.stored;
+    if (snapshots.error) stats.featureSnapshotsError = snapshots.error.slice(0, 200);
+
     // Shorts are not transcribed when switched off: they are ready as they are.
     if (!cfg.enrich.enrichShorts) {
       const { count } = await db.from("videos")
@@ -236,9 +257,19 @@ async function enrich(lang: LanguageConfig): Promise<Record<string, unknown>> {
     await recordSpend(db, day, "supadata", { transcript: credits }, { transcript: Number(stats.processed) });
     // FE-4: tag topics (runs with or without a Supadata key; never fails the run).
     try {
+      // Engine v3 item 8: with a live classifier the pool is re-tagged at the tagger's version, within its daily cap;
+      // without one (switched off, or no key) the settings and the tags are FE-4's, unchanged.
+      const classifier = configuredTopicClassifier((name) => Deno.env.get(name), () => meteredLlm(db, () => new Date()).llm);
+      const setup = taggingSetup(cfg.topics, classifier !== null);
       stats.topics = JSON.stringify(await runTopicTagging(db, {
-        tree: TOPIC_TREE, lang, cfg: cfg.topics, day, heads: topicHeads, timeLeft: deadline(cfg.topics.tagTimeBudgetMs),
-        classifier: configuredTopicClassifier((name) => Deno.env.get(name)),
+        tree: TOPIC_TREE, lang, cfg: setup.cfg, day, heads: topicHeads, timeLeft: deadline(setup.timeBudgetMs),
+        classifier,
+        preferIds: opts.tagFirst,
+        // Store mode: a third-party video's transcript is not read (title and description only).
+        allowsTranscript: (videoId) => storeModeCaptionsGuard(db).allowsCaptions(videoId),
+        classifierLeads: setup.classifierLeads,
+        maxConsecutiveFailures: ENGINE_V3_CONFIG.tagger.maxConsecutiveFailures,
+        waitForClassifier: classifier !== null,
       }));
     } catch (e) {
       stats.topics = `error: ${e instanceof Error ? e.message : String(e)}`;

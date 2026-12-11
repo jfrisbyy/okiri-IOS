@@ -63,33 +63,75 @@
         "reason": "token",
         "topicL1": "token",
         "topicL2": "integer",
-        "slotType": "enum:content|learning|explore",
+        "slotType": "enum:content|learning|explore|follow|script",
         "support": "enum:dual|target|none",
-        "speed": "number"
+        "speed": "number",
+        "decisionId": "uuid",
+        "sessionCardIndex": "integer"
+      }
+    },
+    "feed_decision": {
+      "note": "Engine v3 (docs/engine-v3-design.md §6.2): what the engine knew and chose for one impression; sent with the feed_card_view it belongs to and joined to later events by decisionId. propensity is the probability this card was chosen for its slot (0 < p <= 1). alt* are parallel lists (at most 5) of the best candidates not chosen, sent on a sample of slots (alternativesSampled); the chosen card's propensity plus the alternatives' sums to at most 1. item is the Okiri-derived feature snapshot (kind, level, levelIsEstimate, windowSec, ageDays, creatorKey, source, sourceScore, sourcePropensity, hasLex, tokens, difficultyScore, wps); topicNodes/topicWeights (at most 3) and bandShares (8 shares) go with it. A content, explore or follow slot also carries item, value, terms and pred. Maps take only the keys listed in _shared/feed_decision.ts. Never sent: known words, lemma ids, search text, transcripts, titles. Okiri Kids sends none of this.",
+      "required": {
+        "decisionId": "uuid",
+        "itemId": "id",
+        "kind": "token",
+        "position": "integer",
+        "slotType": "enum:content|explore|follow|learning|script",
+        "propensity": "number",
+        "candidates": "integer",
+        "policy": "map<scalar>"
+      },
+      "optional": {
+        "sessionCardIndex": "integer",
+        "alternativesSampled": "boolean",
+        "altItemIds": "string[]",
+        "altValues": "number[]",
+        "altPropensities": "number[]",
+        "item": "map<scalar>",
+        "topicNodes": "integer[]",
+        "topicWeights": "number[]",
+        "bandShares": "number[]",
+        "value": "number",
+        "terms": "map<number>",
+        "pred": "map<number>",
+        "taste": "map<scalar>",
+        "comprehension": "map<scalar>",
+        "learner": "map<scalar>",
+        "reason": "token"
       }
     },
     "feed_card_exit": {
       "required": { "itemId": "id", "dwellMs": "integer", "watchedMs": "integer", "completion": "number" },
-      "optional": { "windowMs": "integer", "maxProgress": "number", "loops": "integer", "fastSkip": "boolean" }
+      "optional": {
+        "windowMs": "integer",
+        "maxProgress": "number",
+        "loops": "integer",
+        "fastSkip": "boolean",
+        "decisionId": "uuid",
+        "pauses": "integer",
+        "deliberateReplay": "boolean",
+        "backgroundMs": "integer"
+      }
     },
     "feed_card_action": {
       "required": {
         "action": "enum:like|unlike|save|unsave|share|open_full|not_interested",
         "itemId": "id"
       },
-      "optional": { "reason": "enum:content|creator|too_hard|too_easy" }
+      "optional": { "reason": "enum:content|creator|too_hard|too_easy", "decisionId": "uuid" }
     },
     "feed_difficulty": {
       "required": { "answer": "enum:too_hard|too_easy|easier|fine", "itemId": "id" },
-      "optional": { "coverage": "number" }
+      "optional": { "coverage": "number", "decisionId": "uuid" }
     },
     "subtitle_toggle": {
       "required": { "on": "boolean", "itemId": "id" },
-      "optional": {}
+      "optional": { "decisionId": "uuid" }
     },
     "word_tap": {
       "required": { "itemId": "id", "band": "integer", "knownBefore": "boolean", "tMs": "integer" },
-      "optional": { "lemmaId": "integer" },
+      "optional": { "lemmaId": "integer", "decisionId": "uuid" },
       "gated": { "lemmaId": "owner decision 6: sent only if the owner allows lemma ids to leave the device" }
     },
     "say_it_attempt": {
@@ -115,7 +157,14 @@
         "lemmaBand": "integer",
         "evidenceKind": "enum:recognition|recall|production",
         "latencyMs": "integer",
-        "firstTry": "boolean"
+        "firstTry": "boolean",
+        "decisionId": "uuid",
+        "predicted": "number",
+        "predictorVersion": "integer",
+        "independence": "enum:cold|spaced|just_taught|same_sitting",
+        "daysSinceLastPractice": "number",
+        "itemBand": "band",
+        "options": "integer"
       }
     },
     "learning_card_skip": {
@@ -184,6 +233,11 @@
     "source_page_open": {
       "required": { "kind": "enum:video|news|story|official", "ref": "id", "from": "enum:card|search|follows|page" },
       "optional": { "itemId": "id", "layout": "enum:shorts|shows|podcast|music|news|articles", "resumed": "boolean" }
+    },
+    "level_belief": {
+      "note": "Engine v3 (design §6.2; owner decision D1): at most one a day. The belief over levels after the day's cold answers (keys are bands, values sum to about 1), the level read and the probes asked.",
+      "required": { "belief": "map<number>", "levelRead": "band", "probesAsked": "integer" },
+      "optional": {}
     }
   },
   "batch": {
@@ -487,6 +541,62 @@
           "itemId": "yt:fixtureVid2",
           "layout": "shows",
           "resumed": true
+        }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000101",
+        "name": "feed_decision",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:00:02.000Z",
+        "appVersion": "1.0 (1)",
+        "platform": "ios",
+        "properties": {
+          "targetLanguage": "fr",
+          "learnerBand": "A2",
+          "requestId": "6f1c2a7e-0b4d-4c39-9a51-2e8f7d3b9c10",
+          "decisionId": "d0000000-0000-4000-8000-000000000001",
+          "itemId": "yt:AAAAAAAAB01",
+          "kind": "clip",
+          "position": 1,
+          "sessionCardIndex": 1,
+          "slotType": "content",
+          "propensity": 0.88,
+          "candidates": 41,
+          "alternativesSampled": true,
+          "altItemIds": ["yt:AAAAAAAAB02", "yt:AAAAAAAAB03"],
+          "altValues": [1.31, 1.12],
+          "altPropensities": [0.08, 0.03],
+          "policy": { "build": "1.0.1", "rankerConfigVersion": 1, "arm": "control", "embedModel": "none", "taggerVersion": 0, "lexiconVersion": 3 },
+          "item": {
+            "kind": "clip", "level": "A2", "levelIsEstimate": true, "windowSec": 42, "ageDays": 1, "creatorKey": "UCfixtureChannel00000001",
+            "source": "follows", "sourceScore": 0.93, "sourcePropensity": 0.3, "hasLex": true, "tokens": 96, "difficultyScore": 0.31, "wps": 2.1
+          },
+          "topicNodes": [1203, 12],
+          "topicWeights": [0.7, 0.3],
+          "bandShares": [0.62, 0.2, 0.08, 0.04, 0.02, 0.02, 0.01, 0.01],
+          "value": 1.42,
+          "terms": { "engagement": 0.61, "taste": 0.28, "learning": 0.35, "freshness": 0.2, "load": -0.02, "exploration": 0 },
+          "pred": { "complete": 0.52, "like": 0.05, "save": 0.03, "share": 0.01, "fastSkip": 0.21, "notInterested": 0.01, "hard": 0.18 },
+          "taste": { "combined": 0.4, "longTerm": 0.3, "session": 0.5, "creator": 0.2, "format": 0.1, "evidence": 14, "nearBlocked": false },
+          "comprehension": { "coverage": 0.91, "fit": 0.86, "class": "comfort", "zone": "comfort", "unknownTypes": 6, "newWords": 2 },
+          "learner": { "band": "A2", "tolerance": 0, "flowSuccess": 0.84, "loadBudget": 0.15, "easing": false, "daysSinceInstall": 3, "tasteImpressions": 120 },
+          "reason": "follow"
+        }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000102",
+        "name": "level_belief",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:20:00.000Z",
+        "appVersion": "1.0 (1)",
+        "platform": "ios",
+        "properties": {
+          "targetLanguage": "fr",
+          "belief": { "A1": 0.12, "A2": 0.71, "B1": 0.15, "B2": 0.02 },
+          "levelRead": "A2",
+          "probesAsked": 5
         }
       },
       {

@@ -24,6 +24,7 @@ import type { Config } from "./config.ts";
 import { EVENTS_V2, SEARCH_TEXT_PROPERTIES } from "./events_v2_catalog.ts";
 import { matchesType } from "./events_v2_contract.ts";
 import type { EventSpec } from "./events_v2_contract.ts";
+import { DECISION_LOG_EVENTS, decisionProblems, levelBeliefProblems, namesKidsBuild } from "./feed_decision.ts";
 
 export type EventsConfig = typeof CONFIG.events;
 
@@ -197,6 +198,11 @@ function eventV2Problem(e: Record<string, unknown>, now: Date, cfg: EventsConfig
     }
     if (!matchesType(type, value)) return "bad_property_value";
   }
+  // Engine v3 (design §6, §7.2): the decision log is never a Kids build's, and a decision's probabilities,
+  // alternatives and maps obey `_shared/feed_decision.ts`.
+  if ((DECISION_LOG_EVENTS.includes(name) || Object.hasOwn(props, "decisionId")) && namesKidsBuild(e)) return "kids_not_logged";
+  if (name === "feed_decision" && decisionProblems(props).length > 0) return "bad_decision";
+  if (name === "level_belief" && levelBeliefProblems(props).length > 0) return "bad_level_belief";
   return null;
 }
 

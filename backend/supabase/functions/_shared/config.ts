@@ -2586,3 +2586,115 @@ export const KIDS_CONFIG = {
     validDays: 21,
   },
 } as const;
+
+// MARK: - Engine v3, backend half (docs/engine-v3-design.md §5 items 1, 2 and 8; owner decisions D2–D4 of
+// 10 December 2026, docs/decisions/engine-v3-2026-12-10.md). Edit only inside this block.
+
+export const ENGINE_V3_CONFIG = {
+  /**
+   * Content-derived priors (item 2, design §2.3 C2): a completion rate every item starts from before anyone
+   * has seen it, entered as pseudo-impressions so the existing smoothing hands over to real data by itself.
+   * `_shared/item_prior.ts` computes it; migration 0072 stores it and the candidate SQL orders by it.
+   */
+  itemPrior: {
+    /** Version of the formula and these numbers; a higher version recomputes every stored prior. */
+    version: 1,
+    /** Pseudo-impressions the prior counts for (design: 12, against the smoothing's k = 20). 0 switches the prior off everywhere. */
+    pseudoImpressions: 12,
+    /** Videos whose prior one `enrich` run may compute, and days after which a stored prior is recomputed anyway. */
+    maxPerRun: 400,
+    recomputeAfterDays: 7,
+    /**
+     * YouTube statistics (owner decision D3). A video is compared ONLY with its own channel's other pool videos,
+     * so a large channel gains nothing over a small one, and the whole term is capped.
+     * Popularity is age-adjusted: ln(views + 1) − ageExponent · ln(ageDays + 1). Measured on the live French pool
+     * on 10 December 2026 (3,862 videos in 72 channels of five or more): the within-channel slope of ln(views)
+     * on ln(age) is 0.67, and the residual around the channel's median has a standard deviation of 1.36.
+     */
+    youtube: {
+      ageExponent: 0.65,
+      /** A channel needs this many pool videos with the statistic before its median is a reference; below it the term is 0. */
+      minChannelVideos: 5,
+      /** Logit shift at saturation, and the residual (in ln units) at which tanh reaches 0.76 of it. */
+      viewsWeight: 0.45,
+      viewsScale: 1.4,
+      /** Likes per view against the channel's median likes per view, as a log ratio. */
+      likesWeight: 0.25,
+      likesScale: 0.6,
+      /** Views below this give no like ratio (a handful of views is noise). */
+      minViewsForLikes: 200,
+      /** The cap on views + likes together, in logit units (D3: "capped and kept within each channel"). */
+      cap: 0.6,
+    },
+    /** Curation already stored with the item (logit units): an approved channel, a learner-friendly video, the hand-picked starter set. */
+    curation: { approvedChannel: 0.1, learnerFriendly: 0.15, starter: 0.25 },
+    /** A judge's learner-appeal score (0…1, 0.5 neutral) for Okiri's own items: logit shift at 0 and at 1. */
+    judgeWeight: 0.6,
+    /** The cap on every term together (logit units), and the rates no prior leaves. */
+    totalCap: 1.0,
+    minPrior: 0.05,
+    maxPrior: 0.9,
+  },
+  /**
+   * Decision logging, server half (item 1, design §6; owner decision D2). Migration 0071 holds the tables;
+   * its SQL defaults must equal the numbers here (feed_serve_log_test checks the migration).
+   */
+  logging: {
+    /** Writes one `feed_serve_log` row per v2 feed response. false stops the writes at once (the response is unchanged). */
+    serveLogEnabled: true,
+    /** Most items and most topic hints one serve-log row keeps. */
+    serveLogMaxItems: 200,
+    serveLogMaxTopics: 20,
+    /** Days a serve-log row is kept (the raw events' retention, CONFIG.stats.rawEventRetentionDays). */
+    serveLogRetentionDays: 180,
+    /** Months a de-identified training row is kept (D2: 24). */
+    trainingRetentionMonths: 24,
+    /**
+     * Days after a decision before its training row is built, so late outcomes (offline queues) have arrived and a
+     * learner who deletes their data in that time leaves no training row at all.
+     */
+    trainingLagDays: 3,
+    /** Most days one nightly run builds (it catches up over several nights after an outage). */
+    trainingMaxDaysPerRun: 14,
+    /** A build that never names a Kids app: events whose platform or app version matches are refused and never built. */
+    kidsMarker: "kids",
+    /** Version of `item_feature_snapshot` rows, and how many `enrich` writes per run. */
+    featureSnapshotVersion: 1,
+    featureSnapshotMaxPerRun: 400,
+    /** Most alternatives one decision lists, and the slack allowed on a sum of probabilities. */
+    maxAlternatives: 5,
+    probabilitySlack: 1e-6,
+  },
+  /**
+   * The topic tagger (item 8, design §2.3 C8; owner decision D4). Built because the measurement of 10 December
+   * 2026 found the heaviest tag off topic on 43 of 100 hand-checked pool items (docs/plan-24h-status.md;
+   * backend/tools/topics/golden/). A classifier reads an item's title and description and answers with nodes of
+   * the topic tree; `_shared/topic_classifier.ts` holds it, `enrich` runs it.
+   */
+  tagger: {
+    /** false: no classifier call is made and tagging runs on YouTube's labels alone, as before. */
+    enabled: true,
+    /** The tagger version written beside each item's tags once a classifier has tagged it (CONFIG.topics.taggerVersion is 1: the pool is re-tagged as the daily cap allows). */
+    version: 2,
+    /** Classifier calls a day at most (the pool of about 4,800 videos is re-tagged in about four days; new videos after that are a few hundred a day). */
+    dailyCap: 1_500,
+    /** One call's timeout, ms, and the failures in a row after which a run stops asking (a provider that is down is not hammered). */
+    timeoutMs: 8_000,
+    maxConsecutiveFailures: 3,
+    /** Trust of the classifier's tags in the merge: above YouTube's own labels (0.7), level with a channel's defaults (1). */
+    llmTrust: 1,
+    /**
+     * When the classifier answered, YouTube's labels and category keep only the nodes on the path of one of its
+     * nodes (they can support or sharpen its answer, never add "Lifestyle" beside "Recipes").
+     */
+    classifierLeads: true,
+    /** Description characters the classifier reads. */
+    descriptionChars: 600,
+    /**
+     * Wall-clock budget of the tagging pass in one `enrich` run with a live classifier, ms. The same as FE-4's
+     * (CONFIG.topics.tagTimeBudgetMs), so a run is no longer than before; calls are made one at a time, about ten
+     * a run, which is about the daily cap over a day of runs.
+     */
+    timeBudgetMs: 15_000,
+  },
+} as const;

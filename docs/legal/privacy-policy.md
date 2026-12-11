@@ -72,7 +72,10 @@ When you are signed in, the app backs up your progress to our servers. The backu
 **What:** events such as "card shown", "video watched for 12 seconds", "word tapped" (we record how common the word
 is, **not the word itself**), "answer correct", "followed a channel", and your answers to short in-app questions
 (for example "How much French do you know?", recorded as a fixed choice, never free text). Each event carries the
-app version, the platform, the language you are learning, and a session code.
+app version, the platform, the language you are learning, and a session code. A "card shown" event also says why
+Okiri chose that card: the app's own estimates at that moment (for example, how likely it thought you were to finish
+the video, and how hard it judged the video for your level), and the other cards it could have shown instead. Our
+servers also keep the list of cards each feed page offered.
 
 **Identifiers:** the install ID, plus your account ID when you are signed in.
 
@@ -81,6 +84,11 @@ app version, the platform, the language you are learning, and a session code.
 **Why:** to rank and improve your feed (for example, not showing you the same video twice), to measure whether
 people actually learn, and to find and fix problems. We do this ourselves, on our own servers. We don't use an
 outside analytics company.
+
+**Improving recommendations:** we also use what was shown and what happened next (watched, skipped, saved) to
+improve how Okiri chooses cards for everyone. For this we build a separate record a few days later, with your
+account ID, install ID and session code removed, and keep it for up to 24 months (section 8). It never contains
+what you type, the words you know, or your voice. Okiri Kids keeps no such records.
 
 ### 3.5 Kiri, scenes, translations and your answers {#ai-features}
 
@@ -309,6 +317,8 @@ The app itself uses no advertising or tracking cookies. YouTube's player may sto
 |---|---|
 | Account and learning progress | Until you delete your account |
 | Usage events | About 6 months. After that we keep only totals (for example, how often a video was watched) that don't identify you |
+| The list of cards each feed page offered | About 6 months |
+| De-identified records used to improve recommendations (what was shown, why, and what happened; no account ID, install ID or session code) | Up to 24 months. Records made while you were signed in are deleted when you delete your account |
 | Your "already seen" list | Until you delete your account. Items you didn't finish drop off after about 30 days |
 | Follows, Kiri's memory, consent records, reports you sent | Until you remove them or delete your account |
 | Voice recordings | Not kept by us. Our speech providers process them under their own terms |
@@ -335,6 +345,11 @@ The app itself uses no advertising or tracking cookies. YouTube's player may sto
 address on your account (with Sign in with Apple, that may be a private relay address) and ask us to delete your
 account. We may ask you to confirm it's you. We aim to finish within 7 days, and always within 30 days. See also
 [{{SITE_URL}}/delete-account]({{SITE_URL}}/delete-account).
+
+The de-identified records we use to improve recommendations (section 3.4) are built a few days after the event. If
+you delete your account or your data before then, no such record is made. Records already made while you were
+signed in are deleted with your account. Records made while you used Okiri without an account are not linked to
+your device, so we cannot find them to delete them one by one; they expire after 24 months at the latest.
 
 Deleting your Okiri data doesn't affect anything on YouTube or in your Apple or Google account.
 

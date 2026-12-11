@@ -114,15 +114,19 @@ extension FeedSimulationFast {
         // learner has no placement, so it is asked). The day-one prediction counts below did
         // not move in either re-recording. Re-recorded again for engine v3's per-learner
         // calibration (11 Dec): P(complete) now follows what this learner finishes, which
-        // moves which cards are shown; the day-one prediction counts did not move.
-        #expect(sim.sessions.map { "\($0.flowOutcomes.successes)/\($0.flowOutcomes.total)" } == ["24/39", "15/25", "19/29"])
+        // moves which cards are shown; the day-one prediction counts did not move. And once
+        // more for the slot's draw and exploration by posterior (11 Dec): an ordinary slot
+        // is now a draw among its best candidates and an exploration slot follows the
+        // domain posteriors. With calibration alone the trace read 24/39, 15/25, 19/29 with
+        // 22 and 19 below.
+        #expect(sim.sessions.map { "\($0.flowOutcomes.successes)/\($0.flowOutcomes.total)" } == ["22/34", "23/36", "25/36"])
         let first = try #require(sim.sessions.first?.difficulty)
         #expect(first.scoredVideos == 150)
         #expect(first.trueComfort == 85)
         #expect(first.predictedInTruthWindow == 142)
         #expect(first.predictedComfort == 143)
         let video = sim.sessions.flatMap { $0.difficulty?.displays ?? [] }.filter { $0.record.kind.isVideo }
-        #expect(video.reduce(0) { $0 + $1.failures } == 22)
+        #expect(video.reduce(0) { $0 + $1.failures } == 19)
         #expect(video.count { ($0.record.reaction?.wordTaps ?? 0) >= Tuning.feedFlowHardWordTaps && $0.failures > 0 } == 19)
     }
 

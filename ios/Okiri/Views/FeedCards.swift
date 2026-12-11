@@ -810,6 +810,7 @@ struct FeedSubtitleView: View {
     /// Wave 4: tapping a caption word or line goes back to that line, on every video.
     private func replay(_ line: TranscriptSegment) {
         Haptics.tap()
+        model.replayedLine(on: item)   // engine v3: a line the learner went back to is a signal
         controller.seek(to: VideoCaptionReplay.seekTarget(lineStart: line.start, window: item.playWindow))
     }
 }

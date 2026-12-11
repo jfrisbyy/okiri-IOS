@@ -198,6 +198,10 @@ nonisolated enum TelemetryEventName: String, CaseIterable, Hashable, Sendable {
     case playbackFirstFrame = "playback_first_frame"
     /// Wave 5 (source pages): a source's page opened (a light taste signal).
     case sourcePageOpen = "source_page_open"
+    /// Engine v3 (design §6.2): what the engine knew and chose for one impression (`FeedDecisionLog`).
+    case feedDecision = "feed_decision"
+    /// Engine v3 (owner decision D1): the belief over levels after a day's cold answers, at most one a day.
+    case levelBelief = "level_belief"
 }
 
 /// The privacy allowlist: which properties each event may carry. The ONLY place a
@@ -213,17 +217,18 @@ nonisolated enum TelemetryCatalog {
         .feedRequest: ["countsBySource", "rankerConfigVersion", "latencyMs", "fallback"],
         .feedCardView: ["kind", "itemId", "position", "source", "sourceScore", "propensity", "slotPropensity", "value", "valueTerms",
                         "coverage", "coverageClass", "explore", "reason", "topicL1", "topicL2", "slotType",
-                        "support", "speed"],
-        .feedCardExit: ["itemId", "dwellMs", "watchedMs", "completion", "windowMs", "maxProgress", "loops", "fastSkip"],
-        .feedCardAction: ["action", "itemId", "reason"],
-        .feedDifficulty: ["answer", "itemId", "coverage"],
-        .subtitleToggle: ["on", "itemId"],
-        .wordTap: ["itemId", "band", "knownBefore", "tMs", "lemmaId"],
+                        "support", "speed", "decisionId", "sessionCardIndex"],
+        .feedCardExit: ["itemId", "dwellMs", "watchedMs", "completion", "windowMs", "maxProgress", "loops", "fastSkip",
+                        "decisionId", "deliberateReplay"],
+        .feedCardAction: ["action", "itemId", "reason", "decisionId"],
+        .feedDifficulty: ["answer", "itemId", "coverage", "decisionId"],
+        .subtitleToggle: ["on", "itemId", "decisionId"],
+        .wordTap: ["itemId", "band", "knownBefore", "tMs", "lemmaId", "decisionId"],
         .sayItAttempt: ["itemId", "scoreBand", "conceptId"],
         .learningCardView: ["kind", "cardId", "conceptId", "packId", "evidenceKinds", "plannerValue", "plannerTerms",
                             "slotIndex"],
         .learningCardAnswer: ["kind", "correct", "cardId", "conceptId", "lemmaBand", "evidenceKind", "latencyMs",
-                              "firstTry"],
+                              "firstTry", "decisionId"],
         .learningCardSkip: ["kind", "cardId", "dwellMs"],
         .packAnswer: ["packId", "itemIndex", "correct", "band"],
         .newsOpen: ["itemId", "outlet", "bucket", "summaryLevel", "readMs", "openedOriginal"],
@@ -241,6 +246,11 @@ nonisolated enum TelemetryCatalog {
         .playbackUnavailable: ["itemId", "videoId", "code", "surface", "country", "preloaded"],
         .playbackFirstFrame: ["itemId", "ms", "preloaded"],
         .sourcePageOpen: ["kind", "ref", "from", "itemId", "layout", "resumed"],
+        // Engine v3 (design §6.2). No title, text, word or lemma id has a property here.
+        .feedDecision: ["decisionId", "itemId", "kind", "position", "sessionCardIndex", "slotType", "propensity", "candidates",
+                        "policy", "alternativesSampled", "altItemIds", "altValues", "altPropensities", "item", "topicNodes",
+                        "topicWeights", "bandShares", "value", "terms", "pred", "taste", "comprehension", "learner", "reason"],
+        .levelBelief: ["belief", "levelRead", "probesAsked"],
     ]
 
     /// Names that never leave the device on ANY event, whatever an allowlist says:
@@ -259,6 +269,13 @@ nonisolated enum TelemetryCatalog {
     /// Whether a whole owner-gated event may be sent (decision 6).
     static func isAllowed(_ name: TelemetryEventName) -> Bool {
         name == .vocabEstimate ? Tuning.telemetrySendsVocabEstimate : true
+    }
+
+    /// Whether this BUILD may send an event. The engine's decision log never leaves a
+    /// build that names itself Kids (design §7.2; the server refuses it too).
+    static func isAllowed(_ name: TelemetryEventName, appVersion: String?, platform: String?) -> Bool {
+        guard FeedDecisionLog.events.contains(name) else { return true }
+        return Tuning.decisionLogEnabled && FeedDecisionLog.isAllowed(appVersion: appVersion, platform: platform)
     }
 
     /// The event's properties with everything not allowed stripped; nil when the
@@ -314,6 +331,8 @@ nonisolated struct TelemetryRecord: Hashable, Sendable {
 /// The slot a card filled (events_v2.json `slotType`).
 nonisolated enum TelemetrySlot: String, Hashable, Sendable {
     case content, learning, explore
+    /// Engine v3: a slot the follow share asked for, and a slot of the first session's script.
+    case follow, script
 }
 
 /// What the ranker knew about a card when it placed it (FE-8 to FE-11 fill these in;
@@ -335,6 +354,10 @@ nonisolated struct FeedImpressionContext: Hashable, Sendable {
     /// `dual`, `target` or `none`.
     var support: String? = nil
     var speed: Double? = nil
+    /// Engine v3: the id of the decision this impression belongs to (`feed_decision`),
+    /// and the card's index among the session's impressions.
+    var decisionId: String? = nil
+    var sessionCardIndex: Int? = nil
 }
 
 /// The engagement actions `feed_card_action` reports.
@@ -416,6 +439,8 @@ nonisolated enum TelemetryEvents {
         if let v = context.topicL2 { p["topicL2"] = .int(v) }
         if let v = context.support { p["support"] = .string(v) }
         if let v = context.speed { p["speed"] = .double(v) }
+        if let v = context.decisionId { p["decisionId"] = .string(v) }
+        if let v = context.sessionCardIndex { p["sessionCardIndex"] = .int(v) }
         return TelemetryRecord(name: .feedCardView, properties: p)
     }
 
@@ -423,7 +448,7 @@ nonisolated enum TelemetryEvents {
     /// card's PLAY WINDOW watched (a clip's window, a Short's length), 0 when it has none
     /// (news, a clip still being prepared); a fast skip is under `Tuning.feedFastSkipSeconds`.
     static func exit(_ item: FeedItem, dwellSeconds: Double, watchedSeconds: Double?,
-                     maxProgress: Double? = nil, loops: Int? = nil) -> TelemetryRecord {
+                     maxProgress: Double? = nil, loops: Int? = nil, deliberateReplay: Bool = false) -> TelemetryRecord {
         let watched = max(0, watchedSeconds ?? 0)
         var p: TelemetryProperties = [
             "itemId": .string(TelemetryCatalog.wireId(item.id)),
@@ -435,6 +460,8 @@ nonisolated enum TelemetryEvents {
         if let window = item.playWindow, window.duration > 0 { p["windowMs"] = .int(ms(window.duration)) }
         if let maxProgress { p["maxProgress"] = .double(min(1, max(0, maxProgress))) }
         if let loops { p["loops"] = .int(max(0, loops)) }
+        // Engine v3: the learner went back to a caption line on this card (a replay gesture, never an idle loop).
+        if deliberateReplay { p["deliberateReplay"] = .bool(true) }
         return TelemetryRecord(name: .feedCardExit, properties: p)
     }
 
@@ -892,7 +919,8 @@ final class Telemetry {
     func record(_ record: TelemetryRecord, language: String? = nil, now: Date = Date()) -> TelemetryEvent? {
         var stamp = context()
         if let language { stamp.targetLanguage = language }
-        guard TelemetryCatalog.sanitize(record.name, record.properties) != nil else {
+        guard TelemetryCatalog.sanitize(record.name, record.properties) != nil,
+              TelemetryCatalog.isAllowed(record.name, appVersion: appVersion, platform: Tuning.telemetryPlatform) else {
             droppedCount += 1
             return nil
         }

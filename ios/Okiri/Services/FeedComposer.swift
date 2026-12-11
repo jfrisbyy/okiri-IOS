@@ -25,6 +25,18 @@
 //  as explore or adjacent, or whose domain the bandit knows little about; its "why"
 //  line says so honestly.
 //
+//  Engine v3 (docs/engine-v3-design.md §2.3 C1 and C4, §6.1 rule 3):
+//   • An ordinary slot is a DRAW among the `feedChoiceTopCandidates` best candidates
+//     that keep the rules and sit within `feedChoiceValueWindow` of the best, with
+//     p ∝ exp(V / T) and a small uniform share, so every choice has a known
+//     probability that the decision log can record. The best card still wins about
+//     nine times in ten, and a clearly worse card is never drawn. A best-first choice had no probability, so
+//     nothing logged could be evaluated against another policy.
+//   • An exploration slot goes to the explorable domain whose draw from its Beta
+//     posterior is highest (one draw per domain per compose), not to the domain seen
+//     least: a domain skipped twice is "little seen" too. Promising domains are tried
+//     more, poor ones fade, and none is ruled out.
+//
 //  View-free and language-agnostic: nodes and domains are the tree's ids (or the
 //  card's `FeedTopic` when no tree resolves it), never names.
 //
@@ -56,6 +68,9 @@ nonisolated struct FeedComposerFacts: Hashable, Sendable {
     var isNews: Bool = false
     /// The card's creator key, worked out once (creator spacing reads it on every check).
     var creatorKey: String = ""
+    /// Engine v3: this compose's draw from the posterior of the card's domain (0…1), for
+    /// exploration by posterior. Nil: none was drawn (the least-seen rule decides).
+    var exploreDraw: Double? = nil
 }
 
 /// One scored candidate as the composer sees it.
@@ -92,9 +107,28 @@ nonisolated struct FeedComposerMark: Hashable, Sendable {
     var slotPropensity: Double? = nil
 }
 
+/// A candidate the slot's draw could have taken instead (engine v3, the decision log).
+nonisolated struct FeedComposerAlternative: Hashable, Sendable {
+    /// Its index in the candidates the choice was made among.
+    var index: Int
+    /// The probability the draw gave it.
+    var propensity: Double
+}
+
 nonisolated struct FeedComposerChoice {
     let index: Int
+    /// Set on an exploration slot only: the conditional probability within the eligible,
+    /// equal-scored exploration group.
     var slotPropensity: Double? = nil
+    // Engine v3 (the decision log):
+    /// The probability the slot's rule gave this candidate (1 for a choice with no draw).
+    var propensity: Double = 1
+    /// Candidates that could have filled the slot under the rules it was filled with.
+    var eligible: Int = 1
+    /// The other candidates of an ordinary slot's draw, best first.
+    var alternatives: [FeedComposerAlternative] = []
+    /// On an exploration slot: the domains of the eligible explorable candidates.
+    var exploreDomains: [String] = []
 }
 
 // MARK: - Composer
@@ -107,7 +141,8 @@ nonisolated enum FeedComposer {
     /// `FeedTopic`; its coverage class from the value; whether it is sensitive,
     /// followed, and explorable.
     static func facts(for item: FeedItem, value: FeedValue?, tree: FeedTopicTree,
-                      taste: (any TasteScoring)?, followed: Bool) -> FeedComposerFacts {
+                      taste: (any TasteScoring)?, followed: Bool,
+                      exploreDraws: [Int: Double] = [:]) -> FeedComposerFacts {
         let resolved = tree.count > 0 ? tree.resolve(item.topics, fallback: nil) : []
         let top = resolved.max { $0.w != $1.w ? $0.w < $1.w : $0.id > $1.id }
         var nodeKey = ""
@@ -137,7 +172,51 @@ nonisolated enum FeedComposer {
                                  coverageClass: value?.comprehension.coverageClass,
                                  sensitive: sensitive, followed: followed, explorable: explorable,
                                  exploreSeen: novelty ?? 0,
-                                 isNews: item.kind == .news, creatorKey: item.source.creatorKey)
+                                 isNews: item.kind == .news, creatorKey: item.source.creatorKey,
+                                 exploreDraw: explorable ? domainId.flatMap { exploreDraws[$0] } : nil)
+    }
+
+    // MARK: The slot's draw (engine v3)
+
+    /// The probabilities of an ordinary slot's draw over its best candidates' values
+    /// (best first): p ∝ exp(V / `feedChoiceTemperature`), mixed with a uniform share of
+    /// `feedChoiceUniformShare` so that no candidate's probability is negligible (a
+    /// logged probability near zero makes its record useless for evaluating any other
+    /// policy). They sum to 1.
+    static func drawProbabilities(values: [Double]) -> [Double] {
+        guard let best = values.max(), !values.isEmpty else { return [] }
+        let t = max(1e-6, Tuning.feedChoiceTemperature)
+        let weights = values.map { $0.isFinite ? exp(($0 - best) / t) : 0 }
+        let total = weights.reduce(0, +)
+        guard total > 0 else { return values.map { _ in 1 / Double(values.count) } }
+        let uniform = min(1, max(0, Tuning.feedChoiceUniformShare))
+        return weights.map { (1 - uniform) * $0 / total + uniform / Double(values.count) }
+    }
+
+    /// Which of `probabilities` a uniform `roll` in 0..<1 lands on.
+    static func drawIndex(_ probabilities: [Double], roll: Double) -> Int {
+        var left = min(1, max(0, roll.isFinite ? roll : 0)) * probabilities.reduce(0, +)
+        for (i, p) in probabilities.enumerated() {
+            left -= p
+            if left < 0 { return i }
+        }
+        return max(0, probabilities.count - 1)
+    }
+
+    /// The chance that `domain` holds the highest draw among `domains`, estimated from
+    /// `feedExplorePropensitySamples` joint draws of their posteriors (`draw` gives one
+    /// draw of every domain, by key). Smoothed, so it is never 0 or above 1.
+    static func explorePropensity(of domain: String, among domains: [String], draw: () -> [String: Double]) -> Double {
+        let rivals = Set(domains).subtracting([domain])
+        guard !rivals.isEmpty else { return 1 }
+        let rounds = max(1, Tuning.feedExplorePropensitySamples)
+        var wins = 0
+        for _ in 0..<rounds {
+            let drawn = draw()
+            let mine = drawn[domain] ?? 0
+            if rivals.allSatisfy({ (drawn[$0] ?? 0) < mine }) { wins += 1 }
+        }
+        return (Double(wins) + 0.5) / (Double(rounds) + 1)
     }
 
     // MARK: Exploration slots
@@ -267,7 +346,8 @@ nonisolated enum FeedComposer {
                           context: FeedComposerContext, exploration: Bool = false, lastResort: Bool = false,
                           slotsLeft: Int = Int.max, zoneFirm: Bool = false,
                           declaredInterests: Set<FeedTopic> = [],
-                          scripted: Bool = false, exempt: (FeedItem) -> Bool = { _ in false }) -> FeedComposerChoice? {
+                          scripted: Bool = false, roll: Double? = nil,
+                          exempt: (FeedItem) -> Bool = { _ in false }) -> FeedComposerChoice? {
         guard !candidates.isEmpty else { return nil }
         let othersCanFill = candidates.lazy.filter { !$0.facts.isNews }.count >= min(slotsLeft, candidates.count)
         let recentCreators = Set(state.recentCreators.suffix(max(0, Tuning.feedCreatorSpacing - 1)))
@@ -299,17 +379,40 @@ nonisolated enum FeedComposer {
                 (!explorePass || c.facts.explorable) && zoned(c, step) && spaced(c) && rules(c, level)
             }
             guard var first = candidates.firstIndex(where: eligible) else { return nil }
+            var open: [Int] = []
+            var drawn: [Int] = []
+            var probabilities: [Double] = []
             if explorePass {
-                // An exploration slot goes to the domain the learner has seen LEAST (engine
-                // audit A5); among equals, the best card by value (the earliest).
-                first = candidates.indices.filter { eligible(candidates[$0]) }
-                    .min { a, b in
-                        let sa = candidates[a].facts.exploreSeen, sb = candidates[b].facts.exploreSeen
-                        return sa != sb ? sa < sb : a < b
-                    } ?? first
+                open = candidates.indices.filter { eligible(candidates[$0]) }
+                let byPosterior = Tuning.feedExploreByPosterior && open.contains { candidates[$0].facts.exploreDraw != nil }
+                // Engine v3: an exploration slot goes to the domain whose draw from its
+                // posterior is highest. Without draws, to the domain the learner has seen
+                // LEAST (engine audit A5). Among equals, the best card by value (the earliest).
+                first = open.min { a, b in
+                    if byPosterior {
+                        let da = candidates[a].facts.exploreDraw ?? -1, db = candidates[b].facts.exploreDraw ?? -1
+                        return da != db ? da > db : a < b
+                    }
+                    let sa = candidates[a].facts.exploreSeen, sb = candidates[b].facts.exploreSeen
+                    return sa != sb ? sa < sb : a < b
+                } ?? first
+            } else if let roll, !scripted, Tuning.feedChoiceSampled {
+                // Engine v3: an ordinary slot is a draw among its best candidates (they come
+                // best first), so the choice has a probability the decision log can record.
+                // Only candidates close to the best in value enter it: the uniform share must
+                // never put a clearly worse card on screen.
+                var best: Double? = nil
+                for index in candidates.indices where eligible(candidates[index]) {
+                    let value = candidates[index].score.total
+                    if let best, value < best - Tuning.feedChoiceValueWindow { break }
+                    if best == nil { best = value }
+                    drawn.append(index)
+                    if drawn.count >= max(1, Tuning.feedChoiceTopCandidates) { break }
+                }
+                probabilities = drawProbabilities(values: drawn.map { candidates[$0].score.total })
+                first = drawn[drawIndex(probabilities, roll: roll)]
             }
-            let baseline = candidates[first]
-            func equivalent(_ candidate: FeedComposerCandidate) -> Bool {
+            func equivalent(_ candidate: FeedComposerCandidate, to baseline: FeedComposerCandidate) -> Bool {
                 candidate.item.kind == baseline.item.kind && candidate.zone == baseline.zone
                     && candidate.facts.coverageClass == baseline.facts.coverageClass
                     && candidate.facts.followed == baseline.facts.followed
@@ -318,23 +421,52 @@ nonisolated enum FeedComposer {
                         == (baseline.score.value?.total ?? baseline.score.total)
                     && eligible(candidate)
             }
-            let afterFirst = candidates.indices.dropFirst(first + 1)
             if explorePass {
+                let baseline = candidates[first]
                 // The ranker has already shuffled equal scores with independent seeded jitter.
                 let tied = scripted ? 1 : 1 + candidates.indices.count {
-                    $0 != first && candidates[$0].facts.exploreSeen == baseline.facts.exploreSeen && equivalent(candidates[$0])
+                    $0 != first && candidates[$0].facts.exploreSeen == baseline.facts.exploreSeen
+                        && equivalent(candidates[$0], to: baseline)
                 }
-                return FeedComposerChoice(index: first, slotPropensity: 1 / Double(tied))
+                var domains: [String] = []
+                for index in open where !domains.contains(candidates[index].facts.domainKey) {
+                    domains.append(candidates[index].facts.domainKey)
+                }
+                return FeedComposerChoice(index: first, slotPropensity: 1 / Double(tied), propensity: 1 / Double(tied),
+                                          eligible: open.count, exploreDomains: domains)
             }
-            guard !declaredInterests.isEmpty, !baseline.facts.sensitive,
-                  baseline.facts.coverageClass != .ineligible,
-                  !declaredInterests.contains(baseline.item.topic),
-                  baseline.score.value != nil else { return FeedComposerChoice(index: first) }
-            let preferred = afterFirst.first { index in
-                let candidate = candidates[index]
-                return declaredInterests.contains(candidate.item.topic) && equivalent(candidate)
+            /// A declared interest breaks a tie between equal cards: the card a pick settles on.
+            func settled(_ index: Int) -> Int {
+                let baseline = candidates[index]
+                guard !declaredInterests.isEmpty, !baseline.facts.sensitive,
+                      baseline.facts.coverageClass != .ineligible,
+                      !declaredInterests.contains(baseline.item.topic),
+                      baseline.score.value != nil else { return index }
+                return candidates.indices.first { other in
+                    other != index && declaredInterests.contains(candidates[other].item.topic)
+                        && equivalent(candidates[other], to: baseline)
+                } ?? index
             }
-            return FeedComposerChoice(index: preferred ?? first)
+            let chosen = settled(first)
+            var choice = FeedComposerChoice(index: chosen)
+            guard !drawn.isEmpty else { return choice }
+            // The draw's probabilities, each on the card its pick settles on: the chosen card's
+            // probability, what else the draw could have taken, and how many candidates kept the rules.
+            var mass: [Int: Double] = [:]
+            var order: [Int] = []
+            for (index, probability) in zip(drawn, probabilities) {
+                let final = settled(index)
+                if mass[final] == nil { order.append(final) }
+                mass[final, default: 0] += probability
+            }
+            choice.propensity = mass[chosen] ?? 1
+            choice.alternatives = order.filter { $0 != chosen }
+                .map { FeedComposerAlternative(index: $0, propensity: mass[$0] ?? 0) }
+                .sorted { $0.propensity != $1.propensity ? $0.propensity > $1.propensity : $0.index < $1.index }
+            var kept = 0
+            for candidate in candidates where eligible(candidate) { kept += 1 }
+            choice.eligible = kept
+            return choice
         }
         for explorePass in passes {
             if zoneFirm {

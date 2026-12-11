@@ -3196,6 +3196,48 @@ nonisolated extension Tuning {
     /// The share of each step that goes to the learner's bias (the rest to the kind's offset).
     static let feedCalibrationBiasShare: Double = 0.6
 
+    // MARK: The slot's draw and the decision log (Services/FeedComposer.swift, Services/FeedDecisionLog.swift)
+    /// An ordinary content slot is a draw among its best candidates (off: best first, as before).
+    static let feedChoiceSampled: Bool = true
+    /// How many of the best rule-passing candidates an ordinary slot draws among.
+    static let feedChoiceTopCandidates: Int = 5
+    /// A candidate further than this below the best in value never enters the draw.
+    static let feedChoiceValueWindow: Double = 0.3
+    /// The draw's temperature on the value scale: p ∝ exp(V / T), set so that the best
+    /// card wins about nine times in ten (design §6.1 rule 3). Measured on the real engine
+    /// (three simulated viewers, four days, 190 ordinary slots; the best and second-best
+    /// values differ by 0.05 at the median): the best card wins 55 % of draws at the
+    /// lab's 0.08, 80 % at 0.02, 88 % at 0.01 and 92 % at 0.005.
+    static let feedChoiceTemperature: Double = 0.0075
+    /// The share of the draw spread evenly over the candidates, so that no logged
+    /// probability falls under about 0.01 (the server half's replay finding).
+    static let feedChoiceUniformShare: Double = 0.05
+
+    /// The decision log is recorded (`feed_decision`, `level_belief`). Never in a Kids build, whatever this says.
+    static let decisionLogEnabled: Bool = true
+    /// A build whose version or platform contains this sends no decision log (the server's own marker).
+    static let decisionLogKidsMarker: String = "kids"
+    /// The share of decisions that list the candidates not chosen (bounds the volume).
+    static let decisionLogAlternativesShare: Double = 0.2
+    /// Alternatives listed at most, and topic nodes in the feature snapshot.
+    static let decisionLogMaxAlternatives: Int = 5
+    static let decisionLogMaxTopics: Int = 3
+    /// The experiment arm, embedding model and tagger a decision names until each exists.
+    static let decisionLogDefaultArm: String = "control"
+    static let decisionLogEmbedModel: String = "none"
+    static let decisionLogTaggerVersion: Int = 0
+
+    // MARK: The line replay signal (Services/FeedModel.swift)
+    /// A word looked up within this many seconds of going back to its line takes that replay
+    /// back: the caption views replay a tapped word's line, and a lookup is not a replay.
+    static let feedReplayLookupSeconds: Double = 1
+
+    // MARK: Exploration by posterior (Services/FeedComposer.swift)
+    /// An exploration slot goes to the domain with the highest posterior draw (off: the least seen).
+    static let feedExploreByPosterior: Bool = true
+    /// Joint draws behind the logged probability of an exploration slot's domain.
+    static let feedExplorePropensitySamples: Int = 32
+
     // MARK: Feed bugs, 11 December (session F13b): captions state, the pager's settle rule
     /// The note on a video post while its timed captions are being fetched (English UI copy).
     static let feedCaptionsLoadingNote: String = "Captions loading…"

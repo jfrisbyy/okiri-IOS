@@ -22,6 +22,12 @@
 //     the viewer (ground-truth fit < 0.3);
 //   • hidden interest: the hidden node's share on days 3+ above its catalogue share.
 //
+//  THREE SEEDS per viewer (engine v3 backlog item 6, adopted 11 December 2026). One
+//  viewer's week moves a mean of six a long way: over 18 viewer-runs one week's
+//  top-3 lift has a standard deviation of about 2, so the one-seed goldens could not
+//  tell a real change from noise (design §4.1). Every golden below is read over
+//  eighteen viewer-runs; the bars are the audit's.
+//
 
 import Foundation
 import Testing
@@ -34,9 +40,12 @@ struct EvalFeedTasteTests {
     static let days = 6
     static let cards = 30
     static let archetypes: [SimArchetype] = [.beginnerSport, .a2MusicFood, .b1NewsJunkie, .b2Eclectic, .pickySingle, .impatientSkipper]
+    /// The seeds every viewer is run with (the launch suite's).
+    static let seeds: [UInt64] = [3, 11, 29]
 
     struct Row {
         let archetype: SimArchetype
+        var seed: UInt64 = 3
         var topLift = Double.nan
         var topShareDay0 = Double.nan
         var topShareLate = Double.nan
@@ -57,7 +66,7 @@ struct EvalFeedTasteTests {
         await sim.run()
         let viewer = sim.viewer
         let catalogue = SimWorld.french
-        var row = Row(archetype: archetype)
+        var row = Row(archetype: archetype, seed: seed)
         let content = sim.sessions.flatMap { $0.cards }.filter { $0.isContent && $0.node != nil }
         row.contentCards = content.count
         guard !content.isEmpty else { return row }
@@ -104,16 +113,22 @@ struct EvalFeedTasteTests {
     @Test("Feed surfacing scored against the viewer's truth")
     func surfacing() async {
         var rows: [Row] = []
-        for archetype in Self.archetypes { rows.append(await Self.evaluate(archetype)) }
+        for archetype in Self.archetypes {
+            for seed in Self.seeds { rows.append(await Self.evaluate(archetype, seed: seed)) }
+        }
         for r in rows {
-            EvalScorecard.detail(area: Self.area, id: "F-\(r.archetype.rawValue)",
+            EvalScorecard.detail(area: Self.area, id: "F-\(r.archetype.rawValue)-\(r.seed)",
                                  "content \(r.contentCards); top3 day0 \(String(format: "%.2f", r.topShareDay0)) → days3+ \(String(format: "%.2f", r.topShareLate)) (lift ×\(String(format: "%.1f", r.topLift))); disliked days2+ \(String(format: "%.3f", r.dislikedShareLate)) vs catalogue \(String(format: "%.3f", r.dislikedCatalogue)); NI taps \(r.niTaps) node-leak \(String(format: "%.3f", r.niNodeLeak)) creator-same-session \(r.niCreatorSameSession); repeats \(r.repeats); incomprehensible \(String(format: "%.3f", r.incomprehensible)); hidden lift ×\(String(format: "%.1f", r.hiddenLift))")
         }
         var failed: [String] = []
-        let lift = EvalStats.mean(rows.map(\.topLift))
-        if !EvalScorecard.atLeast(Self.area, "F-taste-lift", lift, 2.0, "mean lift of true top-3 nodes, days 3+, over catalogue share") { failed.append("lift") }
+        let lifts = rows.map(\.topLift).filter { !$0.isNaN }
+        let lift = EvalStats.mean(lifts)
+        // How far one viewer-week swings, so a change between two engine states can be told from noise.
+        let sd = lifts.count > 1 ? (lifts.map { pow($0 - lift, 2) }.reduce(0, +) / Double(lifts.count - 1)).squareRoot() : .nan
+        EvalScorecard.detail(area: Self.area, id: "F-noise", "top-3 lift over \(lifts.count) viewer-runs: mean \(String(format: "%.2f", lift)), sd \(String(format: "%.2f", sd)), standard error \(String(format: "%.2f", sd / Double(max(1, lifts.count)).squareRoot()))")
+        if !EvalScorecard.atLeast(Self.area, "F-taste-lift", lift, 2.0, "three seeds: mean lift of true top-3 nodes, days 3+, over catalogue share") { failed.append("lift") }
         let rising = EvalStats.share(rows) { $0.topShareLate > $0.topShareDay0 }
-        if !EvalScorecard.atLeast(Self.area, "F-taste-rising", rising, 1.0, "share of viewers whose top-3 share rose from day 0 to days 3+") { failed.append("rising") }
+        if !EvalScorecard.atLeast(Self.area, "F-taste-rising", rising, 1.0, "three seeds: share of viewer-runs whose top-3 share rose from day 0 to days 3+") { failed.append("rising") }
         let dislikeRows = rows.filter { !$0.dislikedShareLate.isNaN }
         let dislikeRatio = EvalStats.mean(dislikeRows.map { $0.dislikedShareLate / max(1e-9, $0.dislikedCatalogue) })
         if !EvalScorecard.atMost(Self.area, "F-dislike-ratio", dislikeRatio, 0.34, "disliked-domain share days 2+ over its catalogue share") { failed.append("dislike-ratio") }
@@ -130,7 +145,7 @@ struct EvalFeedTasteTests {
         let incomp = rows.map(\.incomprehensible).max() ?? 0
         if !EvalScorecard.atMost(Self.area, "F-incomprehensible", incomp, 0.05, "worst share of content truly incomprehensible to the viewer") { failed.append("incomprehensible") }
         let hidden = EvalStats.share(rows) { $0.hiddenLift > 1 }
-        if !EvalScorecard.atLeast(Self.area, "F-hidden-interest", hidden, 0.5, "share of viewers whose hidden interest is shown above its catalogue share, days 3+") { failed.append("hidden") }
+        if !EvalScorecard.atLeast(Self.area, "F-hidden-interest", hidden, 0.5, "three seeds: share of viewer-runs whose hidden interest is shown above its catalogue share, days 3+") { failed.append("hidden") }
         evalExpect(failed.isEmpty, known: "ENG-FEED", "feed surfacing goldens missed: \(failed)")
     }
 }

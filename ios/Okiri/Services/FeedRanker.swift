@@ -313,14 +313,19 @@ nonisolated struct FeedRanker {
         var seen: [Ranked] = []
         var ineligible: [Ranked] = []
         let holdBack = Tuning.feedValueHoldsBackIneligible && !taste.stretch
+        // Engine v3: one draw from each domain's posterior per compose (exploration by posterior).
+        let exploreDraws: [Int: Double] = Tuning.feedExploreByPosterior
+            ? (scorer.taste?.domainSamples(using: &rng) ?? [:]) : [:]
         for item in pool {
-            var scored = score(item, scorer: scorer)
+            // Engine v3: with the slot's own draw (`FeedComposer.nextChoice`) the order is the
+            // value's, with no jitter: the draw is the only randomness, and it is logged.
+            var scored = Tuning.feedChoiceSampled ? Self.baseScore(item, scorer: scorer) : score(item, scorer: scorer)
             if let bias = context.kindBias[item.kind], bias != 0 {   // context signals
                 scored = FeedScore(total: scored.total + bias, reason: scored.reason, value: scored.value)
             }
             // FE-11: the facts the composition rules read (node, domain, class, follows, explore).
             let facts = FeedComposer.facts(for: item, value: scored.value, tree: scorer.tree, taste: scorer.taste,
-                                           followed: follows?.isFollowed(item) ?? false)
+                                           followed: follows?.isFollowed(item) ?? false, exploreDraws: exploreDraws)
             let zone: FeedSlotZone? = plan.flatMap { plan in
                 plan.zonesFromScorer ? (scored.value?.zone ?? plan.zones.zone(for: item)) : plan.zones.zone(for: item)
             }
@@ -426,7 +431,7 @@ nonisolated struct FeedRanker {
             return false
         }
 
-        func append(_ ranked: Ranked, slotPropensity: Double? = nil) {
+        func append(_ ranked: Ranked, slotPropensity: Double? = nil, decision: FeedSlotDecision? = nil) {
             var item = ranked.item
             let exploration = slotPropensity != nil
             // FE-11: an exploration slot says so honestly (the value read on the slot).
@@ -435,7 +440,13 @@ nonisolated struct FeedRanker {
             FeedComposer.book(ranked, exploration: exploration, slotPropensity: slotPropensity, into: &state)
             marks[item.id] = state.recentMarks.last
             if let value = ranked.score.value {
-                decisions[item.id] = FeedSlotDecision(value: value, calibration: taste.calibration.logit(for: item.kind))
+                // Engine v3: what the composer knew when it placed the card (calibration, the decision log).
+                var made = decision ?? FeedSlotDecision(value: value)
+                made.value = value
+                made.calibration = taste.calibration.logit(for: item.kind)
+                made.loadBudget = scorer.loadBudget
+                made.easing = slotBias == .ease
+                decisions[item.id] = made
             }
             out.append(item)
             contentCount += 1
@@ -570,9 +581,13 @@ nonisolated struct FeedRanker {
         // card, a learning card that is due may open the tail (else it would be pushed back on
         // every swipe and never reach the learner).
         if afterContent && state.contentCards > 0 { insertAfterContent() }
-        func nextUnseen() -> FeedComposerChoice? {
+        func nextUnseen() -> (choice: FeedComposerChoice, decision: FeedSlotDecision?)? {
             let explore = FeedComposer.isExplorationSlot(state, context: composerContext)
-            var selectedPropensity: Double?
+            let wantsFollow = followShare?.want == .follow
+            // Engine v3: the ordinary slot's draw (one roll per slot, from the ranker's seeded generator).
+            let roll = Double.random(in: 0..<1, using: &rng)
+            var selected: FeedComposerChoice?
+            var selectedPositions: [Int] = []
             func pick(_ positions: [Int]) -> Int? {
                 guard !positions.isEmpty else { return nil }
                 let subset = positions.count == unseen.count ? unseen : positions.map { unseen[$0] }
@@ -580,9 +595,10 @@ nonisolated struct FeedRanker {
                 guard let choice = FeedComposer.nextChoice(in: subset, state: state, wanted: wanted, context: composerContext,
                                               exploration: explore, lastResort: emptyFeed() || unseenCannotSpace,
                                               slotsLeft: limit - contentCount, zoneFirm: slotBias == .ease,
-                                              declaredInterests: declaredInterests, scripted: scripted,
+                                              declaredInterests: declaredInterests, scripted: scripted, roll: roll,
                                               exempt: { follows?.isFollowed($0) ?? false }) else { return nil }
-                selectedPropensity = choice.slotPropensity
+                selected = choice
+                selectedPositions = positions
                 return positions[choice.index]
             }
             let index: Int?
@@ -591,12 +607,46 @@ nonisolated struct FeedRanker {
             } else {
                 index = pick(Array(unseen.indices))
             }
-            return index.map { FeedComposerChoice(index: $0, slotPropensity: selectedPropensity) }
+            guard let index, let made = selected else { return nil }
+            let chosen = unseen[index]
+            guard let value = chosen.score.value else {
+                return (FeedComposerChoice(index: index, slotPropensity: made.slotPropensity), nil)
+            }
+            // What the slot was, how likely this card was, and what else the draw could have taken.
+            var decision = FeedSlotDecision(value: value)
+            decision.candidates = max(1, made.eligible)
+            decision.propensity = made.propensity
+            if made.slotPropensity != nil {
+                decision.slot = .explore
+                // The chance this domain's posterior draw was the highest among the domains on offer.
+                let posteriors = scorer.taste
+                var samples: [String: Int] = [:]
+                for position in selectedPositions where unseen[position].facts.explorable {
+                    if let id = FeedSlotDecision.domainId(unseen[position].facts.domainKey) { samples[unseen[position].facts.domainKey] = id }
+                }
+                if Tuning.feedExploreByPosterior, let posteriors, chosen.facts.exploreDraw != nil, !samples.isEmpty {
+                    let domain = FeedComposer.explorePropensity(of: chosen.facts.domainKey, among: made.exploreDomains) {
+                        let drawn = posteriors.domainSamples(using: &rng)
+                        return samples.mapValues { drawn[$0] ?? 0 }
+                    }
+                    decision.propensity = min(1, max(1e-6, domain * made.propensity))
+                }
+            } else if scripted {
+                decision.slot = .script
+            } else if wantsFollow, follows?.isFollowed(chosen.item) == true {
+                decision.slot = .follow
+            }
+            decision.alternatives = made.alternatives.compactMap { alternative in
+                guard selectedPositions.indices.contains(alternative.index) else { return nil }
+                let other = unseen[selectedPositions[alternative.index]]
+                return FeedSlotDecision.Alternative(itemId: other.item.id, value: other.score.total, propensity: alternative.propensity)
+            }
+            return (FeedComposerChoice(index: index, slotPropensity: made.slotPropensity), decision)
         }
-        while contentCount < limit, let choice = nextUnseen() {
-            let next = unseen.remove(at: choice.index)
-            followShare?.placed(next.item)
-            append(next, slotPropensity: choice.slotPropensity)
+        while contentCount < limit, let next = nextUnseen() {
+            let ranked = unseen.remove(at: next.choice.index)
+            followShare?.placed(ranked.item)
+            append(ranked, slotPropensity: next.choice.slotPropensity, decision: next.decision)
         }
         let floor = min(limit, Tuning.feedMinimumContentCards)
         // FE-10: what the learner would not understand comes back only to avoid a

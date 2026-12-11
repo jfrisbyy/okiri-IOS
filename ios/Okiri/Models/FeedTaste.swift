@@ -466,6 +466,9 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
 
     mutating func markExplicitFeedPreference() { hasExplicitFeedPreference = true }
 
+    /// Content impressions behind the taste, decayed to `now` (how much the taste has seen).
+    func impressionWeight(now: Date) -> Double { engagementTotals?.decayed(to: now).weight ?? 0 }
+
     func hasSeen(_ id: String) -> Bool { recentlySeen.contains(id) }
 
     func isLiked(_ id: String) -> Bool { likedIds.contains(id) }

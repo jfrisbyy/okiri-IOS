@@ -9,6 +9,10 @@
 //  steady for one placed right. Learners of known level run the real lesson loop
 //  (`EngineDriver`, two lessons a day) from a deliberately wrong start.
 //
+//  Since 10 December 2026 the lesson loop carries the LEVEL CHECK (owner decision D1:
+//  a few cold items a day at the band read and one band above, inside Foundation
+//  too), so all three lesson-loop goldens below are asserted.
+//
 //  Goldens:
 //   • under-placed: a true B1 learner who declared "complete beginner" reads ≥ A2
 //     by day 7 and B1 by day 21 (≥ 80 % of seeds);
@@ -79,7 +83,7 @@ struct EvalLevelDriftTests {
                                        "true B1 who declared beginner reads ≥ A2 by day 7")
         ok = EvalScorecard.atLeast(Self.area, "L-under-B1-by21", Double(byDay21) / Double(seeds.count), 0.8,
                                    "true B1 who declared beginner reads B1 by day 21") && ok
-        evalExpect(ok, known: "ENG-LEVEL-UP", "under-placed learner promotion: by7 \(byDay7), by21 \(byDay21) of \(seeds.count)")
+        evalExpect(ok, "under-placed learner promotion: by7 \(byDay7), by21 \(byDay21) of \(seeds.count)")
     }
 
     @Test("A true A1 learner placed B1 is brought down")

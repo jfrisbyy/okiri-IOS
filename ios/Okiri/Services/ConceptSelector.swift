@@ -691,11 +691,26 @@ struct ConceptSelector {
                                       reason: "Quick check on a skill you haven't met yet: \(probe.name)."))
         }
 
+        // 6. The level check (owner decision D1): a few cold items at the band the level
+        //    belief reads and one band above, inside Foundation too. Each is its own
+        //    probe record and its answer is a fact about the level only (`LevelCheck`).
+        //    A lesson with nothing of its own carries none.
+        var levelChecks = 0
+        if !items.isEmpty {
+            let inLesson = Set(items.compactMap { $0.conceptId } + [target?.id].compactMap { $0 })
+            for concept in store.levelCheckSkills(excluding: inLesson, now: now) {
+                levelChecks += 1
+                items.append(SelectedItem(gapId: LevelCheck.gapId(conceptId: concept.id, session: store.sessionIndex),
+                                          conceptId: concept.id, role: .probe,
+                                          reason: LessonCopy.levelCheckReason(conceptName: concept.name)))
+            }
+        }
+
         // The headline describes the LESSON, so it counts the lesson's own items: the
         // probe is a one-item diagnostic appended after the fact, and letting it into
         // the count turned every third consolidation session into "Today: review" and
         // described a never-met skill as review (engine-4-6).
-        let coreCount = items.count - (probe == nil ? 0 : 1)
+        let coreCount = items.count - (probe == nil ? 0 : 1) - levelChecks
         let headline: String
         if let target {
             headline = smartHeadline(for: target, now: now)

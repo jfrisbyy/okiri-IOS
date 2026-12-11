@@ -3145,4 +3145,54 @@ nonisolated extension Tuning {
     // MARK: Show again later (the post leads a later tail; Services/FeedModel.swift)
     /// Hours a "Show again later" request waits before the post may lead a tail of the feed again.
     static let feedShowAgainAfterHours: Double = 6
+
+    // MARK: - Engine v3, device half (docs/engine-v3-design.md; owner decisions of 10 December 2026)
+
+    // MARK: The level belief, with the level check feeding it (Services/LevelBelief.swift)
+    /// P(knows) an item of the learner's own band (below it: `placementKnownRate`).
+    static let levelBeliefAtLevelRate: Double = 0.80
+    /// Days after the read level moves during which it may not move back the other way.
+    static let levelBeliefReversalDays: Double = 14
+
+    // MARK: The level check (D1; Services/LevelBelief.swift `LevelCheck`)
+    /// The level check runs. Off: the belief reads only the cold answers lessons already ask.
+    static let levelCheckEnabled: Bool = true
+    /// Level-check items a day in the learner's first week of checks.
+    static let levelCheckFirstWeekPerDay: Int = 5
+    /// Days that first week lasts, from the first check answered.
+    static let levelCheckFirstWeekDays: Double = 7
+    /// Level-check items a day after the first week, while the belief is not settled.
+    static let levelCheckLaterPerDay: Int = 2
+    /// The share of the belief one level must hold for the belief to count as settled.
+    static let levelCheckSettledBelief: Double = 0.95
+    /// Days after the read level moves during which the belief never counts as settled.
+    static let levelCheckWatchDays: Double = 7
+    /// Once settled: this many items, at most once every `levelCheckSettledEveryDays` days.
+    static let levelCheckSettledPerVisit: Int = 1
+    static let levelCheckSettledEveryDays: Double = 4
+    /// Level-check items one lesson carries at most (the day's count is spread over its lessons).
+    static let levelCheckPerLesson: Int = 3
+    /// The lessons a learner completes before the first level check (the very first lesson carries none).
+    static let levelCheckFirstSession: Int = 1
+    /// Days a skill waits after a level fact on it before the check asks it again.
+    static let levelCheckSkillRestDays: Double = 14
+    /// Days a level-check item's own record is kept after it was last touched.
+    static let levelCheckRecordDays: Double = 2
+    /// A skill is cold when it was not a lesson target in this many sessions…
+    static let levelCheckTaughtRestSessions: Int = 2
+    /// …and none of its own items was answered in this many days.
+    static let levelCheckPractisedRestDays: Double = 2
+
+    // MARK: Per-learner calibration of P(complete) (Services/FeedCalibration.swift)
+    /// The calibration term is learned and read. Off: the term is 0 and nothing is learned.
+    static let feedCalibrationEnabled: Bool = true
+    /// The term, and each of its numbers, stays inside ± this on the logit of P(complete).
+    static let feedCalibrationMaxLogit: Double = 2.5
+    /// The step on the prediction error: `step / (1 + decay · cards) + floor`.
+    static let feedCalibrationStep: Double = 0.6
+    static let feedCalibrationStepDecay: Double = 0.08
+    static let feedCalibrationStepFloor: Double = 0.02
+    /// The share of each step that goes to the learner's bias (the rest to the kind's offset).
+    static let feedCalibrationBiasShare: Double = 0.6
+
 }

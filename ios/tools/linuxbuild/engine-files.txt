@@ -95,6 +95,7 @@ Services/TranslationService.swift
 Services/Tuning.swift
 Services/YouTubeService.swift
 State/AppStore.swift
+State/AppStore+LevelCheck.swift   # engine v3: the level check's skills (owner decision D1)
 State/WorkspaceNavigation.swift
 Models/FeedWireV2.swift            # FE-0 feed contract (wire types)
 Models/TargetLanguageConfig.swift  # FE-21 language plumbing
@@ -231,3 +232,5 @@ Services/ScriptTeachingEngine.swift
 Services/ScriptTeachingProgress.swift
 Services/ScriptTeachingPresentation.swift  # Feed/Learn session; its AVFoundation cue player (ScriptTeachingAudioPlayer.swift) stays out
 Services/FeedLooks.swift            # native kit: which look a post wears (pure, stable per post)
+Services/FeedCalibration.swift      # engine v3: per-learner calibration of P(complete)
+Services/FeedDecisionLog.swift      # engine v3: what the composer knew when it chose a card; the decision record

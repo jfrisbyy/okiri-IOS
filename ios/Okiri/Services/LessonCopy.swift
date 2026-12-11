@@ -118,6 +118,13 @@ nonisolated enum LessonCopy {
         "\(quickCheckReasonLead)\(conceptName) still hold?"
     }
 
+    /// The reason a level-check item carries (owner decision D1): a cold question at
+    /// the learner's level or one band above. It opens as every quick check does, so
+    /// the practice header leaves it to the "Quick check" pill.
+    static func levelCheckReason(conceptName: String) -> String {
+        "\(quickCheckReasonLead)\(conceptName) feel familiar?"
+    }
+
     /// The reason a check-in on a placement-seeded (provisional) skill carries:
     /// learner words for "placement said you know this, and we are confirming it".
     /// Was "Verifying what placement said you know: X." (UX re-review 3).

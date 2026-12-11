@@ -130,7 +130,8 @@ struct HeadlessDriverTests {
         _ = try #require(driver.runSmartLesson { _ in true })
 
         let now = EngineFixtures.now
-        let answered = Set(g.store.gaps.filter { $0.lastReviewedAt == now }.map { $0.id })
+        // The lesson's own items (a level-check item is its own probe record, on top of them).
+        let answered = Set(g.store.gaps.filter { $0.lastReviewedAt == now && !LevelCheck.isCheckGapId($0.id) }.map { $0.id })
         #expect(answered.count == Tuning.lessonSize)
 
         // Same instant: everything answered is fresh on its FSRS curve and not due.

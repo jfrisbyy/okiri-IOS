@@ -214,7 +214,11 @@ struct ConceptSelectorTests {
 
         let output = ConceptSelector(store: store).select(.smart(now: EngineFixtures.now))
         #expect(output.targetConceptId == "tiny")
-        #expect(output.gapIds == ["tiny-0"], "short lesson, not padded with blocked gaps")
+        #expect(output.lessonItems.map { $0.gapId } == ["tiny-0"], "short lesson, not padded with blocked gaps")
+        // The level check (owner decision D1) may ASK about the blocked skill, cold, as its own
+        // probe item; it never brings the skill's cards into the lesson.
+        #expect(output.levelCheckItems.allSatisfy { $0.role == .probe && $0.conceptId == "blocked" })
+        #expect(output.gapIds.allSatisfy { !$0.hasPrefix("blocked-") })
     }
 
     @Test func smartFallsBackToACheckInWhenNothingIsEligible() {
@@ -475,7 +479,7 @@ struct ConceptSelectorTests {
         let g = EngineFixtures.smallGraph()
         g.store.sessionIndex = 1
         let output = ConceptSelector(store: g.store).select(SelectionRequest(mode: .smart, lessonSize: 4, now: EngineFixtures.now))
-        #expect(output.items.count == 4)
+        #expect(output.lessonItems.count == 4, "the level check's items come on top, as the probe does")
         // 4 slots cannot hold ratio-spine + check-ins + review: the spine keeps at
         // least one item and the rest of the lesson still interleaves.
         #expect(output.items.filter { $0.role == .target }.count == 1)

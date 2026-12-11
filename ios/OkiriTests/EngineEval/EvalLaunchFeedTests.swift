@@ -47,6 +47,12 @@ struct EvalLaunchFeedTests {
         var comfortMinutes = Double.nan
         var completion = Double.nan
         var contentCards = 0
+        /// Brier score of the engine's P(complete) on the viewer's first 100 content cards: as
+        /// predicted when each card was chosen, and with the per-learner calibration term taken out.
+        var brier = Double.nan
+        var brierRaw = Double.nan
+        /// The calibration term (logit) at the viewer's last content card.
+        var calibration = Double.nan
     }
 
     /// The viewer's true chance of finishing an item (`SyntheticViewer.react`'s completion logit).
@@ -74,6 +80,13 @@ struct EvalLaunchFeedTests {
 
         let config = SimRunConfig(language: .french, mode: .v2Quotas, days: days, cardsPerSession: cards, seed: seed)
         let sim = FeedSimulation(archetype: archetype, catalogue: catalogue, config: config)
+        // Engine v3: what the engine predicted for each card when it chose it (`FeedSlotDecision`).
+        var predicted: [String: (p: Double, raw: Double, term: Double)] = [:]
+        sim.inspectBeforeDisplay = { model, item, _ in
+            guard item.kind.isContent, let decision = model.slotDecisions[item.id] else { return }
+            let p = decision.value.predictions.complete
+            predicted[item.id] = (p, FeedScorer.sigmoid(FeedScorer.logit(p) - decision.calibration), decision.calibration)
+        }
         await sim.run()
         let viewer = sim.viewer
         var row = Row()
@@ -146,6 +159,17 @@ struct EvalLaunchFeedTests {
         }
         if total > 0 { row.comfortMinutes = good / total }
         row.completion = EvalStats.share(content.filter { $0.day >= 1 }) { $0.reaction?.completed == true }
+
+        // Calibration: the Brier score of P(complete) over the first 100 content cards.
+        let scored = content.prefix(100).compactMap { card -> (p: Double, raw: Double, y: Double)? in
+            guard let prediction = predicted[card.feedId], let reaction = card.reaction else { return nil }
+            return (prediction.p, prediction.raw, reaction.completed ? 1 : 0)
+        }
+        if scored.count >= 50 {
+            row.brier = EvalStats.mean(scored.map { pow($0.p - $0.y, 2) })
+            row.brierRaw = EvalStats.mean(scored.map { pow($0.raw - $0.y, 2) })
+        }
+        row.calibration = content.last.flatMap { predicted[$0.feedId]?.term } ?? .nan
         return row
     }
 
@@ -176,6 +200,28 @@ struct EvalLaunchFeedTests {
         _ = EvalScorecard.record(area: Self.area, id: "V-completion", value: mean(\.completion), golden: "report", pass: true, "content cards watched to the end, days 1+")
         _ = EvalScorecard.record(area: Self.area, id: "V-explore-cards", value: Double(rows.map(\.exploreCards).reduce(0, +)) / Double(max(1, rows.count)), golden: "report", pass: true, "exploration cards per viewer-week (days 1+)")
         evalExpect(failed.isEmpty, known: "ENG-V3", "launch goldens missed: \(failed)")
+        // Engine v3, per-learner calibration (asserted): the predictions it corrects are closer to
+        // what the viewers did than the same predictions without it.
+        evalExpect(Self.recordCalibration(rows, suffix: ""), "calibration goldens missed")
+    }
+
+    /// The calibration goldens of one set of viewer-runs. `V-calibration` is the lab's golden
+    /// (Brier score of P(complete), first 100 cards) and is recorded against the lab's bar;
+    /// what is ASSERTED is what the per-learner term must do: take something off that score
+    /// (`V-calibration-gain`) and hurt no viewer (`V-calibration-worst`). Returns those two.
+    @discardableResult
+    static func recordCalibration(_ rows: [Row], suffix: String) -> Bool {
+        let scored = rows.filter { !$0.brier.isNaN && !$0.brierRaw.isNaN }
+        let brier = EvalStats.mean(scored.map(\.brier)), raw = EvalStats.mean(scored.map(\.brierRaw))
+        let worst = scored.map { $0.brierRaw - $0.brier }.min() ?? .nan
+        _ = EvalScorecard.record(area: area, id: "V-calibration-raw" + suffix, value: raw, golden: "report", pass: true,
+                                 "Brier score of P(complete) without the per-learner term, first 100 cards")
+        _ = EvalScorecard.atMost(area, "V-calibration" + suffix, brier, 0.22, "Brier score of P(complete), first 100 cards")
+        var ok = EvalScorecard.atLeast(area, "V-calibration-gain" + suffix, raw - brier, 0.005,
+                                       "what the per-learner calibration takes off the Brier score")
+        ok = EvalScorecard.atLeast(area, "V-calibration-worst" + suffix, worst, -0.01,
+                                   "the same for the viewer-run it helps least (it must not hurt anyone)") && ok
+        return ok
     }
 
     /// The audit's feed goldens read one seed per viewer, and one viewer's week swings a mean of
@@ -227,6 +273,7 @@ struct EvalLaunchFeedTests {
                 }
             }
             Self.recordLaunch(rows, suffix: suffix)
+            Self.recordCalibration(rows, suffix: suffix)
             Self.recordAudit(audit, suffix: suffix)
         }
         SimCandidateSource.qualityKnowledge = .truth

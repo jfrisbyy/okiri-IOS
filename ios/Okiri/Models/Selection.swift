@@ -204,7 +204,12 @@ nonisolated struct SelectionOutput: Hashable {
     var mode: SelectionMode { request.mode }
     var isEmpty: Bool { items.isEmpty }
     var gapIds: [String] { items.map { $0.gapId } }
-    var probeItem: SelectedItem? { items.first { $0.role == .probe } }
+    /// The blind-spot probe. A level-check item rides as a probe too, and is not one.
+    var probeItem: SelectedItem? { items.first { $0.role == .probe && !LevelCheck.isCheckGapId($0.gapId) } }
+    /// The level check's items (owner decision D1; `LevelCheck`): cold questions about the level, appended to the lesson.
+    var levelCheckItems: [SelectedItem] { items.filter { LevelCheck.isCheckGapId($0.gapId) } }
+    /// The lesson's own items: everything the selector chose except the level check.
+    var lessonItems: [SelectedItem] { items.filter { !LevelCheck.isCheckGapId($0.gapId) } }
     var checkInItems: [SelectedItem] { items.filter { $0.role == .checkIn } }
     var reasonsByGapId: [String: String] {
         var out: [String: String] = [:]

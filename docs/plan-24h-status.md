@@ -997,12 +997,35 @@ web view that had no window at the moment it looked, with nothing to stop it tak
   on a saved position.** The scroll to the saved post went through the same paging rule as a finger, which snaps
   to the nearest post already laid out. A feed left on its second post was asked for offset 96 (the lazy stack's
   first estimate) and was aligned to 0: the first post on screen, the second post current and playing. It was so
-  before this branch too. Now only a finger's gesture is placed (`FeedPagerBehavior.finger`); a scroll the feed
-  asks for stays exactly as SwiftUI computes it. `testGuestFeedReopensOnThePostItWasLeftOn` checks it.
+  before this branch too. Three changes:
+  1. Only a finger's gesture is placed by the paging rule. A lift is told from a scroll the feed asked for by its
+     speed (flicks: 250 to 1,030 pt/s; asked scrolls: 0), because the scroll view does not always report
+     "interacting" before a quick flick.
+  2. Left alone, the scroll to the saved post still rests on the estimate (offset 96), so a post the feed asked
+     for is checked against the page geometry (`FeedPagerPlan.page`: the tops are computed from the page shares)
+     and asked for again, up to three times. The trail shows one retry landing it ("asked 3b3KhnY but on zlLtp-4
+     off by 96, try 1", "jump to 3b3KhnY", "quiet y 874 settles"). If the post still cannot be reached, the post
+     that is on screen becomes the current one.
+  3. Nothing plays until the post the feed asked for has been seen on screen (`feedIsOnItsPost`).
+
+  What is left: for about half a second a reopened feed can show the top of its first post before it jumps to
+  the saved one (silent now). `testGuestFeedReopensOnThePostItWasLeftOn` checks the reopening.
 - **The video card was rebuilt every time it gained or lost its player** (`videoSpeedScrub` chose between two
   view trees by whether a player was there), so the player's web view was taken by three successive host views at
   each settle ("host takes" three times in the trail), and before this branch at every touch-down too. The scrub
-  is now one view tree either way, chosen by the post's kind.
+  is now one view tree either way, chosen by the post's kind; the trail shows one "host takes" per settle.
+- **Tests.** Linux: `FeedPagerTests` (21: the pager's state, the rest plan, the page geometry, and the model's
+  `pageSettled`). Simulator, `NativeHomeUITests`, all as a guest on the bundled fixture feed:
+  `testGuestQuickFlicksKeepTheirPostAndItsPicture` (six quick flicks: each lands one post on, holds for two
+  seconds, the pager is settled, and a video post shows exactly one player, in its card, on screen),
+  `testGuestTinyFlickLeavesTheFeedLive`, `testGuestFeedReopensOnThePostItWasLeftOn`, and the existing
+  `testGuestSlowDragAndSwipe`. `testEvidenceOfNativePagingUnderQuickFlicks` asserts nothing about paging: it
+  records what SwiftUI's own paging does with the same flicks (`-okiri-pager-native`), and can be dropped.
+  The UI tests read the pager's state trail (`-okiri-feed-debug`, DEBUG only): every phase, each lift with what
+  it was given and where it was sent, each change of post, each move of the player's web view.
+- **What the simulator cannot show.** It does not play YouTube, so no run here has seen a moving picture or
+  heard sound. The tests check that the post that plays is the post on screen and that its player's view sits
+  in its card; "audio with a frozen picture" itself needs the owner's phone.
 
 ### Bug 3: little variety of card kinds for a guest
 

@@ -108,6 +108,25 @@ struct FeatureGateTests {
         }
     }
 
+    /// A guest is shown every card kind (owner, 11 December 2026). The cards whose own action needs a session are
+    /// the Talk and Text scenes (the tutor) and the speaking prompts, Say it included (speech recognition): for a
+    /// guest their action shows the sign-in call to action, and no other card's does.
+    @Test func aGuestsTapOnACardThatNeedsASessionAsksToSignIn() {
+        let needsSession: [FeedKind: PaidFeature] = [.talkScene: .kiri, .textScene: .kiri, .speakPrompt: .speaking]
+        for kind in FeedKind.allCases {
+            let item = FeedItem(id: "\(kind.rawValue):1", kind: kind, topic: .learning, level: .A1, title: "t",
+                                source: FeedSource(creator: "Okiri", platform: .okiri, url: nil))
+            #expect(GuestCardGate.feature(for: item) == needsSession[kind])
+            #expect(GuestCardGate.signInFeature(for: item, access: .open) == nil, "with a session the action runs")
+            for access in [GuestAccess.signInPrompt, .signInHint] {
+                #expect(GuestCardGate.signInFeature(for: item, access: access) == needsSession[kind])
+            }
+        }
+        for feature in needsSession.values {
+            #expect(GuestAccessCopy.title(feature).hasPrefix("Sign in") && !GuestAccessCopy.message(feature).isEmpty)
+        }
+    }
+
     @Test func theSignInCopyNeverSaysTheBuildIsMissingAFeature() {
         for feature in PaidFeature.allCases {
             let lines = [GuestAccessCopy.title(feature), GuestAccessCopy.message(feature), GuestAccessCopy.hint(feature)]

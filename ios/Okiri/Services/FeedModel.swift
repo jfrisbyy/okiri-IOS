@@ -746,10 +746,9 @@ final class FeedModel {
         let readiness = language.readiness
         let targets = readiness.offersConceptCards ? store.feedProvingTargets(now: now) : []
         let recall = store.feedRecallChecks(targets: targets, now: now, language: language, rng: &insertRandom)
-        // Store phase B: Say-it and scene cards need a session (speech recognition, the tutor), so they are not
-        // composed for a guest; the surfaces themselves show the sign-in call to action.
-        let needsSignIn = guestAccess.asksToSignIn
-        let sayIts = readiness.offersProduction && !needsSignIn
+        // A guest is shown every card kind (owner, 11 December 2026): Say-it and scene cards are composed with or
+        // without an account, and the card asks to sign in when its action needs a session (`GuestCardGate`).
+        let sayIts = readiness.offersProduction
             ? store.feedSayItCards(targets: targets, now: now, language: language) : []
         // FE-13: graded checks on pack words; FE-15: grouped into graded review cards (a remainder stays single).
         let day = store.vocabularyDay(now)
@@ -771,7 +770,7 @@ final class FeedModel {
             : [])
         let progress = progressCards(now: now)
         // Talk and Text scenes on the same proving targets (pass 3).
-        let sceneCards = needsSignIn ? [] : store.feedSceneCards(targets: targets, now: now, language: language)
+        let sceneCards = store.feedSceneCards(targets: targets, now: now, language: language)
         let conceptTargets = readiness.offersConceptCards ? store.feedConceptTargets(now: now) : [:]
         return FeedComposeInputs(quick: quick, speak: speak, progress: progress, scenes: sceneCards,
                                  conceptTargets: conceptTargets, reviews: packWords.cards, dayKey: store.dayKey(now))
@@ -914,13 +913,6 @@ final class FeedModel {
             cadence.insertCards += 1
         }
         practiceHasMore = offered.contains { LearningSlotPlanner.isEligible($0.1, targets: plan.targets) }
-    }
-
-    /// Store phase B: what a guest gets for the cards that need a session (`FeatureGate.guestAccess`). Tests of
-    /// those cards on a store with no account set `guestAccessOverride = .open`.
-    @ObservationIgnored var guestAccessOverride: GuestAccess? = nil
-    private var guestAccess: GuestAccess {
-        guestAccessOverride ?? FeatureGate.guestAccess(isGuest: store.isGuest, surface: .card)
     }
 
     private var readsActiveLearningTarget: Bool {

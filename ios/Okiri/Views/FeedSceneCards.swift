@@ -85,6 +85,11 @@ struct FeedTalkSceneCard: View {
     @Environment(AppStore.self) private var store
     @Environment(\.talkCallAudio) private var audio
     @State private var phase: TalkCardPhase = .invitation
+    /// A guest picked up: the sign-in call to action stands in for the call's controls.
+    @State private var signInAsked = false
+
+    /// A guest sees the call like anyone; picking up asks to sign in instead of opening it (the tutor needs a session).
+    private var signInFeature: PaidFeature? { FeedTalkCallView.signInFeature(for: item, store: store, audio: audio) }
 
     /// What the post shows: the incoming call, the declined note, the live call, or what a call saved.
     private enum TalkCardPhase {
@@ -191,24 +196,34 @@ struct FeedTalkSceneCard: View {
 
     @ViewBuilder
     private var controlsOrNotice: some View {
-        if let notice = FeedTalkCallView.unavailability(for: item, store: store, audio: audio) {
+        if let feature = signInFeature {
+            if signInAsked {
+                GuestSignInCard(feature: feature, surface: .card)
+            } else {
+                callControls
+            }
+        } else if let notice = FeedTalkCallView.unavailability(for: item, store: store, audio: audio) {
             Text(notice)
                 .kitSans(14)
                 .foregroundStyle(Theme.kitPeach)
                 .fixedSize(horizontal: false, vertical: true)
         } else {
-            VStack(spacing: Space.md) {
-                HStack(alignment: .top, spacing: Layout.controlGap) {
-                    declineButton
-                    pickUpButton
-                }
-                .frame(maxWidth: .infinity)
-                Text("Your microphone stays off until you pick up.")
-                    .kitSans(11)
-                    .foregroundStyle(.white.opacity(0.75))
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
+            callControls
+        }
+    }
+
+    private var callControls: some View {
+        VStack(spacing: Space.md) {
+            HStack(alignment: .top, spacing: Layout.controlGap) {
+                declineButton
+                pickUpButton
             }
+            .frame(maxWidth: .infinity)
+            Text("Your microphone stays off until you pick up.")
+                .kitSans(11)
+                .foregroundStyle(.white.opacity(0.75))
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
         }
     }
 
@@ -311,7 +326,14 @@ struct FeedTalkSceneCard: View {
     }
 
     private func pickUp() {
-        guard isActive, FeedTalkCallView.unavailability(for: item, store: store, audio: audio) == nil else { return }
+        guard isActive else { return }
+        if signInFeature != nil {
+            // A guest: the call needs a session. Ask to sign in; the call is never opened.
+            Haptics.tap()
+            signInAsked = true
+            return
+        }
+        guard FeedTalkCallView.unavailability(for: item, store: store, audio: audio) == nil else { return }
         Haptics.select()
         phase = .live
     }
@@ -405,12 +427,20 @@ struct FeedTextSceneCard: View {
     let onDoubleTap: () -> Void
     var canInteract = false
 
+    @Environment(AppStore.self) private var store
     @State private var draft = ""
     @FocusState private var fieldFocused: Bool
     /// "Try a reply" on the opening look: carry on in the thread.
     @State private var continuedToThread = false
+    /// A guest tried a reply: the sign-in call to action stands in for the reply area.
+    @State private var signInAsked = false
 
     private var state: FeedSceneState? { scenes.state(for: item) }
+
+    /// A guest sees the scene like anyone; a reply asks to sign in instead of being sent (the tutor needs a session).
+    private var signInFeature: PaidFeature? {
+        GuestCardGate.signInFeature(for: item, access: store.guestAccess(on: .card))
+    }
 
     var body: some View {
         content
@@ -451,7 +481,11 @@ struct FeedTextSceneCard: View {
                 FeedSceneThread(state: state, opening: scene, conceptName: scene.conceptName, speakable: false)
                 FeedSceneStatusLine(state: state, onRetry: { _ = scenes.retry(item) })
                 Spacer(minLength: Space.sm)
-                if state?.status.isOver != true { replyArea }
+                if signInAsked, let feature = signInFeature {
+                    GuestSignInCard(feature: feature, surface: .card)
+                } else if state?.status.isOver != true {
+                    replyArea
+                }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .padding(.horizontal, Layout.margin)
@@ -462,10 +496,21 @@ struct FeedTextSceneCard: View {
 
     /// "Try a reply": open the scene and carry on in the thread (its suggestions and field).
     private func tryReply() {
-        guard canReply else { return }
+        guard canReply, !askToSignIn() else { return }
         Haptics.tap()
         scenes.start(item)
         continuedToThread = true
+    }
+
+    /// A guest's reply is never sent and the scene never started (the tutor needs a session): the thread opens
+    /// on the sign-in call to action. True when it did; false for a learner with a session.
+    private func askToSignIn() -> Bool {
+        guard signInFeature != nil else { return false }
+        Haptics.tap()
+        fieldFocused = false
+        signInAsked = true
+        continuedToThread = true
+        return true
     }
 
     private var canReply: Bool {
@@ -543,7 +588,7 @@ struct FeedTextSceneCard: View {
     }
 
     private func send(_ suggestion: String) {
-        guard canReply else { return }
+        guard canReply, !askToSignIn() else { return }
         Haptics.tap()
         scenes.start(item)
         scenes.send(item, reply: suggestion, source: .suggestion)
@@ -551,7 +596,7 @@ struct FeedTextSceneCard: View {
 
     private func sendDraft() {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard canReply, !text.isEmpty else { return }
+        guard canReply, !text.isEmpty, !askToSignIn() else { return }
         Haptics.tap()
         scenes.start(item)
         if scenes.send(item, reply: text, source: .typed) != nil {

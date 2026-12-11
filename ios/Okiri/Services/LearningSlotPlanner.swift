@@ -26,7 +26,8 @@
 //
 //  Hard rules, not weights:
 //   • a concept already shown this session is not shown again unless nothing else
-//     is left;
+//     is left (bundled speaking prompts alone do not count as something else: they
+//     serve no concept and never run out, so they compete on value instead);
 //   • a recall check waits for a later day than the concept's first recognition;
 //   • the planner never writes evidence: it only decides WHICH card to show. Every
 //     answer still goes through `AppStore.recordAnswer` and the mastery rule.
@@ -250,7 +251,12 @@ nonisolated enum LearningSlotPlanner {
         let fresh = eligible.filter { i in
             candidates[i].conceptId.map { !session.conceptsShown.contains($0) } ?? true
         }
-        let pool = fresh.isEmpty ? eligible : fresh
+        // A bundled speaking prompt serves no concept, so it is always "fresh" and the catalogue never runs out:
+        // on its own it must not shut out every concept the session has already touched (the slots were then
+        // speaking prompts to the end of the session, while scenes, Say-it lines and checks waited unshown).
+        // Prompts then compete on value with the rest, which carry the repeat-concept cost.
+        let promptsOnly = Tuning.feedLVPromptsAloneAreNotFresh && fresh.allSatisfy { candidates[$0].kind == .speakPrompt }
+        let pool = fresh.isEmpty || promptsOnly ? eligible : fresh
         var best: (index: Int, value: Double)? = nil
         for i in pool {
             let v = value(candidates[i], targets: targets, session: session, profile: profile)

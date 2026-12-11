@@ -3259,5 +3259,8 @@ nonisolated extension Tuning {
     static let feedPagerQuietMilliseconds: Int = 250
     /// How often the pager looks at the content's position while the feed is not settled, milliseconds.
     static let feedPagerQuietPollMilliseconds: Int = 100
+    /// Card variety (11 December): bundled speaking prompts on their own do not count as "something else left" for
+    /// the learning slot's once-a-session rule (`LearningSlotPlanner.pick`). Off: they do, as before.
+    static let feedLVPromptsAloneAreNotFresh: Bool = true
 
 }

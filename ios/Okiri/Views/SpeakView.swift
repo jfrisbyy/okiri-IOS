@@ -84,6 +84,8 @@ struct SpeakView: View {
     @State private var spokenText = ""
     @State private var micNotice: String? = nil
     @State private var showSettingsAlert = false
+    /// The feed post, for a guest: "Start speaking" was tapped, so the sign-in call to action is showing.
+    @State private var embeddedSignInAsked = false
 
     // Feedback (spoken or written)
     @State private var writeText = ""
@@ -1602,6 +1604,12 @@ extension SpeakView {
     /// feed's settled page.
     private func startEmbeddedRound() {
         guard isActive, !recorder.isRecording else { return }
+        // A guest's recording could not be heard or answered (no session): ask to sign in; the mic never starts.
+        if guestAccess.asksToSignIn {
+            Haptics.tap()
+            embeddedSignInAsked = true
+            return
+        }
         toggleRecording()
     }
 
@@ -1665,15 +1673,19 @@ extension SpeakView {
             }
             micNoticeCard
             Spacer(minLength: Space.lg)
-            embeddedStartButton
-            // The same disclosure the full Speak screen shows before a recording: it must not be shortened.
-            Text("The microphone starts only when you tap. Audio may be sent for speech recognition. Your transcript may be sent for hints and a recap. Journals are saved on this device.")
-                .kitSans(11)
-                .foregroundStyle(Theme.kitSoft)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity)
-                .accessibilityIdentifier("speak-journal-disclosure")
+            if embeddedSignInAsked, guestAccess.asksToSignIn {
+                GuestSignInCard(feature: .speaking, surface: .card)
+            } else {
+                embeddedStartButton
+                // The same disclosure the full Speak screen shows before a recording: it must not be shortened.
+                Text("The microphone starts only when you tap. Audio may be sent for speech recognition. Your transcript may be sent for hints and a recap. Journals are saved on this device.")
+                    .kitSans(11)
+                    .foregroundStyle(Theme.kitSoft)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityIdentifier("speak-journal-disclosure")
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

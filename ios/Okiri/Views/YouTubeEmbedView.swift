@@ -392,8 +392,10 @@ final class YouTubePlayerController {
 
     /// The IFrame API host page. Commands: okiriLoad(gen, id, start, 'play'|'prime'|'cue', end),
     /// okiriPrime(gen), okiriPlay(), okiriPause(), okiriSeek(t), okiriRate(r), okiriStop().
-    /// A pause asked while the video is still loading is kept (`held`): YouTube ignores `pauseVideo`
-    /// before playback begins, and the video would otherwise start, with sound, after its card had gone.
+    /// A pause asked while the video is still loading is kept (`held`) until playback first begins and
+    /// is then applied once: YouTube ignores `pauseVideo` before playback begins, and the video would
+    /// otherwise start, with sound, after its card had gone. Applied once only, so in store mode the
+    /// learner's own tap on YouTube's play control is never undone.
     /// Messages: api, state, time, primed, error — each tagged with the load's `gen`.
     private static func hostHTML(_ vars: YouTubePlayerVars) -> String { """
     <!DOCTYPE html><html><head><meta charset="utf-8">
@@ -417,7 +419,8 @@ final class YouTubePlayerController {
               if(s===1){priming=false;try{P.pauseVideo();P.seekTo(primeStart,true);}catch(x){}
                 send({type:'primed',current:primeStart,duration:num(function(){return P.getDuration();})});}
               return;}
-            if(held&&s===1){try{P.pauseVideo();}catch(x){}}
+            if(s===2){held=false;}
+            if(held&&s===1){held=false;try{P.pauseVideo();}catch(x){}}
             send({type:'state',state:s,current:num(function(){return P.getCurrentTime();}),duration:num(function(){return P.getDuration();})});},
           onError:function(e){priming=false;send({type:'error',code:e.data});}
         }});

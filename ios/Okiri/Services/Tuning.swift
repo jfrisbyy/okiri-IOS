@@ -3245,9 +3245,10 @@ nonisolated extension Tuning {
     static let feedCaptionsUnavailableNote: String = "No captions for this video yet"
     /// A drag that would come to rest within this share of the page's height of where it began goes back to its
     /// post; anything further (a longer drag, or a short quick flick) moves one post on. The scroll view's own
-    /// paging only moves on past half a page, which sent a lazy flick back up (measured on a simulator: an 87 pt
-    /// flick at 1,200 pt/s would have rested 46% of a page on, and went back).
-    static let feedPagerStayShare: Double = 0.15
+    /// paging only moves on past half a page. Measured on a simulator (874 pt page): a slow 35 pt nudge would
+    /// rest 25 pt on, or 151 pt (17%) when it is let go with some speed left, and must stay; an 87 pt flick
+    /// would rest 266 to 410 pt on (30 to 47%), which the scroll view alone sent back, and must move on.
+    static let feedPagerStayShare: Double = 0.22
     /// How far into the next post, as a share of the page's height, a gesture that moves on is aimed before the
     /// scroll view aligns it: past the midpoint between two posts, short of the post after next.
     static let feedPagerAdvanceReach: Double = 0.75

@@ -176,6 +176,53 @@ final class NativeHomeUITests: XCTestCase {
         capture(app, "Guest Home after the swipe that followed")
     }
 
+    /// The feed opens again on the post it was left on, and that post is the one on screen. Before 11 December a
+    /// feed left on its second post could open showing its first while the second was the one that played (the
+    /// scroll to the saved post was snapped to the nearest post already laid out).
+    @MainActor
+    func testGuestFeedReopensOnThePostItWasLeftOn() {
+        continueAfterFailure = false
+        var app = launchGuest(extra: ["-okiri-feed-top"])
+        showForYou(in: app)
+        XCTAssertTrue(firstPost(in: app).waitForExistence(timeout: 30))
+        RunLoop.current.run(until: Date().addingTimeInterval(3))
+        let first = onScreenPost(in: app)
+        app.swipeUp()
+        var deadline = Date().addingTimeInterval(6)
+        var left = onScreenPost(in: app)
+        while left == first || left.isEmpty || pagerState(in: app) != "settled", Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+            left = onScreenPost(in: app)
+        }
+        XCTAssertNotEqual(left, first, "The swipe should move the feed one post on. Trail: \(pagerTrail(in: app))")
+        XCTAssertFalse(left.isEmpty)
+        RunLoop.current.run(until: Date().addingTimeInterval(2))
+        app.terminate()
+
+        app = launchGuest()
+        XCTAssertTrue(firstPost(in: app).waitForExistence(timeout: 30))
+        deadline = Date().addingTimeInterval(10)
+        var reopened = onScreenPost(in: app)
+        while reopened != left || pagerState(in: app) != "settled", Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
+            reopened = onScreenPost(in: app)
+        }
+        pagerTrail(in: app, attachAs: "Trail after reopening")
+        XCTAssertEqual(reopened, left, "The feed should reopen on the post it was left on. Trail: \(pagerTrail(in: app))")
+        XCTAssertEqual(pagerState(in: app), "settled", "The reopened feed is not settled. Trail: \(pagerTrail(in: app))")
+        let screen = app.windows.firstMatch.frame
+        let attached = app.descendants(matching: .any).matching(identifier: "feed-video-player")
+        let detached = app.descendants(matching: .any).matching(identifier: "feed-video-player-detached")
+        XCTAssertEqual(detached.count, 0, "A video post has lost its player's picture: \(describe(detached)). Trail: \(pagerTrail(in: app))")
+        if left.contains("Fixture Studio") {
+            XCTAssertEqual(attached.count, 1, "The reopened video post shows no player. Trail: \(pagerTrail(in: app))")
+            let player = attached.firstMatch.frame
+            XCTAssertTrue(player.intersects(screen) && player.height > 100,
+                          "The player is not on screen with the reopened post: \(player). Trail: \(pagerTrail(in: app))")
+        }
+        capture(app, "Guest Home reopened on the post it was left on")
+    }
+
     /// Evidence, not a gate: the same quick and tiny flicks with SwiftUI's own paging alone (`-okiri-pager-native`),
     /// so a run shows what the scroll view itself does with them. Asserts nothing about where the feed lands.
     @MainActor

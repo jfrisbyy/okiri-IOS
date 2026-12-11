@@ -280,8 +280,8 @@ nonisolated enum FeedPagerPlan {
     enum Rest: Equatable, Sendable {
         /// Back to this offset, exactly (the post the gesture began on).
         case stay(Double)
-        /// Not a gesture from a resting post (a feed caught in flight and barely moved, or a scroll the feed
-        /// itself asked for, such as opening on a saved position): the scroll view's own alignment decides.
+        /// Not a gesture from a resting post (a feed caught in flight and barely moved): the scroll view's own
+        /// alignment decides. A scroll the feed itself asks for is not a gesture and is never placed at all.
         case native
         /// One post on, in the gesture's direction: aim at this offset (inside the next post) and let the
         /// scroll view align it to that post.

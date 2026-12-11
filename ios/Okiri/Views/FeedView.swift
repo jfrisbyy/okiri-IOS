@@ -99,6 +99,12 @@ private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
     let restOffset: Double?
     /// Where the last lifted finger sent the feed: the pager reads it when the content has come to lie still.
     let sentTo: FeedPagerNumber
+    /// Set (to 1) while a finger is dragging the feed. Only a gesture is placed by this rule: a scroll the feed
+    /// itself asks for (opening on a saved position, "next" after a practice card) is left exactly as SwiftUI
+    /// computes it. Snapping one to the nearest laid-out post sent a feed that opened on its second post to its
+    /// first (simulator, 11 December: asked for 96, the lazy stack's estimate, and aligned to 0), with the second
+    /// post still the one that played.
+    let finger: FeedPagerNumber
     #if DEBUG
     /// `-okiri-pager-native`: SwiftUI's own paging alone, to compare against in the UI tests.
     var native = false
@@ -107,16 +113,17 @@ private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
     #endif
 
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        let byFinger = finger.get() != nil
         #if DEBUG
         let proposed = Double(target.rect.minY)
         if native {
             ViewAlignedScrollTargetBehavior(limitBehavior: .alwaysByOne).updateTarget(&target, context: context)
-        } else {
+        } else if byFinger {
             place(&target, context: context)
         }
-        lifts?.add("lift start \(Int(context.originalTarget.rect.minY)) proposed \(Int(proposed)) v \(Int(context.velocity.dy)) -> \(Int(target.rect.minY))")
+        lifts?.add("\(byFinger ? "lift" : "asked") start \(Int(context.originalTarget.rect.minY)) proposed \(Int(proposed)) v \(Int(context.velocity.dy * 1_000)) -> \(Int(target.rect.minY))")
         #else
-        place(&target, context: context)
+        if byFinger { place(&target, context: context) }
         #endif
         sentTo.set(Double(target.rect.minY))
     }
@@ -365,6 +372,8 @@ private struct FeedScreen: View {
     /// The content's offset as last reported, and the offset the last lifted finger sent it to.
     @State private var pagerOffset = FeedPagerNumber()
     @State private var pagerSentTo = FeedPagerNumber()
+    /// Set while a finger drags the feed (`FeedPagerBehavior.finger`).
+    @State private var pagerFinger = FeedPagerNumber()
     #if DEBUG
     @State private var pagerLifts = FeedPagerLifts()
     #endif
@@ -704,14 +713,16 @@ private struct FeedScreen: View {
     }
 
     private var pagerBehavior: FeedPagerBehavior {
-        var behavior = FeedPagerBehavior(restOffset: pager.restOffset, sentTo: pagerSentTo)
         #if DEBUG
+        var behavior = FeedPagerBehavior(restOffset: pager.restOffset, sentTo: pagerSentTo, finger: pagerFinger)
         if FeedDebugTrail.isOn {
             behavior.lifts = pagerLifts
             behavior.native = ProcessInfo.processInfo.arguments.contains("-okiri-pager-native")
         }
-        #endif
         return behavior
+        #else
+        return FeedPagerBehavior(restOffset: pager.restOffset, sentTo: pagerSentTo, finger: pagerFinger)
+        #endif
     }
 
     #if DEBUG
@@ -733,6 +744,13 @@ private struct FeedScreen: View {
     /// post. A drag that ends where it began, and a finger that only rests on the feed, change nothing.
     private func updateScrollPhase(to phase: ScrollPhase, geometry: ScrollGeometry) {
         pagerOffset.set(Double(geometry.contentOffset.y))
+        // A finger is on the feed from its first movement until the scroll it started has come to rest (the
+        // lift is placed in between); a scroll the feed asks for never sets it.
+        if phase == .interacting || phase == .tracking {
+            pagerFinger.set(1)
+        } else if phase == .idle || phase == .animating {
+            pagerFinger.set(nil)
+        }
         #if DEBUG
         notePagerLifts()
         FeedDebugTrail.shared.note("phase \(String(describing: phase)) y \(Int(geometry.contentOffset.y)) scr \(FeedDebugTrail.short(scrollId))")

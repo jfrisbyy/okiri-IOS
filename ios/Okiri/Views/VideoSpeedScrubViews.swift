@@ -14,7 +14,10 @@ import UIKit
 
 extension View {
     /// Adds the sideways speed scrub, its indicator and the remembered speed to a video
-    /// surface. `controller` nil (not a video, or no player yet) leaves the view as it is.
+    /// surface. With `controller` nil (no player yet) the scrub does nothing; the view is
+    /// the same view either way, so a card that gains or loses its player is not rebuilt
+    /// (it used to be: the player's web view was moved three times each time the feed
+    /// settled on a post).
     func videoSpeedScrub(_ controller: YouTubePlayerController?) -> some View {
         modifier(VideoSpeedScrubModifier(controller: controller))
     }
@@ -30,27 +33,42 @@ private struct VideoSpeedScrubModifier: ViewModifier {
     @State private var indicator: Double? = nil
     @State private var hideTask: Task<Void, Never>? = nil
 
-    @ViewBuilder
     func body(content: Content) -> some View {
-        if let controller {
-            content
-                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-                .gesture(drag(controller))
-                .overlay { badge }
-                .onAppear { applyRemembered(controller) }
-                .onChange(of: controller.isReady) { _, ready in if ready { applyRemembered(controller) } }
-                .onDisappear { hideTask?.cancel() }
-                .accessibilityAction(named: Text("Slower")) { step(controller, by: -1) }
-                .accessibilityAction(named: Text("Faster")) { step(controller, by: 1) }
-        } else {
-            content
-        }
+        content
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+            .gesture(drag)
+            .overlay { badge }
+            .onChange(of: playerState, initial: true) { _, _ in applyRememberedIfReady() }
+            .onDisappear { hideTask?.cancel() }
+            .accessibilityAction(named: Text("Slower")) { stepIfPlayer(by: -1) }
+            .accessibilityAction(named: Text("Faster")) { stepIfPlayer(by: 1) }
+    }
+
+    /// Which player this surface has, and whether it is ready: the remembered speed is sent when either changes.
+    private struct PlayerState: Equatable {
+        let player: ObjectIdentifier?
+        let isReady: Bool
+    }
+
+    private var playerState: PlayerState {
+        PlayerState(player: controller.map { ObjectIdentifier($0) }, isReady: controller?.isReady ?? false)
+    }
+
+    private func applyRememberedIfReady() {
+        guard let controller else { return }
+        applyRemembered(controller)
+    }
+
+    private func stepIfPlayer(by delta: Int) {
+        guard let controller else { return }
+        step(controller, by: delta)
     }
 
     // MARK: Gesture
 
-    private func drag(_ controller: YouTubePlayerController) -> HorizontalSpeedPan {
+    private var drag: HorizontalSpeedPan {
         HorizontalSpeedPan { state, dx in
+            guard let controller else { return }
             switch state {
             case .began:
                 startRate = controller.playbackRate

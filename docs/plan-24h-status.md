@@ -920,3 +920,14 @@ found on a phone, as a guest) as they appear. WIP checkpoints are not landed.
     store mode on before release.
   - **Not handed over yet (F13b's tip is `36ed0ec`, a WIP checkpoint):** bug 3 (guest card variety; merged on the
     branch at `216df52`, notes at `a6d45ea`, no HANDOVER line), bugs 4 and 1.
+- 11 Dec 08:45 · **The one re-run of home-and-playback on `main` at `ab75b3a` (run 48734870346, attempt 2): the
+  same single failure**, `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause`, "Pause" is not "Play", line
+  59. Everything else passed again: 54 unit tests, the two guest `NativeHomeUITests`, the four `OkiriUITests`
+  journeys, the Reader phrase drag. Not re-run a second time.
+  - **Why F1d does not put this on the bug 2 landing:** the test plays a bundled local clip in
+    `NativeClipPlayer.swift`, which the landing does not touch (its eleven files are the YouTube embed, the feed
+    cards and captions, the Watch player's store-mode branch, `StoreMode`, `RemoteConfig`, `Tuning` and two test
+    files). The test has the same message on earlier `main` commits; it is now 10 failures in 19 recorded runs.
+    Two in a row on one commit is what an even-odds test does one time in four, so this does not show the test
+    got worse, and it does not show it did not. It still has no owner.
+  - No new HANDOVER line from F13b (tip `3b669db`, 08:01: a WIP checkpoint and its notes on bugs 1 and 4).

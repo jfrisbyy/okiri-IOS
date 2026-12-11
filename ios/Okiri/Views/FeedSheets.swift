@@ -61,6 +61,7 @@ struct FeedDetailsSheet: View {
                 facts
                 if let why = item.why { whySection(why) }
                 if let model { FeedFollowSection(model: model, item: item) }
+                if let model, item.kind.isContent { FeedDifficultyRow(model: model, item: item) }
                 actions
             }
             .padding(.horizontal, Space.xl)
@@ -157,6 +158,53 @@ struct FeedDetailsSheet: View {
         case .news: return "newspaper"
         case .okiri: return "sparkles"
         }
+    }
+}
+
+// MARK: - Difficulty
+
+/// "Too hard" and "Too easy" for a video or a news post. The answer moves the
+/// learner's difficulty tolerance and tells the flow controller the card was a hard
+/// moment (`FeedModel.difficultyAnswered`); it never changes taste.
+private struct FeedDifficultyRow: View {
+    let model: FeedModel
+    let item: FeedItem
+
+    @State private var answered = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text("How was the level?")
+                .scaledFont(20, weight: .semibold)
+                .foregroundStyle(Theme.text)
+            HStack(spacing: Space.sm) {
+                Button(action: tooHard) {
+                    Label("Too hard", systemImage: "tortoise")
+                }
+                .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
+                .accessibilityHint("Shows easier posts next")
+                Button(action: tooEasy) {
+                    Label("Too easy", systemImage: "hare")
+                }
+                .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
+                .accessibilityHint("Shows harder posts next")
+            }
+            if answered {
+                Text("Thanks. Okiri will adjust what comes next.")
+                    .scaledFont(15)
+                    .foregroundStyle(Theme.textSecondary)
+            }
+        }
+    }
+
+    private func tooHard() { answer(.tooHard) }
+
+    private func tooEasy() { answer(.tooEasy) }
+
+    private func answer(_ value: FeedDifficultyAnswer) {
+        Haptics.select()
+        answered = true
+        model.difficultyAnswered(item, value)
     }
 }
 

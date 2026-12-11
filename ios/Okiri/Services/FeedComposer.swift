@@ -434,7 +434,9 @@ nonisolated enum FeedComposer {
                 choice.propensity = probabilities[at]
                 choice.alternatives = zip(drawn, probabilities).filter { $0.0 != first }
                     .map { FeedComposerAlternative(index: $0.0, propensity: $0.1) }
-                choice.eligible = candidates.lazy.filter(eligible).count
+                var kept = 0
+                for candidate in candidates where eligible(candidate) { kept += 1 }
+                choice.eligible = kept
             }
             guard !declaredInterests.isEmpty, !baseline.facts.sensitive,
                   baseline.facts.coverageClass != .ineligible,

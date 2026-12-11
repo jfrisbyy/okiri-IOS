@@ -306,6 +306,10 @@ final class FeedModel {
     /// Engine v3 (the decision log): each impressed card's decision id, by the card's wire id,
     /// and how many cards have made an impression this feed session.
     @ObservationIgnored private var decisionIds: [String: String] = [:]
+    /// Engine v3: the latest caption line the learner went back to (a word tap right after it
+    /// takes it back), and the cards left with a deliberate replay still to report.
+    @ObservationIgnored private var lastLineReplay: (itemId: String, at: Date)? = nil
+    @ObservationIgnored private var deliberatelyReplayed: Set<String> = []
     @ObservationIgnored private var sessionCardIndex = 0
     /// FE-11: wall time of each per-swipe recompose this session, ms (measurement only).
     @ObservationIgnored private(set) var recomposeMillis: [Double] = []
@@ -1808,6 +1812,13 @@ final class FeedModel {
     /// The learner looked up a subtitle word.
     func lookedUpWord(on item: FeedItem) {
         tapsOnCard[item.id, default: 0] += 1
+        // A caption word tap goes back to its line and then looks the word up. That seek
+        // belongs to the lookup (a difficulty signal): it is not a replay the learner asked for.
+        if let last = lastLineReplay, last.itemId == item.id,
+           Date().timeIntervalSince(last.at) < Tuning.feedReplayLookupSeconds, let count = lineReplays[item.id] {
+            lineReplays[item.id] = count > 1 ? count - 1 : nil
+        }
+        lastLineReplay = nil
         record(.lookedUpWord, for: item)
     }
 
@@ -2008,6 +2019,7 @@ final class FeedModel {
     /// same on every video, music included). Counted as a replay when the card leaves.
     func replayedLine(on item: FeedItem) {
         lineReplays[item.id, default: 0] += 1
+        lastLineReplay = (item.id, Date())
     }
 
     /// A content card left: replays (the window looping or caption lines gone back
@@ -2019,7 +2031,10 @@ final class FeedModel {
         // more than a like plus a save, and the length of a video decided taste. A
         // card watched to the end already books its completion on exit.
         let loops = lineReplays.removeValue(forKey: item.id) ?? 0
-        if loops > 0 { record(.rewatched(loops: loops), for: item, now: now) }
+        if loops > 0 {
+            record(.rewatched(loops: loops), for: item, now: now)
+            deliberatelyReplayed.insert(item.id)   // engine v3: the exit says so (`deliberateReplay`)
+        }
         let fit = TasteFitClass(zone: zones.zone(for: item))
         let taps = tapsOnCard[item.id] ?? 0
         var taste = store.feedTaste
@@ -2425,7 +2440,8 @@ final class FeedModel {
         if impressions.left(item.id, now: now) { recordImpression(item, now: now) }
         guard impressions.wasImpressed(item.id), exitedCards.insert(item.id).inserted else { return }
         if item.kind.isContent {
-            emit(TelemetryEvents.exit(item, dwellSeconds: dwell, watchedSeconds: watchedSeconds), now: now)
+            emit(TelemetryEvents.exit(item, dwellSeconds: dwell, watchedSeconds: watchedSeconds,
+                                      deliberateReplay: deliberatelyReplayed.remove(item.id) != nil), now: now)
         } else if TelemetryEvents.defaultSlot(for: item.kind) == .learning, isAnswerable(item), !hasAnswer(item) {
             emit(TelemetryEvents.learningCardSkip(kind: item.kind.rawValue, cardId: item.id,
                                                                     dwellSeconds: dwell), now: now)

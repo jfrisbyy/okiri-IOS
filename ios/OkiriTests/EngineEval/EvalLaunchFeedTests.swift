@@ -191,7 +191,9 @@ struct EvalLaunchFeedTests {
         if !EvalScorecard.atLeast(Self.area, "V-react-8", mean(\.react), 2.0, "after a like or save: that domain in the next 8 cards, over its catalogue share") { failed.append("react") }
         if !EvalScorecard.atLeast(Self.area, "V-explore-hit", mean(\.exploreHit), 0.5, "exploration cards (days 1+) completed or truly liked") { failed.append("explore-hit") }
         let lift = EvalStats.mean(rows.filter { $0.exploreCards > 0 && !$0.exploreLike.isNaN }.map { $0.exploreLike / max(1e-9, $0.exploreBase) })
-        if !EvalScorecard.atLeast(Self.area, "V-explore-lift", lift, 1.5, "exploration cards truly liked, over a random eligible card") { failed.append("explore-lift") }
+        // Engine v3 item 5 (exploration by posterior) is verified by this golden: asserted apart, below.
+        let exploreLift = EvalScorecard.atLeast(Self.area, "V-explore-lift", lift, 1.5, "exploration cards truly liked, over a random eligible card")
+        if !exploreLift { failed.append("explore-lift") }
         if !EvalScorecard.atLeast(Self.area, "V-div-domains", mean(\.divDomains), 4.0, "distinct domains per 12 consecutive content cards, days 1+") { failed.append("domains") }
         if !EvalScorecard.atMost(Self.area, "V-div-creator", rows.map(\.divCreator).filter { !$0.isNaN }.max() ?? 0, 0.10, "largest share of one creator in a viewer's week") { failed.append("creator") }
         if !EvalScorecard.atMost(Self.area, "V-div-spacing", Double(rows.map(\.spacing).reduce(0, +)), 0, "same creator inside 4 content cards") { failed.append("spacing") }
@@ -223,31 +225,9 @@ struct EvalLaunchFeedTests {
         return ok
     }
 
-    /// The audit's feed goldens read one seed per viewer, and one viewer's week swings a mean of
-    /// six a long way (a top-3 lift of ×0.0 to ×6.1 in one run). The same measures over three
-    /// seeds, reported only, so that a change between two engine states can be told from noise.
-    @Test("The audit's feed goldens over three seeds (reported)")
-    func auditGoldensOverSeeds() async {
-        var rows: [EvalFeedTasteTests.Row] = []
-        for archetype in Self.archetypes {
-            for seed in Self.seeds { rows.append(await EvalFeedTasteTests.evaluate(archetype, seed: seed)) }
-        }
-        let lifts = rows.map(\.topLift).filter { !$0.isNaN }
-        _ = EvalScorecard.record(area: Self.area, id: "F3-taste-lift", value: EvalStats.mean(lifts), golden: "report (>= 2)", pass: true,
-                                 "three seeds: mean lift of true top-3 nodes, days 3+, over catalogue share")
-        _ = EvalScorecard.record(area: Self.area, id: "F3-taste-rising", value: EvalStats.share(rows) { $0.topShareLate > $0.topShareDay0 },
-                                 golden: "report (>= 1)", pass: true, "three seeds: share of viewer-runs whose top-3 share rose from day 0 to days 3+")
-        let disliked = rows.filter { !$0.dislikedShareLate.isNaN }
-        _ = EvalScorecard.record(area: Self.area, id: "F3-dislike-ratio",
-                                 value: EvalStats.mean(disliked.map { $0.dislikedShareLate / max(1e-9, $0.dislikedCatalogue) }),
-                                 golden: "report (<= 0.34)", pass: true, "three seeds: disliked-domain share days 2+ over its catalogue share")
-        _ = EvalScorecard.record(area: Self.area, id: "F3-hidden-interest", value: EvalStats.share(rows) { $0.hiddenLift > 1 },
-                                 golden: "report (>= 0.5)", pass: true, "three seeds: share of viewer-runs whose hidden interest is shown above its catalogue share")
-        _ = EvalScorecard.record(area: Self.area, id: "F3-incomprehensible", value: rows.map(\.incomprehensible).filter { !$0.isNaN }.max() ?? 0,
-                                 golden: "report (<= 0.05)", pass: true, "three seeds: worst share of content truly incomprehensible")
-        let sd = lifts.count > 1 ? (lifts.map { pow($0 - EvalStats.mean(lifts), 2) }.reduce(0, +) / Double(lifts.count - 1)).squareRoot() : .nan
-        EvalScorecard.detail(area: Self.area, id: "F3-noise", "top-3 lift over \(lifts.count) viewer-runs: mean \(String(format: "%.2f", EvalStats.mean(lifts))), sd \(String(format: "%.2f", sd)), standard error of a six-viewer mean \(String(format: "%.2f", sd / 6.0.squareRoot()))")
-    }
+    // The audit's feed goldens over three seeds used to be re-run and reported here (F3-*). Since
+    // 11 December 2026 `EvalFeedTasteTests` itself reads three seeds (backlog item 6), so the F-*
+    // goldens are those numbers and the second pass is gone.
 
     // MARK: no population statistics
 

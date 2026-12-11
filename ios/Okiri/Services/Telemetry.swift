@@ -448,7 +448,7 @@ nonisolated enum TelemetryEvents {
     /// card's PLAY WINDOW watched (a clip's window, a Short's length), 0 when it has none
     /// (news, a clip still being prepared); a fast skip is under `Tuning.feedFastSkipSeconds`.
     static func exit(_ item: FeedItem, dwellSeconds: Double, watchedSeconds: Double?,
-                     maxProgress: Double? = nil, loops: Int? = nil) -> TelemetryRecord {
+                     maxProgress: Double? = nil, loops: Int? = nil, deliberateReplay: Bool = false) -> TelemetryRecord {
         let watched = max(0, watchedSeconds ?? 0)
         var p: TelemetryProperties = [
             "itemId": .string(TelemetryCatalog.wireId(item.id)),
@@ -460,6 +460,8 @@ nonisolated enum TelemetryEvents {
         if let window = item.playWindow, window.duration > 0 { p["windowMs"] = .int(ms(window.duration)) }
         if let maxProgress { p["maxProgress"] = .double(min(1, max(0, maxProgress))) }
         if let loops { p["loops"] = .int(max(0, loops)) }
+        // Engine v3: the learner went back to a caption line on this card (a replay gesture, never an idle loop).
+        if deliberateReplay { p["deliberateReplay"] = .bool(true) }
         return TelemetryRecord(name: .feedCardExit, properties: p)
     }
 

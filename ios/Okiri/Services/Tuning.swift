@@ -3214,6 +3214,11 @@ nonisolated extension Tuning {
     static let decisionLogEmbedModel: String = "none"
     static let decisionLogTaggerVersion: Int = 0
 
+    // MARK: The line replay signal (Services/FeedModel.swift)
+    /// A word looked up within this many seconds of going back to its line takes that replay
+    /// back: the caption views replay a tapped word's line, and a lookup is not a replay.
+    static let feedReplayLookupSeconds: Double = 1
+
     // MARK: Exploration by posterior (Services/FeedComposer.swift)
     /// An exploration slot goes to the domain with the highest posterior draw (off: the least seen).
     static let feedExploreByPosterior: Bool = true

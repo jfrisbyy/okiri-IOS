@@ -3268,7 +3268,7 @@ nonisolated extension Tuning {
     /// Milliseconds after the feed asks for a post (opening on a saved position, "next") before it checks that
     /// the post really is the one on screen, and how many times it asks again when it is not: a lazy stack
     /// scrolls to a post it has not laid out yet by estimate (seen: offset 96 for a post at 874).
-    static let feedPagerAskCheckMilliseconds: Int = 350
+    static let feedPagerAskCheckMilliseconds: Int = 200
     static let feedPagerAskAttempts: Int = 3
     /// Points within which a resting offset counts as on a post's edge (the edges are computed from the page
     /// shares; the layout rounds each page to a pixel, so a long feed can differ by a point or two).

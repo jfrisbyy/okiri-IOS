@@ -493,7 +493,11 @@ private struct FeedScreen: View {
             && !(home?.isCovered ?? false)
     }
 
-    private var cardIsActive: Bool { screenActive && !isOverlayPresented && scrollIsIdle }
+    private var cardIsActive: Bool { screenActive && !isOverlayPresented && feedIsOnItsPost }
+
+    /// The feed rests on the current post and, when the feed itself asked for that post (opening on a saved
+    /// position), it has been seen on screen: nothing plays for a post the learner cannot see yet.
+    private var feedIsOnItsPost: Bool { scrollIsIdle && pagerAsk == nil }
 
     private var connectivity: FeedConnectivity { FeedConnectivityMonitor.shared.connectivity }
 
@@ -539,7 +543,7 @@ private struct FeedScreen: View {
                 topChrome
                 #if DEBUG
                 if FeedDebugTrail.isOn {
-                    FeedDebugReadout(current: currentId, scroll: scrollId, idle: scrollIsIdle)
+                    FeedDebugReadout(current: currentId, scroll: scrollId, idle: feedIsOnItsPost)
                 }
                 #endif
             }
@@ -925,7 +929,7 @@ private struct FeedScreen: View {
     }
 
     private func cardPage(_ item: FeedItem, insets: FeedChromeInsets, savedKeys: Set<String>) -> some View {
-        let isCurrent = item.id == currentId && scrollIsIdle
+        let isCurrent = item.id == currentId && feedIsOnItsPost
         // The settled post alone shows the player, and it keeps it through a drag (paused, its own frame under
         // the finger): the picture and the sound always belong to the same post.
         let ownsPlayer = item.id == currentId && model.canMountPlayer(for: item)

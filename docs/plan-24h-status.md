@@ -533,3 +533,51 @@ under the rules above. It lands two handovers that arrived after last call, in t
     - `backend/supabase/config.toml` and `deno.json`: the `hq-alerts` entries (fix 1).
     - The HQ page itself is `web/hq/` (not `backend/`): it calls the 0081 RPCs, so the new tabs show data only
       after 0081 is applied.
+- 11 Dec 00:10 · **`main` → `651ae90`** (fast-forward from `43f3140`) at 23:36 on 10 Dec: HQ v1.1, as in the entry
+  above. Nobody else had moved `main`.
+  - macOS build gate on `main` itself:
+    [run 48673645966](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48673645966) green on `651ae90` (all
+    three builds). Backend CI [run 48673645976](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48673645976) green.
+  - **Simulator tests on `main` at `651ae90`**
+    ([run 48673646003](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48673646003)): speech group green
+    (18 of 18). home-and-playback 59 of 60: `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` failed
+    (Play/Pause label, lines 57 and 59). It is the intermittent test session 1 recorded (now 5 failures in 11
+    runs); the HQ landing does not touch the clip player. The Reader phrase-drag and slow-drag tests passed.
+  - Seen in that run's log and not explained: after the UI tests, when the unit-test host app started, its
+    `remote-config` request timed out and 44 TLS lines read `CERTIFICATE_VERIFY_FAILED` on several connections.
+    The speech job of the same run and the run on `1c39211` have none. The landing changes no session, trust
+    or URL code, so this reads as that runner's network; the next run on `main` will show whether it repeats.
+- 11 Dec 00:10 · **Landed on `claude/p24-integrate`, checked; `main` moves with this entry: Okiri Kids v1 part 3**
+  (`claude/p24-kids` @ `6880322`, session F11): parent sign-in by one-time email code, device pairing, family sync,
+  weekly content packs (the `device_asset` route, the publisher tool, migration **0045**), the kids suitability
+  judge with its review queue, guided talk, French pack 2026-12-10.1.
+  - **The code lands. Nothing of Kids is deployed, and nothing of it may be deployed yet. Rule 6 stands:**
+    migrations `0044_kids_family.sql` and `0045_kids_packs_bucket.sql` and the `kids` function stay **undeployed**
+    until the owner decides where children's data lives (decision K1: a separate project or a schema). The
+    handover's five deploy steps (apply 0044 and 0045, set `KIDS_PAIRING_KEY`, enable one-time email codes in
+    Supabase Auth, deploy `kids`, judge and publish a pack) all wait for that decision. Until then the Kids app
+    runs on its bundled pack; parent sign-in, pairing, sync and weekly packs have no server to talk to.
+  - Merge `064b4ef`: one conflict, this board (the integrator's copy kept; the Kids session's lines stay on its
+    branch). `config.ts` merged by itself (HQ's block and `KIDS_CONFIG.packs`). No file under `ios/Okiri`,
+    `ios/OkiriTests` or `expo/` is touched. 0045 is the only `0045_*` on any remote branch.
+  - **Checks on the landed tree (`064b4ef`):**
+    - macOS build gate [run 48673831276](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48673831276) green
+      (Okiri, Okiri with school workspaces, Okiri Kids).
+    - Linux harness: **2031 tests in 174 suites passed, 3 known issues** (unchanged; Kids changes no file it
+      compiles). Kids harness **155 tests in 17 suites passed** (139 before). Every Swift file under
+      `ios/OkiriKids` parses.
+    - `deno task check` clean, **`deno task test` 985/0**, Node shim 984/0, functions smoke OK; backend CI
+      [run 48673831103](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48673831103) green.
+    - 35 pg-check runners pass (the full chain now applies 0045; `run_kids_family_check.sh` passes).
+    - Lints clean: import, foundation, language, privacy manifest, and the **Kids safety lint** (0 problems; its
+      allowlist gains `Security`, for the keychain). Fixtures in step, registries clean, web 14/14, HQ smoke 17/17.
+    - Not run by F1b: the Kids simulator tests on the integrated tree. `kids-build.yml` runs only on
+      `claude/p24-kids`, where F11 reports it green on `6880322`; the gate's `okiri-kids` job compiles the app
+      and its tests and runs none. The review file for the French pack says `human.status: pending`: no adult
+      has approved it, and the publisher refuses it until one does.
+  - **Deploy steward: Kids changes in `backend/`, for the record only. Do not deploy any of it (rule 6).**
+    `0045_kids_packs_bucket.sql` (a private `kids-packs` Storage bucket, no policies); the `kids` function
+    (`kids/handler.ts`, `kids/index.ts`: the `device_asset` route); `_shared/config.ts` (`KIDS_CONFIG.packs`
+    appended inside the Kids block, so every bundle's text differs and no other function's behaviour does);
+    `_shared/kids_suitability.ts` (used by the tools only); `backend/tools/kids/judge_kids_pack.ts` and
+    `publish_kids_pack.ts` (offline tools; not to be run against production before K1).

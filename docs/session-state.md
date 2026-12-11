@@ -4,6 +4,34 @@ Read [the launch handoff](launch-handoff.md) for product decisions, [the 24-hour
 [its status board](plan-24h-status.md) for the push of 9–10 December, [the roadmap](roadmap-full.md) for what
 comes after it, and [the deploy record](deploy-2026-12-08.md) for production.
 
+## Update on 11 December, later (session F1c, the integrator after F1b)
+
+Engine v3 is on `main`, landed in this order. Details, run links and the deploy steward's list are in the "Session
+F1c" section of [the status board](plan-24h-status.md).
+
+1. **Engine v3 backend** (`claude/p24-engine-v3-backend` @ `ef6d0e5`): content-derived item priors (migration
+   0072), the server half of decision logging (migration 0071, the events catalogue, the `feed` serve log,
+   de-identified training rows), the golden set of 100 French pool items and the topic tagger in `enrich`.
+2. **Engine v3 device, items 3 and 4** (`claude/p24-engine-v3-device` @ `896539b`): the level check (D1) and the
+   per-learner calibration of P(complete).
+3. **Engine v3 device, items 1, 5, 6 and 7** (@ `cb9f9a7`): the decision log's device half with the slot's draw,
+   exploration by posterior, three-seed feed goldens, the three dead signals (a "How was the level?" row in the
+   details sheet, the line replay).
+
+Checks that stand for this `main` (code tree `dc698aa`): macOS build gate green (all three builds), Linux harness
+2063 tests in 178 suites passed with 1 known issue (the feed-surfacing goldens), `deno task test` 1030/0, Node shim
+1029/0, `deno task check` clean, 37 pg-checks on Postgres 17, the five lints, fixtures, registries. Simulator:
+speech green; home-and-playback fails one test, the Reader phrase drag, now in every run. Nothing has run on a phone.
+
+**Production is unchanged: nothing was deployed.** Before any build of this `main` reaches a device, deploy
+`events` from it: the app now sends `decisionId` on its feed events, and an older `events` refuses those events.
+The full set is 0071, 0072, then `events`, `feed`, `enrich`, `refresh`, `ingest`, `search`. Kids (0044, 0045, the
+`kids` function) stays undeployed until K1; `hq-alerts` and 0081 wait for the owner-held 0080.
+
+Open for the owner: the taste-lift golden reads 1.72 against a bar of 2 since the slot's draw landed (E2 could not
+tell a small cost from noise; the switch is `Tuning.feedChoiceSampled`); the level check is on and changes
+lessons; the topic tagger's accuracy has never been measured against a real model.
+
 ## Update on 11 December (session F1b, the integrator after session 1)
 
 Two handovers that arrived after last call are on `main`, landed in this order. Details, run links and the deploy

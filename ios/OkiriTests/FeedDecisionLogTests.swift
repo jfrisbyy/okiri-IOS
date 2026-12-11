@@ -63,7 +63,7 @@ struct FeedDecisionLogTests {
 
     @Test("An ordinary slot is a draw among the best five, with its probability and its alternatives")
     func ordinarySlotIsADraw() {
-        let candidates = (0..<8).map { candidate("o\($0)", value: 2.0 - 0.1 * Double($0)) }
+        let candidates = (0..<8).map { candidate("o\($0)", value: 2.0 - 0.05 * Double($0)) }
         let state = FeedCadence(), context = FeedComposerContext()
         // No roll: best first, a certain choice (the callers that have no draw).
         let plain = FeedComposer.nextChoice(in: candidates, state: state, wanted: nil, context: context)
@@ -82,8 +82,17 @@ struct FeedDecisionLogTests {
             #expect(abs(choice.propensity + choice.alternatives.map(\.propensity).reduce(0, +) - 1) < 1e-9)
             #expect(choice.slotPropensity == nil, "not an exploration slot")
         }
-        #expect(Double(picks[0] ?? 0) / 4_000 > 0.6)
+        #expect(abs(Double(picks[0] ?? 0) / 4_000 - expected[0]) < 0.03, "each card is taken as often as its probability says")
+        #expect((picks[0] ?? 0) > (picks[1] ?? 0), "and the best most often")
         #expect((picks[4] ?? 0) > 0, "the fifth card is shown sometimes")
+        // A clearly worse card never enters the draw, however few good ones are left.
+        let thin = [candidate("good", value: 2.0), candidate("near", value: 1.9),
+                    candidate("poor1", value: 1.2), candidate("poor2", value: 1.1), candidate("poor3", value: 1.0)]
+        for step in 0..<200 {
+            let choice = FeedComposer.nextChoice(in: thin, state: state, wanted: nil, context: context, roll: Double(step) / 200)!
+            #expect(choice.index <= 1)
+            #expect(choice.alternatives.count == 1 && choice.eligible == 5)
+        }
         // The first session's script is not a draw.
         let scripted = FeedComposer.nextChoice(in: candidates, state: state, wanted: nil, context: context, scripted: true, roll: 0.99)
         #expect(scripted?.index == 0 && scripted?.propensity == 1)

@@ -27,9 +27,10 @@
 //
 //  Engine v3 (docs/engine-v3-design.md §2.3 C1 and C4, §6.1 rule 3):
 //   • An ordinary slot is a DRAW among the `feedChoiceTopCandidates` best candidates
-//     that keep the rules, with p ∝ exp(V / T) and a small uniform share, so every
-//     choice has a known probability that the decision log can record. The best card
-//     still wins about nine times in ten. A best-first choice had no probability, so
+//     that keep the rules and sit within `feedChoiceValueWindow` of the best, with
+//     p ∝ exp(V / T) and a small uniform share, so every choice has a known
+//     probability that the decision log can record. The best card still wins about
+//     nine times in ten, and a clearly worse card is never drawn. A best-first choice had no probability, so
 //     nothing logged could be evaluated against another policy.
 //   • An exploration slot goes to the explorable domain whose draw from its Beta
 //     posterior is highest (one draw per domain per compose), not to the domain seen
@@ -398,7 +399,13 @@ nonisolated enum FeedComposer {
             } else if let roll, !scripted, Tuning.feedChoiceSampled {
                 // Engine v3: an ordinary slot is a draw among its best candidates (they come
                 // best first), so the choice has a probability the decision log can record.
+                // Only candidates close to the best in value enter it: the uniform share must
+                // never put a clearly worse card on screen.
+                var best: Double? = nil
                 for index in candidates.indices where eligible(candidates[index]) {
+                    let value = candidates[index].score.total
+                    if let best, value < best - Tuning.feedChoiceValueWindow { break }
+                    if best == nil { best = value }
                     drawn.append(index)
                     if drawn.count >= max(1, Tuning.feedChoiceTopCandidates) { break }
                 }

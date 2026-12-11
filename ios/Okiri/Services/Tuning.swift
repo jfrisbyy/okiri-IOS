@@ -3193,6 +3193,8 @@ nonisolated extension Tuning {
     static let feedChoiceSampled: Bool = true
     /// How many of the best rule-passing candidates an ordinary slot draws among.
     static let feedChoiceTopCandidates: Int = 5
+    /// A candidate further than this below the best in value never enters the draw.
+    static let feedChoiceValueWindow: Double = 0.3
     /// The draw's temperature on the value scale: p ∝ exp(V / T). At 0.08 the best card
     /// wins about nine times in ten on the value gaps a page shows.
     static let feedChoiceTemperature: Double = 0.08

@@ -1073,6 +1073,35 @@ web view that had no window at the moment it looked, with nothing to stop it tak
   heard sound. The tests check that the post that plays is the post on screen and that its player's view sits
   in its card; "audio with a frozen picture" itself needs the owner's phone.
 
+**HANDOVER claude/p24-feed-bugs @ ef3063d: bugs 1 and 4, the post that plays is the post on screen and the feed
+stays where a flick leaves it** (`FeedPagerState`, `FeedPagerPlan`, `FeedPagerBehavior`; `FeedModel.pageSettled`;
+`YouTubePlayerHostView` and the pool's park and reclaim rules; the kept pause in the player page; a post the feed
+asks for checked against the page geometry; `videoSpeedScrub` as one view tree; `RemoteConfigLaunch` asks the
+server before StoreKit, the last bug 2 change). `ef3063d` is `ee90f5d` merged with `main` at `60347ed`; the two
+have the same files under `ios/` and `backend/`, and the checks below ran on `ee90f5d`.
+- Apple build gate green on `okiri`, `okiri-school-workspaces` and `okiri-kids`
+  ([run 48741140869](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48741140869)).
+- Simulator ([run 48741143997](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48741143997)), as a guest:
+  **home-and-playback green, 12 UI tests of 12**, among them `testGuestSlowDragAndSwipe` (the failing test this
+  session was given), `testGuestQuickFlicksKeepTheirPostAndItsPicture`, `testGuestTinyFlickLeavesTheFeedLive`,
+  `testGuestFeedReopensOnThePostItWasLeftOn`, the Reader phrase drag and the clip player's Play/Pause test.
+  **Speech group green.** On the commit before it (`36ed0ec`) the same eleven passed and the clip player's
+  Play/Pause test failed (the intermittent one on this board).
+- Linux harness, full: **2093 tests in 182 suites passed, 1 known issue** (ENG-FEED, the feed-surfacing goldens),
+  no warning. Lints clean: import, foundation, language, privacy manifest, Kids safety. Feed fixtures in step,
+  registries clean. No backend file changed.
+- Native-kit screenshots: on `e1c45d7` (an earlier commit of this branch) all eleven `NativeKitScreenshotTests`
+  passed ([run 48707003348](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48707003348); that run's one
+  failure was this branch's own quick-flick test before it was finished). A run on `ee90f5d`
+  ([48741147010](https://github.com/jfrisbyy/okiri-IOS/actions/runs/48741147010)) was still going when this
+  line was written.
+- Not run: nothing on a phone, and the simulator does not play YouTube (see "What the simulator cannot show").
+  The DEBUG-only pager trail and the `-okiri-pager-native`, `-okiri-feed-top` launch arguments are compiled out
+  of a release build.
+- Hot files: `FeedModel.swift` (one new method, `pageSettled`, next to `cardDidAppear`; `needsPlayerCaptions` →
+  `captionState` came with bug 2), `Tuning.swift` (this session's block at the end). `FeedComposer.swift` and
+  `FeedScorer.swift` are not touched.
+
 ### Bug 3: little variety of card kinds for a guest
 
 **Measured (French, English native, a guest).** A live guest `feed` v2 request (11 December, public key only) is
@@ -1130,3 +1159,17 @@ before 0 micro lessons, 4 quick checks, 7 speak prompts, 0 Talk, 0 Text; after 3
   built on concepts that already have an answer. The first 30 cards of a brand-new guest are therefore unchanged
   by this branch.
 - Readers are not feed cards; they are in the Read library (16 French readers since the Codex landing).
+
+**HANDOVER claude/p24-feed-bugs @ ef3063d: bug 3, a guest is shown scene and Say-it cards and their actions ask
+to sign in** (the store phase B gate removed from `FeedModel.buildComposeInputs`; `GuestCardGate`; the sign-in
+card on the Talk post, the Text scene, the in-feed Speak prompt and the Say-it sheet;
+`LearningSlotPlanner.pick` with `Tuning.feedLVPromptsAloneAreNotFresh`). Same commit and same checks as the
+bugs 1 and 4 handover above (gate, simulator, the full harness with `GuestFeedVarietyTests`, `PoolFeedTests`,
+`FeatureGateTests`, `LearningSlotPlannerTests` and `FeedSimulationFast` in it). **Not verified:** the four
+sign-in-on-tap flows have been compiled by Xcode and never run: no UI test reaches them as a guest (the UI tests
+of Talk and Speak use replay modes, which bypass the guest path). They need a look on a device: as a guest, tap
+"Pick up" on a Talk post, "Try a reply" on a Text scene, "Start speaking" on a Speak prompt and the mic in Say it;
+each should show "Sign in…" and start nothing. Hot files: `FeedModel.swift` (the gate's two lines and its
+override removed), `LearningSlotPlanner.swift` (6 lines), `Tuning.swift` (one constant in this session's block).
+The planner change applies to signed-in learners too; the measured open items above (news held back by the
+scorer, the empty server tables) are not fixed by this handover.

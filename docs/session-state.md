@@ -182,3 +182,13 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
 - **F13b:** bug 2 handed over at f59be96, not yet landed. Bugs 3 and 4 are WIP on its branch (gesture placement, the video card not rebuilt when it gains its player).
 - **Started F1d integrator** (5.2 medium) to land F13b's handovers as they appear.
 - **HQ 0080/0081 still owner-held.**
+
+## Status at 08:45 UTC, 11 Dec (check-in)
+- **main = `e586045`:** bug 2 landed (ab75b3a). The store layout appears only when the server's store mode is on; `storeModeForcedOnAppStore` is off.
+- **F13b handed over bugs 1, 3 and 4 at ef3063d:**
+  - the post that plays is the post on screen (player ownership);
+  - the pager is stable;
+  - guests see scene and Say-it cards with sign-in actions.
+
+  F1d lands them on its next poll.
+- **Known intermittent:** the clip-player simulator test (10 failures in 16 runs) is being tracked by the integrators.

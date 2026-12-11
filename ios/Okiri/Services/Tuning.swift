@@ -3265,6 +3265,14 @@ nonisolated extension Tuning {
     static let feedPagerQuietMilliseconds: Int = 250
     /// How often the pager looks at the content's position while the feed is not settled, milliseconds.
     static let feedPagerQuietPollMilliseconds: Int = 100
+    /// Milliseconds after the feed asks for a post (opening on a saved position, "next") before it checks that
+    /// the post really is the one on screen, and how many times it asks again when it is not: a lazy stack
+    /// scrolls to a post it has not laid out yet by estimate (seen: offset 96 for a post at 874).
+    static let feedPagerAskCheckMilliseconds: Int = 350
+    static let feedPagerAskAttempts: Int = 3
+    /// Points within which a resting offset counts as on a post's edge (the edges are computed from the page
+    /// shares; the layout rounds each page to a pixel, so a long feed can differ by a point or two).
+    static let feedPagerEdgeTolerance: Double = 4
     /// Card variety (11 December): bundled speaking prompts on their own do not count as "something else left" for
     /// the learning slot's once-a-session rule (`LearningSlotPlanner.pick`). Off: they do, as before.
     static let feedLVPromptsAloneAreNotFresh: Bool = true

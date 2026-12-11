@@ -277,6 +277,22 @@ nonisolated struct FeedPagerState: Equatable, Sendable {
 
 /// Where a finger lifting off the feed lets it come to rest.
 nonisolated enum FeedPagerPlan {
+    /// Which page the content is on at `offset`: the page whose top edge is nearest, and how far the content is
+    /// from that edge. Pages are the feed's posts in order, each `shares[i]` of the container high (the footer,
+    /// when shown, is a page too). The tops are computed, not read from the scroll view, so this is the check on
+    /// it: a lazy stack scrolls to a post it has not laid out yet by estimate and can come to rest elsewhere.
+    static func page(at offset: Double, shares: [Double], container: Double) -> (index: Int, distance: Double)? {
+        guard offset.isFinite, container.isFinite, container > 0, !shares.isEmpty else { return nil }
+        var top = 0.0
+        var best: (index: Int, distance: Double)? = nil
+        for (index, share) in shares.enumerated() {
+            let distance = abs(offset - top)
+            if best == nil || distance < best!.distance { best = (index, distance) }
+            top += container * max(0, share)
+        }
+        return best
+    }
+
     enum Rest: Equatable, Sendable {
         /// Back to this offset, exactly (the post the gesture began on).
         case stay(Double)

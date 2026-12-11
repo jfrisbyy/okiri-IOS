@@ -100,10 +100,10 @@ private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
     /// Where the last lifted finger sent the feed: the pager reads it when the content has come to lie still.
     let sentTo: FeedPagerNumber
     /// Set (to 1) while a finger is dragging the feed. Only a gesture is placed by this rule: a scroll the feed
-    /// itself asks for (opening on a saved position, "next" after a practice card) is left exactly as SwiftUI
-    /// computes it. Snapping one to the nearest laid-out post sent a feed that opened on its second post to its
-    /// first (simulator, 11 December: asked for 96, the lazy stack's estimate, and aligned to 0), with the second
-    /// post still the one that played.
+    /// itself asks for (opening on a saved position, "next" after a practice card) is left as SwiftUI computes it
+    /// and checked afterwards (`FeedScreen.confirmAskedPage`). Snapping one to the nearest laid-out post sent a
+    /// feed that opened on its second post to its first (simulator, 11 December: asked for 96, the lazy stack's
+    /// estimate, and aligned to 0), with the second post still the one that played.
     let finger: FeedPagerNumber
     #if DEBUG
     /// `-okiri-pager-native`: SwiftUI's own paging alone, to compare against in the UI tests.
@@ -113,7 +113,10 @@ private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
     #endif
 
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
-        let byFinger = finger.get() != nil
+        // A finger's lift, or a scroll the feed asked for? The scroll view does not always report "interacting"
+        // before a quick flick (seen on the simulator), but a flick has speed and a scroll the feed asks for
+        // has none.
+        let byFinger = finger.get() != nil || context.velocity.dy != 0
         #if DEBUG
         let proposed = Double(target.rect.minY)
         if native {
@@ -182,6 +185,19 @@ private nonisolated final class FeedPagerLifts: @unchecked Sendable {
     }
 }
 #endif
+
+/// A post the feed asked the scroll view for and has yet to see on screen (`FeedScreen.confirmAskedPage`).
+private struct FeedPagerAsk: Equatable {
+    let id: String
+    var attempt = 0
+    var token = UUID()
+}
+
+/// A scroll asked of the scroll view itself, to a post by id (each request is new).
+private struct FeedPagerJump: Equatable {
+    let id: String
+    let token = UUID()
+}
 
 /// The scroll position's report and whether the feed rests: a report that holds while it rests is adopted.
 private struct FeedPagerHold: Equatable {
@@ -374,6 +390,11 @@ private struct FeedScreen: View {
     @State private var pagerSentTo = FeedPagerNumber()
     /// Set while a finger drags the feed (`FeedPagerBehavior.finger`).
     @State private var pagerFinger = FeedPagerNumber()
+    /// The scroll view's height as last reported.
+    @State private var pagerContainer = FeedPagerNumber()
+    /// The post the feed asked for and has not yet confirmed on screen, and a scroll asked of the scroll view.
+    @State private var pagerAsk: FeedPagerAsk?
+    @State private var pagerJump: FeedPagerJump?
     #if DEBUG
     @State private var pagerLifts = FeedPagerLifts()
     #endif
@@ -665,7 +686,18 @@ private struct FeedScreen: View {
         let insets = FeedChromeInsets(top: safe.top + Layout.topBar,
                                       bottom: safe.bottom + Layout.pillRow,
                                       safeBottom: safe.bottom)
-        return pagerScroll(insets: insets, savedKeys: savedKeys)
+        return ScrollViewReader { proxy in
+            pagerScroll(insets: insets, savedKeys: savedKeys)
+                .onChange(of: pagerJump) { _, jump in
+                    guard let jump else { return }
+                    #if DEBUG
+                    FeedDebugTrail.shared.note("jump to \(FeedDebugTrail.short(jump.id))")
+                    #endif
+                    proxy.scrollTo(jump.id, anchor: .top)
+                }
+        }
+        // A post the feed asked for is checked against the page geometry once the scroll has had time to land.
+        .task(id: pagerAsk) { await confirmAskedPage() }
     }
 
     private func pagerScroll(insets: FeedChromeInsets, savedKeys keys: Set<String>) -> some View {
@@ -702,6 +734,11 @@ private struct FeedScreen: View {
             Double(geometry.contentOffset.y)
         } action: { _, offset in
             contentMoved(to: offset)
+        }
+        .onScrollGeometryChange(for: Double.self) { geometry in
+            Double(geometry.containerSize.height)
+        } action: { _, height in
+            pagerContainer.set(height)
         }
         // A report that changed without a scroll (cards came or went under a resting feed) is adopted once it
         // has held; one that changes because a drag is beginning never is (the feed is no longer at rest).
@@ -746,17 +783,74 @@ private struct FeedScreen: View {
         pagerOffset.set(Double(geometry.contentOffset.y))
         // A finger is on the feed from its first movement until the scroll it started has come to rest (the
         // lift is placed in between); a scroll the feed asks for never sets it.
+        pagerContainer.set(Double(geometry.containerSize.height))
         if phase == .interacting || phase == .tracking {
             pagerFinger.set(1)
         } else if phase == .idle || phase == .animating {
             pagerFinger.set(nil)
         }
+        // The learner has taken the feed in hand: whatever post the feed had asked for no longer stands.
+        if phase == .interacting || phase == .decelerating, pagerAsk != nil { pagerAsk = nil }
         #if DEBUG
         notePagerLifts()
         FeedDebugTrail.shared.note("phase \(String(describing: phase)) y \(Int(geometry.contentOffset.y)) scr \(FeedDebugTrail.short(scrollId))")
         #endif
         pager.phaseChanged(to: Self.pagerPhase(phase), offset: Double(geometry.contentOffset.y),
-                           container: Double(geometry.containerSize.height), positionID: scrollId)
+                           container: Double(geometry.containerSize.height), positionID: reportedPostID)
+    }
+
+    /// The post the pager takes as the one at the top when the feed settles: the post the feed asked for while
+    /// that is still being confirmed (so a scroll that is on its way there changes nothing), else the scroll
+    /// view's own report.
+    private var reportedPostID: String? { pagerAsk?.id ?? scrollId }
+
+    /// Each page's share of the scroll view's height, in order, the footer included.
+    private var pageShares: [Double] {
+        var shares = model.items.map { Double(pageShare($0)) }
+        if model.isLoading || model.isExhausted || model.canContinueFilteredLoad { shares.append(1) }
+        return shares
+    }
+
+    /// The post on screen by the page geometry (`FeedPagerPlan.page`), and how far the content lies from its top.
+    private func pageOnScreen() -> (id: String, distance: Double)? {
+        guard let offset = pagerOffset.get() ?? pager.restOffset, let container = pagerContainer.get(),
+              let page = FeedPagerPlan.page(at: offset, shares: pageShares, container: container) else { return nil }
+        let id = page.index < model.items.count ? model.items[page.index].id : Self.footerId
+        return (id, page.distance)
+    }
+
+    /// The feed asked for a post (`setPage`): once the scroll has had time to land, the post on screen must be
+    /// that post, on its edge. A lazy stack scrolls to a post it has not laid out yet by estimate, so the first
+    /// try can rest elsewhere; the scroll view is asked again (it has laid out more by then), a few times. If the
+    /// post still cannot be reached, the post that IS on screen becomes the current one: what plays is always
+    /// what shows.
+    private func confirmAskedPage() async {
+        guard let ask = pagerAsk else { return }
+        try? await Task.sleep(for: .milliseconds(Tuning.feedPagerAskCheckMilliseconds))
+        while !Task.isCancelled, !scrollIsIdle {
+            try? await Task.sleep(for: .milliseconds(Tuning.feedPagerQuietPollMilliseconds))
+        }
+        guard !Task.isCancelled, pagerAsk == ask else { return }
+        guard model.item(id: ask.id) != nil || ask.id == Self.footerId, let onScreen = pageOnScreen() else {
+            pagerAsk = nil
+            return
+        }
+        if onScreen.id == ask.id, onScreen.distance <= Tuning.feedPagerEdgeTolerance {
+            pagerAsk = nil
+            return
+        }
+        #if DEBUG
+        FeedDebugTrail.shared.note("asked \(FeedDebugTrail.short(ask.id)) but on \(FeedDebugTrail.short(onScreen.id)) off by \(Int(onScreen.distance)), try \(ask.attempt + 1)")
+        #endif
+        if ask.attempt < Tuning.feedPagerAskAttempts {
+            pagerAsk = FeedPagerAsk(id: ask.id, attempt: ask.attempt + 1)
+            pagerJump = FeedPagerJump(id: ask.id)
+        } else {
+            pagerAsk = nil
+            scrollId = onScreen.id
+            pager.setPage(onScreen.id)
+            pagerJump = FeedPagerJump(id: onScreen.id)
+        }
     }
 
     private static func pagerPhase(_ phase: ScrollPhase) -> FeedPagerState.Phase {
@@ -799,7 +893,7 @@ private struct FeedScreen: View {
             }
             quiet += Tuning.feedPagerQuietPollMilliseconds
             guard quiet >= Tuning.feedPagerQuietMilliseconds, let offset else { continue }
-            if pager.contentQuiet(at: offset, target: pagerSentTo.get(), positionID: scrollId) {
+            if pager.contentQuiet(at: offset, target: pagerSentTo.get(), positionID: reportedPostID) {
                 #if DEBUG
                 FeedDebugTrail.shared.note("quiet y \(Int(offset)) settles cur \(FeedDebugTrail.short(currentId))")
                 #endif
@@ -809,9 +903,9 @@ private struct FeedScreen: View {
     }
 
     private func adoptHeldPosition() async {
-        guard scrollIsIdle, scrollId != nil, scrollId != currentId else { return }
+        guard scrollIsIdle, pagerAsk == nil, scrollId != nil, scrollId != currentId else { return }
         try? await Task.sleep(for: .milliseconds(Tuning.feedPagerHoldMilliseconds))
-        guard !Task.isCancelled else { return }
+        guard !Task.isCancelled, pagerAsk == nil else { return }
         pager.positionHeld(scrollId, offset: nil)
     }
 
@@ -1246,6 +1340,7 @@ private struct FeedScreen: View {
         #endif
         scrollId = id
         pager.setPage(id)
+        pagerAsk = id.map { FeedPagerAsk(id: $0) }
     }
 
     private func currentPosition() -> FeedSelectionPosition? {

@@ -273,6 +273,27 @@ struct FeedPagerPlanTests {
         #expect(FeedPagerPlan.rest(start: 11_266, projected: 11_266, restOffset: 0, container: page) == .native)
     }
 
+    /// The check on a scroll the feed asked for. On 11 December a feed left on its second post reopened with the
+    /// content at offset 96 (the lazy stack's estimate for a post it had not laid out; its edge is at 874): by
+    /// the page geometry that is the first post, 96 pt off its edge, so the feed asks again.
+    @Test func thePageOnScreenIsReadFromThePageGeometry() throws {
+        let shares = [1.0, 1.0, 0.88, 1.0]
+        let estimate = try #require(FeedPagerPlan.page(at: 96, shares: shares, container: page))
+        #expect(estimate.index == 0 && estimate.distance == 96)
+        let second = try #require(FeedPagerPlan.page(at: page, shares: shares, container: page))
+        #expect(second.index == 1 && second.distance == 0)
+        // After a wide post's shorter page the next edge comes sooner.
+        let afterWide = try #require(FeedPagerPlan.page(at: page * 2.88, shares: shares, container: page))
+        #expect(afterWide.index == 3 && afterWide.distance < 0.001)
+        let between = try #require(FeedPagerPlan.page(at: page * 1.6, shares: shares, container: page))
+        #expect(between.index == 2, "nearer the third post's edge than the second's")
+        let past = try #require(FeedPagerPlan.page(at: page * 9, shares: shares, container: page))
+        #expect(past.index == 3, "past the end: the last page")
+        #expect(FeedPagerPlan.page(at: 0, shares: [], container: page) == nil)
+        #expect(FeedPagerPlan.page(at: 0, shares: shares, container: 0) == nil)
+        #expect(FeedPagerPlan.page(at: .nan, shares: shares, container: page) == nil)
+    }
+
     @Test func nonsenseGeometryFallsBackToTheScrollViewsOwnPaging() {
         #expect(FeedPagerPlan.rest(start: .nan, projected: 0, restOffset: 0, container: page) == .native)
         #expect(FeedPagerPlan.rest(start: 0, projected: 0, restOffset: 0, container: 0) == .native)

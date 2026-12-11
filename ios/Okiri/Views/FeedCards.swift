@@ -512,6 +512,7 @@ struct FeedShortCard: View {
                                                onPlaybackChange: onPlaybackChange, onTimeSample: onTimeSample))
                     .accessibilityElement()
                     .accessibilityLabel("Video: \(item.title)")
+                    .accessibilityIdentifier(FeedPlayerPolicy.playerIdentifier(isShown: controller.isShown))
             }
             if preparation == .unavailable {
                 FeedUnavailableNotice()
@@ -617,6 +618,7 @@ struct FeedClipCard: View {
                                                onPlaybackChange: onPlaybackChange, onTimeSample: onTimeSample))
                     .accessibilityElement()
                     .accessibilityLabel("Video clip: \(item.title)")
+                    .accessibilityIdentifier(FeedPlayerPolicy.playerIdentifier(isShown: controller.isShown))
             }
             if preparation == .unavailable {
                 FeedUnavailableNotice()

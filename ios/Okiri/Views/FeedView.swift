@@ -90,10 +90,33 @@ private struct FeedWatchRequest: Identifiable {
     var cardId: String? = nil
 }
 
-/// What the details sheet asked for, run once it has closed.
-private struct FeedDragStart {
-    let itemID: String
-    let offset: CGFloat
+/// Where a lifted finger lets the feed rest (`FeedPagerPlan`): back on the post it began on, or exactly one
+/// post on. The decision is made once, here; nothing scrolls the feed back afterwards. SwiftUI's own view
+/// alignment still places the post, so a page lands exactly on its edge.
+private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
+    /// Where the feed last rested (nil before its first settle).
+    let restOffset: Double?
+
+    func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        let start = Double(context.originalTarget.rect.minY)
+        let rest = FeedPagerPlan.rest(start: start, projected: Double(target.rect.minY), restOffset: restOffset,
+                                      container: Double(context.containerSize.height))
+        switch rest {
+        case .stay(let offset):
+            target.rect.origin.y = CGFloat(offset)
+        case .nearest(let offset):
+            target.rect.origin.y = CGFloat(offset)
+            ViewAlignedScrollTargetBehavior(limitBehavior: .never).updateTarget(&target, context: context)
+        case .advance:
+            ViewAlignedScrollTargetBehavior(limitBehavior: .alwaysByOne).updateTarget(&target, context: context)
+        }
+    }
+}
+
+/// The scroll position's report and whether the feed rests: a report that holds while it rests is adopted.
+private struct FeedPagerHold: Equatable {
+    let positionID: String?
+    let settled: Bool
 }
 
 #if DEBUG
@@ -140,12 +163,6 @@ private struct FeedDebugReadout: View {
     }
 }
 #endif
-
-/// A short drag's way back to the post it started on, asked of the scroll view itself (each request is new).
-private struct FeedSnapBack: Equatable {
-    let itemID: String
-    let token = UUID()
-}
 
 private struct ImpressionActivation: Equatable {
     var cardID: String?
@@ -261,15 +278,12 @@ private struct FeedScreen: View {
     @State private var firstFrame = FeedFirstFrameClock()
     @State private var usefulPlaybackID: String?
     @State private var soughtReturnID: UUID?
-    /// The page the scroll view is on.
-    @State private var currentId: String?
+    /// Which post the feed is on (`FeedPagerState`): it changes only when the scroll view settles on another
+    /// post, never while a drag is under way, so the post that plays is always the post on screen.
+    @State private var pager = FeedPagerState()
+    /// The scroll view's own report of the post at its top edge (it moves during a drag; the pager reads it
+    /// once the feed rests).
     @State private var scrollId: String?
-    @State private var scrollIsIdle = true
-    @State private var dragStart: FeedDragStart?
-    @State private var dragReturnID: String?
-    /// A short drag is being taken back to its post: the request, and the post until the scroll settles.
-    @State private var snapBack: FeedSnapBack?
-    @State private var returningTo: String?
     @State private var restoredPosition: FeedSelectionPosition?
     @State private var pendingSeek: FeedResumePlayback?
     @State private var refreshTask: Task<Void, Never>?
@@ -336,6 +350,12 @@ private struct FeedScreen: View {
         self.home = home
         activation = store.learnerActivation
     }
+
+    /// The post the feed has settled on.
+    private var currentId: String? { pager.currentID }
+
+    /// The feed rests on a post (a finger that has moved nothing leaves it so).
+    private var scrollIsIdle: Bool { pager.isSettled }
 
     private var screenState: FeedScreenState {
         FeedScreenState.resolve(isOpen: model.isOpen, hasLoaded: model.hasLoaded, isLoading: model.isLoading,
@@ -544,21 +564,7 @@ private struct FeedScreen: View {
         let insets = FeedChromeInsets(top: safe.top + Layout.topBar,
                                       bottom: safe.bottom + Layout.pillRow,
                                       safeBottom: safe.bottom)
-        let keys = savedKeys
-        return ScrollViewReader { proxy in
-            pagerScroll(insets: insets, savedKeys: keys)
-                .onChange(of: snapBack) { _, request in
-                    guard let request else { return }
-                    #if DEBUG
-                    FeedDebugTrail.shared.note("snapBack \(FeedDebugTrail.short(request.itemID))")
-                    #endif
-                    // The scroll view is asked directly: the position binding can still hold the starting
-                    // post when a short drag settles a page on, and setting it again would move nothing.
-                    withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) {
-                        proxy.scrollTo(request.itemID, anchor: .top)
-                    }
-                }
-        }
+        return pagerScroll(insets: insets, savedKeys: savedKeys)
     }
 
     private func pagerScroll(insets: FeedChromeInsets, savedKeys keys: Set<String>) -> some View {
@@ -581,17 +587,19 @@ private struct FeedScreen: View {
             }
             .scrollTargetLayout()
         }
-        .scrollTargetBehavior(.viewAligned(limitBehavior: .alwaysByOne))
+        .scrollTargetBehavior(FeedPagerBehavior(restOffset: pager.restOffset))
         .scrollPosition(id: $scrollId, anchor: .top)
+        #if DEBUG
         .onChange(of: scrollId) { _, id in
-            #if DEBUG
             FeedDebugTrail.shared.note("scrollId \(FeedDebugTrail.short(id)) idle \(scrollIsIdle ? 1 : 0)")
-            #endif
-            if scrollIsIdle, dragReturnID == nil, returningTo == nil { currentId = id }
         }
-        .onScrollPhaseChange { oldPhase, phase, context in
-            updateScrollPhase(from: oldPhase, to: phase, geometry: context.geometry)
+        #endif
+        .onScrollPhaseChange { _, phase, context in
+            updateScrollPhase(to: phase, geometry: context.geometry)
         }
+        // A report that changed without a scroll (cards came or went under a resting feed) is adopted once it
+        // has held; one that changes because a drag is beginning never is (the feed is no longer at rest).
+        .task(id: FeedPagerHold(positionID: scrollId, settled: scrollIsIdle)) { await adoptHeldPosition() }
         .scrollIndicators(.hidden)
         .ignoresSafeArea()
     }
@@ -603,39 +611,29 @@ private struct FeedScreen: View {
         return peeks ? KitMetrics.widePageShare : 1
     }
 
-    private func updateScrollPhase(from oldPhase: ScrollPhase, to phase: ScrollPhase, geometry: ScrollGeometry) {
+    /// The pager's one rule (`FeedPagerState`): the current post changes when the scroll view settles on another
+    /// post. A drag that ends where it began, and a finger that only rests on the feed, change nothing.
+    private func updateScrollPhase(to phase: ScrollPhase, geometry: ScrollGeometry) {
         #if DEBUG
-        FeedDebugTrail.shared.note("phase \(String(describing: phase)) y \(Int(geometry.contentOffset.y)) drag \(FeedDebugTrail.short(dragStart?.itemID)) ret \(FeedDebugTrail.short(dragReturnID))")
+        FeedDebugTrail.shared.note("phase \(String(describing: phase)) y \(Int(geometry.contentOffset.y)) scr \(FeedDebugTrail.short(scrollId))")
         #endif
-        if phase == .tracking || (phase == .interacting && dragStart == nil) {
-            dragStart = currentId.map { FeedDragStart(itemID: $0, offset: geometry.contentOffset.y) }
-            dragReturnID = nil
-            returningTo = nil
-        }
-        if oldPhase == .interacting, let start = dragStart {
-            let distance = abs(geometry.contentOffset.y - start.offset)
-            if distance < geometry.containerSize.height * 0.12 {
-                dragReturnID = start.itemID
-            }
-        }
-        scrollIsIdle = phase == .idle
-        guard scrollIsIdle else { return }
-        if let returnID = dragReturnID, model.item(id: returnID) != nil {
-            // A short drag goes back to its post. The page it drifted to never becomes current.
-            currentId = returnID
-            returningTo = returnID
-            snapBack = FeedSnapBack(itemID: returnID)
-        } else if let returnID = returningTo, model.item(id: returnID) != nil {
-            // The way back has settled: the binding follows the post, whatever it held meanwhile.
-            currentId = returnID
-            if scrollId != returnID { scrollId = returnID }
-            returningTo = nil
-        } else {
-            returningTo = nil
-            currentId = scrollId
-        }
-        dragStart = nil
-        dragReturnID = nil
+        pager.phaseChanged(to: Self.pagerPhase(phase), offset: Double(geometry.contentOffset.y),
+                           container: Double(geometry.containerSize.height), positionID: scrollId)
+    }
+
+    private static func pagerPhase(_ phase: ScrollPhase) -> FeedPagerState.Phase {
+        if phase == .idle { return .idle }
+        if phase == .tracking { return .tracking }
+        if phase == .decelerating { return .decelerating }
+        if phase == .animating { return .animating }
+        return .interacting
+    }
+
+    private func adoptHeldPosition() async {
+        guard scrollIsIdle, scrollId != nil, scrollId != currentId else { return }
+        try? await Task.sleep(for: .milliseconds(Tuning.feedPagerHoldMilliseconds))
+        guard !Task.isCancelled else { return }
+        pager.positionHeld(scrollId, offset: nil)
     }
 
     /// One page: the Today card (pinned first, drawn here as the home's card), or
@@ -655,10 +653,13 @@ private struct FeedScreen: View {
 
     private func cardPage(_ item: FeedItem, insets: FeedChromeInsets, savedKeys: Set<String>) -> some View {
         let isCurrent = item.id == currentId && scrollIsIdle
+        // The settled post alone shows the player, and it keeps it through a drag (paused, its own frame under
+        // the finger): the picture and the sound always belong to the same post.
+        let ownsPlayer = item.id == currentId && model.canMountPlayer(for: item)
         return FeedCardPage(
             item: item,
             model: model,
-            controller: isCurrent && model.canMountPlayer(for: item) ? players.controller(for: item) : nil,
+            controller: ownsPlayer ? players.controller(for: item) : nil,
             shouldPlay: FeedPlayerPolicy.shouldPlay(isCurrent: isCurrent, screenVisible: screenActive,
                                                     overlayPresented: isOverlayPresented,
                                                     userPaused: userPaused || connectivity == .offline),
@@ -1055,9 +1056,8 @@ private struct FeedScreen: View {
         #if DEBUG
         FeedDebugTrail.shared.note("setPage \(FeedDebugTrail.short(id)) by \(caller) idle \(scrollIsIdle ? 1 : 0)")
         #endif
-        returningTo = nil
         scrollId = id
-        if scrollIsIdle { currentId = id }
+        pager.setPage(id)
     }
 
     private func currentPosition() -> FeedSelectionPosition? {
@@ -1096,6 +1096,9 @@ private struct FeedScreen: View {
         FeedDebugTrail.shared.note("page \(FeedDebugTrail.short(old)) -> \(FeedDebugTrail.short(new)) items \(model.items.count)")
         #endif
         guard store.isCurrentActivation(activation) else { return }
+        // The model learns which post is on screen before the one that left is accounted for: what that sets
+        // off (the tail's recompose, a comprehension check) must never move or take the post now in view.
+        if let new { model.pageSettled(on: new) }
         model.playbackDidStop()
         userPaused = restoredPosition?.itemID == new ? restoredPosition?.userPaused ?? false : false
         pendingSeek = restoredPosition?.itemID == new ? restoredPosition?.playback : nil

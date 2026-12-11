@@ -1638,6 +1638,15 @@ final class FeedModel {
         isCurrentActivation && impressions.wasImpressed(item.id)
     }
 
+    /// The feed settled on a card: it is the card on screen from here on. Called before the card that left is
+    /// accounted for (`cardDidDisappear`), so what that sets off (the tail's recompose, a comprehension check, a
+    /// dropped card) starts after the card now in view and never moves or removes it, however many cards a run
+    /// of quick swipes passed.
+    func pageSettled(on itemID: String) {
+        guard acceptsResults, let index = items.firstIndex(where: { $0.id == itemID }) else { return }
+        currentIndex = index
+    }
+
     /// A card left the screen after `watchedSeconds` of playback (videos): a fast
     /// skip or the watched fraction becomes a signal (`FeedSignal.onExit`).
     func cardDidDisappear(_ item: FeedItem, watchedSeconds: Double? = nil, visibleSeconds: Double? = nil,

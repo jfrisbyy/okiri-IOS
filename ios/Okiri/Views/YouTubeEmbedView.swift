@@ -75,6 +75,13 @@ final class YouTubePlayerController {
 
     /// Every refusal, for the pool (the feed drops the card). Called once per load.
     @ObservationIgnored var onFailure: ((PlaybackFailure) -> Void)?
+    /// The one view that shows this player's web view (`YouTubePlayerHostView`), while a card or Watch has it
+    /// mounted. Only that view moves the web view; the pool parks a player only while nothing hosts it, so a
+    /// card can never be left showing its poster while its player plays somewhere out of sight.
+    @ObservationIgnored fileprivate(set) weak var host: YouTubePlayerHostView?
+    /// The web view sits in the view that hosts it: the picture is where the card is. Observed (the feed's video
+    /// cards carry it in their accessibility identifier, which the UI tests read).
+    fileprivate(set) var isShown = false
     /// The page's player parameters (origin, controls, captions); fixed for the page's life.
     let vars: YouTubePlayerVars
 
@@ -220,6 +227,8 @@ final class YouTubePlayerController {
         apiTimeout?.cancel()
         pause()
         isPlaying = false
+        host = nil
+        isShown = false
         webView?.stopLoading()
         webView?.configuration.userContentController.removeScriptMessageHandler(forName: "bridge")
         webView?.navigationDelegate = nil
@@ -582,10 +591,20 @@ final class YouTubePlayerPool {
         }
     }
 
+    /// A card let go of `player`'s web view (it scrolled away, or its page was taken down). Sound always goes
+    /// with a picture: a player nobody shows is paused, and waits in the window like the other spares.
+    func reclaim(_ player: YouTubePlayerController) {
+        guard player.host == nil, players.contains(where: { $0 === player }) else { return }
+        if player.isPlaying { player.pause() }
+        park(player, evenInWindow: true)
+    }
+
     /// A player that no card shows still needs a window, or WebKit stops loading and
-    /// playing it: it waits, invisible, behind the app's content.
-    private func park(_ player: YouTubePlayerController) {
-        guard let webView = player.webView, webView.window == nil, let window = Self.keyWindow() else { return }
+    /// playing it: it waits, invisible, behind the app's content. A player a card is
+    /// showing is never touched (`YouTubePlayerController.host`).
+    private func park(_ player: YouTubePlayerController, evenInWindow: Bool = false) {
+        guard player.host == nil, let webView = player.webView, evenInWindow || webView.window == nil,
+              webView.superview !== parking, let window = Self.keyWindow() else { return }
         if parking.superview !== window {
             parking.frame = window.bounds
             window.insertSubview(parking, at: 0)
@@ -594,6 +613,7 @@ final class YouTubePlayerPool {
         webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         webView.translatesAutoresizingMaskIntoConstraints = true
         parking.addSubview(webView)
+        player.isShown = false
     }
 
     /// Memory warning: keep only the player of the card on screen, and keep the pool at
@@ -625,7 +645,9 @@ final class YouTubePlayerPool {
 
 /// Hosts the controller's shared WKWebView. Re-parents the same web view into
 /// whichever container is currently mounted (portrait or fullscreen, or another feed
-/// card), so the video never reloads when switching.
+/// card), so the video never reloads when switching. The container claims the player
+/// (`YouTubePlayerController.host`) for as long as it is mounted and gives it back when
+/// it goes (`YouTubePlayerPool.reclaim`).
 struct YouTubeEmbedView: UIViewRepresentable {
     let controller: YouTubePlayerController
     /// A value that changes whenever this view should re-claim the shared web
@@ -633,21 +655,65 @@ struct YouTubeEmbedView: UIViewRepresentable {
     /// and re-parent the player back into this container.
     var attachmentToken: AnyHashable = 0
 
-    func makeUIView(context: Context) -> UIView {
-        let container = UIView()
+    func makeUIView(context: Context) -> YouTubePlayerHostView {
+        let container = YouTubePlayerHostView()
         container.backgroundColor = .clear
-        attach(to: container)
+        container.show(controller)
         return container
     }
 
-    func updateUIView(_ uiView: UIView, context: Context) {
-        if controller.webView.superview !== uiView {
-            attach(to: uiView)
-        }
+    func updateUIView(_ uiView: YouTubePlayerHostView, context: Context) {
+        uiView.show(controller)
     }
 
-    private func attach(to container: UIView) {
-        let wv = controller.webView!
+    static func dismantleUIView(_ uiView: YouTubePlayerHostView, coordinator: ()) {
+        uiView.letGo()
+    }
+}
+
+/// The view a card (or Watch) shows a player in. It is the only thing that moves the player's web view while
+/// it is mounted: it takes the web view in when it is given a player, again whenever it finds the web view
+/// elsewhere as it joins a window or lays out (so a claim can never be left without its picture), and hands the
+/// player back to the pool when it is taken down.
+final class YouTubePlayerHostView: UIView {
+    private weak var controller: YouTubePlayerController?
+
+    /// Show `next` here (idempotent). The last view asked to show a player holds it.
+    func show(_ next: YouTubePlayerController) {
+        if controller !== next { letGo() }
+        controller = next
+        next.host = self
+        attachIfNeeded()
+    }
+
+    /// This view is going away, or shows another player now.
+    func letGo() {
+        guard let previous = controller else { return }
+        controller = nil
+        guard previous.host === self else { return }
+        previous.host = nil
+        previous.isShown = false
+        YouTubePlayerPool.shared.reclaim(previous)
+    }
+
+    /// Whether the player's web view sits in this view (the picture is where the card is).
+    var showsPlayer: Bool {
+        guard let controller, controller.host === self, let webView = controller.webView else { return false }
+        return webView.superview === self
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window != nil { attachIfNeeded() }
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        attachIfNeeded()
+    }
+
+    private func attachIfNeeded() {
+        guard let controller, controller.host === self, let wv = controller.webView, wv.superview !== self else { return }
         wv.removeFromSuperview()
         wv.autoresizingMask = []
         wv.translatesAutoresizingMaskIntoConstraints = false
@@ -661,14 +727,15 @@ struct YouTubeEmbedView: UIViewRepresentable {
         // With the only subtree hidden there would be nothing left for VoiceOver
         // to focus, so the container itself becomes the element that the SwiftUI
         // `.accessibilityLabel("Video: …")` names.
-        container.isAccessibilityElement = !youTubeControls
-        container.accessibilityTraits = youTubeControls ? [] : .image
-        container.addSubview(wv)
+        isAccessibilityElement = !youTubeControls
+        accessibilityTraits = youTubeControls ? [] : .image
+        addSubview(wv)
         NSLayoutConstraint.activate([
-            wv.leadingAnchor.constraint(equalTo: container.leadingAnchor),
-            wv.trailingAnchor.constraint(equalTo: container.trailingAnchor),
-            wv.topAnchor.constraint(equalTo: container.topAnchor),
-            wv.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+            wv.leadingAnchor.constraint(equalTo: leadingAnchor),
+            wv.trailingAnchor.constraint(equalTo: trailingAnchor),
+            wv.topAnchor.constraint(equalTo: topAnchor),
+            wv.bottomAnchor.constraint(equalTo: bottomAnchor),
         ])
+        controller.isShown = true
     }
 }

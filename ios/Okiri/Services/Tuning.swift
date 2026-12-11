@@ -3204,5 +3204,13 @@ nonisolated extension Tuning {
     /// A drag that would come to rest within this share of the page's height of where it began goes back to its
     /// post; anything further (a longer drag, or a short quick flick) moves one post on.
     static let feedPagerStayShare: Double = 0.12
+    /// Two resting offsets within this share of the page's height of each other are the same post (posts are at
+    /// least most of a page apart, so the pager can tell "back where it was" from "on another post").
+    static let feedPagerSamePostShare: Double = 0.25
+    /// Points within which a gesture counts as having begun on a resting post.
+    static let feedPagerRestTolerance: Double = 1
+    /// Milliseconds the scroll position must hold a post, with the feed at rest, before a change that came
+    /// without a scroll (cards added or removed under a resting feed, a late report) makes it the current post.
+    static let feedPagerHoldMilliseconds: Int = 80
 
 }

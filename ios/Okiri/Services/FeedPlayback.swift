@@ -137,6 +137,12 @@ nonisolated enum FeedPlayerPolicy {
         shouldPlay && !hasFrame && !failed
     }
 
+    /// The accessibility identifier of the feed's one mounted player (never spoken): it says whether the player's
+    /// own view sits in the card, which is what the UI tests check after every swipe.
+    static func playerIdentifier(isShown: Bool) -> String {
+        isShown ? "feed-video-player" : "feed-video-player-detached"
+    }
+
     /// The card after `id` in the feed (where "Not interested" moves on to).
     static func nextId(after id: String?, in items: [FeedItem]) -> String? {
         guard let id, let index = items.firstIndex(where: { $0.id == id }) else { return nil }
@@ -148,6 +154,105 @@ nonisolated enum FeedPlayerPolicy {
     static func recoveryId(after item: FeedItem, in items: [FeedItem]) -> String? {
         guard let index = items.firstIndex(where: { $0.id == item.id }), let video = item.video else { return nil }
         return items.dropFirst(index + 1).first { $0.video?.videoId != video.videoId }?.id
+    }
+}
+
+// MARK: - Pager
+
+/// Which post the feed is on. The feed bugs of 11 December ("audio plays but the picture is frozen", "it just
+/// auto scrolls back up") came from a current post that could differ from the post on screen: it followed the
+/// scroll position while a drag was only beginning, and a drag judged "short" by its length at lift was pulled
+/// back afterwards although its speed had carried it to the next post. The rules here:
+///   • the current post changes only when the scroll view has SETTLED on another post, or when the feed itself
+///     asks for a post while it is settled (`setPage`);
+///   • a drag that ends where it began leaves the current post alone, whatever the position reported on the way;
+///   • a finger resting on the feed moves nothing and unsettles nothing.
+/// Where a gesture comes to rest is decided once, when the finger lifts (`FeedPagerPlan`); nothing scrolls the
+/// feed back afterwards.
+nonisolated struct FeedPagerState: Equatable, Sendable {
+    /// SwiftUI's `ScrollPhase`, view-free.
+    enum Phase: Equatable, Sendable {
+        case idle, tracking, interacting, decelerating, animating
+    }
+
+    /// The post that owns playback, the player's view and the learning evidence.
+    private(set) var currentID: String?
+    /// The scroll view rests on a post (a touch that has moved nothing leaves it so).
+    private(set) var isSettled = true
+    /// Where the content rested when the current post was last confirmed (nil: not known yet).
+    private(set) var restOffset: Double?
+
+    init() {}
+
+    /// The scroll view changed phase at content offset `offset`, in a container `container` high, with its
+    /// position reporting `positionID`. Returns whether the current post changed.
+    @discardableResult
+    mutating func phaseChanged(to phase: Phase, offset: Double, container: Double, positionID: String?) -> Bool {
+        switch phase {
+        case .tracking:
+            // A finger on a resting feed: nothing has moved. On a moving feed it stays unsettled.
+            if isSettled, restOffset == nil { restOffset = offset }
+            return false
+        case .interacting, .decelerating, .animating:
+            if isSettled, restOffset == nil { restOffset = offset }
+            isSettled = false
+            return false
+        case .idle:
+            isSettled = true
+            let before = currentID
+            if let rest = restOffset, currentID != nil,
+               abs(offset - rest) < max(1, container * Tuning.feedPagerSamePostShare) {
+                // Back on the post it left: a short drag, or a touch.
+                restOffset = offset
+                return false
+            }
+            restOffset = offset
+            if let positionID { currentID = positionID }
+            return currentID != before
+        }
+    }
+
+    /// The scroll position has reported `positionID` for `Tuning.feedPagerHoldMilliseconds` with the feed at rest:
+    /// cards came or went under a resting feed, or the report arrived after the scroll had settled.
+    @discardableResult
+    mutating func positionHeld(_ positionID: String?, offset: Double?) -> Bool {
+        guard isSettled, let positionID, positionID != currentID else { return false }
+        currentID = positionID
+        if let offset { restOffset = offset }
+        return true
+    }
+
+    /// The feed asks for a post (the first page, a restored position, "next" after a practice card). At rest it
+    /// is current at once; during a scroll the settle decides.
+    @discardableResult
+    mutating func setPage(_ id: String?) -> Bool {
+        restOffset = nil
+        guard isSettled, id != currentID else { return false }
+        currentID = id
+        return true
+    }
+}
+
+/// Where a finger lifting off the feed lets it come to rest.
+nonisolated enum FeedPagerPlan {
+    enum Rest: Equatable, Sendable {
+        /// Back to this offset, exactly (the post the gesture began on).
+        case stay(Double)
+        /// A feed caught in flight and barely moved: the post nearest this offset.
+        case nearest(Double)
+        /// One post on, in the gesture's direction.
+        case advance
+    }
+
+    /// `start` is the offset the gesture began at, `projected` where the scroll view would stop by itself (its
+    /// speed included), `restOffset` where the feed last rested. A gesture whose projection stays within
+    /// `Tuning.feedPagerStayShare` of a page of its start does not change the post; a longer drag or a quick
+    /// flick, however short, moves exactly one post on.
+    static func rest(start: Double, projected: Double, restOffset: Double?, container: Double) -> Rest {
+        guard start.isFinite, projected.isFinite, container.isFinite, container > 0 else { return .advance }
+        guard abs(projected - start) < container * Tuning.feedPagerStayShare else { return .advance }
+        if let restOffset, abs(start - restOffset) <= Tuning.feedPagerRestTolerance { return .stay(restOffset) }
+        return .nearest(start)
     }
 }
 

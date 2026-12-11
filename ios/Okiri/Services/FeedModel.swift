@@ -303,6 +303,14 @@ final class FeedModel {
     @ObservationIgnored private var composerMarks: [String: FeedComposerMark] = [:]
     /// Engine v3: what the composer knew when it placed each content card (`FeedSlotDecision`).
     @ObservationIgnored private(set) var slotDecisions: [String: FeedSlotDecision] = [:]
+    /// Engine v3 (the decision log): each impressed card's decision id, by the card's wire id,
+    /// and how many cards have made an impression this feed session.
+    @ObservationIgnored private var decisionIds: [String: String] = [:]
+    /// Engine v3: the latest caption line the learner went back to (a word tap right after it
+    /// takes it back), and the cards left with a deliberate replay still to report.
+    @ObservationIgnored private var lastLineReplay: (itemId: String, at: Date)? = nil
+    @ObservationIgnored private var deliberatelyReplayed: Set<String> = []
+    @ObservationIgnored private var sessionCardIndex = 0
     /// FE-11: wall time of each per-swipe recompose this session, ms (measurement only).
     @ObservationIgnored private(set) var recomposeMillis: [Double] = []
     /// FE-11: an answer since the inputs were read (they are read again before the next recompose).
@@ -512,6 +520,8 @@ final class FeedModel {
         flowWindows = []
         composerMarks = [:]   // FE-11
         slotDecisions = [:]
+        decisionIds = [:]
+        sessionCardIndex = 0
         scenes.reset()
         currentIndex = 0
         isExhausted = false
@@ -1802,6 +1812,13 @@ final class FeedModel {
     /// The learner looked up a subtitle word.
     func lookedUpWord(on item: FeedItem) {
         tapsOnCard[item.id, default: 0] += 1
+        // A caption word tap goes back to its line and then looks the word up. That seek
+        // belongs to the lookup (a difficulty signal): it is not a replay the learner asked for.
+        if let last = lastLineReplay, last.itemId == item.id,
+           Date().timeIntervalSince(last.at) < Tuning.feedReplayLookupSeconds, let count = lineReplays[item.id] {
+            lineReplays[item.id] = count > 1 ? count - 1 : nil
+        }
+        lastLineReplay = nil
         record(.lookedUpWord, for: item)
     }
 
@@ -2002,6 +2019,7 @@ final class FeedModel {
     /// same on every video, music included). Counted as a replay when the card leaves.
     func replayedLine(on item: FeedItem) {
         lineReplays[item.id, default: 0] += 1
+        lastLineReplay = (item.id, Date())
     }
 
     /// A content card left: replays (the window looping or caption lines gone back
@@ -2013,7 +2031,10 @@ final class FeedModel {
         // more than a like plus a save, and the length of a video decided taste. A
         // card watched to the end already books its completion on exit.
         let loops = lineReplays.removeValue(forKey: item.id) ?? 0
-        if loops > 0 { record(.rewatched(loops: loops), for: item, now: now) }
+        if loops > 0 {
+            record(.rewatched(loops: loops), for: item, now: now)
+            deliberatelyReplayed.insert(item.id)   // engine v3: the exit says so (`deliberateReplay`)
+        }
         let fit = TasteFitClass(zone: zones.zone(for: item))
         let taps = tapsOnCard[item.id] ?? 0
         var taste = store.feedTaste
@@ -2339,7 +2360,37 @@ final class FeedModel {
 
     /// Record one event in the feed's language (the store stamps the rest).
     private func emit(_ record: TelemetryRecord, now: Date = Date()) {
-        store.telemetry.record(record, language: language.code, now: now)
+        // Engine v3: an event about a card carries the id of the card's decision, so outcomes join it.
+        store.telemetry.record(FeedDecisionLog.stamped(record, decisionIds: decisionIds), language: language.code, now: now)
+    }
+
+    /// Engine v3 (`FeedDecisionLog`): the `feed_decision` of a card's impression, built from
+    /// what the composer knew when it placed the card. Returns the decision's id (nil when
+    /// the log is off for this build). The record is sent right after the impression.
+    private func decisionRecord(for item: FeedItem, position: Int, now: Date) -> (id: String, record: TelemetryRecord)? {
+        guard Tuning.decisionLogEnabled, readsActiveLearningTarget else { return nil }
+        guard item.kind.isContent ? slotDecisions[item.id] != nil : TelemetryEvents.defaultSlot(for: item.kind) == .learning else { return nil }
+        let id = store.telemetry.makeId()
+        let taste = store.feedTaste
+        let policy = FeedDecisionLog.Policy(build: Telemetry.bundleVersion, rankerConfigVersion: rankerConfig.version)
+        let outcomes = flowState.successes + flowState.failures
+        let learner = FeedDecisionLog.Learner(
+            band: store.learnerLevel, tolerance: taste.difficultyTolerance,
+            flowSuccess: outcomes >= max(1, Tuning.feedFlowMinOutcomes) ? flowState.sessionSuccessRate : nil,
+            tasteImpressions: taste.impressionWeight(now: now))
+        guard item.kind.isContent else {
+            // A learning card is the planner's pick; a card that fills no slot (Today, progress) has no decision.
+            guard TelemetryEvents.defaultSlot(for: item.kind) == .learning else { return nil }
+            return (id, FeedDecisionLog.plainRecord(decisionId: id, item: item, position: position,
+                                                    sessionCardIndex: sessionCardIndex, requestId: requestIds[item.id],
+                                                    policy: policy, learner: learner))
+        }
+        // A content card the ranker did not place through a slot (a bridge card) was not scored: no decision.
+        guard let decision = slotDecisions[item.id] else { return nil }
+        let topics = tasteTree.count > 0 ? tasteTree.resolve(item.topics, fallback: nil).map { (node: $0.id, weight: $0.w) } : []
+        return (id, FeedDecisionLog.record(decisionId: id, item: item, position: position, sessionCardIndex: sessionCardIndex,
+                                           requestId: requestIds[item.id], decision: decision, topics: topics,
+                                           lex: item.lex ?? lexProfiles[item.id], policy: policy, learner: learner, now: now))
     }
 
     /// Count the card's impression if it has qualified by now (before any event about it).
@@ -2367,7 +2418,16 @@ final class FeedModel {
             context.slotPropensity = mark.slotPropensity
             if mark.exploration { context.slot = .explore }
         }
+        // Engine v3: one decision record per impression, joined to it and to later events by its id.
+        sessionCardIndex += 1
+        let decision = decisionRecord(for: current, position: position, now: now)
+        if let decision {
+            decisionIds[TelemetryCatalog.wireId(current.id)] = decision.id
+            context.decisionId = decision.id
+            context.sessionCardIndex = sessionCardIndex
+        }
         emit(TelemetryEvents.impression(current, position: position, context: context), now: now)
+        if let decision { emit(decision.record, now: now) }
         if current.kind.isContent { onQualifiedImpression?(FeedQualifiedImpression(scope: followScope, itemID: current.id)) }
         guard TelemetryEvents.defaultSlot(for: current.kind) == .learning else { return }
         let conceptId = current.proving?.conceptId ?? current.microLesson?.conceptId
@@ -2385,7 +2445,8 @@ final class FeedModel {
         if impressions.left(item.id, now: now) { recordImpression(item, now: now) }
         guard impressions.wasImpressed(item.id), exitedCards.insert(item.id).inserted else { return }
         if item.kind.isContent {
-            emit(TelemetryEvents.exit(item, dwellSeconds: dwell, watchedSeconds: watchedSeconds), now: now)
+            emit(TelemetryEvents.exit(item, dwellSeconds: dwell, watchedSeconds: watchedSeconds,
+                                      deliberateReplay: deliberatelyReplayed.remove(item.id) != nil), now: now)
         } else if TelemetryEvents.defaultSlot(for: item.kind) == .learning, isAnswerable(item), !hasAnswer(item) {
             emit(TelemetryEvents.learningCardSkip(kind: item.kind.rawValue, cardId: item.id,
                                                                     dwellSeconds: dwell), now: now)

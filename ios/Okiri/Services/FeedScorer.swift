@@ -102,6 +102,9 @@ nonisolated struct FeedValue: Hashable, Sendable {
     var zone: FeedSlotZone? { comprehension.zone.map(FeedSlotZone.init) }
     let taste: TasteScore
     let reason: FeedReason
+    /// Engine v3 (the decision log): the expected unknown word types P̂hard was read from
+    /// (nil without a lexical profile). An estimate, never the words themselves.
+    var unknownTypes: Double? = nil
 
     func term(_ t: FeedValueTerm) -> Double { terms[t] ?? 0 }
 }
@@ -422,7 +425,8 @@ nonisolated struct FeedScorer: Sendable {
         let reason = Self.reason(item: item, terms: terms, comprehension: comp, taste: t, level: level,
                                  stretch: stretch, explorationSlot: explorationSlot)
         return FeedValue(total: total.isFinite ? total : -Double.greatestFiniteMagnitude, terms: terms,
-                         predictions: predictions, comprehension: comp, taste: t, reason: reason)
+                         predictions: predictions, comprehension: comp, taste: t, reason: reason,
+                         unknownTypes: unknownTypes)
     }
 
     // MARK: Why

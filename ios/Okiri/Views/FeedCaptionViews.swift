@@ -162,8 +162,9 @@ private enum CaptionEnglish {
 
 private enum CaptionSeek {
     /// Back to a line (a word or line tap, a "next line" or transcript row), inside the post's window.
-    static func replay(_ line: TranscriptSegment, item: FeedItem, controller: YouTubePlayerController) {
+    static func replay(_ line: TranscriptSegment, item: FeedItem, model: FeedModel, controller: YouTubePlayerController) {
         Haptics.tap()
+        model.replayedLine(on: item)   // engine v3: a line the learner went back to is a signal (never an idle loop)
         controller.seek(to: VideoCaptionReplay.seekTarget(lineStart: line.start, window: item.playWindow))
     }
 }
@@ -239,7 +240,7 @@ private struct CaptionParts {
         CaptionParts(item: item, line: line, time: time, lines: model.subtitleSegments(for: item) ?? [],
                      savedKeys: savedKeys, english: english, englishOn: englishOn, onToggleEnglish: onToggleEnglish,
                      onWord: onWord,
-                     onReplay: { segment in CaptionSeek.replay(segment, item: item, controller: controller) },
+                     onReplay: { segment in CaptionSeek.replay(segment, item: item, model: model, controller: controller) },
                      onSay: onSay, onTranscript: onTranscript)
     }
 }
@@ -1325,7 +1326,7 @@ struct FeedTranscriptSheet: View {
     }
 
     private func seek(_ line: TranscriptSegment) {
-        CaptionSeek.replay(line, item: item, controller: controller)
+        CaptionSeek.replay(line, item: item, model: model, controller: controller)
     }
 }
 

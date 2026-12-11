@@ -170,3 +170,9 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
   - E2: items 1, 5, 6 and 7 in progress;
   - F13: the feed bugs;
   - F1c: polling for E2 and F13.
+
+## Status at 04:45 UTC, 11 Dec (check-in)
+- **main = `c5b96aa`:** all of engine v3 device has landed (items 1, 3, 4, 5, 6, 7).
+- **F6c deployed the engine v3 backend:** 0071, 0072, events, feed, refresh, ingest, search and remote-config v7; the enrich loader was repaired.
+- **HQ held:** 0080 (HQ v1) is owner-held, so 0081 and hq-alerts can't go either. Owner decision needed: release 0080 and set the HQ secrets.
+- **F13b:** bug 2 handed over at f59be96 (store layout only when the server says so). Bug 3 (guest variety) merged on its branch. Bug 4 (pager) is being tested; 2 flick tests failing. Bug 1 next.

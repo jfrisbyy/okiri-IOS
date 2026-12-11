@@ -192,3 +192,14 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
 
   F1d lands them on its next poll.
 - **Known intermittent:** the clip-player simulator test (10 failures in 16 runs) is being tracked by the integrators.
+
+## Status at 10:45 UTC, 11 Dec (check-in)
+- **main = `41026a1`:** all four owner bugs landed (b1e2de6, ef3063d). Gate, simulator and screenshots green on main. F1d posted its final state.
+- **No sessions running.** The owner should verify bug 1 (video plays with its picture) and bug 3 (guest sign-in prompts) on a phone.
+- **Open owner items:**
+  - HQ 0080/0081;
+  - the content session for the other 43 languages and reverse subtitles;
+  - the X route;
+  - TikTok Lab;
+  - Kids data location;
+  - the CLI deploy of the three functions.

@@ -150,3 +150,10 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
 - **E1 engine v3 backend** (5.2 high, claude/p24-engine-v3-backend): content priors with YouTube statistics (D3), the server half of decision logging with 24-month retention (D2) and the privacy-policy line, and the tagger measured first (D4).
 - **E2 engine v3 device** (5.2 high, claude/p24-engine-v3-device): the level check (D1), calibration, the device half of logging, exploration by posterior, three-seed goldens, and wiring the three dead signals.
 - **F1b** lands HQ and Kids first; a later integrator pass lands E1/E2.
+
+## Status at 00:45 UTC, 11 Dec (check-in)
+- **main = `91beaef`.** HQ v1.1 and Kids v1 part 3 landed by F1b. Build gate green; Linux 2031; deno 985; Kids 155. Kids stays undeployed (K1).
+- **E1 backend: handed over at ef6d0e5c** (priors 0072, serve log 0071, golden set plus tagger). Today's tags were wrong on 43 of 100, so the tagger was built behind `ENGINE_V3_CONFIG.tagger`.
+- **E2 device:** running (item 4 calibration WIP).
+- **Started F1c integrator** to land E1 now and E2 as it hands over.
+- **Deploy steward next:** HQ (0081 plus functions) and E1 (0071, 0072, enrich, feed, events) are undeployed.

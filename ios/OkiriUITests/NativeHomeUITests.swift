@@ -114,7 +114,9 @@ final class NativeHomeUITests: XCTestCase {
             let onward = (step - 1) % 10 < 5
             let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: onward ? 0.64 : 0.44))
             let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.54))
-            from.press(forDuration: 0.02, thenDragTo: to, withVelocity: XCUIGestureVelocity(1_200), thenHoldForDuration: 0)
+            // Give the simulator several frames to register touch-down after a player handoff.
+            // Keep the 10% travel, speed, immediate release and one-attempt requirement.
+            from.press(forDuration: 0.08, thenDragTo: to, withVelocity: XCUIGestureVelocity(1_200), thenHoldForDuration: 0)
             let deadline = Date().addingTimeInterval(6)
             var landed = onScreenPost(in: app)
             while landed == before || landed.isEmpty || pagerState(in: app) != "settled", Date() < deadline {

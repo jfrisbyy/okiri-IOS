@@ -264,6 +264,20 @@ struct FeedPagerPlanTests {
         }
     }
 
+    @Test func onlyAnUnclaimedVerticalSwipeCanRecoverOnePage() {
+        var swipe = FeedSwipeProbe()
+        swipe.observe(on: "b")
+        #expect(swipe.destination(current: "b", index: 1, count: 3, dx: 1, dy: -87, height: page) == 2)
+        #expect(swipe.destination(current: "b", index: 1, count: 3, dx: 0, dy: 87, height: page) == 0)
+        #expect(swipe.destination(current: "b", index: 1, count: 3, dx: 160, dy: -87, height: page) == nil)
+        #expect(swipe.destination(current: "b", index: 1, count: 3, dx: 0, dy: 35, height: page) == nil)
+        #expect(swipe.destination(current: "c", index: 2, count: 3, dx: 0, dy: 90, height: page) == nil)
+        #expect(swipe.destination(current: "b", index: 0, count: 3, dx: 0, dy: 90, height: page) == nil)
+        swipe.cancel()
+        #expect(swipe.destination(current: "b", index: 1, count: 3, dx: 0, dy: -87, height: page) == nil,
+                "native movement already handled the gesture")
+    }
+
     @Test func interruptedScrollStillSnapsAndCannotPassEitherEnd() {
         #expect(snap(410, 420) == 0)
         #expect(snap(460, 470) == page)

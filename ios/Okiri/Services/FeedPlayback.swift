@@ -275,6 +275,22 @@ nonisolated struct FeedPagerState: Equatable, Sendable {
     }
 }
 
+/// A drag witnessed by the outer feed while its scroll view was stationary. Native
+/// interaction cancels the probe, so a regular lift can never also turn a second page.
+nonisolated struct FeedSwipeProbe {
+    private var origin: String?
+
+    mutating func observe(on id: String?) { origin = id }
+    mutating func cancel() { origin = nil }
+
+    func destination(current: String?, index: Int, count: Int, dx: Double, dy: Double, height: Double) -> Int? {
+        guard let origin, origin == current, height > 0, dy.isFinite,
+              abs(dy) > abs(dx) * 1.5, abs(dy) >= height * Tuning.feedPagerDragShare else { return nil }
+        let next = index + (dy < 0 ? 1 : -1)
+        return (0..<count).contains(next) ? next : nil
+    }
+}
+
 /// Where a finger lifting off the feed lets it come to rest.
 nonisolated enum FeedPagerPlan {
     /// Every post, including a wide clip or the footer, fills exactly one viewport.

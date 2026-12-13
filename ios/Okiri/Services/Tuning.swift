@@ -1103,7 +1103,7 @@ nonisolated extension Tuning {
     // MARK: Instant scrolling and unavailable videos (docs/unavailable-videos.md)
     /// Reusable YouTube players the feed keeps (the card on screen, the next, the previous):
     /// each loads the IFrame API once and switches videos by id. More costs memory (~40 MB each).
-    static let feedPlayerPoolSize: Int = 2
+    static let feedPlayerPoolSize: Int = 3
     /// Video cards ahead of the one on screen that get a player when the pool has room (the
     /// first is primed, the rest cued).
     static let feedPlayerPreloadAhead: Int = 2
@@ -1111,7 +1111,7 @@ nonisolated extension Tuning {
     /// play, and an unavailable video reports its error before the learner reaches it.
     static let feedPlayerPrimesNext: Bool = true
     /// Seconds the poster (the card's thumbnail) takes to cross-fade into the playing video.
-    static let feedPosterFadeSeconds: Double = 0.18
+    static let feedPosterFadeSeconds: Double = 0.08
     /// Longest swipe-to-first-frame wait reported (longer: paused or backgrounded, not a load).
     static let feedFirstFrameMaxMilliseconds: Int = 30_000
     /// Most video ids the device remembers as unplayable (never shown again, sent as exclusions).
@@ -3253,9 +3253,6 @@ nonisolated extension Tuning {
     /// rest 25 pt on, or 151 pt (17%) when it is let go with some speed left, and must stay; an 87 pt flick
     /// would rest 266 to 410 pt on (30 to 47%), which the scroll view alone sent back, and must move on.
     static let feedPagerStayShare: Double = 0.22
-    /// How far into the next post, as a share of the page's height, a gesture that moves on is aimed before the
-    /// scroll view aligns it: past the midpoint between two posts, short of the post after next.
-    static let feedPagerAdvanceReach: Double = 0.75
     /// Two resting offsets within this share of the page's height of each other are the same post (posts are at
     /// least most of a page apart, so the pager can tell "back where it was" from "on another post").
     static let feedPagerSamePostShare: Double = 0.25

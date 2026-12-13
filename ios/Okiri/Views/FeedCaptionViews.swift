@@ -1111,17 +1111,10 @@ private struct CaptionBandLook: View {
     let parts: CaptionParts
     let playing: Bool
 
-    private var style: CaptionLineStyle {
-        switch look {
-        case .lyrics: return .lyric
-        case .caption, .quote, .cover, .words, .podcast: return .caption
-        }
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             CaptionBandKicker(look: look, parts: parts, playing: playing)
-            CaptionLineBlock(parts: parts, style: style)
+            CaptionEnglishLine(text: parts.english)
             if look == .lyrics {
                 CaptionNextLyric(parts: parts)
             }
@@ -1185,7 +1178,7 @@ struct FeedCaptionOverlay: View {
     }
 }
 
-/// Captions in the band under a wide post's 16:9 frame (same ground as the wide post: white text).
+/// The active line on the picture and its translation and actions under the frame.
 struct FeedCaptionBand: View {
     let item: FeedItem
     let model: FeedModel
@@ -1199,6 +1192,8 @@ struct FeedCaptionBand: View {
     /// Opens the transcript; nil hides the control.
     var onTranscript: (() -> Void)? = nil
 
+    var onPicture = false
+
     @AppStorage("okiri.feed.captionEnglish") private var englishOn = Tuning.feedCaptionTranslationDefaultOn
     @State private var translations = FeedCaptionTranslations()
 
@@ -1210,8 +1205,22 @@ struct FeedCaptionBand: View {
     @ViewBuilder
     private func content(line: TranscriptSegment?, time: Double) -> some View {
         if let line {
-            CaptionBandLook(look: look, parts: parts(for: line, time: time), playing: controller.isPlaying)
-                .task(id: CaptionTranslationKey(lineID: line.id, on: englishOn)) { requestEnglish(line) }
+            let parts = self.parts(for: line, time: time)
+            if onPicture {
+                CaptionBigLine(parts: parts, style: .coverLine)
+                    .accessibilityIdentifier("feed-caption-picture")
+                    .accessibilityAction(named: Text("Replay this line")) { parts.replay() }
+                    .padding(.horizontal, Space.lg)
+                    .padding(.top, Space.lg)
+                    .padding(.bottom, Space.md)
+                    .background {
+                        LinearGradient(colors: [.clear, .black.opacity(0.8)], startPoint: .top, endPoint: .bottom)
+                            .allowsHitTesting(false)
+                    }
+            } else {
+                CaptionBandLook(look: look, parts: parts, playing: controller.isPlaying)
+                    .task(id: CaptionTranslationKey(lineID: line.id, on: englishOn)) { requestEnglish(line) }
+            }
         }
     }
 

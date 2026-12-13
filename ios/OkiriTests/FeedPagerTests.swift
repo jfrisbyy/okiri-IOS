@@ -231,72 +231,50 @@ struct FeedPagerStateTests {
 struct FeedPagerPlanTests {
     private let page = 874.0
 
-    /// The slow drag of the simulator test: 4% of the screen, held, then let go.
+    private func snap(_ start: Double, _ projected: Double) -> Double? {
+        FeedPagerPlan.snap(start: start, projected: projected, container: page, content: page * 5)
+    }
+
     @Test func aShortSlowDragGoesBackToItsPostExactly() {
-        let rest = FeedPagerPlan.rest(start: 1_748, projected: 1_748 + page * 0.04, restOffset: 1_748, container: page)
-        #expect(rest == .stay(1_748))
-        #expect(FeedPagerPlan.rest(start: 1_748.4, projected: 1_700, restOffset: 1_748, container: page) == .stay(1_748),
-                "within the rest tolerance, and upwards too")
+        #expect(snap(1_748, 1_748 + page * 0.04) == 1_748)
+        #expect(snap(1_748.4, 1_700) == 1_748)
+        #expect(snap(0, 151) == 0)
     }
 
-    /// The owner's "auto scrolls back up". Measured on a simulator on 11 December: an 87 pt flick would have
-    /// come to rest 266 to 410 pt on (30 to 47% of the page), and the scroll view's own paging, which takes the
-    /// post nearest that point, sent it back. A flick is judged by where it would rest, and moves one post on
-    /// from 22% of a page: it is aimed past the midpoint so the scroll view aligns it to the next post.
-    @Test func aQuickFlickMovesOnePostOnHoweverShortTheDrag() {
-        #expect(FeedPagerPlan.rest(start: 0, projected: 403, restOffset: 0, container: page) == .advance(aim: page * 0.75))
-        #expect(FeedPagerPlan.rest(start: 0, projected: 266, restOffset: 0, container: page) == .advance(aim: page * 0.75),
-                "the weakest of the measured flicks")
-        #expect(FeedPagerPlan.rest(start: page, projected: page - 300, restOffset: page, container: page)
-                == .advance(aim: page - page * 0.75), "and back up")
-        // A slow 35 pt nudge let go with some speed left would rest 151 pt on: it stays.
-        #expect(FeedPagerPlan.rest(start: 0, projected: 151, restOffset: 0, container: page) == .stay(0))
-        #expect(FeedPagerPlan.rest(start: 0, projected: page * Tuning.feedPagerStayShare, restOffset: 0, container: page)
-                == .advance(aim: page * 0.75), "the threshold itself moves on")
-        // A harder fling keeps its own projection (the scroll view still limits it to one post).
-        #expect(FeedPagerPlan.rest(start: 0, projected: 1_900, restOffset: 0, container: page) == .advance(aim: 1_900))
-        // The aim is past the midpoint to the next post and short of the one after it, for a full page and for
-        // a wide post's shorter page.
-        for share in [1.0, 0.88] {
-            let next = page * share
-            let aim = page * Tuning.feedPagerAdvanceReach
-            #expect(aim > next / 2 && aim < next + (page * 0.88) / 2, "page share \(share)")
+    @Test func aQuickFlickMovesOnePostEvenWhenMomentumWouldSkipSeveral() {
+        // The 10% flicks on an 874pt simulator projected 266 to 410pt of travel.
+        for projection in [page * Tuning.feedPagerStayShare, 266, 403, 1_900, 8_000] {
+            #expect(snap(0, projection) == page)
         }
+        #expect(snap(page, page - 300) == 0)
+        #expect(snap(page * 3, -3_000) == page * 2)
     }
 
-    /// A feed caught in flight and barely moved is left to the scroll view's own alignment. (A scroll the feed
-    /// itself asks for, such as opening on a saved position, never reaches this plan: `FeedPagerBehavior` places
-    /// gestures only. Should one reach it, it reads as no travel from a place that is not the resting one.)
-    @Test func whatIsNotAGestureFromARestingPostIsLeftToTheScrollView() {
-        #expect(FeedPagerPlan.rest(start: 410, projected: 420, restOffset: 0, container: page) == .native)
-        #expect(FeedPagerPlan.rest(start: 410, projected: 420, restOffset: nil, container: page) == .native)
-        #expect(FeedPagerPlan.rest(start: 11_266, projected: 11_266, restOffset: 0, container: page) == .native)
+    @Test func interruptedScrollStillSnapsAndCannotPassEitherEnd() {
+        #expect(snap(410, 420) == 0)
+        #expect(snap(460, 470) == page)
+        #expect(snap(0, -500) == 0)
+        #expect(snap(4 * page, 7 * page) == 4 * page)
+        #expect(FeedPagerPlan.snap(start: 0, projected: 800, container: page, content: page) == 0)
     }
 
-    /// The check on a scroll the feed asked for. On 11 December a feed left on its second post reopened with the
-    /// content at offset 96 (the lazy stack's estimate for a post it had not laid out; its edge is at 874): by
-    /// the page geometry that is the first post, 96 pt off its edge, so the feed asks again.
     @Test func thePageOnScreenIsReadFromThePageGeometry() throws {
-        let shares = [1.0, 1.0, 0.88, 1.0]
-        let estimate = try #require(FeedPagerPlan.page(at: 96, shares: shares, container: page))
+        let estimate = try #require(FeedPagerPlan.page(at: 96, count: 4, container: page))
         #expect(estimate.index == 0 && estimate.distance == 96)
-        let second = try #require(FeedPagerPlan.page(at: page, shares: shares, container: page))
+        let second = try #require(FeedPagerPlan.page(at: page, count: 4, container: page))
         #expect(second.index == 1 && second.distance == 0)
-        // After a wide post's shorter page the next edge comes sooner.
-        let afterWide = try #require(FeedPagerPlan.page(at: page * 2.88, shares: shares, container: page))
-        #expect(afterWide.index == 3 && afterWide.distance < 0.001)
-        let between = try #require(FeedPagerPlan.page(at: page * 1.6, shares: shares, container: page))
-        #expect(between.index == 2, "nearer the third post's edge than the second's")
-        let past = try #require(FeedPagerPlan.page(at: page * 9, shares: shares, container: page))
-        #expect(past.index == 3, "past the end: the last page")
-        #expect(FeedPagerPlan.page(at: 0, shares: [], container: page) == nil)
-        #expect(FeedPagerPlan.page(at: 0, shares: shares, container: 0) == nil)
-        #expect(FeedPagerPlan.page(at: .nan, shares: shares, container: page) == nil)
+        let between = try #require(FeedPagerPlan.page(at: page * 1.6, count: 4, container: page))
+        #expect(between.index == 2)
+        let past = try #require(FeedPagerPlan.page(at: page * 9, count: 4, container: page))
+        #expect(past.index == 3)
+        #expect(FeedPagerPlan.page(at: 0, count: 0, container: page) == nil)
+        #expect(FeedPagerPlan.page(at: 0, count: 4, container: 0) == nil)
+        #expect(FeedPagerPlan.page(at: .nan, count: 4, container: page) == nil)
     }
 
-    @Test func nonsenseGeometryFallsBackToTheScrollViewsOwnPaging() {
-        #expect(FeedPagerPlan.rest(start: .nan, projected: 0, restOffset: 0, container: page) == .native)
-        #expect(FeedPagerPlan.rest(start: 0, projected: 0, restOffset: 0, container: 0) == .native)
+    @Test func invalidGeometryLeavesTheScrollTargetAlone() {
+        #expect(snap(.nan, 0) == nil)
+        #expect(FeedPagerPlan.snap(start: 0, projected: 0, container: 0, content: page) == nil)
     }
 }
 

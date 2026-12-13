@@ -66,6 +66,47 @@ struct PlaybackAvailabilityTests {
         #expect(roomy.last?.role == .ahead && roomy.last?.primes == false)
     }
 
+    @Test func preparationLooksPastInterveningNonVideoPosts() {
+        let items = [short("a"), news("n"), news("m"), short("b"), news("p"), short("c"), short("d")]
+        let targets = FeedPlayerPoolPlan.preparationTargets(in: items, currentIndex: 0)
+        #expect(targets.map(\.id) == [items[0].id, items[3].id, items[5].id])
+        #expect(FeedPlayerPoolPlan.preparationTargets(in: items, currentIndex: 1).map(\.id)
+                == [items[3].id, items[5].id])
+        #expect(FeedPlayerPoolPlan.preparationTargets(in: [], currentIndex: 0).isEmpty)
+        #expect(FeedPlayerPoolPlan.wanted(in: items, currentIndex: 3).map(\.role) == [.current, .next, .previous])
+    }
+
+    @Test func aConfirmedMissYieldsToACaptionedUpcomingPostOnly() async throws {
+        let cards = (0..<8).map { short("s\($0)") }
+        let replies = FeedCaptionFixture()
+        let store = EngineFixtures.store()
+        let model = FeedModel(store: store, sources: FeedSources(fetch: { _ in
+            FeedSourceBatch(items: cards)
+        }, transcript: { _ in .noCaptions }, captions: { videoID, _ in
+            await replies.result(videoID)
+        }), seed: 4)
+        var config = RemoteConfig.defaults
+        config.storeMode = false
+        model.remoteConfig = { [config] in config }
+        model.connectivity = .unmetered
+        await model.load(now: t0)
+        let videos = model.items.filter { $0.kind.isVideo }
+        try #require(videos.count >= 3)
+        let current = videos[0], missing = videos[1], captioned = videos[2]
+        model.pageSettled(on: current.id)
+        await replies.setCaptioned(try #require(captioned.video?.videoId))
+        await model.prepareClip(for: current)
+        await model.prepareClip(for: missing)
+        model.preferCaptionedVideos(after: current.id)
+        #expect(model.item(id: missing.id) != nil, "wait for a confirmed alternative")
+        await model.prepareClip(for: captioned)
+        model.preferCaptionedVideos(after: current.id)
+        #expect(model.item(id: current.id) != nil)
+        #expect(model.item(id: missing.id) == nil)
+        #expect(model.subtitle(for: captioned, at: 1)?.text == "Bonjour")
+        #expect(store.feedTaste.unplayableVideoIds.isEmpty)
+    }
+
     @Test func onANonVideoCardThePoolPreloadsAhead() {
         let items = [short("a"), news("n"), short("b"), short("c")]
         let wanted = FeedPlayerPoolPlan.wanted(in: items, currentIndex: 1, capacity: 3, ahead: 2)
@@ -329,6 +370,73 @@ struct PlaybackAvailabilityTests {
         #expect(model.item(id: item.id) == nil)
     }
 
+    @Test func aFailedPreloadRetriesWhenTheCardArrivesAndKeepsTimestampOnlyLines() async throws {
+        let cards = (0..<8).map { short("r\($0)") }
+        let replies = FeedCaptionFixture()
+        let model = FeedModel(store: EngineFixtures.store(), sources: FeedSources(fetch: { _ in
+            FeedSourceBatch(items: cards)
+        }, transcript: { id in await replies.result(id) }), seed: 4)
+        var config = RemoteConfig.defaults
+        config.storeMode = false
+        model.remoteConfig = { [config] in config }
+        model.connectivity = .unmetered
+        await model.load(now: t0)
+        let videos = model.items.filter { $0.kind.isVideo }
+        try #require(videos.count >= 2)
+        let target = videos[1]
+        let videoID = try #require(target.video?.videoId)
+        await replies.setUnavailable(videoID)
+        model.pageSettled(on: videos[0].id)
+        await model.prepareAhead(currentIndex: model.currentIndex)
+        #expect(model.subtitleSegments(for: target) == nil)
+        await replies.setCaptioned(videoID)
+        model.pageSettled(on: target.id)
+        await model.prepareAhead(currentIndex: model.currentIndex)
+        #expect(model.subtitle(for: target, at: 0.5)?.text == "Bonjour")
+        #expect(model.subtitle(for: target, at: 6) == nil)
+        await model.prepareAhead(currentIndex: model.currentIndex)
+        #expect(await replies.attempts(videoID) == 2)
+    }
+
+    @Test func captionTracksMustCoverTheActualClip() async throws {
+        var video = FeedVideo(videoId: "outside0000", durationSeconds: 40, isShort: false, thumbnailUrl: "",
+                              isTargetLanguageAudio: true, requiresTargetTranscript: false)
+        video.clipStart = 20
+        video.clipEnd = 35
+        let item = FeedItem(id: "yt:outside0000", kind: .clip, topic: .music, level: nil, title: "Window",
+                            source: FeedSource(creator: "studio", platform: .youtube, url: nil), video: video)
+        let lines = [TranscriptSegment(id: "early", text: "Avant", start: 1, duration: 3),
+                     TranscriptSegment(id: "blank", text: "  ", start: 22, duration: 2)]
+        let model = FeedModel(store: EngineFixtures.store(), sources: FeedSources(fetch: { _ in
+            FeedSourceBatch()
+        }, transcript: { _ in .segments(lines, language: .french, origin: .nativeFrench) }), seed: 5)
+        model.remoteConfig = { .defaults }
+        model.connectivity = .unmetered
+        await model.prepareClip(for: item)
+        #expect(model.captionState(for: item) == .unavailable)
+        #expect(model.subtitleSegments(for: item) == [lines[0]], "retain the full video's transcript")
+    }
+
+    @Test func cancelledCaptionRequestsNeverBecomePermanentMisses() async {
+        let item = short("cancelled")
+        let captions = PlaybackFixtureReply<TranscriptResult>()
+        let model = FeedModel(store: EngineFixtures.store(), sources: FeedSources(fetch: { _ in
+            FeedSourceBatch(items: [item])
+        }, transcript: { _ in .noCaptions }, captions: { _, _ in await captions.hold() }), seed: 4)
+        var config = RemoteConfig.defaults
+        config.storeMode = false
+        model.remoteConfig = { [config] in config }
+        model.connectivity = .unmetered
+        let task = Task { await model.prepareClip(for: item) }
+        #expect(await captions.waitUntilHeld())
+        task.cancel()
+        await captions.release(.noCaptions)
+        await task.value
+        #expect(model.preparationState(for: item) == nil)
+        await model.prepareClip(for: item)
+        #expect(model.preparationState(for: item) == .ready)
+    }
+
     @Test func connectionLossDuringCaptionFetchDoesNotCacheAnEmptyResponse() async throws {
         let item = short("interrupted")
         let captions = PlaybackFixtureReply<TranscriptResult>()
@@ -522,5 +630,20 @@ private actor PlaybackFixtureReply<Value: Sendable> {
         released = value
         waiting?.resume(returning: value)
         waiting = nil
+    }
+}
+
+private actor FeedCaptionFixture {
+    private var captioned: String?
+    private var unavailable: String?
+    private var requests: [String: Int] = [:]
+    func attempts(_ id: String) -> Int { requests[id, default: 0] }
+    func setUnavailable(_ id: String) { unavailable = id }
+    func setCaptioned(_ id: String) { captioned = id }
+    func result(_ id: String) -> TranscriptResult {
+        requests[id, default: 0] += 1
+        guard id == captioned else { return id == unavailable ? .unavailable(.serviceError) : .noCaptions }
+        let line = TranscriptSegment(id: "1", text: "Bonjour", start: 0, duration: 0)
+        return .segments([line], language: .french, origin: .nativeFrench)
     }
 }

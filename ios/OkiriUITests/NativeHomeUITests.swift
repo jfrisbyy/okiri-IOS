@@ -80,7 +80,14 @@ final class NativeHomeUITests: XCTestCase {
         }
         XCTAssertLessThan(abs(settled.minY - start.minY), 2,
                           "A short drag should settle back on the starting post (was \(start), now \(settled))")
+        let before = onScreenPost(in: app)
         app.swipeUp()
+        let landingDeadline = Date().addingTimeInterval(5)
+        while pagerState(in: app) != "settled" || onScreenPost(in: app) == before, Date() < landingDeadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        XCTAssertEqual(pagerState(in: app), "settled", "A swipe must finish on the visible post's edge.")
+        XCTAssertNotEqual(onScreenPost(in: app), before)
         XCTAssertTrue(app.buttons["home-account"].isHittable)
         XCTAssertTrue(picker.isHittable)
         capture(app, "Guest Home after vertical swipe")
@@ -131,6 +138,12 @@ final class NativeHomeUITests: XCTestCase {
                 videos += 1
                 XCTAssertEqual(attached.count, 1, "No player at flick \(step)")
                 XCTAssertTrue(attached.firstMatch.frame.intersects(app.windows.firstMatch.frame))
+                if attached.firstMatch.label.hasPrefix("Video clip:") {
+                    let line = elements.matching(identifier: "feed-caption-picture").firstMatch
+                    XCTAssertTrue(line.waitForExistence(timeout: 2), "The wide fixture has a timed line at zero.")
+                    XCTAssertTrue(attached.firstMatch.frame.contains(CGPoint(x: line.frame.midX, y: line.frame.midY)),
+                                  "The spoken line must sit over the video at flick \(step)")
+                }
             }
         }
         XCTAssertGreaterThan(videos, 0)
@@ -322,7 +335,7 @@ final class NativeHomeUITests: XCTestCase {
         return trail
     }
 
-    /// "settled" or "moving": the pager's own reading, exposed by the debug readout (`-okiri-feed-debug`).
+    /// "settled" means idle on the visible post's actual top edge, exposed by the debug readout (`-okiri-feed-debug`).
     @MainActor
     private func pagerState(in app: XCUIApplication) -> String {
         let element = app.descendants(matching: .any).matching(identifier: "feed-debug-pager").firstMatch

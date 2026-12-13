@@ -93,19 +93,21 @@ video**. He also asked for instant scrolling: "every scroll loads for like a hal
 - **Player pool** (`YouTubePlayerPool`, plan in `Services/PlaybackAvailability.swift`). It
   keeps `Tuning.feedPlayerPoolSize` (3) players: the card on screen, the next video card
   and the previous one, plus cards further ahead when there is room.
-  - The next card is **primed**: loaded muted, then paused on its first frame (and sought
-    back to its start). A swipe then only calls `playVideo`. A card further ahead is only
-    cued, and is primed once it becomes next.
+  - The next video loads muted and pauses on its first frame. The player seeks back
+    only if it drifted more than 250 ms from the requested start. Further videos are
+    cued when there is room. A cue retains the clip's start when promoted.
+  - Caption requests run independently of fetching another page. The current and next
+    two videos keep their requests across swipes, including across practice and news.
+    For You can skip an upcoming post with a confirmed caption miss once a later
+    post has usable lines. Missing captions never mark a video as unplayable.
   - Players that no card shows are parked, invisible, in the key window so that WebKit
     keeps loading them.
   - On a memory warning, the pool keeps only the player on screen, and keeps at most 2
     players for the rest of the run.
-  - At app launch, one player loads the IFrame API (`OkiriApp` → `warmUp()`), so the first
-    video is fast too.
-- **Instant poster.** A card always draws its thumbnail. The web view stays invisible until
-  the video's first real frame (`hasFrame`: primed, or PLAYING), then cross-fades in over
-  `Tuning.feedPosterFadeSeconds`. A refused video never becomes visible, so YouTube's
-  loading screen and its error page are never on screen.
+  - At app launch, two players start loading the IFrame API together.
+- **Instant poster.** A card draws its thumbnail while waiting for the first real frame.
+  A primed video appears immediately. A cold start fades in over
+  `Tuning.feedPosterFadeSeconds`. The player stays hidden after a refusal.
 - **Feed card error** (any code: 2, 5, 100, 101, 150, 153, or one the app does not know):
   - **On screen:** the feed moves to the next card at once. The failed card leaves the
     list, so the next card is already in its place.

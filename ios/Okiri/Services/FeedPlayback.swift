@@ -277,48 +277,23 @@ nonisolated struct FeedPagerState: Equatable, Sendable {
 
 /// Where a finger lifting off the feed lets it come to rest.
 nonisolated enum FeedPagerPlan {
-    /// Which page the content is on at `offset`: the page whose top edge is nearest, and how far the content is
-    /// from that edge. Pages are the feed's posts in order, each `shares[i]` of the container high (the footer,
-    /// when shown, is a page too). The tops are computed, not read from the scroll view, so this is the check on
-    /// it: a lazy stack scrolls to a post it has not laid out yet by estimate and can come to rest elsewhere.
-    static func page(at offset: Double, shares: [Double], container: Double) -> (index: Int, distance: Double)? {
-        guard offset.isFinite, container.isFinite, container > 0, !shares.isEmpty else { return nil }
-        var top = 0.0
-        var best: (index: Int, distance: Double)? = nil
-        for (index, share) in shares.enumerated() {
-            let distance = abs(offset - top)
-            if best == nil || distance < best!.distance { best = (index, distance) }
-            top += container * max(0, share)
-        }
-        return best
+    /// Every post, including a wide clip or the footer, fills exactly one viewport.
+    static func page(at offset: Double, count: Int, container: Double) -> (index: Int, distance: Double)? {
+        guard offset.isFinite, container.isFinite, container > 0, count > 0 else { return nil }
+        let index = Int(max(0, min(Double(count - 1), (offset / container).rounded())))
+        return (index, abs(offset - Double(index) * container))
     }
 
-    enum Rest: Equatable, Sendable {
-        /// Back to this offset, exactly (the post the gesture began on).
-        case stay(Double)
-        /// Not a gesture from a resting post (a feed caught in flight and barely moved): the scroll view's own
-        /// alignment decides. A scroll the feed itself asks for is not a gesture and is never placed at all.
-        case native
-        /// One post on, in the gesture's direction: aim at this offset (inside the next post) and let the
-        /// scroll view align it to that post.
-        case advance(aim: Double)
-    }
-
-    /// `start` is the offset the gesture began at, `projected` where the scroll view would stop by itself (its
-    /// speed included), `restOffset` where the feed last rested. A gesture whose projection stays within
-    /// `Tuning.feedPagerStayShare` of a page of its start does not change the post; a longer drag or a quick
-    /// flick, however short, moves exactly one post on.
-    static func rest(start: Double, projected: Double, restOffset: Double?, container: Double) -> Rest {
-        guard start.isFinite, projected.isFinite, container.isFinite, container > 0 else { return .native }
+    /// Momentum decides whether to turn the page. Even a long projection lands at the
+    /// adjacent edge. A drag caught mid-scroll starts from the nearest post.
+    static func snap(start: Double, projected: Double, container: Double, content: Double) -> Double? {
+        guard start.isFinite, projected.isFinite, container.isFinite, container > 0,
+              content.isFinite, content > 0 else { return nil }
         let travel = projected - start
-        guard abs(travel) < container * Tuning.feedPagerStayShare else {
-            // The scroll view's own paging takes the post nearest the projection, so a projection short of
-            // half a page went back. Aim past the midpoint; a harder fling keeps its own (further) projection.
-            let reach = max(abs(travel), container * Tuning.feedPagerAdvanceReach)
-            return .advance(aim: start + (travel < 0 ? -reach : reach))
-        }
-        if let restOffset, abs(start - restOffset) <= Tuning.feedPagerRestTolerance { return .stay(restOffset) }
-        return .native
+        let step = abs(travel) < container * Tuning.feedPagerStayShare ? 0.0 : (travel < 0 ? -1.0 : 1.0)
+        let last = max(0, (content / container).rounded() - 1)
+        let origin = min(last, max(0, (start / container).rounded()))
+        return min(last, max(0, origin + step)) * container
     }
 }
 

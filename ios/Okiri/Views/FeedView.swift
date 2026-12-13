@@ -90,13 +90,8 @@ private struct FeedWatchRequest: Identifiable {
     var cardId: String? = nil
 }
 
-/// Where a lifted finger lets the feed rest (`FeedPagerPlan`): back on the post it began on, or exactly one
-/// post on. The decision is made once, here; nothing scrolls the feed back afterwards. SwiftUI's own view
-/// alignment still places the post, so a page lands exactly on its edge, and a scroll the feed itself asks for
-/// (opening on a saved position) is left to it entirely.
+/// Only gestures get a new destination. Programmatic jumps keep their requested post.
 private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
-    /// Where the feed last rested (nil before its first settle).
-    let restOffset: Double?
     /// Where the last lifted finger sent the feed: the pager reads it when the content has come to lie still.
     let sentTo: FeedPagerNumber
     /// Set (to 1) while a finger is dragging the feed. Only a gesture is placed by this rule: a scroll the feed
@@ -133,17 +128,12 @@ private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
 
     private func place(_ target: inout ScrollTarget, context: TargetContext) {
         let start = Double(context.originalTarget.rect.minY)
-        let rest = FeedPagerPlan.rest(start: start, projected: Double(target.rect.minY), restOffset: restOffset,
-                                      container: Double(context.containerSize.height))
-        switch rest {
-        case .stay(let offset):
-            target.rect.origin.y = CGFloat(offset)
-        case .native:
-            ViewAlignedScrollTargetBehavior(limitBehavior: .alwaysByOne).updateTarget(&target, context: context)
-        case .advance(let aim):
-            target.rect.origin.y = CGFloat(aim)
-            ViewAlignedScrollTargetBehavior(limitBehavior: .alwaysByOne).updateTarget(&target, context: context)
-        }
+        guard let edge = FeedPagerPlan.snap(start: start, projected: Double(target.rect.minY),
+                                           container: Double(context.containerSize.height),
+                                           content: Double(context.contentSize.height)) else { return }
+        target.rect.origin.y = CGFloat(edge)
+        target.rect.size.height = context.containerSize.height
+        target.anchor = .top
     }
 }
 
@@ -371,9 +361,6 @@ private struct FeedScreen: View {
     @Environment(AppStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.dynamicTypeSize) private var typeSize
-    /// A phone on its side: a wide post takes the whole page (its captions sit on the picture).
-    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.openURL) private var openURL
 
     @State private var model: FeedModel
@@ -544,7 +531,8 @@ private struct FeedScreen: View {
                 topChrome
                 #if DEBUG
                 if FeedDebugTrail.isOn {
-                    FeedDebugReadout(current: currentId, scroll: scrollId, idle: feedIsOnItsPost)
+                    FeedDebugReadout(current: currentId, scroll: scrollId,
+                                     idle: feedIsOnItsPost && isAtCurrentEdge)
                 }
                 #endif
             }
@@ -568,6 +556,7 @@ private struct FeedScreen: View {
         }
         .onDisappear {
             isVisible = false
+            model.pauseVideoPreparation()
             positionTask?.cancel()
             refreshTask?.cancel()
             articleTask?.cancel()
@@ -598,6 +587,10 @@ private struct FeedScreen: View {
                 model.cardVisibilityChanged(item, visibleShare: 0)
             }
         }
+        .onChange(of: feedIsOnItsPost) { _, settled in
+            // A track can finish during a drag or while restoring a saved post.
+            if settled { preloadRetained() }
+        }
         .onChange(of: visiblePlayerReady) { _, _ in resumePlayerPosition() }
         .onChange(of: Set(model.followList.active.map(\.key))) { _, _ in
             if model.selection.stream == .following { refresh() }
@@ -608,6 +601,7 @@ private struct FeedScreen: View {
             FeedDebugTrail.shared.note("items \(ids.count) cur at \(ids.firstIndex { $0 == currentId }.map(String.init) ?? "-")")
             #endif
             seekScopedReturn()
+            preloadRetained()
         }
         .onChange(of: model.preparation) { _, _ in
             preloadRetained()
@@ -720,10 +714,7 @@ private struct FeedScreen: View {
             LazyVStack(spacing: 0) {
                 ForEach(model.items) { item in
                     page(item, insets: insets, savedKeys: keys)
-                        .containerRelativeFrame(.horizontal)
-                        .containerRelativeFrame(.vertical) { height, _ in
-                            height * pageShare(item)
-                        }
+                        .containerRelativeFrame([.horizontal, .vertical])
                         .accessibilityHidden(item.id != currentId)
                         .id(item.id)
                 }
@@ -766,14 +757,14 @@ private struct FeedScreen: View {
 
     private var pagerBehavior: FeedPagerBehavior {
         #if DEBUG
-        var behavior = FeedPagerBehavior(restOffset: pager.restOffset, sentTo: pagerSentTo, finger: pagerFinger)
+        var behavior = FeedPagerBehavior(sentTo: pagerSentTo, finger: pagerFinger)
         if FeedDebugTrail.isOn {
             behavior.lifts = pagerLifts
             behavior.native = ProcessInfo.processInfo.arguments.contains("-okiri-pager-native")
         }
         return behavior
         #else
-        return FeedPagerBehavior(restOffset: pager.restOffset, sentTo: pagerSentTo, finger: pagerFinger)
+        return FeedPagerBehavior(sentTo: pagerSentTo, finger: pagerFinger)
         #endif
     }
 
@@ -785,13 +776,6 @@ private struct FeedScreen: View {
     }
     #endif
 
-    /// A wide post's page is a little shorter than the screen so the next post shows beneath it; a
-    /// phone on its side and the largest text sizes give it the whole page.
-    private func pageShare(_ item: FeedItem) -> CGFloat {
-        let peeks = item.kind == .clip && !typeSize.isAccessibilitySize && verticalSizeClass != .compact
-        return peeks ? KitMetrics.widePageShare : 1
-    }
-
     /// The pager's one rule (`FeedPagerState`): the current post changes when the scroll view settles on another
     /// post. A drag that ends where it began, and a finger that only rests on the feed, change nothing.
     private func updateScrollPhase(to phase: ScrollPhase, geometry: ScrollGeometry) {
@@ -799,7 +783,8 @@ private struct FeedScreen: View {
         // A finger is on the feed from its first movement until the scroll it started has come to rest (the
         // lift is placed in between); a scroll the feed asks for never sets it.
         pagerContainer.set(Double(geometry.containerSize.height))
-        if phase == .interacting || phase == .tracking {
+        let lifted = phase == .idle && pagerFinger.get() != nil
+        if phase == .interacting || phase == .tracking || phase == .decelerating {
             pagerFinger.set(1)
         } else if phase == .idle || phase == .animating {
             pagerFinger.set(nil)
@@ -810,26 +795,38 @@ private struct FeedScreen: View {
         notePagerLifts()
         FeedDebugTrail.shared.note("phase \(String(describing: phase)) y \(Int(geometry.contentOffset.y)) scr \(FeedDebugTrail.short(scrollId))")
         #endif
+        let landing = lifted && pagerAsk == nil ? pageOnScreen() : nil
         pager.phaseChanged(to: Self.pagerPhase(phase), offset: Double(geometry.contentOffset.y),
-                           container: Double(geometry.containerSize.height), positionID: reportedPostID)
+                           container: Double(geometry.containerSize.height), positionID: landing?.id ?? reportedPostID)
+        // A layout change or an interrupted deceleration can end off the grid. Correct it once
+        // after the finger is up. Never redirect a requested jump or an active drag.
+        if let landing, landing.distance > Tuning.feedPagerEdgeTolerance {
+            pagerJump = FeedPagerJump(id: landing.id)
+        }
     }
 
-    /// The post the pager takes as the one at the top when the feed settles: the post the feed asked for while
-    /// that is still being confirmed (so a scroll that is on its way there changes nothing), else the scroll
-    /// view's own report.
-    private var reportedPostID: String? { pagerAsk?.id ?? scrollId }
+    /// A saved-position jump owns its destination until confirmed. On a settled swipe the
+    /// visible edge is authoritative, even if SwiftUI's position binding is one frame behind.
+    private var reportedPostID: String? {
+        if let ask = pagerAsk { return ask.id }
+        if let page = pageOnScreen(), page.distance <= Tuning.feedPagerEdgeTolerance { return page.id }
+        return scrollId
+    }
 
-    /// Each page's share of the scroll view's height, in order, the footer included.
-    private var pageShares: [Double] {
-        var shares = model.items.map { Double(pageShare($0)) }
-        if model.isLoading || model.isExhausted || model.canContinueFilteredLoad { shares.append(1) }
-        return shares
+    private var pageCount: Int {
+        let hasFooter = model.isLoading || model.isExhausted || model.canContinueFilteredLoad
+        return model.items.count + (hasFooter ? 1 : 0)
+    }
+
+    private var isAtCurrentEdge: Bool {
+        guard let page = pageOnScreen() else { return false }
+        return page.id == currentId && page.distance <= Tuning.feedPagerEdgeTolerance
     }
 
     /// The post on screen by the page geometry (`FeedPagerPlan.page`), and how far the content lies from its top.
     private func pageOnScreen() -> (id: String, distance: Double)? {
         guard let offset = pagerOffset.get() ?? pager.restOffset, let container = pagerContainer.get(),
-              let page = FeedPagerPlan.page(at: offset, shares: pageShares, container: container) else { return nil }
+              let page = FeedPagerPlan.page(at: offset, count: pageCount, container: container) else { return nil }
         let id = page.index < model.items.count ? model.items[page.index].id : Self.footerId
         return (id, page.distance)
     }
@@ -921,7 +918,7 @@ private struct FeedScreen: View {
         guard scrollIsIdle, pagerAsk == nil, scrollId != nil, scrollId != currentId else { return }
         try? await Task.sleep(for: .milliseconds(Tuning.feedPagerHoldMilliseconds))
         guard !Task.isCancelled, pagerAsk == nil else { return }
-        pager.positionHeld(scrollId, offset: nil)
+        pager.positionHeld(reportedPostID, offset: nil)
     }
 
     /// One page: the Today card (pinned first, drawn here as the home's card), or
@@ -1338,8 +1335,6 @@ private struct FeedScreen: View {
                 setPage(model.items.first?.id)
             }
         }
-        await model.prepareAhead(currentIndex: currentIndex)
-        guard !Task.isCancelled, isVisible, model.acceptsPlayback(generation) else { return }
         preloadRetained()
     }
 
@@ -1442,14 +1437,17 @@ private struct FeedScreen: View {
             guard model.acceptsPlayback(generation) else { return }
             await model.loadMoreIfNeeded(currentIndex: index)
             guard !Task.isCancelled, model.acceptsPlayback(generation), currentId == new else { return }
-            await model.prepareAhead(currentIndex: currentIndex)
-            guard !Task.isCancelled, model.acceptsPlayback(generation), currentId == new else { return }
             preloadRetained()
         }
     }
 
     private func preloadRetained() {
         guard isVisible, model.acceptsResults, connectivity != .offline else { return }
+        if let currentId, feedIsOnItsPost, pager.lastPhase == .idle,
+           RemoteConfigStore.shared.resolved(language: model.language.code).isOn(.captionsOverlay) {
+            model.preferCaptionedVideos(after: currentId)
+        }
+        model.prepareVisibleVideos(currentIndex: currentIndex)
         players.sync(model, currentIndex: currentIndex)
     }
 
@@ -1498,11 +1496,6 @@ private struct FeedScreen: View {
         }
         players.resetAfterReconnect()
         preloadRetained()
-        let generation = model.playbackGeneration
-        Task {
-            await model.prepareAhead(currentIndex: currentIndex)
-            if model.acceptsPlayback(generation) { preloadRetained() }
-        }
     }
 
     /// A player refused its video (docs/unavailable-videos.md). The owner's rule: never
@@ -1582,7 +1575,6 @@ private struct FeedScreen: View {
             await model.refresh()
             if let position { await model.restorePosition(itemID: position.itemID) }
             guard !Task.isCancelled, model.acceptsResults else { return }
-            let generation = model.playbackGeneration
             claimPlayers()
             if let position, model.item(id: position.itemID) != nil {
                 restoredPosition = position
@@ -1590,8 +1582,6 @@ private struct FeedScreen: View {
             } else {
                 setPage(model.items.first?.id)
             }
-            await model.prepareAhead(currentIndex: currentIndex)
-            guard !Task.isCancelled, model.acceptsPlayback(generation) else { return }
             preloadRetained()
         }
     }

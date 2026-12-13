@@ -72,6 +72,9 @@ final class FeedModel {
     private let activation: LearnerActivation
     @ObservationIgnored private var deactivated = false
     @ObservationIgnored private var examinedIDs: [String] = []
+    @ObservationIgnored private var preparationTasks: [String: Task<Void, Never>] = [:]
+    @ObservationIgnored private var captionMisses: Set<String> = []
+    @ObservationIgnored private var retryCaptionsOnDisplay: Set<String> = []
     @ObservationIgnored private var preparationRequests: [String: UUID] = [:]
     private var sourceHasMore = true
     private var practiceHasMore = false
@@ -109,6 +112,7 @@ final class FeedModel {
 
     func deactivate() {
         deactivated = true
+        pauseVideoPreparation()
         watchSession = nil
         impressions.reset()
     }
@@ -332,6 +336,8 @@ final class FeedModel {
     /// Invalidate requests from the disconnected path. A late response must not replace a new
     /// request after reconnection, even if the card and playback generation are unchanged.
     func pauseVideoPreparation() {
+        for task in preparationTasks.values { task.cancel() }
+        preparationTasks.removeAll()
         for id in preparationRequests.keys where preparation[id] == .loading { preparation[id] = nil }
         preparationRequests.removeAll()
     }
@@ -488,6 +494,9 @@ final class FeedModel {
     /// Start over: a fresh first page (pull to refresh). Session quota spent stays spent.
     func refresh(now: Date = Date()) async {
         guard acceptsResults, !isLoading else { return }
+        pauseVideoPreparation()
+        captionMisses.removeAll()
+        retryCaptionsOnDisplay.removeAll()
         playbackGeneration = UUID()
         appearedAt = [:]
         awaitingFirstFrame = []
@@ -1294,28 +1303,65 @@ final class FeedModel {
     /// Where the post's timed captions stand. A post without them plays in Okiri's player all the same and says so
     /// (`FeedCaptionState`); it is never handed YouTube's controls or the store layout as a fallback.
     func captionState(for item: FeedItem) -> FeedCaptionState {
-        FeedCaptionState.resolve(preparation: preparation[item.id], hasLines: subtitles[item.id]?.isEmpty == false)
+        FeedCaptionState.resolve(preparation: preparation[item.id],
+                                 hasLines: !captionMisses.contains(item.id) && subtitles[item.id]?.isEmpty == false)
     }
 
-    /// Prepare the video cards from the one on screen to `Tuning.feedPrepareAhead` ahead.
-    func prepareAhead(currentIndex index: Int) async {
-        guard !offline, acceptsResults, !items.isEmpty else { return }
+    /// Keep requests alive across a swipe while their video remains near the screen. Loading a new
+    /// feed page runs independently. Cancel and invalidate only requests that have left this window.
+    func prepareVisibleVideos(currentIndex index: Int) {
+        guard !offline, acceptsResults else { return }
         let generation = playbackGeneration
-        let lower = min(max(0, index), items.count - 1)
-        let upper = min(items.count - 1, lower + max(0, Tuning.feedPrepareAhead))
-        let targets = items[lower...upper].filter { $0.kind.isVideo && preparation[$0.id] == nil }
-        await withTaskGroup(of: Void.self) { group in
-            for item in targets {
-                group.addTask { await self.prepareClip(for: item, generation: generation) }
+        let targets = FeedPlayerPoolPlan.preparationTargets(in: items, currentIndex: index, missing: captionMisses)
+        let wanted = Set(targets.map(\.id))
+        for id in preparationTasks.keys where !wanted.contains(id) {
+            preparationTasks.removeValue(forKey: id)?.cancel()
+            preparationRequests[id] = nil
+            if preparation[id] == .loading { preparation[id] = nil }
+        }
+        for item in targets {
+            guard preparationTasks[item.id] == nil else { continue }
+            let visible = items.indices.contains(index) && item.id == items[index].id
+            if visible, retryCaptionsOnDisplay.remove(item.id) != nil { preparation[item.id] = nil }
+            guard preparation[item.id] == nil else { continue }
+            preparationTasks[item.id] = Task { [weak self] in
+                guard let self, self.acceptsPlayback(generation) else { return }
+                await self.prepareClip(for: item, generation: generation, prefetch: !visible)
+                if self.acceptsPlayback(generation) { self.preparationTasks[item.id] = nil }
             }
         }
+    }
+
+    /// Only replace confirmed misses when a later video already has usable captions. Keep the current
+    /// post, history, explicit selections and saved returns stable. This is not a playback failure.
+    func preferCaptionedVideos(after id: String) {
+        guard acceptsResults, selection.isDefault, !captionMisses.isEmpty, pendingReturn == nil,
+              restoringItemID == nil, let index = items.firstIndex(where: { $0.id == id }) else { return }
+        let config = remoteConfig()
+        guard !config.storeMode, config.isOn(.captionsOverlay) else { return }
+        let start = max(index, lastShownIndex) + 1
+        guard start < items.count,
+              let end = items[start...].lastIndex(where: { captionState(for: $0) == .ready }) else { return }
+        let skipped = Set(items[start..<end].map(\.id)).intersection(captionMisses)
+        guard !skipped.isEmpty else { return }
+        items.removeAll { skipped.contains($0.id) }
+        pool.removeAll { skipped.contains($0.id) }
+        repairTail(from: start)
+    }
+
+    /// Await the same preparation window for callers that need all results before continuing.
+    func prepareAhead(currentIndex index: Int) async {
+        guard !offline, acceptsResults else { return }
+        prepareVisibleVideos(currentIndex: index)
+        let tasks = Array(preparationTasks.values)
+        for task in tasks { await task.value }
     }
 
     /// Fetch the transcript of a video card (once), keep its feed-language lines
     /// as subtitles, and choose a clip's window with `ClipFinder`. A video that
     /// may only play with target-language captions is dropped when they are not
     /// there; any other clip falls back to `ClipFinder.fallbackWindow`.
-    func prepareClip(for item: FeedItem, generation: UUID? = nil, now: Date? = nil) async {
+    func prepareClip(for item: FeedItem, generation: UUID? = nil, now: Date? = nil, prefetch: Bool = false) async {
         // Prefetch is pinned to cards still held by this generation. Direct callers
         // may also prepare a standalone item (for example a caption preview).
         let needsMembership = generation != nil || self.item(id: item.id) != nil
@@ -1361,13 +1407,13 @@ final class FeedModel {
         guard !offline, acceptsPlayback(generation), preparationRequests[id] == request,
               !needsMembership || self.item(id: id)?.video?.videoId == video.videoId else { return }
         switch result {
-        case .segments(let segments, let lineLanguage, _):
-            let inTarget = language.accepts(lineLanguage)
-            if video.requiresTargetTranscript && !inTarget {
-                drop(id)
-                return
-            }
-            if inTarget { subtitles[id] = segments }
+        case .segments(let received, let lineLanguage, _):
+            let segments = received.filter {
+                $0.start.isFinite && $0.start >= 0 && $0.duration.isFinite && $0.duration >= 0
+                    && !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    && language.accepts($0.language)
+            }.sorted { $0.start < $1.start }
+            let inTarget = language.accepts(lineLanguage) && !segments.isEmpty
             // FE-8 (D4): a pool clip keeps the server's window; subtitles are still fetched.
             if !video.isShort && video.clipWindow == nil && self.item(id: id)?.video?.clipWindow == nil {
                 let at = now ?? Date()
@@ -1384,7 +1430,26 @@ final class FeedModel {
                     setWindow(ClipFinder.bestWindow(segments: segments, durationSeconds: video.durationSeconds), for: id)
                 }
             }
+            // A valid full transcript remains useful even if none of its lines are in this excerpt.
+            // Check the final window after both server-provided and locally chosen starts are known.
+            let window = self.item(id: id)?.playWindow ?? item.playWindow
+            let hasVisibleLine = inTarget && segments.contains { line in
+                guard let window, window.duration > 0 else { return true }
+                // Some providers supply a timestamp only. The subtitle hold still shows that cue.
+                return line.start < window.end && (line.start >= window.start || line.start + line.duration > window.start)
+            }
+            if video.requiresTargetTranscript && !hasVisibleLine {
+                drop(id)
+                return
+            }
+            if inTarget { subtitles[id] = segments }
+            if !hasVisibleLine { captionMisses.insert(id) }
         case .noCaptions, .unavailable:
+            if case .noCaptions = result { captionMisses.insert(id) }
+            if case .unavailable(let failure) = result, failure.isRetryable,
+               prefetch, !video.requiresTargetTranscript {
+                retryCaptionsOnDisplay.insert(id)
+            }
             if video.requiresTargetTranscript {
                 drop(id)
                 return

@@ -139,8 +139,6 @@ enum KitMetrics {
     static let rule: CGFloat = 1
     /// A blurred extension of a wide post's artwork.
     static let wideBlur: CGFloat = 28
-    /// The share of the page a wide post takes, leaving a glimpse of the next one.
-    static let widePageShare: CGFloat = 0.9
 }
 
 // MARK: - Type

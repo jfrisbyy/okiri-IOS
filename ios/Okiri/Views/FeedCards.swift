@@ -270,8 +270,7 @@ struct FeedCardPage: View {
     private var chrome: some View {
         VStack(spacing: Layout.chromeSpacing) {
             Spacer(minLength: 0)
-            // A full-height video carries its captions here, over the picture; a wide one draws them in
-            // its own band under the frame (`FeedClipCard`).
+            // Shorts use the full page. Wide clips draw the line inside their 16:9 frame (`FeedClipCard`).
             if item.kind == .short, showsCaptions, let controller {
                 FeedCaptionOverlay(item: item, model: model, controller: controller, look: look, savedKeys: savedKeys,
                                    onWord: lookUpWord, onSay: sayAction, onTranscript: showTranscript)
@@ -327,7 +326,7 @@ struct FeedCardPage: View {
     }
 
     private var hasCaptionLines: Bool {
-        model.subtitleSegments(for: item)?.isEmpty == false
+        captionState == .ready
     }
 
     /// "Say it" for the line on screen; nil where speech is switched off (FE-19).
@@ -454,7 +453,7 @@ struct FeedPosterFade: ViewModifier {   // FE-19: shared with StoreModeVideoPage
     func body(content: Content) -> some View {
         content
             .opacity(visible ? 1 : 0)
-            .animation(.easeOut(duration: Tuning.feedPosterFadeSeconds), value: visible)
+            .animation(controller.isPrimed ? nil : .easeOut(duration: Tuning.feedPosterFadeSeconds), value: visible)
     }
 }
 
@@ -544,7 +543,7 @@ struct FeedShortCard: View {
 
 /// A window of a long video, as the kit's wide post: the whole 16:9 frame edge to edge over a soft
 /// extension of its own artwork, the title and "Full episode" in a band under it, playing only the
-/// chosen window. The page is a little shorter than the screen so the next post shows beneath.
+/// chosen window. The spoken line sits directly over the picture.
 struct FeedClipCard: View {
     let item: FeedItem
     let model: FeedModel
@@ -586,11 +585,22 @@ struct FeedClipCard: View {
             FeedBackdrop(urlString: item.video?.thumbnailUrl, dim: 0)
                 .overlay(Theme.kitWideWash)
                 .modifier(FeedTapTargets(onDoubleTap: onDoubleTap, onSingleTap: onSingleTap))
-            VStack(alignment: .leading, spacing: 0) {
-                Spacer(minLength: insets.top)
-                player
-                band
-                Spacer(minLength: insets.bottom)
+            GeometryReader { geometry in
+                // Keep the frame still as translations, lyrics and actions change height below it.
+                let spare = max(0, geometry.size.height - insets.top - insets.bottom - geometry.size.width * 9 / 16)
+                VStack(alignment: .leading, spacing: 0) {
+                    player
+                        .overlay(alignment: .bottom) {
+                            if showsCaptions, captionState == .ready, let controller {
+                                FeedCaptionBand(item: item, model: model, controller: controller, look: look,
+                                                savedKeys: savedKeys, onWord: onWord, onPicture: true)
+                                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                            }
+                        }
+                    band
+                }
+                .padding(.top, insets.top + spare * 0.25)
+                .padding(.bottom, insets.bottom)
             }
         }
     }
@@ -653,8 +663,7 @@ struct FeedClipCard: View {
                                       failed: controller?.failure != nil)
     }
 
-    /// Under the frame: the clip's title, the line being spoken with the lines that follow, and the
-    /// way to the whole episode. Without captions the title takes the caption's place.
+    /// Keep translation, learning controls and the link to the whole episode under the picture.
     private var band: some View {
         VStack(alignment: .leading, spacing: Space.xs) {
             if showsCaptions, captionState == .ready, let controller {

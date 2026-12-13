@@ -109,6 +109,25 @@ nonisolated enum FeedPlayerPoolPlan {
         var primes: Bool { role == .current || role == .next }
     }
 
+    /// Prepare the visible video and the next actual videos, even across news or practice cards.
+    /// A clip without a window needs captions first, so it must be included before it is mountable.
+    static func preparationTargets(in items: [FeedItem], currentIndex: Int,
+                                   missing: Set<String> = []) -> [FeedItem] {
+        guard !items.isEmpty else { return [] }
+        let center = min(max(0, currentIndex), items.count - 1)
+        let ahead = max(0, Tuning.feedPrepareAhead)
+        var targets = items[center].kind.isVideo ? [items[center]] : []
+        // Look a little farther past known misses, with a fixed cap even on a completely silent feed.
+        var remaining = ahead
+        for item in items[(center + 1)...].lazy.filter({ $0.kind.isVideo }).prefix(2 * ahead) {
+            guard remaining > 0 else { break }
+            if missing.contains(item.id) { continue }
+            targets.append(item)
+            remaining -= 1
+        }
+        return targets
+    }
+
     /// The cards that hold a player while `currentIndex` is on screen, most important
     /// first, at most `capacity`: the card on screen, the next video card, the previous
     /// video card, then up to `Tuning.feedPlayerPreloadAhead` video cards ahead in all.
@@ -124,7 +143,11 @@ nonisolated enum FeedPlayerPoolPlan {
         }
         var out: [Want] = []
         if playable(items[center]) { out.append(Want(id: items[center].id, role: .current)) }
-        let forward = items[(center + 1)...].filter(playable).prefix(max(0, ahead)).map(\.id)
+        var forward: [String] = []
+        for item in items[(center + 1)...] {
+            if forward.count >= ahead { break }
+            if playable(item) { forward.append(item.id) }
+        }
         let previous = center > 0 ? items[..<center].last(where: playable)?.id : nil
         if let first = forward.first { out.append(Want(id: first, role: .next)) }
         if let previous { out.append(Want(id: previous, role: .previous)) }

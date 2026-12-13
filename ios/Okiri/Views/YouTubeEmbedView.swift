@@ -427,8 +427,9 @@ final class YouTubePlayerController {
             send({type:'api'});if(pending){var a=pending;pending=null;okiriLoad(a[0],a[1],a[2],a[3],a[4]);}},
           onStateChange:function(e){var s=e.data;
             if(priming){
-              if(s===1){priming=false;try{P.pauseVideo();P.seekTo(primeStart,true);}catch(x){}
-                send({type:'primed',current:primeStart,duration:num(function(){return P.getDuration();})});}
+              if(s===1){priming=false;var t=num(function(){return P.getCurrentTime();});
+                try{P.pauseVideo();if(Math.abs(t-primeStart)>0.25){P.seekTo(primeStart,true);t=primeStart;}}catch(x){}
+                send({type:'primed',current:t,duration:num(function(){return P.getDuration();})});}
               return;}
             if(s===2){held=false;}
             if(held&&s===1){held=false;try{P.pauseVideo();}catch(x){}}
@@ -438,14 +439,14 @@ final class YouTubePlayerController {
     }
     function okiriLoad(g,id,start,how,end){gen=g;vid=id;priming=false;held=false;
       if(!apiReady){pending=[g,id,start,how,end];return;}
-      var a={videoId:id};if(start>0)a.startSeconds=start;if(end>start)a.endSeconds=end;
+      primeStart=start>0?start:0;var a={videoId:id};if(start>0)a.startSeconds=start;if(end>start)a.endSeconds=end;
       try{
         if(how==='cue'){P.cueVideoById(a);}
-        else if(how==='prime'){priming=true;primeStart=start>0?start:0;P.mute();P.loadVideoById(a);}
+        else if(how==='prime'){priming=true;P.mute();P.loadVideoById(a);}
         else{P.unMute();P.loadVideoById(a);}
       }catch(x){send({type:'error',code:-1});}}
     function okiriPrime(g){if(g!==gen||!apiReady||!P||priming)return;var s=-1;try{s=P.getPlayerState();}catch(x){}
-      if(s===5||s===-1){priming=true;held=false;primeStart=num(function(){return P.getCurrentTime();});try{P.mute();P.playVideo();}catch(x){}}}
+      if(s===5||s===-1){priming=true;held=false;try{P.mute();P.playVideo();}catch(x){}}}
     function okiriPlay(){if(!P)return;priming=false;held=false;try{P.unMute();P.playVideo();}catch(x){}}
     function okiriPause(){if(!P)return;priming=false;held=true;try{P.pauseVideo();}catch(x){}}
     function okiriSeek(t){try{P.seekTo(t,true);}catch(x){}}
@@ -502,11 +503,12 @@ final class YouTubePlayerPool {
         }
     }
 
-    /// App launch: one player loads the IFrame API now, so the first card is fast too.
+    /// Start the current and next hosts together while the first page is loading.
     func warmUp() {
-        guard players.isEmpty else { return }
-        add(YouTubePlayerController(videoId: "", autoplay: false, startAt: nil, vars: vars))
-        slots = [nil]
+        while players.count < min(2, capacity) {
+            add(YouTubePlayerController(videoId: "", autoplay: false, startAt: nil, vars: vars))
+            slots.append(nil)
+        }
     }
 
     /// The player holding `cardId`, if any.
@@ -522,6 +524,7 @@ final class YouTubePlayerPool {
     /// reloaded (a cued one ahead becomes primed once it is next); freed players load
     /// the newly wanted cards.
     func sync(_ wants: [FeedPlayerPoolPlan.Want], items: [FeedItem]) {
+        let priorWants = lastWants
         lastWants = wants
         lastItems = items
         currentCardId = wants.first { $0.role == .current }?.id
@@ -552,7 +555,10 @@ final class YouTubePlayerPool {
             if previous != cardId || player.videoId != video.videoId {
                 player.load(videoId: video.videoId, startAt: start,
                             style: want.primes ? .prime : .cue)
-            } else if want.primes {
+            } else if want.role == .next, Tuning.feedPlayerPrimesNext,
+                      priorWants.first(where: { $0.id == cardId })?.role != .next {
+                // Only promote a newly upcoming card. Repeated caption updates must never
+                // interrupt the current player's first play with another muted prime.
                 player.prime()
             }
             park(player)

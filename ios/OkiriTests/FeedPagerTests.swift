@@ -250,6 +250,20 @@ struct FeedPagerPlanTests {
         #expect(snap(page * 3, -3_000) == page * 2)
     }
 
+    @Test func aRealDragChangesPagesEvenWhenTheReleaseHasNoMomentum() {
+        let start = page * 2
+        for direction in [-1.0, 1.0] {
+            let release = start + direction * 0.08 * page
+            let expected = start + direction * page
+            #expect(FeedPagerPlan.snap(start: start, projected: release, released: release,
+                                       container: page, content: page * 6) == expected)
+            #expect(FeedPagerPlan.snap(start: start, projected: start, released: release,
+                                       container: page, content: page * 6) == expected)
+            #expect(FeedPagerPlan.snap(start: start, projected: start + direction * 151,
+                                       released: start + direction * 35, container: page, content: page * 6) == start)
+        }
+    }
+
     @Test func interruptedScrollStillSnapsAndCannotPassEitherEnd() {
         #expect(snap(410, 420) == 0)
         #expect(snap(460, 470) == page)

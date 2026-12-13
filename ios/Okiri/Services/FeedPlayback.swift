@@ -284,13 +284,22 @@ nonisolated enum FeedPagerPlan {
         return (index, abs(offset - Double(index) * container))
     }
 
-    /// Momentum decides whether to turn the page. Even a long projection lands at the
-    /// adjacent edge. A drag caught mid-scroll starts from the nearest post.
-    static func snap(start: Double, projected: Double, container: Double, content: Double) -> Double? {
+    /// A decisive drag works without momentum, and a short flick can still turn the page
+    /// on momentum alone. The destination is always at most one page from the gesture's start.
+    static func snap(start: Double, projected: Double, released: Double? = nil,
+                     container: Double, content: Double) -> Double? {
         guard start.isFinite, projected.isFinite, container.isFinite, container > 0,
               content.isFinite, content > 0 else { return nil }
-        let travel = projected - start
-        let step = abs(travel) < container * Tuning.feedPagerStayShare ? 0.0 : (travel < 0 ? -1.0 : 1.0)
+        let projection = projected - start
+        let drag = (released ?? start) - start
+        let step: Double
+        if abs(projection) >= container * Tuning.feedPagerStayShare {
+            step = projection < 0 ? -1 : 1
+        } else if drag.isFinite && abs(drag) >= container * Tuning.feedPagerDragShare {
+            step = drag < 0 ? -1 : 1
+        } else {
+            step = 0
+        }
         let last = max(0, (content / container).rounded() - 1)
         let origin = min(last, max(0, (start / container).rounded()))
         return min(last, max(0, origin + step)) * container

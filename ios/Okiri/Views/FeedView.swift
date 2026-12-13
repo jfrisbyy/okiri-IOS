@@ -94,6 +94,8 @@ private struct FeedWatchRequest: Identifiable {
 private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
     /// Where the last lifted finger sent the feed: the pager reads it when the content has come to lie still.
     let sentTo: FeedPagerNumber
+    /// Live content position, sampled without adding a competing drag recognizer to the cards.
+    let offset: FeedPagerNumber
     /// Set (to 1) while a finger is dragging the feed. Only a gesture is placed by this rule: a scroll the feed
     /// itself asks for (opening on a saved position, "next" after a practice card) is left as SwiftUI computes it
     /// and checked afterwards (`FeedScreen.confirmAskedPage`). Snapping one to the nearest laid-out post sent a
@@ -119,7 +121,7 @@ private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
         } else if byFinger {
             place(&target, context: context)
         }
-        lifts?.add("\(byFinger ? "lift" : "asked") start \(Int(context.originalTarget.rect.minY)) proposed \(Int(proposed)) v \(Int(context.velocity.dy * 1_000)) -> \(Int(target.rect.minY))")
+        lifts?.add("\(byFinger ? "lift" : "asked") start \(Int(context.originalTarget.rect.minY)) y \(Int(offset.get() ?? proposed)) proposed \(Int(proposed)) v \(Int(context.velocity.dy * 1_000)) -> \(Int(target.rect.minY))")
         #else
         if byFinger { place(&target, context: context) }
         #endif
@@ -128,7 +130,11 @@ private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
 
     private func place(_ target: inout ScrollTarget, context: TargetContext) {
         let start = Double(context.originalTarget.rect.minY)
-        guard let edge = FeedPagerPlan.snap(start: start, projected: Double(target.rect.minY),
+        // Without velocity the proposed stop is the actual release point, even if the final
+        // scroll geometry update has not reached the view yet.
+        let projected = Double(target.rect.minY)
+        let released = context.velocity.dy == 0 ? projected : offset.get()
+        guard let edge = FeedPagerPlan.snap(start: start, projected: projected, released: released,
                                            container: Double(context.containerSize.height),
                                            content: Double(context.contentSize.height)) else { return }
         target.rect.origin.y = CGFloat(edge)
@@ -757,14 +763,14 @@ private struct FeedScreen: View {
 
     private var pagerBehavior: FeedPagerBehavior {
         #if DEBUG
-        var behavior = FeedPagerBehavior(sentTo: pagerSentTo, finger: pagerFinger)
+        var behavior = FeedPagerBehavior(sentTo: pagerSentTo, offset: pagerOffset, finger: pagerFinger)
         if FeedDebugTrail.isOn {
             behavior.lifts = pagerLifts
             behavior.native = ProcessInfo.processInfo.arguments.contains("-okiri-pager-native")
         }
         return behavior
         #else
-        return FeedPagerBehavior(sentTo: pagerSentTo, finger: pagerFinger)
+        return FeedPagerBehavior(sentTo: pagerSentTo, offset: pagerOffset, finger: pagerFinger)
         #endif
     }
 

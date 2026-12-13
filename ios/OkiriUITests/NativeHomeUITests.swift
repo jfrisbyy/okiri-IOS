@@ -122,7 +122,13 @@ final class NativeHomeUITests: XCTestCase {
                 landed = onScreenPost(in: app)
             }
             XCTAssertFalse(landed.isEmpty, "No post after flick \(step)")
-            XCTAssertNotEqual(before, landed, "Flick \(step) did not land. \(pagerTrail(in: app))")
+            // CI truncates long failure annotations. Put the most recent lift and landing first.
+            if before == landed {
+                let trail = pagerTrail(in: app, attachAs: "Missed flick \(step)")
+                let recent = trail.components(separatedBy: " / ").suffix(10).reversed().joined(separator: " / ")
+                XCTFail("Flick \(step) did not leave \(before). \(recent)")
+                return
+            }
             if step == 25 {
                 XCUIDevice.shared.press(.home)
                 XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8) || app.state == .runningBackgroundSuspended)

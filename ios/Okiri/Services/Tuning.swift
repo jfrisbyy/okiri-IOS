@@ -3247,11 +3247,10 @@ nonisolated extension Tuning {
     static let feedCaptionsLoadingNote: String = "Captions loading…"
     /// The note on a video post that has no timed captions in the feed's language (English UI copy).
     static let feedCaptionsUnavailableNote: String = "No captions for this video yet"
-    /// A drag that would come to rest within this share of the page's height of where it began goes back to its
-    /// post; anything further (a longer drag, or a short quick flick) moves one post on. The scroll view's own
-    /// paging only moves on past half a page. Measured on a simulator (874 pt page): a slow 35 pt nudge would
-    /// rest 25 pt on, or 151 pt (17%) when it is let go with some speed left, and must stay; an 87 pt flick
-    /// would rest 266 to 410 pt on (30 to 47%), which the scroll view alone sent back, and must move on.
+    /// The measured travel of a drag can turn a page independently of the release velocity.
+    /// On an 874 pt page, allow a 35 pt nudge and accept an 87 pt swipe even after touch slop.
+    static let feedPagerDragShare: Double = 0.065
+    /// A shorter flick can also turn a page on its projected travel (including momentum).
     static let feedPagerStayShare: Double = 0.22
     /// Two resting offsets within this share of the page's height of each other are the same post (posts are at
     /// least most of a page apart, so the pager can tell "back where it was" from "on another post").

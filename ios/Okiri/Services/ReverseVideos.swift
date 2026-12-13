@@ -239,17 +239,25 @@ nonisolated enum ReverseSubtitles {
         return request
     }
 
-    /// The lines of a reply, in the requested language: empty for anything but a 200 "ok" AI answer
-    /// whose language is the one asked for (the card is then dropped).
-    static func lines(statusCode: Int, data: Data, lang: String, videoId: String) -> [TranscriptSegment] {
+    /// Only the checked track for this video and language. A natural request can use the simpler track.
+    static func lines(statusCode: Int, data: Data, lang: String, videoId: String, variant: String = "simple") -> [TranscriptSegment] {
         guard statusCode == 200, let reply = try? JSONDecoder().decode(Reply.self, from: data),
-              reply.status == "ok", reply.source == "ai", (reply.lang ?? "").lowercased() == lang.lowercased() else { return [] }
+              reply.status == "ok", reply.source == "ai", reply.videoId == videoId,
+              reply.lang.lowercased() == lang.lowercased(), reply.trackLang.lowercased() == lang.lowercased(),
+              variant == "simple" || variant == "natural",
+              reply.variant == variant || reply.variant == "simple" else { return [] }
         return (reply.segments ?? []).enumerated().compactMap { index, seg in
             let text = seg.text.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !text.isEmpty, seg.start.isFinite, seg.duration.isFinite else { return nil }
-            return TranscriptSegment(id: seg.id ?? "ai-\(videoId)-\(index)", text: text, start: max(0, seg.start),
-                                     duration: max(0, seg.duration), language: .target(code: lang))
+            let line = TranscriptSegment(id: seg.id ?? "ai-\(videoId)-\(index)", text: text, start: seg.start,
+                                         duration: seg.duration, language: .target(code: lang))
+            return usable(line, lang: lang) ? line : nil
         }
+    }
+
+    static func usable(_ line: TranscriptSegment, lang: String, durationSeconds: Int? = nil) -> Bool {
+        line.language == .target(code: lang) && line.text.contains(where: \.isLetter)
+            && line.start.isFinite && line.start >= 0 && line.duration.isFinite && line.duration > 0
+            && (durationSeconds.map { line.start < Double($0) } ?? true)
     }
 
     /// The live fetch (no sign-in): empty when the build has no project, on any failure or none ready.
@@ -262,7 +270,7 @@ nonisolated enum ReverseSubtitles {
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse else { return [] }
-            return lines(statusCode: http.statusCode, data: data, lang: lang, videoId: videoId)
+            return lines(statusCode: http.statusCode, data: data, lang: lang, videoId: videoId, variant: variant)
         } catch {
             return []
         }
@@ -276,8 +284,11 @@ nonisolated enum ReverseSubtitles {
             let duration: Double
         }
         let status: String
-        let source: String?
-        let lang: String?
+        let source: String
+        let videoId: String
+        let lang: String
+        let trackLang: String
+        let variant: String
         let segments: [Segment]?
     }
 }

@@ -104,22 +104,32 @@ struct SimDifficultySession {
 }
 
 extension FeedSimulationFast {
+    @Test func difficultySignalsKeepTheirEventTime() throws {
+        let store = EngineFixtures.store()
+        let model = FeedModel(store: store, seed: 1)
+        let video = FeedItem(id: "sim-video", kind: .short, topic: .music, level: .A1, title: "sim",
+                             source: FeedSource(creator: "sim", platform: .youtube, url: nil))
+        let tap = EngineFixtures.now
+        model.lookedUpWord(on: video, now: tap)
+        #expect(model.tasteSession.lastActivity == tap)
+
+        let check = try #require(SimChecks.source.check(video, .A1))
+        let exit = tap.addingTimeInterval(5)
+        model.cardDidAppear(check, now: tap.addingTimeInterval(1))
+        model.cardDidDisappear(check, now: exit)
+        #expect(store.feedTaste.formatAffinity[.quickCheck]?.at == exit)
+        #expect(model.tasteSession.lastActivity == exit)
+    }
+
     @Test func beginnerSeedOneDifficultyTrace() async throws {
         let sim = await difficultyRun(.beginnerSport, seed: 1)
         reportDifficulty(sim, label: "baseline-seed-1", traceCards: true)
-        // A recorded trace. Re-recorded after engine phase B (9 and 10 Dec): the taste changes
-        // (centring at read time, skip weight, attention, exploration) move which cards are
-        // shown; so do the learning share no longer tilted by a single context and the
-        // level-band ask no longer pushing a locked card into the recomposed tail (this
-        // learner has no placement, so it is asked). The day-one prediction counts below did
-        // not move in either re-recording. Re-recorded again for engine v3's per-learner
-        // calibration (11 Dec): P(complete) now follows what this learner finishes, which
-        // moves which cards are shown; the day-one prediction counts did not move. And once
-        // more for the slot's draw and exploration by posterior (11 Dec): an ordinary slot
-        // is now a draw among its best candidates and an exploration slot follows the
-        // domain posteriors. With calibration alone the trace read 24/39, 15/25, 19/29 with
-        // 22 and 19 below.
-        #expect(sim.sessions.map { "\($0.flowOutcomes.successes)/\($0.flowOutcomes.total)" } == ["22/34", "23/36", "25/36"])
+        // The old trace used wall-clock likes mixed with simulated exits. Taste decayed
+        // across that gap. With the same seed, dating likes on 11 Dec 2026 reproduced
+        // cb9f9a78 (22/34, 23/36, 25/36), on 12 Dec it gave 22/34, 20/33, 28/38.
+        // The first change was day 2, position 17 (clip 1811 vs 0890). Using the actual
+        // simulated event times preserves day-one predictions and fixes the trace below.
+        #expect(sim.sessions.map { "\($0.flowOutcomes.successes)/\($0.flowOutcomes.total)" } == ["22/34", "21/35", "21/29"])
         let first = try #require(sim.sessions.first?.difficulty)
         #expect(first.scoredVideos == 150)
         #expect(first.trueComfort == 85)
@@ -127,7 +137,11 @@ extension FeedSimulationFast {
         #expect(first.predictedComfort == 143)
         let video = sim.sessions.flatMap { $0.difficulty?.displays ?? [] }.filter { $0.record.kind.isVideo }
         #expect(video.reduce(0) { $0 + $1.failures } == 19)
-        #expect(video.count { ($0.record.reaction?.wordTaps ?? 0) >= Tuning.feedFlowHardWordTaps && $0.failures > 0 } == 19)
+        let failed = video.filter { $0.failures > 0 }
+        #expect(failed.count { ($0.record.reaction?.wordTaps ?? 0) >= Tuning.feedFlowHardWordTaps } == 17)
+        // Two fast skips of stretch videos also count as failures under the flow rule.
+        #expect(failed.filter { $0.record.reaction?.fastSkip == true && $0.prediction.zone == .stretch }
+            .map(\.id) == ["yt:s0000001068", "yt:s0000003125"])
     }
 
     private func difficultyRun(_ archetype: SimArchetype, seed: UInt64,

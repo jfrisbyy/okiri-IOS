@@ -35,3 +35,6 @@ for f in 0002_clip_pool_schema.sql 0003_clip_pool_rls.sql 0004_measurement_event
 done
 psql_run -f /check/measurement_check.sql
 echo "pg-check: 0008 feed measurement OK"
+# Run the exact read-only launch query against synthetic installs and return visits.
+cat "$HERE/beta_fixtures.sql" "$HERE/../beta/launch.sql" "$HERE/beta_check.sql" | psql_run
+echo "pg-check: French beta cohorts OK"

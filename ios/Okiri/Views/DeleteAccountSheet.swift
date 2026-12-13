@@ -171,6 +171,14 @@ struct DeleteAccountSheet: View {
                 .scaledFont(17, weight: .semibold)
                 .foregroundStyle(Theme.text)
                 .fixedSize(horizontal: false, vertical: true)
+            if flow.pendingJournalOwner != nil {
+                Text("Some speaking journals may still be on this device.")
+                    .foregroundStyle(Theme.errorText)
+                Button("Retry journal deletion") {
+                    Task { await flow.retryJournalDeletion() }
+                }
+                .buttonStyle(.okiriGlass)
+            }
             Button("Done") { finish() }
                 .buttonStyle(.okiriPrimary)
         }
@@ -181,8 +189,7 @@ struct DeleteAccountSheet: View {
     private func runDeletion() async {
         let journalOwner = store.speakJournalContext.ownerID
         let code = flow.needsAppleReauthorization ? await reauthorizer.authorizationCode() : nil
-        await flow.delete(appleCode: code, installId: store.telemetry.installId, transport: transport) {
-            try? await SpeakArchive.shared.deleteAll(ownerID: journalOwner)
+        await flow.delete(appleCode: code, installId: store.telemetry.installId, transport: transport, journalOwner: journalOwner) {
             cloud?.setUser(nil)
             DeviceDataWipe.afterDeletion(store: store)
         }

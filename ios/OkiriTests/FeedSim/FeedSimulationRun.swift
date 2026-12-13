@@ -331,13 +331,15 @@ final class FeedSimulation {
             model.playbackDidStart(now: t)
             model.playbackDidStop(now: exit)
         }
-        for _ in 0..<reaction.wordTaps { model.lookedUpWord(on: item) }
-        if reaction.liked { model.toggleLike(item) }
+        // Taste decays from each event's timestamp. Even one wall-clock like can change
+        // the next day's ranking with the same learner, catalogue and seed.
+        for _ in 0..<reaction.wordTaps { model.lookedUpWord(on: item, now: t) }
+        if reaction.liked { model.toggleLike(item, now: t) }
         if reaction.saved { model.toggleSave(item, now: t) }
         let watched: Double? = item.kind.isVideo ? reaction.fraction * play : nil
         let followedWhenShown = model.followList.follows(item, tree: model.tasteTree)   // FE-22
         model.cardDidDisappear(item, watchedSeconds: watched, now: exit)
-        if reaction.notInterested { model.notInterested(item) }
+        if reaction.notInterested { model.notInterested(item, now: exit) }
         followNewIntents(model: model, after: item, truthCreator: truth.creator, at: exit)
         t = exit.addingTimeInterval(0.5)
         return SimCardRecord(day: day, session: session, position: position, kind: item.kind, feedId: item.id,

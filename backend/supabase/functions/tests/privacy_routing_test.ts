@@ -84,6 +84,7 @@ Deno.test("metered client: an explicit null (the switch off) sends no provider f
 function proxyHarness(secrets: Record<string, string> = {}) {
   const sent: Record<string, unknown>[] = [];
   const deps: ProxyDeps = {
+    aiConsent: () => Promise.resolve(true),
     userId: () => Promise.resolve("user-1"),
     consume: () => Promise.resolve(true),
     secret: (n) => (n === "OPENROUTER_API_KEY" ? "sk-or-SECRET" : secrets[n]),
@@ -103,6 +104,7 @@ function proxyHarness(secrets: Record<string, string> = {}) {
 const proxyPost = (body: unknown) =>
   new Request("https://x/fn", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 
+const learnerRoute = { data_collection: "deny", zdr: true, only: ["openai"], allow_fallbacks: false };
 const messages = [{ role: "system", content: "<surface prompt>" }, { role: "user", content: "<learner turn>" }];
 
 Deno.test("llm-proxy: the completion carries the routing, and a client cannot set or weaken it", async () => {
@@ -110,7 +112,7 @@ Deno.test("llm-proxy: the completion carries the routing, and a client cannot se
   const res = await handleLlm(proxyPost({ model: CONFIG.proxy.llm.allowedModels[0], messages, provider: { data_collection: "allow" }, zdr: false }), h.deps);
   assertEquals(res.status, 200);
   assertEquals(h.sent.length, 1);
-  assertEquals(h.sent[0].provider, DENY);
+  assertEquals(h.sent[0].provider, learnerRoute);
   assertEquals("zdr" in h.sent[0], false, "a client field outside the allow-list is dropped");
 });
 
@@ -122,16 +124,25 @@ Deno.test("llm-proxy: a guarded call's moderation pass is routed the same way", 
     assertEquals(h.sent.length, 2, "the reply and its moderation call");
     assertEquals(h.sent[1].messages && (h.sent[1].messages as { content: string }[])[0].content, moderationSystemPrompt());
   }
-  for (const b of h.sent) assertEquals(b.provider, DENY);
+  for (const b of h.sent) assertEquals(b.provider, learnerRoute);
 });
 
-Deno.test("llm-proxy: the override secret reaches both calls (the emergency switch)", async () => {
-  const h = proxyHarness({ [PRIVACY_CONFIG.overrideSecrets.zdr]: "1" });
+Deno.test("llm-proxy: shared-job overrides cannot remove the learner routing restrictions", async () => {
+  const h = proxyHarness({ [PRIVACY_CONFIG.overrideSecrets.zdr]: "0" });
   await handleLlm(proxyPost({ model: CONFIG.proxy.llm.allowedModels[0], messages, guard: "coach" }), h.deps);
-  for (const b of h.sent) assertEquals(b.provider, { data_collection: "deny", zdr: true });
+  for (const b of h.sent) assertEquals(b.provider, learnerRoute);
   const off = proxyHarness({ [PRIVACY_CONFIG.overrideSecrets.dataCollection]: "allow" });
   await handleLlm(proxyPost({ model: CONFIG.proxy.llm.allowedModels[0], messages }), off.deps);
-  assertEquals("provider" in off.sent[0], false);
+  assertEquals(off.sent[0].provider, learnerRoute);
+});
+
+Deno.test("withdrawal after the completion stops the follow-up moderation request and withholds the reply", async () => {
+  const h = proxyHarness();
+  h.deps.aiConsent = () => Promise.resolve(h.sent.length === 0);
+  const res = await handleLlm(proxyPost({ model: "openai/gpt-4o-mini", messages, guard: "coach" }), h.deps);
+  assertEquals(res.status, 403);
+  assertEquals(h.sent.length, 1);
+  assertEquals((await res.json()).error, "consent_required");
 });
 
 // MARK: Migration 0035: retention and the cleanup jobs

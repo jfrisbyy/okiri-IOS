@@ -523,7 +523,8 @@ private struct FeedScreen: View {
     /// only once it has shown a useful frame (s02: no impression behind a black player).
     private var visibleItemID: String? {
         guard cardIsActive, let currentId,
-              let item = model.item(id: currentId), !item.kind.isVideo || usefulPlaybackID == currentId else { return nil }
+              let item = model.item(id: currentId),
+              !item.kind.isVideo || (connectivity != .offline && usefulPlaybackID == currentId) else { return nil }
         return currentId
     }
 
@@ -587,7 +588,7 @@ private struct FeedScreen: View {
                 if dwell == nil {
                     model.cardDidAppear(item, awaitingFrame: item.kind.isVideo && usefulPlaybackID != item.id)
                     dwell = ActivitySession(modality: .watching, startedAt: Date())
-                } else {
+                } else if !item.kind.isVideo || connectivity != .offline {
                     dwell?.resume(at: Date())
                 }
             } else {
@@ -629,7 +630,17 @@ private struct FeedScreen: View {
             if !canPlay { pausePlayback() }
         }
         .onChange(of: connectivity) { old, new in
-            if old == .offline, new != .offline, new != .unknown { reconnect() }
+            if new == .offline {
+                model.pauseVideoPreparation()
+                if let currentId, let item = model.item(id: currentId), item.kind.isVideo {
+                    pausePlayback()
+                    dwell?.pause(at: Date())
+                    model.cardPlaybackNeedsAnotherFrame(item)
+                    usefulPlaybackID = nil
+                }
+            } else if old == .offline, new != .unknown {
+                reconnect()
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { stopWatching() }
@@ -920,6 +931,9 @@ private struct FeedScreen: View {
         if item.kind == .today, let today = liveToday ?? item.today {
             TodayCardPage(today: today, ring: store.levelRingBadge, showsDueCount: store.showsDueCount,
                           insets: insets, actions: todayActions)
+        } else if item.kind.isVideo && connectivity == .offline {
+            FeedStatusView(systemImage: "wifi.slash", title: "You’re offline",
+                           message: "Videos need a connection. Swipe to keep exploring or practise saved words in your Library.")
         } else if !model.canShowComprehensionCheck(item) {
             FeedStatusView(systemImage: "rectangle.stack", title: "Check unavailable",
                            message: "You can swipe to keep going.")
@@ -1409,13 +1423,14 @@ private struct FeedScreen: View {
             return
         }
         shownItem = item
-        if item.kind.isVideo {
+        if item.kind.isVideo && connectivity != .offline {
             firstFrame.cardShown(item.id, at: Date(), preloaded: players.isPrimed(item))
         }
         if cardIsActive {
             // A video's impression waits for its first useful frame (s02).
             model.cardDidAppear(item, awaitingFrame: item.kind.isVideo)
             dwell = ActivitySession(modality: .watching, startedAt: Date())
+            if item.kind.isVideo && connectivity == .offline { dwell?.pause(at: Date()) }
         }
         preloadRetained()
         resumePlayerPosition()
@@ -1478,6 +1493,7 @@ private struct FeedScreen: View {
         if let currentId, let item = model.item(id: currentId), item.kind.isVideo {
             model.cardPlaybackNeedsAnotherFrame(item)
             usefulPlaybackID = nil
+            if cardIsActive { dwell?.resume(at: Date()) }
             if canPlayCurrent { firstFrame.cardShown(item.id, at: Date(), preloaded: false) }
         }
         players.resetAfterReconnect()
@@ -1499,7 +1515,7 @@ private struct FeedScreen: View {
         // The screenshot fixture keeps its stand-in videos whether or not the simulator can play them.
         if NativeKitFixture.isOn { return }
         #endif
-        guard isVisible, model.acceptsResults, model.item(id: item.id) != nil else { return }
+        guard isVisible, connectivity != .offline, model.acceptsResults, model.item(id: item.id) != nil else { return }
         let failedCurrent = currentId.flatMap { model.item(id: $0) }.flatMap { current in
             current.video?.videoId == item.video?.videoId ? current : nil
         }

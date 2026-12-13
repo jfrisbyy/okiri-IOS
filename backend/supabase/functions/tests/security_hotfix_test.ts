@@ -46,6 +46,7 @@ function proxy(opts: { user?: string; upstream?: Upstream | ((url: string, body:
   const b = opts.budget ?? budgetStub();
   const calls: { url: string; body: unknown }[] = [];
   const base: ProxyDeps = {
+    aiConsent: () => Promise.resolve(true),
     userId: () => Promise.resolve(opts.user ?? "user-1"),
     consume: () => Promise.resolve(true),
     secret: (n) => `${n}-SECRET`,
@@ -256,6 +257,10 @@ Deno.test("C1 transcript: one fetch serves every learner from the cache (no cred
   }
   assertEquals(b.counters.get(`supadata_credits|${DAY}`), 1, "one credit for twenty-one views");
   assertEquals(allowances, allowancesAfterFirst, "a cache hit spends no allowance");
+  const exactBoundary = make("user-2", { status: 200, json: body });
+  cache.get("transcript|dQw4w9WgXcQ|fr")!.fetchedAt = new Date(NOW.getTime() - 30 * 86_400_000).toISOString();
+  await handleTranscript(get(qs), exactBoundary.deps);
+  assertEquals(exactBoundary.calls.length, 1, "the 30-day boundary is already expired");
   // "No captions" is remembered for a few days, then asked again.
   const none = make("user-1", { status: 404 });
   assertEquals((await handleTranscript(get("endpoint=transcript&videoId=aaaaaaaaaaa&lang=fr"), none.deps)).status, 404);

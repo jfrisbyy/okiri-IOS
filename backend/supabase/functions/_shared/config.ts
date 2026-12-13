@@ -554,6 +554,15 @@ export const CONFIG = {
     poolSufficientCount: 12,
   },
 
+  // Catalogue reads, previews and opens share these fixed windows (0013 members, 0027 guests).
+  typedSearch: {
+    service: "typed_search",
+    timeoutMs: 2_000,
+    member: { perMinute: 30, perDay: 500 },
+    install: { perMinute: 15, perDay: 150 },
+    ip: { perMinute: 90, perDay: 1_500 },
+  },
+
   // MARK: Smart search — the search screen's web answers and signed-out limits (docs/smart-search.md).
   // One block for the whole smart-search package; its overrides are the SMART_SEARCH_* / WEB_SEARCH_*
   // entries of CONFIG_OVERRIDES.
@@ -1198,6 +1207,8 @@ export const CONFIG = {
     },
     /** Gemini Live ephemeral tokens. */
     geminiLive: {
+      /** Off for adult French. Direct Google audio needs its own approval and an installed live adapter. */
+      enabled: false as boolean,
       limits: [{ windowSeconds: 60, max: 3 }, { windowSeconds: 3_600, max: 20 }, { windowSeconds: 86_400, max: 60 }] as { windowSeconds: number; max: number }[],
       /** Models a token may be locked to (first is the default). Override list: GEMINI_LIVE_MODELS secret. */
       allowedModels: ["gemini-2.5-flash-native-audio-preview-12-2025"] as string[],
@@ -1842,13 +1853,12 @@ export const APP_STORE_CONFIG = {
   },
   /** AS-2: the third-party AI consent the key proxies check (kit §4.6). */
   aiConsent: {
-    /** The consent text's version the app shows; rows below `minVersion` no longer count. */
-    currentVersion: 1,
-    minVersion: 1,
-    /** The server check is on; the secret AI_CONSENT_ENFORCE = "off" turns it off without a redeploy (rollout kill switch). */
-    enforce: true,
-    enforceSecret: "AI_CONSENT_ENFORCE",
-    /** The header the app sets on a call that carries the learner's own words (a guarded call always counts). */
+    /** v2 names the French launch processors. The v1 notice does not cover all of them. */
+    currentVersion: 2,
+    minVersion: 2,
+    /** Matches Tuning.aiTrainingConsentOffered. Keep disabled until per-learner recording deletion ships (AS-1c). */
+    trainingOffered: false,
+    /** A marker can prohibit sharing. Its absence never authorizes provider access. */
     learnerContentHeader: "x-okiri-learner-content",
     /** consent function calls per user per hour. */
     perUserHourly: 30,

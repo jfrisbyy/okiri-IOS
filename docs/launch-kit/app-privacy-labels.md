@@ -1,11 +1,11 @@
-# App Privacy answers ("nutrition label"), ready to copy
+# App Privacy answers for review · French adult beta
 
 Where: App Store Connect → Apps → Okiri → **App Privacy** (left sidebar, under "Trust & Safety" or "General" depending
 on the page version) → **Get Started** / **Edit**.
 
-Derived from a code audit of the app and backend on 8 December 2026, re-checked on 9 December 2026, and matched to
-the app's privacy manifest (`ios/Okiri/PrivacyInfo.xcprivacy`) and `docs/app-store-submission-kit.md` §4.3. Re-check
-this page when you add an SDK, a new kind of data, crash reporting, paid plans, or the recordings opt-in.
+Reviewed the AI data paths locally on 13 December 2026. Before submitting, reconcile the signed app,
+`ios/Okiri/PrivacyInfo.xcprivacy`, the [processor inventory](ai-processors.md), provider records and
+[privacy policy](../legal/privacy-policy.md). The inventory lists checks that still need hosted evidence.
 
 Okiri is for adults **18 and over** (Okiri Kids is a separate app and needs its own answers). The launch build is
 free: no StoreKit products, no subscriptions.
@@ -28,12 +28,12 @@ free: no StoreKit products, no subscriptions.
 | Contacts | ❌ | |
 | User Content → Emails or Text Messages | ❌ | |
 | User Content → Photos or Videos | ❌ | |
-| User Content → **Audio Data** | ✅ | Voice recordings sent for speech recognition (ElevenLabs, or Okiri's own speech service). The transcript is kept on Okiri's speech service only until it is delivered, and deleted within 24 hours |
+| User Content → **Audio Data** | ✅ | French recordings sent to ElevenLabs for transcription after online practice permission. Saving a journal recording on the device is a separate choice |
 | User Content → Gameplay Content | ❌ | |
 | User Content → Customer Support | ❌ | Support is by email, outside the app |
-| User Content → **Other User Content** | ✅ | Messages to Kiri and scenes, typed answers, translations requested, "Report this reply" (optional message text), Kiri's memory |
+| User Content → **Other User Content** | ✅ | OpenAI receives tutoring and translation text via OpenRouter. Google Gemini receives practice text or transcripts via OpenRouter for hints and recaps. ElevenLabs receives text for speech. Also covers Kiri’s memory and optional report text |
 | Browsing History | ❌ | |
-| **Search History** | ✅ | Video searches go to our server (and, without identifiers, to YouTube). Web searches go to our server, then to **Perplexity through OpenRouter**, without a user ID or install ID. Web search is not behind the AI consent prompt; the privacy policy §3.7 says so |
+| **Search History** | ✅ | Video searches go to our server (and, without identifiers, to YouTube). Web searches go to our server, then to **Perplexity through OpenRouter**, without a user ID or install ID. Web results require a separate choice each time Search opens. See privacy policy §3.7 |
 | Identifiers → **User ID** | ✅ | Account ID |
 | Identifiers → **Device ID** | ✅ | The app's random install ID (not the advertising ID) |
 | Purchases → **Purchase History** | ✅ (conservative) | No purchases in the launch build. Declared because the privacy manifest declares it and the app still has the (switched-off) entitlement code. You may untick it, but then remove it from the manifest in the same release |
@@ -62,13 +62,11 @@ Transparency prompt.
 | Product Interaction | App Functionality, Analytics, Product Personalization | **Yes** | **No** |
 | Other Data Types | App Functionality, Product Personalization | **Yes** | **No** |
 
-¹ The privacy manifest declares "Other Purposes" for audio, ahead of the planned recordings opt-in (model
-improvement, adults only, off by default, opt-in). The app does not offer the opt-in yet, and Okiri does **not** keep
-recordings today. The server enforces it: `speak-transcribe` keeps a chunk only for a signed-in learner with a live
-training consent row in `user_consents`; a `consent=training` flag from the app alone is sent as `none`. Declaring
-the extra purpose is the conservative choice and keeps the label and the manifest identical. Keep the three in step:
-this label, the manifest, and the server check. If you prefer to declare only App Functionality, change the manifest
-in the same release.
+¹ The app asks separately before keeping each journal recording on the device. Audio training is disabled at
+grant and upload, including for an old consent record. The current manifest still declares “Other Purposes”
+for audio in anticipation of a training feature. Resolve this with the privacy reviewer against the actual release
+configuration and keep the App Store label, privacy manifest and server policy in sync.
+
 ² Search text is stored only in a shared cache with no user ID (web search results for 72 hours). The per-install,
 per-user and per-IP counters hold no text. Web search text is also sent to Perplexity through OpenRouter, with no
 user ID or install ID.
@@ -79,7 +77,7 @@ keyed to the account.
 
 ## Step 4: publish
 
-Click **Publish** at the top right of the App Privacy page. The summary should read:
+After release review and approval, check the summary before selecting **Publish**.
 
 - **Data Used to Track You:** none.
 - **Data Linked to You:** Contact Info, User Content, Identifiers, Purchases, Usage Data, Other Data.
@@ -93,8 +91,9 @@ Click **Publish** at the top right of the App Privacy page. The summary should r
 ## When to update this
 
 - Crash reporting or MetricKit upload ships → add Diagnostics (recommend not linked).
-- The recordings opt-in ships → Audio stays as above; update the privacy policy section 3.6 first, and make sure the
-  server's `user_consents` check is live.
+- Before offering audio training, review section 3.6, the training consent and withdrawal paths, and worker deletion.
+  The on-device journal audio choice alone grants no training permission.
+- Before changing AI recipients or routes, revisit the named-processor notice and require a new grant for any expanded use.
 - Paid plans ship → Purchase History stays ticked; update the privacy policy §3.9 and the terms §5 first.
 - Lifecycle or marketing email from the app ships → add "Developer's Advertising or Marketing" to Email Address.
 - Any third-party SDK is added → re-audit; most analytics or attribution SDKs change these answers.

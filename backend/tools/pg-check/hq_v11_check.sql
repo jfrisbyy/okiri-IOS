@@ -668,7 +668,11 @@ insert into public.llm_ledger (day, task, calls, micro_usd) values (current_date
 insert into public.quota_ledger (day, provider, kind, units, calls) values
   (current_date, 'supadata', 'transcript', 95, 40),
   ((now() at time zone 'America/Los_Angeles')::date, 'youtube', 'search', 9500, 95);
-insert into public.daily_counters (kind, day, used) values ('tts_chars:u1', current_date, 70000), ('tts_chars', current_date, 30000);
+-- The same reservations hit account, tier and global counters. Only the global counter
+-- measures the whole service. Counting them again would trigger a false 90% warning.
+insert into public.daily_counters (kind, day, used) values
+  ('tts_chars:u1', current_date, 220000), ('tts_chars_standard', current_date, 250000),
+  ('tts_chars', current_date, 250000);
 
 set role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2');
@@ -676,8 +680,8 @@ select public.hq_providers() as prov \gset
 select pg_temp.expect('providers: openrouter spend today', (:'prov'::jsonb #>> '{openrouter,llm_today,micro_usd}')::bigint, 123456::bigint);
 select pg_temp.expect('providers: supadata credits today', (:'prov'::jsonb #>> '{supadata,today,credits}')::bigint, 95::bigint);
 select pg_temp.expect('providers: youtube units today (Pacific day)', (:'prov'::jsonb #>> '{youtube,today,units}')::bigint, 9500::bigint);
-select pg_temp.expect('providers: elevenlabs characters today (per-user counters folded in)',
-  (:'prov'::jsonb #>> '{elevenlabs,tts_chars_today}')::bigint, 100000::bigint);
+select pg_temp.expect('providers: elevenlabs counts each reservation once',
+  (:'prov'::jsonb #>> '{elevenlabs,tts_chars_today}')::bigint, 250000::bigint);
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000c', 'aal2');
 select pg_temp.expect_error('providers: a learner gets 42501', 'select public.hq_providers()', '42501');
 select pg_temp.expect_error('pipeline: a learner gets 42501', 'select public.hq_pipeline()', '42501');
@@ -705,6 +709,13 @@ select pg_temp.expect('watch: a second run bumps, not duplicates',
   (select public.hq_provider_watch() is not null), true);
 reset role;
 select pg_temp.expect('watch: still four open', (select count(*) from public.ops_alerts where resolved_at is null and dedupe_key like 'provider:%'), 4::bigint);
+update public.daily_counters set used = 450000 where kind = 'tts_chars' and day = current_date;
+set role service_role;
+select public.hq_provider_watch() as w_tts \gset
+reset role;
+select pg_temp.expect('watch: TTS warns at exactly 90 percent of the global cap',
+  (select severity from public.ops_alerts where dedupe_key = 'provider:elevenlabs:quota' and resolved_at is null), 'warning');
+update public.daily_counters set used = 250000 where kind = 'tts_chars' and day = current_date;
 update public.provider_events set at = at - interval '2 hours' where status in (402, 429);
 update public.quota_ledger set units = 10 where provider = 'supadata';
 set role service_role;

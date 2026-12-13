@@ -120,17 +120,17 @@ struct CEFRSheet: View {
     ]
 
     var body: some View {
-        let current = store.certifiedLevel
+        let ring = store.levelRingBadge
         return NavigationStack {
             ScrollView {
                 VStack(spacing: 14) {
-                    Text(LearnPath.levelSheetLine(placed: store.hasCompletedAssessment,
-                                                  assessedLevel: store.assessedLevel, level: current))
+                    Text(ring.isFindingLevel ? ring.line : LearnPath.levelSheetLine(
+                        placed: store.hasCompletedAssessment, assessedLevel: store.assessedLevel, level: ring.level))
                         .scaledFont(14).foregroundStyle(Theme.textSecondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .fixedSize(horizontal: false, vertical: true)
                     ForEach(levels, id: \.level) { item in
-                        levelRow(item.level, desc: item.desc, isCurrent: item.level == current)
+                        levelRow(item.level, desc: item.desc, isCurrent: item.level == ring.displayedLevel)
                     }
                 }
                 .padding(20)

@@ -2,22 +2,13 @@
 //
 // Pure (no Deno or npm imports): the unit tests import it; ai_consent_runtime.ts wires the database.
 //
-// Two parts:
-//   1. `aiConsentGate`, the check the key proxies call right after the session check. A call that carries
-//      the learner's own words (a guarded Kiri or scene call, a call with the `x-okiri-learner-content`
-//      header, every speech-to-text upload) needs a live `third_party_ai` consent row of at least
-//      APP_STORE_CONFIG.aiConsent.minVersion, or it is refused with 403 {"error": "consent_required"} and
-//      the app shows the consent sheet. A call that sends no learner data (translating a caption, tagging
-//      a clip) needs none. The hook in proxy.ts is one line per handler:
-//          { const g = await aiConsentGate(deps, who.userId, req, <learner content?>); if (g) return g; }
-//      With no `aiConsent` port wired (unit tests of other packages, other ProxyDeps users) it passes.
-//   2. `handleConsent`, the `consent` function: the app records a grant or a withdrawal, or reads the
-//      learner's consents.
+// All free-form proxy payloads need a current grant, even without a client marker.
+// A verified public cache hit does not call an AI provider. Keep web search and training separate.
 //
 // POST /functions/v1/consent   (signed-in learners only)
 //   {"v": 1, "action": "grant" | "withdraw" | "status", "kind": "third_party_ai" | "audio_training",
-//    "version": 1, "adult"?: true}
-//   → 200 {"v": 1, "consents": [{"kind", "version", "grantedAt", "withdrawnAt"}], "currentVersion": 1}
+//    "version": 2, "adult"?: true}
+//   → 200 {"v": 1, "consents": [{"kind", "version", "grantedAt", "withdrawnAt"}], "currentVersion": 2}
 // `audio_training` (keeping recordings to train Okiri's speech models) is opt-in, 18+ only: a grant needs
 // "adult": true (the app's "I am 18 or older" box, kit §3.4).
 
@@ -62,38 +53,26 @@ function respond(body: unknown, status = 200, extra: Record<string, string> = {}
   });
 }
 
-/** Whether the server check is on (APP_STORE_CONFIG.aiConsent.enforce, or the AI_CONSENT_ENFORCE secret). */
-export function consentEnforced(deps: Pick<AiConsentPort, "secret">): boolean {
-  const c = APP_STORE_CONFIG.aiConsent;
-  const flag = deps.secret(c.enforceSecret)?.trim().toLowerCase();
-  if (flag === "off" || flag === "false" || flag === "0") return false;
-  if (flag === "on" || flag === "true" || flag === "1") return true;
-  return c.enforce;
-}
-
 /** Whether the request says it carries the learner's own words (the app's header). */
 export function carriesLearnerContent(req: Request): boolean {
   const v = req.headers.get(APP_STORE_CONFIG.aiConsent.learnerContentHeader)?.trim();
   return v === "1" || v === "true";
 }
 
-/**
- * The proxies' consent check. `learnerContent` is true for a guarded call or a speech upload; the header
- * also counts. Returns the 403 to send, or null to go on. Fails closed (503) when the lookup fails, like
- * the rate limiter: a key call without the check is worse than a refusal.
- */
-export async function aiConsentGate(deps: AiConsentPort, userId: string, req: Request, learnerContent: boolean): Promise<Response | null> {
-  if (!deps.aiConsent) return null;                         // not wired: the check is not part of this deployment
-  if (!learnerContent && !carriesLearnerContent(req)) return null;
-  if (!consentEnforced(deps)) return null;
+/** Called with the verified JWT subject. Neither headers nor environment flags can grant permission. */
+export async function aiConsentGate(deps: AiConsentPort, userId: string, req: Request): Promise<Response | null> {
+  const account = req.headers.get("x-okiri-account");
+  if (account !== null && account.toLowerCase() !== userId.toLowerCase()) return respond({ error: "wrong account" }, 403);
+  if (req.signal.aborted) return respond({ error: "request cancelled" }, 408);
+  if (!deps.aiConsent) return respond({ error: "consent check unavailable" }, 503);
   let ok: boolean;
   try {
     ok = await deps.aiConsent(userId, APP_STORE_CONFIG.aiConsent.minVersion);
-  } catch (e) {
-    console.error(`consent check failed: ${e instanceof Error ? e.message : String(e)}`);
+  } catch {
+    console.error("consent check failed");
     return respond({ error: "consent check unavailable" }, 503);
   }
-  if (ok) return null;
+  if (ok === true) return null;
   return respond({ error: "consent_required", kind: "third_party_ai", version: APP_STORE_CONFIG.aiConsent.currentVersion }, 403);
 }
 
@@ -122,6 +101,7 @@ export function parseConsentRequest(body: unknown): { ok: true; value: ConsentRe
   if (typeof version !== "number" || !Number.isInteger(version) || version < 1 || version > APP_STORE_CONFIG.aiConsent.currentVersion) {
     return { ok: false, error: "bad version" };
   }
+  if (kind === "third_party_ai" && version < APP_STORE_CONFIG.aiConsent.minVersion) return { ok: false, error: "obsolete consent" };
   if (kind === "audio_training" && b.adult !== true) return { ok: false, error: "adults only" };
   return { ok: true, value: { action, kind, version } };
 }
@@ -155,10 +135,14 @@ export async function handleConsent(req: Request, deps: ConsentDeps): Promise<Re
 
   const userId = await deps.userId(req);
   if (!userId) return respond({ error: "sign in required" }, 401);
+  if (parsed.value.action === "grant" && parsed.value.kind === "audio_training" && !c.trainingOffered) {
+    return respond({ error: "training unavailable" }, 403);
+  }
   const now = deps.now();
   const windowStart = new Date(Math.floor(now.getTime() / 3_600_000) * 3_600_000).toISOString();
   try {
-    if (!(await deps.consume(userId, "consent", windowStart, 3600, c.perUserHourly))) {
+    // A status/read burst must never lock a learner into a grant. Withdrawal is an idempotent, account-scoped update.
+    if (parsed.value.action !== "withdraw" && !(await deps.consume(userId, "consent", windowStart, 3600, c.perUserHourly))) {
       return respond({ error: "rate limited" }, 429, { "retry-after": "3600" });
     }
   } catch (e) {

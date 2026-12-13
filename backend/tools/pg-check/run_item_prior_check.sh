@@ -48,3 +48,9 @@ done
 for i in 1 2; do echo "apply 0072_item_prior.sql ($i)"; psql_run -f /migrations/0072_item_prior.sql; done
 psql_run -f /check/item_prior_check.sql
 echo "pg-check: 0072 item priors OK"
+for i in 1 2; do psql_run -f /migrations/0073_public_video_eligibility.sql; done
+psql_run -f /check/public_video_check.sql
+echo "pg-check: 0073 public video eligibility OK"
+for i in 1 2; do psql_run -f /migrations/0074_caption_retention.OWNER_APPROVAL_REQUIRED.sql; done
+psql_run -f /check/caption_retention_check.sql
+echo "pg-check: 0074 held caption retention OK"

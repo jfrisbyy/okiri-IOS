@@ -27,7 +27,7 @@ NAME=""
 cleanup() { [ -n "$NAME" ] && docker rm -f "$NAME" >/dev/null 2>&1; rm -rf "$EXTRA"; true; }
 trap cleanup EXIT
 
-if [[ " $MODES " == *" with "* ]]; then
+if [[ " $MODES " == *" with "* && ! -f "$MIG/0037_reliability.sql" ]]; then
   if [ -n "${R0037:-}" ]; then
     cp "$R0037" "$EXTRA/0037_reliability.sql"
   elif ! git -C "$REPO" show origin/claude/p24-backend:backend/migrations/0037_reliability.sql > "$EXTRA/0037_reliability.sql" 2>/dev/null; then

@@ -22,14 +22,15 @@
 
 // deno-lint-ignore-file no-explicit-any
 
-const [goldenPath, tagsPath] = Deno.args;
-if (!goldenPath || !tagsPath) {
-  console.error("usage: score_golden.ts <golden.json> <tags.json>");
+const [goldenPath, tagsPath, option] = Deno.args;
+if (!goldenPath || !tagsPath || (option && option !== "--release") || Deno.args.length > 3) {
+  console.error("usage: score_golden.ts <golden.json> <tags.json> [--release]");
   Deno.exit(2);
 }
 const tree = JSON.parse(Deno.readTextFileSync(new URL("../../supabase/functions/_shared/topic_tree_v1.json", import.meta.url)));
 const golden = JSON.parse(Deno.readTextFileSync(goldenPath));
-const tags = (JSON.parse(Deno.readTextFileSync(tagsPath)).tags ?? {}) as Record<string, Array<{ id: number; w: number; source?: string }>>;
+const snapshot = JSON.parse(Deno.readTextFileSync(tagsPath));
+const tags = (snapshot.tags ?? {}) as Record<string, Array<{ id: number; w: number; source?: string }>>;
 
 const parent = new Map<number, number | null>(tree.nodes.map((n: any) => [n.id, n.parent ?? null]));
 const taste = new Set<number>(tree.nodes.filter((n: any) => n.taste !== false).map((n: any) => n.id));
@@ -81,10 +82,40 @@ function print(label: string, s: Score) {
     (s.untagged ? ` | untagged ${s.untagged}` : ""));
 }
 
+// The historical comparison remains useful even for partial exports. The release decision requires
+// the original adjudication and a complete version-2 export from golden/export_golden_tags.sql.
+function checkSnapshot() {
+  const stop = (why: string): never => {
+    console.error(`INCONCLUSIVE — ${why}`);
+    Deno.exit(2);
+  };
+  const reference = JSON.parse(Deno.readTextFileSync(new URL("./golden/topic_golden_fr_2026-12-10.json", import.meta.url)));
+  if (JSON.stringify(golden.items) !== JSON.stringify(reference.items)) stop("use the original 100 French examples");
+  if (snapshot.videos !== 100 || snapshot.tagged_by?.["2"] !== 100 || Object.keys(snapshot.tagged_by).length !== 1) {
+    stop("all 100 videos must be present and tagged by version 2");
+  }
+  if (Object.keys(tags).length !== 100) stop("expected tags for exactly 100 videos");
+  for (const { id } of golden.items) {
+    const rows = tags[id];
+    if (!Array.isArray(rows) || !rows.some((t) => taste.has(t?.id)) ||
+        rows.some((t) => !parent.has(t?.id) || !Number.isFinite(t.w) || t.w <= 0) ||
+        new Set(rows.map((t) => t.id)).size !== rows.length) {
+      stop(`missing or invalid tags for ${id}`);
+    }
+  }
+}
+
 if (import.meta.main) {
+  if (option === "--release") checkSnapshot();
   const strict = score(false), lenient = score(true);
   print("as judged", strict);
   print("with `education` accepted for language lessons", lenient);
+  if (option === "--release") {
+    console.log(`wrong ids: ${strict.wrongIds.join(" ")}`);
+    const pass = strict.wrong < 25;
+    console.log(`${pass ? "PASS" : "HOLD"} — ${strict.wrong}/100 wrong, strict target below 25`);
+    Deno.exit(pass ? 0 : 1);
+  }
   console.log(`decision (a quarter or more wrong): ${strict.wrong / strict.items >= 0.25 ? "BUILD the tagger" : "stop here"}` +
     ` | under the lenient reading: ${lenient.wrong / lenient.items >= 0.25 ? "BUILD" : "stop"}`);
   console.log(`wrong ids: ${strict.wrongIds.join(" ")}`);

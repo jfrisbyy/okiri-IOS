@@ -26,7 +26,10 @@ Deno.serve((req) => preflight(req) ?? runScheduled(req, "reverse", async () => {
       targets: Object.values(config().languages) as LanguageConfig[],
       ...jobCosts(),
     });
-    await finishRun(db, runId, stats.budgetStop === true || stats.ingestError === true ? "partial" : "ok", stats);
+    const partial = stats.budgetStop || stats.ingestError || stats.configError || stats.missingLlm ||
+      stats.missingTranscriptProvider || stats.transcriptCapReached || stats.subtitleCapReached ||
+      stats.llmErrors || stats.subtitleWriteErrors;
+    await finishRun(db, runId, partial ? "partial" : "ok", stats);
     return stats;
   } catch (e) {
     await finishRun(db, runId, "error", { error: e instanceof Error ? e.message : String(e) });

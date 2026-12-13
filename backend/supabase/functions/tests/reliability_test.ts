@@ -159,6 +159,7 @@ function proxyHarness(statusFor: (key: string) => number, body: () => BodyInit =
   const keys: string[] = [];
   const stub = budgetStub();
   const deps: ProxyDeps = {
+    aiConsent: () => Promise.resolve(true),
     userId: () => Promise.resolve("user-1"),
     consume: () => Promise.resolve(true),
     secret: (n) => SECRETS[n],
@@ -217,4 +218,25 @@ Deno.test("llm-proxy: the standby OpenRouter key answers a 402; a client 400 is 
   assertEquals(bad.keys, ["or-PRIMARY"]);
   breaker.reset();
   setReliabilitySink(null);
+});
+
+Deno.test("a withdrawal after a primary failure blocks a second disclosure to the standby key", async () => {
+  capture();
+  const h = proxyHarness(() => 402);
+  h.deps.aiConsent = () => Promise.resolve(h.keys.length === 0);
+  const res = await handleTts(post({ text: "synthetic", voice_id: CONFIG.proxy.tts.allowedVoices[0] }), h.deps);
+  assertEquals(res.status, 403);
+  assertEquals(h.keys, ["xi-PRIMARY"]);
+  breaker.reset();
+});
+
+Deno.test("withdrawal stops an LLM retry without refunding a possibly billed first attempt", async () => {
+  capture();
+  const h = proxyHarness(() => { throw new Error("lost response"); });
+  h.deps.aiConsent = () => Promise.resolve(h.keys.length === 0);
+  const res = await handleLlm(post({ model: "openai/gpt-4o-mini", messages: [{ role: "user", content: "synthetic" }] }), h.deps);
+  assertEquals(res.status, 403);
+  assertEquals(h.keys, ["or-PRIMARY"]);
+  assert(h.stub.llm.microUsd > 0);
+  breaker.reset();
 });

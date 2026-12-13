@@ -12,6 +12,12 @@
 import Foundation
 
 extension FeedModel {
+    /// Apply the same per-language rollouts as the card's caption overlay.
+    var allowsReverseVideos: Bool {
+        let context = RemoteConfigState.context(language: language.code)
+        return RemoteKillSwitches.allowsReverse(config: remoteConfig().resolved(for: context))
+    }
+
     /// The learner's reverse memory for this language (device only; small, read when needed).
     var reverseMemory: ReverseMemory {
         guard let defaults = profilingStore.feedCache.defaults else { return ReverseMemory() }
@@ -20,12 +26,14 @@ extension FeedModel {
 
     /// The share a request built from `inputs` asks for (its level, its first-open stage, this learner).
     func reverseShare(for inputs: PoolFeedInputs) -> Double {
-        ReverseMix.targetShare(level: inputs.level, firstOpenStage: inputs.starter ? inputs.starterStage : nil,
-                               memory: reverseMemory, nativeCode: inputs.nativeLanguageCode, targetCode: inputs.language.code)
+        guard allowsReverseVideos else { return 0 }
+        return ReverseMix.targetShare(level: inputs.level, firstOpenStage: inputs.starter ? inputs.starterStage : nil,
+                                      memory: reverseMemory, nativeCode: inputs.nativeLanguageCode, targetCode: inputs.language.code)
     }
 
     /// The share the next compose applies on the device.
     var composeReverseShare: Double {
+        guard allowsReverseVideos else { return 0 }
         let store = profilingStore
         let stage = FirstOpen.stage(seenContent: store.feedTaste.recentlySeen.count)
         return ReverseMix.targetShare(level: store.learnerLevel, firstOpenStage: stage, memory: reverseMemory,

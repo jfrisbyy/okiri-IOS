@@ -89,6 +89,54 @@ final class NativeHomeUITests: XCTestCase {
         pagerTrail(in: app, attachAs: "Trail after the slow drag and swipes")
     }
 
+    /// Exercise the same five transitions in both directions. This stays inside the fixture
+    /// and stresses player reuse without depending on fifty separate catalogue items.
+    @MainActor
+    func testGuestFiftyFlicksAndForegroundRecovery() {
+        continueAfterFailure = false
+        let app = launchGuest(extra: ["-okiri-feed-top"])
+        showForYou(in: app)
+        XCTAssertTrue(firstPost(in: app).waitForExistence(timeout: 30))
+        let elements = app.descendants(matching: .any)
+        let attached = elements.matching(identifier: "feed-video-player")
+        let detached = elements.matching(identifier: "feed-video-player-detached")
+        var videos = 0
+        for step in 1...50 {
+            let before = onScreenPost(in: app)
+            XCTAssertFalse(before.isEmpty, "Missing post before flick \(step)")
+            let onward = (step - 1) % 10 < 5
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: onward ? 0.64 : 0.44))
+            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.54))
+            from.press(forDuration: 0.02, thenDragTo: to, withVelocity: XCUIGestureVelocity(1_200), thenHoldForDuration: 0)
+            let deadline = Date().addingTimeInterval(6)
+            var landed = onScreenPost(in: app)
+            while landed == before || landed.isEmpty || pagerState(in: app) != "settled", Date() < deadline {
+                RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+                landed = onScreenPost(in: app)
+            }
+            XCTAssertFalse(landed.isEmpty, "No post after flick \(step)")
+            XCTAssertNotEqual(before, landed, "Flick \(step) did not land. \(pagerTrail(in: app))")
+            if step == 25 {
+                XCUIDevice.shared.press(.home)
+                XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8) || app.state == .runningBackgroundSuspended)
+                app.activate()
+                XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+                RunLoop.current.run(until: Date().addingTimeInterval(1))
+            }
+            XCTAssertEqual(pagerState(in: app), "settled", "Still moving at flick \(step)")
+            XCTAssertEqual(onScreenPost(in: app), landed, "Post changed after flick \(step)")
+            XCTAssertEqual(detached.count, 0, "Player detached after flick \(step)")
+            XCTAssertLessThanOrEqual(attached.count, 1)
+            if landed.contains("Fixture Studio") {
+                videos += 1
+                XCTAssertEqual(attached.count, 1, "No player at flick \(step)")
+                XCTAssertTrue(attached.firstMatch.frame.intersects(app.windows.firstMatch.frame))
+            }
+        }
+        XCTAssertGreaterThan(videos, 0)
+        pagerTrail(in: app, attachAs: "Fifty flicks and foreground recovery")
+    }
+
     /// The owner's report from a phone, as a guest (11 December 2026): "i hear audio but the visual is frozen"
     /// and "sometimes when i scroll down it just auto scrolls back up for no reason". A quick flick lifts after
     /// a tenth of the screen and must still carry the feed one post on. After each one: another post is on

@@ -72,6 +72,7 @@ struct ProfileView: View {
     @State private var showResetConfirm = false
     @State private var showFeedSettings = false
     /// AS-2/AS-3: Privacy and legal; AS-1b: delete account (or a guest's data).
+    @State private var showFeedback = false
     @State private var showPrivacyLegal = false
     @State private var showDeleteAccount = false
     /// RL-1: Settings → Notifications.
@@ -139,6 +140,7 @@ struct ProfileView: View {
             .fullScreenCover(isPresented: $showLibrary) {
                 DeckView(onClose: { showLibrary = false }).environment(store)
             }
+            .sheet(isPresented: $showFeedback) { SupportDraftView() }
             .sheet(isPresented: $showPrivacyLegal) { PrivacyLegalView() }
             .sheet(isPresented: $showNotifications) { NotificationSettingsView() }
             .sheet(isPresented: $showDeleteAccount) {
@@ -266,7 +268,7 @@ struct ProfileView: View {
     /// as the secondary line (D12). A retake ("Retake the level check") blends new
     /// evidence in and never lowers what was earned (D8).
     private func levelCard(_ ring: LevelRingBadge) -> some View {
-        let placed = store.hasCompletedAssessment
+        let placed = store.hasCompletedAssessment && !ring.isFindingLevel
         let placedAt = store.assessedLevel.rawValue
         return Button {
             Haptics.select(); showAssessment = true
@@ -278,11 +280,13 @@ struct ProfileView: View {
                 .frame(width: Layout.levelRing * tile, height: Layout.levelRing * tile)
                 .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Your level: \(ring.badge)")
+                    Text(ring.isFindingLevel ? ring.line : "Your level: \(ring.badge)")
                         .scaledFont(18, weight: .bold).foregroundStyle(Theme.text)
-                    Text(ring.line)
-                        .scaledFont(14, weight: .medium).foregroundStyle(Theme.primaryText)
-                        .fixedSize(horizontal: false, vertical: true)
+                    if !ring.isFindingLevel {
+                        Text(ring.line)
+                            .scaledFont(14, weight: .medium).foregroundStyle(Theme.primaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     Text(placed
                          ? "Placed at \(placedAt) · \(ring.goalLine). Retake the level check any time — it can only raise your level"
                          : "\(ring.goalLine). Take the placement check to set your starting point")
@@ -476,6 +480,12 @@ struct ProfileView: View {
                     showAssessment = true
                 }
                 rowDivider
+                settingsRow(icon: "bubble.left.and.exclamationmark.bubble.right", tint: Theme.indigo,
+                            title: "Help and feedback", subtitle: "Find support or prepare a report",
+                            hint: "Opens support and a private draft") {
+                    showFeedback = true
+                }
+                rowDivider
                 settingsRow(icon: "hand.raised.fill", tint: Theme.secondary,
                             title: "Privacy and legal", subtitle: "AI services, privacy policy, terms, support",
                             hint: "Opens your privacy choices and the legal links") {
@@ -548,13 +558,17 @@ struct ProfileView: View {
         } message: {
             Text("Your progress will be backed up to your account first, and will be here when you sign back in.")
         }
-        .confirmationDialog("Couldn't back up your progress. Sign out anyway?", isPresented: $showForceSignOutConfirm, titleVisibility: .visible) {
+        .confirmationDialog("Some changes haven’t synced. Sign out anyway?", isPresented: $showForceSignOutConfirm, titleVisibility: .visible) {
             Button("Sign out anyway", role: .destructive) {
                 Task { await signOut(force: true) }
             }
             Button("Keep me signed in", role: .cancel) {}
         } message: {
-            Text("Anything not yet backed up will be lost from this device. You can stay signed in and try again once you're back online.")
+            if PrivacyStore.shared.consents.hasPendingWithdrawal(for: store.lastSignedInUserId) {
+                Text("Your account hasn’t confirmed AI is off. Signing out will discard the pending withdrawal and any unsynced progress. Stay signed in to retry, or withdraw again in Privacy and legal after signing back in.")
+            } else {
+                Text("Anything not yet backed up will be lost from this device. You can stay signed in and try again once you're back online.")
+            }
         }
     }
 
@@ -1150,6 +1164,51 @@ private struct LibraryReviewSetView: View {
                 Text(card.englishTranslation)
                     .foregroundStyle(.secondary)
             }
+        }
+    }
+}
+
+private struct SupportDraftView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var draft = SupportDraft()
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if let support = LegalLinks.link(.support) {
+                    Section {
+                        Link("Open support and find our email address", destination: support.url)
+                    } footer: {
+                        Text("Share your report with our support address using Mail, or copy it into TestFlight feedback.")
+                    }
+                }
+                Section {
+                    Picker("Topic", selection: $draft.category) {
+                        ForEach(SupportDraft.Category.allCases, id: \.self) { category in
+                            Text(category.rawValue).tag(category)
+                        }
+                    }
+                    TextField("What happened? What did you expect?", text: $draft.text, axis: .vertical)
+                        .lineLimit(4...8)
+                } footer: {
+                    Text("\(draft.text.count) of \(SupportDraft.limit) characters. Leave out personal details. Closing this sheet discards the draft.")
+                }
+                if let report = draft.report {
+                    Section {
+                        Text(report).textSelection(.enabled)
+                        ShareLink(item: report, subject: Text("Okiri feedback")) {
+                            Label("Share report", systemImage: "square.and.arrow.up")
+                        }
+                    } header: {
+                        Text("Review before sharing")
+                    } footer: {
+                        Text("You choose the app and recipient. Okiri doesn’t upload this report.")
+                    }
+                }
+            }
+            .navigationTitle("Help and feedback")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
         }
     }
 }

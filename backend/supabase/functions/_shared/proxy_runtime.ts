@@ -4,7 +4,6 @@ import { CONFIG } from "./config.ts";
 import { adminClient, callerUserId } from "./runtime.ts";
 import type { ProxyDeps } from "./proxy.ts";
 import { installReliabilitySink } from "./reliability_runtime.ts";
-import { storeModeCaptionsGuard } from "./remote_config_store.ts";
 
 export function proxyDeps(): ProxyDeps {
   const db = adminClient();
@@ -70,7 +69,11 @@ export function proxyDeps(): ProxyDeps {
       });
       if (error) throw new Error(error.message);
     },
-    // FE-19 store mode (migration 0032): `store_mode_allows_captions`.
-    allowsCaptions: storeModeCaptionsGuard(db).allowsCaptions,
+    // Check current visibility and the player policy before reading even a warm cache.
+    async allowsCaptions(videoId) {
+      const { data, error } = await db.rpc("can_serve_video_transcript", { p_video_id: videoId });
+      if (error) throw new Error("video eligibility unavailable");
+      return data === true;
+    },
   };
 }

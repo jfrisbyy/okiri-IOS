@@ -46,10 +46,17 @@ export function servedVariants(variant: string, variants: readonly string[] = RE
   return variant === simplest ? [variant] : [variant, simplest];
 }
 
+/** A ready row must contain usable timed lines, even when read from an older cache. */
+function usableTrack(row: AiSubtitleRow): boolean {
+  return row.status === "ready" && Array.isArray(row.segments) && row.segments.length > 0 &&
+    row.segments.every((s) => s && typeof s.text === "string" && /\p{L}/u.test(s.text) &&
+      Number.isFinite(s.start) && s.start >= 0 && Number.isFinite(s.dur) && s.dur > 0);
+}
+
 /** The ready row to serve, or null. */
 export function pickSubtitles(rows: readonly AiSubtitleRow[], variant: string, variants: readonly string[] = REVERSE_CONFIG.subtitles.variants): AiSubtitleRow | null {
   for (const v of servedVariants(variant, variants)) {
-    const row = rows.find((r) => r.variant === v && r.status === "ready" && Array.isArray(r.segments) && r.segments.length > 0);
+    const row = rows.find((r) => r.variant === v && usableTrack(r));
     if (row) return row;
   }
   return null;
@@ -82,8 +89,11 @@ export async function reverseCaptions(
   }
   try {
     const video = await deps.pool(videoId);
-    if (!video || video.pool_role !== "reverse" || video.language === lang) return { status: 404, body: { status: "not_in_pool" } };
-    const row = pickSubtitles(await deps.subtitles(videoId, lang), variant);
+    if (!video || video.id !== videoId || video.pool_role !== "reverse" || video.language === lang) {
+      return { status: 404, body: { status: "not_in_pool" } };
+    }
+    const rows = await deps.subtitles(videoId, lang);
+    const row = pickSubtitles(rows.filter((r) => r.video_id === videoId && r.lang === lang), variant);
     return { status: 200, body: aiSubtitlesBody(videoId, lang, variant, row) };
   } catch (e) {
     console.error(`captions (reverse): read failed: ${e instanceof Error ? e.message : String(e)}`);

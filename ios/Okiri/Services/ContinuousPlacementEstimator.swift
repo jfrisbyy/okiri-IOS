@@ -27,6 +27,10 @@ nonisolated struct ContinuousPlacementSignal: Equatable, Sendable {
 nonisolated struct ContinuousPlacementEstimate: Sendable {
     private static let secondsPerDay = 86_400.0
 
+    static func calibrationDeadline(from start: Date) -> Date {
+        start.addingTimeInterval(Tuning.continuousPlacementCalibrationDays * secondsPerDay)
+    }
+
     private let working: Gaussian
     // Correlation informs the working profile, but only grammar and vocabulary
     // responses are eligible to move the displayed starting floor.
@@ -84,7 +88,7 @@ nonisolated struct ContinuousPlacementEstimate: Sendable {
     func startingBand(now: Date, beganAt: Date) -> CEFRLevel? {
         let elapsed = now.timeIntervalSince(beganAt)
         guard elapsed.isFinite, elapsed >= 0 else { return nil }
-        let atDeadline = elapsed >= Tuning.continuousPlacementCalibrationDays * Self.secondsPerDay
+        let atDeadline = now >= Self.calibrationDeadline(from: beganAt)
         var floor = floor
         floor.advance(to: now)
         let grammar = floor.belief(for: .grammar)

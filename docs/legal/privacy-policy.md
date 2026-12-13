@@ -24,10 +24,11 @@ We decide how and why your personal data is used. Under European and UK law, tha
 - **Okiri is for adults 18 and over.**
 - **You can use Okiri without an account.** Then we know a random install ID, not who you are.
 - **AI features ask first.** Before Kiri (our AI tutor), scenes, the translator or speaking practice send your words
-  or voice to our AI providers, the app asks for your permission.
-- **Web search uses an AI search service.** When you search the web in Okiri, your search words go to Perplexity,
+  or voice to a provider, you sign in and choose whether to allow online AI for practice. Section 3.5 names the providers.
+- **Web search uses an AI search service.** If you enable web results, your search words go to Perplexity,
   through OpenRouter, without your name, email or account ID (section 3.7).
-- **We don't keep your voice recordings.** They are sent for speech recognition and are not stored by us.
+- **Saving a speaking journal recording is optional.** Each recording starts with saving off. Your journal text
+  and any audio you choose to keep are stored on your device.
 - **Okiri is currently free.** There are no purchases in the app today.
 - **Videos come from YouTube.** Okiri uses YouTube API Services, and videos play in YouTube's own player.
 - **You can delete your account in the app** (Profile → Account → Delete account), or by email.
@@ -92,19 +93,26 @@ what you type, the words you know, or your voice. Okiri Kids keeps no such recor
 
 ### 3.5 Kiri, scenes, translations and your answers {#ai-features}
 
-**What:** the messages you type or say to Kiri, your answers in lessons and scenes, words you ask to translate,
-and the context needed to reply (for example your level, the language you are learning, your native language and
-the skills you are working on).
+**You choose whether to use online AI for practice.** When you sign in, the app asks for permission before
+sending your words or voice for online practice. Your choice covers the following services.
 
-**Why:** to reply to you, check your answers, explain mistakes and write texts at your level.
+- **OpenRouter sends text to OpenAI** for Kiri and scene replies, safety checks, corrections, explanations and
+  translation. This can include earlier messages, selected words and sentences, typed answers, language, level,
+  skills, saved words and facts you chose to share with Kiri.
+- **OpenRouter sends text to Google Gemini** for speaking hints and recaps. This can include a transcript or
+  written journal text, nearby words, languages, level and the skills you're practising.
+- **ElevenLabs** receives recordings to transcribe and text to read aloud (section 3.6).
 
-**Where it goes:** to our AI providers (section 6). We send your words, but **not your name, email or account ID**.
-Our servers pass the request on and send back the answer. We don't store your conversations on our servers.
+We don't add your name, email address, account ID or install ID to these requests. What you say or write may
+identify you. Avoid including private details. The practice services return replies to the app. We store your
+permission and usage counts separately. Saved learning progress and reports have their own rules (sections 3.3 and 8).
 
-The app asks for your permission before the first time it sends your own words or voice to these providers. You
-can turn this off at any time in **Profile → Settings → Privacy and legal**. Without it, the AI features stay off,
-and videos, captions and lessons still work. Web search works differently: it does not use this permission, and
-your search words go to an AI search service each time you search the web (section 3.7).
+Choose **Not now** to keep browsing and practising saved material without these services. You can turn permission
+off in **Profile → Privacy and legal**. This stops new requests on that device. If you're offline, the server needs
+to receive the withdrawal before it applies across devices. Reconnect while signed in and check that it went
+through before signing out. If you signed out first or used a different phone, sign back in and select
+**Withdraw AI permission across devices** in Privacy and legal. We can't recall data already sent. Web results require
+a separate choice in Search (section 3.7). Neither choice lets Okiri keep recordings to train speech models.
 
 **Reporting a reply.** If you report a reply from Kiri or a scene, we store the reason, a one-way code (a "hash")
 of the reply, the app version and the language. We store the reply's text only if you tick "Include the
@@ -112,26 +120,22 @@ message".
 
 ### 3.6 Your voice {#voice}
 
-**What:** when you tap the microphone, the app records what you say. The recording is saved on your phone only
-while it is being sent, then deleted from your phone.
+When you tap the microphone, the app records what you say and uses temporary audio files for recognition.
+In the speaking journal, your transcript and recap can be saved on your phone. Before each recording you
+can turn on **Save this recording on this device** to keep the audio with the journal entry. This choice
+starts off for every recording. You can delete an entry and its recording in the app.
 
-**Why:** to understand you, give feedback on your pronunciation, and let you talk to Kiri.
+For French practice, **ElevenLabs** receives a short recording and, when available, a language code to
+turn speech into words. It can also receive text and a voice setting to make spoken examples. The app may
+use the transcript for a reply, hint or recap as described in section 3.5. Your microphone permission, online
+AI permission and decision to save a recording are separate choices.
 
-**Where it goes:**
+Okiri's own speech service can transcribe audio in chunks for certain other languages. It keeps session
+codes, timings and a fingerprint of each chunk so an interrupted upload can resume. It clears the transcript
+when it delivers the result. Undelivered transcripts become due for deletion after 24 hours. The cleanup
+job normally runs every ten minutes.
 
-- For most languages, to **ElevenLabs** for speech recognition.
-- For a few languages that big providers don't serve well (for example Lingala, Haitian Creole and Igbo), to
-  **Okiri's own speech-recognition service**, which runs on cloud servers we rent.
-
-**What we keep:** we do **not** keep your recordings. For our own speech service we keep short technical records
-of a speaking session (codes, timings and a fingerprint of each audio chunk), with no audio, so the app can resume
-an interrupted upload. The written transcript of what you said is kept on our speech service only until it is
-delivered to your phone, and is deleted within 24 hours at the latest.
-
-**Recordings for improving speech recognition.** The app does not offer this option today. If we offer it, it will
-be a separate choice that is off by default and only for adults. Our server will keep a recording only if your
-choice is on file with us; a request from the app alone is not enough. You will be able to withdraw it and delete
-the recordings at any time. We will update this policy first.
+**Speech training is off.** Saving journal audio on your device does not send it to us for training.
 
 ### 3.7 Search {#search}
 
@@ -141,13 +145,13 @@ results, our server asks YouTube for them (see section 5).
 **Web search:** when you search the web in Okiri, your search words, the language you are learning and your level
 go to our server. Our server sends them to **Perplexity**, an AI search service, through **OpenRouter**, to find web
 pages and write a short answer. We send your search words, but **not your name, email, account ID or install ID**.
-Perplexity and OpenRouter handle the request under their own terms (section 6). Web search does not use the AI
-permission in section 3.5. If you don't want your search words sent to them, don't use web search. If you open a
-web result, your phone loads that page directly from its website.
+Perplexity and OpenRouter handle the request under their own terms (section 6). Web results start off.
+Choosing **Allow until Search closes** includes the current search and the searches you submit while this
+permission is active. You can turn off web results at any time. This stops future requests. It cannot recall
+a request that was already sent. If you open a result, your phone loads that page directly from the website.
 
-**How it's kept:** we keep a short-lived, shared list of recent searches and their results, **without any link to
-you**. We count how many searches each install, signed-in learner and IP address makes (to apply limits), but not
-what they searched for.
+We cache web queries and results for 72 hours to reuse answers. Avoid entering personal details in a query.
+We keep separate request counts for installs, signed-in learners and IP addresses to apply service limits.
 
 ### 3.8 Your feed and news {#feed}
 
@@ -174,8 +178,9 @@ tapped, on your phone, so it doesn't nag you.
 
 ### 3.11 Support messages {#support}
 
-If you email us, we keep your message, your email address and anything you include, to answer you and fix
-problems.
+The **Help and feedback** sheet lets you prepare a report on your device. It includes the topic, the app
+version and the text you enter. You choose whether to share it and with whom. If you email us, we keep
+your message, your email address and anything you include to answer you and fix problems.
 
 ### 3.12 Our website and emails {#website}
 
@@ -232,10 +237,10 @@ them.
   public, embeddable, age-restricted or made for kids. Our server reads this with Okiri's own API key.
 - **We don't access your YouTube or Google account.** Okiri does not ask you to sign in to YouTube and does not use
   YouTube's sign-in (OAuth). So we never see your YouTube history, subscriptions, playlists or likes.
-- **How long we store it:** we refresh stored video and channel information about every 27 days, and delete a
-  video's information if we can't refresh it within 30 days. We delete it sooner if the video becomes private,
-  deleted, not embeddable, age-restricted or made for kids. Channels we have decided not to use can currently keep
-  their public title, description and counts for longer; we are bringing them into the same 30-day cycle.
+- **How long we store it.** We aim to refresh video information every 27 days. The updated catalogue stops
+  offering videos when their information reaches 30 days without refresh or we learn the video is unavailable
+  or restricted. Removing an item from view and deleting stored copies are separate steps. Older records,
+  including information about channels we no longer use, may stay in storage longer.
 - **Data linked to you:** if you follow a YouTube channel in Okiri, we store the channel's ID and name with your
   account until you unfollow it or delete your account. Your "already seen" list (section 3.8) includes YouTube
   video IDs.
@@ -245,11 +250,12 @@ them.
   our servers for us (section 6).
 
 **Captions.** To show subtitles and pick a good part of a video, our server may get the text of a video's existing
-captions from a transcript service (Supadata), using only the video's ID. No data about you is sent. Cached caption
-text is deleted after 30 days. If no other source has captions, the app may ask a backup caption service run by
-**Rork** (the platform the app is built with) directly, sending only the video's ID and the language code. Rork sees
-your device's IP address, as any web service does, but no name, email, account ID or install ID. Figures worked out from it (such as a difficulty estimate and where a clip starts) are
-kept with the video's information and follow its refresh cycle.
+captions from a transcript service (Supadata). It receives a video ID and language, without your account
+information. Our updated services stop serving cached caption tracks once they reach 30 days. Our goal is to
+remove old copies in the next daily cleanup. Some older or translated copies may remain longer. If an eligible
+video needs a backup caption service, the app may contact **Rork** directly. It sends the video ID and language.
+Rork sees your device's IP address, without your name, email, account ID or install ID. We may keep a difficulty
+estimate and clip start time with the video's information after removing the captions.
 
 **When you watch a video:**
 
@@ -274,12 +280,13 @@ requires it.
 | Provider | What they get | Why |
 |---|---|---|
 | **Supabase** (database, sign-in, server functions) | Everything we store, as described above | Runs Okiri's servers |
-| **OpenRouter**, and the AI model companies it routes our requests to (for example OpenAI) | The words you send Kiri, scenes and the translator, your answers, and learning context (level, languages, skills). Not your name, email or account ID | Kiri, scenes, corrections, translations and level-adapted texts |
-| **ElevenLabs** | Your voice recordings (for speech recognition), and text we turn into speech | Speech recognition and voices |
-| **Our cloud server provider** for Okiri's own speech service | Your voice recordings, for a few languages | Speech recognition for languages big providers don't serve |
+| **OpenRouter** and **OpenAI** | Messages, replies, selected text, answers and learning context from section 3.5 | Tutoring, scenes, safety checks, corrections and translation |
+| **OpenRouter** and **Google** (Gemini on Vertex AI) | Transcript or written practice text, languages, level and learning context | Speaking hints and journal recaps |
+| **ElevenLabs** | Voice recordings and a language code, or text and voice settings | Speech recognition and spoken examples |
+| **Our cloud server provider** for Okiri's speech service | Audio chunks for certain languages outside the French course | Transcription |
 | **OpenRouter** and **Perplexity** | Your web search words, the language you are learning and your level. Not your name, email, account ID or install ID | Web search results and short AI answers |
 | **Google / YouTube** | When you watch: your IP address, device and playback details, directly from YouTube's player. From our server: search words, without any identifier | Showing and finding videos |
-| **Supadata** | Video IDs only. No data about you | Getting caption text for videos |
+| **Supadata** | Video IDs and language, without your account information | Getting caption text for videos |
 | **Rork** | Video IDs and a language code, plus your IP address, when the app uses the backup caption service | Backup caption text for videos |
 | **Apple** | Sign in with Apple | Sign-in |
 | **Google** | Google sign-in, if you choose it | Sign-in |
@@ -291,8 +298,11 @@ We also use services that help us make learning content (for example stock photo
 research). We send them topics and search terms that we choose, never data about you. (Web search that you type
 yourself is different; see section 3.7.)
 
-**AI providers and your data.** Each AI provider handles the data under its own terms and may keep it for a short
-time, for example for security and abuse monitoring. We don't allow them to use your data for advertising.
+**AI providers and your data.** For the practice requests in section 3.5, we tell OpenRouter to use
+only the named model provider and to require an endpoint that doesn't retain prompts or use them to train
+models. If none is available, the request fails. These settings don't control ElevenLabs. Providers may keep
+technical records, for example for security and abuse monitoring, under their own terms. We don't allow them
+to use your data for advertising.
 
 **We also disclose data:**
 
@@ -305,8 +315,8 @@ time, for example for security and abuse monitoring. We don't allow them to use 
 ## 7. What is stored on your device {#device-storage}
 
 The app stores on your phone: your progress, settings and saved items, the install ID, a cache
-of feed items and downloaded voice audio, your privacy choices, and a short queue of usage events waiting to be
-sent. Deleting the app removes them. Signing out or deleting your account clears most of them in the app.
+of feed items, word meanings and downloaded voice audio, your privacy choices, journal entries, any recordings
+you chose to keep and a short queue of usage events waiting to be sent. Deleting the app removes them. Signing out or deleting your account clears most of them in the app.
 
 The app itself uses no advertising or tracking cookies. YouTube's player may store its own cookies inside the app
 (section 5).
@@ -320,14 +330,15 @@ The app itself uses no advertising or tracking cookies. YouTube's player may sto
 | The list of cards each feed page offered | About 6 months |
 | De-identified records used to improve recommendations (what was shown, why, and what happened; no account ID, install ID or session code) | Up to 24 months. Records made while you were signed in are deleted when you delete your account |
 | Your "already seen" list | Until you delete your account. Items you didn't finish drop off after about 30 days |
-| Follows, Kiri's memory, consent records, reports you sent | Until you remove them or delete your account |
-| Voice recordings | Not kept by us. Our speech providers process them under their own terms |
+| Follows, Kiri's memory and reports you sent | Until you remove them or delete your account |
+| Online practice permission | We keep the notice version, grant and any withdrawal dates until you delete your account |
+| Voice recordings | The app keeps journal audio on your device only if you choose to save it. Speech providers process audio under their own terms |
 | Speaking-session technical records (no audio, no words) | Until we clear them out, and at the latest when you delete your account |
-| Transcripts on our own speech service | Until delivered to your phone, and deleted within 24 hours at the latest |
-| Shared search cache (not linked to you) | A few days |
+| Transcripts on our own speech service | Cleared on delivery. Undelivered results are scheduled for cleanup after 24 hours |
+| Shared web search cache | 72 hours |
 | Usage counters for daily limits | Short-lived; cleared regularly, and at the latest when you delete your account |
 | Anonymous news counts | 30 days |
-| YouTube video information and cached caption text | Refreshed or deleted within about 30 days (see section 5 for exceptions) |
+| YouTube video information and cached caption text | We stop offering stale items after 30 days. Stored copies may remain longer (section 5) |
 | Support emails | Up to 2 years after our last message |
 | Deletion record | We keep a one-way code (not your account ID) showing that a deletion happened, so we can prove it |
 
@@ -358,7 +369,7 @@ Deleting your Okiri data doesn't affect anything on YouTube or in your Apple or 
 **Everyone can:**
 
 - see and change most of your data in the app;
-- turn the AI services off (Profile → Settings → Privacy and legal);
+- turn online AI for practice off (Profile → Privacy and legal);
 - turn reminders off (Profile → Settings → Notifications, or your iPhone's Settings);
 - delete your account or your device's data (section 9);
 - email [{{PRIVACY_EMAIL}}](mailto:{{PRIVACY_EMAIL}}) to ask for a copy of your data, or to correct or delete it.
@@ -387,7 +398,7 @@ rights.
 
 In the last 12 months, the categories of personal information we collected are the ones in section 3:
 identifiers (name, email, account ID, install ID, IP address), internet activity (how you use the app and what
-you search for), audio (voice recordings, which we don't keep), and inferences about your
+you search for), audio (voice recordings, including optional journal audio), and inferences about your
 language level. We disclosed them only to the service providers in section 6, for the purposes in section 3.
 
 ## 11. Legal bases (EEA and UK) {#legal-bases}

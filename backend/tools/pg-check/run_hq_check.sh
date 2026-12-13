@@ -43,3 +43,11 @@ n=$(docker exec -i "$NAME" psql -tA -U postgres -d okiri -c "select count(*) fro
 [ "$n" = "0" ] || { echo "UNCOVERED learner columns: $n"; exit 1; }
 psql_run -f /check/hq_check.sql
 echo "pg-check: 0080 Okiri HQ OK"
+# The health report runs entirely within the test DB. Every fixture and test-only grant rolls back.
+{
+  echo 'begin; delete from public.health_checks; create temp view beta_health as'
+  cat "$HERE/../beta/health.sql"
+  echo 'create temp view beta_usage as'
+  cat "$HERE/../beta/usage.sql" "$HERE/beta_health_check.sql"
+} | psql_run
+echo "pg-check: beta service readiness OK"

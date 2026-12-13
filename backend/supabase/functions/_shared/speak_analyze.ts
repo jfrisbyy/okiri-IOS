@@ -192,13 +192,16 @@ export async function handleSpeakAnalyze(req: Request, deps: ProxyDeps, getLlm: 
   const user = await deps.userId(req);
   if (!user) return response({ error: "sign in required" }, 401);
   if (req.headers.get("x-okiri-account")?.toLowerCase() !== user.toLowerCase()) return response({ error: "wrong account" }, 403);
-  const denied = await aiConsentGate(deps, user, req, true);
+  const denied = await aiConsentGate(deps, user, req);
   if (denied) return denied;
 
   const input = cleanRequest(await boundedBody(req));
   if (!input) return response({ error: "invalid analysis request" }, 400);
   const limited = await rateLimit(deps, user, "speak_analyze", limits);
   if (limited) return limited;
+
+  const withdrawn = await aiConsentGate(deps, user, req);
+  if (withdrawn) return withdrawn;
 
   // The request-specific identifier is reattached locally. The provider sees only analysis inputs.
   const { sessionId: _, ...providerInput } = input;

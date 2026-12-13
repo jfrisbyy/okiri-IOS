@@ -1,4 +1,4 @@
-import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
+import { deepStrictEqual as assertEquals, ok as assert } from "node:assert/strict";
 import type { Db } from "../_shared/runtime.ts";
 import { CONFIG } from "../_shared/config.ts";
 import { publicTypedCatalogue } from "../_shared/typed_search_store.ts";
@@ -360,6 +360,11 @@ if (typeof Deno.serve === "function") {
     const originalFetch = globalThis.fetch;
     let mounted: ((request: Request) => Response | Promise<Response>) | undefined;
     let state: "eligible" | "empty" | "unavailable" = "eligible";
+    const install = "00000000-0000-4000-8000-000000000001";
+    const member = "00000000-0000-4000-8000-000000000002";
+    const ip = "192.0.2.10";
+    let deny: "install" | "ip" | "member" | "outage" | undefined;
+    const counts: Record<string, unknown>[] = [];
     const reads: string[] = [];
     const database = "https://typed-search-store.example";
     const video = { id: "aaaaaaaaaaa", title: "C# fixture video", channel_id: null, channel_title: null };
@@ -374,12 +379,25 @@ if (typeof Deno.serve === "function") {
         if (name === "SUPABASE_SERVICE_ROLE_KEY") return "synthetic-local-service-role";
         return undefined;
       };
-      globalThis.fetch = (input, init) => {
+      globalThis.fetch = async (input, init) => {
         const request = new Request(input, init);
         const url = new URL(request.url);
-        reads.push(url.pathname);
         assertEquals(url.origin, database);
+        if (url.pathname === "/auth/v1/user") {
+          const bearer = request.headers.get("authorization");
+          if (bearer === "Bearer expired") return Response.json({ message: "expired" }, { status: 401 });
+          return Response.json({ id: member, is_anonymous: bearer !== "Bearer member-session" });
+        }
         assertEquals(request.headers.get("authorization"), "Bearer synthetic-local-service-role");
+        if (url.pathname.endsWith("/consume_anon_allowance") || url.pathname.endsWith("/consume_proxy_allowance")) {
+          const body = await request.json();
+          counts.push(body);
+          assertEquals(body.p_service, "typed_search");
+          const type = body.p_user_id ? "member" : body.p_subject.startsWith("ip:") ? "ip" : "install";
+          if (deny === "outage") return Response.json({ message: "offline" }, { status: 503 });
+          return Response.json(type !== deny);
+        }
+        reads.push(url.pathname);
         assert(
           ["/rest/v1/rpc/feed_v2_eligible", "/rest/v1/news_sources", "/rest/v1/originals", "/rest/v1/rejected_videos"].includes(
             url.pathname,
@@ -392,15 +410,19 @@ if (typeof Deno.serve === "function") {
       const handle = mounted;
       assert(handle);
       const base = { v: 1, language: "fr", scope: { kind: "personal" }, query: { kind: "text", value: "C#" } } as const;
-      const post = async (body: unknown, credential = "sb_publishable_fixture") => {
+      const post = async (body: unknown, credential = "sb_publishable_fixture", installId = install, address = ip) => {
         const response = await handle(
           new Request("https://functions.example/functions/v1/typed-search", {
             method: "POST",
-            headers: { "content-type": "application/json", apikey: "sb_publishable_fixture", authorization: "Bearer " + credential },
+            headers: {
+              "content-type": "application/json", apikey: "sb_publishable_fixture", authorization: "Bearer " + credential,
+              "x-okiri-install": installId, "x-forwarded-for": address,
+            },
             body: JSON.stringify(body),
           }),
         );
         assertEquals(response.headers.get("cache-control"), "private, no-store");
+        if (response.status === 429) assert(Number(response.headers.get("retry-after")) > 0);
         return { status: response.status, body: await response.json() };
       };
       const eligible = await post(base);
@@ -416,6 +438,11 @@ if (typeof Deno.serve === "function") {
         },
       });
       assert(reads.includes("/rest/v1/rpc/feed_v2_eligible"));
+      assertEquals(counts.map((c) => [c.p_window_secs, c.p_cap]), [[60, 15], [86400, 150], [60, 90], [86400, 1500]]);
+      assertEquals(counts[0].p_subject, "i:" + install);
+      assert(/^ip:[a-f0-9]{40}$/.test(String(counts[2].p_subject)));
+      assert(!JSON.stringify(counts).includes(ip) && !JSON.stringify(counts).includes("C#"));
+      counts.length = 0;
       const priorReads = reads.length;
       const restricted = { ...base, scope: { kind: "class", id: "B" } };
       assertEquals(await post(restricted, "expired-class-session"), {
@@ -424,8 +451,29 @@ if (typeof Deno.serve === "function") {
       });
       assertEquals((await post({ ...restricted, principalId: "forged" })).status, 400);
       assertEquals((await post({ ...base, query: { kind: "hashtag", value: "#éCOUTE" } })).body.status, "unsupported");
+      assertEquals((await post(base, undefined, "")).status, 400);
+      assertEquals((await post(base, undefined, "bad-install")).status, 400);
+      assertEquals((await post(base, undefined, install, "")).status, 503);
+      assertEquals((await post(base, "expired")).status, 401);
+      assertEquals((await post(base, "anonymous-session")).status, 401);
+      assertEquals(counts.length, 0);
+      for (const subject of ["install", "ip", "member", "outage"] as const) {
+        deny = subject;
+        const result = await post(base, deny === "member" ? "member-session" : undefined);
+        assertEquals(result.status, deny === "outage" ? 503 : 429);
+      }
       assertEquals(reads.length, priorReads);
+      counts.length = 0;
+      deny = undefined;
+      assertEquals(await post(base, "member-session", "", ""), eligible);
+      assertEquals(counts.map((c) => [c.p_user_id, c.p_window_secs, c.p_cap]), [[member, 60, 30], [member, 86400, 500]]);
+      const open = { v: 1, language: "fr", scope: base.scope, target: { kind: "video", id: video.id }, purpose: "open" };
+      assertEquals((await post(open)).body.status, "matched");
+      deny = "ip";
+      assertEquals((await post(open)).status, 429);
+      deny = undefined;
       state = "empty";
+      assertEquals((await post(open, "member-session")).body.status, "empty");
       const empty = await post(base);
       assertEquals(empty.status, 200);
       assertEquals(empty.body.status, "empty");

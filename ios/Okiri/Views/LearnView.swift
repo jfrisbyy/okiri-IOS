@@ -162,7 +162,8 @@ struct LearnView: View {
                     .kitDisplay(Layout.titleSize)
                     .foregroundStyle(Theme.kitInk)
                     .accessibilityAddTraits(.isHeader)
-                Text("French · \(ring.badge) \(LearnPath.bandName(ring.level))")
+                Text(ring.isFindingLevel ? store.currentTargetLanguage.displayName
+                     : "\(store.currentTargetLanguage.displayName) · \(ring.badge) \(LearnPath.bandName(ring.level))")
                     .kitSans(15)
                     .foregroundStyle(Theme.kitSoft)
             }

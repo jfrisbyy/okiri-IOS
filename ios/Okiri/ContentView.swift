@@ -21,6 +21,7 @@
 //  reconcile again on foreground (signed in only).
 //
 
+import Foundation
 import SwiftUI
 
 struct ContentView: View {
@@ -55,7 +56,12 @@ struct ContentView: View {
             .onAppear {
                 auth.beforeSignOut = { [cloud, store] in
                     store.flush()
-                    return await cloud.pushForSignOut(store: store)
+                    let owner = store.lastSignedInUserId
+                    let backedUp = await cloud.pushForSignOut(store: store)
+                    if let owner, PrivacyStore.shared.consents.hasPendingWithdrawal(for: owner) {
+                        await AIConsentSync.flushPendingWithdrawal(accountID: owner)
+                    }
+                    return backedUp && !PrivacyStore.shared.consents.hasPendingWithdrawal(for: owner)
                 }
             }
             .onChange(of: scenePhase) { _, phase in
@@ -120,7 +126,18 @@ struct ContentView: View {
 
     /// The app, for a guest or a signed-in learner.
     private var app: some View {
-        RootView()
+        let deadline = scenePhase == .active ? store.continuousPlacementDeadline : nil
+        return RootView()
+            // No further answer is required to close an inconclusive first week.
+            // Foregrounding also handles a deadline passed while the app was away.
+            .task(id: deadline) {
+                guard let deadline else { return }
+                do {
+                    try await Task.sleep(for: .seconds(max(0, deadline.timeIntervalSinceNow)))
+                } catch { return }
+                guard !Task.isCancelled, store.continuousPlacementDeadline == deadline else { return }
+                store.commitContinuousStartingPoint()
+            }
             .safeAreaInset(edge: .top, spacing: 0) {
                 // A low-stakes blob (preferences / practice history) could not be
                 // read: the app runs on defaults for it and says so, rather than
@@ -244,6 +261,7 @@ struct ContentView: View {
         if store.beginSession(userId: uid) {
             PrivacyStore.shared.clearPersonal()   // AS-2: another learner took over the device
         }
+        retryAIWithdrawal()
         store.cloud = cloud
         // Uploads stay disabled until the reconcile has applied or pushed:
         // `cloud.setUser` is effectively called by the reconcile on success.
@@ -252,6 +270,12 @@ struct ContentView: View {
     }
 
     // MARK: - Lifecycle
+
+    private func retryAIWithdrawal() {
+        guard let uid = auth.user?.id, uid == store.lastSignedInUserId,
+              PrivacyStore.shared.consents.hasPendingWithdrawal(for: uid) else { return }
+        Task { await AIConsentSync.flushPendingWithdrawal(accountID: uid) }
+    }
 
     private func handleScenePhase(_ phase: ScenePhase) {
         switch phase {
@@ -262,6 +286,7 @@ struct ContentView: View {
                 Task { await cloud.flushPending(store: store) }
             }
         case .active:
+            retryAIWithdrawal()
             reconcileOnForegroundIfDue()
         @unknown default:
             break

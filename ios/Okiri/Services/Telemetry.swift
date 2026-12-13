@@ -175,6 +175,7 @@ nonisolated enum TelemetryEventName: String, CaseIterable, Hashable, Sendable {
     case feedDifficulty = "feed_difficulty"
     case subtitleToggle = "subtitle_toggle"
     case wordTap = "word_tap"
+    case lookupShown = "lookup_shown"
     case sayItAttempt = "say_it_attempt"
     case learningCardView = "learning_card_view"
     case learningCardAnswer = "learning_card_answer"
@@ -224,6 +225,7 @@ nonisolated enum TelemetryCatalog {
         .feedDifficulty: ["answer", "itemId", "coverage", "decisionId"],
         .subtitleToggle: ["on", "itemId", "decisionId"],
         .wordTap: ["itemId", "band", "knownBefore", "tMs", "lemmaId", "decisionId"],
+        .lookupShown: [],
         .sayItAttempt: ["itemId", "scoreBand", "conceptId"],
         .learningCardView: ["kind", "cardId", "conceptId", "packId", "evidenceKinds", "plannerValue", "plannerTerms",
                             "slotIndex"],

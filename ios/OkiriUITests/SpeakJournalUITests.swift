@@ -15,6 +15,9 @@ final class SpeakJournalUITests: XCTestCase {
                 XCTAssertTrue(start.waitForExistence(timeout: 10))
                 XCTAssertTrue(app.staticTexts["Décris ta routine matinale en détail."].exists)
                 XCTAssertTrue(app.staticTexts["speak-journal-disclosure"].exists)
+                let saveAudio = app.switches["speak-journal-save-audio"].firstMatch
+                XCTAssertTrue(saveAudio.waitForExistence(timeout: 5))
+                XCTAssertEqual(saveAudio.value as? String, "0", "Saving a recording requires an explicit choice")
                 start.tap()
                 XCTAssertTrue(app.staticTexts["feed-speak-recording"].waitForExistence(timeout: 5))
 
@@ -36,7 +39,16 @@ final class SpeakJournalUITests: XCTestCase {
                 XCTAssertTrue(mic.waitForExistence(timeout: 5))
                 XCTAssertEqual(mic.label, "Start Free Speech")
                 XCTAssertTrue(app.staticTexts["speak-journal-disclosure"].exists)
+                let saveAudio = app.switches["speak-journal-save-audio"].firstMatch
+                XCTAssertTrue(saveAudio.waitForExistence(timeout: 5))
+                XCTAssertEqual(saveAudio.value as? String, "0", "Saving a recording requires an explicit choice")
+                let extended = app.buttons["speak-duration-10"]
+                XCTAssertTrue(extended.waitForExistence(timeout: 5))
+                extended.tap()
+                XCTAssertTrue(extended.isSelected)
+                XCTAssertEqual(saveAudio.value as? String, "0")
                 mic.tap()
+                XCTAssertTrue(app.staticTexts["speak-journal-long-timer"].waitForExistence(timeout: 5))
 
                 let hint = app.staticTexts["speak-journal-hint"]
                 XCTAssertTrue(hint.waitForExistence(timeout: 10))

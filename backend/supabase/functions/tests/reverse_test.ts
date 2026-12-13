@@ -180,6 +180,7 @@ Deno.test("subtitle lines: sound tags and empty lines dropped, timings kept, bou
   assertEquals(lines.map((l) => l.text), ["Hello everyone", "This is the big moment", "We did it", "Thank you"]);
   assertEquals(lines[1], { start: 2.5, dur: 2, text: "This is the big moment" });
   assertEquals(prepareLines(NATIVE_LINES.slice(0, 2)), null, "too few lines");
+  assertEquals(prepareLines(NATIVE_LINES.map((s) => ({ ...s, dur: 0 }))), null, "nothing can be displayed");
   assertEquals(cutLine("one two three four", 9), "one two");
 });
 
@@ -217,6 +218,7 @@ Deno.test("translation and checker replies are read strictly (fail closed)", () 
   assertEquals(r.missing, [1, 2, 3]);
   assertEquals(parseTranslations("not json", [0], lines).missing, [0]);
   assertEquals([...parseCheck("garbage", [1, 2])], [1, 2], "an unreadable verdict refuses everything");
+  assertEquals([...parseCheck(JSON.stringify({ bad: [{ i: 1 }] }), [1, 2])], [1, 2], "malformed refusals cannot approve a batch");
   assertEquals([...parseCheck(JSON.stringify({ bad: [2, 7] }), [1, 2])], [2]);
 });
 
@@ -256,6 +258,23 @@ Deno.test("AI subtitles: the requested variant, natural falls back to simple, ne
   assertEquals(body.source, "ai");
   assertEquals(body.label, "AI subtitles");
   assertEquals((body.segments as { duration: number }[])[0].duration, 2);
+});
+
+Deno.test("AI subtitles: corrupt or mismatched tracks are never returned as checked", async () => {
+  const broken = { ...READY("natural"), segments: [{ start: 0, dur: 0, text: "TGT" }] };
+  const answer = await reverseCaptions(reverseDeps([broken, READY("simple")]), VID, "fr", "natural");
+  assertEquals(answer.body.variant, "simple", "a corrupt natural track does not mask a usable simple version");
+  for (const row of [
+    { ...READY("simple"), video_id: "bbbbbbbbbbb" },
+    READY("simple", "xx"),
+    { ...READY("simple"), segments: [{ start: -1, dur: 2, text: "TGT" }] },
+    { ...READY("simple"), segments: [{ start: 1, dur: 2, text: "   " }] },
+  ]) {
+    const deps = { ...reverseDeps([]), subtitles: () => Promise.resolve([row]) };
+    const result = await reverseCaptions(deps, VID, "fr", "simple");
+    assertEquals(result.body.status, "none");
+    assertEquals(result.body.segments, []);
+  }
 });
 
 for (const { code, cfg } of [{ code: "fr", cfg: CONFIG }, { code: "xx", cfg: configWithXx() }] as { code: string; cfg: Config }[]) {
@@ -345,6 +364,73 @@ function fakePorts(over: Partial<ReverseJobPorts> = {}) {
 }
 
 const COSTS = { listCost: 1, searchCost: 100, safeSearch: "strict" as const };
+
+Deno.test("reverse job: exhausted Supadata credits still permit a cached video later in the queue", async () => {
+  let attempts = 0;
+  const h = fakePorts({
+    youtubeAllowance: () => Promise.resolve(0),
+    work: () => Promise.resolve([
+      { video_id: "bbbbbbbbbbb", lang: "fr", variant: "simple", transcript_status: "pending" },
+      { video_id: "ccccccccccc", lang: "fr", variant: "simple", transcript_status: "retry" },
+      { video_id: VID, lang: "fr", variant: "simple", transcript_status: "native" },
+    ]),
+    nativeCaptions: () => Promise.resolve(NATIVE_LINES),
+    consume: (kind) => {
+      if (kind !== "supadata_credits") return Promise.resolve(true);
+      attempts++;
+      return Promise.resolve(false);
+    },
+    fetchTranscript: () => Promise.reject(new Error("no transcript credits")),
+  });
+  const stats = await runReverseJob(h.ports, { natives: [EN], targets: [LANGUAGES.fr], ...COSTS });
+  assertEquals(attempts, 1, "a cap refusal applies to the remaining pending rows");
+  assertEquals(stats.transcripts, 0);
+  assertEquals(stats.subtitled, 1);
+  assertEquals(stats.transcriptCapReached, true);
+  assertEquals(stats.cachedTranscripts, 1);
+  const result = await reverseCaptions(reverseDeps(h.subtitles), VID, "fr", "natural");
+  assertEquals(result.body.status, "ok");
+  assertEquals(result.body.variant, "simple");
+  assertEquals((result.body.segments as { start: number; duration: number }[]).map((s) => [s.start, s.duration]),
+    [[0, 1.5], [2.5, 2], [6.5, 1.8], [8.3, 1.2]]);
+});
+
+Deno.test("reverse job: SQL's alphabetical order cannot spend the last budget on natural before simple", async () => {
+  const llm = stub();
+  const h = fakePorts({
+    youtubeAllowance: () => Promise.resolve(0),
+    work: () => Promise.resolve(["natural", "simple"].map((variant) =>
+      ({ video_id: VID, lang: "fr", variant, transcript_status: "native" }))),
+    nativeCaptions: () => Promise.resolve(NATIVE_LINES),
+    llm: { complete: (req) => llm.calls.length >= 2 ? Promise.reject(new BudgetExceeded()) : llm.complete(req) },
+  });
+  const stats = await runReverseJob(h.ports, { natives: [EN], targets: [LANGUAGES.fr], ...COSTS });
+  assertEquals(stats.budgetStop, true);
+  assertEquals(h.subtitles.map((s) => s.variant), ["simple"]);
+  assertEquals(h.counters.get("reverse_subtitles:fr"), 1);
+});
+
+Deno.test("reverse job: missing LLM or a zero transcript cap spends no transcript credits", async () => {
+  for (const over of [{ llm: null }, { supadataDailyCredits: 0 }]) {
+    const h = fakePorts({ ...over, consume: () => Promise.reject(new Error("counter must not be used")) });
+    const stats = await runReverseJob(h.ports, { natives: [EN], targets: [LANGUAGES.fr], ...COSTS });
+    assertEquals(stats.transcripts, 0);
+    assertEquals(stats.subtitled, 0);
+    assertEquals(stats.subtitleFailures, 0);
+  }
+});
+
+Deno.test("reverse job: a failed subtitle write does not count as ready or as a checker refusal", async () => {
+  const h = fakePorts({
+    saveSubtitles: () => Promise.reject(new Error("database unavailable")),
+  });
+  const stats = await runReverseJob(h.ports, { natives: [EN], targets: [LANGUAGES.fr], ...COSTS });
+  assertEquals(stats.subtitled, 0);
+  assertEquals(stats.subtitleFailures, 0);
+  assertEquals(stats.subtitleWriteErrors, 4);
+  assertEquals(stats.llmErrors, 0);
+  assertEquals(h.subtitles, []);
+});
 
 Deno.test("reverse job: charts and a search admitted, captions once, two checked versions per target (fr and xx)", async () => {
   const h = fakePorts();

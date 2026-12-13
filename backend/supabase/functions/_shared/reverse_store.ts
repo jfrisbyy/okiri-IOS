@@ -104,7 +104,11 @@ export function reversePorts(db: Db = adminClient()): ReverseJobPorts {
       return (data ?? []) as WorkRow[];
     },
     async nativeCaptions(videoId, native) {
-      const { data, error } = await db.from("video_captions").select("segments, source").eq("video_id", videoId).eq("lang", native).maybeSingle();
+      const at = now();
+      const { data, error } = await db.from("video_captions").select("segments, source")
+        .eq("video_id", videoId).eq("lang", native)
+        .gt("fetched_at", new Date(at.getTime() - cfg.refresh.metadataHardLimitDays * 86_400_000).toISOString())
+        .lte("fetched_at", at.toISOString()).maybeSingle();
       if (error) throw new Error(`video_captions read failed: ${error.message}`);
       return data?.source === "native" && Array.isArray(data.segments) && data.segments.length > 0 ? data.segments as StoredSegment[] : null;
     },
@@ -137,7 +141,7 @@ export function reversePorts(db: Db = adminClient()): ReverseJobPorts {
     },
     async saveSubtitles(row) {
       const { error } = await db.from("video_ai_subtitles").upsert(row, { onConflict: "video_id,lang,variant" });
-      if (error) console.error(`video_ai_subtitles upsert ${row.video_id}/${row.lang}/${row.variant} failed: ${error.message}`);
+      if (error) throw new Error(`video_ai_subtitles upsert ${row.video_id}/${row.lang}/${row.variant} failed: ${error.message}`);
     },
     llm: hasLlm ? meteredLlm(db, now).llm : null,
   };

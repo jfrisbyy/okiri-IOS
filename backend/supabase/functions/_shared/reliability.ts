@@ -203,8 +203,11 @@ export class FailoverLlm implements LlmClient {
   async complete(req: LlmRequest): Promise<LlmResponse> {
     const now = this.opts.now ?? (() => Date.now());
     const b = this.opts.breaker ?? breaker;
-    const ordered = this.clients.filter((c) => !b.isOpen(`${c.provider}/${c.slot}`, now()))
-      .concat(this.clients.filter((c) => b.isOpen(`${c.provider}/${c.slot}`, now())));
+    // A learner may authorize Perplexity through OpenRouter without authorizing any
+    // of the alternate research vendors. A standby key at the same host is still safe.
+    const clients = req.learnerWebSearch ? this.clients.filter((c) => c.provider === "openrouter") : this.clients;
+    const ordered = clients.filter((c) => !b.isOpen(`${c.provider}/${c.slot}`, now()))
+      .concat(clients.filter((c) => b.isOpen(`${c.provider}/${c.slot}`, now())));
     let failedBefore = false;
     for (let i = 0; i < ordered.length; i++) {
       const c = ordered[i];

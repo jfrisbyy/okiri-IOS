@@ -134,6 +134,7 @@
       "optional": { "lemmaId": "integer", "decisionId": "uuid" },
       "gated": { "lemmaId": "owner decision 6: sent only if the owner allows lemma ids to leave the device" }
     },
+    "lookup_shown": { "required": {}, "optional": {} },
     "say_it_attempt": {
       "required": { "itemId": "id", "scoreBand": "enum:match|close|miss" },
       "optional": { "conceptId": "id" }
@@ -340,6 +341,14 @@
         "sessionId": "fixture-session-0001",
         "clientTs": "2026-12-07T10:01:10.000Z",
         "properties": { "targetLanguage": "fr", "itemId": "yt:AAAAAAAAB04", "band": 3, "knownBefore": false, "tMs": 12400 }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000001501",
+        "name": "lookup_shown",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:01:11.000Z",
+        "properties": { "targetLanguage": "fr" }
       },
       {
         "eventId": "a0000000-0000-4000-8000-000000000008",

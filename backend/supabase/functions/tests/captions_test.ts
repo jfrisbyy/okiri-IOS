@@ -352,3 +352,21 @@ Deno.test("captions: the app asks the function this file tests, and waits long e
   // Supadata may be asked twice (the French variant), each bounded by requestTimeoutMs.
   assert(Number(timeout[1]) * 1000 > 2 * CONFIG.captions.requestTimeoutMs, "the app outwaits the server's on-demand fetch");
 });
+
+Deno.test("captions: an expired, undated or future fetch cannot bypass the hard age limit during an outage", async () => {
+  for (const fetched_at of [new Date(NOW.getTime() - 30 * 86_400_000).toISOString(), "invalid", "2099-12-01T00:00:00Z"]) {
+    const h = harness({ row: nativeRow({ fetched_at, expires_at: null }), noKey: true });
+    const res = await handleCaptions(get(`videoId=${VID}&lang=fr`), h.deps);
+    assertEquals(res.status, 503);
+    assertEquals(res.headers.get("cache-control"), "no-store");
+    assertEquals((await res.json()).segments, undefined);
+  }
+});
+
+Deno.test("captions: a client cannot cache the last minute of a track for an hour", async () => {
+  const fetched_at = new Date(NOW.getTime() - 30 * 86_400_000 + 60_000).toISOString();
+  const h = harness({ row: nativeRow({ fetched_at, expires_at: null }) });
+  const res = await handleCaptions(get(`videoId=${VID}&lang=fr`), h.deps);
+  assertEquals(res.status, 200);
+  assertEquals(res.headers.get("cache-control"), "public, max-age=60");
+});

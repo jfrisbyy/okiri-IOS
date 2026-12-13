@@ -24,7 +24,15 @@ enum SpeechToText {
             journal.retainRecording(fileURL)
         }
         guard hasKey else { return .failed(.noKey) }
-        guard let data = try? Data(contentsOf: fileURL), !data.isEmpty else { return .nothingHeard }
+        let data: Data
+        do {
+            data = try SpeakJournalAudio.readForUpload(fileURL)
+        } catch SpeakJournalAudio.Failure.tooLarge {
+            return .failed(.recordingTooLarge)
+        } catch {
+            return .nothingHeard
+        }
+        guard !data.isEmpty else { return .nothingHeard }
         guard let url = ProxyClient.functionURL(Tuning.proxySTTFunction) else { return .failed(.serviceUnavailable) }
 
         let boundary = "Boundary-\(UUID().uuidString)"

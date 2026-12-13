@@ -384,11 +384,55 @@ struct TalkSurfaceTests {
     }
 
     @Test func recordingCapFollowsTheSelectorAndNeverUnbounded() {
+        #expect(SpeakRecordingCap.seconds(forMinutes: 1) == 60)
+        #expect(SpeakRecordingCap.seconds(forMinutes: 2) == 120)
         #expect(SpeakRecordingCap.seconds(forMinutes: 3) == 180)
+        #expect(SpeakRecordingCap.seconds(forMinutes: 5) == 300)
+        #expect(SpeakRecordingCap.seconds(forMinutes: 10, language: "es", nativeLanguage: "en") == 120)
+        #expect(SpeakRecordingCap.seconds(forMinutes: 10, language: "fr", nativeLanguage: "de") == 120)
+        #if DEBUG
+        #expect(SpeakRecordingCap.seconds(forMinutes: 10, language: "fr-FR", nativeLanguage: "en-GB") == 600)
+        #else
+        #expect(SpeakRecordingCap.seconds(forMinutes: 10, language: "fr-FR", nativeLanguage: "en-GB") == 120)
+        #endif
         #expect(SpeakRecordingCap.seconds(forMinutes: 999) == Tuning.speakDefaultDurationMinutes * 60)
         #expect(SpeakRecordingCap.seconds(forMinutes: 0) == Tuning.speakDefaultDurationMinutes * 60)
         #expect(SpeakRecordingCap.countdown(secondsLeft: 90) == "1:30")
         #expect(SpeakRecordingCap.countdown(secondsLeft: -5) == "0:00")
+    }
+
+    @Test func fiveMinuteReminderIsOnlyForOngoingLongRecordings() {
+        #expect(!SpeakRecordingCap.showsReminder(capSeconds: 600, secondsLeft: 301))
+        #expect(SpeakRecordingCap.showsReminder(capSeconds: 600, secondsLeft: 300))
+        #expect(SpeakRecordingCap.showsReminder(capSeconds: 600, secondsLeft: 1))
+        #expect(!SpeakRecordingCap.showsReminder(capSeconds: 600, secondsLeft: 0))
+        #expect(!SpeakRecordingCap.showsReminder(capSeconds: 300, secondsLeft: 1))
+        #expect(!SpeakRecordingCap.showsReminder(capSeconds: 90, secondsLeft: 1))
+    }
+
+    @Test func delayedTicksAndRepeatedPausesCannotExtendTheRecordingBudget() {
+        let start = ContinuousClock.now
+        var clock = SpeakRecordingClock(capSeconds: 600, start: start)
+        #expect(clock.remaining(at: start + .seconds(300)) == 300)
+        clock.pause(at: start + .milliseconds(300_250))
+        #expect(clock.remaining(at: start + .seconds(302)) == 299.75)
+        clock.resume(at: start + .seconds(310))
+        clock.pause(at: start + .milliseconds(310_500))
+        clock.resume(at: start + .seconds(400))
+        #expect(clock.remaining(at: start + .seconds(699)) == 0.25)
+        #expect(clock.remaining(at: start + .milliseconds(699_250)) == 0)
+        #expect(clock.remaining(at: start + .seconds(710)) == 0)
+    }
+
+    @Test func wholeFileTranscriptionRejectsOversizeBeforeUpload() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        try Data(repeating: 1, count: 6_000_000).write(to: file)
+        let valid = try SpeakJournalAudio.readForUpload(file)
+        #expect(valid.count == 6_000_000)
+        try Data(repeating: 1, count: 6_000_001).write(to: file)
+        #expect(throws: SpeakJournalAudio.Failure.tooLarge) { try SpeakJournalAudio.readForUpload(file) }
+        #expect(FileManager.default.fileExists(atPath: file.path))
     }
 
     // MARK: E14 / E26 — mic states and failure vocabulary

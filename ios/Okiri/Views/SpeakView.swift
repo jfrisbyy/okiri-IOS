@@ -75,6 +75,7 @@ struct SpeakView: View {
     @ScaledMetric(relativeTo: .title) private var chromeScaleRaw: CGFloat = 1
     @State private var mode: Mode
     @State private var selectedDuration = Tuning.speakDefaultDurationMinutes
+    @State private var saveAudio = false
     @State private var categoryIndex: Int
     @State private var promptIndex: Int
     @State private var suppliedPrompt: SpeakingPrompt?
@@ -227,6 +228,8 @@ struct SpeakView: View {
         }
         .onChange(of: journalContext) { previous, current in
             guard !previous.hasSameAuthorization(as: current) else { return }
+            saveAudio = false
+            selectedDuration = Tuning.speakDefaultDurationMinutes
             clearRound()
             // The feed post is bound to its own prompt; only full-screen Speak resets.
             if embeddedInsets == nil,
@@ -482,6 +485,31 @@ struct SpeakView: View {
                 .foregroundStyle(Theme.kitInk.opacity(0.8))
                 .fixedSize(horizontal: false, vertical: true)
             recordingStatusRow
+            if recorder.capSeconds > Tuning.speakJournalReminderSeconds {
+                longRecordingTimer
+            }
+        }
+    }
+
+    /// No audio cue while the microphone is open. The ring fills once,
+    /// then stays visible while the regular countdown continues to Finish.
+    private var longRecordingTimer: some View {
+        let elapsed = recorder.capSeconds - recorder.secondsLeft
+        let reminder = SpeakRecordingCap.showsReminder(capSeconds: recorder.capSeconds, secondsLeft: recorder.secondsLeft)
+        return HStack(spacing: Space.md) {
+            PaperScoreRing(fraction: Double(elapsed) / Double(Tuning.speakJournalReminderSeconds),
+                           lineWidth: Layout.embeddedRingLine, color: Theme.kitMoss) {
+                Image(systemName: reminder ? "checkmark" : "timer")
+                    .foregroundStyle(Theme.kitForest)
+            }
+            .frame(width: Layout.embeddedScoreRing * chromeScale, height: Layout.embeddedScoreRing * chromeScale)
+            .accessibilityHidden(true)
+            Text(reminder ? "Five minutes recorded. You can finish now or keep going."
+                          : "A quiet reminder at 5 minutes. Recording stops at 10 minutes.")
+                .kitSans(15, weight: .medium)
+                .foregroundStyle(Theme.kitForest)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("speak-journal-long-timer")
         }
     }
 
@@ -536,15 +564,21 @@ struct SpeakView: View {
     /// The session length is a hard recording cap (E16): a segmented control on
     /// paper over `SpeakingData.freeDurations` (minutes from `Tuning`).
     private var durationPicker: some View {
-        VStack(alignment: .leading, spacing: Space.sm) {
+        let durations = SpeakingData.freeDurations(language: journalContext.targetLanguage,
+                                                   nativeLanguage: journalContext.nativeLanguage)
+        return VStack(alignment: .leading, spacing: Space.sm) {
             Text("Session length").kitSans(12, weight: .semibold).foregroundStyle(Theme.kitSoft)
             HStack(spacing: Space.xs) {
-                ForEach(SpeakingData.freeDurations, id: \.value) { d in
+                ForEach(durations.filter { $0.value != Tuning.speakJournalLongMinutes }, id: \.value) { d in
                     durationButton(value: d.value, label: d.label, description: d.description)
                 }
             }
             .padding(Space.xs)
             .background(Theme.kitSegment, in: RoundedRectangle(cornerRadius: Layout.segmentRadius, style: .continuous))
+            if let extended = durations.first(where: { $0.value == Tuning.speakJournalLongMinutes }) {
+                durationButton(value: extended.value, label: extended.label, description: extended.description)
+                    .background(Theme.kitSegment, in: RoundedRectangle(cornerRadius: Layout.segmentRadius, style: .continuous))
+            }
         }
     }
 
@@ -571,6 +605,7 @@ struct SpeakView: View {
         .buttonStyle(.plain)
         .disabled(startTask != nil)
         .accessibilityLabel("\(label), \(description)")
+        .accessibilityIdentifier("speak-duration-\(value)")
         .accessibilityAddTraits(active ? .isSelected : [])
     }
 
@@ -1238,12 +1273,17 @@ struct SpeakView: View {
         NaturalVoice.shared.stop()
         let context = journalContext
         guard context.processingConsent != nil else {
-            AIConsentCenter.shared.consentNeeded()
+            AIConsentCenter.shared.consentNeeded(accountID: context.accountID)
             return
         }
-        guard let scope = journal.begin(context: context, prompt: mode == .guided ? prompt : nil) else { return }
+        guard let scope = journal.begin(context: context, prompt: mode == .guided ? prompt : nil,
+                                        saveAudio: saveAudio) else { return }
+        saveAudio = false
         let round = roundToken
-        let cap = mode == .free ? SpeakRecordingCap.seconds(forMinutes: selectedDuration) : Tuning.speakGuidedRecordingSeconds
+        let cap = mode == .free
+            ? SpeakRecordingCap.seconds(forMinutes: selectedDuration, language: context.targetLanguage,
+                                        nativeLanguage: context.nativeLanguage)
+            : Tuning.speakGuidedRecordingSeconds
         startTask = Task {
             defer { if round == roundToken { startTask = nil } }
             let table = await recordingTable()
@@ -1253,6 +1293,11 @@ struct SpeakView: View {
             guard plan.isAvailable else {
                 journal.cancel()
                 micNotice = SpeakTranscriptCopy.unavailable
+                return
+            }
+            if cap > Tuning.speakJournalReminderSeconds, plan.source != .afterSession, !usesRecognitionReplay {
+                journal.cancel()
+                micNotice = "A ten-minute recording isn’t available here. Choose a shorter session or use Write."
                 return
             }
             // Resolve the permission prompt before handing scope to the recorder.
@@ -1319,7 +1364,8 @@ struct SpeakView: View {
                                                  useCapturedTranscript: journal.hasSettledRecognition(scope))
             }
             guard !Task.isCancelled, round == roundToken else { return }
-            let finished = await journal.finish(scope, outcome: outcome, reason: reason, currentContext: { journalContext }, store: store)
+            let finished = await journal.finish(scope, outcome: outcome, reason: reason, currentContext: { journalContext },
+                                                store: store, capturedSeconds: recorder.capturedSeconds)
             guard !Task.isCancelled, round == roundToken else { return }
             transcribeTask = nil
             guard finished, scope.context.hasSameAuthorization(as: journalContext) else { return }
@@ -1410,6 +1456,15 @@ struct SpeakView: View {
         }
     }
 
+    private var recordingChoice: some View {
+        Toggle("Save this recording on this device", isOn: $saveAudio)
+            .kitSans(13, weight: .medium)
+            .foregroundStyle(Theme.kitInk)
+            .tint(Theme.kitMoss)
+            .disabled(startTask != nil || transcribeTask != nil)
+            .accessibilityIdentifier("speak-journal-save-audio")
+    }
+
     private var micDock: some View {
         let recording = recorder.isRecording
         return VStack(spacing: Space.md) {
@@ -1437,7 +1492,8 @@ struct SpeakView: View {
                 micButton
             }
             if stage == .prompt, !recording, micState.isReady {
-                Text("Audio may be sent for speech recognition. Your transcript may be sent for hints and a recap. Journals are saved on this device.")
+                recordingChoice
+                Text("Audio may be sent for speech recognition. Your transcript may be sent for hints and a recap. Journal text is saved on this device.")
                     .kitSans(11)
                     .foregroundStyle(Theme.kitSoft)
                     .multilineTextAlignment(.center)
@@ -1514,7 +1570,8 @@ struct SpeakView: View {
         let state = micState
         let recording = recorder.isRecording
         let busy = startTask != nil || transcribeTask != nil || feedbackLoading
-        let usable = state.isReady || state == .permissionDenied
+        // A lost input device must never disable Finish.
+        let usable = recording || state.isReady || state == .permissionDenied
         return Button {
             toggleRecording()
         } label: {
@@ -1677,8 +1734,9 @@ extension SpeakView {
                 GuestSignInCard(feature: .speaking, surface: .card)
             } else {
                 embeddedStartButton
+                if !guestAccess.asksToSignIn { recordingChoice }
                 // The same disclosure the full Speak screen shows before a recording: it must not be shortened.
-                Text("The microphone starts only when you tap. Audio may be sent for speech recognition. Your transcript may be sent for hints and a recap. Journals are saved on this device.")
+                Text("The microphone starts only when you tap. Audio may be sent for speech recognition. Your transcript may be sent for hints and a recap. Journal text is saved on this device.")
                     .kitSans(11)
                     .foregroundStyle(Theme.kitSoft)
                     .multilineTextAlignment(.center)

@@ -57,10 +57,12 @@ private final class StubPackTransport: MicroPackTransport, @unchecked Sendable {
     let page: @Sendable (CoreTrackRequest) -> CoreTrackResponse?
     let item: LibraryItem
     let maps: [String: CorePackLemmaMap]
+    let missing: Set<String>
     let beforePackReply: @Sendable () async -> Void
 
-    init(item: LibraryItem, maps: [CorePackLemmaMap], beforePackReply: @escaping @Sendable () async -> Void = {},
+    init(item: LibraryItem, maps: [CorePackLemmaMap], missing: Set<String> = [], beforePackReply: @escaping @Sendable () async -> Void = {},
          page: @escaping @Sendable (CoreTrackRequest) -> CoreTrackResponse?) {
+        self.missing = missing
         self.item = item
         self.maps = Dictionary(uniqueKeysWithValues: maps.map { ($0.packId, $0) })
         self.beforePackReply = beforePackReply
@@ -75,9 +77,10 @@ private final class StubPackTransport: MicroPackTransport, @unchecked Sendable {
         return page(request)
     }
 
-    func pack(_ request: CorePackGetRequest) async -> CorePackReply? {
+    func pack(_ request: CorePackGetRequest) async throws -> CorePackReply? {
         lock.withLock { _packs.append(request) }
         await beforePackReply()
+        if missing.contains(request.need.packId) { throw MissingCorePack() }
         guard let map = maps[request.need.packId],
               let response = try? Self.response(item: item, requestId: request.requestId) else { return nil }
         return CorePackReply(response: response, pack: map)
@@ -302,6 +305,49 @@ struct MicroPackTests {
         // The next refill asks from the cursor and adds nothing it already has.
         let again = await service.refill(language: language, now: now.addingTimeInterval(1))
         #expect(again.isEmpty && transport.tracks.last?.after == 2)
+    }
+
+    @Test func onlyAnExplicitLibraryMissLetsTheTrackMoveOn() throws {
+        for name in ["no_shared_item", "pack_not_found"] {
+            let data = Data(#"{"error":"\#(name)"}"#.utf8)
+            #expect(MissingCorePack.confirmed(status: 404, data: data))
+            for code in [200, 401, 403, 429, 503] { #expect(!MissingCorePack.confirmed(status: code, data: data)) }
+        }
+        #expect(!MissingCorePack.confirmed(status: 404, data: Data("gateway".utf8)))
+        #expect(!MissingCorePack.confirmed(status: 404, data: Data(#"{"error":"not_found"}"#.utf8)))
+        let old = try JSONDecoder().decode(CoreTrackCursor.self, from: Data(#"{"consumed":[],"nextOrdinal":{"1":3}}"#.utf8))
+        #expect(old.nextOrdinal["1"] == 3)
+    }
+
+    @Test func missingWordPacksDoNotStrandTheTrackOrCreateEvidence() async throws {
+        let store = EngineFixtures.store()
+        let language = store.currentTargetLanguage, code = language.code
+        let item = try packItem(code)
+        let first = ref(code, ordinal: 0, ids: [12, 13, 14])
+        let second = ref(code, ordinal: 1, ids: [101, 102, 103, 104])
+        let scratch = ScratchDefaults()
+        let transport = StubPackTransport(item: item, maps: [lemmaMap(code)], missing: [first.packId]) { req in
+            if req.after == 0 { return trackPage(code, band: req.band, packs: [first], next: 1) }
+            return trackPage(code, band: req.band, packs: [second], next: nil)
+        }
+        let service = MicroPackService(store: store, transport: transport, defaults: scratch.defaults)
+        let initial = store.gaps.count
+        #expect(await service.refill(language: language, now: now).isEmpty)
+        #expect(store.gaps.count == initial)
+        let band = String(try #require(transport.tracks.first).band)
+        #expect(service.cursor(for: code).nextOrdinal[band] == 1)
+        #expect(service.cursor(for: code).consumed.isEmpty)
+        let reopened = MicroPackService(store: store, transport: transport, defaults: scratch.defaults)
+        #expect(await reopened.refill(language: language, now: now).count == 1)
+        #expect(transport.tracks.map(\.after) == [0, 1])
+        #expect(reopened.cursor(for: code).consumed == [second.packId])
+        #expect(reopened.cursor(for: code).nextOrdinal[band] == 0, "revisit an earlier hole after the band ends")
+        let offline = StubPackTransport(item: item, maps: []) { req in
+            trackPage(code, band: req.band, packs: [first], next: 1)
+        }
+        let retry = MicroPackService(store: store, transport: offline)
+        #expect(await retry.refill(language: language, now: now).isEmpty)
+        #expect(retry.cursor(for: code).nextOrdinal[band] == 0, "an outage is retried at the same place")
     }
 
     @Test func theServiceReadsNothingForAFeedInAnotherLanguage() async throws {

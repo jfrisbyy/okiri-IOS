@@ -153,9 +153,9 @@ export function admit(item: YTVideoItem, ctx: AdmitContext): Admission {
   if (!id || !item.snippet) return { ok: false, id, reason: "invalid_id" };
   const channelId = item.snippet.channelId ?? null;
   if (channelId && ctx.rejectedChannels.has(channelId)) return { ok: false, id, reason: "channel_rejected" };
-  if (item.status?.embeddable === false) return { ok: false, id, reason: "not_embeddable" };
-  const privacy = item.status?.privacyStatus ?? null;
-  if (privacy !== null && privacy !== "public") return { ok: false, id, reason: "not_public" };
+  if (item.status?.embeddable !== true) return { ok: false, id, reason: "not_embeddable" };
+  const privacy = item.status.privacyStatus;
+  if (privacy !== "public") return { ok: false, id, reason: "not_public" };
   if (isAgeRestricted(item)) return { ok: false, id, reason: "age_restricted" };
   // AS-7 Y9 (YouTube Developer Policies III.E.4.j): made-for-kids videos never enter the pool, at ingest or in live search.
   if (item.status?.madeForKids === true) return { ok: false, id, reason: "made_for_kids" };
@@ -208,7 +208,7 @@ export function admit(item: YTVideoItem, ctx: AdmitContext): Admission {
     thumbnail_url: thumb,
     published_at: s.publishedAt ?? null,
     view_count: Number.isFinite(views) ? views : null,
-    is_embeddable: item.status?.embeddable ?? true,
+    is_embeddable: true,
     privacy_status: privacy,
     is_age_restricted: false,
     made_for_kids: item.status?.madeForKids ?? null,
@@ -225,14 +225,18 @@ export function admit(item: YTVideoItem, ctx: AdmitContext): Admission {
  * returned, public, embeddable, not age-restricted. (Duration and language do
  * not change in practice and are not re-judged.)
  */
-export function stillAllowed(item: YTVideoItem | undefined): { ok: true } | { ok: false; reason: RejectReason } {
-  if (!item || !item.snippet) return { ok: false, reason: "gone" };
+export function stillAllowed(item: YTVideoItem | undefined): { ok: true } | { ok: false; reason: RejectReason | "incomplete_status" } {
+  if (!item) return { ok: false, reason: "gone" };
   if (item.status?.embeddable === false) return { ok: false, reason: "not_embeddable" };
   const privacy = item.status?.privacyStatus;
   if (privacy !== undefined && privacy !== "public") return { ok: false, reason: "not_public" };
   if (isAgeRestricted(item)) return { ok: false, reason: "age_restricted" };
   if (item.status?.madeForKids === true) return { ok: false, reason: "made_for_kids" }; // AS-7 Y9: dropped at the refresh
   if (isBlockedEverywhere(item)) return { ok: false, reason: "blocked_everywhere" };
+  // Incomplete metadata cannot renew eligibility. Keep it out of the delete batch so it can be retried.
+  if (!item.snippet || item.status?.embeddable !== true || privacy !== "public") {
+    return { ok: false, reason: "incomplete_status" };
+  }
   return { ok: true };
 }
 

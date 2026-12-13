@@ -19,6 +19,7 @@ function harness(opts: { user?: string | null; allow?: boolean; limiterThrows?: 
   const calls: { url: string; init: RequestInit }[] = [];
   const consumed: { service: string; secs: number; cap: number }[] = [];
   const deps: ProxyDeps = {
+    aiConsent: () => Promise.resolve(true),
     userId: () => Promise.resolve(opts.user === undefined ? "user-1" : opts.user),
     consume: (_u, service, _w, secs, cap) => {
       if (opts.limiterThrows) throw new Error("db down");
@@ -83,7 +84,8 @@ Deno.test("llm: forwards only allow-listed fields with the secret key and return
   const sent = JSON.parse(String(h.calls[0].init.body));
   assertEquals(Object.keys(sent).sort(), ["max_tokens", "messages", "model", "provider", "temperature", "usage"]);
   assertEquals(sent.usage, { include: true }, "the real cost is asked for (M2)");
-  assertEquals(sent.provider, { data_collection: "deny" }, "privacy policy §6: no-retention routing (PRIVACY_CONFIG)");
+  assertEquals(sent.provider, { data_collection: "deny", zdr: true, allow_fallbacks: false, only: ["openai"] });
+  assertEquals(h.calls[0].init.redirect, "error");
   assertEquals(sent.max_tokens, 99);
   assertEquals(h.calls[0].url, CONFIG.proxy.llm.url);
   assertEquals((h.calls[0].init.headers as Record<string, string>).authorization, "Bearer sk-or-SECRET");
@@ -289,9 +291,22 @@ Deno.test("transcript: videoId and lang are validated, text=false is forced, 404
   assertEquals(none.status, 404);
 });
 
-Deno.test("gemini-live-token: needs a user, is rate limited, mints a locked single-use token and never returns the key", async () => {
-  const h = harness({ upstream: { status: 200, json: { name: "auth_tokens/abc123" } } });
+Deno.test("the French release cannot open direct Gemini Live sessions, even with general AI permission", async () => {
+  const h = harness({ upstream: { status: 200, json: { name: "unused" } } });
   const res = await handleGeminiLiveToken(post({}), h.deps);
+  assertEquals(res.status, 403);
+  assertEquals(h.consumed, []);
+  assertEquals(h.calls, []);
+});
+
+Deno.test("gemini-live-token: needs a user, is rate limited, mints a locked single-use token and never returns the key", async () => {
+  const live = (req: Request, deps: ProxyDeps) => handleGeminiLiveToken(req, deps, { ...CONFIG.proxy.geminiLive, enabled: true });
+  const denied = harness();
+  denied.deps.aiConsent = () => Promise.resolve(false);
+  assertEquals((await live(post({}), denied.deps)).status, 403);
+  assertEquals(denied.calls, []);
+  const h = harness({ upstream: { status: 200, json: { name: "auth_tokens/abc123" } } });
+  const res = await live(post({}), h.deps);
   assertEquals(res.status, 200);
   const out = await res.json();
   assertEquals(out.token, "auth_tokens/abc123");
@@ -306,10 +321,10 @@ Deno.test("gemini-live-token: needs a user, is rate limited, mints a locked sing
   assertEquals(sent.bidiGenerateContentSetup.model, `models/${CONFIG.proxy.geminiLive.allowedModels[0]}`);
   assertEquals(h.consumed.map((c) => c.service), ["gemini_live", "gemini_live", "gemini_live"]);
   // An empty body also works; a model outside the allow-list does not.
-  assertEquals((await handleGeminiLiveToken(new Request("https://x/fn", { method: "POST" }), harness({ upstream: { status: 200, json: { name: "t" } } }).deps)).status, 200);
-  assertEquals((await handleGeminiLiveToken(post({ model: "gemini-9-ultra" }), harness().deps)).status, 400);
-  assertEquals((await handleGeminiLiveToken(post({}), harness({ allow: false }).deps)).status, 429);
-  assertEquals((await handleGeminiLiveToken(post({}), harness({ upstream: { status: 200, json: {} } }).deps)).status, 502);
+  assertEquals((await live(new Request("https://x/fn", { method: "POST" }), harness({ upstream: { status: 200, json: { name: "t" } } }).deps)).status, 200);
+  assertEquals((await live(post({ model: "gemini-9-ultra" }), harness().deps)).status, 400);
+  assertEquals((await live(post({}), harness({ allow: false }).deps)).status, 429);
+  assertEquals((await live(post({}), harness({ upstream: { status: 200, json: {} } }).deps)).status, 502);
 });
 
 Deno.test("gemini live models: the secret list replaces the default and models/ prefixes are dropped", () => {

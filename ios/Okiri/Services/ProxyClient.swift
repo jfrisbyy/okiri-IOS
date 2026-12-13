@@ -57,11 +57,23 @@ nonisolated enum ProxyClient {
 
     /// The request with the signed-in learner's session token (and the public
     /// project key the gateway expects) attached, or nil when nobody is signed in.
-    static func authorized(_ request: URLRequest, expectedUserID: String? = nil) async -> URLRequest? {
-        guard let token = await SupabaseManager.accessToken() else { return nil }
+    static func authorized(_ request: URLRequest, expectedUserID: String? = nil, store: PrivacyStore = .shared,
+                           accessToken: () async -> String? = { await SupabaseManager.accessToken() }) async -> URLRequest? {
+        let initial = AIConsentPolicy.needsConsent(request) ? store.consents : nil
+        guard var token = await accessToken() else { return nil }
         if let expectedUserID, AIConsentPolicy.userId(fromAccessToken: token) != expectedUserID.lowercased() { return nil }
-        // AS-2 (App Store 5.1.2(i)): nothing the learner wrote or said leaves before they allow the AI services.
-        guard await AIConsentGate.admit(request, token: token) else { return nil }
+        if let initial {
+            // Neither the access-token read nor the server grant may transfer a pending request
+            // to another account or carry it across a withdrawal and a fresh grant.
+            let current = store.consents
+            guard current.aiConsent == initial.aiConsent, current.aiConsentOwner == initial.aiConsentOwner,
+                  await AIConsentGate.admit(request, token: token, store: store),
+                  let latest = await accessToken(), !Task.isCancelled else { return nil }
+            let final = store.consents
+            guard final.aiConsent == initial.aiConsent, final.aiConsentOwner == initial.aiConsentOwner,
+                  AIConsentGate.decide(request, token: latest, consents: final) == .allow else { return nil }
+            token = latest
+        }
         var signed = request
         signed.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         signed.setValue(OkiriBackend.key.trimmingCharacters(in: .whitespacesAndNewlines), forHTTPHeaderField: "apikey")
@@ -96,8 +108,8 @@ nonisolated enum ProxyClient {
     /// allow-listed models; the reply is `{"choices":[{"message":{"content":…}}]}`.
     /// `guard` (wave 3 guardrails) names the surface — "coach" (Kiri) or "inCharacter"
     /// (a scene character) — so the proxy applies the safety section and moderation.
-    /// `learnerContent` (AS-2) marks a call that carries the learner's own words (a guarded call always
-    /// does): it needs the AI consent, on the device (`AIConsentGate`) and on the server.
+    /// `learnerContent` marks interactive requests that should prompt when permission is missing.
+    /// Every chat request requires AI consent, including unmarked background work.
     static func chat(messages: [[String: String]], temperature: Double, timeout: TimeInterval,
                      guard guardValue: String? = nil, learnerContent: Bool = false) async -> URLRequest? {
         await post(Tuning.proxyLLMFunction, json: chatPayload(messages: messages, temperature: temperature, guard: guardValue),

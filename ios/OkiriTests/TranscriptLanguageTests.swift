@@ -71,6 +71,21 @@ struct TranscriptLanguageTests {
         )
     }
 
+    @Test func aPolicyRefusalStopsEveryAlternateCaptionSource() async {
+        for code in ["store_mode", "not_in_pool"] {
+            let log = TransportLog()
+            var client = transport(log: log, native: "fr", english: true)
+            client.shared = { _, _ in
+                log.append("shared")
+                return TranscriptService.sharedCaptionsOutcome(statusCode: 404,
+                    data: Data("{\"status\":\"\(code)\"}".utf8), requested: "fr", videoId: "v")
+            }
+            let result = await TranscriptService.fetch(videoId: "v", languageCode: "fr", transport: client, retryDelay: 0)
+            #expect(result == .noCaptions)
+            #expect(log.entries == ["shared"])
+        }
+    }
+
     @Test(arguments: TargetLanguageConfig.testRuns)
     func theSharedCaptionsAreAskedForTheTargetLanguage(_ language: TargetLanguageConfig) async throws {
         let log = TransportLog()

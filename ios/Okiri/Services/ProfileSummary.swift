@@ -303,26 +303,28 @@ extension AppStore {
     }
 
     /// The Profile tab's summary, read once per render.
-    var profileSummary: ProfileSummary {
+    var profileSummary: ProfileSummary { profileSummary(at: Date()) }
+
+    func profileSummary(at now: Date) -> ProfileSummary {
         let placed = hasCompletedAssessment
-        let level = learnerLevel
+        let display = levelRingBadge(at: now)
+        let level = display.level
         let inFoundation = isInFoundation
-        let foundation = foundationProgress()
         let minutes = totalLessonMinutes + LearningModality.allCases.reduce(0) { $0 + totalMinutes($1) }
-        let stats = ProfileStats(streak: currentStreak,
+        let stats = ProfileStats(streak: currentStreak(now: now),
                                  words: visibleGaps.count + masteredGaps.count,
                                  minutes: max(0, minutes))
-        let ring = LevelRingSummary.make(placed: placed, level: level, inFoundation: inFoundation,
-                                         theta: abilityTheta,
-                                         foundationDone: foundation.done, foundationTarget: foundation.target,
-                                         readingHeldByGovernor: isReadingHeldByGovernor)
+        let ring = placed
+            ? LevelRingSummary(fraction: display.fraction, badge: display.badge, progressLine: display.line)
+            : LevelRingSummary(fraction: 0, badge: "—", progressLine: HomeCopy.profileNotPlacedLine)
         let unlocks = ProfileUnlock.order.map { modality in
             ProfileUnlock(modality: modality, readiness: readiness(for: modality),
                           isOpen: canOpen(modality), condition: unlockCondition(for: modality))
         }
-        return ProfileSummary(stats: stats, ring: ring, unlocks: unlocks,
-                              learningLine: HomeCopy.profileLearningLine(language: currentTargetLanguage.displayName,
-                                                                         placed: placed, level: level,
-                                                                         inFoundation: inFoundation))
+        let language = currentTargetLanguage.displayName
+        let line = display.isFindingLevel
+            ? display.learningLine(language: language)
+            : HomeCopy.profileLearningLine(language: language, placed: placed, level: level, inFoundation: inFoundation)
+        return ProfileSummary(stats: stats, ring: ring, unlocks: unlocks, learningLine: line)
     }
 }

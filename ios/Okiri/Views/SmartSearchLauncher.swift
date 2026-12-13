@@ -106,7 +106,7 @@ nonisolated private struct SourceSearchFixture: SmartSearchSources, SmartSearchT
 
     func videos(query: String, languageCode: String, installId: String) async -> [SmartSearchResult] { [] }
 
-    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool,
+    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool, webConsent: Bool,
              installId: String) async -> SmartSearchWebOutcome { .results([], answer: nil) }
 
     func originals(topicIds: [Int]) async -> [SmartSearchResult] { [] }

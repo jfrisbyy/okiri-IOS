@@ -101,7 +101,7 @@ Deno.serve(async (req) => {
     .maybeSingle();
   if (cached) {
     await db.rpc("touch_search_cache", { p_cache_key: cacheKey, p_language: lang.code });
-    return respond(await rowsInOrder(db, cached.video_ids as string[]), { status: "cache" });
+    return respond(await rowsInOrder(db, cached.video_ids as string[], lang.code, cfg), { status: "cache" });
   }
   if (pool.length >= cfg.search.poolSufficientCount) return respond([], { status: "pool_sufficient" });
 
@@ -187,7 +187,7 @@ Deno.serve(async (req) => {
     expires_at: new Date(now.getTime() + cfg.search.cacheTtlHours * 3_600_000).toISOString(),
     hit_count: 0,
   }, { onConflict: "cache_key,language" });
-  return respond(await rowsInOrder(db, liveIds), { status: "live" });
+  return respond(await rowsInOrder(db, liveIds, lang.code, cfg), { status: "live" });
 });
 
 /**
@@ -211,10 +211,14 @@ async function anonAllowance(req: Request, bodyInstallId: unknown, db: Db, cfg: 
   return "ok";
 }
 
-/** Pool rows for ids, in the ids' order (candidates included: they are safe, just not enriched yet). */
-async function rowsInOrder(db: Db, ids: string[]): Promise<CandidateRow[]> {
+/** A cache hit preserves relevance order only. Recheck the current row even for newly admitted ids. */
+async function rowsInOrder(db: Db, ids: string[], language: string, cfg: Config): Promise<CandidateRow[]> {
   if (ids.length === 0) return [];
-  const { data, error } = await db.from("videos").select(CANDIDATE_COLUMNS).in("id", ids.slice(0, 50));
+  const { data, error } = await db.from("videos").select(CANDIDATE_COLUMNS).in("id", ids.slice(0, 50))
+    .in("pool_status", ["ready", "candidate"]).eq("pool_role", "target").eq("language", language)
+    .eq("visibility", "all").eq("privacy_status", "public").not("made_for_kids", "is", true)
+    .eq("is_embeddable", true).eq("is_age_restricted", false).or("region_allowed.is.null,region_allowed.neq.{}")
+    .gt("metadata_refreshed_at", new Date(Date.now() - cfg.feedV2.metadataMaxAgeDays * 86_400_000).toISOString());
   if (error) {
     console.error(`videos read failed: ${error.message}`);
     return [];

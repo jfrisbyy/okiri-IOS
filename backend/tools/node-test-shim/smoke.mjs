@@ -146,8 +146,15 @@ check(updates.at(-1).status === "ok", "ingest: run logged");
 // ---- enrich
 const segs = Array.from({ length: 40 }, (_, i) => ({ text: "Alpha w1 w2 w3 w4 w5 w6 w7 w8 w9.", offset: i * 5000, duration: 5000, lang: "fr" }));
 const videoUpdates = [];
+const captionWrites = [];
+let cachedCaptions = null;
 fake.setResolver((table, calls) => {
   const m = calls.map((c) => c[0]);
+  if ((table === "video_captions" || table === "transcript_cache") && has(m, "upsert")) {
+    captionWrites.push(table);
+    return { data: null, error: null };
+  }
+  if (table === "video_captions" && has(m, "select")) return { data: cachedCaptions, error: null };
   if (table === "ingest_runs" && has(m, "insert")) return { data: { id: 2 }, error: null };
   if (table === "quota_ledger") return { data: [], error: null };
   if (table === "word_frequency") return { data: [], error: null };
@@ -161,6 +168,19 @@ body = await res.json();
 const u = videoUpdates.find((x) => x.pool_status === "ready" && x.transcript_status === "native");
 check(body.result.ready === 1 && u && u.clip_start === 30 && u.clip_end === 70 && u.clip_method === "sentences", `enrich: window ${u && u.clip_start}-${u && u.clip_end}`);
 check(u && u.estimated_band && u.band_rank >= 1 && u.words_per_second === 2, `enrich: difficulty ${u && u.estimated_band} @ ${u && u.words_per_second} w/s`);
+
+check(captionWrites.sort().join(",") === "transcript_cache,video_captions", "enrich: fresh transcript populates both stores");
+cachedCaptions = {
+  video_id: "iiiiiiiiiii", lang: "fr", source: "native", track_lang: "fr",
+  fetched_at: new Date(Date.now() - 10 * 86400000).toISOString(), expires_at: null,
+  segments: segs.map(({ text, offset, duration }) => ({ text, start: offset / 1000, dur: duration / 1000 })),
+};
+let refetches = 0;
+setFetch(() => { refetches++; return J({ lang: "fr", availableLangs: ["fr"], content: segs }); });
+res = await handlers.enrich(new Request("https://f/enrich?wait=1", { method: "POST", headers: { "x-okiri-cron-secret": "cron-secret" } }));
+body = await res.json();
+check(body.result.ready === 1 && refetches === 0 && captionWrites.length === 2,
+  "enrich: reuse the first-play transcript without another credit or extending either retention clock");
 
 // ---- refresh
 const deleted = [];

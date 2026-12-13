@@ -130,6 +130,10 @@ private struct SmartSearchScreen: View {
             VStack(spacing: 0) {
                 SmartSearchTopRow(model: model, expanded: expanded, fieldFocused: $fieldFocused,
                                   ruled: model.phase != .results, onCancel: close)
+                if let context = model.currentContext, context.resource == .personal,
+                   !model.catalogueOnly || model.webSearchEnabled {
+                    SmartSearchWebConsent(model: model, context: context)
+                }
                 content
                     .opacity(shown ? 1 : 0)
             }
@@ -301,6 +305,45 @@ private struct SmartSearchScreen: View {
     private static func httpsURL(_ raw: String) -> Bool {
         guard let url = URL(string: raw) else { return false }
         return url.scheme?.lowercased() == "https" && url.host != nil
+    }
+}
+
+private struct SmartSearchWebConsent: View {
+    let model: SmartSearchModel
+    let context: SmartSearchModel.Context
+    @State private var disclosure: SmartSearchModel.Context?
+
+    var body: some View {
+        HStack {
+            Label("Web results", systemImage: "globe")
+                .kitSans(14, weight: .medium)
+            Spacer()
+            Button {
+                if model.webSearchEnabled {
+                    model.disableWebSearch()
+                } else {
+                    disclosure = context
+                }
+            } label: {
+                Text(model.webSearchEnabled ? "Turn off" : "Turn on…")
+                    .kitSans(14, weight: .semibold)
+                    .foregroundStyle(Theme.kitTeal)
+                    .frame(minHeight: Theme.minimumHitTarget)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(model.webSearchEnabled ? "Turn off web results" : "Turn on web results")
+            .accessibilityIdentifier("smart-search-web-consent")
+        }
+        .padding(.horizontal, KitMetrics.pageMargin)
+        .onChange(of: context) { disclosure = nil }
+        .alert("Share searches with Perplexity?", isPresented: Binding(
+            get: { disclosure != nil }, set: { if !$0 { disclosure = nil } }
+        ), presenting: disclosure) { shown in
+            Button("Allow until Search closes") { model.allowWebSearch(in: shown) }
+            Button("Keep off", role: .cancel) {}
+        } message: { _ in
+            Text("For web results and AI answers, Okiri sends the searches you submit here, including the current search, along with your target language and level to Perplexity through OpenRouter. Neither receives your install ID. Okiri keeps queries and results in a shared cache for 72 hours. You can turn web results off here at any time.")
+        }
     }
 }
 
@@ -540,7 +583,7 @@ private struct SmartSearchHistoryList: View {
                                               onRemove: { model.removeHistory(entry) })
                     }
                 }
-                Label("Your searches stay on this phone.", systemImage: "lock.fill")
+                Label("Your recent search history is stored on this phone.", systemImage: "lock.fill")
                     .kitSans(12)
                     .foregroundStyle(Theme.kitSoft)
                     .padding(.top, Space.lg)
@@ -652,9 +695,12 @@ private struct SmartSearchResultsList: View {
                     if model.catalogueOnly {
                         SmartSearchCatalogueNotice(state: model.catalogueState)
                     } else {
+                        if model.catalogueState.canRetry {
+                            SmartSearchCatalogueNotice(state: model.catalogueState)
+                        }
                         legacyResults
                     }
-                    if model.catalogueActionUnavailable {
+                    if model.catalogueActionUnavailable && !model.catalogueState.canRetry {
                         SmartSearchCatalogueNotice(state: .unavailable)
                     }
                 }
@@ -703,7 +749,9 @@ private struct SmartSearchResultsList: View {
         SmartSearchSectionTitle(title: "Results")
         rows
         SmartSearchWebFooter(state: model.webState)
-        if isEmpty && catalogueHits.isEmpty { SmartSearchNoResults() }
+        if isEmpty && catalogueHits.isEmpty && model.catalogueState != .loading && !model.catalogueState.canRetry {
+            SmartSearchNoResults()
+        }
     }
 
     private var rows: some View {
@@ -817,6 +865,7 @@ private struct SmartSearchCatalogueNotice: View {
         case .unsupported: note("This search is unavailable in the catalogue.")
         case .unavailable: note("The catalogue couldn’t load right now.")
         case .forbidden: note("The catalogue is unavailable for this account.")
+        case .limited: note("You’ve reached the catalogue search limit. Try again later.")
         case .idle, .loading, .ready: EmptyView()
         }
     }

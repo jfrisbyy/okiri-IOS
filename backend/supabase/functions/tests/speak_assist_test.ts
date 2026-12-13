@@ -1,5 +1,4 @@
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert/strict";
-import { APP_STORE_CONFIG } from "../_shared/config.ts";
 import { handleSpeakAssist, type SpeakAssistDeps } from "../_shared/speak_assist.ts";
 
 const bridge = {
@@ -42,7 +41,7 @@ function deps(...answers: unknown[]) {
   const ports: SpeakAssistDeps = {
     userId: () => Promise.resolve("synthetic-jwt-user"),
     consume: () => Promise.resolve(true),
-    secret: (key) => key === APP_STORE_CONFIG.aiConsent.enforceSecret ? "on" : undefined,
+    secret: () => undefined,
     aiConsent: () => Promise.resolve(true),
     fetch: () => Promise.reject(new Error("network in replay")),
     now: () => new Date(0),
@@ -120,4 +119,22 @@ Deno.test("segment assist validates third-language capability and attaches the o
     sourceLanguages: ["es"],
     words: segment.words,
   });
+});
+
+Deno.test("segment assist forwards only word indexes and text even when words carry nested private metadata", async () => {
+  const replay = deps({ spans: [] });
+  const input = { ...segment, words: segment.words.map((word) => ({ ...word, account: "private", detail: { sessionId: "private" } })) };
+  assertEquals((await handleSpeakAssist(post(input), replay.ports)).status, 200);
+  assertEquals(replay.payloads[0].words, segment.words);
+});
+
+Deno.test("a withdrawal during the lexicon lookup stops the bridge before its first completion", async () => {
+  const replay = deps({ aside: true, candidates: [] });
+  replay.ports.lookup = () => {
+    replay.ports.aiConsent = () => Promise.resolve(false);
+    return Promise.resolve([]);
+  };
+  const response = await handleSpeakAssist(post({ ...bridge, span: "shop", checkTarget: true }), replay.ports);
+  assertEquals(response.status, 403);
+  assertEquals(replay.payloads, []);
 });

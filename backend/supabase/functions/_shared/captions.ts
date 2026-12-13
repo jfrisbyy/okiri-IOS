@@ -371,9 +371,17 @@ export function bodyOf(row: CaptionRow, stale = false): Record<string, unknown> 
   };
 }
 
-function served(row: CaptionRow, cfg: Config, stale = false): Response {
+// A short cache expiry can trigger a retry. The age of the original fetch is a hard stop,
+// even for legacy rows without expires_at and even when the provider is down.
+export function remainingLifetime(row: CaptionRow, cfg: Config, now: Date): number {
+  const age = now.getTime() - Date.parse(row.fetched_at);
+  return Number.isFinite(age) && age >= 0 ? Math.max(0, cfg.refresh.metadataHardLimitDays * 86_400_000 - age) : 0;
+}
+
+function served(row: CaptionRow, cfg: Config, now: Date, stale = false): Response {
   const body = bodyOf(row, stale);
-  const cache = body.status === "ok" && !stale ? `public, max-age=${cfg.captions.clientCacheSeconds}` : "no-store";
+  const seconds = Math.min(cfg.captions.clientCacheSeconds, Math.floor(remainingLifetime(row, cfg, now) / 1000));
+  const cache = body.status === "ok" && !stale && seconds > 0 ? `public, max-age=${seconds}` : "no-store";
   return reply(body, 200, { "cache-control": cache });
 }
 
@@ -437,8 +445,8 @@ export async function handleCaptions(req: Request, deps: CaptionsDeps): Promise<
   if (variant !== null) {
     if (!deps.reverse) return reply({ status: "not_in_pool" }, 404);
     const r = await reverseCaptions(deps.reverse, videoId, lang, variant.trim());
-    const cache = r.body.status === "ok" ? `public, max-age=${c.clientCacheSeconds}` : "no-store";
-    return reply(r.body, r.status, { "cache-control": cache });
+    // Recheck the track and the active variant on each request, including after a withdrawal.
+    return reply(r.body, r.status);
   }
 
   // Pool only: never a proxy for arbitrary video ids.
@@ -451,13 +459,14 @@ export async function handleCaptions(req: Request, deps: CaptionsDeps): Promise<
     console.error(`captions: read failed: ${e instanceof Error ? e.message : String(e)}`);
     return reply({ status: "unavailable" }, 503);
   }
-  const { video, row } = read;
+  const { video } = read;
+  const row = read.row && remainingLifetime(read.row, cfg, now) > 0 ? read.row : null;
   if (!video) return reply({ status: "not_in_pool" }, 404);
 
   const fresh = row !== null && (row.expires_at === null || Date.parse(row.expires_at) > now.getTime());
-  if (row && fresh) return served(row, cfg);
+  if (row && fresh) return served(row, cfg, now);
   // Stale beats nothing whenever a refetch cannot run.
-  const fallback = (status: number, body: Record<string, unknown>) => (row ? served(row, cfg, true) : reply(body, status));
+  const fallback = (status: number, body: Record<string, unknown>) => (row ? served(row, cfg, now, true) : reply(body, status));
 
   // Enrich already asked and found no native captions: spend nothing.
   if (!row && video.transcript_status !== null && c.noFetchTranscriptStatuses.includes(video.transcript_status)) {
@@ -468,7 +477,7 @@ export async function handleCaptions(req: Request, deps: CaptionsDeps): Promise<
   // The costly path: per-IP daily allowance, then the global daily cap. Both fail CLOSED.
   try {
     if (!trusted && !(await deps.consume(`${IP_COUNTER_PREFIX}${ip}:fetch`, day, c.perIpDailyOnDemand))) {
-      return row ? served(row, cfg, true) : rateLimited(now, 86_400);
+      return row ? served(row, cfg, now, true) : rateLimited(now, 86_400);
     }
     if (!(await deps.consume(ON_DEMAND_COUNTER, day, c.onDemandDailyCap))) return fallback(503, { status: "cap_reached" });
     // A native transcript costs one credit of the shared Supadata day, so the shared captions cannot spend past
@@ -487,5 +496,5 @@ export async function handleCaptions(req: Request, deps: CaptionsDeps): Promise<
     return fallback(503, { status: "unavailable" });
   }
   await deps.store(fetched);
-  return served(fetched, cfg);
+  return served(fetched, cfg, now);
 }

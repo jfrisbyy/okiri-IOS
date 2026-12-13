@@ -132,6 +132,15 @@ export function personalAllowed(tier: "guest" | "free" | "paid", userId: string 
   return userId !== null && cfg.generation.personalTiers.includes(tier);
 }
 
+// LearnerGoal.scenarioThemes in LearnerProfile.swift. Only fixed catalogue choices can reach
+// generation. Previously published packs still participate in the local fit check before this.
+const SHARED_SCENARIOS = new Set([
+  "travel", "hotel", "train", "restaurant", "directions",
+  "work", "office", "job_interview", "meeting",
+  "studies", "university", "classroom", "family", "home", "visiting_family",
+  "culture", "museum", "festival", "exams", "exam_practice",
+]);
+
 /**
  * The need as generation sees it. For a shared tier: no personal targets on a concept lesson,
  * no interest theme (a scenario pack's theme IS the pack, so it stays). Null when the need cannot
@@ -147,7 +156,7 @@ export function generationNeed(need: LessonNeed, personal: boolean): LessonNeed 
     case "phrase_pack":
       return need.conceptId !== null ? { ...need, targets: [], theme: null } : null;
     case "scenario_pack":
-      return { ...need, targets: [] };
+      return need.theme && SHARED_SCENARIOS.has(need.theme) ? { ...need, targets: [] } : null;
     case "comprehension_check":
       return { ...need, targets: [], theme: null };
   }

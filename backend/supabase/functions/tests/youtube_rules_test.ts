@@ -86,6 +86,8 @@ Deno.test("safety: embeddable, public, not age-restricted", () => {
     return a.ok ? null : a.reason;
   };
   assertEquals(reason(item({ audio: "fr", embeddable: false })), "not_embeddable");
+  assertEquals(reason({ ...item({ audio: "fr" }), status: { privacyStatus: "public" } }), "not_embeddable");
+  assertEquals(reason({ ...item({ audio: "fr" }), status: { embeddable: true } }), "not_public");
   assertEquals(reason(item({ audio: "fr", privacy: "unlisted" })), "not_public");
   assertEquals(reason(item({ audio: "fr", rating: "ytAgeRestricted" })), "age_restricted");
   assertEquals(reason(item({ id: "short-id", audio: "fr" })), "invalid_id");
@@ -122,6 +124,8 @@ Deno.test("topics: category first, then the source's topic, then entertainment",
 
 Deno.test("refresh keeps only what is still served and allowed", () => {
   assertEquals(stillAllowed(undefined), { ok: false, reason: "gone" });
+  assertEquals(stillAllowed({ ...item(), status: { embeddable: true } }), { ok: false, reason: "incomplete_status" });
+  assertEquals(stillAllowed({ ...item(), status: { privacyStatus: "public" } }), { ok: false, reason: "incomplete_status" });
   assertEquals(stillAllowed(item({ privacy: "private" })), { ok: false, reason: "not_public" });
   assertEquals(stillAllowed(item({ rating: "ytAgeRestricted" })), { ok: false, reason: "age_restricted" });
   assertEquals(stillAllowed(item({ embeddable: false })), { ok: false, reason: "not_embeddable" });

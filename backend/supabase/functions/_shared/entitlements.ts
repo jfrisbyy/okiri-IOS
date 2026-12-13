@@ -18,11 +18,10 @@ export function personalRewriteAllowed(verified: EntitlementTier, cfg: { persona
 }
 
 /**
- * The tier a request is served at: the verified tier, except that a request may always claim
- * LESS (a paid learner previewing the free experience). A claim above the verified tier is ignored.
+ * The lessons and rewrite handlers share this ceiling. The free beta keeps both on shared content
+ * even for legacy paid accounts. A purchase cannot authorize sending private words to generation.
  */
 export function effectiveTier(claimed: EntitlementTier | null, verified: EntitlementTier): EntitlementTier {
-  const order: EntitlementTier[] = ["guest", "free", "paid"];
-  if (claimed === null) return verified;
-  return order.indexOf(claimed) < order.indexOf(verified) ? claimed : verified;
+  if (verified === "guest" || claimed === "guest") return "guest";
+  return "free";
 }

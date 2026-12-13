@@ -349,7 +349,7 @@ extension AppStore {
     func feedPracticeSnapshot(now: Date = Date()) -> FeedPracticeSnapshot {
         let weekAgo = calendar.date(byAdding: .day, value: -7, to: now) ?? now.addingTimeInterval(-7 * 86_400)
         let next = nextSmartTargetConcept(now: now)
-        let ring = profileSummary.ring
+        let ring = profileSummary(at: now).ring
         // Mastered under the rule (D6), stamped when the rule first counted it.
         let mastered = concepts
             .filter { $0.isProvenMastered }

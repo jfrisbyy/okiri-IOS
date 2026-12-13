@@ -143,13 +143,23 @@ struct ReverseVideoTests {
     @Test func theAISubtitleReplyIsReadOnlyForTheAskedLanguage() throws {
         for language in languages {
             let body: [String: Any] = [
-                "status": "ok", "source": "ai", "lang": language.code, "variant": "simple", "label": "AI subtitles",
+                "status": "ok", "source": "ai", "lang": language.code, "trackLang": language.code,
+                "videoId": "AAAAAAAAAAA", "variant": "simple", "label": "AI subtitles",
                 "segments": [["id": "a0", "text": "Alpha w1", "start": 1.0, "duration": 2.0], ["text": "  ", "start": 3, "duration": 1]],
             ]
             let data = try JSONSerialization.data(withJSONObject: body)
             let lines = ReverseSubtitles.lines(statusCode: 200, data: data, lang: language.code, videoId: "AAAAAAAAAAA")
             #expect(lines.allSatisfy { $0.language == .target(code: language.code) }, "AI lines are tagged with the feed language")
             #expect(lines.map(\.text) == ["Alpha w1"] && lines.first?.start == 1 && lines.first?.duration == 2)
+            #expect(ReverseSubtitles.lines(statusCode: 200, data: data, lang: language.code,
+                                           videoId: "AAAAAAAAAAA", variant: "natural") == lines)
+            for (field, value) in [("videoId", "BBBBBBBBBBB"), ("trackLang", "en"), ("variant", "natural"), ("source", "native")] {
+                var wrong = body
+                wrong[field] = value
+                let invalid = try JSONSerialization.data(withJSONObject: wrong)
+                #expect(ReverseSubtitles.lines(statusCode: 200, data: invalid, lang: language.code,
+                                               videoId: "AAAAAAAAAAA", variant: "simple").isEmpty)
+            }
             #expect(ReverseSubtitles.lines(statusCode: 200, data: data, lang: language.code == "xx" ? "fr" : "xx", videoId: "AAAAAAAAAAA").isEmpty,
                     "lines in another language are no lines")
             #expect(ReverseSubtitles.lines(statusCode: 404, data: data, lang: language.code, videoId: "AAAAAAAAAAA").isEmpty)
@@ -200,6 +210,30 @@ struct ReverseVideoTests {
         )
     }
 
+    @Test func releaseRejectsReverseSupplyEvenWhenACachedRolloutIsFullyOn() async throws {
+        var raw = RemoteConfig.defaults
+        raw.storeMode = false
+        raw.switches["reverse_videos"] = true
+        raw.rollouts["reverse_videos"] = RolloutRule(on: true, pct: 100)
+        let context = RolloutContext(language: "fr", installId: "fixture")
+        let release = raw.effective(channel: .testFlight, reverseEnabledInBuild: false)
+        #expect(!release.resolved(for: context).isOn(.reverseVideos))
+        #expect(!release.storeMode && release.isOn(.captionsOverlay))
+        #expect(raw.effective(channel: .development, reverseEnabledInBuild: true).isOn(.reverseVideos))
+        let rev = video("rev", reverse: true)
+        let plain = video("plain")
+        let asked = ReverseAskLog()
+        let model = FeedModel(store: EngineFixtures.store(),
+                              sources: sources(pages: [[rev, plain, news("lead")]], reverseLines: [], asked: asked), seed: 3)
+        model.remoteConfig = { release }
+        await model.load(now: now)
+        #expect(model.composeReverseShare == 0)
+        #expect(model.item(id: rev.id) == nil && !model.canMountPlayer(for: rev))
+        #expect(model.item(id: plain.id) != nil)
+        await model.prepareClip(for: rev)
+        #expect(asked.values.isEmpty)
+    }
+
     @Test func aReverseCardPlaysWithItsAISubtitlesOrNotAtAll() async throws {
         for withLines in [true, false] {
             let store = EngineFixtures.store()
@@ -227,6 +261,51 @@ struct ReverseVideoTests {
                 #expect(model.subtitleSegments(for: placed) == nil, "and never with other lines")
                 if placed.id != shown.id { #expect(model.item(id: rev.id) == nil, "a card ahead of the learner leaves the feed") }
             }
+        }
+    }
+
+    @Test func reversePlaybackRequiresTheOverlayAndBothRollouts() async {
+        let rev = video("rev", reverse: true)
+        let lines = [TranscriptSegment(id: "a0", text: "Alpha w1", start: 1, duration: 2)]
+        let inputs = PoolFeedInputs(requestId: "6f1c2a7e-0b4d-4c39-9a51-2e8f7d3b9c10", language: .french,
+                                    nativeLanguageCode: "en", level: .A1, taste: FeedTaste())
+        for name in [RemoteSwitch.reverseVideos, .captionsOverlay] {
+            let asked = ReverseAskLog()
+            let model = FeedModel(store: EngineFixtures.store(), sources: sources(pages: [], reverseLines: lines, asked: asked), seed: 4)
+            var disabled = RemoteConfig.defaults
+            disabled.switches[name.rawValue] = false
+            model.remoteConfig = { disabled }
+            #expect(!RemoteKillSwitches.allows(rev, config: disabled))
+            #expect(RemoteKillSwitches.allows(video("plain"), config: disabled))
+            #expect(model.reverseShare(for: inputs) == 0)
+            await model.prepareClip(for: rev)
+            #expect(asked.values.isEmpty && !model.canMountPlayer(for: rev))
+
+            let next = video("rev2", reverse: true)
+            model.remoteConfig = { .defaults }
+            await model.prepareClip(for: next)
+            #expect(model.canMountPlayer(for: next))
+            var narrowed = RemoteConfig.defaults
+            narrowed.rollouts[name.rawValue] = RolloutRule(on: false, pct: 0)
+            model.remoteConfig = { narrowed }
+            #expect(model.reverseShare(for: inputs) == 0 && model.composeReverseShare == 0)
+            #expect(!model.canMountPlayer(for: next), "a switch change also applies to prepared cards")
+        }
+    }
+
+    @Test func unusableReverseLinesNeverMountAPlayer() async {
+        for line in [
+            TranscriptSegment(id: "a0", text: "Alpha", start: 0, duration: 2, language: .english),
+            TranscriptSegment(id: "a0", text: "  ", start: 0, duration: 2),
+            TranscriptSegment(id: "a0", text: "Alpha", start: 60, duration: 2),
+            TranscriptSegment(id: "a0", text: "Alpha", start: 0, duration: 0)
+        ] {
+            let rev = video("rev", reverse: true)
+            let model = FeedModel(store: EngineFixtures.store(),
+                                  sources: sources(pages: [], reverseLines: [line], asked: ReverseAskLog()), seed: 4)
+            await model.prepareClip(for: rev)
+            #expect(model.preparationState(for: rev) == .unavailable)
+            #expect(!model.canMountPlayer(for: rev))
         }
     }
 

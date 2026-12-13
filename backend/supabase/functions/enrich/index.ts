@@ -143,7 +143,8 @@ async function enrich(lang: LanguageConfig, opts: { tagFirst: string[] } = { tag
       // A French-variant retry can cost a second credit.
       if (timeLeft() <= 0 || creditsLeft < 2) { status = "partial"; break; }
       // Wave 5 (source pages): captions already fetched on a first play are read, never paid for twice.
-      const outcome = await storedCaptions(db, v.id, lang.code) ?? await fetchNativeTranscript(client, v.id, lang.code);
+      const cached = await storedCaptions(db, v.id, lang.code);
+      const outcome = cached ?? await fetchNativeTranscript(client, v.id, lang.code);
       credits += outcome.credits;
       creditsLeft -= outcome.credits;
       stats.processed = Number(stats.processed) + 1;
@@ -154,8 +155,13 @@ async function enrich(lang: LanguageConfig, opts: { tagFirst: string[] } = { tag
           const rankOf = hasFrequencyList ? await frequencyRanks(db, lang.code, outcome.segments) : undefined;
           const result = await analyse(v, outcome.segments, rankOf, cfg, lex);
           topicHeads.set(v.id, transcriptHead(outcome.segments, cfg.topics.classifierTranscriptWords)); // FE-4
-          await seedTranscriptCache(cacheWriter(db), v.id, lang.code, outcome.segments, outcome.lang, new Date()); // C1: the app's first view is a cache hit
-          await storeEnrichCaptions(db, v.id, lang.code, outcome.lang, outcome.segments); // shared captions
+          // Reprocessing a first-play cache hit is not a fresh fetch. Rewriting either
+          // store here would grant an additional 30 days to the original transcript.
+          if (!cached) {
+            const fetchedAt = new Date(checkedAt);
+            await seedTranscriptCache(cacheWriter(db), v.id, lang.code, outcome.segments, outcome.lang, fetchedAt);
+            await storeEnrichCaptions(db, v.id, lang.code, outcome.lang, outcome.segments, fetchedAt);
+          }
           await update(db, v.id, {
             pool_status: "ready",
             requires_target_transcript: false,

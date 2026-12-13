@@ -56,7 +56,7 @@ async function refresh(lang: LanguageConfig, opts: { backfillRegions: boolean } 
   const stats: Record<string, number | boolean> = {
     videosChecked: 0, videosRefreshed: 0, videosDeleted: 0, channelRejectedDeleted: 0, hardLimitDeleted: 0,
     channelsRefreshed: 0, channelsGone: 0, rejectedPurged: 0, searchUsagePurged: 0, stoppedByQuota: false,
-    backfillRegions: opts.backfillRegions, regionRestricted: 0,
+    backfillRegions: opts.backfillRegions, regionRestricted: 0, incompleteStatus: 0,
   };
   let calls = 0;
   let stopped = false;
@@ -80,8 +80,13 @@ async function refresh(lang: LanguageConfig, opts: { backfillRegions: boolean } 
         console.error(`refresh details: ${r.reason}`);
         continue;
       }
-      const byId = new Map((r.value.items ?? []).map((i: YTVideoItem) => [i.id, i]));
+      if (!Array.isArray(r.value.items)) {
+        console.error("refresh details: invalid video list, skipping batch");
+        continue;
+      }
+      const byId = new Map(r.value.items.map((i: YTVideoItem) => [i.id, i]));
       const keep = [];
+      const retry: string[] = [];
       const drop: Array<{ id: string; reason: string }> = [];
       for (const id of batch) {
         const item = byId.get(id);
@@ -90,7 +95,14 @@ async function refresh(lang: LanguageConfig, opts: { backfillRegions: boolean } 
           const row = refreshColumns(item!, nowIso, cfg.ingest.descriptionMaxChars);
           if (row.region_allowed !== null || row.region_blocked !== null) stats.regionRestricted = Number(stats.regionRestricted) + 1;
           keep.push(row);
-        } else drop.push({ id, reason: verdict.reason });
+        } else if (verdict.reason === "incomplete_status") retry.push(id);
+        else drop.push({ id, reason: verdict.reason });
+      }
+      if (retry.length) {
+        // Hide uncertain rows without advancing the refresh clock or removing their derivatives.
+        const { error } = await db.from("videos").update({ privacy_status: null }).in("id", retry);
+        if (error) throw new Error(`quarantine incomplete video status failed: ${error.message}`);
+        stats.incompleteStatus = Number(stats.incompleteStatus) + retry.length;
       }
       stats.videosChecked = Number(stats.videosChecked) + batch.length;
       if (keep.length) {

@@ -149,13 +149,15 @@ Deno.test("a lookup without generation, unknown and expired originals", async ()
   assertEquals(await levelVersion(old.deps, { originalId: old.id, language: "fr", level: "A1" }), { ok: false, error: "expired" });
 });
 
-Deno.test("entitlements: only a verified paid tier gets personal rewrites; a claim never exceeds the verified tier", async () => {
+Deno.test("the free beta only serves shared rewrites, including for a legacy verified paid account", async () => {
   assert(personalRewriteAllowed("paid"));
   assert(!personalRewriteAllowed("free") && !personalRewriteAllowed("guest"));
   assertEquals(effectiveTier("paid", "free"), "free", "an unconfirmed paid claim is free");
   assertEquals(effectiveTier("paid", "guest"), "guest");
   assertEquals(effectiveTier("free", "paid"), "free", "a paid learner may preview the free experience");
-  assertEquals(effectiveTier(null, "paid"), "paid");
+  for (const claim of [null, "paid", "free", "guest"] as const) {
+    assert(!personalRewriteAllowed(effectiveTier(claim, "paid")), "a past purchase cannot authorize private data in generation");
+  }
   const e = new MemoryEntitlements();
   e.tiers.set("u1", "paid");
   assertEquals(await e.tierOf(null), "guest");

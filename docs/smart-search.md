@@ -15,7 +15,14 @@ the field is already wide and the page cross-fades.
 
 **With nothing typed:** the recent searches for the current target language. Each one can be
 tapped to search again or removed. "Clear" empties the list, together with every topic those
-searches raised in For you. A line says "Your searches stay on this phone."
+searches raised in For you. Recent search history is stored on the phone.
+
+**Web results** start off. Turning them on opens a disclosure that explains what OpenRouter
+and Perplexity receive, the 72-hour shared cache and how to turn off the feature. Choosing
+“Allow until Search closes” includes the current submitted search. Unsubmitted drafts and
+classroom requests never go to the web provider. Turning off web results cancels the current
+web task and removes web rows and their AI answer. Closing Search or changing the learner,
+target, level or workspace clears permission. Other search sources work independently.
 
 **After a search: one combined page, not tabs.**
 1. **Top answer, by intent** (`SmartSearchIntentClassifier`, on the device and instant):
@@ -65,13 +72,34 @@ the app's dark look and any light-mode token change.
 |---|---|---|---|
 | Library, lessons | On the device (`SmartSearchLocal`) | yes | none needed |
 | Videos | Backend `search` (pool first, then live YouTube) | **yes, new**: live YouTube for a signed-out install within 3 searches per install per day and 10 per IP per day, inside the existing app-wide `user_search` unit reserve | Pool and shared cache first. Signed-in learners keep the per-user cap (10 per day). `SMART_SEARCH_ANON_VIDEO_LIVE=0` turns signed-out live search off. |
-| Web | **New** backend `web-search`: Perplexity `perplexity/sonar` through OpenRouter (the existing server key) | yes | 72 h shared cache (hits are free and uncounted); 5 per minute and 25 per day per install; 15 per minute and 80 per day per IP; **500 per day globally**; also metered against the LLM day budget (`LLM_DAILY_BUDGET_MICRO_USD`) |
+| Web | **New** backend `web-search`: Perplexity `perplexity/sonar` through OpenRouter (the existing server key) | with explicit web consent | 72 h shared cache (hits are free and uncounted); 5 per minute and 25 per day per install; 15 per minute and 80 per day per IP; **500 per day globally**; also metered against the LLM day budget (`LLM_DAILY_BUDGET_MICRO_USD`) |
 | News and posts | Backend `originals` list, by the topic nodes the query's words name on the topic tree (e.g. "basketball" → Basketball) | yes | public metadata, cached by the CDN for 120 s |
 | Books | **Not built** (see follow-ups) | — | — |
 
 NewsService (NewsAPI, retired) is not used.
 
 ### Typed catalogue discovery
+
+`typed-search` serves public catalogue metadata to guests and members. The wire scope
+`personal` identifies the app workspace and grants no access to private records. The server
+returns `forbidden` for class requests and `unsupported` for tags without a reviewed catalogue.
+Neither path falls back to another provider.
+
+The provisional limits in `CONFIG.typedSearch` count each query, preview and open in both a
+minute and a UTC day window. Guests send the project key and a UUID in `x-okiri-install`.
+The gateway must supply the client IP through trusted forwarding headers and strip spoofed values.
+Only a salted hash of the IP reaches the limiter. Members send their session bearer, which the
+backend verifies before counting against their user ID. Invalid sessions receive HTTP 401.
+
+| Caller | Per minute | Per day |
+|---|---:|---:|
+| Guest install | 15 | 150 |
+| Guest IP | 90 | 1,500 |
+| Verified member | 30 | 500 |
+
+HTTP 429 includes `Retry-After`. The endpoint refuses unmetered reads if the limiter fails or
+a guest IP is missing. The app keeps results from other providers and shows a notice. Submitting
+the same query again retries just the failed catalogue.
 
 `POST /functions/v1/typed-search` accepts `{v: 1, language: "fr", scope: {kind: "personal"}, query: {kind: "hashtag", value: "#example"}}`. A whole authored tag uses Unicode NFC and lowercase while preserving accents and script. `C#` is a text query. `lookup` remains delegated to the existing lesson and language lookup surfaces.
 
@@ -84,24 +112,37 @@ The public adapter reads eligible pool videos and their channels, plus current, 
 ```
 POST /functions/v1/web-search
 headers: apikey + Authorization: Bearer <anon/publishable key, or the session>, x-okiri-install: <install uuid>
-{ "q": "recette poulet", "language": "fr", "level": "A2", "answer": true }
+{ "q": "recette poulet", "language": "fr", "level": "A2", "answer": true, "webConsent": true }
 
 200 { query, language, level,
       results: [{ title, site, url, date|null, imageUrl|null }],      // cited pages, in the search's order
       answer: { label: "AI", text, language, level, sources: [{ title, site, url }] } | null,
       cached }
 400 bad request (including no install id) · 413 body too large
+403 { error: "web_consent_required" }
 429 { error: "install_cap" | "ip_cap" | "global_cap" } + retry-after
-503 { error: "no_key" | "budget" | "limiter_unavailable" } · 502 { error: "search_failed" }
+503 { error: "no_key" | "budget" | "limiter_unavailable" | "route_unavailable" } · 502 { error: "search_failed" }
 ```
 
-The order of work is cheapest first: validation, then the cache, then the key check, then the
-per-install, per-IP and global limits, then one Perplexity call. The model is asked for pages
+The updated `web-search` function requires the app’s explicit `webConsent: true` assertion
+on each request before reading the cache or contacting a provider. This includes searches
+without an AI answer. Older builds that omit this field receive HTTP 403. The flag is a
+client assertion and does not create a server-side permission record.
+
+After validation and consent, the function checks the shared cache. Keys in the `web-v2`
+namespace use the normalized query with accents intact, language, level and answer setting.
+The old accent-folded entries are ignored. A live search requires a key, the exact approved
+model, a trusted gateway IP and successful per-install, per-IP and global limit checks.
+A missing IP or failed limiter returns 503. Verify the gateway overwrites client forwarding
+headers. OpenRouter is restricted to Perplexity Sonar with a single allowed host,
+`allow_fallbacks: false`, `data_collection: "deny"` and `zdr: true`. A standby key can
+retry the same service. Verify a compatible endpoint exists before enabling the route.
+The model is asked for pages
 written in the target language and, for topic searches, for an answer in that language at the
 learner's level, at most 3 short sentences, citing results with [n] markers. The answer is kept
 only if at least one marker points at a cited page. The markers, markdown and links are stripped
 and the sources travel as structured fields. Nothing reaches the model but the normalised query
-and the language name and level. No user id, install id or IP is cached.
+and the language name and level. The cache contains no user ID, install ID or IP.
 
 ## Feed signal (FE-16)
 
@@ -228,7 +269,7 @@ If it conflicts, re-apply these three changes by hand.
    ```
    curl -s -X POST "$URL/functions/v1/web-search" -H "apikey: $ANON" -H "Authorization: Bearer $ANON" \
      -H "x-okiri-install: 00000000-0000-4000-8000-000000000001" -H "content-type: application/json" \
-     -d '{"q":"recette poulet","language":"fr","level":"A2"}'
+     -d '{"q":"recette poulet","language":"fr","level":"A2","webConsent":true}'
    ```
    Expect `results` with titles, sites and URLs, and, usually, an `answer` labelled AI with
    `sources`. Repeat the call and expect `"cached": true`.
@@ -271,9 +312,20 @@ If it conflicts, re-apply these three changes by hand.
 
 ## Catalogue validation
 
+For the coordinated catalogue rollout, verify the member and guest counters from 0013 and
+0027 and the source-page prerequisites in 0023, 0026, 0029–0031 and 0034. Apply the reviewed
+`0036_source_catalogue_paging.sql` before enabling the updated `source` and `typed-search`
+functions. The v2 `source` handler needs the four `source_*_catalogue(p jsonb)` functions.
+The public typed adapter uses `feed_v2_eligible` and publisher tables directly. A missing
+catalogue RPC fails with HTTP 503, including on exact opens, to avoid bypassing current
+visibility checks. After deployment, verify a guest and a member can open the same public
+source, fetch its next page, and revalidate an item. Also verify a withdrawn item cannot open.
+
 Run `ios/tools/linuxbuild/run.sh --filter 'SmartSearch|SourcePage'` for request scope, source paging,
 exact item identity and query submission. Run `PG_IMAGE=postgres:17 bash backend/tools/pg-check/run_source_pages_check.sh`
-for the catalogue SQL, and the backend Node test shim for handler coverage.
+for the catalogue SQL. In `backend/supabase/functions` run
+`deno test --allow-read tests/typed_search_test.ts tests/search_cache_test.ts tests/source_page_test.ts tests/web_search_test.ts`.
+The Node test shim skips the production handler tests.
 
 The iOS selectors `OkiriUITests/OkiriUITests/testSmartSearchOpensCreatorProfilePlaysItemAndReturns`
 and `OkiriUITests/OkiriUITests/testSearchSourceArticleAndBack` exercise the Search button with

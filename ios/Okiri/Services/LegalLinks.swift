@@ -66,14 +66,37 @@ nonisolated enum LegalLinks {
 
 /// Settings → Privacy: the words for the AI consent (kit §4.6). English UI copy.
 nonisolated enum AIConsentCopy {
-    static let title = "Kiri and speaking use AI services"
-    static let body = "To reply to you, check your answers and understand your voice, Okiri sends your messages and recordings to our AI providers: OpenRouter (which passes them to an AI model) and ElevenLabs (voice and speech recognition). They process it to give you an answer. We don't sell it, and we don't use it for advertising."
-    static let journalProcessing = "For speaking journals, Okiri may send audio for speech recognition and transcript text for hints and recaps. These services process it to provide those features."
-    static let journalStorage = "Your saved journal stays on this device. Private backup and speech training require separate permissions."
-    static let allow = "Allow and continue"
+    static let title = "Allow online AI for practice?"
+    static let body = "For replies, safety checks, translations and practice, Okiri sends messages, answers, selected words and sentences, and learning context such as your level and saved words through OpenRouter to OpenAI. If you use Kiri’s memory, this can include facts you’ve shared."
+    static let journalProcessing = "ElevenLabs receives recordings to transcribe and text to read aloud. Okiri’s speech service may also transcribe audio. For speaking hints and recaps, Okiri sends transcripts, language and level through OpenRouter to Google Gemini."
+    static let journalStorage = "Saved journals stay on this device. Saving audio is optional. This permission doesn’t enable speech training or web search."
+    static let choice = "You can turn this off in Profile → Privacy and legal. Browsing and saved practice remain available. If you allow it, retry your action."
+    static let allow = "Allow AI processing"
     static let notNow = "Not now"
     static let learnMore = "Learn more in our Privacy Policy"
-    static let settingsToggle = "Use AI services for Kiri and speaking"
-    static let settingsOnFooter = "Online AI processing applies when you use Kiri, a scene, the translator or speaking practice."
-    static let settingsOffFooter = "Kiri, scenes, the translator and speaking practice will ask again before anything is sent. Videos, captions and lessons work as before."
+    static let settingsToggle = "Allow online AI for practice"
+    static let settingsOnFooter = "You allow OpenRouter, OpenAI, Google Gemini and ElevenLabs to process text or audio for practice. Turn this off to stop new requests from this device."
+    static let settingsOffFooter = "Online replies, translations and speech processing need permission. Browsing and saved practice remain available."
+    static let settingsGuestFooter = "Sign in to allow online AI for practice. You can browse and practice saved words as a guest."
+
+}
+
+/// Kept in sheet state only. Preview and share use the same text, with no logs or identifiers.
+nonisolated struct SupportDraft: Sendable {
+    enum Category: String, CaseIterable, Sendable {
+        case bug = "Something went wrong"
+        case language = "Language correction"
+        case safety = "Safety"
+        case idea = "Suggestion"
+    }
+
+    static let limit = 1_000
+    var category: Category = .bug
+    var text = ""
+
+    var report: String? {
+        let body = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !body.isEmpty, text.count <= Self.limit else { return nil }
+        return "Okiri • \(category.rawValue)\n\(LegalLinks.versionLine())\n\n\(body)"
+    }
 }

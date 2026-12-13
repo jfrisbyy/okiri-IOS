@@ -199,18 +199,18 @@ nonisolated struct SourcePageModel: Hashable, Sendable {
     /// The page for `wire`, or nil when the answer is for another version, language or source.
     static func build(ref: SourceRef, wire: SourcePageWire, language: FeedLanguage, learnerLevel: CEFRLevel,
                       opening: FeedItem? = nil, tree: FeedTopicTree = .bundled,
-                      allowsReverse: Bool = true, scope: SourcePageScope = .personal) -> SourcePageModel? {
+                      scope: SourcePageScope = .personal) -> SourcePageModel? {
         let matchesID = ref.kind == .video && wire.pagination != nil
             ? wire.id == ref.id
             : wire.id.lowercased() == ref.id.lowercased()
         guard wire.v == SourcePageWire.version, wire.language == language.code,
               wire.kind == ref.kind.rawValue, matchesID else { return nil }
         let layout = SourcePageLayout(rawValue: wire.layout) ?? (ref.kind == .news ? .news : .shows)
-        // Wave 5 integration: reverse videos are off under the `reverse_videos` kill switch and in store mode (their
-        // subtitles come from YouTube captions), so the page lists none then, as the feed composes none.
+        // Source pages open Watch, which cannot request a checked reverse subtitle variant.
+        // Exclude those entries even if an older or cached response still includes them.
         let entries = uniqueEntries(wire.episodes.compactMap {
             entry(from: $0, language: language, learnerLevel: learnerLevel, tree: tree)
-        }.filter { allowsReverse || !$0.reverse })
+        }.filter { !$0.reverse })
         let byId = Dictionary(entries.map { ($0.videoId, $0) }, uniquingKeysWith: { a, _ in a })
         let articles = uniqueArticles(wire.articles.compactMap {
             PoolFeedDecoding.item(from: $0, language: language, tree: tree)
@@ -279,7 +279,7 @@ nonisolated struct SourcePageModel: Hashable, Sendable {
             return FeedFollowHandle(kind: handle.kind, ref: handle.ref, label: name)
         }
         return SourcePageModel(ref: ref, header: header, layout: layout, sections: sections,
-                               resume: resume(from: opening, ref: ref, allowsReverse: allowsReverse), notice: notice,
+                               resume: resume(from: opening, ref: ref), notice: notice,
                                continuation: SourcePageContinuation(wire: wire, kind: ref.kind),
                                usesIncrementalContract: wire.pagination != nil, eligibleFollowHandle: eligibleFollowHandle)
     }
@@ -326,9 +326,9 @@ nonisolated struct SourcePageModel: Hashable, Sendable {
     }
 
     /// "Keep watching from here": the opening card was a clip of this source with enough left after it.
-    static func resume(from item: FeedItem?, ref: SourceRef, allowsReverse: Bool = true) -> SourcePageResume? {
+    static func resume(from item: FeedItem?, ref: SourceRef) -> SourcePageResume? {
         guard let item, let source = SourceRef.of(item), source.key == ref.key, item.kind == .clip,
-              allowsReverse || !ReverseVideo.isReverse(item), let video = item.video,
+              !ReverseVideo.isReverse(item), let video = item.video,
               let end = video.clipEnd, end.isFinite, end >= 0,
               Double(video.durationSeconds) - end >= Tuning.sourcePageResumeMinRemaining else { return nil }
         return SourcePageResume(videoId: video.videoId, title: item.title, channel: item.source.creator,

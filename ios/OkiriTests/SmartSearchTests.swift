@@ -255,6 +255,7 @@ struct SmartSearchWireTests {
         {"query":"q","language":"zz","level":"A2","cached":false,
          "results":[{"title":"Page A","site":"a.example","url":"https://www.a.example/x","date":"2026-12-01","imageUrl":"https://i/a"},
                     {"title":"","site":"b.example","url":"https://b.example/y","date":null,"imageUrl":null},
+                    {"title":"No HTTPS","site":"c.example","url":"http://c.example"},
                     {"title":"Bad","site":"c","url":"javascript:alert(1)","date":null,"imageUrl":null}],
          "answer":{"label":"AI","text":"Short answer.","level":"A2","sources":[{"title":"Page A","site":"a.example","url":"https://www.a.example/x"}]}}
         """
@@ -271,6 +272,8 @@ struct SmartSearchWireTests {
         """
         #expect(try JSONDecoder().decode(SmartSearchWebWire.self, from: Data(noSources.utf8)).aiAnswer == nil,
                 "an AI answer is never shown without sources")
+        let insecure = json.replacingOccurrences(of: "https://www.a.example", with: "http://www.a.example")
+        #expect(try JSONDecoder().decode(SmartSearchWebWire.self, from: Data(insecure.utf8)).aiAnswer == nil)
     }
 
     @Test func originalsBecomeNewsAndPostsWithTheirTopicNodes() throws {
@@ -386,14 +389,15 @@ struct SmartSearchRequestTests {
     @Test func aSignedOutRequestCarriesTheProjectKeyAndTheInstallIdButNoUser() throws {
         let request = try #require(SmartSearchRequests.post(
             function: "web-search",
-            body: SmartSearchRequests.webBody(query: "topic", languageCode: "zz", level: .A2, answer: true),
+            body: SmartSearchRequests.webBody(query: "topic", languageCode: "zz", level: .A2, answer: true, webConsent: true),
             anonKey: "anon-key", sessionToken: nil, installId: "inst-1", timeout: 5))
         #expect(request.value(forHTTPHeaderField: "apikey") == "anon-key")
         #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer anon-key")
         #expect(request.value(forHTTPHeaderField: SmartSearchRequests.installHeader) == "inst-1")
         #expect(request.url?.path.hasSuffix("/functions/v1/web-search") == true)
         let body = try #require(request.httpBody.flatMap { try JSONSerialization.jsonObject(with: $0) as? [String: Any] })
-        #expect(Set(body.keys) == ["q", "language", "level", "answer"])
+        #expect(Set(body.keys) == ["q", "language", "level", "answer", "webConsent"])
+        #expect(body["webConsent"] as? Bool == true)
         #expect(body["level"] as? String == "A2")
     }
 
@@ -406,6 +410,9 @@ struct SmartSearchRequestTests {
     @Test func webFailuresReadAsALimitOrAServiceProblem() {
         #expect(SmartSearchRequests.webFailure(status: 429) == .limit)
         #expect(SmartSearchRequests.webFailure(status: 502) == .service)
+        #expect(SmartSearchRequests.webFailure(status: 503, data: Data(#"{"error":"budget"}"#.utf8)) == .limit)
+        #expect(SmartSearchRequests.webFailure(status: 503, data: Data(#"{"error":"limiter_unavailable"}"#.utf8)) == .service)
+        #expect(SmartSearchRequests.webFailure(status: 503, data: Data(#"{"error":"no_key"}"#.utf8)) == .notConfigured)
     }
 }
 
@@ -537,7 +544,7 @@ private struct StubSources: SmartSearchSources {
     var newsRows: [SmartSearchResult] = []
 
     func videos(query: String, languageCode: String, installId: String) async -> [SmartSearchResult] { videoRows }
-    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool, installId: String) async -> SmartSearchWebOutcome { web }
+    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool, webConsent: Bool, installId: String) async -> SmartSearchWebOutcome { web }
     func originals(topicIds: [Int]) async -> [SmartSearchResult] { newsRows }
 }
 
@@ -548,7 +555,7 @@ private actor DelayedSearchSources: SmartSearchSources {
         await withCheckedContinuation { videoCalls["\(languageCode):\(query)"] = $0 }
     }
 
-    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool,
+    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool, webConsent: Bool,
              installId: String) async -> SmartSearchWebOutcome { .results([], answer: nil) }
 
     func originals(topicIds: [Int]) async -> [SmartSearchResult] { [] }
@@ -577,6 +584,8 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
     private var holdClassBPage = false
     private var heldClassBPage: CheckedContinuation<Void, Never>?
     private var publisherEntryAvailable = true
+    private var limited = false
+    private(set) var webQueries: [String] = []
     private(set) var legacyCalls = 0
     private(set) var searchCalls: [SmartSearchCatalogueScope] = []
     private(set) var opened: [SmartSearchCatalogueTarget] = []
@@ -595,6 +604,7 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
 
     func changeClassBState(to name: String) { classBState = name }
     func withdrawPublisherEntry() { publisherEntryAvailable = false }
+    func limitCatalogue(_ value: Bool) { limited = value }
 
     func delayClassBPage() { holdClassBPage = true }
 
@@ -646,9 +656,11 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
         return []
     }
 
-    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool,
+    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool, webConsent: Bool,
              installId: String) async -> SmartSearchWebOutcome {
         legacyCalls += 1
+        webQueries.append(query)
+        #expect(webConsent)
         return .unavailable(.service)
     }
 
@@ -660,6 +672,10 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
     func catalogue(query: SmartSearchTypedQuery, languageCode: String, scope: SmartSearchCatalogueScope,
                    installId: String) async -> SmartSearchCatalogueResponse? {
         searchCalls.append(scope)
+        if limited {
+            return SmartSearchCatalogueResponse.decode(Data(), languageCode: languageCode, scope: scope,
+                                                       queryKind: query.kind, httpStatus: 429)
+        }
         if query == .text("Le Phare catalogue"), languageCode == "fr", scope == .personal {
             let publishers = cases["French NFC and case"]?.hits.filter {
                 $0.target == .source(kind: "news", id: "le-phare.example")
@@ -735,6 +751,7 @@ struct SmartSearchModelTests {
                                                     topics: [FeedTopicWeight(id: 1203, w: 1)])])
         let model = SmartSearchModel(store: store, sources: sources, historyStore: history, tree: try SS.tree())
         let before = store.feedTaste.affinity(for: .sports)
+        model.allowWebSearch(in: try #require(model.currentContext))
 
         model.submit("basketball")
         await settle(model)
@@ -753,10 +770,69 @@ struct SmartSearchModelTests {
         #expect(history.activeTopicIds(for: guestFrench).contains(1203))
     }
 
+    @Test func webSearchRequiresExplicitConsentAndWithdrawalPreservesOtherResults() async throws {
+        let store = AppStore(persistence: nil)
+        let video = SS.video("v1", title: "Basketball tricks", fallback: .sports)
+        let web = SS.row("w1", .web, title: "Basketball page")
+        let source = SmartSearchSource(title: "A", site: "a.example", url: "https://a.example")
+        let answer = SmartSearchAIAnswer(text: "Short.", level: .A2, sources: [source])
+        let model = SmartSearchModel(store: store, sources: StubSources(videoRows: [video], web: .results([web], answer: answer)),
+                                     historyStore: SearchHistoryStore(defaults: nil), tree: try SS.tree())
+        model.submit("basketball")
+        await settle(model)
+        #expect(!model.webSearchEnabled)
+        #expect(model.webState == .idle)
+        #expect(model.page?.ranked.map(\.kind) == [.video])
+        let context = try #require(model.currentContext)
+        model.allowWebSearch(in: context)
+        await settle(model)
+        #expect(model.topAnswer == .ai(answer))
+        #expect(model.canOpen(source, generation: model.generation))
+        model.setFilter(.web)
+        model.disableWebSearch()
+        #expect(!model.canOpen(source, generation: model.generation))
+        #expect(model.page?.filter == nil)
+        #expect(model.page?.ranked.map(\.kind) == [.video])
+        var saved = EngineFixtures.gap("saved", concept: nil, sourceType: .reading)
+        saved.englishTranslation = "another topic"
+        store.gaps = [saved]
+        model.submit("another topic")
+        await settle(model)
+        #expect(model.webState == .idle)
+        #expect(model.page?.ranked.contains(where: { $0.kind == .library }) == true)
+        model.allowWebSearch(in: context)
+        model.close()
+        #expect(!model.webSearchEnabled)
+    }
+
+    @Test func webSearchNeverUsesDraftsOrAStaleAccountsApproval() async throws {
+        let spy = try catalogueSpy()
+        let store = AppStore(persistence: nil)
+        var account = SmartSearchModel.Account.guest
+        let model = SmartSearchModel(store: store, sources: spy, historyStore: SearchHistoryStore(defaults: nil),
+                                     tree: try SS.tree(), account: { account })
+        let guest = try #require(model.currentContext)
+        model.edit("draft only", isComposing: false)
+        model.allowWebSearch(in: guest)
+        try await Task.sleep(for: .milliseconds(400))
+        #expect(await spy.webQueries.isEmpty)
+        model.submit("first query")
+        await settle(model)
+        #expect(await spy.webQueries == ["first query"])
+        _ = store.beginSession(userId: "member")
+        account = .signedIn("member")
+        model.allowWebSearch(in: guest)
+        model.submit("second query")
+        await settle(model)
+        #expect(!model.webSearchEnabled)
+        #expect(await spy.webQueries == ["first query"])
+    }
+
     @Test func aTranslationSearchStartsItsCardBeforeAnyNetworkSourceAndAWebFailureIsQuiet() async throws {
         let store = AppStore(persistence: nil)
         let model = SmartSearchModel(store: store, sources: StubSources(web: .unavailable(.limit)),
                                      historyStore: SearchHistoryStore(defaults: SS.defaults()), tree: try SS.tree())
+        model.allowWebSearch(in: try #require(model.currentContext))
         model.submit("how do you say good morning")
         #expect(model.topAnswer == .translation(english: "good morning"), "the card starts at once")
         await settle(model)
@@ -909,6 +985,28 @@ struct SmartSearchModelTests {
         #expect(unfollows.first?.properties["ref"] == .string("1104"))
         #expect(unfollows.first?.properties["targetLanguage"] == .string("fr"))
         #expect(relaunched.follows.list(language: "fr").followedTopics.isEmpty)
+    }
+
+    @Test func retryingLimitedCatalogueKeepsOtherResultsAndDoesNotRepeatProviderCalls() async throws {
+        let spy = try catalogueSpy()
+        await spy.limitCatalogue(true)
+        let model = SmartSearchModel(store: AppStore(persistence: nil), sources: spy,
+                                     historyStore: SearchHistoryStore(defaults: nil), tree: try SS.tree())
+        model.submit("Le Phare catalogue")
+        await settle(model)
+        #expect(model.catalogueState == .limited)
+        #expect(model.catalogueHits.isEmpty)
+        let calls = await spy.legacyCalls
+        let generation = model.generation
+        #expect(calls > 0)
+        await spy.limitCatalogue(false)
+        model.submit()
+        await settle(model)
+        #expect(model.generation == generation)
+        #expect(model.catalogueState == .ready)
+        #expect(!model.catalogueHits.isEmpty)
+        #expect(await spy.legacyCalls == calls)
+        #expect(await spy.searchCalls == [.personal, .personal])
     }
 
     @Test func typedPublisherAndCreatorTapCreateScopedProfilesAndReturnToSearch() async throws {

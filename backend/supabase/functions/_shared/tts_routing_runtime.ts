@@ -24,14 +24,6 @@ export function ttsRoutingDeps(): TtsRoutingDeps {
       }
       return data ? new Uint8Array(await data.arrayBuffer()) : null;
     },
-    async ttsCachePut(path, audio) {
-      const { error } = await bucket().upload(path, audio, {
-        contentType: "audio/mpeg",
-        cacheControl: String(TTS_ROUTING_CONFIG.objectCacheControlSeconds),
-        upsert: true,
-      });
-      if (error) throw new Error(error.message);
-    },
     planOf: (userId) => plans.planOf(userId),
   };
 }

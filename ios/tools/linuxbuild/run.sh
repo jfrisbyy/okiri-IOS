@@ -67,7 +67,7 @@ if command -v python3 >/dev/null 2>&1 && ! python3 "$IOS/tools/privacy_manifest_
   rm -rf "$T/Sources" "$T/Tests" "$T/Resources" "$T/Fixtures"
   exit 1
 fi
-docker run --rm -v "$T":/work -w /work "$IMAGE" swift test "$@" > "$T/log.txt" 2>&1
+docker run --rm -e OKIRI_BEGINNER_LOAD_TRIAL -v "$T":/work -w /work "$IMAGE" swift test "$@" > "$T/log.txt" 2>&1
 code=$?
 grep -E "error:|warning:|✘|Test run with|Build complete|Fatal error" "$T/log.txt" | grep -v '^\s*|' | sort -u | head -80
 echo "--- exit=$code  full log: $T/log.txt"

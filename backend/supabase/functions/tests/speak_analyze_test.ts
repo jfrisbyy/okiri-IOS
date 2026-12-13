@@ -85,3 +85,13 @@ Deno.test("a fabricated transcript quote is refused without echoing it in the er
   assertEquals(response.status, 502);
   assertEquals(await response.json(), { error: "invalid analysis reply" });
 });
+
+Deno.test("a withdrawal while the recap is being prepared blocks provider access", async () => {
+  const ports = deps(true);
+  ports.consume = () => {
+    ports.aiConsent = () => Promise.resolve(false);
+    return Promise.resolve(true);
+  };
+  const report = await handleSpeakAnalyze(request(), ports, () => new StubLlm({}));
+  assertEquals(report.status, 403);
+});

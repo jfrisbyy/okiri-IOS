@@ -154,3 +154,11 @@ Deno.test("v1 events keep passing (older builds, the four existing views)", () =
   assert(r.ok);
   if (r.ok) assertEquals(r.rows[0].event_id, null);
 });
+
+Deno.test("a displayed lookup records no word, text, lemma or card", () => {
+  const event = fixtureEvent("lookup_shown");
+  assertEquals(problem(event), null);
+  for (const key of ["word", "text", "lemmaId", "itemId"]) {
+    assert(problem({ ...event, properties: { ...event.properties, [key]: "sensitive" } }) !== null);
+  }
+});

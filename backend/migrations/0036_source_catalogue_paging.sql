@@ -50,7 +50,7 @@ as $$
   where v.channel_id = p ->> 'channelId'
     and v.pool_status in ('ready', 'candidate')
     and v.visibility = 'all'
-    and (v.privacy_status is null or v.privacy_status = 'public')
+    and v.privacy_status = 'public'
     and not exists (select 1 from public.rejected_videos r where r.id = v.id)
     and (p ->> 'country' is not null or (
       v.region_allowed is null and coalesce(cardinality(v.region_blocked), 0) = 0
@@ -69,13 +69,15 @@ as $$
        and exists (
          select 1 from public.video_ai_subtitles s
          where s.video_id = v.id and s.lang = p ->> 'language' and s.status = 'ready'
+           and s.updated_at > now() - interval '30 days' and s.updated_at <= now()
            and s.variant = any (array(select jsonb_array_elements_text(coalesce(p -> 'variants', '["simple","natural"]'::jsonb))))
        ))
     )
-    and v.metadata_refreshed_at > now() - make_interval(days => coalesce((p ->> 'metadataDays')::int, 30))
+    and v.metadata_refreshed_at <= now()
+    and v.metadata_refreshed_at > now() - make_interval(days => least((p ->> 'metadataDays')::int, 30))
     and v.is_embeddable
     and not v.is_age_restricted
-    and coalesce(v.made_for_kids, false) = false
+    and v.made_for_kids is not true
     and not (v.region_allowed is not null and cardinality(v.region_allowed) = 0)
     and (p ->> 'country' is null
          or ((v.region_blocked is null or not ((p ->> 'country') = any (v.region_blocked)))
@@ -142,7 +144,6 @@ returns table (
   source_score double precision)
 language sql
 stable
-security definer
 set search_path = public
 as $$
   with prm as (

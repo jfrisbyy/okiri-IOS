@@ -1176,8 +1176,10 @@ begin
   end if;
 
   if to_regclass('public.daily_counters') is not null then
+    -- Both proxy routes reserve the same characters against the learner and the service.
+    -- Use the service counter alone. A learner counter can also outlive a rejected request.
     select coalesce(sum(c.used), 0) into v_tts_chars
-      from public.daily_counters c where c.day = current_date and (c.kind = 'tts_chars' or c.kind like 'tts_chars:%');
+      from public.daily_counters c where c.day = (now() at time zone 'UTC')::date and c.kind = 'tts_chars';
   end if;
 
   if v_events_installed then
@@ -1280,7 +1282,7 @@ begin
   end if;
   if to_regclass('public.daily_counters') is not null then
     select coalesce(sum(used), 0) into v_tts from public.daily_counters
-      where day = current_date and (kind = 'tts_chars' or kind like 'tts_chars:%');
+      where day = (now() at time zone 'UTC')::date and kind = 'tts_chars';
   end if;
   for r in select * from (values ('supadata', v_supadata, 100::bigint, 'credits'),
                                  ('youtube', v_youtube, 10000::bigint, 'units'),

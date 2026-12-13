@@ -12,10 +12,8 @@
 //   - Guests and free learners get the SHARED LEVEL VERSION: one per original per
 //     (target language, level), written once and shared by everyone at that level.
 //     Their tailoring beyond language and level is ignored. No per-install allowance.
-//   - A paid learner (verified on the server: `entitlement_tier`, written by the
-//     purchase flow, never by the app) gets a PERSONAL rewrite from the tailoring,
-//     within the per-learner daily cap. A "paid" claim the server cannot confirm is
-//     served the level version.
+//   - During the free beta, effectiveTier also keeps legacy paid accounts on shared level
+//     versions. Their personal tailoring cannot enter the shared generator.
 //   rewrite = { originalId, version, targetLanguage, nativeLanguage (null for a level version), level,
 //               headline, paragraphs[], images[] (lead + inline, each with credit and creditUrl),
 //               credit { kind: okiri_summary | okiri_piece | okiri_story, outletName, url, sources[], shareAlikeNotice },

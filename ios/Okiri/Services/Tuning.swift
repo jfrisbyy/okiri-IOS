@@ -779,10 +779,6 @@ nonisolated extension Tuning {
     static let tagKeywordStep: Double = 0.1
     /// Seconds the AI concept matcher may take before the on-device heuristic decides instead (read-10-10).
     static let tagAIRequestTimeoutSeconds: TimeInterval = 20
-    /// Seconds a shared translation-cache read may take before the live service is asked instead (read-10-10).
-    static let translationCloudReadTimeoutSeconds: TimeInterval = 4
-    /// Seconds a shared translation-cache write may take before it is abandoned (read-10-10).
-    static let translationCloudWriteTimeoutSeconds: TimeInterval = 6
     /// News cards the feed shows at first, and how many more each "Load more" adds (read-10-10).
     static let newsFeedPageSize: Int = 8
     /// Seconds a finger must rest on the text before a drag selects a phrase instead of scrolling (read-10-10).
@@ -807,6 +803,14 @@ nonisolated extension Tuning {
     static let speechToTextTimeout: TimeInterval = 60
     /// Free-speech session lengths the Speak duration selector offers, in minutes (each is a hard recording cap).
     static let speakDurationChoicesMinutes: [Int] = [1, 2, 3, 5]
+    /// The longer free journal is for French device validation in Debug builds.
+    static let speakJournalLongMinutes: Int = 10
+    /// Quiet visual reminder during a longer recording, in seconds of active capture.
+    static let speakJournalReminderSeconds: Int = 300
+    /// Mono AAC target for an extended post-session journal (3.6 MB before container overhead).
+    static let speakJournalBitRate: Int = 48_000
+    /// File limit, in decimal bytes, enforced by CONFIG.proxy.stt.maxAudioBytes.
+    static let speechToTextMaxAudioBytes: Int = 6_000_000
     /// Free-speech session length selected by default, in minutes.
     static let speakDefaultDurationMinutes: Int = 2
     /// Hard recording cap for one guided-prompt answer, in seconds.
@@ -2222,7 +2226,7 @@ nonisolated extension Tuning {
 
     // AS-2: the third-party AI consent (kit §4.6). Must equal APP_STORE_CONFIG.aiConsent.currentVersion and
     // learnerContentHeader on the server (checked by backend tests/ai_consent_test.ts).
-    static let aiConsentVersion: Int = 1
+    static let aiConsentVersion: Int = 2
     static let aiConsentLearnerContentHeader: String = "x-okiri-learner-content"
     /// The consent function (record, withdraw, read).
     static let aiConsentFunction: String = "consent"

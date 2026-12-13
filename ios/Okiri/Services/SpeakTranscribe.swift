@@ -355,11 +355,11 @@ nonisolated struct ProxySpeakTranscribeTransport: SpeakTranscribeTransport {
         self.canSend = canSend
     }
 
-    private func matchesOwner(_ signed: URLRequest) -> Bool {
-        guard let ownerID else { return true }
-        guard let header = signed.value(forHTTPHeaderField: "Authorization"), header.hasPrefix("Bearer "),
-              let userID = AIConsentPolicy.userId(fromAccessToken: String(header.dropFirst(7))) else { return false }
-        return ownerID == "account:\(userID)"
+    private func authorized(_ request: URLRequest) async -> URLRequest? {
+        // Bind the session before ProxyClient can record a grant for a different account.
+        guard let ownerID else { return await ProxyClient.authorized(request) }
+        guard ownerID.hasPrefix("account:") else { return nil }
+        return await ProxyClient.authorized(request, expectedUserID: String(ownerID.dropFirst("account:".count)))
     }
 
     func send(_ chunk: SpeakTranscribeChunkUpload, audio: Data) async -> SpeakTranscribeSendResult {
@@ -373,8 +373,8 @@ nonisolated struct ProxySpeakTranscribeTransport: SpeakTranscribeTransport {
         request.httpBody = SpeakTranscribeMultipart.body(chunk, audio: audio, boundary: boundary)
         // No session (signed out) or no AI consent: refused, never retried into a loop (AS-2).
         guard !Task.isCancelled, await canSend() else { return .refused(status: 403) }
-        guard let signed = await ProxyClient.authorized(request) else { return .refused(status: 401) }
-        guard matchesOwner(signed), !Task.isCancelled, await canSend(), !Task.isCancelled else { return .refused(status: 403) }
+        guard let signed = await authorized(request) else { return .refused(status: 401) }
+        guard !Task.isCancelled, await canSend(), !Task.isCancelled else { return .refused(status: 403) }
         do {
             let (data, response) = try await URLSession.shared.data(for: signed)
             guard let http = response as? HTTPURLResponse else { return .failed }
@@ -394,7 +394,7 @@ nonisolated struct ProxySpeakTranscribeTransport: SpeakTranscribeTransport {
         http.setValue("application/json", forHTTPHeaderField: "Content-Type")
         http.httpBody = body
         guard !Task.isCancelled, await canSend(),
-              let signed = await ProxyClient.authorized(http), matchesOwner(signed),
+              let signed = await authorized(http),
               !Task.isCancelled, await canSend(), !Task.isCancelled,
               let reply = try? await URLSession.shared.data(for: signed),
               let response = reply.1 as? HTTPURLResponse, (200..<300).contains(response.statusCode) else { return nil }

@@ -94,7 +94,7 @@ export interface SourcePageDeps {
   cursorKey?(): Promise<CryptoKey>;
   viewer?(req: Request): Promise<string | null>;
   // First play.
-  /** Whether the video is in the pool (any state). Throws when the read fails. */
+  /** Whether the video is currently public and playable in the pool. Throws when the read fails. */
   inPool(videoId: string): Promise<boolean>;
   /** Adds the row to the pool (`upsert_pool_videos`); false when the pool refused it (a rejected id). Throws on failure. */
   addToPool(row: VideoRow & { requires_target_transcript: boolean }): Promise<boolean>;
@@ -389,9 +389,10 @@ async function channelPage(
   }
 
   const uploads: SourceEpisode[] = [];
-  if (cache && cache.uploads.length > 0) {
+  if (cache && cache.uploads.length > 0 && isFresh(cache, now, deps.cfg.feedV2.metadataMaxAgeDays * 24)) {
     const poolIds = new Set(pool.map((e) => e.videoId));
-    const candidates = cache.uploads.filter((u) => typeof u.id === "string" && !poolIds.has(u.id));
+    const stale = new Set(cache.profile.staleUploadIds);
+    const candidates = cache.uploads.filter((u) => typeof u.id === "string" && !poolIds.has(u.id) && !stale.has(u.id));
     const excluded = candidates.length > 0 ? await deps.exclusions(candidates.map((u) => u.id!), request.country) : new Set<string>();
     const ctx = uploadContext(request.language, request.id, channel?.status ?? null, channel?.language ?? null, deps.cfg, now);
     for (const item of candidates) {
@@ -714,6 +715,7 @@ async function postPlay(req: Request, deps: SourcePageDeps): Promise<Response> {
     if (who.install === null) return reply({ status: "refused", reason: "install_required" }, 422);
     const channel = await deps.channel(channelId);
     const cached = await deps.cached(channelId);
+    if (!isFresh(cached, now, deps.page.cacheHours)) return reply({ status: "refused", reason: "not_on_page" }, 422);
     const ctx = uploadContext(language, channelId, channel?.status ?? null, channel?.language ?? null, deps.cfg, now);
     const excluded = await deps.exclusions([videoId], null);
     const decision = playDecision(videoId, false, cached, ctx, excluded);

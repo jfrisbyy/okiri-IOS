@@ -3,7 +3,7 @@
 //  Okiri
 //
 //  Wave 5, source pages: the `FeedModel` side (`SourcePage.swift` holds the page's rules).
-//  What a page request names (the feed's language, the learner's level, native language and
+//  What a page request names (the feed's language, the learner's level and
 //  region), opening a page as a light taste signal (lighter than a follow) with its
 //  `source_page_open` event, and Follow from the page through FE-22's list. View-free.
 //
@@ -11,11 +11,11 @@
 import Foundation
 
 extension FeedModel {
-    /// The page request for `ref` in this feed's language, at the learner's level.
+    /// Watch cannot fetch reverse subtitle variants, so omit the native-language pool.
     func sourcePageQuery(for ref: SourceRef, more: Bool = false) -> SourcePageQuery {
         let store = profilingStore
         return SourcePageQuery(ref: ref, languageCode: language.code, level: store.learnerLevel,
-                               nativeCode: store.currentLanguagePair.native.code,
+                               nativeCode: nil,
                                countryCode: Locale.current.region?.identifier, more: more)
     }
 
@@ -24,14 +24,6 @@ extension FeedModel {
 
     /// The install id the `source` function limits by (the telemetry install id; never a user id).
     var sourcePageInstallId: String { profilingStore.telemetry.installId }
-    /// Whether a source page may list reverse videos (off under the kill switch, its HQ v1.1 rollout for this feed's
-    /// language, and in store mode).
-    var sourcePageAllowsReverse: Bool {
-        remoteConfig().isOn(.reverseVideos, context: RemoteConfigState.context(language: language.code))
-    }
-
-    /// The native language's code, for a reverse video's badge.
-    var sourcePageNativeCode: String { profilingStore.currentLanguagePair.native.code }
 
     /// The page opened: `source_page_open`, and — when it was opened from a card of this source —
     /// a light taste signal on that card (`FeedSignal.openedSource`).

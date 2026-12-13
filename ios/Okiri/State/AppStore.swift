@@ -493,6 +493,7 @@ final class AppStore {
          languageRegistry: [TargetLanguageConfig] = TargetLanguageConfig.shipped,
          allowsSyntheticLanguages: Bool = false) {
         self.persistence = persistence
+        if persistence === UserDefaults.standard { _ = TranslationCache.shared }   // retire the legacy mixed cache on upgrade
         self.continuousPlacement = ContinuousPlacementStore(defaults: persistence)
         self.languageRegistry = languageRegistry   // task #36
         self.allowsSyntheticLanguages = allowsSyntheticLanguages
@@ -2575,6 +2576,7 @@ final class AppStore {
     /// deliberate wipe (`resetProgress`) or another learner taking over the device
     /// removes them.
     private func resetAllState(discardCorruptBlobs: Bool) {
+        if persistence === UserDefaults.standard { TranslationCache.shared.clear() }
         if let libraryMediaReturns, let context = libraryMediaReturnContext {
             try? libraryMediaReturns.removePersonalRequests(learnerID: context.learnerID)
         }
@@ -2628,6 +2630,7 @@ final class AppStore {
         resetNewsPreferences()   // FE-14: the news mix and what it learned go with the record
         resetLearnerProfiles()   // FE-17: the profile and Kiri's memory go with the record (the account keeps its copy)
         resetLearnerLanguages()   // task #36: the other languages' records go with the record
+        entitlements.reset()   // discard this account's cached row and any pending refresh
         resetFirstOpenRecord()   // wave 5: a new guest record (its id, the account ask)
         libraryReviewSetsByLanguage = LanguageKeyed()
         libraryReviewRecordID = UUID()
@@ -3806,6 +3809,56 @@ extension AppStore {
         return existingCard(matching: draft) != nil
     }
 
+    /// A saved expression leads a short recognition drill. All three prompts
+    /// are due in this learner's active deck, so normal grading can schedule them.
+    func savedPracticeCard(for draft: CaptureDraft, access: LibraryAccess, now: Date = Date()) -> FeedItem? {
+        guard access == personalLibraryAccess, loadError == nil, !draft.needsTranslation,
+              draft.captureAccess == nil || draft.captureAccess == access,
+              isCaptureSaved(draft), let focus = existingCard(matching: draft),
+              focus.englishTranslation == draft.englishTranslation else { return nil }
+
+        let blocked = prerequisiteBlockedConceptIds
+        func eligible(_ gap: GapItem) -> Bool {
+            !gap.isProbe && !gap.needsTranslation && !gap.isMastered && gap.nextReviewAt <= now
+                && (gap.language ?? LanguageOffer.authoredContentLanguageCode) == access.targetLanguageCode
+                && (gap.contextualSelection?.scope ?? .personal) == .personal
+                && !CaptureBuilder.isSelfGlossed(headword: gap.frenchWord, meaning: gap.englishTranslation)
+                && !isPrerequisiteBlocked(gap, blocked: blocked)
+        }
+        guard eligible(focus) else { return nil }
+        var words = LessonScheduler.distractorSides(of: focus.frenchWord)
+        var meanings = LessonScheduler.distractorSides(of: focus.englishTranslation)
+        guard !words.isEmpty, !meanings.isEmpty else { return nil }
+        var cards = [focus]
+        for gap in gaps where gap.id != focus.id && eligible(gap) {
+            let word = LessonScheduler.distractorSides(of: gap.frenchWord)
+            let meaning = LessonScheduler.distractorSides(of: gap.englishTranslation)
+            guard !word.isEmpty, !meaning.isEmpty, !LessonScheduler.sidesCollide(words, word),
+                  !LessonScheduler.sidesCollide(meanings, meaning) else { continue }
+            cards.append(gap)
+            words.formUnion(word)
+            meanings.formUnion(meaning)
+            if cards.count == 3 { break }
+        }
+        guard cards.count == 3 else { return nil }
+
+        let scheduler = LessonScheduler()
+        var rng = LessonRandom(seed: nil)
+        let options = Set(cards.map(\.englishTranslation))
+        var questions: [FeedMicroItem] = []
+        for gap in cards {
+            guard let question = scheduler.question(for: gap, kind: .multipleChoice, role: .target,
+                                                     pool: cards, optionCount: cards.count, rng: &rng),
+                  let item = FeedPractice.microItem(from: question),
+                  Set(item.options) == options else { return nil } // Never use fallback distractors.
+            questions.append(item)
+        }
+        let lesson = FeedMicroLesson(conceptId: "", conceptName: "Quick practice",
+                                     rule: "Choose the meaning of each word or phrase.",
+                                     exampleFrench: nil, exampleEnglish: nil, commonMistake: nil, items: questions)
+        return FeedPractice.microItem(lesson, level: focus.cefrLevel, dayKey: dayKey(now), language: currentTargetLanguage)
+    }
+
     private func existingCard(matching draft: CaptureDraft) -> GapItem? {
         if let selection = draft.contextualSelection {
             return savedContextualCard(selection: selection, sense: draft.reviewedGloss?.sense)
@@ -4744,6 +4797,11 @@ extension AppStore {
         continuousPlacement.hasStarted(learner: speakEvidenceLearner, languageCode: activeLanguageCode)
     }
 
+    var continuousPlacementDeadline: Date? {
+        guard hasCompletedAssessment, loadError == nil, let pack = currentPlacementPackIdentity else { return nil }
+        return continuousPlacement.pendingDeadline(for: continuousPlacementScope(variety: pack.variety))
+    }
+
     /// "Let Okiri figure it out". The learner is placed exactly as a declared
     /// beginner (Foundation at A1, `hasCompletedAssessment`), so every surface
     /// that waits for placement — Home, Profile, ListenView's "easiest first",
@@ -4780,12 +4838,13 @@ extension AppStore {
         return band
     }
 
+    private func continuousPlacementScope(variety: String) -> ContinuousPlacementScope {
+        ContinuousPlacementScope(learner: speakEvidenceLearner, workspace: .personal,
+                                 languageCode: activeLanguageCode, variety: variety)
+    }
+
     private func activateContinuousPlacement(variety: String) {
-        continuousPlacement.activate(
-            ContinuousPlacementScope(learner: speakEvidenceLearner, workspace: .personal,
-                                     languageCode: activeLanguageCode, variety: variety),
-            epoch: learnerActivation.epoch
-        )
+        continuousPlacement.activate(continuousPlacementScope(variety: variety), epoch: learnerActivation.epoch)
     }
 
     /// Existing Personal lesson entry point. Only exact authored, first-exposure
@@ -5696,7 +5755,7 @@ extension AppStore {
         for code in learnerLanguages.parkedCodes {
             if let level = parkedLanguageRecords[code]?.displayLevel { levels[code] = level }
         }
-        levels[learnerLanguages.active] = certifiedLevel.rawValue
+        levels[learnerLanguages.active] = levelRingBadge.displayedLevel?.rawValue
         return LanguageSwitcherMenu.make(languages: learnerLanguages, levels: levels,
                                          label: { [languageRegistry] code in
                                              languageRegistry.first { $0.code == code }?.displayName

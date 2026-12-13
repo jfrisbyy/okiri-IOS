@@ -143,7 +143,7 @@ struct RemoteConfigTests {
         var config = RemoteConfig.defaults
         config.playerIdentity = .legacyOrigin
         #expect(config.effective(channel: .testFlight).playerIdentity == .legacyOrigin, "a rollback outside store mode")
-        #expect(config.effective(channel: .testFlight).isOn(.reverseVideos))
+        #expect(config.effective(channel: .testFlight).isOn(.reverseVideos) == RemoteConfig.reverseEnabledInBuild)
         config.storeMode = true
         let store = config.effective(channel: .testFlight)
         #expect(store.playerIdentity == .honest)

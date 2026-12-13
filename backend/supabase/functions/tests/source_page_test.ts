@@ -4,7 +4,7 @@
 // handler over fakes (signed out, caps, the YouTube reserve), and the captions reuse that keeps paid work to
 // once per video. French and the synthetic "xx" (FE-21). Titles are placeholders, never target-language text.
 
-import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
+import { deepStrictEqual as assertEquals, ok as assert } from "node:assert/strict";
 import { CONFIG, SOURCE_PAGE_CONFIG } from "../_shared/config.ts";
 import type { CefrBand, Config } from "../_shared/config.ts";
 import type { AnonLimiter } from "../_shared/anon_limits.ts";
@@ -56,7 +56,7 @@ function upload(n: number, opts: Partial<{
   };
 }
 
-function poolRow(n: number, language: string, opts: Partial<SourceVideoRow> = {}): SourceVideoRow {
+function poolRow(n: number, _language: string, opts: Partial<SourceVideoRow> = {}): SourceVideoRow {
   return {
     id: vid(n), kind: "clip", topic: "entertainment", title: `Pool ${n}`, channel_id: CH, channel_title: "Channel",
     duration_seconds: 1200, thumbnail_url: null, published_at: `2026-11-${String(10 + n).padStart(2, "0")}T10:00:00Z`,
@@ -666,4 +666,48 @@ Deno.test("captions reuse: enrich reads captions a first play already fetched, f
   assertEquals(storedTranscript({ ...row, source: "unavailable", segments: [] }, NOW), null);
   assertEquals(storedTranscript({ ...row, expires_at: "2026-12-01T00:00:00Z" }, NOW), null);
   assertEquals(storedTranscript(null, NOW), null);
+  const legacy = { ...row, expires_at: null };
+  for (const fetched_at of ["invalid", "2026-12-08T12:00:01Z", "2026-11-08T12:00:00Z"]) {
+    assertEquals(storedTranscript({ ...legacy, fetched_at }, NOW), null, "no renewal on expiry or malformed clocks");
+  }
+  assertEquals(storedTranscript({ ...legacy, expires_at: "bad-date" }, NOW), null);
+  assertEquals(storedTranscript({ ...legacy, fetched_at: "2026-11-08T12:00:01Z" }, NOW)?.kind, "segments");
+});
+
+Deno.test("source v2: a missing catalogue RPC never falls back to legacy or cached uploads", async () => {
+  const f = fake(CONFIG, { cache: freshCache([upload(1)]) });
+  const reads: Record<string, unknown>[] = [];
+  f.deps.poolVideos = (params) => {
+    reads.push(params);
+    return Promise.reject(new Error("missing source_video_catalogue(p)"));
+  };
+  for (const suffix of ["", `&entryId=episode:${vid(1)}`]) {
+    const response = await handleSourcePage(get(channelV2 + suffix), f.deps);
+    assertEquals(response.status, 503);
+    assertEquals(await response.json(), { status: "unavailable" });
+  }
+  assertEquals(reads.map((p) => p.catalogue), [true, true]);
+  assertEquals(f.stored, []);
+  assertEquals(f.ytCalls, []);
+});
+
+Deno.test("source: held or unverified uploads cannot re-enter through listings and first play", async () => {
+  const noPrivacy = { ...upload(1), status: { embeddable: true } };
+  const noEmbedding = { ...upload(2), status: { privacyStatus: "public" } };
+  const cache = freshCache([noPrivacy, noEmbedding, upload(3), upload(4)]);
+  cache.profile.staleUploadIds = [vid(3)];
+  const f = fake(CONFIG, { cache, youtube: false });
+  for (const query of [channelV2, `kind=video&id=${CH}&lang=fr`]) {
+    const result = await page(await handleSourcePage(get(query), f.deps));
+    assertEquals(result.episodes.map((episode) => episode.videoId), [vid(4)]);
+  }
+  const first = (id: number) => play({ action: "play", videoId: vid(id), channelId: CH, language: "fr" });
+  for (const id of [1, 2, 3]) {
+    assertEquals((await handleSourcePage(first(id), f.deps)).status, 422);
+  }
+  const old = fake(CONFIG, { cache: freshCache([upload(4)], "2026-10-01T00:00:00Z"), youtube: false });
+  const result = await page(await handleSourcePage(get(`kind=video&id=${CH}&lang=fr`), old.deps));
+  assertEquals(result.episodes, []);
+  assertEquals((await handleSourcePage(first(4), old.deps)).status, 422);
+  assertEquals([...f.added, ...old.added], []);
 });

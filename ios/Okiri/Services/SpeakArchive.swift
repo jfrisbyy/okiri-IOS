@@ -226,21 +226,31 @@ actor SpeakArchive {
     func delete(key: SpeakArchiveKey) throws {
         guard valid(key) else { throw ArchiveError.invalidScope }
         let folder = directory(key)
-        let recorded = try committedRecord(in: folder)
-        if let entry = recorded?.entry, entry.key != key { throw ArchiveError.invalidScope }
-        try write(Record(entry: nil, backupAttempted: recorded?.backupAttempted ?? false), key)
+        try prepare(folder)
+        try eraseSession(in: folder)
+    }
+
+    /// The owner-scoped path is authoritative. A damaged transcript or a schema change
+    /// must not block erasure. Preserve a possible backup deletion when the receipt is unreadable.
+    private func eraseSession(in folder: URL) throws {
+        let receipt = recordURL(in: folder)
+        let backupAttempted: Bool
+        if files.fileExists(atPath: receipt.path) {
+            struct BackupReceipt: Decodable { let backupAttempted: Bool }
+            let bytes = try Data(contentsOf: receipt)
+            backupAttempted = (try? JSONDecoder().decode(BackupReceipt.self, from: bytes))?.backupAttempted ?? true
+        } else {
+            backupAttempted = false
+        }
+        try write(Record(entry: nil, backupAttempted: backupAttempted), to: receipt)
         try clearUnreferencedFiles(in: folder, retaining: nil)
     }
 
     func deleteAll(ownerID: String) throws {
         guard validComponent(ownerID) else { throw ArchiveError.invalidScope }
-        for languageDirectory in try children(at: directory(ownerID: ownerID)) {
-            for sessionDirectory in try children(at: languageDirectory) {
-                if let key = try read(at: sessionDirectory)?.entry?.key, key.ownerID == ownerID {
-                    try delete(key: key)
-                } else {
-                    try clearUnreferencedFiles(in: sessionDirectory, retaining: nil)
-                }
+        for languageDirectory in try children(at: directory(ownerID: ownerID)) where languageDirectory.hasDirectoryPath {
+            for sessionDirectory in try children(at: languageDirectory) where sessionDirectory.hasDirectoryPath {
+                try eraseSession(in: sessionDirectory)
             }
         }
     }

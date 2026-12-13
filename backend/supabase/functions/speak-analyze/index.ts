@@ -1,4 +1,5 @@
 import { withAiConsent } from "../_shared/ai_consent_runtime.ts";
+import { learnerProvider } from "../_shared/openrouter_privacy.ts";
 import { OpenRouterClient } from "../_shared/llm.ts";
 import { MeteredLlm } from "../_shared/metered_llm.ts";
 import { SupabaseCaps } from "../_shared/originals_store.ts";
@@ -13,7 +14,7 @@ Deno.serve((req) => {
   const deps = withAiConsent(proxyDeps());
   return handleSpeakAnalyze(req, deps, () =>
     new MeteredLlm(
-      new OpenRouterClient(requireSecret("OPENROUTER_API_KEY"), "https://okiri.app", fetch, { data_collection: "deny", zdr: true }),
+      new OpenRouterClient(requireSecret("OPENROUTER_API_KEY"), "https://okiri.app", fetch, learnerProvider("google-vertex")),
       new SupabaseCaps(adminClient()),
       () => utcDay(deps.now()),
       capFrom(deps, "LLM_DAILY_BUDGET_MICRO_USD", CONFIG.costCaps.llmDailyBudgetMicroUsd),

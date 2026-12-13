@@ -6,16 +6,19 @@
 //  §4.6, package AS-2). `AIConsentPresenter` shows it over whatever is on screen while `AIConsentCenter.isAsking`
 //  is true (`ContentView` watches the flag):
 //  the first time a Kiri, scene, translator or speaking action would send the learner's words, before
-//  anything is sent. "Allow and continue" records the consent (`PrivacyStore`) and the action can be
+//  anything is sent. "Allow AI processing" records the consent (`PrivacyStore`) and the action can be
 //  tried again; "Not now" sends nothing. The copy is `AIConsentCopy` (view-free).
 //
 
+import Foundation
 import SwiftUI
 import UIKit
 
 struct AIConsentSheet: View {
     @Environment(\.openURL) private var openURL
     var center: AIConsentCenter = .shared
+    @State private var pendingApproval: UUID?
+    @State private var accountUnavailable = false
 
     @ScaledMetric(relativeTo: .largeTitle) private var markScale: CGFloat = 1
     private var mark: CGFloat { Theme.chromeScale(markScale) }
@@ -56,7 +59,12 @@ struct AIConsentSheet: View {
                 .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(AIConsentCopy.journalProcessing + " " + AIConsentCopy.journalStorage)
+            Text(AIConsentCopy.journalProcessing)
+                .scaledFont(15)
+                .foregroundStyle(Theme.textSecondary)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(AIConsentCopy.journalStorage + " " + AIConsentCopy.choice)
                 .scaledFont(15)
                 .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.leading)
@@ -71,13 +79,32 @@ struct AIConsentSheet: View {
                 .minimumHitTarget()
                 .accessibilityHint("Opens the Privacy Policy in Safari")
             }
+            if accountUnavailable {
+                Text("We couldn’t verify the same account. Check your connection and sign-in, then try again.")
+                    .scaledFont(15)
+                    .foregroundStyle(Theme.text)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             Button(AIConsentCopy.allow) {
-                Haptics.success()
-                center.allow()
+                let approval = UUID()
+                pendingApproval = approval
+                Task {
+                    let token = await SupabaseManager.accessToken()
+                    guard pendingApproval == approval else { return }
+                    pendingApproval = nil
+                    let current = token.flatMap { AIConsentPolicy.userId(fromAccessToken: $0, requireAccount: true) }
+                    if center.allow(currentAccountID: current) {
+                        Haptics.success()
+                    } else {
+                        accountUnavailable = true
+                    }
+                }
             }
             .buttonStyle(.okiriPrimary)
-            .accessibilityHint("Lets Okiri send your messages and recordings to its AI providers")
+            .disabled(pendingApproval != nil)
+            .accessibilityHint("Allows processing for this account. Retry your action to continue.")
             Button(AIConsentCopy.notNow) {
+                pendingApproval = nil
                 Haptics.select()
                 center.notNow()
             }

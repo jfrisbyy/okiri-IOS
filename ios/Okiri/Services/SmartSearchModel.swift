@@ -32,7 +32,9 @@ final class SmartSearchModel {
     }
 
     enum CatalogueState: Equatable {
-        case idle, loading, ready, empty, unsupported, unavailable, forbidden
+        case idle, loading, ready, empty, unsupported, unavailable, forbidden, limited
+
+        var canRetry: Bool { self == .unavailable || self == .forbidden || self == .limited }
     }
 
     struct CatalogueTopic: Identifiable, Equatable {
@@ -97,6 +99,8 @@ final class SmartSearchModel {
     private(set) var page: SmartSearchPage? = nil
     private(set) var topAnswer: SmartSearchTopAnswer? = nil
     private(set) var webState: WebState = .idle
+    /// An explicit choice scoped to this open Search screen and account, never persisted.
+    private(set) var webSearchEnabled = false
     private(set) var videosDone = false
     private(set) var generation = 0
     private(set) var catalogueOnly = false
@@ -129,6 +133,7 @@ final class SmartSearchModel {
     @ObservationIgnored private var startedAt = Date.distantPast
     @ObservationIgnored private var shimmerElapsed = false
     @ObservationIgnored private var catalogueAction = 0
+    @ObservationIgnored private var webTask: Task<Void, Never>?
     @ObservationIgnored private var draftTask: Task<Void, Never>?
     @ObservationIgnored private var isComposing = false
     @ObservationIgnored private var explicitlySubmitted = false
@@ -181,6 +186,7 @@ final class SmartSearchModel {
         let current = currentContext
         guard current != observedContext else { return }
         observedContext = current
+        webSearchEnabled = false
         resetSearch()
         text = ""
         isComposing = false
@@ -215,8 +221,12 @@ final class SmartSearchModel {
         }
         let clean = cleanedQuery
         guard clean.count >= Tuning.smartSearchMinQueryChars else { return false }
-        if explicitlySubmitted, request?.context == context, page?.query == clean,
-           !catalogueOnly || (catalogueState != .unavailable && catalogueState != .forbidden) {
+        if explicitlySubmitted, let request, request.context == context, page?.query == clean {
+            // Retain valid results and avoid billing the other providers a second time.
+            if catalogueState.canRetry {
+                catalogueActionUnavailable = false
+                startCatalogue(.discovery(clean), request: request)
+            }
             return true
         }
         beginSearch(clean, context: context, explicitly: true, now: now ?? clock())
@@ -288,10 +298,9 @@ final class SmartSearchModel {
         opened = []
         pendingSignal = true
         videosDone = false
-        webState = .loading
         startVideos(clean, request: request)
         startNews(clean, request: request)
-        startWeb(clean, intent: intent, request: request)
+        if webSearchEnabled { startWeb(clean, intent: intent, request: request) }
         if intent == .topic, catalogueSources != nil {
             startCatalogue(typedQuery, request: request)
         }
@@ -325,6 +334,7 @@ final class SmartSearchModel {
                 case .unsupported: self.catalogueState = .unsupported
                 case .unavailable: self.catalogueState = .unavailable
                 case .forbidden: self.catalogueState = .forbidden
+                case .limited: self.catalogueState = .limited
                 }
             } else {
                 self.catalogueState = .unavailable
@@ -386,14 +396,35 @@ final class SmartSearchModel {
         })
     }
 
+    /// Only the affirmative action in the disclosure may enable web searches.
+    func allowWebSearch(in context: Context) {
+        synchronizeContext()
+        guard !isClosed, context == currentContext, context.resource == .personal, !webSearchEnabled else { return }
+        webSearchEnabled = true
+        guard explicitlySubmitted, !catalogueOnly, !isComposing, let request, request.query == cleanedQuery,
+              let intent else { return }
+        startWeb(request.query, intent: intent, request: request)
+    }
+
+    func disableWebSearch() {
+        webSearchEnabled = false
+        webTask?.cancel()
+        webTask = nil
+        webState = .idle
+        if case .ai = topAnswer { topAnswer = nil }
+        if page?.filter == .web { page?.filter = nil }
+        page?.receive([], from: Source.web)
+    }
+
     private func startWeb(_ query: String, intent: SmartSearchIntent, request: Request) {
         let sources = self.sources
-        tasks.append(Task { [weak self] in
-            guard !Task.isCancelled, self?.accepts(request) == true else { return }
+        webState = .loading
+        webTask = Task { [weak self] in
+            guard !Task.isCancelled, self?.accepts(request) == true, let consent = self?.webSearchEnabled, consent else { return }
             let outcome = await sources.web(query: query, languageCode: request.context.language.code,
                                              level: request.context.level, answer: intent.wantsAIAnswer,
-                                             installId: request.installId)
-            guard !Task.isCancelled, let self, self.accepts(request) else { return }
+                                             webConsent: consent, installId: request.installId)
+            guard !Task.isCancelled, let self, self.accepts(request), self.webSearchEnabled else { return }
             switch outcome {
             case .results(let rows, let answer):
                 self.page?.receive(rows, from: Source.web)
@@ -403,7 +434,7 @@ final class SmartSearchModel {
                 self.webState = .unavailable(reason)
             }
             self.revealIfReady()
-        })
+        }
     }
 
     /// Leave the shimmer once it has shown long enough AND there is something to show
@@ -627,6 +658,7 @@ final class SmartSearchModel {
         synchronizeContext()
         finishSearch(now: now ?? clock())
         isClosed = true
+        webSearchEnabled = false
         resetSearch()
     }
 
@@ -719,6 +751,8 @@ final class SmartSearchModel {
         request = nil
         draftTask?.cancel()
         draftTask = nil
+        webTask?.cancel()
+        webTask = nil
         tasks.forEach { $0.cancel() }
         tasks = []
         opened = []

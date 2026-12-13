@@ -160,7 +160,7 @@ const results = [];
 const pass = (name) => { results.push(name); console.log(`ok - ${name}`); };
 function assert(cond, msg) { if (!cond) throw new Error(`FAILED: ${msg}`); }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 let failed = false;
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });

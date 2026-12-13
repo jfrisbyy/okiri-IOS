@@ -29,6 +29,25 @@ struct SpeakJournalTests {
         #expect(!journal.beginFinish(guided))
     }
 
+    @Test func archivedAudioDurationExcludesPausesAndPreservesTheEndDate() async throws {
+        let clock = ReplayClock()
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = SpeakArchive(root: root)
+        let assist = SpeakJournalAssist(segment: { _, _, _ in nil }, bridge: { _, _, _ in throw CancellationError() })
+        let journal = SpeakJournal(assist: assist, archive: archive, now: { clock.now }, localLanguageID: { nil })
+        let french = context(consent: ConsentRecord(version: 1, grantedAt: clock.now))
+        let scope = try #require(journal.begin(context: french, prompt: nil, now: clock.now))
+        journal.configure(scope, plan: .journal(language: "fr", nativeLanguage: "en", table: .empty), isAuthorized: { true })
+        clock.now += 670
+        #expect(journal.beginFinish(scope))
+        #expect(await journal.finish(scope, outcome: .text("Je rentre maintenant."), reason: .swipe,
+                                     currentContext: { french }, capturedSeconds: 19.75))
+        let entry = try #require(await archive.entry(for: scope.archiveKey))
+        #expect(entry.session.audioSeconds == 19.75)
+        #expect(entry.session.endedAt == clock.now)
+    }
+
     @Test func cancellationAndContextChangesRejectPriorResult() throws {
         let journal = SpeakJournal()
         let granted = ConsentRecord(version: 1, grantedAt: Date(timeIntervalSince1970: 0))
@@ -116,8 +135,8 @@ struct SpeakJournalTests {
         ])
     }
 
-    @Test(arguments: [false, true])
-    func provisionalRecognitionFallsBackOrCancelsWithoutLeavingLocalAudio(_ cancelled: Bool) async throws {
+    @Test(arguments: [false, true], [false, true])
+    func provisionalRecognitionFallsBackOrCancelsWithoutLeavingLocalAudio(_ cancelled: Bool, _ saveAudio: Bool) async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let source = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let audio = Data([5, 1, 4])
@@ -133,7 +152,10 @@ struct SpeakJournalTests {
         let archive = SpeakArchive(root: root)
         let journal = SpeakJournal(assist: assist, archive: archive, localLanguageID: { nil })
         let french = context(consent: ConsentRecord(version: 1, grantedAt: Date()))
-        let scope = try #require(journal.begin(context: french, prompt: nil))
+        // Exercise the default when no one chose to save this recording.
+        let scope = try #require(saveAudio
+            ? journal.begin(context: french, prompt: nil, saveAudio: true)
+            : journal.begin(context: french, prompt: nil))
         let table = SpeakJournalReplay.table
         #expect(SpeakTranscriptPlan.journal(language: "fr", nativeLanguage: "en", table: table, liveStreaming: false).source == .afterSession)
         journal.configure(scope, plan: .journal(language: "fr", nativeLanguage: "en", table: table, liveStreaming: true),
@@ -146,7 +168,7 @@ struct SpeakJournalTests {
             return .text("Je rentre maintenant.")
         }
         let provisional = FileManager.default.temporaryDirectory.appendingPathComponent("journal-\(scope.sessionID).m4a")
-        #expect(FileManager.default.fileExists(atPath: provisional.path))
+        #expect(FileManager.default.fileExists(atPath: provisional.path) == saveAudio)
         if cancelled { journal.cancel() }
         let finished = await journal.finish(scope, outcome: outcome, reason: .swipe, currentContext: { french })
         #expect(finished == !cancelled)
@@ -157,8 +179,13 @@ struct SpeakJournalTests {
             let entry = try #require(await archive.entry(for: scope.archiveKey))
             #expect(entry.session.words.map(\.text) == ["Je", "rentre", "maintenant."])
             #expect(entry.session.bridges.isEmpty)
-            let recording = try #require(await archive.recordingURL(for: scope.archiveKey))
-            #expect(try Data(contentsOf: recording) == audio)
+            let recording = try await archive.recordingURL(for: scope.archiveKey)
+            if saveAudio {
+                let url = try #require(recording)
+                #expect(try Data(contentsOf: url) == audio)
+            } else {
+                #expect(recording == nil)
+            }
         }
     }
     #endif

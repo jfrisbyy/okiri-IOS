@@ -16,7 +16,9 @@ struct PrivacyLegalView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
-    @State private var aiAllowed = PrivacyStore.shared.consents.hasCurrentAIConsent
+    @State private var choices = PrivacyStore.shared.consents
+    @State private var sendingWithdrawal = false
+    @State private var confirmedWithdrawalFor: String?
     @State private var recordingDeletionOwner: String?
     @State private var recordingDeletionFailed = false
 
@@ -45,7 +47,15 @@ struct PrivacyLegalView: View {
                 }
             }
         }
-        .task { await AIConsentSync.flushPendingWithdrawal() }
+        .task(id: store.lastSignedInUserId) {
+            confirmedWithdrawalFor = nil
+            choices = PrivacyStore.shared.consents
+            await sendPendingWithdrawal()
+        }
+        .onChange(of: AIConsentCenter.shared.grants) { _, _ in
+            confirmedWithdrawalFor = nil
+            choices = PrivacyStore.shared.consents
+        }
         .confirmationDialog("Delete all private speaking journals?", isPresented: Binding(
             get: { recordingDeletionOwner != nil },
             set: { if !$0 { recordingDeletionOwner = nil } }
@@ -67,6 +77,18 @@ struct PrivacyLegalView: View {
 
     // MARK: Privacy
 
+    private var aiAllowed: Bool { choices.permitsAI(for: store.lastSignedInUserId) }
+
+    private var ownsChoice: Bool {
+        guard let account = store.lastSignedInUserId?.lowercased() else { return false }
+        return (choices.aiConsentOwner ?? choices.aiConsentRecordedFor) == account
+    }
+
+    private var aiStatus: String {
+        if store.isGuest { return AIConsentCopy.settingsGuestFooter }
+        return aiAllowed ? AIConsentCopy.settingsOnFooter : AIConsentCopy.settingsOffFooter
+    }
+
     private var privacySection: some View {
         VStack(alignment: .leading, spacing: Space.md) {
             SectionHeader(title: "Privacy")
@@ -77,10 +99,26 @@ struct PrivacyLegalView: View {
                         .foregroundStyle(Theme.text)
                 }
                 .tint(Theme.primary)
-                Text(aiAllowed ? AIConsentCopy.settingsOnFooter : AIConsentCopy.settingsOffFooter)
+                .disabled(store.isGuest)
+                Text(aiStatus)
                     .scaledFont(13)
                     .foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
+                if ownsChoice, choices.pendingAIWithdrawal {
+                    Text("AI is off on this device. Connect and retry before signing out so we can update your account.")
+                        .scaledFont(13)
+                        .foregroundStyle(Theme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button("Retry withdrawal") { Task { await sendPendingWithdrawal() } }
+                        .disabled(sendingWithdrawal)
+                } else if !store.isGuest, !aiAllowed, let account = store.lastSignedInUserId {
+                    if confirmedWithdrawalFor == account {
+                        Text("AI permission withdrawn for this account.")
+                    } else {
+                        Button("Withdraw AI permission across devices") { setAI(false) }
+                            .disabled(sendingWithdrawal)
+                    }
+                }
                 Divider()
                 Text(AIConsentCopy.journalStorage)
                     .scaledFont(13)
@@ -97,14 +135,27 @@ struct PrivacyLegalView: View {
     }
 
     private func setAI(_ on: Bool) {
+        guard let account = store.lastSignedInUserId else { return }
         Haptics.select()
         if on {
-            AIConsentCenter.shared.allow()
+            AIConsentCenter.shared.consentNeeded(accountID: account)
         } else {
-            PrivacyStore.shared.withdrawAI()
-            Task { await AIConsentSync.flushPendingWithdrawal() }
+            guard !store.isGuest else { return }
+            PrivacyStore.shared.withdrawAI(for: account)
+            choices = PrivacyStore.shared.consents
+            Task { await sendPendingWithdrawal() }
         }
-        aiAllowed = PrivacyStore.shared.consents.hasCurrentAIConsent
+    }
+
+    private func sendPendingWithdrawal() async {
+        guard let account = store.lastSignedInUserId, choices.pendingAIWithdrawal, !sendingWithdrawal else { return }
+        sendingWithdrawal = true
+        await AIConsentSync.flushPendingWithdrawal(accountID: account)
+        sendingWithdrawal = false
+        choices = PrivacyStore.shared.consents
+        if store.lastSignedInUserId == account, ownsChoice, !choices.pendingAIWithdrawal, choices.aiConsent == nil {
+            confirmedWithdrawalFor = account
+        }
     }
 
     // MARK: Legal

@@ -82,7 +82,7 @@ final class EntitlementStore {
 
     @ObservationIgnored private let defaults: UserDefaults?
     @ObservationIgnored private let transport: any EntitlementsTransport
-    @ObservationIgnored private var inFlight = false
+    @ObservationIgnored private var activeRefresh: UUID?
 
     init(defaults: UserDefaults?, transport: any EntitlementsTransport = SupabaseEntitlementsTransport()) {
         self.defaults = defaults
@@ -96,11 +96,15 @@ final class EntitlementStore {
     /// Asks the server when a refresh is due (or always with `force`). A failure keeps the last row (offline rule).
     @discardableResult
     func refresh(userId: String?, now: Date = Date(), force: Bool = false) async -> Bool {
-        guard let userId, !userId.isEmpty, !inFlight else { return false }
+        guard let userId, !userId.isEmpty, activeRefresh == nil else { return false }
         guard force || EntitlementRequests.isDue(row, userId: userId, now: now) else { return false }
-        inFlight = true
-        defer { inFlight = false }
+        // A sign-out can invalidate this request and start the next learner's
+        // refresh while the transport is suspended. Only our own reply may land.
+        let requestID = UUID()
+        activeRefresh = requestID
+        defer { if activeRefresh == requestID { activeRefresh = nil } }
         guard let reply = await transport.get(EntitlementRequests.get()),
+              activeRefresh == requestID,
               let accepted = EntitlementRequests.accept(reply, userId: userId, now: now) else { return false }
         store(accepted)
         return true
@@ -108,6 +112,7 @@ final class EntitlementStore {
 
     /// Sign-out, a reset or another learner: the row goes (it is bound to its account anyway).
     func reset() {
+        activeRefresh = nil
         row = nil
         defaults?.removeObject(forKey: Self.defaultsKey)
     }

@@ -27,14 +27,19 @@ nonisolated struct LevelRingBadge: Hashable, Sendable {
     /// The level after it, nil at the top.
     let next: CEFRLevel?
 
+    /// The A1 floor used for lesson selection is provisional during calibration.
+    let isFindingLevel: Bool
+    var displayedLevel: CEFRLevel? { isFindingLevel ? nil : level }
+
     /// Inside the ring.
-    var badge: String { level.rawValue }
+    var badge: String { displayedLevel?.rawValue ?? "…" }
     /// The ring's fill, 0…1.
     var fraction: Double { progress.fraction }
 
     /// "3 of 12 skills mastered", or what stands in for it. A skill counts once it
     /// is mastered under the rule (`MasteryRule`), from lessons or the feed.
     var line: String {
+        if isFindingLevel { return "Finding your level" }
         guard progress.total > 0 else { return "\(level.rawValue) lessons are on their way" }
         if progress.isPassed { return "Every \(level.rawValue) skill mastered" }
         return "\(progress.mastered) of \(progress.total) skills mastered"
@@ -42,6 +47,7 @@ nonisolated struct LevelRingBadge: Hashable, Sendable {
 
     /// What the ring counts toward.
     var goalLine: String {
+        if isFindingLevel { return "Your answers help set your starting point" }
         guard let next else { return "The top level — keep it sharp" }
         guard progress.total > 0 else { return "New lessons will open the way to \(next.rawValue)" }
         let left = progress.remaining
@@ -49,13 +55,14 @@ nonisolated struct LevelRingBadge: Hashable, Sendable {
     }
 
     /// What VoiceOver reads for the ring.
-    var spoken: String { "Level \(level.rawValue), \(line)" }
+    var spoken: String { isFindingLevel ? line : "Level \(level.rawValue), \(line)" }
 
     /// Profile's line under the name: "Learning French · A2".
-    func learningLine(language: String) -> String { "Learning \(language) · \(level.rawValue)" }
+    func learningLine(language: String) -> String { "Learning \(language) · \(isFindingLevel ? line : badge)" }
 
-    static func make(level: CEFRLevel, progress: BandProgress) -> LevelRingBadge {
-        LevelRingBadge(level: level, progress: progress, next: LevelProgress.next(after: level))
+    static func make(level: CEFRLevel, progress: BandProgress, findingLevel: Bool = false) -> LevelRingBadge {
+        LevelRingBadge(level: level, progress: progress, next: LevelProgress.next(after: level),
+                       isFindingLevel: findingLevel)
     }
 }
 
@@ -185,7 +192,7 @@ nonisolated enum LearnPath {
     /// order. A concept listed twice counts once, at its first band (the rule
     /// `AppStore.authoredConceptsByBand` uses).
     static func units(concepts: [Concept], teachable: Set<String>, passed: Set<String>,
-                      started: Set<String>, nextConceptId: String?, current: CEFRLevel) -> [LearnUnit] {
+                      started: Set<String>, nextConceptId: String?, current: CEFRLevel?) -> [LearnUnit] {
         var seen: Set<String> = []
         var byBand: [CEFRLevel: [Concept]] = [:]
         for concept in concepts where teachable.contains(concept.id) && seen.insert(concept.id).inserted {
@@ -264,9 +271,13 @@ nonisolated enum LearnModule: String, Hashable, Sendable, CaseIterable, Identifi
 // MARK: - Store-reading builders
 
 extension AppStore {
-    /// The level ring every home surface shows: the displayed level and its full lessons.
-    var levelRingBadge: LevelRingBadge {
-        LevelRingBadge.make(level: certifiedLevel, progress: levelProgress)
+    var levelRingBadge: LevelRingBadge { levelRingBadge(at: Date()) }
+
+    func levelRingBadge(at now: Date) -> LevelRingBadge {
+        let progress = levelProgress
+        // Earned advances always stay visible, even during the initial estimate.
+        let pending = progress.level == .A1 && (continuousPlacementDeadline.map { now < $0 } ?? false)
+        return LevelRingBadge.make(level: progress.level, progress: progress, findingLevel: pending)
     }
 
     /// The Learn path, read once per render.
@@ -277,7 +288,7 @@ extension AppStore {
         return LearnPath.units(concepts: concepts, teachable: teachableConceptIds(now: now),
                                passed: passedConceptIds, started: started,
                                nextConceptId: nextSmartTargetConcept(now: now)?.id,
-                               current: certifiedLevel)
+                               current: levelRingBadge(at: now).displayedLevel)
     }
 
     /// Start a home action's lesson through the one pipeline: a lesson, or the

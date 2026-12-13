@@ -543,7 +543,7 @@ export function playDecision(
 ): PlayDecision {
   if (inPool) return { kind: "in_pool" };
   const item = cached?.uploads.find((u) => u.id === videoId);
-  if (!item) return { kind: "refused", reason: "not_on_page" };
+  if (!item || cached?.profile.staleUploadIds?.includes(videoId)) return { kind: "refused", reason: "not_on_page" };
   const outcome = judgeUpload(item, ctx, null, excluded);
   if (!outcome.ok) return { kind: "refused", reason: outcome.reason };
   return { kind: "add", row: { ...outcome.row, requires_target_transcript: outcome.requiresTargetTranscript } };

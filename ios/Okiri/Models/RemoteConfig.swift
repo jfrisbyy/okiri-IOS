@@ -10,8 +10,7 @@
 //
 //  Read tolerantly: a missing or ill-typed value keeps the device default (Tuning MARK "Remote config, kill switches
 //  and the YouTube store mode"); an unknown key is ignored; a reply in another contract version is not read at all.
-//  Fail-safe: offline with no cache, every kill switch is ON and store mode is the build's default (off for the beta)
-//  — a feature is only ever switched off by an answer the app actually received.
+//  Offline with no cache, start with the device defaults and apply the same build restrictions as a live reply.
 //
 //  `effective(channel:)` resolves what the app runs: store mode is the server's word on every channel (an App Store
 //  build is forced into it only while `Tuning.storeModeForcedOnAppStore` is on; it is off since 11 December 2026);
@@ -129,13 +128,19 @@ nonisolated struct RemoteConfig: Equatable, Codable, Sendable {
         return resolved
     }
 
-    /// What the app runs on this channel: store mode forced on App Store builds; store mode means the honest identity
-    /// and no reverse videos.
-    func effective(channel: DistributionChannel) -> RemoteConfig {
+    /// G09: test the full subtitle pipeline on a development build before enabling it for distribution.
+    /// A cached server response or a 100% rollout cannot lift a build restriction.
+    #if DEBUG
+    static let reverseEnabledInBuild = true
+    #else
+    static let reverseEnabledInBuild = false
+    #endif
+
+    func effective(channel: DistributionChannel, reverseEnabledInBuild: Bool = Self.reverseEnabledInBuild) -> RemoteConfig {
         var resolved = self
         resolved.storeMode = StoreModeResolver.isOn(serverSays: storeMode, channel: channel)
-        if resolved.storeMode {
-            resolved.playerIdentity = .honest
+        if resolved.storeMode { resolved.playerIdentity = .honest }
+        if resolved.storeMode || !reverseEnabledInBuild {
             resolved.switches[RemoteSwitch.reverseVideos.rawValue] = false
         }
         return resolved

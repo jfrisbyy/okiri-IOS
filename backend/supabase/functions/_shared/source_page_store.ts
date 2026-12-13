@@ -67,6 +67,20 @@ export function sourcePageDeps(): SourcePageDeps {
     });
     return new Set((rows ?? []).map((row) => typeof row === "string" ? row : row.id));
   }
+  // Service-role reads bypass RLS. Recheck the same public floor on legacy pages and
+  // on first play, including the row that wins a concurrent add.
+  function publicPoolIds() {
+    return db.from("videos").select("id")
+      .eq("visibility", "all").eq("privacy_status", "public").not("made_for_kids", "is", true)
+      .eq("is_embeddable", true).eq("is_age_restricted", false).or("region_allowed.is.null,region_allowed.neq.{}")
+      .gt("metadata_refreshed_at", new Date(Date.now() - cfg.feedV2.metadataMaxAgeDays * 86_400_000).toISOString())
+      .in("pool_status", ["ready", "candidate"]);
+  }
+  async function inPool(videoId: string) {
+    const { data, error } = await publicPoolIds().eq("id", videoId).maybeSingle();
+    if (error) throw new Error(`videos read failed: ${error.message}`);
+    return data !== null;
+  }
   return {
     cfg,
     page,
@@ -83,9 +97,7 @@ export function sourcePageDeps(): SourcePageDeps {
       if (p.catalogue === true || rows.length === 0) return rows;
       const ids = rows.map((row) => row.id);
       const [publicRows, excluded] = await Promise.all([
-        db.from("videos").select("id")
-          .eq("visibility", "all").or("privacy_status.is.null,privacy_status.eq.public")
-          .in("pool_status", ["ready", "candidate"]).in("id", ids),
+        publicPoolIds().in("id", ids),
         uploadExclusions(ids, typeof p.country === "string" ? p.country : null),
       ]);
       if (publicRows.error) throw new Error(`source visibility read failed: ${publicRows.error.message}`);
@@ -153,17 +165,12 @@ export function sourcePageDeps(): SourcePageDeps {
       const apikey = req.headers.get("apikey");
       return auth && auth !== `Bearer ${apikey}` ? callerUserId(req, db) : Promise.resolve(null);
     },
-    async inPool(videoId) {
-      const { data, error } = await db.from("videos").select("id").eq("id", videoId).maybeSingle();
-      if (error) throw new Error(`videos read failed: ${error.message}`);
-      return data !== null;
-    },
+    inPool,
     async addToPool(row) {
       const inserted = await rpc<number>("upsert_pool_videos", { p_rows: [row] });
       if (Number(inserted) > 0) return true;
       // Not inserted: a rejected id (never re-admitted), or a concurrent first play that won the race.
-      const { data } = await db.from("videos").select("id").eq("id", row.id).maybeSingle();
-      return data !== null;
+      return await inPool(row.id);
     },
     async markPlayed(videoId) {
       const { error } = await db.from("videos").update({ first_played_at: new Date().toISOString() })

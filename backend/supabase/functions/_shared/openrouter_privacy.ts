@@ -5,7 +5,7 @@
 // OpenRouter's documented request field: `provider: { data_collection: "deny" }` routes only to providers
 // that do not store user data non-transiently or train on it; `provider.zdr: true` further restricts to
 // Zero-Data-Retention endpoints. Both live in PRIVACY_CONFIG.openRouter; the secrets named in
-// PRIVACY_CONFIG.overrideSecrets switch them at run time without a deploy.
+// PRIVACY_CONFIG.overrideSecrets switch them for shared jobs. Personal traffic has a fixed, stricter policy.
 //
 // Every call path uses this: OpenRouterClient (llm.ts: the metered backend client, web-search, discover, news,
 // lessons, rewrite, level versions), llm-proxy and its moderation pass (proxy.ts). A client can never set or
@@ -19,6 +19,16 @@ import { PRIVACY_CONFIG } from "./config.ts";
 export interface ProviderPreferences {
   data_collection?: "deny";
   zdr?: true;
+  only?: string[];
+  allow_fallbacks?: false;
+}
+
+/** Keep the learner-search disclosure and approved endpoint in sync, even if a job changes model. */
+export const LEARNER_WEB_MODEL = "perplexity/sonar";
+
+/** Learner prompts may only reach the named host through OpenRouter. Never relax this to retry a failure. */
+export function learnerProvider(host: "openai" | "google-vertex" | "perplexity"): ProviderPreferences {
+  return { data_collection: "deny", zdr: true, only: [host], allow_fallbacks: false };
 }
 
 export type SecretReader = (name: string) => string | undefined;

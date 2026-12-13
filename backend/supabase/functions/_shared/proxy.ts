@@ -11,19 +11,19 @@
 // proxy_runtime.ts wires the real dependencies (service-role client, rpc, Deno.env, fetch).
 
 import { CONFIG } from "./config.ts";
-import { fetchWithKeys, keyChain } from "./reliability.ts"; // reliability layer: primary + standby keys
+import { fetchWithKeys, keyChain, type KeyedResult, type KeySlot } from "./reliability.ts"; // reliability layer: primary + standby keys
 import { quotaDay, utcDay } from "./quota.ts";
 import {
   decide, guardedContent, guardMessages, latestLearnerMessage, moderationSystemPrompt, moderationUserMessage, parseGuard,
   parseModeration, type GuardSurface, type SafetyVerdict,
 } from "./guardrails.ts";
-import { aiConsentGate } from "./ai_consent.ts"; // AS-2: the third-party AI consent check (App Store package)
+import { aiConsentGate, type AiConsentPort } from "./ai_consent.ts"; // AS-2: the third-party AI consent check (App Store package)
 import { storeModeRefusal } from "./remote_config.ts";
-import { openRouterProvider, withPrivacyRouting } from "./openrouter_privacy.ts"; // privacy policy §6: no-retention routing
+import { learnerProvider, withPrivacyRouting } from "./openrouter_privacy.ts"; // privacy policy §6: no-retention routing
 
 export type Limit = { windowSeconds: number; max: number };
 
-export interface ProxyDeps {
+export interface ProxyDeps extends AiConsentPort {
   /** The signed-in user's id from the request, or null (no token, anon key, invalid, anonymous user). */
   userId(req: Request): Promise<string | null>;
   /** Counts one call in a window; false when the cap is reached. Throws when the limiter itself fails. */
@@ -140,6 +140,23 @@ async function begin(req: Request, deps: ProxyDeps, methods: string[]): Promise<
   const userId = await deps.userId(req);
   if (!userId) return fail(401, "sign in required");
   return { userId };
+}
+
+/** Recheck after budget work and before every standby retry. A consent refusal must stop key failover. */
+export async function fetchWithLearnerConsent(
+  req: Request, deps: ProxyDeps, userId: string, provider: "openrouter" | "elevenlabs",
+  keys: KeySlot[], attempt: (key: string) => Promise<Response | null>, source: string,
+): Promise<KeyedResult | Response> {
+  try {
+    return await fetchWithKeys(provider, keys, async (key) => {
+      const denied = await aiConsentGate(deps, userId, req);
+      if (denied) throw denied;
+      return attempt(key);
+    }, { source, now: () => deps.now().getTime() });
+  } catch (err) {
+    if (err instanceof Response) return err;
+    throw err;
+  }
 }
 
 function isResponse(x: unknown): x is Response {
@@ -275,7 +292,8 @@ export async function handleLlm(req: Request, deps: ProxyDeps): Promise<Response
   if (isResponse(who)) return who;
   const v = validateLlm(await readJson(req));
   if (!v.ok) return fail(400, v.reason);
-  { const g = await aiConsentGate(deps, who.userId, req, v.guard !== null); if (g) return g; } // AS-2: consent before learner content
+  const denied = await aiConsentGate(deps, who.userId, req);
+  if (denied) return denied;
   const limited = await rateLimit(deps, who.userId, "llm", c.limits);
   if (limited) return limited;
   const over = await budget(deps, "llm_calls", 1, capFrom(deps, CONFIG.security.proxyCapSecrets.llmGlobalCalls, c.globalDaily));
@@ -290,14 +308,25 @@ export async function handleLlm(req: Request, deps: ProxyDeps): Promise<Response
   const messages = v.guard ? guardMessages(clientMessages, v.guard) : clientMessages;
   // `usage.include` asks OpenRouter for the call's real cost, which is what the ledger books (M2).
   // Privacy policy §6: routed only to providers that neither keep nor train on the prompt (never client-set).
-  const payload = withPrivacyRouting({ ...v.value, messages, usage: { include: true } }, openRouterProvider((n) => deps.secret(n)));
+  const payload = withPrivacyRouting({ ...v.value, messages, usage: { include: true } }, learnerProvider("openai"));
   const body = JSON.stringify(payload);
   // Reliability layer: the standby key (OPENROUTER_API_KEY_STANDBY) answers when the primary is refused or down.
-  const { res, key } = await fetchWithKeys("openrouter", keys, (k) => upstream(deps, c.url, {
-    method: "POST",
-    headers: { authorization: `Bearer ${k}`, "content-type": "application/json" },
-    body,
-  }, c.timeoutMs), { source: "llm-proxy", now: () => deps.now().getTime() });
+  let attempted = false;
+  const result = await fetchWithLearnerConsent(req, deps, who.userId, "openrouter", keys, (k) => {
+    attempted = true;
+    return upstream(deps, c.url, {
+      redirect: "error",
+      method: "POST",
+      headers: { authorization: `Bearer ${k}`, "content-type": "application/json" },
+      body,
+    }, c.timeoutMs);
+  }, "llm-proxy");
+  if (isResponse(result)) {
+    // Withdrawal can block either the first send or a retry after a possibly billable timeout.
+    if (!attempted) await settleLlmSpend(deps, day, -(reserved.main + reserved.moderation), 0, 0);
+    return result;
+  }
+  const { res, key } = result;
   if (!res) return fail(504, "upstream unavailable"); // a timed-out call may still be billed: the reservation stands
   if (!res.ok) {
     await settleLlmSpend(deps, day, -(reserved.main + reserved.moderation), 0, 0); // a refused call is not billed
@@ -328,6 +357,11 @@ export async function handleLlm(req: Request, deps: ProxyDeps): Promise<Response
     await settle();
     return jsonResponse({ choices: [{ message: { content } }] });
   }
+  const withdrawn = await aiConsentGate(deps, who.userId, req);
+  if (withdrawn) {
+    await settle();
+    return withdrawn;
+  }
   const safety = await moderate(deps, key, latestLearnerMessage(clientMessages), content, mod);
   await settle();
   if (safety.action !== "allow") console.warn(`llm: guard ${v.guard} ${safety.action} (${safety.side}: ${safety.category})`);
@@ -344,6 +378,7 @@ async function moderate(deps: ProxyDeps, key: string, input: string, output: str
     m.failOpen ? decide(null) : { ...decide(null), action: "block", category: "unchecked" };
   usage.ran = true;
   const res = await upstream(deps, CONFIG.proxy.llm.url, {
+    redirect: "error",
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
     body: JSON.stringify(withPrivacyRouting({
@@ -355,7 +390,7 @@ async function moderate(deps: ProxyDeps, key: string, input: string, output: str
         { role: "user", content: moderationUserMessage(input, output) },
       ],
       usage: { include: true },
-    }, openRouterProvider((n) => deps.secret(n)))),
+    }, learnerProvider("openai"))),
   }, m.timeoutMs);
   if (!res || !res.ok) {
     if (res) usage.microUsd = 0; // refused: not billed
@@ -408,6 +443,8 @@ export async function handleTts(req: Request, deps: ProxyDeps): Promise<Response
   if (isResponse(who)) return who;
   const v = validateTts(await readJson(req));
   if (!v.ok) return fail(400, v.reason);
+  const denied = await aiConsentGate(deps, who.userId, req);
+  if (denied) return denied;
   const limited = await rateLimit(deps, who.userId, "tts", c.limits);
   if (limited) return limited;
   // C1: a character budget per account and for the whole service (ElevenLabs bills per character).
@@ -418,11 +455,14 @@ export async function handleTts(req: Request, deps: ProxyDeps): Promise<Response
   const keys = keyChain((n) => deps.secret(n), "ELEVENLABS_API_KEY");
   if (!keys.length) return notConfigured("ELEVENLABS_API_KEY");
   const body = JSON.stringify(v.value);
-  const { res } = await fetchWithKeys("elevenlabs", keys, (k) => upstream(deps, `${c.baseUrl}/${v.voice}`, {
+  const result = await fetchWithLearnerConsent(req, deps, who.userId, "elevenlabs", keys, (k) => upstream(deps, `${c.baseUrl}/${v.voice}`, {
+    redirect: "error",
     method: "POST",
     headers: { "xi-api-key": k, "content-type": "application/json", accept: "audio/mpeg" },
     body,
-  }, c.timeoutMs), { source: "tts-proxy", now: () => deps.now().getTime() });
+  }, c.timeoutMs), "tts-proxy");
+  if (isResponse(result)) return result;
+  const { res } = result;
   if (!res) return fail(504, "upstream unavailable");
   if (!res.ok) return fail(mapStatus(res.status), "upstream error");
   const audio = await res.arrayBuffer();
@@ -437,7 +477,8 @@ export async function handleStt(req: Request, deps: ProxyDeps): Promise<Response
   const c = CONFIG.proxy.stt;
   const who = await begin(req, deps, ["POST"]);
   if (isResponse(who)) return who;
-  { const g = await aiConsentGate(deps, who.userId, req, true); if (g) return g; } // AS-2: consent before a recording leaves
+  const denied = await aiConsentGate(deps, who.userId, req);
+  if (denied) return denied;
   const declared = Number(req.headers.get("content-length") ?? "0");
   if (declared > c.maxAudioBytes + 4_096) return fail(413, "audio too large");
   let form: FormData;
@@ -464,8 +505,11 @@ export async function handleStt(req: Request, deps: ProxyDeps): Promise<Response
   out.set("model_id", c.model); // the client never chooses the model
   if (language) out.set("language_code", language);
   out.set("file", file, "speech.m4a");
-  const { res } = await fetchWithKeys("elevenlabs", keys, (k) => upstream(deps, c.url, { method: "POST", headers: { "xi-api-key": k }, body: out }, c.timeoutMs),
-    { source: "stt-proxy", now: () => deps.now().getTime() });
+  const result = await fetchWithLearnerConsent(req, deps, who.userId, "elevenlabs", keys, (k) => upstream(deps, c.url, {
+    method: "POST", redirect: "error", headers: { "xi-api-key": k }, body: out,
+  }, c.timeoutMs), "stt-proxy");
+  if (isResponse(result)) return result;
+  const { res } = result;
   if (!res) return fail(504, "upstream unavailable");
   if (!res.ok) return fail(mapStatus(res.status), "upstream error");
   try {
@@ -701,7 +745,7 @@ async function readTranscriptCache(deps: ProxyDeps, endpoint: string, videoId: s
     const hit = await deps.transcriptCacheGet(endpoint, videoId, lang);
     if (!hit) return null;
     const ageDays = (deps.now().getTime() - new Date(hit.fetchedAt).getTime()) / 86_400_000;
-    if (!(ageDays >= 0) || ageDays > (hit.status === 404 ? c.negativeCacheDays : c.cacheDays)) return null;
+    if (!(ageDays >= 0) || ageDays >= (hit.status === 404 ? c.negativeCacheDays : c.cacheDays)) return null;
     if (hit.status === 404) return fail(404, "no captions");
     return hit.status === 200 && hit.body ? transcriptReply(hit.body) : null;
   } catch (e) {
@@ -738,10 +782,12 @@ export function allowedLiveModels(secret: string | undefined): string[] {
   return list.length > 0 ? list : [...CONFIG.proxy.geminiLive.allowedModels];
 }
 
-export async function handleGeminiLiveToken(req: Request, deps: ProxyDeps): Promise<Response> {
-  const c = CONFIG.proxy.geminiLive;
+export async function handleGeminiLiveToken(req: Request, deps: ProxyDeps, c = CONFIG.proxy.geminiLive): Promise<Response> {
   const who = await begin(req, deps, ["POST"]);
   if (isResponse(who)) return who;
+  if (!c.enabled) return fail(403, "live sessions unavailable");
+  const denied = await aiConsentGate(deps, who.userId, req);
+  if (denied) return denied;
   const allowed = allowedLiveModels(deps.secret("GEMINI_LIVE_MODELS"));
   const body = req.headers.get("content-length") === "0" ? {} : (await readJson(req)) ?? {};
   const requested = typeof body.model === "string" ? body.model.replace(/^models\//, "") : allowed[0];
@@ -755,6 +801,7 @@ export async function handleGeminiLiveToken(req: Request, deps: ProxyDeps): Prom
   const newSessionExpireTime = new Date(now.getTime() + c.newSessionSeconds * 1000).toISOString();
   const res = await upstream(deps, c.url, {
     method: "POST",
+    redirect: "error",
     headers: { "x-goog-api-key": key, "content-type": "application/json" },
     // uses: 1 = one session; the token is locked to the model (the client's setup message cannot change it).
     body: JSON.stringify({ uses: 1, expireTime, newSessionExpireTime, bidiGenerateContentSetup: { model: `models/${requested}` } }),

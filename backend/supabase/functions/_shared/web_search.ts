@@ -2,16 +2,16 @@
 //
 // POST /functions/v1/web-search
 //   headers: apikey + Authorization: Bearer <anon key or a session>, x-okiri-install: <install uuid>
-//   { "q": "recette poulet", "language": "fr", "level": "A2", "answer": true }
+//   { "q": "recette poulet", "language": "fr", "level": "A2", "answer": true, "webConsent": true }
 // 200 → { query, language, level, results: WebResult[], answer: WebAnswer | null, cached: boolean }
 //   WebResult  = { title, site, url, date | null, imageUrl | null }        (cited pages, in the search's order)
 //   WebAnswer  = { label: "AI", text, language, level, sources: [{ title, site, url }] }  (never without sources)
-// 400 bad request · 429 { error: "install_cap" | "ip_cap" | "global_cap" } · 503 { error: "no_key" | "budget" |
+// 400 bad request · 403 web_consent_required · 429 { error: "install_cap" | "ip_cap" | "global_cap" } · 503 { error: "no_key" | "budget" |
 // "limiter_unavailable" } · 502 { error: "search_failed" }.
 //
 // Order of work (cheapest first; only step 6 costs money):
 //   1. method, body size, JSON, query (search_normalize.ts), language (configured), level (A1…C2);
-//   2. the install id (header) — a call without one is refused;
+//   2. explicit web consent for this request and an install id in the header;
 //   3. the shared cache by (language, level, answer flag, folded query): a hit is free and uncounted;
 //   4. no OpenRouter key → 503 no_key (nothing was counted);
 //   5. per-install, then per-IP (salted hash) windows, then the global daily counter `web_search`;
@@ -24,6 +24,7 @@
 import type { CefrBand, Config } from "./config.ts";
 import { CEFR_BANDS } from "./config.ts";
 import type { LlmClient, LlmResponse } from "./llm.ts";
+import { LEARNER_WEB_MODEL } from "./openrouter_privacy.ts";
 import { normaliseQuery } from "./search_normalize.ts";
 import { resolveLanguage } from "./languages.ts";
 import type { AnonLimiter } from "./anon_limits.ts";
@@ -126,7 +127,7 @@ export function parseWebRequest(body: unknown, cfg: Config): { ok: true; value: 
   return {
     ok: true,
     value: {
-      query: normalised.value.query, cacheKey: normalised.value.cacheKey, language: lang.value.code,
+      query: normalised.value.query, cacheKey: normalised.value.query, language: lang.value.code,
       languageName: lang.value.displayName, level, answer,
     },
   };
@@ -134,7 +135,8 @@ export function parseWebRequest(body: unknown, cfg: Config): { ok: true; value: 
 
 /** The shared cache key: a hash of everything the answer depends on (no user, install or IP). */
 export async function webCacheKey(r: Pick<ParsedWebRequest, "language" | "level" | "answer" | "cacheKey">): Promise<string> {
-  const bytes = new TextEncoder().encode(`web|${r.language}|${r.level}|${r.answer ? 1 : 0}|${r.cacheKey}`);
+  // A legacy accent-folded key could return a different query. Isolate those cached payloads.
+  const bytes = new TextEncoder().encode(`web-v2|${r.language}|${r.level}|${r.answer ? 1 : 0}|${r.cacheKey}`);
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   return Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -280,6 +282,8 @@ export async function handleWebSearch(req: Request, deps: WebSearchDeps): Promis
   }
   const parsed = parseWebRequest(body, cfg);
   if (!parsed.ok) return respond({ error: parsed.error }, 400);
+  // An older client or a request without an explicit opt-in cannot reach even the shared cache.
+  if ((body as Record<string, unknown>).webConsent !== true) return respond({ error: "web_consent_required" }, 403);
   const r = parsed.value;
   const installId = installIdFrom(req);
   if (!installId) return respond({ error: "install id required" }, 400);
@@ -292,20 +296,23 @@ export async function handleWebSearch(req: Request, deps: WebSearchDeps): Promis
   } catch (e) {
     console.error(`web_search cache read failed: ${e instanceof Error ? e.message : String(e)}`);
   }
-  if (cached) return respond({ ...cached, cached: true });
+  if (cached && cached.query === r.query && cached.language === r.language && cached.level === r.level) {
+    return respond({ ...cached, cached: true });
+  }
 
   if (!deps.llm) return respond({ error: "no_key" }, 503, { "retry-after": "3600" });
+
+  if (cfg.smartSearch.webModel !== LEARNER_WEB_MODEL) return respond({ error: "route_unavailable" }, 503);
+  const ip = clientIp(req);
+  if (!ip) return respond({ error: "limiter_unavailable" }, 503, { "retry-after": "60" });
 
   // Per install, then per IP, then the day's global counter. Each refusal says which.
   const perInstall = await consumeWindows(deps.limiter, installSubject(installId), WEB_SEARCH_SERVICE,
     windows(cfg.smartSearch.webInstallPerMinute, cfg.smartSearch.webInstallDailyCap), now);
   if (!perInstall.ok) return limitResponse(perInstall, "install_cap");
-  const ip = clientIp(req);
-  if (ip) {
-    const perIp = await consumeWindows(deps.limiter, await ipSubject(ip, deps.ipSalt), WEB_SEARCH_SERVICE,
-      windows(cfg.smartSearch.webIpPerMinute, cfg.smartSearch.webIpDailyCap), now);
-    if (!perIp.ok) return limitResponse(perIp, "ip_cap");
-  }
+  const perIp = await consumeWindows(deps.limiter, await ipSubject(ip, deps.ipSalt), WEB_SEARCH_SERVICE,
+    windows(cfg.smartSearch.webIpPerMinute, cfg.smartSearch.webIpDailyCap), now);
+  if (!perIp.ok) return limitResponse(perIp, "ip_cap");
   let globalOk: boolean;
   try {
     globalOk = await deps.consumeGlobal(WEB_SEARCH_COUNTER, now.toISOString().slice(0, 10), cfg.smartSearch.webGlobalDailyCap);
@@ -319,6 +326,7 @@ export async function handleWebSearch(req: Request, deps: WebSearchDeps): Promis
   try {
     res = await deps.llm.complete({
       task: "research",
+      learnerWebSearch: true,
       model: cfg.smartSearch.webModel,
       system: webSystemPrompt(r, cfg),
       user: `Search: ${r.query}`,

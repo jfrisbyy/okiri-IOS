@@ -3,6 +3,7 @@ import { languagePlugin } from "../_shared/lang/index.ts";
 import { languageConfig } from "../_shared/languages.ts";
 import { answerForms, answerLookupForms } from "../_shared/lexicon_api.ts";
 import { LexiconCache, lexiconReady } from "../_shared/lexicon_store.ts";
+import { learnerProvider } from "../_shared/openrouter_privacy.ts";
 import { OpenRouterClient } from "../_shared/llm.ts";
 import { MeteredLlm } from "../_shared/metered_llm.ts";
 import { SupabaseCaps } from "../_shared/originals_store.ts";
@@ -26,7 +27,7 @@ Deno.serve((req) => {
             ...init,
             signal: AbortSignal.any([signal, AbortSignal.timeout(CONFIG.speak.assist.timeoutMs)]),
           }),
-        { data_collection: "deny", zdr: true },
+        learnerProvider("google-vertex"),
       );
       const llm = new MeteredLlm(upstream, new SupabaseCaps(db), () => utcDayOf(deps.now()));
       const result = await llm.complete({

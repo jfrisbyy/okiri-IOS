@@ -61,7 +61,7 @@ export function prepareLines(segments: readonly StoredSegment[], cfg: SubtitleCf
     const text = cutLine(s.text ?? "", cfg.maxSourceLineChars);
     if (text === "" || !/\p{L}/u.test(text)) continue;
     if (/^[\[(♪♫]/.test(text) && SOUND_TAG.test(text)) continue;
-    if (!(Number.isFinite(s.start) && s.start >= 0 && Number.isFinite(s.dur) && s.dur >= 0)) continue;
+    if (!(Number.isFinite(s.start) && s.start >= 0 && Number.isFinite(s.dur) && s.dur > 0)) continue;
     out.push({ start: s.start, dur: s.dur, text });
   }
   if (out.length < cfg.minLines || out.length > cfg.maxLines) return null;
@@ -134,7 +134,8 @@ export function parseCheck(text: string, indices: readonly number[]): Set<number
   const out = new Set<number>();
   for (const x of obj.bad as unknown[]) {
     const n = typeof x === "number" ? x : typeof x === "string" ? Number(x) : NaN;
-    if (Number.isInteger(n) && wanted.has(n)) out.add(n);
+    if (!Number.isInteger(n) || (typeof x === "string" && !/^\d+$/.test(x))) return new Set(indices);
+    if (wanted.has(n)) out.add(n);
   }
   return out;
 }

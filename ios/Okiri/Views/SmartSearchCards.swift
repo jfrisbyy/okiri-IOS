@@ -345,7 +345,7 @@ struct SmartSearchMeaningCard: View {
 
     private func load() async {
         lookup = nil
-        lookup = await TranslationService.lookup(term: term)
+        lookup = await TranslationService.lookup(term: term, interactive: true)
     }
 }
 

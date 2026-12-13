@@ -92,7 +92,7 @@ function slugify(text) {
 }
 
 function isUnfilled(v) {
-  return v === undefined || v === null || String(v).trim() === "" || /\{\{[A-Z0-9_]+\}\}/.test(String(v));
+  return typeof v !== "string" || !v.trim() || /^(?:tbd|todo|n\/a|none|pending)$/i.test(v.trim()) || /\{\{|\}\}/.test(v);
 }
 
 function writeFile(file, content) {
@@ -234,11 +234,15 @@ export function loadCompany(file) {
 /** Problems with filled values (only checked for a production build). */
 export function validateCompany(values) {
   const problems = [];
-  const email = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+  // These addresses go straight into mailto links, including the deletion request.
+  const email = /^[a-z0-9_+-]+(?:\.[a-z0-9_+-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i;
   for (const k of ["support_email", "privacy_email"]) {
-    if (!isUnfilled(values[k]) && !email.test(values[k])) problems.push(`${k} is not an email address: "${values[k]}"`);
+    if (!isUnfilled(values[k]) && !email.test(values[k])) {
+      problems.push(`${k} must be a single email address suitable for a mailto link`);
+    }
   }
-  if (!/^https:\/\/[a-z0-9.-]+$/i.test(values.site_url)) problems.push(`site_url must be https://<domain> with no path: "${values.site_url}"`);
+  if (!isUnfilled(values.contact_phone) && !/\d/.test(values.contact_phone)) problems.push("contact_phone must contain a phone number");
+  if (!/^https:\/\/[a-z0-9.-]+$/i.test(values.site_url)) problems.push("site_url must be https://<domain> with no path");
   for (const k of ["app_store_url", "testflight_url"]) {
     if (values[k] && !/^https:\/\//.test(values[k])) problems.push(`${k} must be empty or start with https://`);
   }
@@ -329,7 +333,7 @@ function homeBody(values, landing) {
 </section>
 <ul class="cards">
 <li><strong>Real videos</strong><span>Short clips from native speakers, played in YouTube's own player.</span></li>
-<li><strong>Tap any word</strong><span>See what it means, save it, and meet it again later.</span></li>
+<li><strong>Build your vocabulary</strong><span>Look up words in articles and save them for review.</span></li>
 <li><strong>Speak with Kiri</strong><span>Practise out loud with an AI tutor. AI can make mistakes.</span></li>
 </ul>
 <p class="doc-meta home-contact">Questions? <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>${landing ? "" : ` · <a href="/privacy/">Privacy Policy</a>`}</p>`;

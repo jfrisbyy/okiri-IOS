@@ -168,7 +168,7 @@ nonisolated enum SmartSearchUnavailable: String, Hashable, Sendable {
 
     var note: String {
         switch self {
-        case .limit: return "Web results are resting for today. Videos, news and your Library still search."
+        case .limit: return "Web search has reached its limit. Try again later."
         case .offline: return "You're offline. Web results come back when you are."
         case .service: return "Web results couldn't load this time."
         case .notConfigured: return "Web results aren't available in this copy of the app."
@@ -214,10 +214,10 @@ nonisolated enum SmartSearchText {
         return host + path + query
     }
 
-    /// "lemonde.fr" from a URL (nil for anything but http(s)).
+    /// Keep only links the in-app reader can open.
     static func site(of url: String) -> String? {
         guard let components = URLComponents(string: url), let scheme = components.scheme?.lowercased(),
-              scheme == "https" || scheme == "http", let host = components.host?.lowercased(), !host.isEmpty else { return nil }
+              scheme == "https", let host = components.host?.lowercased(), !host.isEmpty else { return nil }
         return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
     }
 
@@ -320,7 +320,7 @@ nonisolated struct SmartSearchWebWire: Decodable, Sendable {
     let answer: Answer?
     let cached: Bool?
 
-    /// Rows for the cited pages, in the search's order; pages without an http(s) URL dropped.
+    /// Rows for the cited pages, in the search's order, with an HTTPS URL.
     func rows(limit: Int = Tuning.smartSearchMaxPerSource) -> [SmartSearchResult] {
         var out: [SmartSearchResult] = []
         for r in results {
@@ -336,7 +336,7 @@ nonisolated struct SmartSearchWebWire: Decodable, Sendable {
         return out
     }
 
-    /// The answer, only with at least one http(s) source (the server guarantees it; this re-checks).
+    /// Show an answer only when at least one citation can open in the app.
     var aiAnswer: SmartSearchAIAnswer? {
         guard let answer else { return nil }
         let text = answer.text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -498,7 +498,7 @@ nonisolated struct SmartSearchCatalogueHit: Decodable, Hashable, Sendable {
 }
 
 nonisolated struct SmartSearchCatalogueResponse: Decodable, Sendable {
-    enum Status: String, Decodable, Sendable { case matched, empty, unsupported, unavailable, forbidden }
+    enum Status: String, Decodable, Sendable { case matched, empty, unsupported, unavailable, forbidden, limited }
     let v: Int
     let language: String
     let scope: SmartSearchCatalogueScope
@@ -507,7 +507,12 @@ nonisolated struct SmartSearchCatalogueResponse: Decodable, Sendable {
     let hits: [SmartSearchCatalogueHit]
 
     static func decode(_ data: Data, languageCode: String, scope: SmartSearchCatalogueScope,
-                       queryKind: SmartSearchTypedQuery.Kind?, target: SmartSearchCatalogueTarget? = nil) -> Self? {
+                       queryKind: SmartSearchTypedQuery.Kind?, target: SmartSearchCatalogueTarget? = nil,
+                       httpStatus: Int = 200) -> Self? {
+        if httpStatus == 429 {
+            return Self(v: 1, language: languageCode, scope: scope, queryKind: queryKind, status: .limited, hits: [])
+        }
+        guard httpStatus == 200 else { return nil }
         guard let wire = try? JSONDecoder().decode(Self.self, from: data), wire.v == 1,
               wire.language == languageCode, wire.scope == scope, wire.queryKind == queryKind,
               wire.hits.allSatisfy({ $0.isValid(in: scope) }),

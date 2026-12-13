@@ -379,6 +379,7 @@ struct TelemetryTests {
             TelemetryEvents.difficulty(answer: FeedDifficultyAnswer.easier.rawValue, itemId: item.id, coverage: 0.8),
             TelemetryEvents.subtitleToggle(on: true, itemId: item.id),
             TelemetryEvents.wordTap(itemId: item.id, band: 3, knownBefore: false, atSeconds: 12.4),
+            TelemetryRecord(name: .lookupShown, properties: [:]),
             TelemetryEvents.sayItAttempt(itemId: "sayit:g1:2027-01-15", scoreBand: "close", conceptId: "present-er-verbs"),
             TelemetryEvents.learningCardView(kind: "microLesson", cardId: "micro:c:d", conceptId: "c", evidenceKinds: ["recall"],
                                              plannerValue: 1.2, plannerTerms: ["certNeed": 1], slotIndex: 3),

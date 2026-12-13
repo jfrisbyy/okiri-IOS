@@ -160,7 +160,7 @@ final class RemoteConfigStore {
     /// Called with the effective config after every change (not for an answer that changes nothing).
     func observe(_ handler: @escaping (RemoteConfig) -> Void) { observers.append(handler) }
 
-    /// The build's channel, once known (an App Store build goes into store mode at once and stays there offline).
+    /// Reapply build restrictions once the distribution channel is known.
     func setChannel(_ channel: DistributionChannel) {
         guard channel != .unknown, channel != self.channel else { return }
         self.channel = channel

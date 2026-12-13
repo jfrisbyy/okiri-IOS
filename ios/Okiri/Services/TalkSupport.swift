@@ -26,6 +26,8 @@ nonisolated enum TalkServiceFailure: Error, Hashable {
     case serviceUnavailable
     /// The service answered, but not in a shape we could use.
     case badResponse
+    /// An audio file was larger than the transcription service accepts.
+    case recordingTooLarge
     /// The guardrails withheld the reply (wave 3, `SafetyGuard.swift`): a declined
     /// message, or a crisis notice with help resources.
     case safetyDeclined(SafetyNotice)
@@ -36,6 +38,7 @@ nonisolated enum TalkServiceFailure: Error, Hashable {
         case .noKey: return "Live AI features aren't available in this build."
         case .offline: return "You're offline. Check your connection and try again."
         case .serviceUnavailable: return "The tutor service isn't responding right now. Please try again in a moment."
+        case .recordingTooLarge: return "This recording was too large to send. Try a shorter session or use Write."
         case .badResponse: return "The tutor's reply couldn't be read. Please try again."
         case .safetyDeclined(let notice): return notice.message
         }
@@ -48,6 +51,7 @@ nonisolated enum TalkServiceFailure: Error, Hashable {
         case .offline: return "No connection"
         case .serviceUnavailable: return "Service unavailable"
         case .badResponse: return "Something went wrong"
+        case .recordingTooLarge: return "Recording too large"
         case .safetyDeclined(let notice): return notice.title
         }
     }
@@ -57,7 +61,7 @@ nonisolated enum TalkServiceFailure: Error, Hashable {
     /// and a crisis notice must not sit next to a "Try again" button.
     var isRetryable: Bool {
         switch self {
-        case .noKey, .safetyDeclined: return false
+        case .noKey, .safetyDeclined, .recordingTooLarge: return false
         case .offline, .serviceUnavailable, .badResponse: return true
         }
     }
@@ -386,10 +390,24 @@ nonisolated enum InterruptedRecording {
 
 /// Recording caps: the duration selector is a hard limit, not decoration (E16).
 nonisolated enum SpeakRecordingCap {
+    static func choices(language: String, nativeLanguage: String) -> [Int] {
+        let minutes = Tuning.speakDurationChoicesMinutes
+        #if DEBUG
+        if SpeakRouting.normalised(language) == "fr", SpeakRouting.normalised(nativeLanguage) == "en" {
+            return minutes + [Tuning.speakJournalLongMinutes]
+        }
+        #endif
+        return minutes
+    }
+
+    static func showsReminder(capSeconds: Int, secondsLeft: Int) -> Bool {
+        secondsLeft > 0 && capSeconds - secondsLeft >= Tuning.speakJournalReminderSeconds
+    }
+
     /// Seconds a free-speech recording may run for the selected minutes. Unknown
     /// choices fall back to the default duration so the cap is never unbounded.
-    static func seconds(forMinutes minutes: Int) -> Int {
-        let allowed = Tuning.speakDurationChoicesMinutes
+    static func seconds(forMinutes minutes: Int, language: String = "", nativeLanguage: String = "") -> Int {
+        let allowed = choices(language: language, nativeLanguage: nativeLanguage)
         let chosen = allowed.contains(minutes) ? minutes : Tuning.speakDefaultDurationMinutes
         return max(1, chosen) * 60
     }
@@ -398,5 +416,48 @@ nonisolated enum SpeakRecordingCap {
     static func countdown(secondsLeft: Int) -> String {
         let s = max(0, secondsLeft)
         return String(format: "%d:%02d", s / 60, s % 60)
+    }
+}
+
+/// Measure active time against a monotonic deadline. Scheduled UI ticks can
+/// arrive late, and pausing must preserve fractional seconds across resumes.
+nonisolated struct SpeakRecordingClock {
+    private var deadline: ContinuousClock.Instant
+    private var pausedAt: ContinuousClock.Instant?
+
+    init(capSeconds: Int, start: ContinuousClock.Instant = .now) {
+        deadline = start + .seconds(capSeconds)
+    }
+
+    mutating func pause(at now: ContinuousClock.Instant = .now) {
+        if pausedAt == nil { pausedAt = now }
+    }
+
+    mutating func resume(at now: ContinuousClock.Instant = .now) {
+        guard let pausedAt else { return }
+        deadline += now - pausedAt
+        self.pausedAt = nil
+    }
+
+    func remaining(at now: ContinuousClock.Instant = .now) -> TimeInterval {
+        let parts = (deadline - (pausedAt ?? now)).components
+        return max(0, Double(parts.seconds) + Double(parts.attoseconds) / 1e18)
+    }
+}
+
+/// File size includes AAC padding and container metadata. Never rely on
+/// nominal encoder bitrate to decide whether an upload is safe.
+nonisolated enum SpeakJournalAudio {
+    enum Failure: Error { case tooLarge }
+
+    static func readForUpload(_ file: URL) throws -> Data {
+        let limit = Tuning.speechToTextMaxAudioBytes
+        let stream = try FileHandle(forReadingFrom: file)
+        defer { try? stream.close() }
+        guard try stream.seekToEnd() <= UInt64(limit) else { throw Failure.tooLarge }
+        try stream.seek(toOffset: 0)
+        let data = try stream.readToEnd() ?? Data()
+        guard data.count <= limit else { throw Failure.tooLarge }
+        return data
     }
 }

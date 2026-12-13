@@ -5,6 +5,7 @@
 //
 // Three modes:
 //   offline dry run (no database; Node or Deno): every file is validated again (validate.ts) and the report is printed.
+//     deno run --no-config --cached-only --allow-read backend/tools/lesson_import/import.ts --offline
 //     node --experimental-strip-types --no-warnings --import ./backend/tools/node-test-shim/hooks.mjs \
 //          backend/tools/lesson_import/import.ts [--items <dir>] [--plan <file>] [--report <file.md>]
 //   live dry run (Deno, SUPABASE_URL and a service key set, no --execute): also READS the database: which ids are
@@ -15,8 +16,8 @@
 //     lexicon (bandCounts, as generateItem does) and inserts it with the store's own insert. Idempotent: an id
 //     that exists is skipped, as is a need that already has a shared item.
 //
-// Rows are found afterwards with `writer_model like 'offline:%'`; rollback is
-// `delete from lesson_library where writer_model like 'offline:%' and served = 0` (or set status 'retired').
+// For recovery record the exact newly inserted ids. An offline: prefix alone
+// also matches unrelated runs. Never retire an existing or skipped item.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -33,10 +34,13 @@ const HERE = path.dirname(new URL(import.meta.url).pathname);
 const planFile = flag("plan") ?? path.join(HERE, "plan-fr-en.json");
 const itemsDir = flag("items") ?? path.join(HERE, "items", path.basename(planFile, ".json").replace(/^plan-/, ""));
 const execute = argv.includes("--execute");
-const live = Boolean(g.Deno && env("SUPABASE_URL"));
+const offline = argv.includes("--offline");
+if (offline && execute) throw new Error("--offline and --execute cannot be combined");
+const live = Boolean(!offline && g.Deno && env("SUPABASE_URL"));
 
 const plan = JSON.parse(fs.readFileSync(planFile, "utf8")) as { cases: PlanCase[] };
 const byCase = new Map(plan.cases.map((c) => [c.id, c]));
+if (byCase.size !== plan.cases.length) throw new Error("Duplicate plan case");
 const files: ImportFile[] = fs.readdirSync(itemsDir).filter((f) => f.endsWith(".json")).sort()
   .map((f) => JSON.parse(fs.readFileSync(path.join(itemsDir, f), "utf8")));
 
@@ -46,14 +50,20 @@ const rows: Row[] = files.map((file) => {
   const problems = fileProblems(file, c);
   return { file, c, problems, action: problems.length ? "refuse" : "insert", why: problems.join(" ") };
 });
-const ids = new Set<string>();
+const ids = new Map<string, Row>();
 for (const r of rows) {
-  if (ids.has(r.file.item.id)) { r.action = "refuse"; r.why = "duplicate_id"; }
-  ids.add(r.file.item.id);
+  if (!r.file.item?.id) continue;
+  const previous = ids.get(r.file.item.id);
+  if (previous) {
+    previous.action = r.action = "refuse";
+    previous.why = r.why = "duplicate_id";
+  }
+  ids.set(r.file.item.id, r);
 }
 
 if (execute && !live) throw new Error("--execute needs Deno with SUPABASE_URL and a service key");
 if (execute && env("LESSON_IMPORT_APPROVAL") !== "O-LES1") throw new Error("--execute needs the owner's approval: set LESSON_IMPORT_APPROVAL=O-LES1 once decision O-LES1 is recorded");
+if (execute && rows.some((r) => r.action === "refuse")) throw new Error("Resolve refused files in the offline dry run before executing");
 
 let inserted = 0;
 if (live) {
@@ -88,6 +98,7 @@ if (live) {
     const bandCounts = await profile(item.language, targetLanguageText(item));
     const saved = { ...item, bandCounts, createdAt: new Date().toISOString() };
     await store.insert(saved, emptyStats(r.file.judge.score), { writerModel: r.file.writerModel, judge: r.file.judge });
+    console.error(`Inserted ${r.file.case} ${item.id}`);
     inserted++;
   }
 }
@@ -127,3 +138,9 @@ const md = lines.join("\n") + "\n";
 console.log(md);
 const report = flag("report");
 if (report) fs.writeFileSync(report, md);
+
+// Make the explicit offline command usable in release checks without parsing Markdown.
+if (offline && rows.some((r) => r.action === "refuse")) {
+  if (g.Deno) g.Deno.exitCode = 1;
+  else g.process.exitCode = 1;
+}

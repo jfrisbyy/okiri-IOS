@@ -18,8 +18,8 @@
 // A saved item is reused when its fit score clears the type's threshold
 // (CONFIG.lessonLibrary.fit.thresholds); otherwise one is generated, rule-checked, judged and
 // saved for the next learner with the same need. Guests and free learners get shared items only
-// (the best library fit, or a generic variant made for everyone); a paid learner (verified on the
-// server, never from the claim) may get personal items within a daily cap.
+// (the best library fit, or a generic variant made for everyone). During the free beta, effectiveTier
+// also keeps old paid accounts on shared content.
 // Security (audit H3/H4, 8 December 2026): a guest only reuses saved items (no generation, no source fetch:
 // `no_shared_item` until a signed-in learner or `lesson_starter` has made one); every signed-in learner's
 // generation counts against a daily cap; an outcome needs a signed-in learner and counts once per item.

@@ -200,6 +200,13 @@ final class ContinuousPlacementStore {
         profiles.keys.contains { $0.learner == learner && $0.languageCode == languageCode && $0.workspace == .personal }
     }
 
+    /// Safe to read from a view, including on a cold launch before activation.
+    /// Reading the badge must never write a commitment or invalidate an attempt.
+    func pendingDeadline(for scope: ContinuousPlacementScope) -> Date? {
+        guard let profile = profiles[scope], profile.startingPoint == nil else { return nil }
+        return ContinuousPlacementEstimate.calibrationDeadline(from: profile.beganAt)
+    }
+
     func discard(learner: SpeakEvidenceLearner) {
         profiles = profiles.filter { $0.key.learner != learner }
         save()

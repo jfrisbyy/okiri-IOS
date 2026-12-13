@@ -111,6 +111,24 @@ struct AccountDeletionTests {
         #expect(AccountDeletionWire.installBody(installId: install.uppercased())["installId"] as? String == install)
     }
 
+    @Test(arguments: [true, false])
+    func journalFailureCanBeRetriedForTheOriginalOwnerWithoutRepeatingServerDeletion(guest: Bool) async {
+        let flow = AccountDeletionFlow(isGuest: guest, usesSignInWithApple: false, hasStoreSubscription: false)
+        let transport = StubDeletionTransport()
+        let owner = guest ? "guest:original" : "account:original"
+        var attempts: [String] = []
+        var wipes = 0
+        await flow.delete(appleCode: nil, installId: install, transport: transport, journalOwner: owner,
+                          eraseJournals: { attempts.append($0); throw CocoaError(.fileWriteNoPermission) }) { wipes += 1 }
+        #expect(flow.pendingJournalOwner == owner)
+        #expect(flow.step == .done(.immediate))
+        #expect(wipes == 1)
+        await flow.retryJournalDeletion { attempts.append($0) }
+        #expect(flow.pendingJournalOwner == nil)
+        #expect(attempts == [owner, owner])
+        #expect(transport.accountCalls.count + transport.installCalls.count == 1)
+    }
+
     @Test func theWireReadsReceiptsAndStatusCodes() {
         let deleted = Data(#"{"v":1,"scope":"account","status":"deleted","completesWithinDays":0,"appleRevocation":"revoked"}"#.utf8)
         #expect(AccountDeletionWire.receipt(statusCode: 200, data: deleted) == .success(.immediate))
@@ -129,7 +147,7 @@ struct AccountDeletionTests {
         let store = AppStore(persistence: scratch.defaults)
         let before = store.telemetry.installId
         let privacy = PrivacyStore(defaults: scratch.defaults)
-        privacy.grantAI()
+        privacy.grantAI(accountID: "u-1")
         privacy.acceptLegal()
         let caches = FileManager.default.temporaryDirectory.appendingPathComponent("okiri-wipe-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: caches.appendingPathComponent("tts"), withIntermediateDirectories: true)

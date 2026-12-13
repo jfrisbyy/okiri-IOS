@@ -402,7 +402,6 @@ struct SourcePageView: View {
         let requestID: UUID
         let query: SourcePageQuery
         let targetLanguage: String
-        let allowsReverse: Bool
         let installId: String
         let owner: String?
         let activation: LearnerActivation
@@ -414,12 +413,11 @@ struct SourcePageView: View {
         let search = request.searchContext
         var query = model?.sourcePageQuery(for: request.ref) ?? SourcePageQuery(
             ref: request.ref, languageCode: language.code, level: search?.level ?? store.learnerLevel,
-            nativeCode: search?.nativeCode, countryCode: search?.countryCode
+            nativeCode: nil, countryCode: search?.countryCode
         )
         query.pageVersion = SourcePageWire.incrementalVersion
         query.scope = request.scope
         return Context(requestID: request.id, query: query, targetLanguage: store.currentTargetLanguage.code,
-                       allowsReverse: model?.sourcePageAllowsReverse ?? RemoteConfigState.current.isOn(.reverseVideos),
                        installId: search?.installId ?? model?.sourcePageInstallId ?? store.telemetry.installId,
                        owner: store.lastSignedInUserId, activation: store.learnerActivation)
     }
@@ -1227,7 +1225,7 @@ struct SourcePageView: View {
         guard request.searchContext == nil || wire.pagination != nil else { return nil }
         return SourcePageModel.build(ref: requested.query.ref, wire: wire, language: language,
                               learnerLevel: requested.query.level, opening: request.opening,
-                              allowsReverse: requested.allowsReverse, scope: requested.query.scope)
+                              scope: requested.query.scope)
     }
 
     private func loadMore(_ query: SourcePageQuery) async {

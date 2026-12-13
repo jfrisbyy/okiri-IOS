@@ -2,8 +2,9 @@
 
 **Email us:** [{{SUPPORT_EMAIL}}](mailto:{{SUPPORT_EMAIL}}). We usually reply within two working days.
 
-Please tell us your iPhone model, your iOS version and the app version (Profile → Settings → Privacy and legal shows
-it at the bottom). A screenshot helps.
+Use **Profile → Settings → Help and feedback** to prepare a report with your app version. Review it and
+choose Mail to send it to the address above. You can also copy it into TestFlight feedback. Please leave
+out personal details, private messages and voice recordings.
 
 ## Common questions {#faq}
 

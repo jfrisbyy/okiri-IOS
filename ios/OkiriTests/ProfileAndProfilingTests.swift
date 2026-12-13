@@ -206,7 +206,7 @@ struct ProfileAndProfilingTests {
         // The App Store package's consent store backs the default adapter.
         let privacy = PrivacyStore(defaults: nil)
         #expect(!PrivacyStoreKiriConsent(store: privacy).allowsAI)
-        privacy.grantAI(now: now)
+        privacy.grantAI(now: now, accountID: "u-1")
         #expect(PrivacyStoreKiriConsent(store: privacy).allowsAI)
     }
 

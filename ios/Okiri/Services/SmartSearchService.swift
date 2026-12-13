@@ -26,7 +26,7 @@ import Foundation
 /// What the screen asks of the network (a protocol so tests and previews stub it).
 nonisolated protocol SmartSearchSources: Sendable {
     func videos(query: String, languageCode: String, installId: String) async -> [SmartSearchResult]
-    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool, installId: String) async -> SmartSearchWebOutcome
+    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool, webConsent: Bool, installId: String) async -> SmartSearchWebOutcome
     func originals(topicIds: [Int]) async -> [SmartSearchResult]
 }
 
@@ -92,8 +92,8 @@ nonisolated enum SmartSearchRequests {
     }
 
     /// The `web-search` body. No install id in the body (it travels as the header), no user id.
-    static func webBody(query: String, languageCode: String, level: CEFRLevel, answer: Bool) -> [String: Any] {
-        ["q": query, "language": languageCode, "level": level.rawValue, "answer": answer]
+    static func webBody(query: String, languageCode: String, level: CEFRLevel, answer: Bool, webConsent: Bool) -> [String: Any] {
+        ["q": query, "language": languageCode, "level": level.rawValue, "answer": answer, "webConsent": webConsent]
     }
 
     /// The `originals` query: news, discover pieces and stories on these nodes.
@@ -125,10 +125,13 @@ nonisolated enum SmartSearchRequests {
     }
 
     /// How a `web-search` failure reads on screen.
-    static func webFailure(status: Int) -> SmartSearchUnavailable {
-        switch status {
-        case 429: return .limit
-        case 503: return .limit
+    static func webFailure(status: Int, data: Data = Data()) -> SmartSearchUnavailable {
+        if status == 429 { return .limit }
+        struct Failure: Decodable { let error: String }
+        guard status == 503, let failure = try? JSONDecoder().decode(Failure.self, from: data) else { return .service }
+        switch failure.error {
+        case "budget": return .limit
+        case "no_key": return .notConfigured
         default: return .service
         }
     }
@@ -188,18 +191,18 @@ nonisolated struct LiveSmartSearchSources: SmartSearchSources, SmartSearchTypedS
         return wire.rows()
     }
 
-    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool, installId: String) async -> SmartSearchWebOutcome {
-        guard ProxyClient.isAvailable else { return .unavailable(.notConfigured) }
+    func web(query: String, languageCode: String, level: CEFRLevel, answer: Bool, webConsent: Bool, installId: String) async -> SmartSearchWebOutcome {
+        guard webConsent, ProxyClient.isAvailable else { return .unavailable(.notConfigured) }
         let token = await SupabaseManager.accessToken()
-        guard let request = SmartSearchRequests.post(
+        guard !Task.isCancelled, let request = SmartSearchRequests.post(
             function: SmartSearchRequests.webFunction,
-            body: SmartSearchRequests.webBody(query: query, languageCode: languageCode, level: level, answer: answer),
+            body: SmartSearchRequests.webBody(query: query, languageCode: languageCode, level: level, answer: answer, webConsent: webConsent),
             anonKey: anonKey, sessionToken: token, installId: installId,
             timeout: Tuning.smartSearchWebTimeoutSeconds) else { return .unavailable(.notConfigured) }
         do {
             let (data, response) = try await session.data(for: request)
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-            guard status == 200 else { return .unavailable(SmartSearchRequests.webFailure(status: status)) }
+            guard status == 200 else { return .unavailable(SmartSearchRequests.webFailure(status: status, data: data)) }
             let wire = try JSONDecoder().decode(SmartSearchWebWire.self, from: data)
             return .results(wire.rows(), answer: wire.aiAnswer)
         } catch {
@@ -221,19 +224,21 @@ nonisolated struct LiveSmartSearchSources: SmartSearchSources, SmartSearchTypedS
     func catalogue(query: SmartSearchTypedQuery, languageCode: String, scope: SmartSearchCatalogueScope,
                    installId: String) async -> SmartSearchCatalogueResponse? {
         guard let body = SmartSearchRequests.catalogueBody(query: query, languageCode: languageCode, scope: scope),
-              let data = await fetchCatalogue(body, scope: scope, installId: installId) else { return nil }
-        return SmartSearchCatalogueResponse.decode(data, languageCode: languageCode, scope: scope, queryKind: query.kind)
+              let (data, status) = await fetchCatalogue(body, scope: scope, installId: installId) else { return nil }
+        return SmartSearchCatalogueResponse.decode(data, languageCode: languageCode, scope: scope,
+                                                   queryKind: query.kind, httpStatus: status)
     }
 
     func catalogueTarget(_ target: SmartSearchCatalogueTarget, purpose: SmartSearchCataloguePurpose,
                          languageCode: String, scope: SmartSearchCatalogueScope,
                          installId: String) async -> SmartSearchCatalogueResponse? {
         guard let body = SmartSearchRequests.catalogueTargetBody(target, purpose: purpose, languageCode: languageCode, scope: scope),
-              let data = await fetchCatalogue(body, scope: scope, installId: installId) else { return nil }
-        return SmartSearchCatalogueResponse.decode(data, languageCode: languageCode, scope: scope, queryKind: nil, target: target)
+              let (data, status) = await fetchCatalogue(body, scope: scope, installId: installId) else { return nil }
+        return SmartSearchCatalogueResponse.decode(data, languageCode: languageCode, scope: scope,
+                                                   queryKind: nil, target: target, httpStatus: status)
     }
 
-    private func fetchCatalogue(_ body: Data, scope: SmartSearchCatalogueScope, installId: String) async -> Data? {
+    private func fetchCatalogue(_ body: Data, scope: SmartSearchCatalogueScope, installId: String) async -> (Data, Int)? {
         guard ProxyClient.isAvailable else { return nil }
         let token = await SupabaseManager.accessToken()
         if case .class = scope, token == nil { return nil }
@@ -241,8 +246,7 @@ nonisolated struct LiveSmartSearchSources: SmartSearchSources, SmartSearchTypedS
                                                       anonKey: anonKey, sessionToken: token, installId: installId,
                                                       timeout: Tuning.smartSearchNewsTimeoutSeconds) else { return nil }
         request.cachePolicy = .reloadIgnoringLocalCacheData
-        guard let (data, status) = await fetch(request), status == 200 else { return nil }
-        return data
+        return await fetch(request)
     }
 
     private func fetch(_ request: URLRequest) async -> (Data, Int)? {

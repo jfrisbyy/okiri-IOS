@@ -3,6 +3,8 @@
 8 December 2026. Owner: "our captions are not showing like there is nothing to click on or anything to
 learn… we need to nail the video captions."
 
+**13 December 2026 · French candidate.** The owner confirmed prior permission for the integrated player and caption experience. Keep the same presentation for review and release. Check specific rights and data handling against the [quota evidence checklist](youtube-quota-application.md). The original deployment notes below are historical. They do not establish the status of any hosted service today.
+
 ## The problem
 
 Learners start signed out: the app opens straight into the feed and an account comes later. Captions
@@ -32,7 +34,7 @@ app ──GET /functions/v1/captions?videoId=&lang=fr  (apikey: public key, no u
        captions ─▶ videos row? served state? same language?   no → 404 not_in_pool
                 ─▶ video_captions fresh row?                  yes → 200 (no spend)
                 ─▶ enrich said 'none'?                        yes → 200 none (no spend)
-                ─▶ per-IP day allowance, GLOBAL day cap       full → 429 / 503 (stale row if any)
+                ─▶ per-IP day allowance, GLOBAL day cap       full → 429 / 503 (fallback only inside hard age limit)
                 ─▶ Supadata once (enrich's code) → store → 200
 ```
 
@@ -40,7 +42,7 @@ app ──GET /functions/v1/captions?videoId=&lang=fr  (apikey: public key, no u
 
 | Piece | File |
 |---|---|
-| Table `video_captions` (video_id, lang) → `segments` jsonb `[{start, dur, text}]` (seconds), `source` ('native' / 'none' / 'unavailable'), `track_lang`, `fetched_at`, `expires_at`. FK to `videos` with `on delete cascade`, so only pool videos ever have rows. RLS on, **no client policy** (service role only). Daily prune job for long-expired rows and the per-IP counters. | `backend/migrations/0025_video_captions.sql` |
+| Table `video_captions` (video_id, lang) → `segments` jsonb `[{start, dur, text}]` (seconds), `source` ('native' / 'none' / 'unavailable'), `track_lang`, `fetched_at`, `expires_at`. FK to `videos` with `on delete cascade`, so only pool videos ever have rows. RLS on, **no client policy** (service role only). Daily prune job for long-expired rows and per-IP counters. [Held 0074](../backend/tools/beta/README.md#caption-retention-review) would remove native and reverse rows on the first daily cleanup at age 30 days or later. | `backend/migrations/0025_video_captions.sql` |
 | Pure handler (pool check, cache, caps, limits, reply shape) | `backend/supabase/functions/_shared/captions.ts` |
 | Runtime wiring + the enrich hook `storeEnrichCaptions` | `backend/supabase/functions/_shared/captions_store.ts` |
 | The function | `backend/supabase/functions/captions/index.ts` (`verify_jwt = false` in `backend/supabase/config.toml`; in the `deno.json` check task) |
@@ -55,8 +57,8 @@ Rules the handler keeps:
   else is `404 {status:"not_in_pool"}` before any counter or fetch. It is never a proxy for arbitrary ids.
 - **Cache first.** A fresh row is served with no counter beyond the per-IP request limit. Positive rows
   live `cacheTtlDays` (30); "no native captions" `noneTtlDays` (7); "gone/restricted" `unavailableTtlHours` (24).
-  An expired row is refetched; when the refetch cannot run (cap, limit, outage, no key) the stale row is
-  served (`stale: true`).
+  When a refresh cannot run, a stale row can be returned only inside the 30-day hard limit measured from `fetched_at`. This applies even if `expires_at` is missing. HTTP cache lifetime is capped at the remaining age. Reverse tracks have a separate `updated_at` check and no HTTP caching.
+- **Withdrawal.** The [read-only trace](../backend/tools/video-rights/README.md) checks retained rows independently. The shared native, signed-in proxy and reverse paths have different checks and pruning rules. Test each path and actual removal separately.
 - **No spend when enrich already knows.** `transcript_status = 'none'` (enrich found no native captions)
   answers `none` without a fetch.
 - **On-demand fetch, bounded.** Per-IP daily allowance (`perIpDailyOnDemand` = 30), then the global
@@ -76,10 +78,11 @@ Rules the handler keeps:
   `SUPADATA_PROXY_DAILY_CREDITS` for a large backfill).
 - **Two caches, one fetch (after the wave 4 merge).** Wave 4 gave transcript-proxy its own shared
   `transcript_cache` (migration 0020) in the provider's reply shape; this function keeps `video_captions`.
-  enrich writes both from the one native transcript it fetched per pool video (`seedTranscriptCache`, then
-  `storeEnrichCaptions`; neither throws), so neither path spends a credit for an enriched pool video. The
-  app asks `captions` first (public key, works signed out) and falls back to transcript-proxy (signed in,
-  per-user allowance) for videos outside the pool or when `captions` has nothing.
+  Enrich writes both from one fresh native response with the same fetch time. Reusing a first-play track
+  writes neither store and cannot restart the retention period. The app asks `captions` first with the
+  public key. A verified pool response with no native lines may lead to other sources. The signed-in
+  proxy separately checks eligibility before every cache read or fetch. Deploy migration 0073 before
+  that proxy. A missing guard must leave the request unavailable.
 
 Reply (`application/json`, always):
 
@@ -97,13 +100,13 @@ Segment fields mirror the app's `TranscriptSegment` (id, text, start, duration; 
 `TranscriptService.fetch` now asks the shared captions **first for every video**, with the project URL
 (`Config.EXPO_PUBLIC_SUPABASE_URL` + `/functions/v1/` + `Tuning.captionsFunction`) and the public key
 (`Config.EXPO_PUBLIC_SUPABASE_ANON_KEY` in `apikey`; also the bearer when it is a legacy JWT anon key).
-No user session is attached, so it works signed out. `ProxyClient.swift` is unchanged.
+No user session is attached to shared lookups, so they work signed out.
 
 - lines → `.segments(…, language: .french, origin: .nativeFrench)`: tappable French lines, done;
 - `none` → counts as an answer, then the existing chain may still find translated/English captions
   (signed-in learners); signed out it ends as `.noCaptions`;
-- 404 (not a pool video), limit or outage → the existing chain (proxy when signed in, then backend)
-  decides exactly as before.
+- 401, 403, 404 or 410 ends the request. Do not call the proxy or the backup service.
+- A limit, malformed response or outage cannot authorize a backup. The retry path checks the shared endpoint again.
 
 Both caption surfaces go through `TranscriptService.fetch`: the feed card (`FeedModel.prepareClip` via
 `FeedSources.live.transcript`, which fills the tappable subtitle line) and the Watch player
@@ -187,9 +190,9 @@ this, and after the first answer every request is a cache hit.
 ## What still stops a signed-out learner from tapping captions
 
 - **Videos outside the pool** (the direct YouTube path and the curated stand-ins used when the pool
-  feed fails) get no shared captions: the function refuses non-pool ids by design, and the proxy needs a
-  session. The pool feed itself works signed out (`feed` accepts the public key).
-- **Pool videos with no native French captions** (`transcript_status = 'none'`, 12 of 84 today) still
+  feed fails) cannot use this caption chain. The shared endpoint refuses non-pool IDs and the proxy
+  requires both a valid session and an eligible video. The pool feed itself works signed out (`feed` accepts the public key).
+- **Pool videos with no native French captions** (`transcript_status = 'none'`) still
   show none when signed out: provider-translated and English→French captions need the signed-in proxy
   and `llm-proxy`.
 - Lesson comprehension checks (`lesson_store.ts`, `SupabaseSourceTexts`) fetch transcripts from Supadata

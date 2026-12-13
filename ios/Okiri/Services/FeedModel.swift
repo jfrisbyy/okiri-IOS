@@ -327,6 +327,14 @@ final class FeedModel {
     /// language), the connection (the app's monitor; tests set it), and when this sitting began.
     @ObservationIgnored private(set) var contextMemory = FeedContextMemory()
     @ObservationIgnored var connectivity: FeedConnectivity? = nil
+    private var offline: Bool { (connectivity ?? FeedConnectivityMonitor.shared.connectivity) == .offline }
+
+    /// Invalidate requests from the disconnected path. A late response must not replace a new
+    /// request after reconnection, even if the card and playback generation are unchanged.
+    func pauseVideoPreparation() {
+        for id in preparationRequests.keys where preparation[id] == .loading { preparation[id] = nil }
+        preparationRequests.removeAll()
+    }
     @ObservationIgnored private var sittingStartedAt: Date? = nil
     @ObservationIgnored private(set) var contextTilt = FeedContextTilt.neutral
     /// FE-11: the comprehension cache of the current vocabulary basis (a new basis, a new cache).
@@ -1181,11 +1189,12 @@ final class FeedModel {
     }
 
     /// A learning card left the screen: answered or scrolled past (the dose).
-    private func learningLeft(_ item: FeedItem) {
+    private func learningLeft(_ item: FeedItem, now: Date) {
         guard FeedFlow.isLearning(item), isAnswerable(item) else { return }
         flowState.record(hasAnswer(item) ? .learningAnswered : .learningSkipped)
         // FE-9: how this learner takes to each kind of learning card (format taste).
-        record(hasAnswer(item) ? .learningCardAnswered(kind: item.kind) : .learningCardSkipped(kind: item.kind), for: item)
+        record(hasAnswer(item) ? .learningCardAnswered(kind: item.kind) : .learningCardSkipped(kind: item.kind),
+               for: item, now: now)
     }
 
     // MARK: - Practice cards (Today, micro lessons, progress)
@@ -1270,6 +1279,7 @@ final class FeedModel {
     /// A window, a reverse video or an alternate-language clip must not play behind an unavailable notice.
     func canMountPlayer(for item: FeedItem) -> Bool {
         guard let video = item.video, preparation[item.id] != .unavailable else { return false }
+        if ReverseVideo.isReverse(item) && !allowsReverseVideos { return false }
         if video.hasPreparedWindow || preparedClips[item.id] != nil {
             guard let choice = preparedClips[item.id], readsActiveLearningTarget, !remoteConfig().storeMode,
                   preparedClipMatches(choice, item: item),
@@ -1289,7 +1299,7 @@ final class FeedModel {
 
     /// Prepare the video cards from the one on screen to `Tuning.feedPrepareAhead` ahead.
     func prepareAhead(currentIndex index: Int) async {
-        guard acceptsResults, !items.isEmpty else { return }
+        guard !offline, acceptsResults, !items.isEmpty else { return }
         let generation = playbackGeneration
         let lower = min(max(0, index), items.count - 1)
         let upper = min(items.count - 1, lower + max(0, Tuning.feedPrepareAhead))
@@ -1310,7 +1320,7 @@ final class FeedModel {
         // may also prepare a standalone item (for example a caption preview).
         let needsMembership = generation != nil || self.item(id: item.id) != nil
         let generation = generation ?? playbackGeneration
-        guard acceptsPlayback(generation), let video = item.video,
+        guard !offline, acceptsPlayback(generation), let video = item.video,
               !needsMembership || self.item(id: item.id)?.video?.videoId == video.videoId,
               preparation[item.id] == nil else { return }
         let id = item.id
@@ -1336,16 +1346,19 @@ final class FeedModel {
         }
         // Wave 5: a reverse card plays only with its checked AI subtitles in the feed language (never native lines).
         if ReverseVideo.isReverse(item) {
+            guard allowsReverseVideos else { drop(id); return }
             let lines = await sources.reverseSubtitles(video.videoId, language.code, ReverseVideo.variant(for: store.learnerLevel))
-            guard acceptsPlayback(generation), preparationRequests[id] == request,
+            guard !offline, acceptsPlayback(generation), preparationRequests[id] == request,
                   !needsMembership || self.item(id: id)?.video?.videoId == video.videoId else { return }
-            guard !lines.isEmpty else { drop(id); return }
+            guard allowsReverseVideos, !lines.isEmpty,
+                  lines.allSatisfy({ ReverseSubtitles.usable($0, lang: language.code, durationSeconds: video.durationSeconds) })
+            else { drop(id); return }
             subtitles[id] = lines
             preparation[id] = .ready
             return
         }
         let result = await sources.captions(video.videoId, language)   // wave 5: captions in the feed's target language
-        guard acceptsPlayback(generation), preparationRequests[id] == request,
+        guard !offline, acceptsPlayback(generation), preparationRequests[id] == request,
               !needsMembership || self.item(id: id)?.video?.videoId == video.videoId else { return }
         switch result {
         case .segments(let segments, let lineLanguage, _):
@@ -1518,7 +1531,7 @@ final class FeedModel {
     /// screen), it is remembered as unplayable and reported once (`AppStore.recordUnplayable`).
     /// The card gets no exit signal or dwell: the learner did nothing to it.
     func playbackUnavailable(_ item: FeedItem, code: Int?, preloaded: Bool, now: Date = Date()) {
-        guard acceptsResults, let videoId = item.video?.videoId,
+        guard !offline, acceptsResults, let videoId = item.video?.videoId,
               self.item(id: item.id)?.video?.videoId == videoId else { return }
         failedVideoIDs.insert(videoId)
         if let code {
@@ -1690,7 +1703,7 @@ final class FeedModel {
             profilingContentLeft(current, signal: signal, watchedSeconds: watchedSeconds, dwell: dwell, now: now)   // FE-23
             recomposeTail(after: current, now: now)   // FE-11: re-score and re-compose the unlocked tail
         } else {
-            learningLeft(current)
+            learningLeft(current, now: now)
             firstSessionLearningLeft(current)   // FE-15
             packReviewLeft(current)   // FE-15
             contextLearningLeft(current, now: now)   // context signals
@@ -1810,16 +1823,16 @@ final class FeedModel {
     func openedFull(_ item: FeedItem, now: Date = Date()) { record(.openedFull, for: item, now: now) }
 
     /// The learner looked up a subtitle word.
-    func lookedUpWord(on item: FeedItem) {
+    func lookedUpWord(on item: FeedItem, now: Date = Date()) {
         tapsOnCard[item.id, default: 0] += 1
         // A caption word tap goes back to its line and then looks the word up. That seek
         // belongs to the lookup (a difficulty signal): it is not a replay the learner asked for.
         if let last = lastLineReplay, last.itemId == item.id,
-           Date().timeIntervalSince(last.at) < Tuning.feedReplayLookupSeconds, let count = lineReplays[item.id] {
+           now.timeIntervalSince(last.at) < Tuning.feedReplayLookupSeconds, let count = lineReplays[item.id] {
             lineReplays[item.id] = count > 1 ? count - 1 : nil
         }
         lastLineReplay = nil
-        record(.lookedUpWord, for: item)
+        record(.lookedUpWord, for: item, now: now)
     }
 
     /// FE-2: a subtitle word looked up, with what the vocabulary model knows of it
@@ -1827,7 +1840,7 @@ final class FeedModel {
     /// never leaves the device; the lemma id only if owner decision 6 allows it.
     func lookedUpWord(on item: FeedItem, band: Int, knownBefore: Bool, atSeconds: Double,
                       lemmaId: Int? = nil, now: Date = Date()) {
-        lookedUpWord(on: item)
+        lookedUpWord(on: item, now: now)
         checkImpression(item, now: now)
         emit(TelemetryEvents.wordTap(itemId: item.id, band: band, knownBefore: knownBefore,
                                                        atSeconds: atSeconds, lemmaId: lemmaId), now: now)
@@ -1846,7 +1859,7 @@ final class FeedModel {
         let key = form.trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters)).lowercased()
         guard let lex, lex.isWellFormed, let lemmaId = lex.forms[key],
               let index = lex.lemmaIds.firstIndex(of: lemmaId) else {
-            lookedUpWord(on: item)
+            lookedUpWord(on: item, now: now)
             return nil
         }
         let band = lex.bands[index]

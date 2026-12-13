@@ -22,6 +22,7 @@ function harness(opts: { reply?: string; verdict?: unknown; moderationStatus?: n
   const sent: Sent[] = [];
   const consumed: string[] = [];
   const deps: ProxyDeps = {
+    aiConsent: () => Promise.resolve(true),
     userId: () => Promise.resolve("user-1"),
     consume: (_u, service) => {
       consumed.push(service);

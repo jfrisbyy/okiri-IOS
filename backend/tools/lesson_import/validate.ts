@@ -3,13 +3,14 @@
 // reader, the rule checks and the judge(s) in eval.ts. Nothing here trusts that: every rule runs again.
 
 import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { CONFIG } from "../../supabase/functions/_shared/config.ts";
 import { corePackProblems, parseCorePackId } from "../../supabase/functions/_shared/core_packs.ts";
 import type { ResolvedCorePack } from "../../supabase/functions/_shared/core_packs.ts";
-import { itemProblems } from "../../supabase/functions/_shared/lesson_checks.ts";
+import { itemProblems, readGenerated } from "../../supabase/functions/_shared/lesson_checks.ts";
 import { isUuid, normalizeTarget } from "../../supabase/functions/_shared/lesson_contract.ts";
 import type { LessonNeed, LibraryItem } from "../../supabase/functions/_shared/lesson_contract.ts";
-import { conceptKnown } from "../../supabase/functions/_shared/lesson_library.ts";
+import { conceptKnown, parseJudge } from "../../supabase/functions/_shared/lesson_library.ts";
 import type { JudgeOutcome } from "../../supabase/functions/_shared/lesson_library.ts";
 
 export interface PlanCase { id: string; need: LessonNeed & { packId?: string }; nativeLanguage: string }
@@ -40,31 +41,49 @@ export function planPack(c: PlanCase): ResolvedCorePack | null {
   return { packId: c.need.packId, language: c.need.language, lemmas: parsed.lemmaIds.map((lemmaId, i) => ({ lemmaId, band: 0, target: normalizeTarget(c.need.targets[i]) })) };
 }
 
+// Mirror eval.ts. A shared import has two passes. Only the aggregate goes into
+// the store, so check it against the individual records before trusting it.
+function validVerdict(j: JudgeOutcome): boolean {
+  return typeof j?.model === "string" && !!j.model.trim() && j.model !== "unrecorded" && j.ok === true &&
+    isDeepStrictEqual(j, parseJudge(JSON.stringify(j), j.model).judge);
+}
+
 /** Why this file must not be imported; empty when it may. */
 export function fileProblems(f: ImportFile, c: PlanCase | undefined): string[] {
   const out: string[] = [];
-  if (!c) return ["not_in_plan"];
+  if (!c || c.id !== f.case) return ["not_in_plan"];
   const cfg = CONFIG.lessonLibrary;
   const i = f.item, n = c.need;
+  if (!i || !Array.isArray(i.targets) || !Number.isFinite(Date.parse(i.createdAt))) return ["malformed_item"];
   if (!isUuid(i.id) || i.id !== importId(c)) out.push("id");
   if (i.type !== n.type || i.language !== n.language || i.level !== n.level || i.conceptId !== n.conceptId || i.nativeLanguage !== c.nativeLanguage) out.push("need_mismatch");
   if (i.personal || i.status !== "active" || i.source !== null || i.theme !== null) out.push("not_a_plain_shared_item");
   if (i.promptVersion !== cfg.promptVersion || i.v !== cfg.contractVersion) out.push("version");
   if (!conceptKnown(i.language, i.conceptId)) out.push("unknown_concept");
   if (JSON.stringify(i).length > 60_000 || i.targets.length > cfg.maxTargets) out.push("too_large");
-  if (!/^offline:/.test(f.writerModel)) out.push("writer_model");
+  if (typeof f.writerModel !== "string" || !/^offline:\S/.test(f.writerModel) || f.writerModel === "offline:unrecorded") out.push("writer_model");
+  if (!Number.isInteger(f.attempt) || f.attempt < 1 || f.attempt > cfg.generation.maxAttempts) out.push("attempt");
+  // Rebuild the exact wire item. A changed question kind, evidence field or
+  // lookup target can otherwise pass the shape checks on a prebuilt object.
+  const read = readGenerated({ ...i }, {
+    id: i.id, need: { ...n, nativeLanguage: c.nativeLanguage }, nativeLanguage: c.nativeLanguage,
+    source: null, personal: false, now: new Date(i.createdAt),
+  });
+  if (!read || !isDeepStrictEqual(i, n.packId ? { ...read, packId: n.packId } : read)) return [...out, "reader_mismatch"];
   out.push(...itemProblems(i));
   const pack = planPack(c);
   if (n.packId) {
     if (!pack || i.packId !== n.packId) out.push("pack_id");
     else out.push(...corePackProblems(i, pack));
   } else if (i.packId) out.push("pack_id");
-  // The verdict rule of production's parseJudge, on every judge.
-  const judges = f.judges ?? [];
-  if (judges.length < 1) out.push("no_judge");
-  for (const j of judges) {
-    if (!j.ok || j.score < cfg.judge.minScore || j.issues.some((x) => cfg.judge.blockingIssues.includes(x.code))) out.push("judge");
+  const judges = Array.isArray(f.judges) ? f.judges : [];
+  if (judges.length < 2) out.push("missing_judges");
+  if (!judges.every(validVerdict) || !validVerdict(f.judge)) {
+    out.push("judge");
+  } else {
+    if (!judges.some((j) => j.model === f.judge.model)) out.push("judge_model");
+    if (f.judge.score !== Math.min(...judges.map((j) => j.score))) out.push("judge_score");
+    if (!isDeepStrictEqual(f.judge.issues, judges.flatMap((j) => j.issues))) out.push("judge_issues");
   }
-  if (f.judge.score !== Math.min(...judges.map((j) => j.score))) out.push("judge_score");
   return [...new Set(out)];
 }

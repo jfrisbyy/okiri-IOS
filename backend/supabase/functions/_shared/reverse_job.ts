@@ -86,6 +86,7 @@ export interface ReverseJobPorts {
   recordSupadata(credits: number, calls: number): Promise<void>;
   /** Keeps a transcript outcome: `video_captions` (native language) and the video's transcript state. */
   saveTranscript(videoId: string, native: string, outcome: TranscriptOutcome): Promise<void>;
+  /** Resolves only once the row is stored. A failed write stays eligible on the next run. */
   saveSubtitles(row: AiSubtitleWrite): Promise<void>;
   /** The metered LLM, or null when no key is configured (subtitles wait). */
   llm: LlmClient | null;
@@ -114,7 +115,8 @@ export async function runReverseJob(ports: ReverseJobPorts, input: ReverseJobInp
   const cfg = input.cfg ?? (REVERSE_CONFIG as unknown as ReverseConfig);
   const stats: Record<string, number | string | boolean> = {
     units: 0, charts: 0, searches: 0, admitted: 0, stored: 0, rejected: 0,
-    transcripts: 0, noCaptions: 0, subtitled: 0, subtitleFailures: 0, llmCalls: 0, budgetStop: false,
+    subtitleWork: 0, cachedTranscripts: 0, transcripts: 0, noCaptions: 0, transcriptCapReached: false,
+    subtitled: 0, subtitleFailures: 0, subtitleWriteErrors: 0, llmCalls: 0, llmErrors: 0, budgetStop: false,
   };
   let units = 0, ytCalls = 0, allowance = 0;
   try {
@@ -148,6 +150,7 @@ export async function runReverseJob(ports: ReverseJobPorts, input: ReverseJobInp
     } catch (e) {
       console.error(`reverse: store mode read failed: ${e instanceof Error ? e.message : String(e)}`);
       storeMode = true;
+      stats.configError = true;
     }
   }
   if (storeMode) {
@@ -261,6 +264,13 @@ async function subtitles(
     native: native.code, targets: targets.map((t) => t.code), variants, retryDays: cfg.subtitles.failedRetryDays,
     limit: cfg.subtitles.videosPerRun * targets.length * variants.length * 3,
   });
+  stats.subtitleWork = Number(stats.subtitleWork) + work.length;
+  if (!work.length) return;
+  if (!ports.llm) {
+    stats.note = "no LLM key: subtitles wait";
+    stats.missingLlm = true;
+    return;
+  }
   const byVideo = new Map<string, WorkRow[]>();
   for (const w of work) byVideo.set(w.video_id, [...(byVideo.get(w.video_id) ?? []), w]);
   const day = utcDay(ports.now());
@@ -270,10 +280,19 @@ async function subtitles(
     let lines: StoredSegment[] | null = null;
     if (rows[0].transcript_status === "native") {
       lines = await ports.nativeCaptions(videoId, native.code);
+      if (lines) stats.cachedTranscripts = Number(stats.cachedTranscripts) + 1;
     }
     if (!lines) {
-      if (!ports.fetchTranscript || transcripts >= cfg.subtitles.transcriptsPerRun) continue;
-      if (!(await ports.consume("supadata_credits", day, ports.supadataDailyCredits))) break;   // the shared Supadata day
+      // The queue is newest first. A pending video must not block later work with a stored transcript.
+      if (!ports.fetchTranscript) {
+        stats.missingTranscriptProvider = true;
+        continue;
+      }
+      if (transcripts >= cfg.subtitles.transcriptsPerRun || stats.transcriptCapReached) continue;
+      if (ports.supadataDailyCredits <= 0 || !(await ports.consume("supadata_credits", day, ports.supadataDailyCredits))) {
+        stats.transcriptCapReached = true;
+        continue;
+      }
       transcripts++;
       const outcome = await ports.fetchTranscript(videoId, native.code);
       await ports.recordSupadata(outcome.credits, 1);
@@ -293,20 +312,22 @@ async function subtitles(
       segments, lines_total: prepared?.length ?? lines!.length, lines_dropped: dropped, llm_calls: calls, reason, updated_at: nowIso,
     });
     if (!prepared) {
-      for (const w of rows) await ports.saveSubtitles(write(w, false, [], 0, 0, "lines_out_of_range"));
-      stats.subtitleFailures = Number(stats.subtitleFailures) + rows.length;
+      for (const w of rows) await persist(write(w, false, [], 0, 0, "lines_out_of_range"));
       continue;
     }
-    if (!ports.llm) {
-      stats.note = "no LLM key: subtitles wait";
-      return;
-    }
+    // SQL sorts variant names alphabetically. Make simple first because both levels can use it.
+    rows.sort((a, b) => variants.indexOf(a.variant) - variants.indexOf(b.variant));
     const counted = new Set<string>();
     for (const w of rows) {
+      if (ports.timeLeft() <= 0) return;
       const target = targets.find((t) => t.code === w.lang);
       if (!target) continue;
       if (!counted.has(w.lang)) {
-        if (!(await ports.consume(`reverse_subtitles:${w.lang}`, day, cfg.subtitles.videosPerDay))) continue;
+        if (cfg.subtitles.videosPerDay <= 0 ||
+            !(await ports.consume(`reverse_subtitles:${w.lang}`, day, cfg.subtitles.videosPerDay))) {
+          stats.subtitleCapReached = true;
+          continue;
+        }
         counted.add(w.lang);
       }
       try {
@@ -315,11 +336,9 @@ async function subtitles(
         }, cfg.subtitles);
         stats.llmCalls = Number(stats.llmCalls) + out.calls;
         if (out.ok) {
-          await ports.saveSubtitles(write(w, true, out.segments, out.dropped, out.calls, null));
-          stats.subtitled = Number(stats.subtitled) + 1;
+          await persist(write(w, true, out.segments, out.dropped, out.calls, null));
         } else {
-          await ports.saveSubtitles(write(w, false, [], prepared.length, out.calls, out.reason));
-          stats.subtitleFailures = Number(stats.subtitleFailures) + 1;
+          await persist(write(w, false, [], prepared.length, out.calls, out.reason));
         }
       } catch (e) {
         if (e instanceof BudgetExceeded) {
@@ -328,8 +347,19 @@ async function subtitles(
         }
         // A transport failure is not the video's fault: nothing is stored, a later run tries again.
         console.error(`reverse subtitles ${videoId}/${w.lang}/${w.variant}: ${e instanceof Error ? e.message : String(e)}`);
-        stats.llmErrors = Number(stats.llmErrors ?? 0) + 1;
+        stats.llmErrors = Number(stats.llmErrors) + 1;
       }
+    }
+  }
+
+  async function persist(row: AiSubtitleWrite): Promise<void> {
+    try {
+      await ports.saveSubtitles(row);
+      const key = row.status === "ready" ? "subtitled" : "subtitleFailures";
+      stats[key] = Number(stats[key]) + 1;
+    } catch (e) {
+      console.error("reverse subtitle write failed", row.video_id, row.lang, row.variant, e instanceof Error ? e.message : String(e));
+      stats.subtitleWriteErrors = Number(stats.subtitleWriteErrors) + 1;
     }
   }
 }

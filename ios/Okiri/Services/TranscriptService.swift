@@ -86,7 +86,7 @@ nonisolated enum TranscriptService {
             Transport(
                 hasShared: TranscriptService.hasSharedCaptions,
                 hasProvider: TranscriptService.hasProvider,
-                hasBackend: TranscriptService.hasBackend,
+                hasBackend: TranscriptService.hasSharedCaptions && TranscriptService.hasBackend,
                 shared: { videoId, lang in await TranscriptService.sharedCaptions(videoId: videoId, lang: lang) },
                 providerTranscript: { videoId, lang in await TranscriptService.liveProviderTranscript(videoId: videoId, lang: lang) },
                 providerTranslate: { videoId, lang in await TranscriptService.liveProviderTranslate(videoId: videoId, lang: lang) },
@@ -121,12 +121,12 @@ nonisolated enum TranscriptService {
 
     private static func runWithRetry(videoId: String, target: TranscriptLanguage, transport: Transport,
                                      retryDelay: TimeInterval) async -> TranscriptResult {
-        let first = await runWaterfall(videoId: videoId, target: target, transport: transport)
+        guard let first = await runWaterfall(videoId: videoId, target: target, transport: transport) else { return .noCaptions }
         if case .segments = first { return first }
         // One graceful retry — transient provider hiccups are the usual cause
         // of a false "no transcript", so don't give up on the first miss.
         try? await Task.sleep(nanoseconds: UInt64(max(0, retryDelay) * 1_000_000_000))
-        let second = await runWaterfall(videoId: videoId, target: target, transport: transport)
+        guard !Task.isCancelled, let second = await runWaterfall(videoId: videoId, target: target, transport: transport) else { return .noCaptions }
         if case .segments = second { return second }
         // Prefer the more specific answer: a transport failure over "no captions".
         if case .unavailable = second { return second }
@@ -139,7 +139,8 @@ nonisolated enum TranscriptService {
     /// actually answered: when every path failed to answer the result is a
     /// failure, not "no captions". Every line comes back tagged: `.target(code)`
     /// for the target-language stages, `.english` for the last one.
-    private static func runWaterfall(videoId: String, target: TranscriptLanguage, transport: Transport) async -> TranscriptResult {
+    /// A nil result is a final refusal. No retry or alternate service is authorized.
+    private static func runWaterfall(videoId: String, target: TranscriptLanguage, transport: Transport) async -> TranscriptResult? {
         var tracker = Tracker()
         let lang = target.code
 
@@ -152,9 +153,12 @@ nonisolated enum TranscriptService {
                 // The server asked the provider for this pool video: no native captions in the language.
                 // The chain below may still find translated or English captions.
                 tracker.answered = true
+            case .refused:
+                // A withdrawn or unapproved source cannot be recovered through another provider.
+                return nil
             case .notServed(let failure):
-                // Not a pool video (nil), or a limit or outage: the chain below decides.
-                if let failure { _ = tracker.note(.failure(failure)) }
+                // Retry the shared gate on an outage. A failed check cannot authorize a direct request.
+                if let failure { return .unavailable(failure) }
             }
         }
 
@@ -264,7 +268,9 @@ nonisolated enum TranscriptService {
         case lines([TranscriptSegment])
         /// A pool video the provider has no native captions for.
         case noNativeCaptions
-        /// Nothing to say: not a pool video (nil), or a limit, outage or unreadable reply.
+        /// No authorized source for this id. Stop before the signed-in and backup paths.
+        case refused
+        /// A limit, outage or unreadable reply. Nil is a transport without a shared answer.
         case notServed(MediaServiceFailure?)
     }
 
@@ -315,13 +321,12 @@ nonisolated enum TranscriptService {
         }
     }
 
-    /// A `captions` reply read for the requested language. 404 = not a pool video (no failure:
-    /// the rest of the chain decides); any other non-2xx = a limit or outage; a 200 whose lines
-    /// are in another language, or empty, is "no native captions" (talkmedia-10-1).
+    /// Only an authorized pool response can fall back to other caption sources.
     static func sharedCaptionsOutcome(statusCode: Int, data: Data, requested lang: String, videoId: String) -> SharedCaptionsOutcome {
-        if statusCode == 404 { return .notServed(nil) }
+        if [401, 403, 404, 410].contains(statusCode) { return .refused }
         if let failure = MediaServiceFailure.classify(statusCode: statusCode) { return .notServed(failure) }
         guard let decoded = try? JSONDecoder().decode(SharedCaptionsResponse.self, from: data) else { return .notServed(.serviceError) }
+        guard decoded.status == "ok" || decoded.status == "none" else { return .notServed(.serviceError) }
         let reported = decoded.trackLang ?? decoded.lang
         guard decoded.status == "ok", CaptionLanguage.matches(reported, requested: lang) else { return .noNativeCaptions }
         let lines: [TranscriptSegment] = (decoded.segments ?? []).enumerated().compactMap { idx, seg in

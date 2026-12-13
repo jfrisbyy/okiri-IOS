@@ -6,13 +6,15 @@
 // no user identifier; nothing in this file ever receives a user id.
 
 import { CONFIG } from "./config.ts";
-import { openRouterProvider } from "./openrouter_privacy.ts";
+import { LEARNER_WEB_MODEL, learnerProvider, openRouterProvider } from "./openrouter_privacy.ts";
 import type { ProviderPreferences } from "./openrouter_privacy.ts";
 
 export type LlmTask = "rewrite" | "piece" | "story" | "research" | "ideate" | "judge" | "classify" | "speakAnalyze";
 
 export interface LlmRequest {
   task: LlmTask;
+  /** Set by the web handler only. A learner's query must never take a content job's fallback. */
+  learnerWebSearch?: true;
   system: string;
   user: string;
   /** Ask for a JSON object back (response_format json_object where supported). */
@@ -132,6 +134,11 @@ export class OpenRouterClient implements LlmClient {
     const model = this.modelForEndpoint(req);
     if (!model) throw new LlmError(`no ${req.task} model at ${this.endpoint.baseUrl}`, null);
     const extras = this.endpoint.openRouterExtras;
+    if (req.learnerWebSearch && (!extras || this.endpoint.baseUrl !== "https://openrouter.ai/api/v1"
+      || req.task !== "research" || model !== LEARNER_WEB_MODEL)) {
+      throw new LlmError("unapproved learner search route", 403);
+    }
+    const provider = req.learnerWebSearch ? learnerProvider("perplexity") : this.provider;
     const body: Record<string, unknown> = {
       model,
       messages: [{ role: "system", content: req.system }, { role: "user", content: req.user }],
@@ -153,7 +160,7 @@ export class OpenRouterClient implements LlmClient {
       if (req.search.contextSize) body.web_search_options = { search_context_size: req.search.contextSize };
     }
     // Privacy policy §6: only providers that neither keep nor train on the prompt (PRIVACY_CONFIG.openRouter).
-    if (this.provider && extras) body.provider = { ...this.provider };
+    if (provider && extras) body.provider = { ...provider };
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), req.timeoutMs ?? CONFIG.llm.requestTimeoutMs);
     try {
@@ -166,6 +173,7 @@ export class OpenRouterClient implements LlmClient {
           "x-title": CONFIG.llm.appTitle,
         },
         body: JSON.stringify(body),
+        ...(provider?.only ? { redirect: "error" as const } : {}),
         signal: ctl.signal,
       });
       if (!res.ok) throw new LlmError(`openrouter ${res.status}`, res.status);

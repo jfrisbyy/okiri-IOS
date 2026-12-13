@@ -24,6 +24,9 @@ final class VoiceRecorder {
     private(set) var secondsLeft = 0
     /// The cap the current / last recording ran under, in seconds.
     private(set) var capSeconds = 0
+    /// Frozen at stop, before transcription. Pauses and upload time never
+    /// contribute to the journal's minimum speech duration.
+    private(set) var capturedSeconds: TimeInterval = 0
     /// Flips to true when the recorder stopped itself at the cap; the view then
     /// transcribes what was recorded. Cleared by the next start / cancel.
     private(set) var stoppedAtCap = false
@@ -52,6 +55,8 @@ final class VoiceRecorder {
     #endif
     @ObservationIgnored private var chunked: SpeakChunkedCapture?
     private var countdown: Task<Void, Never>?
+    @ObservationIgnored private var recordingClock: SpeakRecordingClock?
+    @ObservationIgnored private var timedFile = false
     private var interruptionObserver: NSObjectProtocol?
     private var engineObserver: NSObjectProtocol?
     @ObservationIgnored private var observationID: UUID?
@@ -161,7 +166,7 @@ final class VoiceRecorder {
         if case .live(let transport) = route, let identity {
             result = startLive(transport, identity: identity, onYield: onYield)
         } else {
-            result = startFile(prepared: prepared)
+            result = startFile(prepared: prepared, maxSeconds: max(1, maxSeconds))
         }
         guard case .success = result else { return result }
         if let identity, !gate.didStart(identity) {
@@ -180,10 +185,12 @@ final class VoiceRecorder {
         interruptedSeconds = nil
         capSeconds = max(1, maxSeconds)
         secondsLeft = capSeconds
+        capturedSeconds = 0
+        recordingClock = SpeakRecordingClock(capSeconds: capSeconds)
         startCountdown()
     }
 
-    private func startFile(prepared: TranscriptPreparation?) -> Result<Void, StartFailure> {
+    private func startFile(prepared: TranscriptPreparation?, maxSeconds: Int) -> Result<Void, StartFailure> {
         let session = AVAudioSession.sharedInstance()
         do {
             try session.setCategory(.playAndRecord, mode: .measurement, options: [.duckOthers, .defaultToSpeaker, .allowBluetooth])
@@ -196,16 +203,25 @@ final class VoiceRecorder {
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("speech-\(UUID().uuidString)")
             .appendingPathExtension("m4a")
-        let settings: [String: Any] = [
+        var settings: [String: Any] = [
             AVFormatIDKey: Int(kAudioFormatMPEG4AAC),
             AVSampleRateKey: 44100,
             AVNumberOfChannelsKey: 1,
             AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue,
         ]
+        // Set the duration in the audio engine as well as the UI. Chunked
+        // recordings own their segment rollover and use the session clock.
+        let timed = prepared?.plan.source == .afterSession
+        if timed, maxSeconds > Tuning.speakJournalReminderSeconds {
+            settings[AVEncoderBitRateKey] = Tuning.speakJournalBitRate
+            settings[AVEncoderBitRateStrategyKey] = AVAudioBitRateStrategy_Constant
+        }
         do {
             let rec = try AVAudioRecorder(url: url, settings: settings)
             rec.prepareToRecord()
-            guard rec.record() else { throw StartFailure.audioSessionFailed }
+            let started = timed ? rec.record(forDuration: Double(maxSeconds)) : rec.record()
+            guard started else { throw StartFailure.audioSessionFailed }
+            timedFile = timed
             recorder = rec
             fileURL = url
             startChunkedCapture(recorder: rec, url: url, settings: settings, prepared: prepared)
@@ -272,8 +288,15 @@ final class VoiceRecorder {
 
     /// Keeps the existing journal, timer and transcript while the microphone is paused.
     func pause() -> Bool {
-        guard isRecording, !isPaused, let recorder else { return false }
+        guard isRecording, !isPaused, let recorder, recorder.isRecording else { return false }
         recorder.pause()
+        recordingClock?.pause()
+        secondsLeft = remainingSeconds
+        guard secondsLeft > 0 else {
+            stopRecorder()
+            stoppedAtCap = true
+            return true
+        }
         chunked?.pause()
         countdown?.cancel()
         countdown = nil
@@ -282,23 +305,33 @@ final class VoiceRecorder {
     }
 
     func resume() -> Bool {
-        guard isRecording, isPaused, let recorder, recorder.record() else { return false }
+        guard isRecording, isPaused, let recorder, let remaining = recordingClock?.remaining(), remaining > 0 else {
+            return false
+        }
+        let resumed = timedFile ? recorder.record(forDuration: remaining) : recorder.record()
+        guard resumed else { return false }
+        recordingClock?.resume()
         isPaused = false
         chunked?.resume()
         startCountdown()
         return true
     }
 
-    /// Ticks `secondsLeft` once a second and stops the recorder at the cap.
+    private var remainingSeconds: Int {
+        Int(ceil(recordingClock?.remaining() ?? 0))
+    }
+
+    /// Sleep only to the next boundary. Late UI ticks never extend capture.
     private func startCountdown() {
         countdown?.cancel()
         countdown = Task { [weak self] in
-            while let self, self.isRecording, !self.isPaused, self.secondsLeft > 0 {
-                try? await Task.sleep(for: .seconds(1))
-                guard !Task.isCancelled, self.isRecording, !self.isPaused else { return }
-                self.secondsLeft = max(0, self.secondsLeft - 1)
+            while let self, !Task.isCancelled, self.isRecording, !self.isPaused,
+                  let remaining = self.recordingClock?.remaining(), remaining > 0 {
+                self.secondsLeft = Int(ceil(remaining))
+                let untilTick = remaining - Double(self.secondsLeft - 1)
+                try? await Task.sleep(for: .seconds(untilTick))
             }
-            guard let self, !Task.isCancelled, self.isRecording else { return }
+            guard let self, !Task.isCancelled, self.isRecording, !self.isPaused else { return }
             self.stopRecorder(keepLiveFrames: true)
             self.stoppedAtCap = true
         }
@@ -357,7 +390,7 @@ final class VoiceRecorder {
             return
         }
         guard isRecording else { return }
-        let captured = max(0, capSeconds - secondsLeft)
+        let captured = max(0, capSeconds - remainingSeconds)
         stopRecorder()
         stoppedAtCap = false
         interruptedSeconds = captured
@@ -368,6 +401,11 @@ final class VoiceRecorder {
         chunked?.stopMetering()
         countdown?.cancel()
         countdown = nil
+        if let recordingClock {
+            capturedSeconds = max(0, Double(capSeconds) - recordingClock.remaining())
+        }
+        recordingClock = nil
+        timedFile = false
         stopObservingInterruptions()
         #if DEBUG
         replayTask?.cancel()

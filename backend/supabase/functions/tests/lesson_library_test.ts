@@ -6,6 +6,7 @@
 
 import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
 import { CONFIG } from "../_shared/config.ts";
+import { effectiveTier } from "../_shared/entitlements.ts";
 import type { GetRequest, ItemOutcome, LearnerContext, LessonNeed, LibraryItem } from "../_shared/lesson_contract.ts";
 import { itemProblems } from "../_shared/lesson_checks.ts";
 import { bestFit, expectedCoverage, fitScore, setMatch, targetMatch } from "../_shared/lesson_fit.ts";
@@ -464,4 +465,23 @@ Deno.test("prompts name the languages, carry no user identifier, and fence untru
     const j = lessonJudgePrompt(fixtureItem("micro_lesson"), null);
     assert(j.user.includes("<source") && j.system.includes("native-speaker reviewer"));
   }
+});
+
+Deno.test("the beta keeps personal words, interests and errors out of generation despite a paid entitlement", async () => {
+  const h = harness();
+  const n = need("fr", { targets: ["private-word"], theme: "private-theme" });
+  const request = req(n, learner({ recurringErrors: ["private-error"] }));
+  const result = await getItem(h.deps, request, { ...PAID, tier: effectiveTier("paid", "paid") });
+  assert(result.ok && !result.item.personal);
+  assert(h.stub.calls.length > 0);
+  for (const call of h.stub.calls) assert(!JSON.stringify(call).includes("private"));
+});
+
+Deno.test("a submitted scenario slug is never sent for shared generation outside the fixed catalogue", async () => {
+  const h = harness();
+  const n = need("fr", { type: "scenario_pack", conceptId: null, theme: "private-interest" });
+  assertEquals(await getItem(h.deps, req(n), FREE), { ok: false, error: "no_shared_item" });
+  assertEquals(h.stub.calls.length, 0);
+  const scenario = { ...n, theme: "hotel", targets: ["private-word"] };
+  assertEquals(generationNeed(scenario, false), { ...scenario, targets: [] });
 });

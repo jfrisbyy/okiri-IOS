@@ -69,10 +69,11 @@ struct SharedCaptionsTests {
         #expect(TranscriptService.sharedCaptionsOutcome(statusCode: 200, data: english, requested: "fr", videoId: "v") == .noNativeCaptions)
     }
 
-    @Test func notInThePoolOrALimitLetsTheRestOfTheChainDecide() {
+    @Test func policyRefusalsAreDistinctFromRetryableOutages() {
         let empty = Data("{}".utf8)
-        #expect(TranscriptService.sharedCaptionsOutcome(statusCode: 404, data: empty, requested: "fr", videoId: "v") == .notServed(nil),
-                "not a pool video: no failure, the signed-in chain may still find captions")
+        for status in [401, 403, 404, 410] {
+            #expect(TranscriptService.sharedCaptionsOutcome(statusCode: status, data: empty, requested: "fr", videoId: "v") == .refused)
+        }
         #expect(TranscriptService.sharedCaptionsOutcome(statusCode: 429, data: empty, requested: "fr", videoId: "v") == .notServed(.serviceError))
         #expect(TranscriptService.sharedCaptionsOutcome(statusCode: 503, data: empty, requested: "fr", videoId: "v") == .notServed(.serviceError))
         #expect(TranscriptService.sharedCaptionsOutcome(statusCode: 200, data: Data("not json".utf8), requested: "fr", videoId: "v")

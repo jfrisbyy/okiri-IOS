@@ -127,6 +127,7 @@ export const EVENTS_V2: Pick<EventsContractV2, "common" | "catalog"> = {
       optional: { lemmaId: "integer", decisionId: "uuid" },
       gated: { lemmaId: "owner decision 6" },
     },
+    lookup_shown: { required: {}, optional: {} },
     say_it_attempt: {
       required: { itemId: "id", scoreBand: "enum:match|close|miss" },
       optional: { conceptId: "id" },

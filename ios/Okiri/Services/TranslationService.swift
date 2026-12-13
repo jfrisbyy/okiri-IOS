@@ -8,7 +8,7 @@
 //  (no key, offline, service error) the surface renders honestly. There is no
 //  placeholder text any more — a failed lookup never looks like a meaning.
 //
-//  The cache (device → shared cloud) is consulted first, so a word someone else
+//  The device glossary is consulted first, so a word this learner
 //  already looked up resolves even with no key, and every request is bounded by
 //  `Tuning.glossTimeoutSeconds` / `Tuning.translateTimeoutSeconds`.
 //
@@ -26,11 +26,19 @@ nonisolated enum TranslationService {
     /// Look up a French word or phrase. `context` is the sentence it was met in
     /// (see `SentenceExtractor`), which sharpens the gloss for ambiguous words and
     /// keys the cache.
+    /// The two-argument resolver is also called by the pending-translation queue. Never interrupt
+    /// other work with a consent sheet there. Both paths require consent on a network miss.
     static func lookup(term: String, context: String = "") async -> GlossLookup {
+        await lookup(term: term, context: context, interactive: false)
+    }
+
+    static func lookup(term: String, context: String = "", interactive: Bool) async -> GlossLookup {
         let clean = term.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !clean.isEmpty else { return .unavailable(.serviceError) }
 
-        if let payload = await TranslationCache.cached(kind: "gloss", term: clean, context: context, direction: glossDirection),
+        let key = TranslationCache.fingerprint(kind: "gloss", term: clean, context: context, direction: glossDirection)
+        let session = await TranslationCache.shared.generation
+        if let payload = await TranslationCache.shared.cached(key: key, glossary: true),
            let cached = glossFromPayload(payload, term: clean) {
             return .gloss(cached)
         }
@@ -58,7 +66,7 @@ nonisolated enum TranslationService {
         let user = context.isEmpty ? "Term: \(clean)" : "Term: \(clean)\nSentence: \(context)"
 
         guard let request = await ProxyClient.chat(system: system, user: user, temperature: 0.3,
-                                                   timeout: Tuning.glossTimeoutSeconds) else {
+                                                   timeout: Tuning.glossTimeoutSeconds, learnerContent: interactive) else {
             return .unavailable(.notConfigured)
         }
         do {
@@ -71,8 +79,8 @@ nonisolated enum TranslationService {
                   let parsed = parseGloss(content, term: clean) else {
                 return .unavailable(.serviceError)
             }
-            TranslationCache.store(kind: "gloss", term: clean, context: context, direction: glossDirection,
-                                   payload: payloadFromGloss(parsed))
+            await TranslationCache.shared.store(key: key, payload: payloadFromGloss(parsed),
+                                                glossary: true, generation: session)
             return .gloss(parsed)
         } catch {
             return .unavailable(NetworkErrors.failure(for: error))
@@ -99,7 +107,9 @@ nonisolated enum TranslationService {
         guard !clean.isEmpty else { return .unavailable(.serviceError) }
 
         let direction = "\(source.rawValue)-\(target.rawValue)"
-        if let payload = await TranslationCache.cached(kind: "translate", term: clean, context: "", direction: direction),
+        let key = TranslationCache.fingerprint(kind: "translate", term: clean, context: "", direction: direction)
+        let session = await TranslationCache.shared.generation
+        if let payload = await TranslationCache.shared.cached(key: key, glossary: false),
            let cached = payload["translation"], !cached.isEmpty {
             return .translated(cached)
         }
@@ -122,8 +132,8 @@ nonisolated enum TranslationService {
             }
             let result = content.trimmingCharacters(in: CharacterSet(charactersIn: " \n\"'"))
             guard !result.isEmpty else { return .unavailable(.serviceError) }
-            TranslationCache.store(kind: "translate", term: clean, context: "", direction: direction,
-                                   payload: ["translation": result])
+            await TranslationCache.shared.store(key: key, payload: ["translation": result],
+                                                glossary: false, generation: session)
             return .translated(result)
         } catch {
             return .unavailable(NetworkErrors.failure(for: error))

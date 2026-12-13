@@ -1,5 +1,9 @@
 # Okiri (18+) submission checklist
 
+For the French adult candidate, use the [Phase 1 checklist](phase-1.md) first. The dated agent rows below describe the earlier submission review.
+
+**13 December 2026 · YouTube.** The owner confirmed permission for the existing integrated player and captions. Keep that experience consistent for learners and reviewers. This review has no grant document or details of scope. Before attesting, match permission and per-item rights to the actual use and [quota evidence](../youtube-quota-application.md). Verify the [withdrawal rehearsal](../../backend/tools/video-rights/README.md) and provider retention separately.
+
 The "done when" of plan-24h session 5 (store): every row green except the owner-only ones. Status as of the date
 on each row. Sheet with the exact App Store Connect text: `docs/launch-kit/okiri-18-submission.md`.
 Legend: ✅ done · 🟡 done on `claude/p24-store`, waiting to land/deploy · ⏳ in progress · 🔒 owner-only · ⛔ blocked.
@@ -39,8 +43,8 @@ Legend: ✅ done · 🟡 done on `claude/p24-store`, waiting to land/deploy · �
 | O5 | Unset every paid-provider key in the Rork env (keep only the Supabase URL and anon key), then run A13 on the release IPA | 🔒 |
 | O6 | Fund OpenRouter after rotating, so Kiri, scenes and glosses work during review | 🔒 |
 | O7 | D6: iPhone only (set `TARGETED_DEVICE_FAMILY = 1`) or keep iPad (needs iPad screenshots) | 🔒 |
-| O8 | D7: guest + Sign in with Apple (default, already written) or a hidden review login | 🔒 |
-| O9 | Store mode for the reviewed build: stays off by owner decision; flip it in Okiri HQ if the review should match the YouTube quota application | 🔒 |
+| O8 | Verify guest and Sign in with Apple access on the same signed build reviewers and learners receive | 🔒 |
+| O9 | Verify `store_mode=false`, `captions_overlay=true`, `player_identity=honest` across clean, cached and stale clients. Use the same configuration for Apple, Google and release. Keep reverse videos off for release pending G09 and verify server jobs and fallbacks | 🔒 |
 | O10 | Create the App Store Connect record, paste the sheet, answer the questionnaire, add contact details, upload, submit | 🔒 |
 | O11 | Confirm `EXPO_PUBLIC_RORK_API_BASE_URL` is unset in release; if so, delete the Rork caption fallback and its policy lines | 🔒 |
 | O12 | Lawyer skim of the policy and terms; the MMS CC-BY-NC licence question for the speech worker | 🔒 |

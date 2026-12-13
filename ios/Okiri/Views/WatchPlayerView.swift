@@ -1568,7 +1568,16 @@ struct WordCaptureSheet: View {
     var reviewedGloss: ReviewedCaptureGloss? = nil
 
     @Environment(AppStore.self) private var store
+    @State private var reportedLookup = false
     @State private var legacyLookup: LookupState = .loading
+
+    private struct SavedPractice: Identifiable {
+        let id = UUID()
+        let item: FeedItem
+        let model: FeedModel
+    }
+    @State private var practiceAccess: LibraryAccess?
+    @State private var practice: SavedPractice?
 
     private var currentReviewedGloss: ReviewedCaptureGloss? {
         guard let selection else { return nil }
@@ -1638,6 +1647,50 @@ struct WordCaptureSheet: View {
                     )
                 }
         }
+        .onAppear {
+            if practiceAccess == nil { practiceAccess = captureAccess ?? store.personalLibraryAccess }
+        }
+        // A tap can fail or show a sign-in prompt. Count only a displayed meaning, once per sheet.
+        .onChange(of: lookup.gloss != nil, initial: true) { _, shown in
+            guard shown, !reportedLookup else { return }
+            reportedLookup = true
+            store.telemetry.record(TelemetryRecord(name: .lookupShown, properties: [:]))
+        }
+        .sheet(item: $practice) { drill in
+            NavigationStack {
+                Group {
+                    if drill.model.isCurrentActivation {
+                        FeedMicroLessonCard(item: drill.item, model: drill.model,
+                                            insets: .init(top: 16, bottom: 0, safeBottom: 0),
+                                            onDoubleTap: {}, onAnswer: { index, option in
+                            _ = drill.model.answerMicroLesson(drill.item, itemIndex: index, optionIndex: option)
+                        }, canProgress: true, advanceFeed: { practice = nil })
+                    } else {
+                        Text("This practice is no longer available.")
+                    }
+                }
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("Close") { practice = nil } }
+                }
+            }
+            .environment(store)
+        }
+    }
+
+    @ViewBuilder private var practiceButton: some View {
+        if let draft, let access = practiceAccess,
+           let item = store.savedPracticeCard(for: draft, access: access) {
+            Button {
+                guard access == store.personalLibraryAccess else { return }
+                NaturalVoice.shared.stop()
+                practice = SavedPractice(item: item, model: FeedModel(store: store))
+            } label: {
+                Label("Practice now", systemImage: "rectangle.stack")
+            }
+            .buttonStyle(KitOutlineButtonStyle(tint: Theme.kitForest))
+            .accessibilityHint("Opens three questions starting with this card.")
+        }
     }
 
     /// The kit word card (mockup PlayerWord): on menu paper in the light scheme, the grammar line,
@@ -1650,6 +1703,7 @@ struct WordCaptureSheet: View {
                 lookupSection
                 contextNote
                 actionRow
+                practiceButton
             }
             .padding(.horizontal, KitMetrics.pageMargin).padding(.top, 22).padding(.bottom, 28)
         }
@@ -1661,7 +1715,7 @@ struct WordCaptureSheet: View {
         .task(id: attempt) {
             guard selection == nil else { return }
             legacyLookup = .loading
-            let result = await TranslationService.lookup(term: word, context: context)
+            let result = await TranslationService.lookup(term: word, context: context, interactive: true)
             legacyLookup = LookupState(result)
             // The service is reachable: resolve captures saved offline while here (EM-4).
             if result.gloss != nil {

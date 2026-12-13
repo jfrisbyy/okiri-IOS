@@ -51,6 +51,8 @@ nonisolated struct SpeakJournalScope: Hashable {
     let context: SpeakJournalContext
     let prompt: SpeakingPrompt?
     let startedAt: Date
+    /// A choice for this recording only. Processing permission does not grant audio storage.
+    let saveAudio: Bool
 
     var activity: SpeakActivity { .journal }
 
@@ -124,8 +126,8 @@ extension AppStore {
             targetLanguage: activeLanguageCode,
             nativeLanguage: currentLanguagePair.native.code,
             level: learnerLevel,
-            processingConsent: consent.hasCurrentAIConsent ? consent.aiConsent : nil,
-            trainingConsent: consent.trainingConsent,
+            processingConsent: consent.permitsAI(for: lastSignedInUserId) ? consent.aiConsent : nil,
+            trainingConsent: Tuning.aiTrainingConsentOffered ? consent.trainingConsent : nil,
             activation: learnerActivation, pack: activeSpeakEvidencePack, bookingCalendar: calendar
         )
     }
@@ -291,7 +293,7 @@ final class SpeakJournal {
         self.localLanguageID = localLanguageID
     }
 
-    func begin(context: SpeakJournalContext, prompt: SpeakingPrompt?, now: Date = Date()) -> SpeakJournalScope? {
+    func begin(context: SpeakJournalContext, prompt: SpeakingPrompt?, saveAudio: Bool = false, now: Date = Date()) -> SpeakJournalScope? {
         guard phase == .idle || phase == .closed else { return nil }
         cancel()
         generation &+= 1
@@ -300,7 +302,8 @@ final class SpeakJournal {
             generation: generation,
             context: context,
             prompt: prompt,
-            startedAt: now
+            startedAt: now,
+            saveAudio: saveAudio
         )
         scope = next
         phase = .recording
@@ -339,7 +342,7 @@ final class SpeakJournal {
         }
         #if os(iOS)
         if plan.source == .chunked {
-            SpeakJournalRecording.begin(origin.sessionID)
+            if origin.saveAudio { SpeakJournalRecording.begin(origin.sessionID) }
             SpeakChunkedCapture.register(sessionID: origin.sessionID, ownerID: origin.context.ownerID,
                                          canSend: { [weak self] in self?.permitsEvents(from: origin) == true },
                                          onTranscript: { [weak self] result in self?.receive(result, from: origin) })
@@ -500,7 +503,7 @@ final class SpeakJournal {
     }
 
     private func retainFallbackRecording(_ source: URL, origin: SpeakJournalScope) {
-        guard scope == origin, phase == .finishing, authorization?() == true, fallbackRecording == nil else { return }
+        guard origin.saveAudio, scope == origin, phase == .finishing, authorization?() == true, fallbackRecording == nil else { return }
         let destination = FileManager.default.temporaryDirectory.appendingPathComponent("journal-\(origin.sessionID).m4a")
         do {
             try FileManager.default.copyItem(at: source, to: destination)
@@ -526,7 +529,8 @@ final class SpeakJournal {
     }
 
     func finish(_ origin: SpeakJournalScope, outcome: TranscriptionOutcome, reason: SpeakEndReason,
-                currentContext: @escaping () -> SpeakJournalContext, store: AppStore? = nil) async -> Bool {
+                currentContext: @escaping () -> SpeakJournalContext, store: AppStore? = nil,
+                capturedSeconds: TimeInterval? = nil) async -> Bool {
         guard scope == origin, phase == .finishing, permitsEvents(from: origin) else { return false }
         if !timeline.snapshot.words.contains(where: { $0.state == .final }), case let .text(text) = outcome {
             timeline = SpeakTranscriptTimeline()
@@ -542,7 +546,7 @@ final class SpeakJournal {
         var recording = fallbackRecording
         fallbackRecording = nil
         #if os(iOS)
-        if recording == nil, plan?.source == .chunked {
+        if origin.saveAudio, recording == nil, plan?.source == .chunked {
             recording = await SpeakJournalRecording.takeRecording(origin.sessionID)
         }
         #endif
@@ -571,7 +575,7 @@ final class SpeakJournal {
                                    promptId: origin.prompt?.id, mode: .speech, activity: origin.activity,
                                    route: plan?.decision.route ?? .ownPipeline, startedAt: start, endedAt: end, endedBy: reason,
                                    words: CodeSwitchSegmenter.retagged(final.words, spans: spans), sentences: final.sentences,
-                                   spans: spans, bridges: shownBridges, audioSeconds: max(0, end.timeIntervalSince(start)))
+                                   spans: spans, bridges: shownBridges, audioSeconds: max(0, capturedSeconds ?? end.timeIntervalSince(start)))
         finalizedText = session.words.isEmpty ? nil : session.words.map(\.text).joined(separator: " ")
         guard !session.words.isEmpty || recording != nil else { return true }
         let canAnalyze = store != nil && origin.context.accountID != nil
@@ -582,7 +586,8 @@ final class SpeakJournal {
         let booking = store?.journalBookingOrigin(for: session, context: origin.context, matches: evidence?.matches)
         do {
             let entry = try await archive.finish(key: origin.archiveKey, generation: origin.generation, session: session,
-                                                 recordingURL: recording, analysisPending: canAnalyze, analysisEvidence: evidence,
+                                                 recordingURL: origin.saveAudio ? recording : nil,
+                                                 analysisPending: canAnalyze, analysisEvidence: evidence,
                                                  evidenceOrigin: booking, evidenceAuthorization: booking == nil ? nil : origin.context)
             if scope == origin {
                 savedEntry = true

@@ -68,7 +68,8 @@ async function publicVideoRecords(
       metadataDays: cfg.feedV2.metadataMaxAgeDays,
       ...availabilityParams(country, cfg.availability),
     },
-  }).eq("visibility", "all").eq("privacy_status", "public").not("made_for_kids", "is", true);
+  }).eq("visibility", "all").eq("privacy_status", "public").not("made_for_kids", "is", true)
+    .eq("pool_role", "target").eq("is_embeddable", true).eq("is_age_restricted", false);
   if (country === null) eligible = eligible.is("region_allowed", null).is("region_blocked", null);
   if ("query" in selector) {
     // The typed parser strips SQL LIKE wildcards and PostgREST filter delimiters from text.

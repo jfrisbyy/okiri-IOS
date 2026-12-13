@@ -3,6 +3,39 @@ import Testing
 @testable import Okiri
 
 @Suite struct SpeakArchiveTests {
+    @Test(arguments: ["guest:local", "account:learner"])
+    func bulkDeletionSurvivesDamagedMetadataAndOnlyErasesThisOwner(owner: String) async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let source = root.appendingPathComponent("source.m4a")
+        try Data("synthetic voice".utf8).write(to: source)
+        let archive = SpeakArchive(root: root)
+        let broken = SpeakArchiveKey(ownerID: owner, language: "fr", sessionID: "broken")
+        let valid = SpeakArchiveKey(ownerID: owner, language: "fr", sessionID: "valid")
+        let other = SpeakArchiveKey(ownerID: "account:other", language: "fr", sessionID: "broken")
+        for key in [broken, valid, other] {
+            try await archive.finish(key: key, generation: 1, session: session(id: key.sessionID),
+                                     recordingURL: source, analysisPending: false)
+        }
+        let brokenAudio = try #require(try await archive.recordingURL(for: broken))
+        let validAudio = try #require(try await archive.recordingURL(for: valid))
+        let folder = brokenAudio.deletingLastPathComponent()
+        try Data("incomplete transcript".utf8).write(to: folder.appendingPathComponent("entry.json"))
+        let staged = folder.appendingPathComponent(".closing.m4a")
+        try Data("interrupted upload".utf8).write(to: staged)
+        try await archive.deleteAll(ownerID: owner)
+        try await archive.deleteAll(ownerID: owner)
+        for url in [brokenAudio, validAudio, staged] { #expect(!FileManager.default.fileExists(atPath: url.path)) }
+        let reopened = SpeakArchive(root: root)
+        #expect(try await reopened.entries(ownerID: owner, language: "fr").isEmpty)
+        #expect(try await reopened.recordingURL(for: other) != nil)
+        let original = session(id: broken.sessionID)
+        await #expect(throws: SpeakArchive.ArchiveError.self) {
+            try await reopened.finish(key: broken, generation: 1, session: original, recordingURL: source, analysisPending: false)
+        }
+    }
+
     @Test func finishReopenEnrichAndDeleteUnderOriginalOwner() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }

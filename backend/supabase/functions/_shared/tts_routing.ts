@@ -8,7 +8,7 @@
 //
 //   POST /functions/v1/tts-proxy  {text, voice_id, lang, tier: "shared"|"standard"|"premium", voice_settings?}
 //     shared    the line is looked up in Storage by its key; a hit is returned (no characters spent); a miss is voiced
-//               once with the quality model, stored at the key's path for everyone, and returned
+//               privately with the quality model only after a current AI grant
 //     standard  per-learner text on the cheap model, never stored; a paid plan only
 //     premium   per-learner text on the quality model, never stored; only a plan with premium voice minutes (Max)
 //   → 200 audio/mpeg with `x-okiri-tts: hit|generated|standard|premium`; 400 bad request; 401 signed out; 403 the plan
@@ -18,21 +18,20 @@
 //
 // The key is the SHA-256 of "okiri-tts-v1\n<lang>\n<voice>\n<normalised text>", the path
 // "<cacheVersion>/<lang>/<voice>/<hex>.mp3": the same text in the same voice is one object, whoever asked first, and
-// the device computes the same path (`SharedLineKey`, Swift). Only fixed content is sent with `shared` (the device's
-// router never sends a learner's own words, Kiri's replies or scene lines), so the bucket holds no learner data.
+// the device computes the same path (`SharedLineKey`, Swift). A client cannot prove a line is public.
+// The proxy reads existing public objects, but has no write path to the bucket.
 
+import { aiConsentGate, type AiConsentPort, carriesLearnerContent } from "./ai_consent.ts";
 import { CONFIG, MONETIZATION_CONFIG, TTS_ROUTING_CONFIG } from "./config.ts";
-import { budget, capFrom, handleTts, jsonResponse, mapStatus, rateLimit, validateTts } from "./proxy.ts";
+import { budget, capFrom, fetchWithLearnerConsent, handleTts, jsonResponse, mapStatus, rateLimit, validateTts } from "./proxy.ts";
 import type { ProxyDeps } from "./proxy.ts";
-import { fetchWithKeys, keyChain } from "./reliability.ts";
+import { keyChain } from "./reliability.ts";
 
 export type TtsTier = "shared" | "standard" | "premium";
 
-export interface TtsRoutingDeps extends ProxyDeps {
+export interface TtsRoutingDeps extends ProxyDeps, AiConsentPort {
   /** A stored shared line (bytes) or null when there is none. Throws on a Storage failure (read as a miss). */
   ttsCacheGet?(path: string): Promise<Uint8Array | null>;
-  /** Stores a shared line at `path` (content-addressed: re-storing the same path is harmless). Throws on failure. */
-  ttsCachePut?(path: string, audio: Uint8Array): Promise<void>;
   /** The caller's plan (`entitlement_plan`); "free" when unknown. Absent: every routed tier but `shared` is refused. */
   planOf?(userId: string): Promise<string>;
 }
@@ -165,6 +164,12 @@ async function routed(body: Record<string, unknown>, req: Request, deps: TtsRout
   const v = validateRoutedTts(body);
   if (!v.ok) return fail(400, v.reason);
   const r = v.value;
+  if (r.tier === "shared") {
+    if (carriesLearnerContent(req)) return fail(400, "personal text cannot be shared");
+  } else {
+    const denied = await aiConsentGate(deps, userId, req);
+    if (denied) return denied;
+  }
   const limited = await rateLimit(deps, userId, "tts", c.limits);
   if (limited) return limited;
 
@@ -179,6 +184,11 @@ async function routed(body: Record<string, unknown>, req: Request, deps: TtsRout
     }
   }
 
+  if (key) {
+    // Unlike a cache hit, a miss sends arbitrary client text to an external service.
+    const denied = await aiConsentGate(deps, userId, req);
+    if (denied) return denied;
+  }
   const gate = await planGate(deps, userId, r.tier);
   if (gate instanceof Response) return gate;
 
@@ -206,10 +216,11 @@ async function routed(body: Record<string, unknown>, req: Request, deps: TtsRout
   }
   const upstreamBody = JSON.stringify(r.upstream);
   // Reliability layer: ELEVENLABS_API_KEY_STANDBY answers when the primary key is refused or down.
-  const { res } = await fetchWithKeys("elevenlabs", keys, async (k) => {
+  const result = await fetchWithLearnerConsent(req, deps, userId, "elevenlabs", keys, async (k) => {
     try {
       return await deps.fetch(`${c.baseUrl}/${r.voice}`, {
         method: "POST",
+        redirect: "error",
         headers: { "xi-api-key": k, "content-type": "application/json", accept: "audio/mpeg" },
         body: upstreamBody,
         signal: AbortSignal.timeout(c.timeoutMs),
@@ -217,18 +228,13 @@ async function routed(body: Record<string, unknown>, req: Request, deps: TtsRout
     } catch {
       return null;
     }
-  }, { source: "tts-proxy", now: () => deps.now().getTime() });
+  }, "tts-proxy");
+  if (result instanceof Response) return result;
+  const { res } = result;
   if (!res) return fail(504, "upstream unavailable");
   if (!res.ok) return fail(mapStatus(res.status), "upstream error");
   const audio = new Uint8Array(await res.arrayBuffer());
   if (audio.byteLength === 0) return fail(502, "empty audio");
 
-  if (key && deps.ttsCachePut && audio.byteLength <= TTS_ROUTING_CONFIG.maxObjectBytes) {
-    try {
-      await deps.ttsCachePut(key.path, audio);
-    } catch (e) {
-      console.error(`tts: cache write failed: ${e instanceof Error ? e.message : String(e)}`);
-    }
-  }
   return audioReply(audio, key ? "generated" : r.tier);
 }

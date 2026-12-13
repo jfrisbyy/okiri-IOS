@@ -162,8 +162,10 @@ actor ElevenLabsTTS {
                 "use_speaker_boost": true,
             ],
         ]
+        // The private cloud tiers can contain raw translator input or a personalized reply.
+        let headers = ProxyClient.learnerContentHeaders(guard: nil, learnerContent: tier != .sharedLine)
         guard let request = await ProxyClient.post(Tuning.proxyTTSFunction, json: payload, accept: "audio/mpeg",
-                                                   timeout: Tuning.ttsFetchTimeout) else { return .unavailable(.noKey) }
+                                                   timeout: Tuning.ttsFetchTimeout, headers: headers) else { return .unavailable(.noKey) }
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse else { return .unavailable(.serviceError) }
@@ -249,9 +251,10 @@ actor ElevenLabsTTS {
                 "use_speaker_boost": true,
             ],
         ]
-        // Signed out reads as "no key": the proxy needs the learner's session.
+        // Legacy Talk replies also carry personal dialogue.
+        let headers = ProxyClient.learnerContentHeaders(guard: nil, learnerContent: true)
         guard let request = await ProxyClient.post(Tuning.proxyTTSFunction, json: payload, accept: "audio/mpeg",
-                                                   timeout: Tuning.ttsFetchTimeout) else { return .unavailable(.noKey) }
+                                                   timeout: Tuning.ttsFetchTimeout, headers: headers) else { return .unavailable(.noKey) }
         do {
             try Task.checkCancellation()
             let (data, response) = try await URLSession.shared.data(for: request)

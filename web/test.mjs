@@ -19,9 +19,18 @@ const tmp = (name) => fs.mkdtempSync(path.join(os.tmpdir(), `okiri-web-${name}-`
 const PAGE_FILES = ["index.html", "privacy/index.html", "terms/index.html", "support/index.html", "delete-account/index.html",
   "kids/index.html", "kids/privacy/index.html", "404.html"];
 
-function filledCompany() {
+function companyFixture(values) {
   const raw = JSON.parse(fs.readFileSync(COMPANY, "utf8"));
-  Object.assign(raw, {
+  const file = path.join(tmp("company"), "company.json");
+  fs.writeFileSync(file, JSON.stringify({ ...raw, ...values }, null, 2));
+  return file;
+}
+
+// Tests for missing inputs must still exercise the failure after the owner fills company.json.
+const UNFILLED = companyFixture(Object.fromEntries(REQUIRED_KEYS.map((key) => [key, `{{${key.toUpperCase()}}}`])));
+
+function filledCompany(overrides = {}) {
+  return companyFixture({
     legal_name: "Test Person",
     entity_description: "an individual developer based in Texas, USA",
     mailing_address: "PO Box 1, Austin, TX 78701, USA",
@@ -31,11 +40,10 @@ function filledCompany() {
     governing_law: "the State of Texas, USA",
     effective_date: "1 January 2027",
     newsletter_provider: "Buttondown",
+    app_store_url: "",
     testflight_url: "https://testflight.apple.com/join/TESTTEST",
+    ...overrides,
   });
-  const file = path.join(tmp("company"), "company.json");
-  fs.writeFileSync(file, JSON.stringify(raw, null, 2));
-  return file;
 }
 
 /** Every root-relative href/src in the built pages resolves to a file, and every #fragment to an id. */
@@ -66,7 +74,7 @@ function checkLinks(out) {
 
 test("draft build: every page exists and every internal link resolves", () => {
   const out = tmp("draft");
-  const result = build({ draft: true, out, company: COMPANY, quiet: true });
+  const result = build({ draft: true, out, company: UNFILLED, quiet: true });
   for (const f of [...PAGE_FILES, "robots.txt", "sitemap.xml", "_headers", "_redirects", "static/site.css", "static/favicon.svg"]) {
     assert.ok(fs.existsSync(path.join(out, f)), `missing ${f}`);
   }
@@ -90,19 +98,39 @@ test("_redirects only point at pages that exist", () => {
 });
 
 test("production build fails loudly while placeholders are unfilled", () => {
-  assert.throws(() => build({ draft: false, out: tmp("fail"), company: COMPANY, quiet: true }), (e) => {
+  assert.throws(() => build({ draft: false, out: tmp("fail"), company: UNFILLED, quiet: true }), (e) => {
     for (const key of REQUIRED_KEYS) assert.ok(e.missing.includes(key.toUpperCase()), `expected ${key} to be reported`);
     return true;
   });
-  const cli = spawnSync(process.execPath, [path.join(WEB_DIR, "build.mjs"), "--out", tmp("cli")], { encoding: "utf8" });
+  const cli = spawnSync(process.execPath, [path.join(WEB_DIR, "build.mjs"), "--company", UNFILLED, "--out", tmp("cli")], { encoding: "utf8" });
   assert.equal(cli.status, 1);
   assert.match(cli.stderr, /refusing to build/);
   assert.match(cli.stderr, /\{\{LEGAL_NAME\}\}/);
 });
 
+test("production rejects unfinished public values and unsafe mail links without echoing the inputs", () => {
+  const overrides = {
+    legal_name: "{{legal_name}}", mailing_address: "TBD", newsletter_provider: "none",
+    support_email: "person?subject=private@okiri.app", privacy_email: "private#note@okiri.app",
+    contact_phone: "Call office",
+  };
+  const out = tmp("invalid");
+  fs.writeFileSync(path.join(out, "keep"), "old site");
+  assert.throws(() => build({ out, company: filledCompany(overrides), quiet: true }), (error) => {
+    for (const key of Object.keys(overrides)) assert.ok(error.message.includes(key), key);
+    assert.doesNotMatch(error.message, /private/);
+    return true;
+  });
+  assert.equal(fs.readFileSync(path.join(out, "keep"), "utf8"), "old site");
+});
+
 test("production build with filled values: no placeholders, indexable, YouTube requirements present", () => {
   const out = tmp("prod");
   build({ draft: false, out, company: filledCompany(), quiet: true });
+  const homepage = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  assert.match(homepage, /French/);
+  assert.match(homepage, /18 and over/);
+  assert.doesNotMatch(homepage, /tap (any|every) word/i);
   for (const f of PAGE_FILES) {
     const html = fs.readFileSync(path.join(out, f), "utf8");
     assert.doesNotMatch(html, /\{\{|\}\}/, `${f} has a placeholder`);
@@ -126,6 +154,10 @@ test("production build with filled values: no placeholders, indexable, YouTube r
     assert.ok(privacy.includes(`href="${url}"`), `privacy policy must link ${url}`);
   }
   assert.match(privacy, /uses YouTube API Services/);
+  assert.match(privacy, /Save this recording on this device/);
+  assert.match(privacy, /Allow until Search closes/);
+  assert.match(privacy, /72 hours/);
+  assert.doesNotMatch(privacy, /deleted within 24 hours at the latest/);
   assert.match(privacy, /Test Person/);
   assert.match(privacy, /<link rel="canonical" href="https:\/\/okiri\.app\/privacy\/">/);
 

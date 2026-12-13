@@ -1605,7 +1605,7 @@ struct GlossSheet: View {
         let result: GlossLookup
         serviceLookupFailure = nil
         if source == "fr", target == "en" {
-            result = await TranslationService.lookup(term: term, context: context)
+            result = await TranslationService.lookup(term: term, context: context, interactive: true)
             if case .unavailable(let failure) = result { serviceLookupFailure = failure }
         } else {
             result = .unavailable(.notConfigured)

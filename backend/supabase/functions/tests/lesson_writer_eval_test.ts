@@ -57,7 +57,11 @@ Deno.test("import: stable ids, and a file is refused unless every rule and every
   assertEquals(importId(c), importId({ ...c }));
   assert(importId(c) !== importId({ ...c, nativeLanguage: "es" }));
   const ok = { ok: true, score: 0.9, issues: [], model: "judge" };
-  const item = { ...fixtureItem("micro_lesson"), id: importId(c), language: "fr", nativeLanguage: "en", level: "A1" as const, conceptId: "definite-articles", promptVersion: CONFIG.lessonLibrary.promptVersion };
+  // The sample response belongs to a different concept and has already been
+  // profiled. Build an unprofiled candidate using this plan case, as eval.ts does.
+  const item = readGenerated({ ...fixtureItem("micro_lesson") }, {
+    id: importId(c), need: c.need, nativeLanguage: c.nativeLanguage, source: null, personal: false, now: new Date(0),
+  })!;
   const file: ImportFile = { case: c.id, writerModel: "offline:test", judge: ok, judges: [ok, ok], attempt: 1, item };
   assertEquals(fileProblems(file, c), []);
   assertEquals(fileProblems(file, undefined), ["not_in_plan"]);

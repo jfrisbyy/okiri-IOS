@@ -195,6 +195,9 @@ final class AccountDeletionFlow {
     private(set) var step: Step = .review
     /// True once the device has been wiped (only ever after the server confirmed).
     private(set) var didWipeDevice = false
+    /// The local journal lives outside the ordinary app caches. Retry a failed erase
+    /// under its original owner even after the guest record or account has been reset.
+    private(set) var pendingJournalOwner: String?
 
     /// False in the all-open launch build: there are no products, so no learner can be a subscriber.
     let storeSellsSubscriptions: Bool
@@ -228,12 +231,18 @@ final class AccountDeletionFlow {
         if step == .confirm { step = .review }
     }
 
+    nonisolated private static func eraseLocalJournals(_ owner: String) async throws {
+        try await SpeakArchive.shared.deleteAll(ownerID: owner)
+    }
+
     /// Runs the deletion. `appleCode` is nil for a non-Apple account or a learner who cancelled the
     /// Apple sheet (deletion goes ahead without revocation). `wipeDevice` runs only after the server
     /// confirmed, never before and never on a failure.
     func delete(appleCode: String?, installId: String, transport: AccountDeletionTransport,
+                journalOwner: String? = nil,
+                eraseJournals: (String) async throws -> Void = AccountDeletionFlow.eraseLocalJournals,
                 wipeDevice: () async -> Void) async {
-        guard !isWorking else { return }
+        guard !isWorking, !didWipeDevice else { return }
         step = .working
         let result = isGuest
             ? await transport.deleteInstallData(installId: installId)
@@ -242,9 +251,21 @@ final class AccountDeletionFlow {
         case .success(let receipt):
             await wipeDevice()
             didWipeDevice = true
+            pendingJournalOwner = journalOwner
+            await retryJournalDeletion(eraseJournals: eraseJournals)
             step = .done(receipt)
         case .failure(let failure):
             step = .failed(failure)
+        }
+    }
+
+    func retryJournalDeletion(eraseJournals: (String) async throws -> Void = AccountDeletionFlow.eraseLocalJournals) async {
+        guard let owner = pendingJournalOwner else { return }
+        do {
+            try await eraseJournals(owner)
+            pendingJournalOwner = nil
+        } catch {
+            // Keep the account-independent retry available on the receipt.
         }
     }
 

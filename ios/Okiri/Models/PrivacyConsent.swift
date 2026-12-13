@@ -38,11 +38,28 @@ nonisolated struct PrivacyConsents: Codable, Hashable, Sendable {
     var legalAcceptedVersion: Int? = nil
     /// The account the server has recorded the current AI consent for (nil: not recorded yet).
     var aiConsentRecordedFor: String? = nil
+    /// Pinned before the grant request starts, including while a withdrawal is waiting to be sent.
+    /// Older installs only have the server receipt above.
+    var aiConsentOwner: String? = nil
     /// A withdrawal the server has not been told about yet.
     var pendingAIWithdrawal: Bool = false
 
-    /// The current consent text was agreed to.
-    var hasCurrentAIConsent: Bool { (aiConsent?.version ?? 0) >= Tuning.aiConsentVersion }
+    /// A prior disclosure, an unknown newer one, or an unbound grant never authorizes a request.
+    var hasCurrentAIConsent: Bool {
+        guard aiConsent?.version == Tuning.aiConsentVersion, !pendingAIWithdrawal,
+              let owner = aiConsentOwner, !owner.isEmpty else { return false }
+        return aiConsentRecordedFor == nil || aiConsentRecordedFor == owner
+    }
+
+    func permitsAI(for accountID: String?) -> Bool {
+        hasCurrentAIConsent && aiConsentOwner == accountID?.lowercased()
+    }
+
+    func hasPendingWithdrawal(for accountID: String?) -> Bool {
+        guard pendingAIWithdrawal, let uid = accountID?.lowercased(), !uid.isEmpty else { return false }
+        // Older versions could save a pending flag without a receipt. The token must still match.
+        return (aiConsentOwner ?? aiConsentRecordedFor ?? uid) == uid
+    }
     /// The current Terms and Privacy Policy were accepted.
     var hasAcceptedCurrentLegal: Bool { (legalAcceptedVersion ?? 0) >= Tuning.legalTermsVersion }
 }
@@ -73,30 +90,37 @@ nonisolated final class PrivacyStore: @unchecked Sendable {
     }
 
     /// Applies a change and persists it.
-    func update(_ change: (inout PrivacyConsents) -> Void) {
-        lock.lock()
-        change(&value)
-        let snapshot = value
-        lock.unlock()
-        if let data = try? JSONEncoder().encode(snapshot) { defaults?.set(data, forKey: Self.defaultsKey) }
+    func update<Result>(_ change: (inout PrivacyConsents) -> Result) -> Result {
+        lock.lock(); defer { lock.unlock() }
+        let result = change(&value)
+        // A delayed earlier write must never restore a grant after a withdrawal.
+        if let data = try? JSONEncoder().encode(value) { defaults?.set(data, forKey: Self.defaultsKey) }
+        return result
     }
 
-    /// The learner allowed the AI services (the sheet's "Allow and continue").
-    func grantAI(now: Date = Date()) {
+    /// The learner allowed the AI services (the sheet's "Allow AI processing").
+    func grantAI(now: Date = Date(), accountID: String) {
+        guard !accountID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         update {
             $0.aiConsent = ConsentRecord(version: Tuning.aiConsentVersion, grantedAt: now)
+            $0.aiConsentOwner = accountID.lowercased()
             $0.pendingAIWithdrawal = false
             $0.aiConsentRecordedFor = nil   // the server learns of this grant on the next AI call
         }
     }
 
     /// The learner turned the AI services off (Settings → Privacy).
-    func withdrawAI() {
+    func withdrawAI(for accountID: String? = nil) {
         update {
-            let wasRecorded = $0.aiConsentRecordedFor != nil
+            let owner = $0.aiConsentOwner ?? $0.aiConsentRecordedFor
+            let uid = accountID?.lowercased()
+            // A signed-in learner can revoke a grant made on another device. Ignore a late
+            // tap from a different session instead of overwriting the current choice.
+            if let uid, uid.isEmpty || (owner != nil && uid != owner) { return }
+            $0.aiConsentOwner = owner ?? uid
             $0.aiConsent = nil
             $0.aiConsentRecordedFor = nil
-            $0.pendingAIWithdrawal = $0.pendingAIWithdrawal || wasRecorded
+            $0.pendingAIWithdrawal = $0.pendingAIWithdrawal || $0.aiConsentOwner != nil
         }
     }
 
@@ -111,6 +135,7 @@ nonisolated final class PrivacyStore: @unchecked Sendable {
         update {
             $0.aiConsent = nil
             $0.trainingConsent = nil
+            $0.aiConsentOwner = nil
             $0.aiConsentRecordedFor = nil
             $0.pendingAIWithdrawal = false
         }
@@ -122,33 +147,42 @@ nonisolated final class PrivacyStore: @unchecked Sendable {
     }
 }
 
-/// Which calls need the AI consent: the same rule as the server's `aiConsentGate`
-/// (`_shared/ai_consent.ts`). A call carrying the learner's own words (a guarded Kiri or scene call,
-/// or any call marked with `Tuning.aiConsentLearnerContentHeader`) to the chat model, and every
-/// speech-to-text upload. Translating a caption or tagging a clip sends no learner data.
+/// All free-form model, synthesis and recognition requests require the same disclosure.
+/// Direct reads of public audio, catalogue browsing and the separate web opt-in do not use these routes.
 nonisolated enum AIConsentPolicy {
-    static func needsConsent(function: String, carriesLearnerContent: Bool) -> Bool {
-        if function == Tuning.proxySTTFunction { return true }
-        if function == SpeakAnalysisClient.function || function == Tuning.speakAssistFunction { return true }
-        return function == Tuning.proxyLLMFunction && carriesLearnerContent
-    }
-
     static func needsConsent(_ request: URLRequest) -> Bool {
-        let function = request.url?.lastPathComponent ?? ""
-        let marked = request.value(forHTTPHeaderField: Tuning.aiConsentLearnerContentHeader) == "1"
-        return needsConsent(function: function, carriesLearnerContent: marked)
+        switch request.url?.lastPathComponent {
+        case Tuning.proxyLLMFunction, Tuning.proxyTTSFunction, Tuning.proxySTTFunction,
+             Tuning.speakTranscribeFunction, SpeakAnalysisClient.function, Tuning.speakAssistFunction:
+            return true
+        default: return false
+        }
     }
 
-    /// The `sub` claim of a Supabase access token (the user id), without verifying it: the device only
-    /// uses it to remember which account the server recorded the consent for.
-    static func userId(fromAccessToken token: String) -> String? {
-        let parts = token.split(separator: ".")
-        guard parts.count == 3 else { return nil }
+    /// The marker determines whether to ask now. Silent enrichment and shared voice misses fall
+    /// back locally when permission is absent. Omitting the marker never bypasses enforcement.
+    static func shouldPrompt(_ request: URLRequest) -> Bool {
+        guard needsConsent(request), let function = request.url?.lastPathComponent else { return false }
+        guard function == Tuning.proxyLLMFunction || function == Tuning.proxyTTSFunction else { return true }
+        let marker = request.value(forHTTPHeaderField: Tuning.aiConsentLearnerContentHeader)?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return marker == "1" || marker == "true"
+    }
+
+    /// This is a local identity check. The server authenticates the token before recording a grant.
+    /// Anonymous Supabase identities cannot give permission for a later signed-in learner.
+    static func userId(fromAccessToken token: String, requireAccount: Bool = false) -> String? {
+        let parts = token.split(separator: ".", omittingEmptySubsequences: false)
+        guard parts.count == 3, parts.allSatisfy({ !$0.isEmpty }) else { return nil }
         var payload = String(parts[1]).replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
         while payload.count % 4 != 0 { payload += "=" }
         guard let data = Data(base64Encoded: payload),
               let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
-              let sub = json["sub"] as? String, !sub.isEmpty else { return nil }
+              let sub = json["sub"] as? String, !sub.isEmpty,
+              sub == sub.trimmingCharacters(in: .whitespacesAndNewlines) else { return nil }
+        if requireAccount {
+            guard json["role"] as? String == "authenticated",
+                  json["is_anonymous"] == nil || json["is_anonymous"] as? Bool == false else { return nil }
+        }
         return sub.lowercased()
     }
 }
@@ -161,6 +195,47 @@ nonisolated enum AIConsentWire {
 
     static func withdraw() -> [String: Any] {
         ["v": 1, "action": "withdraw", "kind": "third_party_ai"]
+    }
+
+    private struct Receipt: Decodable {
+        let v: Int
+        let currentVersion: Int
+        let consents: [Row]
+
+        struct Row: Decodable {
+            let kind: String
+            let version: Int
+            let grantedAt: String
+            let withdrawnAt: String?
+
+            enum CodingKeys: CodingKey { case kind, version, grantedAt, withdrawnAt }
+            init(from decoder: Decoder) throws {
+                let values = try decoder.container(keyedBy: CodingKeys.self)
+                kind = try values.decode(String.self, forKey: .kind)
+                version = try values.decode(Int.self, forKey: .version)
+                grantedAt = try values.decode(String.self, forKey: .grantedAt)
+                // Only an explicit null is a live row. A missing key is an invalid response.
+                withdrawnAt = try values.decode(String?.self, forKey: .withdrawnAt)
+            }
+        }
+    }
+
+    /// Rows are keyed by (user, kind, version), so an older grant may coexist with this one.
+    static func confirms(_ body: [String: Any], response: Data) -> Bool {
+        guard body["kind"] as? String == "third_party_ai",
+              let receipt = try? JSONDecoder().decode(Receipt.self, from: response), receipt.v == 1 else { return false }
+        let rows = receipt.consents.filter { $0.kind == "third_party_ai" }
+        switch body["action"] as? String {
+        case "grant":
+            let current = rows.filter { $0.version == Tuning.aiConsentVersion }
+            guard receipt.currentVersion == Tuning.aiConsentVersion,
+                  body["version"] as? Int == Tuning.aiConsentVersion, current.count == 1,
+                  let row = current.first else { return false }
+            return !row.grantedAt.isEmpty && row.withdrawnAt == nil
+        case "withdraw":
+            return rows.allSatisfy { $0.withdrawnAt?.isEmpty == false }
+        default: return false
+        }
     }
 }
 
@@ -177,30 +252,43 @@ nonisolated enum AIConsentGate {
 
     static func decide(_ request: URLRequest, token: String, consents: PrivacyConsents) -> Decision {
         guard AIConsentPolicy.needsConsent(request) else { return .allow }
-        guard consents.hasCurrentAIConsent else { return .refuse }
-        if let uid = AIConsentPolicy.userId(fromAccessToken: token), consents.aiConsentRecordedFor != uid {
-            return .recordThenAllow(userId: uid)
-        }
-        return .allow
+        guard let uid = AIConsentPolicy.userId(fromAccessToken: token, requireAccount: true),
+              consents.permitsAI(for: uid) else { return .refuse }
+        return consents.aiConsentRecordedFor == uid ? .allow : .recordThenAllow(userId: uid)
     }
 
-    /// Runs the decision. `record` posts the grant to the server with this token; a failure (offline)
-    /// still lets the call through: the device holds the learner's consent, and the server refuses with
-    /// 403 only if it really has none, after which the next call records it again.
+    /// The first call waits for the server receipt. On a failed grant the next call retries it.
+    /// Consent can be withdrawn, replaced or cleared while the request is in flight.
     static func admit(_ request: URLRequest, token: String, store: PrivacyStore = .shared,
                       record: (String) async -> Bool = { await AIConsentSync.send(AIConsentWire.grant(), token: $0) },
-                      ask: () async -> Void = { @MainActor in AIConsentCenter.shared.consentNeeded() }) async -> Bool {
-        switch decide(request, token: token, consents: store.consents) {
+                      withdraw: (String) async -> Bool = { await AIConsentSync.send(AIConsentWire.withdraw(), token: $0) },
+                      ask: (() async -> Void)? = nil) async -> Bool {
+        let initial = store.consents
+        switch decide(request, token: token, consents: initial) {
         case .allow:
             return true
         case .refuse:
-            await ask()
+            guard AIConsentPolicy.shouldPrompt(request),
+                  let uid = AIConsentPolicy.userId(fromAccessToken: token, requireAccount: true), !Task.isCancelled else { return false }
+            if let ask { await ask() }
+            else { await AIConsentCenter.shared.consentNeeded(accountID: uid) }
             return false
         case .recordThenAllow(let uid):
-            if await record(token) {
-                store.update { $0.aiConsentRecordedFor = uid }
+            guard !Task.isCancelled else { return false }
+            let recorded = await record(token)
+            let allowed = store.update { current in
+                guard current.aiConsentOwner == uid else { return false }
+                guard current.aiConsent == initial.aiConsent else {
+                    // A withdrawal sent before a delayed grant may have arrived first.
+                    if current.aiConsent == nil { current.pendingAIWithdrawal = true }
+                    return false
+                }
+                guard current.permitsAI(for: uid) else { return false }
+                if recorded { current.aiConsentRecordedFor = uid }
+                return recorded
             }
-            return true
+            if !allowed { await AIConsentSync.flushPendingWithdrawal(store: store, token: token, withdraw: withdraw) }
+            return allowed && !Task.isCancelled
         }
     }
 }
@@ -221,23 +309,39 @@ nonisolated enum AIConsentSync {
         return request
     }
 
-    /// True when the server answered 200.
+    /// A successful HTTP response must also confirm the requested action.
     static func send(_ body: [String: Any], token: String) async -> Bool {
         guard ProxyClient.isAvailable, let request = request(body, token: token) else { return false }
         do {
-            let (_, response) = try await URLSession.shared.data(for: request)
-            return (response as? HTTPURLResponse)?.statusCode == 200
+            let (data, response) = try await URLSession.shared.data(for: request)
+            return (response as? HTTPURLResponse)?.statusCode == 200 && AIConsentWire.confirms(body, response: data)
         } catch {
             return false
         }
     }
 
-    /// Tells the server about a withdrawal made while it could not be reached. Called when Settings →
-    /// Privacy opens and right after the toggle.
-    static func flushPendingWithdrawal(store: PrivacyStore = .shared) async {
+    /// Retry on the matching session, including next foreground and before explicit sign-out.
+    static func flushPendingWithdrawal(store: PrivacyStore = .shared, accountID: String? = nil) async {
         guard store.consents.pendingAIWithdrawal, let token = await SupabaseManager.accessToken() else { return }
-        if await send(AIConsentWire.withdraw(), token: token) {
-            store.update { $0.pendingAIWithdrawal = false }
+        // Old versions queued only a boolean. Bind it only when the app record and the token agree.
+        if let accountID {
+            guard AIConsentPolicy.userId(fromAccessToken: token, requireAccount: true) == accountID.lowercased() else { return }
+            store.update {
+                if $0.hasPendingWithdrawal(for: accountID) && $0.aiConsentOwner == nil { $0.aiConsentOwner = accountID.lowercased() }
+            }
+        }
+        await flushPendingWithdrawal(store: store, token: token) { await send(AIConsentWire.withdraw(), token: $0) }
+    }
+
+    static func flushPendingWithdrawal(store: PrivacyStore, token: String, withdraw: (String) async -> Bool) async {
+        let pending = store.consents
+        guard pending.pendingAIWithdrawal, let uid = AIConsentPolicy.userId(fromAccessToken: token, requireAccount: true),
+              pending.aiConsentOwner == uid, await withdraw(token) else { return }
+        store.update {
+            guard $0.aiConsentOwner == uid else { return }
+            $0.pendingAIWithdrawal = false
+            // If a new grant raced this response it must be confirmed again before use.
+            $0.aiConsentRecordedFor = nil
         }
     }
 }
@@ -252,21 +356,28 @@ final class AIConsentCenter {
     var isAsking = false
     /// Bumped on every grant, so a surface that was refused can offer to try again.
     private(set) var grants = 0
+    private var accountID: String?
 
     /// An AI call was refused for want of consent: ask (once; a second refusal while asking is the same ask).
-    func consentNeeded() {
+    func consentNeeded(accountID: String?) {
+        guard !isAsking, let accountID, !accountID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        self.accountID = accountID.lowercased()
         isAsking = true
     }
 
-    /// "Allow and continue".
-    func allow(store: PrivacyStore = .shared, now: Date = Date()) {
-        store.grantAI(now: now)
+    /// A sign-out or switch while the sheet was up invalidates the original request.
+    func allow(currentAccountID: String?, store: PrivacyStore = .shared, now: Date = Date()) -> Bool {
+        guard isAsking, let accountID = self.accountID, currentAccountID?.lowercased() == accountID else { return false }
+        store.grantAI(now: now, accountID: accountID)
+        self.accountID = nil
         grants += 1
         isAsking = false
+        return true
     }
 
     /// "Not now": nothing is sent; the next AI action asks again.
     func notNow() {
+        accountID = nil
         isAsking = false
     }
 }

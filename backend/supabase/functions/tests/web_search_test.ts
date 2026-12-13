@@ -1,9 +1,11 @@
 // web-search (smart search): caps, cache, response shape, and the AI answer always carrying sources.
 // Queries and answers are synthetic strings, not learner-facing French.
 
-import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
+import { deepStrictEqual as assertEquals, ok as assert } from "node:assert/strict";
 import { CONFIG, loadConfig } from "../_shared/config.ts";
 import type { Config } from "../_shared/config.ts";
+import { OpenRouterClient } from "../_shared/llm.ts";
+import { FailoverLlm } from "../_shared/reliability.ts";
 import type { LlmClient, LlmRequest, LlmResponse } from "../_shared/llm.ts";
 import {
   handleWebSearch, NO_ANSWER, parseWebRequest, siteOf, WEB_SEARCH_COUNTER, webAnswer, webCacheKey, webResults, webSystemPrompt,
@@ -102,7 +104,26 @@ function post(body: unknown, headers: Record<string, string> = { "x-okiri-instal
     body: typeof body === "string" ? body : JSON.stringify(body),
   });
 }
-const BODY = { q: "Recette poulet", language: "fr", level: "A2" };
+const BODY = { q: "Recette poulet", language: "fr", level: "A2", webConsent: true };
+
+Deno.test("web search needs an affirmative opt-in on every request, even for cached pages", async () => {
+  const h = harness();
+  const deny = async () => {
+    for (const webConsent of [undefined, false, "true", 1, null]) {
+      const response = await handleWebSearch(post({ ...BODY, webConsent }), h.deps);
+      assertEquals(response.status, 403);
+      assertEquals(await response.json(), { error: "web_consent_required" });
+    }
+  };
+  await deny();
+  assertEquals(h.llm!.requests, []);
+  assertEquals(h.limiter.calls, []);
+  assertEquals(h.globals, []);
+  assertEquals((await handleWebSearch(post(BODY), h.deps)).status, 200);
+  await deny();
+  assertEquals(h.llm!.requests.length, 1);
+  assertEquals(h.cache.puts, 1);
+});
 
 // MARK: Request validation (costs nothing)
 
@@ -256,7 +277,7 @@ Deno.test("results: deduped by URL, non-http dropped, capped, bare citations kep
 
 // MARK: Cache
 
-Deno.test("cache: a repeat (any case or accent) is served from the cache, free and uncounted", async () => {
+Deno.test("cache: a repeat (any case or spacing) is served from the cache, free and uncounted", async () => {
   const h = harness();
   const first = await (await handleWebSearch(post(BODY), h.deps)).json();
   const callsAfterFirst = h.limiter.calls.length;
@@ -427,4 +448,56 @@ Deno.test("anon limits: install id from the header (or the body), windows, and a
   const off = await consumeWindows(limiter, "i:x", "video_search", windows(0, 0), new Date());
   assertEquals(off.ok, false);
   assertEquals(limiter.calls.length, 0);
+});
+
+Deno.test("a learner search cannot use a fallback processor or weaken retention preferences", async () => {
+  const h = harness();
+  let forwarded = 0;
+  const calls: RequestInit[] = [];
+  const client = new OpenRouterClient("fixture", "https://okiri.app", (_url, init) => {
+    calls.push(init!);
+    return Promise.resolve(new Response("{}", { status: 503 }));
+  }, null);
+  h.deps.llm = new FailoverLlm([
+    { provider: "openrouter", slot: "web-primary", client },
+    { provider: "other", slot: "web-alternate", client: {
+      complete() { forwarded++; return Promise.resolve(completion("fixture")); },
+    } },
+  ]);
+  const res = await handleWebSearch(post({ ...BODY, provider: { allow_fallbacks: true } }), h.deps);
+  assertEquals(forwarded, 0);
+  assertEquals(res.status, 502);
+  assertEquals(calls.length, 1);
+  assertEquals(calls[0].redirect, "error");
+  assertEquals(JSON.parse(String(calls[0].body)).provider,
+    { data_collection: "deny", zdr: true, only: ["perplexity"], allow_fallbacks: false });
+  assertEquals(h.cache.puts, 0);
+});
+
+Deno.test("the configured learner web processor must match the disclosure", async () => {
+  const cfg = structuredClone(CONFIG);
+  Object.assign(cfg.smartSearch, { webModel: "other/not-approved" });
+  const h = harness({ cfg });
+  assertEquals((await handleWebSearch(post(BODY), h.deps)).status, 503);
+  assertEquals(h.llm!.requests, []);
+  assertEquals(h.globals, []);
+});
+
+Deno.test("a missing IP cannot bypass either live search limit", async () => {
+  const h = harness();
+  const res = await handleWebSearch(post(BODY, { "x-okiri-install": INSTALL }), h.deps);
+  assertEquals(res.status, 503);
+  assertEquals((await res.json()).error, "limiter_unavailable");
+  assertEquals(h.llm!.requests, []);
+  assertEquals(h.limiter.calls, []);
+  assertEquals(h.globals, []);
+});
+
+Deno.test("distinct accented queries do not share a web answer or echo a different learner's query", async () => {
+  const h = harness();
+  await handleWebSearch(post({ ...BODY, q: "tést" }), h.deps);
+  const second = await (await handleWebSearch(post({ ...BODY, q: "test" }), h.deps)).json();
+  assertEquals(second.cached, false);
+  assertEquals(second.query, "test");
+  assertEquals(h.llm!.requests.length, 2);
 });

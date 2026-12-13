@@ -41,12 +41,18 @@ export async function storeEnrichCaptions(
 export function captionsDeps(): CaptionsDeps {
   const db = adminClient();
   const cfg = config();
+  // The service role bypasses RLS. Check eligibility before either caption cache is read.
+  const publicVideo = (id: string) => db.from("videos")
+    .select("id, language, pool_status, transcript_status, pool_role")
+    .eq("id", id).eq("privacy_status", "public").eq("is_embeddable", true)
+    .eq("is_age_restricted", false).not("made_for_kids", "is", true).or("region_allowed.is.null,region_allowed.neq.{}")
+    .lte("metadata_refreshed_at", new Date().toISOString())
+    .gt("metadata_refreshed_at", new Date(Date.now() - cfg.refresh.metadataHardLimitDays * 86_400_000).toISOString());
   const key = Deno.env.get("SUPADATA_API_KEY")?.trim();
   return {
     cfg,
     async pool(videoId) {
-      const { data, error } = await db.from("videos")
-        .select("id, language, pool_status, transcript_status").eq("id", videoId).maybeSingle();
+      const { data, error } = await publicVideo(videoId).eq("pool_role", "target").maybeSingle();
       if (error) throw new Error(`videos read failed: ${error.message}`);
       return (data as PoolVideo | null) ?? null;
     },
@@ -83,13 +89,15 @@ export function captionsDeps(): CaptionsDeps {
     // Wave 5 (reverse videos): the reverse pool row and its AI subtitles (migration 0030).
     reverse: {
       async pool(videoId) {
-        const { data, error } = await db.from("videos").select("id, language, pool_role").eq("id", videoId).maybeSingle();
+        const { data, error } = await publicVideo(videoId).eq("pool_role", "reverse").eq("pool_status", "ready").maybeSingle();
         if (error) throw new Error(`videos read failed: ${error.message}`);
         return (data as ReversePoolVideo | null) ?? null;
       },
       async subtitles(videoId, lang) {
         const { data, error } = await db.from("video_ai_subtitles").select("video_id, lang, variant, status, segments")
-          .eq("video_id", videoId).eq("lang", lang);
+          .eq("video_id", videoId).eq("lang", lang)
+          .gt("updated_at", new Date(Date.now() - cfg.refresh.metadataHardLimitDays * 86_400_000).toISOString())
+          .lte("updated_at", new Date().toISOString());
         if (error) throw new Error(`video_ai_subtitles read failed: ${error.message}`);
         return (data ?? []) as AiSubtitleRow[];
       },

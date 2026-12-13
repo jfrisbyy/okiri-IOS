@@ -1,8 +1,6 @@
 # Okiri launch kit: domain, legal pages, App Store and YouTube
 
-**What this is:** the clicks and answers that take Okiri from "code ready" to "okiri.app is live, the App Store
-listing has every URL it needs, and the YouTube quota form can be filled in". Do the steps in order. Each one says
-where to click, what to type, how long it takes, what it costs, and how you know it's done.
+**French adult launch.** Use the [release input checks](release-inputs.md), [18+ submission sheet](okiri-18-submission.md) and [YouTube quota draft](../youtube-quota-application.md) alongside these setup steps. The addresses and costs below are planning examples. Verify current requirements and account status before acting.
 
 > **Not legal advice.** The Privacy Policy and Terms were written from a code audit, in plain English, to be
 > accurate about what Okiri does today. Have a lawyer skim both before the public launch (a fixed-fee review is
@@ -13,10 +11,9 @@ domain and $99 a year for Apple, plus an LLC if you choose one.
 
 ---
 
-## Step 1. Send Claude these answers (5 minutes) {#answers}
+## Step 1. Prepare the public details {#answers}
 
-Copy this block, fill it in, and paste it back in chat. Claude puts the values in `web/company.json`, builds the
-site and checks it. You don't need to edit any file yourself.
+Use the [release input checks](release-inputs.md) with a local copy of `web/company.json`. Keep all credentials, reviewer details and private rights documents separate. Only approved public values belong on the website.
 
 ```
 Legal name:          (your full legal name, or the LLC's exact registered name, e.g. "Okiri LLC")
@@ -28,6 +25,7 @@ Support email:       support@okiri.app   (keep this unless you want another)
 Privacy email:       privacy@okiri.app   (keep this unless you want another)
 Governing law:       (usually your state, e.g. "the State of Texas, USA")
 Effective date:      (the day the pages go live, e.g. "15 January 2027")
+Newsletter provider: (the actual service, or flag the newsletter for removal if absent)
 App Store link:      (leave empty for now; send it once the app is live)
 TestFlight link:     (optional public beta link, e.g. https://testflight.apple.com/join/XXXX)
 ```
@@ -38,7 +36,7 @@ TestFlight link:     (optional public beta link, e.g. https://testflight.apple.c
 - **If you're not sure about individual vs LLC,** read step 2 first. You can start as an individual and switch
   later; the pages just need updating.
 
-- [ ] **Done when** Claude replies that `node web/build.mjs` passes with your values.
+- [ ] **Done when** the production website builder accepts the public values and the owner has reviewed the rendered pages.
 
 ## Step 2. Decide: individual or company (10 minutes to decide; an LLC takes days to ~2 weeks) {#entity}
 
@@ -56,7 +54,7 @@ This decides the seller name on the App Store and the name on the legal pages.
 revenue or risk makes it worth it, then ask Apple to convert the account. If you already have, or quickly want, a
 company, go **organization** from the start: it avoids a later change of seller name.
 
-- [ ] **Pick one** and tell Claude (it changes `legal_name` and `entity_description`).
+- [ ] Record the choice in `legal_name` and `entity_description`.
 - [ ] *(LLC only)* **Form the LLC** on your state's Secretary of State website. Search "<your state> Secretary of
   State LLC filing", or start from the SBA's guide: https://www.sba.gov/business-guide/launch-your-business/register-your-business
   - Done when you have the filed Articles of Organization (or Certificate of Formation).
@@ -121,12 +119,9 @@ from.
 
 ## Step 5. Put the site live on okiri.app (20 minutes, free) {#site}
 
-The site is built from this repository (`web/`). Claude must have filled `web/company.json` (step 1) and the change
-must be on the branch you deploy, or the build stops on purpose with "refusing to build".
+The production builder requires the approved public values in `web/company.json` on the branch selected for deployment.
 
-- [ ] **Before the pages go public, ask Claude to confirm the backend matches them:** the account-deletion,
-  guest-deletion, consent and report functions are deployed and their migration (0021) is applied, and the daily
-  usage-event clean-up job is running. The policy describes these as working.
+- [ ] Before publishing, check that the hosted backend matches the disclosures. Verify account and guest deletion, consent and reports, event cleanup, all active providers, caption retrieval, retention and withdrawal.
 
 - [ ] Dashboard → **Workers & Pages** → **Create** → **Pages** tab → **Connect to Git**.
   - If you only see Workers options, look for **"Looking to deploy Pages? Get started"** at the bottom.
@@ -153,7 +148,7 @@ must be on the branch you deploy, or the build stops on purpose with "refusing t
 - [ ] **Done when** https://okiri.app/privacy loads the Privacy Policy with your name and address, and
   https://www.okiri.app redirects to https://okiri.app. Also check /terms, /support and /delete-account.
 
-Every later push to the production branch redeploys the site automatically. To change any wording, ask Claude.
+Check automatic deployment settings before pushing later changes to the production branch.
 
 ## Step 6. App Store Connect (30 minutes, after the Apple account is active) {#app-store}
 
@@ -162,21 +157,13 @@ Open https://appstoreconnect.apple.com → **Apps** → Okiri (create the app re
 
 - [ ] **App Privacy** (sidebar) → **Privacy Policy URL**: `https://okiri.app/privacy`
   - Optional **User Privacy Choices URL**: `https://okiri.app/delete-account`
-- [ ] **App Privacy → Data collection:** copy the answers from
-  [`docs/launch-kit/app-privacy-labels.md`](app-privacy-labels.md), then **Publish**.
-  - Done when the summary shows "Data Used to Track You: None".
+- [ ] Review the [privacy labels](app-privacy-labels.md) against the signed app, embedded player, caption services and AI providers before publishing the verified answers.
 - [ ] **The version page** (iOS App → the version, e.g. 1.0) → **App Information** box:
   - **Support URL:** `https://okiri.app/support`
   - **Marketing URL:** `https://okiri.app`
-- [ ] **App Information** (sidebar) → **Age Rating** → **Edit**: answer as in
-  `docs/app-store-submission-kit.md` §3.2 (the result should be **13+**). The site and Terms say 13+ too.
-- [ ] **Account deletion** (Apple guideline 5.1.1(v)): already in the app at **Profile → Account → Delete account**.
-  In **App Review Information → Notes**, say: "Account deletion: Profile → Account → Delete account. Web
-  instructions: https://okiri.app/delete-account." (The full review notes draft is in the submission kit §10.2.)
-- [ ] **Business** → sign the **Paid Apps agreement**, add tax and banking (needed before subscriptions work). Enrol
-  in the **App Store Small Business Program** (15% commission): https://developer.apple.com/app-store/small-business-program/
-- [ ] **Business → EU Digital Services Act:** declare yourself a **trader** (Okiri sells subscriptions). The
-  address, phone and email you enter are **shown publicly** in the EU: use the same public address as step 1.
+- [ ] **Age rating.** Answer the current questionnaire against the actual app and use the 18+ override in the [submission sheet](okiri-18-submission.md).
+- [ ] **Account deletion.** Verify Settings → Account → Delete account and the guest deletion route. Match the review notes and public instructions.
+- [ ] **Business.** The French candidate is free and has no purchases or trial. Verify applicable agreements and any trader declarations for the chosen territories using actual business details. Check which contact fields will be public.
 - [ ] **Done when** none of these sections show a yellow warning, and the version page accepts **Add for Review**
   (you don't have to submit yet).
 
@@ -195,34 +182,20 @@ configure. Two settings to check:
   disconnect Okiri. That only works once the four secrets `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` (the
   `.p8` key) and `APPLE_CLIENT_ID` (the bundle ID) are set: Supabase → **Edge Functions → Secrets**. Ask Claude to
   walk you through creating the key (`docs/app-store-submission-kit.md` §1.2, item 8).
-- [ ] **Done when** both URL settings are saved, the four Apple secrets are listed, and Google sign-in on a test
-  device returns to the app.
+- [ ] On the signed device, verify Apple sign-in, guest merge and deletion. Verify redirect handling for each additional sign-in method enabled in the release.
 - Skip anything else here. If "Continue with email" (magic links) is added later, revisit this step: the email link
   will need a redirect URL.
 
-## Step 8. YouTube API quota application: later, in this order {#youtube}
+## Step 8. YouTube API quota evidence {#youtube}
 
-**Don't submit yet.** The plan is in `docs/youtube-quota-application.md`; follow its pre-submission gate. The form
-must describe the app as it is on the day you submit, so the order is:
+The owner confirmed prior permission for the existing integrated player and timed captions. Keep this same presentation in the public app, review build, recordings and quota application. The permission document and scope details were not supplied here.
 
-- [ ] **1. Site live** (step 5): home page, `/privacy` and `/terms` reachable over HTTPS.
-- [ ] **2. Store mode shipped in a TestFlight build** (the compliance changes in the quota doc's section 6.2).
-- [ ] **3. Screencast and screenshots** from that build (the quota doc's sections 3.2 and 7).
-- [ ] **4. Form**, with the answers in the quota doc's section 4.
-
-**Homepage screenshot** (the form requires it): open https://okiri.app on a computer, make the window at least
-1280×720, and capture a sharp PNG that shows, in one frame:
-
-- the **Okiri** name at the top;
-- the **Privacy Policy** link (in the footer, or "Questions? … · Privacy Policy");
-- the **"Developed with YouTube"** line in the footer.
-
-Name it `homepage-privacy-link-youtube-branding.png`. If the footer is below the fold, zoom the browser out until
-the name and the footer fit. The site uses text attribution; if you want the official "Developed with YouTube"
-artwork instead, ask Claude to add it from YouTube's Branding Guidelines (don't draw your own).
-
-Also needed then: a screenshot of https://okiri.app/privacy/#youtube (the YouTube section) and the Terms printed
-to PDF (browser → Print → Save as PDF).
+- [ ] Compare the actual grant and per-item rights privately with [the permitted uses to verify](../youtube-quota-application.md#1-decision-and-evidence). Include caption providers, caching, translation and downstream processing.
+- [ ] Verify the live homepage, privacy, terms, support and deletion links and the attribution actually displayed. Compare all provider and retention disclosures with deployed behaviour.
+- [ ] Check a signed build with `store_mode=false`, `captions_overlay=true` and `player_identity=honest`. Check a clean install, an upgrade and stale settings. Keep reverse videos off for release pending G09 and verify the job and app separately.
+- [ ] Rehearse a [video withdrawal](../../backend/tools/video-rights/README.md), including cached copies and derived material.
+- [ ] Record the actual overlays, controls, source links, missing-caption state and signed-out access. Reconcile the Cloud Console figures, accounting and requested limits. Use the [current quota application draft](../youtube-quota-application.md) for evidence and form preparation.
+- [ ] Only attest to verified behaviour. Record the reviewed version and decision privately.
 
 ## Step 9. Optional, later {#later}
 
@@ -270,10 +243,8 @@ decision is still yours:
   3 years).
 - **Subscription records after deletion:** the policy says they're kept for tax and accounting, unlinked from the
   account. Confirm the deletion sweep keeps them (the store tables use "set null" on the user), once StoreKit ships.
-- **Captions (Supadata):** disclosed as it works today. The YouTube quota doc's stance on whether to keep it is
-  unchanged; update section 5 of the policy if store mode turns it off.
-- **Age:** the app doesn't check age. The Terms say 13+ (and parent/guardian agreement under 18). Apple's Declared
-  Age Range is planned (submission kit §3.4).
+- **Captions.** Verify shared Supadata tracks, signed-in transcript cache, any Rork fallback, processing for lessons and translations, and actual retention. The shared cache prune in 0025 runs against expiry plus 30 days. Resolve any disagreement with the privacy text before publication.
+- **Age.** The adult release is 18+. Confirm the age statement, store override and any additional requirements in the intended countries.
 - **Liability cap** (USD 50 floor), **governing law and courts**, and whether to add an **arbitration** clause for
   US users (the draft recommends not to).
 - **EU/UK representative** (Article 27) and whether the Terms need an EU-specific withdrawal-right paragraph for

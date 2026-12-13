@@ -4,7 +4,7 @@
 // chunks. Fake worker, in-memory store and limiter; placeholder audio and tokens.
 
 import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
-import { CONFIG } from "../_shared/config.ts";
+import { APP_STORE_CONFIG, CONFIG } from "../_shared/config.ts";
 import { transcribeStatusProblems } from "../_shared/speak_contract.ts";
 import { effectiveConsent, handleSpeakTranscribe, memoryTranscribeStore, transcribeLanguages, type TranscribeDeps, wordsFromCaption } from "../_shared/speak_transcribe.ts";
 import { fixtureJson } from "./support/fixtures.ts";
@@ -22,6 +22,7 @@ interface Call {
   auth: string | null;
   idempotencyKey: string | null;
   form: Record<string, string> | null;
+  filename?: string;
 }
 
 /** A user_consents row as the fake lookup sees it. */
@@ -50,6 +51,7 @@ function world(opts: {
   const store = memoryTranscribeStore();
   const d: TranscribeDeps = {
     userId: () => Promise.resolve(opts.user === undefined ? "user-1" : opts.user),
+    aiConsent: () => Promise.resolve(true),
     // Counts per (service, window): refuses past `cap` when one is set, else allows.
     consume: (_u, service, windowStart, windowSeconds, cap) => {
       const k = `${service}|${windowStart}|${windowSeconds}`;
@@ -72,6 +74,7 @@ function world(opts: {
       if (url.endsWith("/v1/captions/jobs/upload")) {
         const file = init?.body instanceof FormData ? init.body.get("file") : null;
         assert(file instanceof Blob && idempotencyKey);
+        calls[calls.length - 1].filename = (file as File).name;
         const audio = new Uint8Array(await file.arrayBuffer()).join(",");
         await opts.beforeWorkerUpload?.();
         const existing = uploads.get(idempotencyKey);
@@ -96,7 +99,7 @@ function world(opts: {
 
 const TRAINING: FakeConsent = { user: "user-1", kind: C.trainingConsentKind, version: C.trainingConsentMinVersion };
 
-function chunkReq(seq: number, opts: { session?: string; language?: string; consent?: string; start?: number; end?: number; bytes?: number; fill?: number } = {}): Request {
+function chunkReq(seq: number, opts: { filename?: string; session?: string; language?: string; consent?: string; start?: number; end?: number; bytes?: number; fill?: number } = {}): Request {
   const form = new FormData();
   form.set("v", String(V));
   form.set("sessionId", opts.session ?? SID);
@@ -105,7 +108,7 @@ function chunkReq(seq: number, opts: { session?: string; language?: string; cons
   if (opts.consent) form.set("consent", opts.consent);
   form.set("start", String(opts.start ?? seq * 15));
   form.set("end", String(opts.end ?? seq * 15 + 15));
-  form.set("file", new Blob([new Uint8Array(opts.bytes ?? 64).fill(opts.fill ?? seq)], { type: "audio/mp4" }), "chunk.m4a");
+  form.set("file", new Blob([new Uint8Array(opts.bytes ?? 64).fill(opts.fill ?? seq)], { type: "audio/mp4" }), opts.filename ?? "chunk.m4a");
   return new Request("https://fn.example.test/speak-transcribe", { method: "POST", body: form });
 }
 
@@ -154,8 +157,40 @@ Deno.test("a chunk needs a signed-in learner, a configured worker, the contract 
   assertEquals((await handleSpeakTranscribe(jsonReq({ v: V, op: "nope", sessionId: SID }), world().d)).status, 400);
 });
 
-Deno.test("each chunk goes to the worker as it arrives, as learner speech kept only with training consent", async () => {
-  for (const [consent, keep] of [[undefined, false], ["none", false], ["training", true]] as [string | undefined, boolean][]) {
+Deno.test("processing consent is required before any chunk, quota, session or worker call, even with a training grant", async () => {
+  for (const mode of ["denied", "unavailable", "unwired"]) {
+    const { d, calls, counts, store } = world({ consents: [TRAINING] });
+    if (mode === "unwired") delete d.aiConsent;
+    else d.aiConsent = (user, min) => {
+      assertEquals(user, "user-1");
+      assertEquals(min, APP_STORE_CONFIG.aiConsent.minVersion);
+      return mode === "unavailable" ? Promise.reject(new Error("lookup down")) : Promise.resolve(false);
+    };
+    const req = chunkReq(0, { consent: "training" });
+    const refused = await handleSpeakTranscribe(req, d);
+    assertEquals(refused.status, mode === "denied" ? 403 : 503);
+    if (mode === "denied") assertEquals((await refused.json()).error, "consent_required");
+    assertEquals(req.bodyUsed, false);
+    assertEquals(calls, []);
+    assertEquals(counts.size, 0);
+    assertEquals(store.sessions.size, 0);
+  }
+});
+
+Deno.test("withdrawal blocks the next chunk and transcript reads on an open session", async () => {
+  const { d, calls, store } = world();
+  assertEquals((await handleSpeakTranscribe(chunkReq(0), d)).status, 202);
+  d.aiConsent = () => Promise.resolve(false);
+  assertEquals((await handleSpeakTranscribe(chunkReq(1), d)).status, 403);
+  for (const op of ["poll", "done"]) {
+    assertEquals((await handleSpeakTranscribe(jsonReq({ v: V, op, sessionId: SID, seqs: [0], lastSeq: 0 }), d)).status, 403);
+  }
+  assertEquals(calls.length, 1);
+  assertEquals((await store.session("user-1", SID))?.lastSeq, null);
+});
+
+Deno.test("processing works with training off, even a previous live training grant cannot enable retention", async () => {
+  for (const consent of [undefined, "none", "training"]) {
     const { d, calls } = world({ consents: [TRAINING] });
     const res = await handleSpeakTranscribe(chunkReq(0, consent ? { consent } : {}), d);
     assertEquals(res.status, 202);
@@ -165,9 +200,7 @@ Deno.test("each chunk goes to the worker as it arrives, as learner speech kept o
     assertEquals(calls[0].auth, `Bearer ${TOKEN}`);
     assertEquals(calls[0].form?.lang, "ln");
     assertEquals(calls[0].form?.source_kind, "learner_speech");
-    assertEquals(calls[0].form?.store, keep ? "true" : "false");
-    assertEquals(calls[0].form?.consent_scope, keep ? "training" : "none");
-    assertEquals(calls[0].form?.licence, keep ? C.learnerClipLicence : undefined);
+    assertEquals(keptAs(calls), NOT_KEPT);
   }
 });
 
@@ -291,7 +324,6 @@ function keptAs(calls: Call[]): { store: string | undefined; scope: string | und
   return { store: up[0].form?.store, scope: up[0].form?.consent_scope, licence: up[0].form?.licence };
 }
 const NOT_KEPT = { store: "false", scope: "none", licence: undefined };
-const KEPT = { store: "true", scope: "training", licence: C.learnerClipLicence };
 
 Deno.test("training consent: a guest (no verified user) is never kept: the decision is none and the handler refuses with no worker call", async () => {
   // Even with a consent row on file for the id a body might name, no verified user means none.
@@ -315,34 +347,35 @@ Deno.test("training consent: a signed-in learner with no consent row is sent as 
   assertEquals((await handleSpeakTranscribe(chunkReq(1, { consent: "training" }), d)).status, 202);
 });
 
-Deno.test("training consent: a signed-in learner with a live consent row is kept for training", async () => {
-  const { d, calls } = world({ consents: [TRAINING] });
-  assertEquals((await handleSpeakTranscribe(chunkReq(0, { consent: "training" }), d)).status, 202);
-  assertEquals(keptAs(calls), KEPT);
-  // An app that asks for none is never kept, consent row or not.
-  const none = world({ consents: [TRAINING] });
-  assertEquals((await handleSpeakTranscribe(chunkReq(0, { consent: "none" }), none.d)).status, 202);
-  assertEquals(keptAs(none.calls), NOT_KEPT);
-});
-
-Deno.test("training consent: a withdrawn, outdated or unreadable consent is sent as none; withdrawing mid-session stops the keeping", async () => {
+Deno.test("when training is offered, it also needs a current live grant for every chunk", async () => {
+  const decision = (d: TranscribeDeps, requested: "training" | "none" = "training") =>
+    effectiveConsent(d, "user-1", requested, CONFIG, true);
   for (const opts of [{ consents: [{ ...TRAINING, withdrawn: true }] }, { consents: [{ ...TRAINING, version: C.trainingConsentMinVersion - 1 }] },
-    { consents: [TRAINING], consentDown: true }]) {
-    const { d, calls } = world(opts);
-    assertEquals((await handleSpeakTranscribe(chunkReq(0, { consent: "training" }), d)).status, 202);
-    assertEquals(keptAs(calls), NOT_KEPT);
+    { consents: [TRAINING], consentDown: true }, { consents: [{ ...TRAINING, user: "user-2" }] }, { consents: [] }]) {
+    assertEquals(await decision(world(opts).d), "none");
   }
   // No consent port wired at all: never kept.
   const bare = world({ consents: [TRAINING] });
   delete bare.d.liveConsent;
-  assertEquals((await handleSpeakTranscribe(chunkReq(0, { consent: "training" }), bare.d)).status, 202);
-  assertEquals(keptAs(bare.calls), NOT_KEPT);
+  assertEquals(await decision(bare.d), "none");
   // Mid-session: kept while the row is live, not after it is withdrawn.
   const row: FakeConsent = { ...TRAINING };
   const live = world({ consents: [row] });
-  assertEquals((await handleSpeakTranscribe(chunkReq(0, { consent: "training" }), live.d)).status, 202);
+  assertEquals(await decision(live.d, "none"), "none");
+  assertEquals(await decision(live.d), "training");
   row.withdrawn = true;
-  assertEquals((await handleSpeakTranscribe(chunkReq(1, { consent: "training" }), live.d)).status, 202);
-  const ups = live.calls.filter((x) => x.url.endsWith("/v1/captions/jobs/upload"));
-  assertEquals(ups.map((x) => x.form?.store), ["true", "false"]);
+  assertEquals(await decision(live.d), "none");
+});
+
+Deno.test("worker uploads omit identifying device filenames and recheck consent after session creation", async () => {
+  const { d, calls } = world();
+  assertEquals((await handleSpeakTranscribe(chunkReq(0, { filename: "private-account-session.m4a" }), d)).status, 202);
+  assertEquals(calls[0].filename, "chunk.m4a");
+  const check = d.store.chunks;
+  d.store.chunks = (...args) => {
+    d.aiConsent = () => Promise.resolve(false);
+    return check(...args);
+  };
+  assertEquals((await handleSpeakTranscribe(chunkReq(1), d)).status, 403);
+  assertEquals(calls.length, 1);
 });

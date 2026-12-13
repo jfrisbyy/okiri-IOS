@@ -541,7 +541,7 @@ struct TranslationCardView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task(id: attempt) {
             lookup = .loading
-            let result = await TranslationService.lookup(term: route.term, context: route.context)
+            let result = await TranslationService.lookup(term: route.term, context: route.context, interactive: true)
             lookup = LookupState(result)
             if case .gloss = result, !store.pendingTranslations.isEmpty {
                 await store.resolvePendingTranslations(using: TranslationService.lookup(term:context:))

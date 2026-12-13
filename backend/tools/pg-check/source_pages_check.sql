@@ -24,9 +24,9 @@ create or replace function pg_temp.video(p_id text, p_lang text, p_channel text 
 language sql as $$
   insert into public.videos (id, title, language, audio_match, duration_seconds, is_short, kind, topic, source, pool_status,
                              channel_id, channel_title, view_count, made_for_kids, is_age_restricted, metadata_refreshed_at,
-                             transcript_status, region_blocked, pool_role, published_at, clip_start, clip_end, estimated_band)
+                             transcript_status, region_blocked, pool_role, published_at, clip_start, clip_end, estimated_band, privacy_status)
   values (p_id, 'Video ' || p_id, p_lang, p_audio, 1200, false, 'clip', 'entertainment', 'channel', p_status, p_channel, 'Ch',
-          1000, p_kids, p_age, now() - p_refreshed, 'pending', p_blocked, p_role, p_published, 100, 160, p_band);
+          1000, p_kids, p_age, now() - p_refreshed, 'pending', p_blocked, p_role, p_published, 100, 160, p_band, 'public');
 $$;
 
 create or replace function pg_temp.params(p_lang text, p_extra jsonb default '{}'::jsonb) returns jsonb language sql as $$
@@ -140,6 +140,16 @@ select pg_temp.expect('anon cannot call the enrich queue', has_function_privileg
 select pg_temp.expect('service role calls source_videos', has_function_privilege('service_role', 'public.source_videos(jsonb)', 'execute'), true);
 select pg_temp.expect('service role calls the enrich queue', has_function_privilege('service_role', 'public.enrich_queue(integer, boolean)', 'execute'), true);
 
+-- PostgREST resolves the argument by its name. Client grants and definer privileges are unnecessary.
+select pg_temp.expect('catalogue RPCs take p jsonb, service role only, invoker rights',
+  (select count(*) from pg_proc
+   where pronamespace = 'public'::regnamespace
+     and proname in ('source_video_catalogue', 'source_news_catalogue', 'source_official_catalogue', 'source_article_catalogue')
+     and pronargs = 1 and proargnames[1] = 'p' and proargtypes[0] = 'jsonb'::regtype and not prosecdef
+     and has_function_privilege('service_role', oid, 'execute')
+     and not has_function_privilege('anon', oid, 'execute')
+     and not has_function_privilege('authenticated', oid, 'execute')), 4::bigint);
+
 -- V2 checks exact database boundary values before LIMIT. Keep these fixture mutations local.
 begin;
 insert into public.channels (id, title, status)
@@ -150,10 +160,20 @@ where id in ('fr_cand_001', 'fr_ok_00001');
 update public.videos set published_at = null where id = 'en_rev__001';
 select pg_temp.video('fr_prvt_001', 'fr', p_published => now());
 update public.videos set privacy_status = 'private' where id = 'fr_prvt_001';
+select pg_temp.video('fr_null_001', 'fr', p_published => now());
+update public.videos set privacy_status = null where id = 'fr_null_001';
+select pg_temp.video('fr_embd_001', 'fr', p_published => now());
+update public.videos set is_embeddable = false where id = 'fr_embd_001';
 
+set local role service_role;
+select pg_temp.expect('keyset: no private, unknown, stale, restricted, kids or non-embeddable exact opens',
+  (select count(*) from unnest(array['fr_prvt_001','fr_null_001','fr_old__001','fr_age__001','fr_kids_001','fr_embd_001']) as t(id)
+   cross join lateral public.source_video_catalogue(p => pg_temp.params('fr', jsonb_build_object('entryId', t.id, 'metadataDays', 90)))),
+  0::bigint);
 select pg_temp.expect('keyset: visible rows fill the cap ahead of a null date',
   (select array_agg(id) from public.source_video_catalogue(pg_temp.params('fr', '{"catalogue":true,"limit":2}'))),
   array['fr_cand_001','fr_ok_00001']);
+reset role;
 select pg_temp.expect('keyset: tied timestamp advances by ID',
   (select array_agg(id) from public.source_video_catalogue(pg_temp.params('fr',
     '{"catalogue":true,"limit":2,"after":{"id":"fr_cand_001","publishedAt":"2026-11-30T12:00:00.000001Z"}}'))),

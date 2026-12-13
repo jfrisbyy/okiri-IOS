@@ -21,15 +21,16 @@
 // The store keeps job ids, byte digests and times, never audio or a transcript; a recording is kept by the worker only
 // with the learner's training consent. The function never logs a body, a transcript or a job id.
 //
-// Training consent is enforced HERE, not trusted from the app: `consent=training` in the body is only a request. A chunk
-// is sent to the worker as one to keep only when the caller is a signed-in (non-anonymous) learner, from the verified
-// JWT, AND `user_consents` holds a live (not withdrawn) row of CONFIG.speak.transcribe.trainingConsentKind at or above
+// A live third_party_ai grant is needed to send audio or read transcripts. The separate training opt-in is disabled
+// at launch. Once offered, a chunk is kept only when a signed-in learner requests it and their verified JWT
+// identifies an account with a live `user_consents` row of CONFIG.speak.transcribe.trainingConsentKind at or above
 // its min version (granting it needs the 18+ box, ai_consent.ts). Otherwise the chunk is silently sent as `none`: the
 // request still succeeds. It is re-checked for every new chunk, so a withdrawal stops the keeping at once; a failed
 // lookup or an unwired port counts as no consent. The session row keeps the consent the app ASKED for (so a session
 // still keeps its consent, 409 otherwise); it is never read as permission.
 
-import { CONFIG } from "./config.ts";
+import { aiConsentGate, type AiConsentPort } from "./ai_consent.ts";
+import { APP_STORE_CONFIG, CONFIG } from "./config.ts";
 import { jsonResponse, type ProxyDeps, rateLimit } from "./proxy.ts";
 import type { ChunkStatus, SpokenWordWire, WordRange } from "./speak_contract.ts";
 import { baseLanguage, languagesInTier, routingTable } from "./speak_route.ts";
@@ -68,7 +69,7 @@ export interface TranscribeStore {
   putChunk(userId: string, sessionId: string, chunk: TranscribeChunk): Promise<TranscribeChunk>;
 }
 
-export interface TranscribeDeps extends ProxyDeps {
+export interface TranscribeDeps extends ProxyDeps, AiConsentPort {
   store: TranscribeStore;
   /** Whether the user holds a live (not withdrawn) consent row of `kind` at `minVersion` or above. Throws on failure.
    *  Not wired → no learner's chunk is ever kept. */
@@ -80,8 +81,8 @@ export interface TranscribeDeps extends ProxyDeps {
  * never the body) holding a live training consent row; else `none`. Never throws.
  */
 export async function effectiveConsent(deps: Pick<TranscribeDeps, "liveConsent">, userId: string | null, requested: Consent,
-  cfg = CONFIG): Promise<Consent> {
-  if (requested !== "training") return "none";
+  cfg = CONFIG, trainingOffered: boolean = APP_STORE_CONFIG.aiConsent.trainingOffered): Promise<Consent> {
+  if (!trainingOffered || requested !== "training") return "none";
   const c = cfg.speak.transcribe;
   let ok = false;
   if (userId && deps.liveConsent) {
@@ -226,6 +227,8 @@ export async function handleSpeakTranscribe(req: Request, deps: TranscribeDeps, 
   if (req.method !== "POST") return fail(405, "method not allowed");
   const userId = await deps.userId(req);
   if (!userId) return fail(401, "sign in required");
+  const refused = await aiConsentGate(deps, userId, req);
+  if (refused) return refused;
   const c = cfg.speak.transcribe;
   const baseUrl = deps.secret(c.workerUrlEnv)?.trim().replace(/\/+$/, "");
   const token = deps.secret(c.workerTokenEnv)?.trim();
@@ -312,11 +315,14 @@ async function chunk(req: Request, deps: TranscribeDeps, cfg: typeof CONFIG, use
   out.set("source_kind", "learner_speech");
   out.set("consent_scope", keep ? "training" : "none");
   if (keep) out.set("licence", c.learnerClipLicence);
-  out.set("file", new Blob([bytes], { type: file.type || "application/octet-stream" }), file instanceof File && file.name ? file.name : "chunk.m4a");
+  out.set("file", new Blob([bytes], { type: file.type || "application/octet-stream" }), "chunk.m4a");
   // Workers can receive this request twice before either Edge invocation records
   // the job. Use the worker database's existing job key to claim it once.
   const jobKey = await sha256Hex(new TextEncoder().encode(JSON.stringify(["speak-transcribe", userId, sessionId, seq])));
+  const denied = await aiConsentGate(deps, userId, req);
+  if (denied) return denied;
   const res = await upstream(deps, `${worker.baseUrl}/v1/captions/jobs/upload`, {
+    redirect: "error",
     method: "POST",
     headers: { authorization: `Bearer ${worker.token}`, "idempotency-key": jobKey },
     body: out,

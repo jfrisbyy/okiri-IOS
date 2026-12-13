@@ -128,7 +128,7 @@ struct SourcePageTests {
             // Moments: the A2 ones first (the B2 episode's easy moment is a chapter too), then the B2 one.
             let moments = page.sections[1].moments
             #expect(moments.map(\.moment.start) == [100, 300, 900])
-            #expect(page.sections[2].entries.map(\.videoId) == [vid(3), vid(2), vid(1), vid(4)])
+            #expect(page.sections[2].entries.map(\.videoId) == [vid(3), vid(2), vid(1)])
             let card = try #require(page.sections[0].entries.first?.card)
             #expect(card.video?.videoId == vid(1) && card.video?.clipEnd == 160, "the pool card decodes as a feed card")
             // Header.
@@ -143,14 +143,8 @@ struct SourcePageTests {
             let upload = try #require(page.allEntries.first { $0.videoId == vid(3) })
             #expect(SourcePageText.level(of: upload) == "Level appears after first watch")
             #expect(SourcePageText.level(of: page.sections[0].entries[0]) == "≈ A2")
-            let reverse = try #require(page.allEntries.first { $0.videoId == vid(4) })
-            #expect(reverse.reverse && reverse.level == nil && SourcePageText.level(of: reverse) == nil)
-            #expect(SourcePageText.reverseBadge(native: "en", target: language.code) == "EN → \(language.code.uppercased())")
-            // Reverse videos off (kill switch or store mode): the page lists none, as the feed composes none.
-            let noReverse = try #require(SourcePageModel.build(ref: ref(), wire: wire, language: language, learnerLevel: .A2,
-                                                               allowsReverse: false))
-            #expect(!noReverse.allEntries.contains { $0.reverse })
-            #expect(noReverse.allEntries.contains { $0.videoId == vid(1) })
+            #expect(wire.episodes.contains { $0.reverse })
+            #expect(!page.allEntries.contains { $0.videoId == vid(4) }, "Watch cannot load checked reverse subtitles")
         }
     }
 
@@ -217,6 +211,12 @@ struct SourcePageTests {
         #expect(SourcePageModel.resume(from: clipCard(channelId: channel, kind: .short), ref: ref()) == nil)
         #expect(SourcePageModel.resume(from: clipCard(channelId: channel, clipEnd: 1190), ref: ref()) == nil)
         #expect(SourcePageModel.resume(from: nil, ref: ref()) == nil)
+        var reverse = clipCard(channelId: channel)
+        reverse.origin = FeedOrigin(source: "reverse", score: 0, propensity: 1)
+        reverse.video = FeedVideo(videoId: vid(1), durationSeconds: 1200, clipStart: 100, clipEnd: 160,
+                                 isShort: false, thumbnailUrl: "", isTargetLanguageAudio: false,
+                                 requiresTargetTranscript: true)
+        #expect(SourcePageModel.resume(from: reverse, ref: ref()) == nil)
     }
 
     @Test func aTapPlaysTheEpisodeAndAHardOneOpensOnItsEasiestMoment() throws {
@@ -247,7 +247,7 @@ struct SourcePageTests {
         let next = try #require(SourcePageModel.build(ref: ref(), wire: decode(nextJSON), language: .french, learnerLevel: .A2))
         let merged = page.appending(next)
         let latest = try #require(merged.sections.first { $0.id == "latest" })
-        #expect(latest.entries.map(\.videoId) == [vid(3), vid(2), vid(1), vid(4), vid(7)], "only the new upload is added")
+        #expect(latest.entries.map(\.videoId) == [vid(3), vid(2), vid(1), vid(7)], "only the new upload is added")
         #expect(!merged.canLoadMore)
     }
 
@@ -568,5 +568,6 @@ struct SourcePageTests {
         #expect(!model.isFollowingSource(page))
         let q = model.sourcePageQuery(for: ref(), more: true)
         #expect(q.languageCode == model.language.code && q.level == store.learnerLevel && q.more)
+        #expect(q.nativeCode == nil, "do not request reverse episodes on a Watch route")
     }
 }

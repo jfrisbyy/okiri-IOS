@@ -309,6 +309,45 @@ struct PlaybackAvailabilityTests {
         #expect(model.flushWatchCredit(now: reconnect.addingTimeInterval(120)) == 1)
     }
 
+    @Test func offlinePreparationAndPlayerErrorsLeaveTheCachedCardRetryable() async throws {
+        let store = EngineFixtures.store()
+        let item = short("offline")
+        let model = FeedModel(store: store, sources: sources([item]), seed: 4)
+        model.firstCardBudgetMs = 0
+        await model.load(now: t0)
+        let card = try #require(model.item(id: item.id))
+        model.connectivity = .offline
+        await model.prepareClip(for: card)
+        #expect(model.preparationState(for: card) == nil)
+        model.playbackUnavailable(card, code: 100, preloaded: false, now: t0)
+        #expect(model.item(id: item.id) != nil)
+        #expect(!store.feedTaste.hasSeen(card.id))
+        model.connectivity = .metered
+        await model.prepareClip(for: card)
+        #expect(model.preparationState(for: card) == .ready)
+        model.playbackUnavailable(card, code: 100, preloaded: false, now: t0)
+        #expect(model.item(id: item.id) == nil)
+    }
+
+    @Test func connectionLossDuringCaptionFetchDoesNotCacheAnEmptyResponse() async throws {
+        let item = short("interrupted")
+        let captions = PlaybackFixtureReply<TranscriptResult>()
+        let model = FeedModel(store: EngineFixtures.store(), sources: FeedSources(fetch: { _ in
+            FeedSourceBatch(items: [item])
+        }, transcript: { _ in .noCaptions }, captions: { _, _ in await captions.hold() }), seed: 4)
+        var config = RemoteConfig.defaults
+        config.storeMode = false
+        model.remoteConfig = { [config] in config }
+        model.connectivity = .unmetered
+        let task = Task { await model.prepareClip(for: item) }
+        let held = await captions.waitUntilHeld()
+        model.connectivity = .offline
+        await captions.release(.unavailable(.offline))
+        await task.value
+        #expect(held)
+        #expect(model.preparationState(for: item) == nil)
+    }
+
     @Test func delayedFrenchFetchAndCaptionsCannotReachTheNewFrenchReturnOrEitherCache() async throws {
         let scratch = ScratchDefaults()
         let spanish = TargetLanguageConfig.synthetic("es")

@@ -3,7 +3,7 @@
 // the legacy request left untouched. Synthetic text only ("abc", "xé"); no target-language content.
 
 import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
-import { CONFIG, TTS_ROUTING_CONFIG } from "../_shared/config.ts";
+import { APP_STORE_CONFIG, CONFIG, TTS_ROUTING_CONFIG } from "../_shared/config.ts";
 import {
   handleTtsRouted, modelFor, normalizeTtsText, premiumDailyChars, sharedLineKey, validateRoutedTts,
 } from "../_shared/tts_routing.ts";
@@ -21,6 +21,7 @@ function harness(opts: { user?: string | null; plan?: string; planThrows?: boole
   const b = budgetStub();
   const deps: TtsRoutingDeps = {
     userId: () => Promise.resolve(opts.user === undefined ? "user-1" : opts.user),
+    aiConsent: () => Promise.resolve(true),
     consume: () => Promise.resolve(true),
     secret: (n) => ({ ELEVENLABS_API_KEY: "xi-SECRET", ...(opts.secrets ?? {}) } as Record<string, string>)[n],
     fetch: ((url: string, init: RequestInit) => {
@@ -32,16 +33,41 @@ function harness(opts: { user?: string | null; plan?: string; planThrows?: boole
     now: () => new Date("2026-03-01T10:20:30Z"),
     ...b.deps,
     ttsCacheGet: (path) => opts.cacheThrows ? Promise.reject(new Error("storage down")) : Promise.resolve(cache.get(path) ?? null),
-    ttsCachePut: (path, audio) => {
-      if (opts.cacheThrows) return Promise.reject(new Error("storage down"));
-      cache.set(path, audio);
-      return Promise.resolve();
-    },
     planOf: opts.noPlan ? undefined : (() => opts.planThrows ? Promise.reject(new Error("db")) : Promise.resolve(opts.plan ?? "beta")),
   };
   return { deps, calls, cache, counters: b.counters };
 }
 const post = (body: unknown) => new Request("https://x/fn", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+
+Deno.test("per-learner and all legacy voices require live consent before billing or a provider call", async () => {
+  const h = harness({ plan: "max" });
+  h.deps.aiConsent = () => Promise.resolve(false);
+  const body = { text: "synthetic", voice_id: F, lang: "fr" };
+  for (const tier of ["standard", "premium"]) {
+    const denied = await handleTtsRouted(post({ ...body, tier }), h.deps);
+    assertEquals(denied.status, 403);
+    assertEquals((await denied.json()).error, "consent_required");
+  }
+  assertEquals((await handleTtsRouted(post(body), h.deps)).status, 403);
+  const legacy = post(body);
+  legacy.headers.set(APP_STORE_CONFIG.aiConsent.learnerContentHeader, "1");
+  assertEquals((await handleTtsRouted(legacy, h.deps)).status, 403);
+  assertEquals(h.calls, []);
+  assertEquals(h.counters.size, 0);
+  delete h.deps.aiConsent;
+  assertEquals((await handleTtsRouted(post({ ...body, tier: "standard" }), h.deps)).status, 503);
+  assertEquals(h.calls, []);
+  assertEquals((await handleTtsRouted(post({ ...body, tier: "shared" }), h.deps)).status, 503);
+});
+
+Deno.test("learner text cannot be written to the shared voice cache, even with processing consent", async () => {
+  const h = harness();
+  const request = post({ text: "synthetic", voice_id: F, lang: "fr", tier: "shared" });
+  request.headers.set(APP_STORE_CONFIG.aiConsent.learnerContentHeader, "1");
+  assertEquals((await handleTtsRouted(request, h.deps)).status, 400);
+  assertEquals(h.calls, []);
+  assertEquals(h.cache.size, 0);
+});
 
 Deno.test("key: normalisation and SHA-256 match the device's SharedLineKey fixtures (fr and xx)", async () => {
   assertEquals(normalizeTtsText("  ab cd\n?  "), "ab cd ?");
@@ -92,7 +118,7 @@ Deno.test("validation: tier, language, then the legacy text/voice/settings check
   ]) assertEquals(validateRoutedTts(body).ok, false, JSON.stringify(body).slice(0, 80));
 });
 
-Deno.test("shared: a miss is voiced once with the quality model and stored; the next ask is a hit that spends nothing", async () => {
+Deno.test("shared: a consented miss is private, an already published line remains playable without consent", async () => {
   const h = harness();
   const first = await handleTtsRouted(post({ text: "abc", voice_id: F, lang: "fr", tier: "shared" }), h.deps);
   assertEquals(first.status, 200);
@@ -102,12 +128,15 @@ Deno.test("shared: a miss is voiced once with the quality model and stored; the 
   assertEquals(h.calls[0].body.model_id, TTS_ROUTING_CONFIG.models.quality);
   assertEquals(h.calls[0].body.text, "abc");
   const { path } = await sharedLineKey("fr", F, "abc");
-  assertEquals(h.cache.get(path), new Uint8Array([7, 8, 9]));
+  assertEquals(h.cache.size, 0, "a client-supplied tier cannot authorize publication");
   assertEquals(h.counters.get(`tts_chars_shared|${DAY}`), 3);
   assertEquals(h.counters.get(`tts_chars:user-1|${DAY}`), 3);
 
   // Another learner (a free plan: shared lines need none), the same text with other spacing: a hit.
   const other = harness({ user: "user-2", plan: "free", cache: h.cache });
+  other.deps.aiConsent = () => Promise.resolve(false);
+  assertEquals((await handleTtsRouted(post({ text: "abc", voice_id: F, lang: "fr", tier: "shared" }), other.deps)).status, 403);
+  other.cache.set(path, new Uint8Array([7, 8, 9]));
   const second = await handleTtsRouted(post({ text: "  abc\n", voice_id: F, lang: "fr", tier: "shared" }), other.deps);
   assertEquals(second.status, 200);
   assertEquals(second.headers.get("x-okiri-tts"), "hit");
@@ -116,7 +145,7 @@ Deno.test("shared: a miss is voiced once with the quality model and stored; the 
   assertEquals(other.counters.size, 0);
 });
 
-Deno.test("shared: a failing store still voices the line (served, not kept); a broken read is a miss", async () => {
+Deno.test("shared: an unavailable storage lookup requires consent before voicing a private miss", async () => {
   const h = harness({ cacheThrows: true });
   const res = await handleTtsRouted(post({ text: "abc", voice_id: F, lang: "xx", tier: "shared" }), h.deps);
   assertEquals(res.status, 200);

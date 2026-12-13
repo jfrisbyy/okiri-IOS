@@ -244,10 +244,25 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
             merged.answersSinceEarnLine = other.answersSinceEarnLine
             merged.slippedAt = other.slippedAt
         }
-        merged.proof.formUnion(other.proof)
+        // Two devices can each see one side of a single sitting across
+        // midnight. Match applyMasteryAnswer's spacing rule, retaining all
+        // demonstrated kinds and the earlier sitting's clock for the next try.
+        // A multi-day ledger or a legacy row without timestamps is left intact.
+        let mine = proof.correctDays, theirs = other.proof.correctDays
+        if mine.count == 1, theirs.count == 1, let day = mine.first, let otherDay = theirs.first,
+           day != otherDay, let at = lastQualifyingEvidenceAt, let otherAt = other.lastQualifyingEvidenceAt,
+           abs(at.timeIntervalSince(otherAt)) < Tuning.masteryProofMinSpacing {
+            let sitting = (at, day) < (otherAt, otherDay) ? day : otherDay
+            let kinds = MasteryEvidenceKind.allCases.filter { proof.has($0) || other.proof.has($0) }
+            merged.proof = MasteryProof()
+            merged.proof.record(Set(kinds), dayKey: sitting)
+            merged.lastQualifyingEvidenceAt = min(at, otherAt)
+        } else {
+            merged.proof.formUnion(other.proof)
+            merged.lastQualifyingEvidenceAt = [lastQualifyingEvidenceAt, other.lastQualifyingEvidenceAt]
+                .compactMap { $0 }.max()
+        }
         merged.provenAt = [provenAt, other.provenAt].compactMap { $0 }.min()
-        merged.lastQualifyingEvidenceAt = [lastQualifyingEvidenceAt, other.lastQualifyingEvidenceAt]
-            .compactMap { $0 }.max()
         if merged.meetsEarnLine && !merged.isProvisional, let at = merged.lastTestedAt {
             merged.settleMasteryHold(wasMastered: false, graded: false, now: at)
             if merged.provenAt == nil && merged.isProvenMastered { merged.provenAt = at }

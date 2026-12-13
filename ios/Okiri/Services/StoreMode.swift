@@ -232,11 +232,16 @@ nonisolated struct YouTubePlayerVars: Equatable, Sendable {
 // MARK: - Kill switches in the feed
 
 nonisolated enum RemoteKillSwitches {
+    /// Reverse cards depend on the checked target-language overlay throughout playback.
+    static func allowsReverse(config: RemoteConfig) -> Bool {
+        !config.storeMode && config.isOn(.reverseVideos) && config.isOn(.captionsOverlay)
+    }
+
     /// Whether a card may be composed under the config: news behind `news`, reverse videos behind `reverse_videos`,
     /// speak prompts behind `speech`, Talk scenes behind `speech` and `kiri_chat`, Text scenes behind `kiri_chat`; in
     /// store mode a third-party YouTube video whose audio is not the target language (it needs Okiri's subtitles).
     static func allows(_ item: FeedItem, config: RemoteConfig) -> Bool {
-        if ReverseVideo.isReverse(item) && !config.isOn(.reverseVideos) { return false }
+        if ReverseVideo.isReverse(item) && !allowsReverse(config: config) { return false }
         switch item.kind {
         case .news:
             return item.cardArticleKind != .news || config.isOn(.news)
@@ -271,7 +276,7 @@ nonisolated enum RemoteKillSwitches {
 
     /// The reverse share a compose may use (0 when reverse videos are off, store mode included).
     static func reverseShare(_ share: Double, config: RemoteConfig) -> Double {
-        config.isOn(.reverseVideos) ? share : 0
+        allowsReverse(config: config) ? share : 0
     }
 }
 
@@ -287,6 +292,7 @@ nonisolated enum StoreModeClipPlan: Equatable, Sendable {
     case drop
 
     static func plan(for item: FeedItem, config: RemoteConfig) -> StoreModeClipPlan {
+        if ReverseVideo.isReverse(item) && !RemoteKillSwitches.allowsReverse(config: config) { return .drop }
         let presentation = VideoPresentation.of(item, config: config)
         if presentation.fetchesOkiriCaptions || presentation.layout == .immersive { return .fetchCaptions }
         guard let video = item.video, !ReverseVideo.isReverse(item), video.isTargetLanguageAudio,

@@ -40,7 +40,17 @@ nonisolated struct FeedMicroPackSource: Sendable {
 
 nonisolated protocol MicroPackTransport: Sendable {
     func track(_ request: CoreTrackRequest) async -> CoreTrackResponse?
-    func pack(_ request: CorePackGetRequest) async -> CorePackReply?
+    func pack(_ request: CorePackGetRequest) async throws -> CorePackReply?
+}
+
+/// Only the library's explicit misses allow deferral. A gateway 404, failed connection,
+/// rate limit or undecodable reply keeps the current place in the track.
+nonisolated struct MissingCorePack: Error {
+    private struct Body: Decodable { let error: String }
+    static func confirmed(status: Int, data: Data) -> Bool {
+        guard status == 404, let body = try? JSONDecoder().decode(Body.self, from: data) else { return false }
+        return body.error == "no_shared_item" || body.error == "pack_not_found"
+    }
 }
 
 /// The live transport: `functions.invoke("lessons")` with the learner's session (guests need none).
@@ -50,9 +60,14 @@ nonisolated struct SupabaseMicroPackTransport: MicroPackTransport {
         return try? await client.functions.invoke(Tuning.packFunction, options: FunctionInvokeOptions(body: request))
     }
 
-    func pack(_ request: CorePackGetRequest) async -> CorePackReply? {
+    func pack(_ request: CorePackGetRequest) async throws -> CorePackReply? {
         guard let client = await MainActor.run(body: { SupabaseManager.client }) else { return nil }
-        return try? await client.functions.invoke(Tuning.packFunction, options: FunctionInvokeOptions(body: request))
+        do {
+            let reply: CorePackReply = try await client.functions.invoke(Tuning.packFunction, options: FunctionInvokeOptions(body: request))
+            return reply
+        } catch FunctionsError.httpError(let code, let data) where MissingCorePack.confirmed(status: code, data: data) {
+            throw MissingCorePack()
+        }
     }
 }
 
@@ -95,6 +110,8 @@ nonisolated final class MicroPackShelf: @unchecked Sendable {
 nonisolated struct CoreTrackCursor: Codable, Hashable, Sendable {
     /// Band (as a string key) → the next ordinal to read.
     var nextOrdinal: [String: Int] = [:]
+    /// Earliest unavailable ordinal per band. Optional for cursors saved before this field.
+    var retryOrdinal: [String: Int]?
     /// Packs already fetched and shown (most recent last, capped).
     var consumed: [String] = []
 
@@ -181,24 +198,45 @@ final class MicroPackService {
         guard wanted > 0 else { return [] }
 
         let band = snapshot.coreBand
+        let activation = store.learnerActivation
         var cursor = cursors[code] ?? CoreTrackCursor()
         let after = cursor.nextOrdinal[String(band)] ?? 0
         guard let page = await transport.track(CoreTrackRequest(language: code, band: band, after: after, limit: Tuning.packPageSize)),
-              code == store.activeLanguageCode,
+              code == store.activeLanguageCode, activation == store.learnerActivation,
               page.v == LessonLibraryContract.version, page.language == code, page.band == band else { return [] }
 
         let introduced = MicroPackFlow.introducedLemmas(store.gaps)
         let picks = MicroPackFlow.next(page.packs, snapshot: snapshot, introduced: introduced,
                                        consumed: Set(cursor.consumed), limit: wanted)
         var added: [FeedItem] = []
+        var missing = Set<String>()
+        let key = String(band)
         for ref in picks {
-            guard let card = await fetchCard(ref, language: language, snapshot: snapshot, now: now) else { continue }
-            shelf.put(card, languageCode: code)
-            cursor.consume(ref.packId)
-            added.append(card)
+            guard activation == store.learnerActivation else { return [] }
+            do {
+                guard let card = try await fetchCard(ref, language: language, snapshot: snapshot, now: now) else { continue }
+                guard activation == store.learnerActivation else { return [] }
+                shelf.put(card, languageCode: code)
+                cursor.consume(ref.packId)
+                added.append(card)
+            } catch is MissingCorePack {
+                missing.insert(ref.packId)
+                if cursor.retryOrdinal == nil { cursor.retryOrdinal = [:] }
+                let firstMissing = min(ref.ordinal, cursor.retryOrdinal?[key] ?? ref.ordinal)
+                cursor.retryOrdinal?[key] = firstMissing
+            } catch {
+                continue
+            }
         }
-        cursor.nextOrdinal[String(band)] = Self.advance(after: after, page: page, cursor: cursor) { ref in
-            MicroPackFlow.next([ref], snapshot: snapshot, introduced: introduced, consumed: [], limit: 1).isEmpty
+        guard activation == store.learnerActivation else { return [] }
+        let next = Self.advance(after: after, page: page, cursor: cursor) { ref in
+            missing.contains(ref.packId) || MicroPackFlow.next([ref], snapshot: snapshot, introduced: introduced, consumed: [], limit: 1).isEmpty
+        }
+        cursor.nextOrdinal[key] = next
+        // Revisit holes only after finishing the band. Never mark them learned or consume the word budget.
+        if page.next == nil, page.packs.allSatisfy({ $0.ordinal < next }),
+           let retry = cursor.retryOrdinal?.removeValue(forKey: key) {
+            cursor.nextOrdinal[key] = retry
         }
         cursors[code] = cursor
         persistCursors()
@@ -221,8 +259,9 @@ final class MicroPackService {
 
     /// One pack's shared library item as a feed card, its gaps adopted and stamped.
     private func fetchCard(_ ref: CorePackRef, language: TargetLanguageConfig, snapshot: VocabularySnapshot,
-                           now: Date) async -> FeedItem? {
+                           now: Date) async throws -> FeedItem? {
         guard language.code == store.activeLanguageCode else { return nil }
+        let activation = store.learnerActivation
         let native = store.languagePair?.native.code ?? LanguagePair.default.native.code
         guard native != language.code else { return nil }
         let learner = LessonLibraryRequests.learner(coverageByBand: snapshot.textBandKnown, recurringErrors: [],
@@ -232,7 +271,8 @@ final class MicroPackService {
                                          need: CorePackNeed(language: language.code, nativeLanguage: native,
                                                             level: store.learnerLevel, packId: ref.packId),
                                          learner: learner)
-        guard let reply = await transport.pack(request), language.code == store.activeLanguageCode,
+        guard let reply = try await transport.pack(request), activation == store.learnerActivation,
+              language.code == store.activeLanguageCode, reply.response.requestId == request.requestId,
               reply.response.v == LessonLibraryContract.version,
               let item = reply.response.item, item.language == language.code, item.type == .wordPack,
               item.nativeLanguage == nil || item.nativeLanguage == native,

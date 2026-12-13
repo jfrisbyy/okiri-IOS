@@ -203,3 +203,14 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
   - TikTok Lab;
   - Kids data location;
   - the CLI deploy of the three functions.
+
+## Status at 18:45 UTC, 13 Dec (check-in)
+- **main moved to `d8b8789`**: three direct commits, not through an integrator.
+  - dcf83a08: prepares the French adult beta for Phase 1 device testing. Gates learner AI requests and unverified reverse clips; tightens video and caption access; improves guest practice, French pack navigation, speaking sessions and offline recovery; adds launch evidence and release preflight tools.
+  - 83827322: the feed snaps to one post, timed captions are overlaid, and the next videos preload.
+  - d8b87897: real drag distance is counted when a swipe loses momentum.
+- **Checks:** Apple build gate green (okiri, okiri-kids, school-workspaces). Cloudflare green. Simulator: speech cancelled; home-and-playback in progress.
+- **Backend changed but not deployed.**
+  - Migrations: 0036 source catalogue paging; 0073 public video eligibility; 0074 caption retention, marked OWNER_APPROVAL_REQUIRED; 0081 modified.
+  - Functions: _shared, enrich, lessons, refresh, reverse, rewrite, search, speak-analyze, speak-assist, speak-transcribe, tts-proxy, typed-search, gemini-live-token.
+  - gemini-live-token is on the never-deploy list.

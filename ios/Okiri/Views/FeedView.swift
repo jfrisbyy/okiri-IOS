@@ -365,8 +365,6 @@ private struct FeedScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.openURL) private var openURL
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     @State private var model: FeedModel
     @State private var players = FeedPlayerCache()
@@ -377,7 +375,6 @@ private struct FeedScreen: View {
     /// Which post the feed is on (`FeedPagerState`): it changes only when the scroll view settles on another
     /// post, never while a drag is under way, so the post that plays is always the post on screen.
     @State private var pager = FeedPagerState()
-    @State private var swipeProbe = FeedSwipeProbe()
     /// The content's offset as last reported, and the offset the last lifted finger sent it to.
     @State private var pagerOffset = FeedPagerNumber()
     @State private var pagerSentTo = FeedPagerNumber()
@@ -733,7 +730,6 @@ private struct FeedScreen: View {
             .scrollTargetLayout()
         }
         .scrollTargetBehavior(pagerBehavior)
-        .simultaneousGesture(swipeProbeGesture)
         .scrollPosition(id: $scrollId, anchor: .top)
         #if DEBUG
         .onChange(of: scrollId) { _, id in
@@ -760,31 +756,6 @@ private struct FeedScreen: View {
         .task(id: scrollIsIdle) { await watchForQuietContent() }
         .scrollIndicators(.hidden)
         .ignoresSafeArea()
-    }
-
-    /// Sometimes a vertical swipe over a card never reaches the scroll view. Observe the
-    /// finger independently, but yield to native scrolling, speed scrubbing and larger-text
-    /// cards whose content needs its own vertical scroll.
-    private var swipeProbeGesture: some Gesture {
-        DragGesture(minimumDistance: 16, coordinateSpace: .global)
-            .onChanged { _ in
-                guard cardIsActive, !typeSize.isAccessibilitySize, verticalSizeClass != .compact,
-                      pager.lastPhase == .idle || pager.lastPhase == .tracking else { return }
-                swipeProbe.observe(on: currentId)
-            }
-            .onEnded { value in
-                defer { swipeProbe.cancel() }
-                guard cardIsActive, isAtCurrentEdge, let height = pagerContainer.get(),
-                      let index = swipeProbe.destination(
-                        current: currentId, index: currentId == Self.footerId ? model.items.count : currentIndex,
-                        count: pageCount, dx: Double(value.translation.width), dy: Double(value.translation.height),
-                        height: height) else { return }
-                let id = index < model.items.count ? model.items[index].id : Self.footerId
-                #if DEBUG
-                FeedDebugTrail.shared.note("unclaimed swipe to \(FeedDebugTrail.short(id))")
-                #endif
-                withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) { setPage(id) }
-            }
     }
 
     private var pagerBehavior: FeedPagerBehavior {
@@ -822,10 +793,7 @@ private struct FeedScreen: View {
             pagerFinger.set(nil)
         }
         // The learner has taken the feed in hand: whatever post the feed had asked for no longer stands.
-        if phase == .interacting || phase == .decelerating {
-            swipeProbe.cancel()
-            if pagerAsk != nil { pagerAsk = nil }
-        }
+        if phase == .interacting || phase == .decelerating, pagerAsk != nil { pagerAsk = nil }
         #if DEBUG
         notePagerLifts()
         FeedDebugTrail.shared.note("phase \(String(describing: phase)) y \(Int(geometry.contentOffset.y)) scr \(FeedDebugTrail.short(scrollId))")
@@ -913,7 +881,6 @@ private struct FeedScreen: View {
     private func contentMoved(to offset: Double) {
         pagerOffset.set(offset)
         guard pager.hasLeftRest(at: offset) else { return }
-        swipeProbe.cancel()
         #if DEBUG
         FeedDebugTrail.shared.note("moved y \(Int(offset)) with no phase")
         #endif

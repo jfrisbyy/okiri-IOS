@@ -109,14 +109,13 @@ final class NativeHomeUITests: XCTestCase {
         let detached = elements.matching(identifier: "feed-video-player-detached")
         var videos = 0
         for step in 1...50 {
+            dismissGuestAccountAskIfPresent(in: app)
             let before = onScreenPost(in: app)
             XCTAssertFalse(before.isEmpty, "Missing post before flick \(step)")
             let onward = (step - 1) % 10 < 5
             let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: onward ? 0.64 : 0.44))
             let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.54))
-            // Give the simulator several frames to register touch-down after a player handoff.
-            // Keep the 10% travel, speed, immediate release and one-attempt requirement.
-            from.press(forDuration: 0.08, thenDragTo: to, withVelocity: XCUIGestureVelocity(1_200), thenHoldForDuration: 0)
+            from.press(forDuration: 0.02, thenDragTo: to, withVelocity: XCUIGestureVelocity(1_200), thenHoldForDuration: 0)
             let deadline = Date().addingTimeInterval(6)
             var landed = onScreenPost(in: app)
             while landed == before || landed.isEmpty || pagerState(in: app) != "settled", Date() < deadline {
@@ -170,6 +169,7 @@ final class NativeHomeUITests: XCTestCase {
         let detached = app.descendants(matching: .any).matching(identifier: "feed-video-player-detached")
         var videoPosts = 0
         for flick in 1...6 {
+            dismissGuestAccountAskIfPresent(in: app)
             let before = onScreenPost(in: app)
             XCTAssertFalse(before.isEmpty, "No post is on screen before quick flick \(flick). Trail: \(pagerTrail(in: app))")
             // A tenth of the screen at speed, lifted while moving: shorter than the old pager's "short drag"
@@ -377,6 +377,20 @@ final class NativeHomeUITests: XCTestCase {
     private func firstPost(in app: XCUIApplication) -> XCUIElement {
         app.buttons.matching(NSPredicate(format: "identifier == %@ OR identifier == %@",
                                          "feed-post-creator", "feed-post-more")).firstMatch
+    }
+
+    /// After a minute of active scrolling a guest gets a modal sign-up card. The post
+    /// beneath it stays in the accessibility tree but cannot receive a swipe. Dismiss only
+    /// that prompt before sending the next gesture. Each flick still gets exactly one attempt.
+    @MainActor
+    private func dismissGuestAccountAskIfPresent(in app: XCUIApplication) {
+        let title = app.staticTexts["Create an account to save your progress"]
+        guard title.exists else { return }
+        let dismiss = app.buttons["Not now"]
+        XCTAssertTrue(dismiss.isHittable)
+        dismiss.tap()
+        XCTAssertTrue(title.waitForNonExistence(timeout: 4))
+        XCTAssertEqual(pagerState(in: app), "settled")
     }
 
     /// The bundled feed fixture keeps the walk off the network (NativeKitFixture.swift, DEBUG only).

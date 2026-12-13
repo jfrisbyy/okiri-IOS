@@ -303,11 +303,21 @@ nonisolated enum FeedPagerPlan {
     /// A decisive drag works without momentum, and a short flick can still turn the page
     /// on momentum alone. The destination is always at most one page from the gesture's start.
     static func snap(start: Double, projected: Double, released: Double? = nil,
-                     container: Double, content: Double) -> Double? {
+                     velocity: Double? = nil, container: Double, content: Double) -> Double? {
         guard start.isFinite, projected.isFinite, container.isFinite, container > 0,
               content.isFinite, content > 0 else { return nil }
         let projection = projected - start
-        let drag = (released ?? start) - start
+        var drag = (released ?? start) - start
+        // Geometry can lag the finger by a frame or more. UIKit's normal deceleration retains
+        // 0.998 of the velocity each millisecond, so the projected coast is v * r / (1 - r).
+        // Only use the inferred release if it lies between the start and the projected stop.
+        if let velocity, velocity.isFinite {
+            let rate = 0.998
+            let inferred = projection - velocity * rate / (1 - rate)
+            if inferred.sign == projection.sign, abs(inferred) <= abs(projection), abs(inferred) > abs(drag) {
+                drag = inferred
+            }
+        }
         let step: Double
         if abs(projection) >= container * Tuning.feedPagerStayShare {
             step = projection < 0 ? -1 : 1

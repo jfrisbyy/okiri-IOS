@@ -250,6 +250,22 @@ struct FeedPagerPlanTests {
         #expect(snap(page * 3, -3_000) == page * 2)
     }
 
+    @Test func aLateGeometrySampleDoesNotSwallowTheTenthFlick() {
+        // The simulator's geometry callback still reported 865 on lift. The next frame was at 796.
+        let previous = FeedPagerPlan.snap(start: 874, projected: 688, released: 865,
+                                          velocity: -0.225, container: page, content: page * 14)
+        #expect(previous == 0)
+        let next = FeedPagerPlan.snap(start: 874, projected: 1_060, released: 883,
+                                      velocity: 0.225, container: page, content: page * 14)
+        #expect(next == 1_748)
+        // A lower speed can leave even the projection short. Recover the 70 pt drag from that projection.
+        #expect(FeedPagerPlan.snap(start: 874, projected: 754, released: 865,
+                                   velocity: -0.1, container: page, content: page * 14) == 0)
+        // A 35 pt nudge with residual speed still stays on the same post.
+        #expect(FeedPagerPlan.snap(start: 874, projected: 723, released: 865,
+                                   velocity: -0.232, container: page, content: page * 14) == 874)
+    }
+
     @Test func aRealDragChangesPagesEvenWhenTheReleaseHasNoMomentum() {
         let start = page * 2
         for direction in [-1.0, 1.0] {

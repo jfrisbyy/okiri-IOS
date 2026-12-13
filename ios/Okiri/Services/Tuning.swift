@@ -3250,8 +3250,9 @@ nonisolated extension Tuning {
     /// The measured travel of a drag can turn a page independently of the release velocity.
     /// On an 874 pt page, allow a 35 pt nudge and accept an 87 pt swipe even after touch slop.
     static let feedPagerDragShare: Double = 0.065
-    /// A shorter flick can also turn a page on its projected travel (including momentum).
-    static let feedPagerStayShare: Double = 0.22
+    /// A shorter flick can also turn a page on its projected travel. On the 874 pt simulator
+    /// a held nudge projected 151 pt while a full flick sometimes projected just 186 pt.
+    static let feedPagerStayShare: Double = 0.18
     /// Two resting offsets within this share of the page's height of each other are the same post (posts are at
     /// least most of a page apart, so the pager can tell "back where it was" from "on another post").
     static let feedPagerSamePostShare: Double = 0.25

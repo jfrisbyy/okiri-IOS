@@ -130,11 +130,8 @@ private nonisolated struct FeedPagerBehavior: ScrollTargetBehavior {
 
     private func place(_ target: inout ScrollTarget, context: TargetContext) {
         let start = Double(context.originalTarget.rect.minY)
-        // Without velocity the proposed stop is the actual release point, even if the final
-        // scroll geometry update has not reached the view yet.
-        let projected = Double(target.rect.minY)
-        let released = context.velocity.dy == 0 ? projected : offset.get()
-        guard let edge = FeedPagerPlan.snap(start: start, projected: projected, released: released,
+        guard let edge = FeedPagerPlan.snap(start: start, projected: Double(target.rect.minY),
+                                           released: offset.get(), velocity: Double(context.velocity.dy),
                                            container: Double(context.containerSize.height),
                                            content: Double(context.contentSize.height)) else { return }
         target.rect.origin.y = CGFloat(edge)

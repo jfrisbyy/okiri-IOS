@@ -124,13 +124,8 @@ final class NativeHomeUITests: XCTestCase {
                 landed = onScreenPost(in: app)
             }
             XCTAssertFalse(landed.isEmpty, "No post after flick \(step)")
-            // CI truncates long failure annotations. Put the most recent lift and landing first.
-            if before == landed {
-                let trail = pagerTrail(in: app, attachAs: "Missed flick \(step)")
-                let recent = trail.components(separatedBy: " / ").suffix(10).reversed().joined(separator: " / ")
-                XCTFail("Flick \(step) did not leave \(before). \(recent)")
-                return
-            }
+            XCTAssertNotEqual(landed, before,
+                              "Flick \(step) did not leave \(before). \(pagerTrail(in: app, attachAs: "Missed flick \(step)"))")
             if step == 25 {
                 XCUIDevice.shared.press(.home)
                 XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8) || app.state == .runningBackgroundSuspended)
@@ -340,7 +335,9 @@ final class NativeHomeUITests: XCTestCase {
             attachment.lifetime = .keepAlways
             add(attachment)
         }
-        return trail
+        // Keep the full attachment chronological. GitHub truncates long failure annotations,
+        // so put the last lift and landing at the beginning of each assertion's diagnostic.
+        return trail.components(separatedBy: " / ").suffix(10).reversed().joined(separator: " / ")
     }
 
     /// "settled" means idle on the visible post's actual top edge, exposed by the debug readout (`-okiri-feed-debug`).

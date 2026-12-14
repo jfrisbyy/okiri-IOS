@@ -216,3 +216,4 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
   - gemini-live-token is on the never-deploy list.
 
 - 14 Dec 02:40 UTC check-in: no change. main still 0f4b362a; simulator (home-and-playback) still failing; no branch moved. Deploy question still open.
+- 14 Dec 04:40 UTC check-in: no change. main 0f4b362a; home-and-playback simulator still failing; no branch moved.

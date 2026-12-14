@@ -214,3 +214,5 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
   - Migrations: 0036 source catalogue paging; 0073 public video eligibility; 0074 caption retention, marked OWNER_APPROVAL_REQUIRED; 0081 modified.
   - Functions: _shared, enrich, lessons, refresh, reverse, rewrite, search, speak-analyze, speak-assist, speak-transcribe, tts-proxy, typed-search, gemini-live-token.
   - gemini-live-token is on the never-deploy list.
+
+- 14 Dec 02:40 UTC check-in: no change. main still 0f4b362a; simulator (home-and-playback) still failing; no branch moved. Deploy question still open.

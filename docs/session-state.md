@@ -255,3 +255,4 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
 - 17 Dec 04:40 UTC check-in: no change. main 0f4b362a; home-and-playback simulator still failing; no branch moved.
 - 17 Dec 04:45 UTC: owner approved deploy. Started deploy steward F6d (session_01F8Ku5E95WB8hdMqiceQ6Ha, branch claude/p24-deploy-f6d) from main 0f4b362a: 0073 (+ safe part of edited 0036) and changed functions; excludes 0074, HQ 0080/0081, Kids, school, 0024, gemini-live-token/converse.
 - 17 Dec 06:40 UTC check-in: main 0f4b362a unchanged. F6d deploying (entitlements v7 done; functions redeployed because shared config.ts changed). F6d BLOCKED on owner permission prompt "Supabase — Deploy Edge Function" (next: originals).
+- 17 Dec 08:40 UTC check-in: main 0f4b362a unchanged. F6d unblocked and running again (now deploying youtube-proxy). No handover yet.

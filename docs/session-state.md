@@ -257,3 +257,4 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
 - 17 Dec 06:40 UTC check-in: main 0f4b362a unchanged. F6d deploying (entitlements v7 done; functions redeployed because shared config.ts changed). F6d BLOCKED on owner permission prompt "Supabase — Deploy Edge Function" (next: originals).
 - 17 Dec 08:40 UTC check-in: main 0f4b362a unchanged. F6d unblocked and running again (now deploying youtube-proxy). No handover yet.
 - 17 Dec 10:40 UTC check-in: main 0f4b362a unchanged. F6d at 20 of 31 functions (speak-transcribe done); BLOCKED again since ~09:39 on owner permission "Supabase — Deploy Edge Function" (next: events).
+- 17 Dec 12:40 UTC check-in: main 0f4b362a unchanged. F6d still BLOCKED (since ~09:39) on owner permission to deploy events; 20/31 functions done. Edge logs 04:00-12:40: no 4xx/5xx (cron 202s only).

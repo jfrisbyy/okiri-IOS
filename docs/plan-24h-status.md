@@ -997,3 +997,36 @@ found on a phone, as a guest) as they appear. WIP checkpoints are not landed.
     3. Unchanged from F1c: the taste-lift golden under its bar, the level check's four choices, K1, 0080. The
        clip-player test still has no owner; the Reader phrase drag passed in the last three runs.
   - **Not landed:** F13b's later commits, if any, after `ef3063d` (its tip `67e37f1` adds board lines only).
+
+## HANDOVER claude/p24-deploy-f6d @ 0f4b362a — backend deploy to live (2026-12-18)
+
+- **Scope:** backend changes on main since baseline `0d7404c`, deployed to Supabase project `ubclvjqvddglcsvgxlaz`. Tests first: 1060 passed, 0 failed (node-test-shim; Deno absent in the container).
+- **Migrations applied:** `0036_source_catalogue_paging_v2`, `0073_public_video_eligibility`. Both confirmed in the remote migration history.
+- **Edge functions deployed (31, all ACTIVE, esbuild 0.24.0 bundles @ 0f4b362a):**
+  remote-config v8, ai-report v10, captions v10, consent v7, discover_agent v18, delete-account v9,
+  delete-install-data v8, news-proxy v14, speak-route v16, entitlements v7, originals v16, health_smoke v5,
+  youtube-proxy v15, transcript-proxy v17, lexicon v15 (verify_jwt ON), stt-proxy v18, refresh v17, search v17,
+  speak-transcribe v15, events v18, llm-proxy v17, tts-proxy v17, ingest v18, web-search v9, follows v15,
+  level_versions v15, news_quality v10, rewrite v15, and three new functions created: speak-analyze v1,
+  speak-assist v1, typed-search v1. All verify_jwt false except lexicon (true), matching prior settings.
+- **Owner action needed — deploy by CLI** (bundles too large for the MCP transport):
+  `lessons`, `lesson_starter`, `pack_pregen`, `enrich`, `feed`, `source`, `reverse`, `news_ingest`.
+  Recommended: `supabase functions deploy <name> --workdir backend --project-ref ubclvjqvddglcsvgxlaz`.
+  Until then these serve their previous (baseline) versions; nothing deployed depends on them being updated first.
+- **Held, untouched (per standing prohibitions):** migration `0074_caption_retention.OWNER_APPROVAL_REQUIRED.sql`;
+  HQ migrations 0080/0081 and `hq-alerts`; Kids 0044/0045 and `kids`; school migrations 0048–0068; 0024 (destructive);
+  functions `gemini-live-token`, `converse`, `gemini-converse`. No secrets changed.
+- **Post-deploy health (15:41 UTC):**
+  - Edge logs, 8 h window after the deploys: zero 4xx/5xx; deployed functions serving 200/202 traffic
+    (level_versions, news_quality, ingest, discover_agent, remote-config and others). Only runtime warning is the
+    pre-existing `supadata/primary 429` provider rate limit (49 hits), unrelated to the deploy.
+  - `backend/tools/pg-check/public_video_check.sql`: PASSED (every surface returned only the confirmed public video;
+    transaction rolled back).
+  - `backend/tools/beta/health.sql`: release switches as expected (store_mode off, news/speech/search on,
+    player_identity "honest"); no expired caption/subtitle/proxy tracks; `rpc_problems` lists only
+    `hq_alert_outbox(text)` — expected while the HQ migrations are held. Pre-existing observations for the owner:
+    49 failed/unverified provider-balance checks (balance fields unreadable), 1 open ops alert, 14 stale ingest runs
+    older than 90 min. None of these started with this deploy.
+  - Guest French feed: `feed_v2_eligible` returns 6,491 eligible videos.
+- **Rollback:** baseline bundles for every deployed function are retained by the operator; redeploying a function's
+  previous bundle restores it.

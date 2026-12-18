@@ -273,3 +273,4 @@ main = `b43f31d`: native kit slices 1+2, store phase B (guest prompts, guest fee
 - 18 Dec 14:40 UTC check-in: main 0f4b362a unchanged. F6d still BLOCKED since 08:17 on permission to deploy rewrite.
 - 18 Dec 16:40 UTC: F6d DONE (handover 18a9bca, finished 15:43). Applied 0036 v2 + 0073; 31 functions deployed (3 new: speak-analyze, speak-assist, typed-search). Owner CLI needed: lessons, lesson_starter, pack_pregen, enrich, feed, source, reverse, news_ingest (too large for MCP). Health: no 4xx/5xx, public_video_check passed, guest FR feed 6,491 eligible. Held as planned: 0074, HQ, Kids, school, 0024, gemini/converse. No sessions running.
 - 18 Dec 18:40 UTC check-in: no change. main 0f4b362a; no sessions running; owner CLI deploy of 8 functions and test-fix question pending.
+- 18 Dec 20:40 UTC check-in: no change. main 0f4b362a; no sessions running.
